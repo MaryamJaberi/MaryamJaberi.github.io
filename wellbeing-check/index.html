@@ -2113,7 +2113,7 @@ const decode = s => { s = s.trim().replace(/^SJ1-/, ""); s = s.replace(/-/g,"+")
 /* ── runtime (db, user) ──
    Firebase when firebase-config.js holds a config (see firebase/README.md), otherwise the Claude artifact runtime, otherwise offline. */
 let DB = null, USER = null, CAN = false, AUTH = null, ME = null, AUTH_READY = false;
-const OWNER = "m.jaberi1212@gmail.com";
+const OWNER = "m.jaberi1212@gmail.com", OWNERS = [OWNER, "mjaberi1212@gmail.com"]; /* Google sign-in reports the Gmail address without the dot */
 const FB_ON = !!window.FB_CONFIG;
 const FB_SDK = ["app", "auth", "firestore"].map(m => (window.FB_SDK_BASE || "https://www.gstatic.com/firebasejs/10.12.2/") + `firebase-${m}-compat.js`);
 const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -2145,7 +2145,7 @@ const ADM = {tab:null, needEmail:false, sel:{}, resp:{}, confirm:null};
           const em = u.email.toLowerCase(); let m = null;
           try{ const s = await DB.doc("members/" + em).get(); if(s.exists) m = s.data(); }catch(e){}
           const active = m && m.active !== false;
-          ME = {email:em, verified:u.emailVerified, name:(m && m.name) || u.displayName || "", role:em === OWNER ? "admin" : (active ? m.role : null), orgs:(active && m.orgs) || [], units:(active && m.units) || []};
+          ME = {email:em, verified:u.emailVerified, name:(m && m.name) || u.displayName || "", role:OWNERS.includes(em) ? "admin" : (active ? m.role : null), orgs:(active && m.orgs) || [], units:(active && m.units) || []};
           CAN = ME.role === "admin" || ME.role === "psy";
         }
         AUTH_READY = true; navAdmin();

@@ -12,7 +12,7 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
     function em() { return request.auth.token.email.lower(); }
-    function isOwner() { return signedIn() && em() == "m.jaberi1212@gmail.com"; }
+    function isOwner() { return signedIn() && em() in ["m.jaberi1212@gmail.com", "mjaberi1212@gmail.com"]; }  // Gmail ignores dots, but Google sign-in reports the address without the dot
     function memPath() { return /databases/$(database)/documents/members/$(em()); }
     function hasMem() { return signedIn() && exists(memPath()); }
     function mem() { return get(memPath()).data; }

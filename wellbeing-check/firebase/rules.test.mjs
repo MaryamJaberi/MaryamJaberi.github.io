@@ -5,7 +5,7 @@ import { doc, getDoc, setDoc, getDocs, collection, query, where, addDoc, serverT
 const env = await initializeTestEnvironment({ projectId: "demo-wb", firestore: { rules: readFileSync(process.argv[2], "utf8"), host: "127.0.0.1", port: 8080 } });
 const as = (email) => env.authenticatedContext(email, { email, email_verified: true }).firestore();
 const anon = env.unauthenticatedContext().firestore();
-const owner = as("M.Jaberi1212@gmail.com"), psy = as("psy@x.nl"), hr = as("hr@acme.nl"), hr2 = as("hr@other.nl"), mgr = as("mgr@acme.nl"), mgr2 = as("mgr2@acme.nl"), stranger = as("who@x.nl");
+const owner = as("M.Jaberi1212@gmail.com"), owner2 = as("mjaberi1212@gmail.com"), psy = as("psy@x.nl"), hr = as("hr@acme.nl"), hr2 = as("hr@other.nl"), mgr = as("mgr@acme.nl"), mgr2 = as("mgr2@acme.nl"), stranger = as("who@x.nl");
 const unverified = env.authenticatedContext("u", { email: "hr@acme.nl", email_verified: false }).firestore();
 let pass = 0, fail = 0;
 const t = async (name, p) => { try { await p; pass++; } catch (e) { fail++; console.log("FAIL:", name, e.message.split("\n")[0]); } };
@@ -36,6 +36,7 @@ await env.withSecurityRulesDisabled(async c => {
 
 const resp = { v: 1, r: "ABCD-EFGH-JKLM", lv: "staff", p: "standard", m: "2026-11", a: { scs: [1, 2, 3] } };
 // participants
+await t("owner without dot (Google sign-in) is admin", assertSucceeds(getDocs(collection(owner2, "responses"))));
 await t("anon can answer open round", assertSucceeds(setDoc(doc(anon, "responses/n1"), resp)));
 await t("anon cannot answer closed round", assertFails(setDoc(doc(anon, "responses/n2"), { ...resp, r: "CLOS-EDXX-XXXX" })));
 await t("old round without status counts as open", assertSucceeds(setDoc(doc(anon, "responses/n3"), { ...resp, r: "OLDR" })));
