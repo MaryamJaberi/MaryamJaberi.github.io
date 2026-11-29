@@ -24,16 +24,20 @@
     "project_id": "e355ed72-1b36-4280-b4b6-cd030b353b97",
     "tab_file_id": "7af43e3f-d0a8",
     "body_node_id": "54eeae04-789f",
-    "version": "2.0",
-    "last_rev": 131,
+    "version": "2.1",
+    "last_rev": 196,
     "widgets": {
       "recommended_path_revenue": "d9ac61b6-436d"
     },
-    "next_hypothesis_id": "H25",
+    "next_hypothesis_id": "H28",
     "sections": {
       "8.4": "NL registration checklist",
       "8.5": "KVK + government rules",
-      "8.6": "IP / copy protection"
+      "8.6": "IP / copy protection",
+      "6.4": "gates G0-G4",
+      "7.4": "assumption register with tests",
+      "7.5": "sensitivity",
+      "8.7": "Rah-e Roshd collaboration (needs legal review)"
     }
   },
   "assumptions": {
@@ -86,7 +90,9 @@
     "G": {
       "addon_per_year": 2500,
       "manager_workshop": 1250,
-      "note": "manager course moved into the cycle; performance-conversation workshop optional, not in projection"
+      "note": "manager course moved into the cycle; performance-conversation workshop optional, not in projection",
+      "direct_cost_eur": 300,
+      "founder_hours_assumption": 10
     },
     "markets": {
       "NL": "core",
@@ -99,7 +105,7 @@
     "H_bundles": {
       "pols": "B 900-1800",
       "zorg": "D 7500 + sessions",
-      "compleet": "D+G ~10000 + hourly services",
+      "compleet": "D+G ~13000 + hourly services",
       "in_projection": false
     },
     "pricing_decision": {
@@ -273,8 +279,8 @@
       },
       "paid_pilot_eur_assumption": 1500,
       "paid_pilot_direct_cost_eur": [
-        0,
-        600
+        150,
+        450
       ],
       "paid_pilots_to_cover_fixed_mid": {
         "base": [
@@ -512,40 +518,150 @@
       "B": 108,
       "E": 30,
       "F": 15
+    },
+    "paid_pilot": {
+      "scope": "first ~5 weeks of cycle (kick-off to debrief); optional state-B workshop in brackets",
+      "price_eur": 1500,
+      "with_workshop_eur": 2250,
+      "direct_eur": 150,
+      "direct_with_workshop_eur": 450,
+      "gross_eur": 1350,
+      "gross_with_workshop_eur": 1800,
+      "founder_hours": 30,
+      "to_cover_fixed_mid": {
+        "base": [
+          8,
+          10
+        ],
+        "all": [
+          16,
+          21
+        ]
+      },
+      "hypothesis": "H26"
+    },
+    "free_pilots_cost": {
+      "direct_eur": [
+        450,
+        1350
+      ],
+      "founder_hours": 90,
+      "in_fixed_costs": false
+    },
+    "founder_hours_by_year": {
+      "assumption": "A70 D100 I90 C2 G10",
+      "y1": 310,
+      "y2": 1250,
+      "y3": 2050,
+      "capacity_one_person": 1600
+    },
+    "hidden_path_assumption": {
+      "D_new_direct": [
+        0,
+        5,
+        6
+      ],
+      "H6_consistent_path_k": [
+        34.35,
+        102.2,
+        171.2
+      ],
+      "H6_counts": {
+        "D": [
+          1,
+          2,
+          4
+        ],
+        "G": [
+          0,
+          1,
+          2
+        ]
+      },
+      "hypothesis": "H25"
+    },
+    "sensitivity_k": {
+      "base": [
+        34.35,
+        149.2,
+        270.2
+      ],
+      "price_minus30": [
+        24.0,
+        104.4,
+        189.1
+      ],
+      "hours_plus30_y1_y3_hours": [
+        403,
+        2665
+      ],
+      "half_clients": [
+        17.2,
+        74.6,
+        135.1
+      ],
+      "price_minus30_and_half": [
+        12.0,
+        52.2,
+        94.6
+      ],
+      "y1_left_base_k": {
+        "base": 13.2,
+        "price_minus30": 2.9,
+        "half": -0.15,
+        "combo": -5.3
+      }
+    },
+    "C_portal_cost_eur_y2": 10000,
+    "native_review": {
+      "languages": [
+        "de",
+        "fr",
+        "es",
+        "pl",
+        "tr",
+        "ar",
+        "en",
+        "nl"
+      ],
+      "keys_per_language": 331,
+      "per_language_eur_assumption": [
+        300,
+        600
+      ],
+      "total_eur": [
+        2400,
+        4800
+      ],
+      "in_fixed_costs": false,
+      "note": "R67; admin panel English in the six MT languages (R68); Persian edits trigger re-translation; Firebase rules publish by Maryam is a G0 item"
+    },
+    "gates": {
+      "G0": "2027-01-31",
+      "G1": "2027-04-30",
+      "G2": "2027-12-31",
+      "G3": "H1 2028",
+      "G4": "2028-06-30"
+    },
+    "rah_e_roshd": {
+      "status": "in talks, no agreement, zero revenue",
+      "dimensions": [
+        "research/validation (aggregate stats only)",
+        "referrals (unpaid first)",
+        "Persian content design",
+        "Persian-speaking facilitators for EU diaspora",
+        "method licence (Iran: no; EU entity as C partner after legal)"
+      ],
+      "needs": "sanctions screening + written sanctions-law opinion + bank before any money or data",
+      "hypothesis": "H27"
     }
   },
-  "pending_business_impacts": [
-    {
-      "date": "2026-11-28",
-      "commit": "66783c1",
-      "what": "Vision 'from survey to change': product unit becomes a ~6-month change cycle (state A -> state B workshop per department -> 90-day plan -> month-6 re-measure); pilot agreement now = month 1 of the cycle only, in up to 9 languages; topic workshops become supplements; core = state B workshop per department + ~4h manager course. Tech doc adds R59-R66 (round comparison + impact dashboard, pulse, state-B kit, manager course content, onboarding/exit survey, REFS, MT translations).",
-      "why_it_matters": "Changes capability and packaging (annual change-cycle subscription, per-department workshops), adds pre-month-6 build work (R59-R62, medium each) not in current cost lines, and the month-6 comparison needs aggregates kept beyond the DPA's 3-month raw-data deletion. Six MT languages still show old hero copy until Persian is final.",
-      "sections_to_check": [
-        "recommended path / package pricing",
-        "workshop pricing and partner fees",
-        "phase timing / build effort before first month-6 re-measure",
-        "positioning",
-        "DPA/legal checklist"
-      ]
-    },
-    {
-      "date": "2026-11-29",
-      "commit": "6075dd3",
-      "what": "Six machine-translated languages (de, fr, es, pl, tr, ar) now carry the full vision text: 271 new + 60 updated window.XL keys each; a fixed 'awaiting native-speaker review' badge shows for every language except fa (en and nl included). Admin panel (ad* keys) still English in the six. Tech doc adds R67 (native review of 331 keys/language, remove language from RV after approval) and R68 (translate admin strings, absorbs R33).",
-      "why_it_matters": "Native review of six languages (plus en/nl, which also carry the badge) is a new, unbudgeted cost line separate from the RO/UK/BG translation estimate; it gates selling to multilingual sites (logistics, agency workers) without a visible 'unreviewed' label. Translation was done before ADR-020's 'Persian final first' condition was confirmed, so Persian edits trigger re-translation.",
-      "sections_to_check": [
-        "cost lines / translations",
-        "multilingual niche and NL agency-worker market",
-        "pilot readiness for non-fa/en/nl staff",
-        "phase timing before first multilingual pilot"
-      ]
-    }
-  ],
+  "pending_business_impacts": [],
   "legal_checklist_last_verified": "2026-11-16",
   "ip_register_last_reviewed": "2026-11-16",
   "business_last_handled": {
-    "date": "2026-11-28",
-    "trigger": "vision brief v2 rewrite (Maryam)",
-    "doc_rev": 131
+    "date": "2026-11-29",
+    "trigger": "Maryam: critical review v2.1 + tech-doc v1.6 impact (native review, R68, Firebase rules)",
+    "doc_rev": 196
   }
 }
