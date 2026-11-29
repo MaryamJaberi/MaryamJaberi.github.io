@@ -37,9 +37,11 @@ const DEVICE_GROUP = {
   0: "بیان",
   1: "بدیع لفظی",
   2: "بدیع معنوی",
+  3: "سایر آرایه‌ها",
   Bayan: "بیان",
   BadiLafzi: "بدیع لفظی",
   BadiManavi: "بدیع معنوی",
+  Other: "سایر آرایه‌ها",
 };
 
 const TAB_ICONS = {
@@ -1422,21 +1424,22 @@ async function mountBridgesTool(container, allPoets, params, isStale) {
     for (let y = lo; y <= hi; y += hi - lo > 600 ? 100 : 50) gTicks.push(y);
     const top = Math.min(...bubbles.map((b) => b.cy - b.r)) - 26;
 
-    // دفع تداخل برچسب‌های حباب‌ها
+    // دفع تداخل برچسب‌های حباب‌ها (هم با برچسب‌های دیگر و هم با دایرهٔ حباب‌ها)
     const boxes = [{ l: ox - 55, r: ox + 55, t: AXIS - 30, b: AXIS }];
     const meets = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    const hitsBubble = (box, self) => bubbles.some((o) => o !== self && o.cx + o.r + 2 > box.l && o.cx - o.r - 2 < box.r && o.cy + o.r + 2 > box.t && o.cy - o.r - 2 < box.b);
     const lbls = new Map();
-    for (const b of bubbles.slice(0, 20)) {
+    for (const b of bubbles.slice(0, 22)) {
       const txt = `${b.name} ${fa(b.n)}`;
       const wide = txt.length * 6.8 + 8;
       const cand = [
-        { x: b.cx - b.r - 4, y: b.cy + 4 },
-        { x: b.cx + b.r + 4 + wide, y: b.cy + 4 },
-        { x: b.cx + wide / 2, y: b.cy - b.r - 6 },
+        { x: b.cx - b.r - 5, y: b.cy + 4 },
+        { x: b.cx + b.r + 5 + wide, y: b.cy + 4 },
+        { x: b.cx + wide / 2, y: b.cy - b.r - 7 },
       ];
       for (const c of cand) {
         const box = { l: c.x - wide, r: c.x, t: c.y - 13, b: c.y + 3 };
-        if (box.l < 4 || box.r > GW - 4 || boxes.some((o) => meets(o, box))) continue;
+        if (box.l < 4 || box.r > GW - 4 || boxes.some((o) => meets(o, box)) || hitsBubble(box, b)) continue;
         boxes.push(box);
         lbls.set(b.id, { x: c.x, y: c.y, txt });
         break;
@@ -1711,7 +1714,7 @@ async function mountDevicesTool(container, params, isStale) {
         .sort((a, b) => countOf(b) - countOf(a))
         .map((i) => {
           const w = (countOf(i) / total) * 100;
-          return w > 0 ? `<button type="button" class="fam-seg" data-dev="${i.id}" style="flex:${w.toFixed(3)};--c:${gColor.get(g)}" title="${esc(i.name)} · ${fa(countOf(i))} نمونه">${w > 6.5 ? `<span>${esc(i.name)}</span><small>${fa(Math.round(w))}٪</small>` : ""}</button>` : "";
+          return w > 0 ? `<button type="button" class="fam-seg" data-dev="${i.id}" style="flex:${w.toFixed(3)};--c:${gColor.get(g)}" title="${esc(i.name)} · ${fa(countOf(i))} نمونه">${w > 8.5 ? `<span>${esc(i.name)}</span><small>${fa(Math.round(w))}٪</small>` : ""}</button>` : "";
         })
         .join(""),
     )
@@ -2081,7 +2084,7 @@ async function mountVaznTool(container, params, isStale) {
     </div>
     <div class="fam-strip" id="vazn-strip">${families.map((f) => {
       const w = (f.count / total) * 100;
-      return `<button type="button" class="fam-seg" data-fam="${esc(f.name)}" style="flex:${w.toFixed(3)};--c:${f.color}" title="${esc(f.name)} · ${pct(f.count)}">${w > 5.5 ? `<span>${esc(f.name)}</span><small>${pct(f.count)}</small>` : ""}</button>`;
+      return `<button type="button" class="fam-seg" data-fam="${esc(f.name)}" style="flex:${w.toFixed(3)};--c:${f.color}" title="${esc(f.name)} · ${pct(f.count)}">${w > 8 ? `<span>${esc(f.name)}</span><small>${pct(f.count)}</small>` : ""}</button>`;
     }).join("")}</div>
     <div id="vazn-dossier" hidden></div>
     <div class="inline-search"><input id="vazn-q" placeholder="جستجوی نام بحر یا افاعیل (مثلاً هزج، مفاعیلن، رمل…)" autocomplete="off" /></div>
