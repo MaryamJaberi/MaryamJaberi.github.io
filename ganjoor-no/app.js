@@ -1629,42 +1629,99 @@ async function mountPeopleTool(container, params, isStale) {
     degree.set(e.person2Id, (degree.get(e.person2Id) || 0) + 1);
   }
   const sorted = [...people].sort((a, b) => (degree.get(b.id) || 0) - (degree.get(a.id) || 0));
+  // پیش‌فرض شفاف و آشنا: رستم (id=60) یا پرپیوندترین شخصیت
+  const defaultPid = Number(params.person || (byId.has(60) ? 60 : sorted[0]?.id || 0));
+  let subView = "dossier"; // پیش‌فرض: نمای شفاف شجره‌نامه و پیوندها (به‌جای گراف شلوغ)
 
   container.innerHTML = `<div id="people-wrap">
     <div class="tool-head">
       <div>
         <h2>مردمان شعر و تبارنامهٔ شاهنامه</h2>
-        <p class="tool-sub">${fa(people.length)} شخصیت برچسب‌خورده (۷۲ شخصیت پرپیوند روی شبکه)؛ روی هر گره یا نام بزنید تا شجره‌نامه، پیوندها و شعرهایش همین‌جا باز شوند.</p>
+        <p class="tool-sub">${fa(people.length)} شخصیت از شاهنامه و منظومه‌های فارسی؛ هر شخصیت را انتخاب کنید تا شجره‌نامه، خویشاوندان، نبردها و بخش‌های شعرش را ببینید.</p>
+      </div>
+      <div class="seg-switch" role="tablist" aria-label="نمای مردمان شعر">
+        <button type="button" class="seg-btn active" data-pview="dossier">شجره‌نامه و پیوندها</button>
+        <button type="button" class="seg-btn" data-pview="network">شبکهٔ کل پیوندها</button>
       </div>
     </div>
-    <div id="person-dossier" hidden></div>
-    ${roots.length ? `<div class="chips" id="dynasty-chips"><span class="muted small">خاندان‌ها:</span>${roots.map((p) => `<button type="button" class="chip" data-dynasty="${p.id}" data-person="${p.id}">${esc(p.familyTreeCaption || p.name)}</button>`).join("")}</div>` : ""}
-    <div class="chips net-kinds" id="net-kinds">${NET_KINDS.map((k) => `<button type="button" class="chip" data-kind="${k.key}" data-active="1" style="--c:${k.color};border-color:${k.color};"><i class="dot"></i>${k.name}</button>`).join("")}</div>
-    <div class="net-map">${buildPeopleNetwork(graph)}</div>
-    <div class="inline-search" style="margin-top:14px;"><input id="people-q" placeholder="جستجوی شخصیت (مثلاً رستم، سهراب، کیخسرو…)" autocomplete="off" /></div>
-    <p class="muted small" id="people-count" style="margin:0 0 8px;"></p>
-    <div class="grid" id="people-grid"></div>
-    <p style="text-align:center;margin-top:10px;" id="people-more-wrap"></p>
+
+    <div class="inline-search" id="people-search-wrap">
+      <input id="people-q" placeholder="جستجوی شخصیت (مثلاً رستم، سهراب، فریدون، سیاوش، شیرین…)" autocomplete="off" />
+      <div class="suggest-drop" id="people-suggest" hidden></div>
+    </div>
+
+    ${roots.length ? `<div class="chips" id="dynasty-chips"><span class="muted small">خاندان‌های شاخص:</span>${roots.map((p) => `<button type="button" class="chip" data-dynasty="${p.id}" data-person="${p.id}">${esc(p.familyTreeCaption || p.name)}</button>`).join("")}</div>` : ""}
+
+    <div id="people-dossier-view">
+      <div id="person-dossier"></div>
+    </div>
+
+    <div id="people-network-view" hidden>
+      <div class="chips net-kinds" id="net-kinds">${NET_KINDS.map((k) => `<button type="button" class="chip" data-kind="${k.key}" data-active="1" style="--c:${k.color};border-color:${k.color};"><i class="dot"></i>${k.name}</button>`).join("")}</div>
+      <div class="net-map">${buildPeopleNetwork(graph)}</div>
+      <p class="muted small" style="margin:6px 0 0;">۷۲ شخصیت پرپیوند؛ روی هر دایره بزنید تا شجره‌نامه و پیوندهایش باز شود.</p>
+    </div>
   </div>`;
 
   const wrap = container.querySelector("#people-wrap");
-  const netMap = wrap.querySelector(".net-map");
-  const netSvg = netMap.querySelector("svg");
-  const netView = atlasStage(netMap);
-  netMap.parentElement.classList.add("net-stage");
+  const dossierView = wrap.querySelector("#people-dossier-view");
+  const networkView = wrap.querySelector("#people-network-view");
   const dossier = wrap.querySelector("#person-dossier");
-  const lines = [...netSvg.querySelectorAll(".net-edges line")];
-  const pins = [...netSvg.querySelectorAll(".net-nodes .pin")];
+  const qInput = wrap.querySelector("#people-q");
+  const drop = wrap.querySelector("#people-suggest");
 
-  const openPerson = async (id) => {
+  let netReady = false, netSvg = null, lines = [], pins = [], netViewObj = null;
+  const initNetwork = () => {
+    if (netReady) return;
+    netReady = true;
+    const netMap = wrap.querySelector(".net-map");
+    netSvg = netMap.querySelector("svg");
+    netViewObj = atlasStage(netMap);
+    netMap.parentElement.classList.add("net-stage");
+    lines = [...netSvg.querySelectorAll(".net-edges line")];
+    pins = [...netSvg.querySelectorAll(".net-nodes .pin")];
+
+    const syncOrphans = () => {
+      const activeKinds = new Set([...wrap.querySelectorAll("#net-kinds [data-active='1']")].map((c) => c.dataset.kind));
+      const connected = new Set();
+      for (const l of lines) if (activeKinds.has(l.dataset.kind)) { connected.add(l.dataset.a); connected.add(l.dataset.b); }
+      pins.forEach((p) => p.classList.toggle("orphan", !connected.has(p.dataset.id)));
+    };
+    wrap.querySelector("#net-kinds").onclick = (e) => {
+      const chip = e.target.closest("[data-kind]");
+      if (!chip) return;
+      const off = chip.dataset.active === "1";
+      chip.dataset.active = off ? "0" : "1";
+      netSvg.classList.toggle(`hide-${chip.dataset.kind}`, off);
+      syncOrphans();
+    };
+    netSvg.addEventListener("click", (e) => {
+      const pin = e.target.closest(".pin[data-person]");
+      if (pin) { e.stopPropagation(); switchSubView("dossier"); openPerson(pin.dataset.person); }
+    });
+  };
+
+  const switchSubView = (v) => {
+    subView = v;
+    wrap.querySelectorAll("[data-pview]").forEach((b) => b.classList.toggle("active", b.dataset.pview === v));
+    dossierView.hidden = v !== "dossier";
+    networkView.hidden = v !== "network";
+    if (v === "network") {
+      initNetwork();
+      setTimeout(() => netViewObj?.refresh(), 40);
+    }
+  };
+  wrap.querySelectorAll("[data-pview]").forEach((b) => { b.onclick = () => switchSubView(b.dataset.pview); });
+
+  const openPerson = async (id, doScroll = false) => {
     const pid = Number(id);
     const person = byId.get(pid);
     if (!person) return;
+    if (subView !== "dossier") switchSubView("dossier");
     syncHash(`#/person/${pid}`);
     wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.toggle("on", Number(c.dataset.dynasty) === pid));
-    dossier.hidden = false;
-    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت تبارنامه و پیوندهای ${esc(person.name)}…</span></div></div>`;
-    dossier.scrollIntoView({ behavior: "smooth", block: "start" });
+    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت شجره‌نامه و داستان ${esc(person.name)}…</span></div></div>`;
+    if (doScroll) dossier.scrollIntoView({ behavior: "smooth", block: "start" });
 
     const [tree, relData, poems] = await Promise.all([
       rootApi(`/people/${pid}/familytree`).catch(() => null),
@@ -1675,118 +1732,73 @@ async function mountPeopleTool(container, params, isStale) {
 
     const kinList = Array.isArray(relData?.relations) ? relData.relations : [];
     const affList = Array.isArray(relData?.affiliations) ? relData.affiliations : [];
+    const warList = affList.filter((a) => a.affiliationType === 5 || a.affiliationType === 14 || /کشت|نبرد|دشمن/.test(a.note || ""));
+    const allyList = affList.filter((a) => !warList.includes(a));
     const poemList = Array.isArray(poems) ? poems : [];
     const witness = [...kinList, ...affList].find((x) => x.evidence?.[0]?.coupletText)?.evidence?.[0] || null;
     const desc = relData?.person?.description || person.description || "";
+    const famHtml = tree?.persons?.length ? buildMiniFamilySvg(tree, pid) : "";
 
     dossier.innerHTML = `
       <div class="inline-dossier">
         <div class="inline-dossier-head">
           <div>
-            <h3>${esc(person.name)}</h3>
+            <h3>${esc(person.name)} <small class="muted" style="font-family:var(--font-ui);font-size:0.82rem;font-weight:600;">· ${fa(degree.get(pid) || kinList.length + affList.length)} پیوند در پیکره</small></h3>
             ${desc ? `<p class="muted small" style="margin:2px 0 0;">${esc(desc)}</p>` : ""}
           </div>
-          <button type="button" class="chip" id="close-person-dossier">بستن ×</button>
         </div>
-        ${witness ? `<div class="witness-line"><a href="#/poem/${witness.poemId}">${esc(witness.coupletText)}</a></div>` : ""}
-        ${tree?.persons?.length ? buildMiniFamilySvg(tree, pid) : ""}
-        ${kinList.length ? `<p class="kicker" style="margin-top:12px;">خویشاوندان (${fa(kinList.length)})</p><div class="chips">${kinList.slice(0, 18).map((r) => `<button type="button" class="chip" data-person="${r.otherPersonId}">${esc(r.otherPersonName || "؟")} <small class="muted">(${relLabel(r)})</small></button>`).join("")}</div>` : ""}
-        ${affList.length ? `<p class="kicker" style="margin-top:10px;">پیوندهای داستانی و نبردها (${fa(affList.length)})</p><div class="chips">${affList.slice(0, 18).map((a) => `<button type="button" class="chip" data-person="${a.otherPersonId}">${esc(a.otherPersonName || "؟")}${a.note ? ` <small class="muted">(${esc(truncateWords(a.note, 26))})</small>` : ""}</button>`).join("")}</div>` : ""}
-        ${poemList.length ? `<p class="kicker" style="margin-top:12px;">شعرهای مرتبط (${fa(poemList.length)})</p><div class="grid">${poemList.slice(0, 9).map((pm) => {
+        ${witness ? `<div class="witness-line"><a href="#/poem/${witness.poemId}">«${esc(witness.coupletText)}»</a></div>` : ""}
+        ${famHtml}
+        <div class="rel-columns">
+          <div class="rel-col">
+            <h4><i class="dot" style="background:#b8892a"></i>خویشاوندان (${fa(kinList.length)})</h4>
+            ${kinList.length ? `<div class="chips">${kinList.slice(0, 14).map((r) => `<button type="button" class="chip" data-person="${r.otherPersonId}">${esc(r.otherPersonName || "؟")} <small class="muted">(${relLabel(r)})</small></button>`).join("")}</div>` : `<p class="muted small" style="margin:0;">خویشاوندی ثبت نشده.</p>`}
+          </div>
+          <div class="rel-col">
+            <h4><i class="dot" style="background:#b4233c"></i>نبردها و دشمنی‌ها (${fa(warList.length)})</h4>
+            ${warList.length ? `<div class="chips">${warList.slice(0, 14).map((a) => `<button type="button" class="chip" data-person="${a.otherPersonId}">${esc(a.otherPersonName || "؟")}${a.note ? ` <small class="muted">(${esc(truncateWords(a.note, 22))})</small>` : ""}</button>`).join("")}</div>` : `<p class="muted small" style="margin:0;">نبرد ثبت‌شده‌ای نیست.</p>`}
+          </div>
+          <div class="rel-col">
+            <h4><i class="dot" style="background:#0a6b60"></i>همراهان و پیوندها (${fa(allyList.length)})</h4>
+            ${allyList.length ? `<div class="chips">${allyList.slice(0, 14).map((a) => `<button type="button" class="chip" data-person="${a.otherPersonId}">${esc(a.otherPersonName || "؟")}${a.note ? ` <small class="muted">(${esc(truncateWords(a.note, 22))})</small>` : ""}</button>`).join("")}</div>` : `<p class="muted small" style="margin:0;">پیوند دیگری ثبت نشده.</p>`}
+          </div>
+        </div>
+        ${poemList.length ? `<p class="kicker" style="margin-top:12px;">بخش‌های مرتبط در شاهنامه و دیوان‌ها (${fa(poemList.length)} شعر)</p><div class="grid">${poemList.slice(0, 6).map((pm) => {
           const pObj = pm.poem || pm;
-          const pTitle = pObj.title || pObj.fullTitle || "بخش مرتبط در شاهنامه";
+          const pTitle = pObj.title || pObj.fullTitle || "بخش مرتبط";
           const pPath = pObj.fullTitle ? String(pObj.fullTitle).split("»").slice(0, 2).join(" › ") : "";
           return `<a class="hit" href="#/poem/${pm.poemId || pObj.id}">${pPath ? `<div class="kicker">${esc(pPath)}</div>` : ""}<strong>${esc(truncateWords(pTitle, 85))}</strong></a>`;
         }).join("")}</div>` : ""}
       </div>`;
 
-    dossier.querySelector("#close-person-dossier").onclick = () => {
-      dossier.hidden = true;
-      netSvg.classList.remove("focus");
-      wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.remove("on"));
-      syncHash("#/people");
-    };
-    // روشن کردن گرهٔ انتخاب‌شده و همسایه‌هایش روی گراف (فقط با کلیک، نه هاور!)
-    const sid = String(pid);
-    const near = new Set([sid]);
-    for (const l of lines) {
-      const hot = l.dataset.a === sid || l.dataset.b === sid;
-      l.classList.toggle("hot", hot);
-      if (hot) { near.add(l.dataset.a); near.add(l.dataset.b); }
-    }
-    netSvg.classList.add("focus");
-    pins.forEach((n) => n.classList.toggle("near", near.has(n.dataset.id)));
-    // اسکرول خودکار شجره‌نامه به گرهٔ همین شخصیت
     const meNode = dossier.querySelector(".fmap .me");
     if (meNode) setTimeout(() => meNode.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
   };
 
-  // به‌روزرسانی گره‌های بی‌پیوند هنگام خاموش کردن فیلترها
-  const syncOrphans = () => {
-    const activeKinds = new Set([...wrap.querySelectorAll("#net-kinds [data-active='1']")].map((c) => c.dataset.kind));
-    const connected = new Set();
-    for (const l of lines) {
-      if (activeKinds.has(l.dataset.kind)) { connected.add(l.dataset.a); connected.add(l.dataset.b); }
-    }
-    pins.forEach((p) => p.classList.toggle("orphan", !connected.has(p.dataset.id)));
-  };
-
-  wrap.querySelector("#net-kinds").onclick = (e) => {
-    const chip = e.target.closest("[data-kind]");
-    if (!chip) return;
-    const off = chip.dataset.active === "1";
-    chip.dataset.active = off ? "0" : "1";
-    netSvg.classList.toggle(`hide-${chip.dataset.kind}`, off);
-    syncOrphans();
-  };
-
-  // تعامل گراف فقط با کلیک (حذف کامل هاور برای جلوگیری از پرش و شلوغی صفحه)
-  netSvg.addEventListener("click", (e) => {
-    const pin = e.target.closest(".pin[data-person]");
-    if (pin) {
-      e.stopPropagation();
-      openPerson(pin.dataset.person);
-    } else if (netSvg.classList.contains("focus")) {
-      netSvg.classList.remove("focus");
-      dossier.hidden = true;
-      wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.remove("on"));
-      syncHash("#/people");
-    }
+  // جستجوی آنی با منوی پیشنهادی
+  qInput.addEventListener("input", () => {
+    const q = normFa(qInput.value);
+    if (q.length < 2) { drop.hidden = true; return; }
+    const hits = sorted.filter((p) => normFa(`${p.name} ${p.description || ""}`).includes(q)).slice(0, 8);
+    if (!hits.length) { drop.hidden = true; return; }
+    drop.hidden = false;
+    drop.innerHTML = hits.map((p) => `<div class="suggest-row" data-pick-p="${p.id}"><div><strong>${esc(p.name)}</strong><small>${fa(degree.get(p.id) || 0)} پیوند${p.description ? ` · ${esc(truncateWords(p.description, 45))}` : ""}</small></div><span class="suggest-tag">نمایش تبارنامه ➜</span></div>`).join("");
   });
+  drop.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-pick-p]");
+    if (!r) return;
+    drop.hidden = true; qInput.value = ""; openPerson(r.dataset.pickP, true);
+  });
+  document.addEventListener("click", (e) => {
+    if (drop && !e.target.closest("#people-search-wrap")) drop.hidden = true;
+  });
+
   wrap.onclick = (e) => {
     const pBtn = e.target.closest("[data-person]");
-    if (pBtn) { e.preventDefault(); openPerson(pBtn.dataset.person); }
+    if (pBtn) { e.preventDefault(); openPerson(pBtn.dataset.person, true); }
   };
 
-  const qInput = wrap.querySelector("#people-q");
-  const countEl = wrap.querySelector("#people-count");
-  const grid = wrap.querySelector("#people-grid");
-  const moreEl = wrap.querySelector("#people-more-wrap");
-  let showAll = false;
-
-  const drawGrid = () => {
-    const q = normFa(qInput.value);
-    const matched = sorted.filter((p) => !q || normFa(`${p.name} ${p.description || ""}`).includes(q));
-    const slice = showAll ? matched.slice(0, 120) : matched.slice(0, 24);
-    countEl.textContent = q
-      ? `${fa(matched.length)} شخصیت پیدا شد (نمایش ${fa(slice.length)} مورد)`
-      : `نمایش ${fa(slice.length)} از ${fa(sorted.length)} شخصیت (مرتب‌شده بر پایهٔ شمار پیوندها)`;
-    grid.innerHTML = slice.map((p) => `<article class="card" data-person="${p.id}" style="cursor:pointer;"><strong>${esc(p.name)}</strong><div class="kicker">${fa(degree.get(p.id) || 0)} پیوند</div>${p.description ? `<p>${esc(truncateWords(p.description, 95))}</p>` : ""}</article>`).join("") || `<p class="muted">شخصیتی با این نام پیدا نشد.</p>`;
-    moreEl.innerHTML = !showAll && matched.length > 24 ? `<button type="button" class="btn" id="people-show-more">نمایش شخصیت‌های بیشتر (${fa(matched.length)} مورد)</button>` : "";
-    wrap.querySelector("#people-show-more")?.addEventListener("click", () => { showAll = true; drawGrid(); });
-
-    // هم‌زمان روشن کردن نتایج جستجو روی گراف شبکه
-    if (q.length >= 2) {
-      netSvg.classList.add("focus");
-      pins.forEach((n) => n.classList.toggle("near", (n.dataset.name || "").includes(q)));
-    } else {
-      netSvg.classList.remove("focus");
-    }
-  };
-  qInput.oninput = () => { showAll = false; drawGrid(); };
-  drawGrid();
-  netView.refresh();
-  if (params.person) openPerson(params.person);
+  if (defaultPid) await openPerson(defaultPid, false);
 }
 
 /* ==========================================================================
