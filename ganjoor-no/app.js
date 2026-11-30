@@ -1702,9 +1702,20 @@ async function mountPeopleTool(container, params, isStale) {
 
     dossier.querySelector("#close-person-dossier").onclick = () => {
       dossier.hidden = true;
+      netSvg.classList.remove("focus");
       wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.remove("on"));
       syncHash("#/people");
     };
+    // روشن کردن گرهٔ انتخاب‌شده و همسایه‌هایش روی گراف (فقط با کلیک، نه هاور!)
+    const sid = String(pid);
+    const near = new Set([sid]);
+    for (const l of lines) {
+      const hot = l.dataset.a === sid || l.dataset.b === sid;
+      l.classList.toggle("hot", hot);
+      if (hot) { near.add(l.dataset.a); near.add(l.dataset.b); }
+    }
+    netSvg.classList.add("focus");
+    pins.forEach((n) => n.classList.toggle("near", near.has(n.dataset.id)));
     // اسکرول خودکار شجره‌نامه به گرهٔ همین شخصیت
     const meNode = dossier.querySelector(".fmap .me");
     if (meNode) setTimeout(() => meNode.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
@@ -1729,18 +1740,18 @@ async function mountPeopleTool(container, params, isStale) {
     syncOrphans();
   };
 
-  netSvg.addEventListener("pointerover", (e) => {
-    const pin = e.target.closest(".pin");
-    if (!pin) return;
-    const id = pin.dataset.id, near = new Set([id]);
-    for (const l of lines) { const hot = l.dataset.a === id || l.dataset.b === id; l.classList.toggle("hot", hot); if (hot) near.add(l.dataset.a).add(l.dataset.b); }
-    netSvg.classList.add("focus");
-    pins.forEach((n) => n.classList.toggle("near", near.has(n.dataset.id)));
-  });
-  netSvg.addEventListener("pointerleave", () => netSvg.classList.remove("focus"));
+  // تعامل گراف فقط با کلیک (حذف کامل هاور برای جلوگیری از پرش و شلوغی صفحه)
   netSvg.addEventListener("click", (e) => {
     const pin = e.target.closest(".pin[data-person]");
-    if (pin) { e.stopPropagation(); openPerson(pin.dataset.person); }
+    if (pin) {
+      e.stopPropagation();
+      openPerson(pin.dataset.person);
+    } else if (netSvg.classList.contains("focus")) {
+      netSvg.classList.remove("focus");
+      dossier.hidden = true;
+      wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.remove("on"));
+      syncHash("#/people");
+    }
   });
   wrap.onclick = (e) => {
     const pBtn = e.target.closest("[data-person]");

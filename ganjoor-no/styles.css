@@ -760,7 +760,7 @@ html[data-theme="dark"] .atlas.realm .pin, html[data-theme="dark"] .atlas.realm 
 .pin i { display: block; border-radius: 50%; background: var(--tone, var(--turquoise)); border: 2px solid #fffdf9; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28); }
 .pin span { background: rgba(255, 253, 249, 0.94); color: #14223d; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 5px; margin-bottom: 2px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14); }
 .pin.hush span { visibility: hidden; }
-.pin.hush:hover span, .pin.hush:focus span { visibility: visible; }
+.pin.hush:focus-visible span { visibility: visible; }
 .pin span b { color: #0a6b60; }
 
 /* ── پل‌های تضمین ── */
@@ -795,7 +795,7 @@ html[data-theme="dark"] .atlas.realm .pin, html[data-theme="dark"] .atlas.realm 
 .net-svg.focus .net-edges line { stroke-opacity: 0.05; }
 .net-svg.focus .net-edges line.hot { stroke-opacity: 0.95; stroke-width: calc(2.4px * var(--u, 1)); }
 .net-svg.focus .pin:not(.near) { opacity: 0.18; }
-.net-svg.focus .pin.near text, .net-nodes .pin:hover text { visibility: visible !important; }
+.net-svg.focus .pin.near text { visibility: visible !important; }
 .net-nodes .pin.orphan { opacity: 0.15; }
 .net-svg.hide-kin .k-kin, .net-svg.hide-war .k-war, .net-svg.hide-court .k-court, .net-svg.hide-ally .k-ally { display: none; }
 .net-nodes .pin { position: static; transform: none; cursor: pointer; }
@@ -909,7 +909,7 @@ html[data-theme="dark"] .atlas.realm .pin, html[data-theme="dark"] .atlas.realm 
 /* ── کارت‌ها و شبکه‌ها ── */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 12px; margin: 12px 0; }
 .card, .hit { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; color: var(--ink); transition: border-color .15s, transform .15s; }
-.card:hover, .hit:hover { border-color: var(--turquoise); text-decoration: none; transform: translateY(-1px); }
+.card:hover, .hit:hover { border-color: var(--turquoise); text-decoration: none; }
 .card strong, .hit strong { display: block; color: var(--navy); font-size: 0.98rem; margin-bottom: 4px; }
 .card p, .hit p { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
 .card.flash { border-color: var(--gold-bright); box-shadow: 0 0 0 3px var(--gold-soft); }
