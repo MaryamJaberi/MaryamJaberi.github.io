@@ -474,6 +474,9 @@ html[data-theme="dark"] .hero-search button[type="submit"] { color: #0c141d; }
   margin-bottom: 16px;
   scrollbar-width: thin;
 }
+@media (min-width: 780px) {
+  .studio-rail { flex-wrap: wrap; overflow-x: visible; }
+}
 
 .studio-tab {
   display: inline-flex;
@@ -782,35 +785,47 @@ html[data-theme="dark"] .atlas.realm .pin, html[data-theme="dark"] .atlas.realm 
 
 /* ── مردمان شعر ── */
 .net-stage { width: 100% !important; max-width: 100%; }
-.net-map { --u: var(--inv, 1); }
+.net-map { width: 100%; --u: var(--inv, 1); }
 .net-svg { width: 100%; height: auto; display: block; }
-.net-edges line { stroke-opacity: 0.35; }
+.net-edges line { stroke-opacity: 0.34; transition: stroke-opacity .15s; }
 .net-edges .k-kin { stroke: var(--gold-bright); }
 .net-edges .k-war { stroke: var(--ruby); }
 .net-edges .k-court { stroke: var(--lapis); }
 .net-edges .k-ally { stroke: var(--turquoise); }
-.net-svg.focus .net-edges line { stroke-opacity: 0.06; }
+.net-svg.focus .net-edges line { stroke-opacity: 0.05; }
 .net-svg.focus .net-edges line.hot { stroke-opacity: 0.95; stroke-width: calc(2.4px * var(--u, 1)); }
-.net-svg.focus .pin:not(.near) { opacity: 0.2; }
-.net-svg.focus .pin.near text { visibility: visible; }
+.net-svg.focus .pin:not(.near) { opacity: 0.18; }
+.net-svg.focus .pin.near text, .net-nodes .pin:hover text { visibility: visible !important; }
+.net-nodes .pin.orphan { opacity: 0.15; }
 .net-svg.hide-kin .k-kin, .net-svg.hide-war .k-war, .net-svg.hide-court .k-court, .net-svg.hide-ally .k-ally { display: none; }
 .net-nodes .pin { position: static; transform: none; cursor: pointer; }
-.net-nodes circle { fill: var(--turquoise); stroke: var(--card); stroke-width: calc(1.5px * var(--u, 1)); }
-.net-nodes text { text-anchor: middle; dominant-baseline: hanging; font-size: calc(12px * var(--u, 1)); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: calc(3px * var(--u, 1)); stroke-linejoin: round; }
+.net-nodes circle { fill: var(--turquoise); stroke: var(--card); stroke-width: calc(1.6px * var(--u, 1)); transition: fill .15s; }
+.net-nodes .pin:hover circle { fill: var(--ruby); }
+.net-nodes text { text-anchor: middle; dominant-baseline: hanging; font-size: calc(12px * var(--u, 1)); font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: calc(3.5px * var(--u, 1)); stroke-linejoin: round; }
 .net-nodes .pin.hush text { visibility: hidden; }
 .net-kinds .chip[data-active="0"] { opacity: 0.42; text-decoration: line-through; background: var(--card); color: var(--muted); border-color: var(--line); }
 
+#person-dossier, .inline-dossier { scroll-margin-top: 76px; }
 .inline-dossier { background: var(--card); border: 1.5px solid var(--turquoise); border-radius: var(--r-md); padding: 16px 20px; margin: 14px 0; box-shadow: var(--shadow-sm); }
 .inline-dossier-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding-bottom: 10px; margin-bottom: 12px; }
-.inline-dossier-head h3 { margin: 0; color: var(--navy); font-size: 1.2rem; font-family: var(--font-lit); }
+.inline-dossier-head h3 { margin: 0; color: var(--navy); font-size: 1.25rem; font-family: var(--font-lit); }
 
-.fmap { width: 100%; overflow-x: auto; }
-.fmap svg { width: 100%; height: auto; display: block; }
-.fmap line { stroke: var(--line-strong); stroke-width: 1.5; }
-.fmap rect { fill: var(--card); stroke: var(--turquoise); stroke-width: 1.3; rx: 8; }
-.fmap .me rect { fill: var(--turquoise); }
-.fmap text { font-size: 11.5px; font-weight: 700; fill: var(--navy); text-anchor: middle; dominant-baseline: central; }
+.fmap {
+  width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 10px;
+}
+.fmap svg { display: block; width: auto; height: auto; }
+.fmap path, .fmap line { fill: none; stroke: var(--line-strong); stroke-width: 1.6; }
+.fmap rect { fill: var(--card); stroke: var(--turquoise); stroke-width: 1.4; rx: 8; }
+.fmap .me rect { fill: var(--turquoise); stroke: var(--turquoise-dark); }
+.fmap text { font-size: 12.5px; font-weight: 700; fill: var(--navy); text-anchor: middle; dominant-baseline: central; }
 .fmap .me text { fill: #fff; }
+.witness-line { font-family: var(--font-lit); font-size: 1.02rem; color: var(--navy); background: var(--paper); padding: 6px 12px; border-radius: var(--r-sm); border-inline-start: 3px solid var(--gold-bright); margin: 6px 0; }
 
 /* ── نوارهای تناسبی (آرایه‌ها و بحرها) ── */
 .fam-strip { display: flex; width: 100%; height: 48px; border-radius: var(--r-md); overflow: hidden; gap: 2px; margin: 10px 0; }

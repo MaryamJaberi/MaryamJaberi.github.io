@@ -422,9 +422,10 @@ function atlasStage(atlas) {
     if (travelled > 6 && !e.target.closest(".stage-ctl")) { e.preventDefault(); e.stopPropagation(); }
   }, true);
   stage.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
     const box = stage.getBoundingClientRect();
-    zoomAt(e.clientX - box.left, e.clientY - box.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)));
+    zoomAt(e.clientX - box.left, e.clientY - box.top, Math.exp(-e.deltaY * 0.008));
   }, { passive: false });
   stage.addEventListener("dblclick", (e) => {
     e.preventDefault();
@@ -1500,7 +1501,7 @@ function netKind(edge) {
   if ([0, 1, 2, 3, 6, 11, 12].includes(edge.typeValue)) return "court";
   return "ally";
 }
-function buildPeopleNetwork(graph, limit = 85) {
+function buildPeopleNetwork(graph, limit = 72) {
   const degree = new Map(), names = new Map();
   for (const e of graph.edges || []) {
     degree.set(e.person1Id, (degree.get(e.person1Id) || 0) + 1);
@@ -1511,59 +1512,76 @@ function buildPeopleNetwork(graph, limit = 85) {
   const ids = [...degree.keys()].sort((a, b) => degree.get(b) - degree.get(a)).slice(0, limit);
   const keep = new Set(ids);
   const edges = (graph.edges || []).filter((e) => keep.has(e.person1Id) && keep.has(e.person2Id)).map((e) => ({ a: e.person1Id, b: e.person2Id, kind: netKind(e) }));
-  const W = 1000, H = 640;
+  const W = 1000, H = 580;
   const nodes = ids.map((id, i) => {
-    const t = i * 2.39996, r = 18 * Math.sqrt(i + 1);
+    const t = i * 2.39996, r = 24 * Math.sqrt(i + 1);
     return { id, name: names.get(id) || "", deg: degree.get(id), x: W / 2 + r * Math.cos(t), y: H / 2 + r * Math.sin(t), vx: 0, vy: 0 };
   });
   const at = new Map(nodes.map((n) => [n.id, n]));
   const links = edges.map((e) => [at.get(e.a), at.get(e.b)]);
-  for (let step = 0; step < 340; step++) {
-    const cool = 1 - step / 340;
+  for (let step = 0; step < 360; step++) {
+    const cool = 1 - step / 360;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
         const p = nodes[i], q = nodes[j];
         let dx = p.x - q.x, dy = p.y - q.y;
-        const d2 = dx * dx + dy * dy + 0.01, f = 2400 / d2, d = Math.sqrt(d2);
+        const d2 = dx * dx + dy * dy + 0.01, f = 4200 / d2, d = Math.sqrt(d2);
         dx /= d; dy /= d; p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
       }
     }
     for (const [p, q] of links) {
-      const dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 68) * 0.02;
+      const dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 92) * 0.022;
       p.vx += (dx / d) * f; p.vy += (dy / d) * f; q.vx -= (dx / d) * f; q.vy -= (dy / d) * f;
     }
     for (const n of nodes) {
-      n.vx += (W / 2 - n.x) * 0.004; n.vy += (H / 2 - n.y) * 0.006;
-      n.x += Math.max(-12, Math.min(12, n.vx)) * cool; n.y += Math.max(-12, Math.min(12, n.vy)) * cool;
+      n.vx += (W / 2 - n.x) * 0.0035; n.vy += (H / 2 - n.y) * 0.0055;
+      n.x += Math.max(-14, Math.min(14, n.vx)) * cool; n.y += Math.max(-14, Math.min(14, n.vy)) * cool;
       n.vx *= 0.5; n.vy *= 0.5;
     }
   }
   const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const s = Math.min((W - 120) / (x1 - x0 || 1), (H - 60) / (y1 - y0 || 1));
-  for (const n of nodes) { n.x = 60 + (n.x - x0) * s; n.y = 30 + (n.y - y0) * s; }
+  const padX = 72, padY = 44;
+  const sx = (W - padX * 2) / (x1 - x0 || 1);
+  const sy = (H - padY * 2) / (y1 - y0 || 1);
+  for (const n of nodes) {
+    n.x = padX + (n.x - x0) * sx;
+    n.y = padY + (n.y - y0) * sy;
+  }
   const most = Math.max(1, ...nodes.map((n) => n.deg));
   const color = new Map(NET_KINDS.map((k) => [k.key, k.color]));
   return `<svg class="net-svg" viewBox="0 0 ${W} ${H}">
-    <g class="net-edges">${edges.map((e) => { const p = at.get(e.a), q = at.get(e.b); return `<line class="k-${e.kind}" data-a="${e.a}" data-b="${e.b}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="${color.get(e.kind)}"/>`; }).join("")}</g>
-    <g class="net-nodes">${nodes.map((n) => { const r = (4 + Math.sqrt(n.deg / most) * 10).toFixed(1); return `<g class="pin" data-person="${n.id}" data-id="${n.id}" data-w="${n.deg}"><title>${esc(n.name)} · ${fa(n.deg)} پیوند</title><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}"/><text x="${n.x.toFixed(1)}" y="${(n.y + Number(r) + 3).toFixed(1)}">${esc(n.name)}</text></g>`; }).join("")}</g></svg>`;
+    <g class="net-edges">${edges.map((e) => { const p = at.get(e.a), q = at.get(e.b); return `<line class="k-${e.kind}" data-kind="${e.kind}" data-a="${e.a}" data-b="${e.b}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="${color.get(e.kind)}"/>`; }).join("")}</g>
+    <g class="net-nodes">${nodes.map((n) => { const r = (4.5 + Math.sqrt(n.deg / most) * 10).toFixed(1); return `<g class="pin" data-person="${n.id}" data-id="${n.id}" data-name="${esc(normFa(n.name))}" data-w="${n.deg}" tabindex="0" role="button" aria-label="${esc(n.name)} (${fa(n.deg)} پیوند)"><title>${esc(n.name)} · ${fa(n.deg)} پیوند</title><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}"/><text x="${n.x.toFixed(1)}" y="${(n.y + Number(r) + 4).toFixed(1)}">${esc(n.name)}</text></g>`; }).join("")}</g></svg>`;
 }
 
 function buildMiniFamilySvg(tree, focusId) {
   const persons = new Map((tree.persons || []).map((p) => [p.id, p]));
-  const kids = new Map(), parents = new Map();
+  if (!persons.size) return "";
+  const kids = new Map(), parents = new Map(), spouses = new Map();
   for (const e of tree.relations || []) {
     if (e.relationType === 0) {
       if (!kids.has(e.person1Id)) kids.set(e.person1Id, []);
       if (!kids.get(e.person1Id).includes(e.person2Id)) kids.get(e.person1Id).push(e.person2Id);
       if (!parents.has(e.person2Id)) parents.set(e.person2Id, e.person1Id);
+    } else if (e.relationType === 2) {
+      for (const [a, b] of [[e.person1Id, e.person2Id], [e.person2Id, e.person1Id]]) {
+        if (!spouses.has(a)) spouses.set(a, []);
+        if (!spouses.get(a).includes(b)) spouses.get(a).push(b);
+      }
     }
   }
-  const roots = [...[...persons.keys()].filter((id) => !parents.has(id) && kids.has(id)), tree.rootId].filter(Boolean);
+  // فقط شاخهٔ متصل به همین شخصیت (بالا رفتن تا نیای اصلی همین خاندان، نه ۱۷۵ نفر پراکنده!)
+  let topAncestor = persons.has(focusId) ? focusId : tree.rootId;
+  const visitedUp = new Set();
+  while (parents.has(topAncestor) && !visitedUp.has(parents.get(topAncestor))) {
+    visitedUp.add(topAncestor);
+    topAncestor = parents.get(topAncestor);
+  }
   const seen = new Set(), nodes = [], edges = [];
   let slot = 0, depthMax = 0;
   const place = (id, depth) => {
-    if (seen.has(id) || !persons.has(id) || depth > 16) return null;
+    if (seen.has(id) || !persons.has(id) || depth > 14 || nodes.length > 65) return null;
     seen.add(id);
     const node = { id, depth, person: persons.get(id) };
     depthMax = Math.max(depthMax, depth);
@@ -1573,15 +1591,31 @@ function buildMiniFamilySvg(tree, focusId) {
     nodes.push(node);
     return node;
   };
-  for (const r of roots) if (place(r, 0)) slot += 0.5;
-  if (!nodes.length) return "";
-  const GEN = 148, ROW = 30, W = (depthMax + 1) * GEN + 60, H = Math.max(1, slot) * ROW + 40;
-  const nx = (n) => W - 74 - n.depth * GEN;
-  const ny = (n) => 24 + n.slot * ROW;
-  return `<p class="muted small" style="margin:0 0 6px;">جهت نسل‌ها: پیشینیان ⟵ پسینیان</p><div class="fmap"><svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 560)}px">
-    ${edges.map(([a, b]) => `<line x1="${nx(a) - 48}" y1="${ny(a)}" x2="${nx(b) + 48}" y2="${ny(b)}"/>`).join("")}
-    ${nodes.map((n) => `<g class="${n.id === focusId ? "me" : ""}" data-person="${n.id}" style="cursor:pointer;"><title>${esc(n.person.name)}</title><rect x="${nx(n) - 50}" y="${ny(n) - 12}" width="100" height="24"/><text x="${nx(n)}" y="${ny(n)}">${esc(truncateWords(n.person.name, 14))}</text></g>`).join("")}
-  </svg></div>`;
+  place(topAncestor, 0);
+  if (nodes.length < 2) return "";
+  const GEN = 158, ROW = 38, CW = 116, CH = 28;
+  const W = (depthMax + 1) * GEN + 60;
+  const H = Math.max(1, slot) * ROW + 40;
+  const nx = (n) => W - 80 - n.depth * GEN;
+  const ny = (n) => 26 + n.slot * ROW;
+  return `<p class="muted small" style="margin:0 0 6px;">شجره‌نامهٔ همین خاندان (${fa(nodes.length)} نفر) · جهت نسل‌ها: پیشینیان ⟵ پسینیان</p>
+    <div class="fmap" id="fmap-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      ${edges.map(([a, b]) => {
+        const ax = nx(a) - CW / 2, bx = nx(b) + CW / 2, mid = (ax + bx) / 2;
+        return `<path d="M${ax},${ny(a)} C${mid},${ny(a)} ${mid},${ny(b)} ${bx},${ny(b)}"/>`;
+      }).join("")}
+      ${nodes.map((n) => {
+        const sp = (spouses.get(n.id) || []).map((sid) => persons.get(sid)?.name).filter(Boolean);
+        return `<g class="${n.id === focusId ? "me" : ""}" data-person="${n.id}" style="cursor:pointer;"><title>${esc(n.person.name)}${sp.length ? ` · همسر: ${esc(sp.join("، "))}` : ""}</title><rect x="${nx(n) - CW / 2}" y="${ny(n) - CH / 2}" width="${CW}" height="${CH}"/><text x="${nx(n)}" y="${ny(n)}">${esc(truncateWords(n.person.name, 15))}</text></g>`;
+      }).join("")}
+    </svg></div>`;
+}
+
+function relLabel(rel) {
+  if (rel.relationType === 0) return rel.subjectIsPerson1 ? "فرزند" : "والد";
+  if (rel.relationType === 1) return "برادر/خواهر";
+  if (rel.relationType === 2) return "همسر";
+  return rel.note || "خویشاوند";
 }
 
 async function mountPeopleTool(container, params, isStale) {
@@ -1600,15 +1634,17 @@ async function mountPeopleTool(container, params, isStale) {
     <div class="tool-head">
       <div>
         <h2>مردمان شعر و تبارنامهٔ شاهنامه</h2>
-        <p class="tool-sub">${fa(people.length)} شخصیت برچسب‌خورده (۸۵ شخصیت پرپیوند روی شبکه)؛ روی هر نام بزنید تا شجره‌نامه و شعرها همین‌جا باز شوند.</p>
+        <p class="tool-sub">${fa(people.length)} شخصیت برچسب‌خورده (۷۲ شخصیت پرپیوند روی شبکه)؛ روی هر گره یا نام بزنید تا شجره‌نامه، پیوندها و شعرهایش همین‌جا باز شوند.</p>
       </div>
     </div>
     <div id="person-dossier" hidden></div>
-    ${roots.length ? `<div class="chips"><span class="muted small">خاندان‌ها:</span>${roots.map((p) => `<button type="button" class="chip" data-person="${p.id}">${esc(p.familyTreeCaption || p.name)}</button>`).join("")}</div>` : ""}
+    ${roots.length ? `<div class="chips" id="dynasty-chips"><span class="muted small">خاندان‌ها:</span>${roots.map((p) => `<button type="button" class="chip" data-dynasty="${p.id}" data-person="${p.id}">${esc(p.familyTreeCaption || p.name)}</button>`).join("")}</div>` : ""}
     <div class="chips net-kinds" id="net-kinds">${NET_KINDS.map((k) => `<button type="button" class="chip" data-kind="${k.key}" data-active="1" style="--c:${k.color};border-color:${k.color};"><i class="dot"></i>${k.name}</button>`).join("")}</div>
     <div class="net-map">${buildPeopleNetwork(graph)}</div>
     <div class="inline-search" style="margin-top:14px;"><input id="people-q" placeholder="جستجوی شخصیت (مثلاً رستم، سهراب، کیخسرو…)" autocomplete="off" /></div>
+    <p class="muted small" id="people-count" style="margin:0 0 8px;"></p>
     <div class="grid" id="people-grid"></div>
+    <p style="text-align:center;margin-top:10px;" id="people-more-wrap"></p>
   </div>`;
 
   const wrap = container.querySelector("#people-wrap");
@@ -1617,41 +1653,71 @@ async function mountPeopleTool(container, params, isStale) {
   const netView = atlasStage(netMap);
   netMap.parentElement.classList.add("net-stage");
   const dossier = wrap.querySelector("#person-dossier");
+  const lines = [...netSvg.querySelectorAll(".net-edges line")];
+  const pins = [...netSvg.querySelectorAll(".net-nodes .pin")];
 
   const openPerson = async (id) => {
     const pid = Number(id);
     const person = byId.get(pid);
     if (!person) return;
     syncHash(`#/person/${pid}`);
+    wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.toggle("on", Number(c.dataset.dynasty) === pid));
     dossier.hidden = false;
-    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت تبارنامه و بیت‌های ${esc(person.name)}…</span></div></div>`;
-    dossier.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    const [tree, rels, poems] = await Promise.all([
+    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت تبارنامه و پیوندهای ${esc(person.name)}…</span></div></div>`;
+    dossier.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const [tree, relData, poems] = await Promise.all([
       rootApi(`/people/${pid}/familytree`).catch(() => null),
-      rootApi(`/people/${pid}/relations?evidenceLimit=1`).catch(() => []),
+      rootApi(`/people/${pid}/relations?evidenceLimit=1`).catch(() => null),
       rootApi(`/people/${pid}/poems`).catch(() => []),
     ]);
     if (isStale()) return;
-    const relList = Array.isArray(rels) ? rels : [];
+
+    const kinList = Array.isArray(relData?.relations) ? relData.relations : [];
+    const affList = Array.isArray(relData?.affiliations) ? relData.affiliations : [];
     const poemList = Array.isArray(poems) ? poems : [];
+    const witness = [...kinList, ...affList].find((x) => x.evidence?.[0]?.coupletText)?.evidence?.[0] || null;
+    const desc = relData?.person?.description || person.description || "";
+
     dossier.innerHTML = `
       <div class="inline-dossier">
         <div class="inline-dossier-head">
           <div>
             <h3>${esc(person.name)}</h3>
-            <p class="muted small" style="margin:2px 0 0;">${esc(person.description || "")}</p>
+            ${desc ? `<p class="muted small" style="margin:2px 0 0;">${esc(desc)}</p>` : ""}
           </div>
           <button type="button" class="chip" id="close-person-dossier">بستن ×</button>
         </div>
-        ${tree?.persons?.length ? `<p class="kicker">شجره‌نامهٔ خاندان</p>${buildMiniFamilySvg(tree, pid)}` : ""}
-        ${relList.length ? `<p class="kicker" style="margin-top:10px;">پیوندها (${fa(relList.length)})</p><div class="chips">${relList.slice(0, 18).map((r) => {
-          const otherId = r.person1Id === pid ? r.person2Id : r.person1Id;
-          const otherName = r.person1Id === pid ? r.person2Name : r.person1Name;
-          return `<button type="button" class="chip" data-person="${otherId}">${esc(otherName || "؟")}${r.relationCaption ? ` · ${esc(r.relationCaption)}` : ""}</button>`;
+        ${witness ? `<div class="witness-line"><a href="#/poem/${witness.poemId}">${esc(witness.coupletText)}</a></div>` : ""}
+        ${tree?.persons?.length ? buildMiniFamilySvg(tree, pid) : ""}
+        ${kinList.length ? `<p class="kicker" style="margin-top:12px;">خویشاوندان (${fa(kinList.length)})</p><div class="chips">${kinList.slice(0, 18).map((r) => `<button type="button" class="chip" data-person="${r.otherPersonId}">${esc(r.otherPersonName || "؟")} <small class="muted">(${relLabel(r)})</small></button>`).join("")}</div>` : ""}
+        ${affList.length ? `<p class="kicker" style="margin-top:10px;">پیوندهای داستانی و نبردها (${fa(affList.length)})</p><div class="chips">${affList.slice(0, 18).map((a) => `<button type="button" class="chip" data-person="${a.otherPersonId}">${esc(a.otherPersonName || "؟")}${a.note ? ` <small class="muted">(${esc(truncateWords(a.note, 26))})</small>` : ""}</button>`).join("")}</div>` : ""}
+        ${poemList.length ? `<p class="kicker" style="margin-top:12px;">شعرهای مرتبط (${fa(poemList.length)})</p><div class="grid">${poemList.slice(0, 9).map((pm) => {
+          const pObj = pm.poem || pm;
+          const pTitle = pObj.title || pObj.fullTitle || "بخش مرتبط در شاهنامه";
+          const pPath = pObj.fullTitle ? String(pObj.fullTitle).split("»").slice(0, 2).join(" › ") : "";
+          return `<a class="hit" href="#/poem/${pm.poemId || pObj.id}">${pPath ? `<div class="kicker">${esc(pPath)}</div>` : ""}<strong>${esc(truncateWords(pTitle, 85))}</strong></a>`;
         }).join("")}</div>` : ""}
-        ${poemList.length ? `<p class="kicker" style="margin-top:10px;">شعرهای مرتبط (${fa(poemList.length)})</p><div class="chips">${poemList.slice(0, 12).map((pm) => `<a class="chip" href="#/poem/${pm.poemId || pm.id}">${esc(pm.title || pm.poemFullTitle || "خواندن شعر")}</a>`).join("")}</div>` : ""}
       </div>`;
-    dossier.querySelector("#close-person-dossier").onclick = () => { dossier.hidden = true; syncHash("#/people"); };
+
+    dossier.querySelector("#close-person-dossier").onclick = () => {
+      dossier.hidden = true;
+      wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.remove("on"));
+      syncHash("#/people");
+    };
+    // اسکرول خودکار شجره‌نامه به گرهٔ همین شخصیت
+    const meNode = dossier.querySelector(".fmap .me");
+    if (meNode) setTimeout(() => meNode.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
+  };
+
+  // به‌روزرسانی گره‌های بی‌پیوند هنگام خاموش کردن فیلترها
+  const syncOrphans = () => {
+    const activeKinds = new Set([...wrap.querySelectorAll("#net-kinds [data-active='1']")].map((c) => c.dataset.kind));
+    const connected = new Set();
+    for (const l of lines) {
+      if (activeKinds.has(l.dataset.kind)) { connected.add(l.dataset.a); connected.add(l.dataset.b); }
+    }
+    pins.forEach((p) => p.classList.toggle("orphan", !connected.has(p.dataset.id)));
   };
 
   wrap.querySelector("#net-kinds").onclick = (e) => {
@@ -1659,33 +1725,54 @@ async function mountPeopleTool(container, params, isStale) {
     if (!chip) return;
     const off = chip.dataset.active === "1";
     chip.dataset.active = off ? "0" : "1";
-    chip.style.opacity = off ? "0.4" : "1";
-    chip.style.textDecoration = off ? "line-through" : "none";
     netSvg.classList.toggle(`hide-${chip.dataset.kind}`, off);
+    syncOrphans();
   };
-  const lines = [...netSvg.querySelectorAll(".net-edges line")];
+
   netSvg.addEventListener("pointerover", (e) => {
     const pin = e.target.closest(".pin");
     if (!pin) return;
     const id = pin.dataset.id, near = new Set([id]);
     for (const l of lines) { const hot = l.dataset.a === id || l.dataset.b === id; l.classList.toggle("hot", hot); if (hot) near.add(l.dataset.a).add(l.dataset.b); }
     netSvg.classList.add("focus");
-    netSvg.querySelectorAll(".pin").forEach((n) => n.classList.toggle("near", near.has(n.dataset.id)));
+    pins.forEach((n) => n.classList.toggle("near", near.has(n.dataset.id)));
   });
   netSvg.addEventListener("pointerleave", () => netSvg.classList.remove("focus"));
+  netSvg.addEventListener("click", (e) => {
+    const pin = e.target.closest(".pin[data-person]");
+    if (pin) { e.stopPropagation(); openPerson(pin.dataset.person); }
+  });
   wrap.onclick = (e) => {
     const pBtn = e.target.closest("[data-person]");
     if (pBtn) { e.preventDefault(); openPerson(pBtn.dataset.person); }
   };
 
   const qInput = wrap.querySelector("#people-q");
+  const countEl = wrap.querySelector("#people-count");
   const grid = wrap.querySelector("#people-grid");
+  const moreEl = wrap.querySelector("#people-more-wrap");
+  let showAll = false;
+
   const drawGrid = () => {
     const q = normFa(qInput.value);
-    const shown = sorted.filter((p) => !q || normFa(`${p.name} ${p.description || ""}`).includes(q)).slice(0, 24);
-    grid.innerHTML = shown.map((p) => `<article class="card" data-person="${p.id}" style="cursor:pointer;"><strong>${esc(p.name)}</strong>${degree.get(p.id) ? `<div class="kicker">${fa(degree.get(p.id))} پیوند</div>` : ""}<p>${esc(truncateWords(p.description || "", 95))}</p></article>`).join("") || `<p class="muted">شخصیتی پیدا نشد.</p>`;
+    const matched = sorted.filter((p) => !q || normFa(`${p.name} ${p.description || ""}`).includes(q));
+    const slice = showAll ? matched.slice(0, 120) : matched.slice(0, 24);
+    countEl.textContent = q
+      ? `${fa(matched.length)} شخصیت پیدا شد (نمایش ${fa(slice.length)} مورد)`
+      : `نمایش ${fa(slice.length)} از ${fa(sorted.length)} شخصیت (مرتب‌شده بر پایهٔ شمار پیوندها)`;
+    grid.innerHTML = slice.map((p) => `<article class="card" data-person="${p.id}" style="cursor:pointer;"><strong>${esc(p.name)}</strong><div class="kicker">${fa(degree.get(p.id) || 0)} پیوند</div>${p.description ? `<p>${esc(truncateWords(p.description, 95))}</p>` : ""}</article>`).join("") || `<p class="muted">شخصیتی با این نام پیدا نشد.</p>`;
+    moreEl.innerHTML = !showAll && matched.length > 24 ? `<button type="button" class="btn" id="people-show-more">نمایش شخصیت‌های بیشتر (${fa(matched.length)} مورد)</button>` : "";
+    wrap.querySelector("#people-show-more")?.addEventListener("click", () => { showAll = true; drawGrid(); });
+
+    // هم‌زمان روشن کردن نتایج جستجو روی گراف شبکه
+    if (q.length >= 2) {
+      netSvg.classList.add("focus");
+      pins.forEach((n) => n.classList.toggle("near", (n.dataset.name || "").includes(q)));
+    } else {
+      netSvg.classList.remove("focus");
+    }
   };
-  qInput.oninput = drawGrid;
+  qInput.oninput = () => { showAll = false; drawGrid(); };
   drawGrid();
   netView.refresh();
   if (params.person) openPerson(params.person);
