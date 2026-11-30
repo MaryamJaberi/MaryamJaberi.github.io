@@ -1618,108 +1618,210 @@ function relLabel(rel) {
   return rel.note || "خویشاوند";
 }
 
+/* ── منزل‌های حماسی شاهنامه به ترتیب داستان روی نقشهٔ ایران ── */
+const SHAHNAMEH_ROAD = [
+  {
+    place: "البرز و دماوند",
+    title: "سپیده‌دم پیشدادیان و قیام کاوه",
+    lon: 52.1,
+    lat: 35.95,
+    story: "داستان شاهنامه از کوهستان البرز و نخستین شاهان جهان (کیومرث، هوشنگ، طهمورث و جمشید) آغاز می‌شود؛ سپس درفش کاوه برمی‌خیزد، ضحاک در دماوند به بند کشیده می‌شود و فریدون جهان را میان سلم و تور و ایرج بخش می‌کند.",
+    names: ["کیومرث", "هوشنگ", "طهمورث", "جمشید", "ضحاک", "کاوه", "فریدون", "ایرج", "سلم", "تور", "منوچهر"],
+  },
+  {
+    place: "زابلستان و سیستان",
+    title: "آشیانهٔ سیمرغ و خاندان رستم",
+    lon: 61.5,
+    lat: 31.0,
+    story: "در سیستان و زابلستان، سام پهلوان فرزندش زال را به البرز می‌سپارد تا سیمرغ او را بپرورد؛ زال دل به رودابهٔ کابلی می‌بندد و از پیوندشان رستم دستان، پهلوان نامدار ایران‌زمین، چشم به جهان می‌گشاید.",
+    names: ["سام", "زال", "رودابه", "مهراب", "رستم", "رخش", "فرامرز", "نریمان"],
+  },
+  {
+    place: "مازندران",
+    title: "هفت‌خوان رستم و رهایی کیکاووس",
+    lon: 53.05,
+    lat: 36.56,
+    story: "کیکاووس شاه کیانی به سودای گشودن مازندران در بند دیو سپید گرفتار می‌شود؛ رستم تک‌وتنها از هفت‌خوان پرخطر می‌گذرد، دیو سپید را از پای درمی‌آورد و بینایی و تاج شاه را بازمی‌گرداند.",
+    names: ["کیکاووس", "کیقباد", "رستم", "گودرز", "گیو", "طوس", "فریبرز"],
+  },
+  {
+    place: "سمنگان و مرز توران",
+    title: "تراژدی رستم و سهراب",
+    lon: 68.0,
+    lat: 36.26,
+    story: "در سمنگان تهمینه مهرهٔ بازوبند رستم را برای فرزندش سهراب نگاه می‌دارد؛ سال‌ها بعد سهراب در پی یافتن پدر به مرز ایران می‌آید، با گردآفرید روبه‌رو می‌شود و در نبردی جان‌سوز به دست پدر ناشناس کشته می‌شود.",
+    names: ["سهراب", "تهمینه", "گردآفرید", "هجیر", "هومان", "رستم", "گژدهم"],
+  },
+  {
+    place: "توران و سمرقند",
+    title: "خون سیاوش و کین‌خواهی کیخسرو",
+    lon: 66.95,
+    lat: 39.65,
+    story: "سیاوش پس از گذر از آتش، به توران پناه می‌برد و سیاوش‌گرد را می‌سازد اما به دسیسهٔ گرسیوز و فرمان افراسیاب کشته می‌شود؛ سال‌ها بعد کیخسرو با یاری رستم، گیو و گودرز کین پدر را می‌ستاند.",
+    names: ["سیاوش", "فرنگیس", "افراسیاب", "پیران", "کیخسرو", "بیژن", "منیژه", "گرسیوز", "فرود"],
+  },
+  {
+    place: "بلخ و سیستان",
+    title: "گشتاسپ و رزم رستم و اسفندیار",
+    lon: 66.89,
+    lat: 36.75,
+    story: "در بلخ، گشتاسپ بر تخت می‌نشیند و آیین زرتشت آشکار می‌شود؛ نبردهای ارجاسب درمی‌گیرد و سرانجام اسفندیار رویین‌تن برای آوردن رستم با دست بسته راهی سیستان می‌شود تا بزرگ‌ترین دوئل شاهنامه رقم بخورد.",
+    names: ["لهراسپ", "گشتاسپ", "زریر", "اسفندیار", "پشوتن", "بهمن", "ارجسب", "کتایون"],
+  },
+  {
+    place: "اصطخر و پارس",
+    title: "دارا، اسکندر و برآمدن ساسانیان",
+    lon: 52.91,
+    lat: 29.98,
+    story: "با نبرد دارا و اسکندر، بخش اسطوره‌ای به تاریخ پیوند می‌خورد؛ پس از روزگار اشکانیان و اردوان، اردشیر بابکان در پارس دولت ساسانی را بنیاد می‌نهد و شاپور و بهرام گور نام‌آور می‌شوند.",
+    names: ["دارا", "اسکندر", "اردوان", "اردشیر", "شاپور", "بهرام گور"],
+  },
+  {
+    place: "تیسفون و مدائن",
+    title: "داد انوشیروان و داستان خسرو و شیرین",
+    lon: 44.58,
+    lat: 33.09,
+    story: "در تیسفون، انوشیروان دادگر با خرد بزرگمهر فرمان می‌راند؛ سپس شکوه و عشق پرشور خسرو پرویز و شیرین رقم می‌خورد و شاهنامه با سرگذشت یزدگرد سوم به پایان می‌رسد.",
+    names: ["انوشیروان", "هرمزد", "خسرو پرویز", "شیرین", "مریم", "بندوی", "یزدگرد"],
+  },
+];
+
 async function mountPeopleTool(container, params, isStale) {
   const [people, roots, graph] = await Promise.all([rootApi("/people"), rootApi("/people/familytrees"), rootApi("/people/graph")]);
   if (isStale()) return;
 
   const byId = new Map(people.map((p) => [p.id, p]));
+  const byNormName = new Map();
+  for (const p of people) {
+    const k = normFa(p.name);
+    if (!byNormName.has(k)) byNormName.set(k, p);
+  }
+  const findByName = (nm) => {
+    const k = normFa(nm);
+    return byNormName.get(k) || people.find((p) => normFa(p.name).startsWith(k)) || null;
+  };
+
   const degree = new Map();
   for (const e of graph.edges || []) {
     degree.set(e.person1Id, (degree.get(e.person1Id) || 0) + 1);
     degree.set(e.person2Id, (degree.get(e.person2Id) || 0) + 1);
   }
   const sorted = [...people].sort((a, b) => (degree.get(b.id) || 0) - (degree.get(a.id) || 0));
-  // پیش‌فرض شفاف و آشنا: رستم (id=60) یا پرپیوندترین شخصیت
-  const defaultPid = Number(params.person || (byId.has(60) ? 60 : sorted[0]?.id || 0));
-  let subView = "dossier"; // پیش‌فرض: نمای شفاف شجره‌نامه و پیوندها (به‌جای گراف شلوغ)
+
+  const roadPts = SHAHNAMEH_ROAD.map((st) => {
+    const pt = project(st.lon, st.lat);
+    return { ...st, x: pt.x * 10, y: pt.y * 8.6 };
+  });
 
   container.innerHTML = `<div id="people-wrap">
     <div class="tool-head">
       <div>
-        <h2>مردمان شعر و تبارنامهٔ شاهنامه</h2>
-        <p class="tool-sub">${fa(people.length)} شخصیت از شاهنامه و منظومه‌های فارسی؛ هر شخصیت را انتخاب کنید تا شجره‌نامه، خویشاوندان، نبردها و بخش‌های شعرش را ببینید.</p>
+        <h2>راهِ حماسی شاهنامه روی نقشه</h2>
+        <p class="tool-sub">قصهٔ شاهنامه را منزل‌به‌منزل روی نقشهٔ ایران دنبال کنید؛ از البرز و زابل تا توران و تیسفون. روی هر شخصیت بزنید تا شجره‌نامه و شعرهایش باز شود.</p>
       </div>
-      <div class="seg-switch" role="tablist" aria-label="نمای مردمان شعر">
-        <button type="button" class="seg-btn active" data-pview="dossier">شجره‌نامه و پیوندها</button>
-        <button type="button" class="seg-btn" data-pview="network">شبکهٔ کل پیوندها</button>
+      <div class="inline-search" id="people-search-wrap" style="margin:0;min-width:min(100%, 300px);">
+        <input id="people-q" placeholder="جستجوی هر شخصیت (رستم، سهراب، شیرین…)" autocomplete="off" />
+        <div class="suggest-drop" id="people-suggest" hidden></div>
       </div>
     </div>
 
-    <div class="inline-search" id="people-search-wrap">
-      <input id="people-q" placeholder="جستجوی شخصیت (مثلاً رستم، سهراب، فریدون، سیاوش، شیرین…)" autocomplete="off" />
-      <div class="suggest-drop" id="people-suggest" hidden></div>
+    <div class="epic-steps-bar" id="epic-steps">
+      ${roadPts.map((st, i) => `<button type="button" class="epic-step-btn ${i === 0 ? "active" : ""}" data-step="${i}"><b>${fa(i + 1)}</b><span>${esc(st.place)}</span></button>`).join("")}
     </div>
 
-    ${roots.length ? `<div class="chips" id="dynasty-chips"><span class="muted small">خاندان‌های شاخص:</span>${roots.map((p) => `<button type="button" class="chip" data-dynasty="${p.id}" data-person="${p.id}">${esc(p.familyTreeCaption || p.name)}</button>`).join("")}</div>` : ""}
+    <div class="epic-grid">
+      <div class="epic-map-wrap">
+        <svg class="epic-svg" viewBox="0 0 1000 860" role="img" aria-label="مسیر داستانی شاهنامه روی نقشهٔ ایران">
+          <polyline class="epic-road-all" points="${roadPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}"/>
+          <polyline class="epic-road-done" id="epic-road-done" points=""/>
+          <g id="epic-nodes">
+            ${roadPts.map((p, i) => `
+              <g class="epic-node ${i === 0 ? "now" : ""}" data-step="${i}" tabindex="0" role="button" aria-label="منزل ${fa(i + 1)}: ${esc(p.place)}">
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === 0 ? 17 : 13}"/>
+                <text class="num" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}">${fa(i + 1)}</text>
+                <text class="lbl" x="${p.x.toFixed(1)}" y="${(p.y - 22).toFixed(1)}">${esc(p.place)}</text>
+              </g>`).join("")}
+          </g>
+        </svg>
+      </div>
 
-    <div id="people-dossier-view">
-      <div id="person-dossier"></div>
+      <div class="epic-story-card" id="epic-story-card">
+        <div class="kicker" id="epic-kicker"></div>
+        <h3 id="epic-title"></h3>
+        <p id="epic-desc"></p>
+        <div>
+          <p class="kicker" style="margin:6px 0 4px;">مردمان این منزل (بزنید تا شجره‌نامه و شعرهایشان باز شود):</p>
+          <div class="chips" id="epic-people"></div>
+        </div>
+        <div class="jctl" style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);">
+          <button type="button" class="btn" id="epic-prev">منزل پیشین</button>
+          <button type="button" class="btn primary" id="epic-play">▶ پخش قصه</button>
+          <button type="button" class="btn" id="epic-next">منزل پسین</button>
+        </div>
+      </div>
     </div>
 
-    <div id="people-network-view" hidden>
-      <div class="chips net-kinds" id="net-kinds">${NET_KINDS.map((k) => `<button type="button" class="chip" data-kind="${k.key}" data-active="1" style="--c:${k.color};border-color:${k.color};"><i class="dot"></i>${k.name}</button>`).join("")}</div>
-      <div class="net-map">${buildPeopleNetwork(graph)}</div>
-      <p class="muted small" style="margin:6px 0 0;">۷۲ شخصیت پرپیوند؛ روی هر دایره بزنید تا شجره‌نامه و پیوندهایش باز شود.</p>
-    </div>
+    <div id="person-dossier" style="margin-top:16px;" hidden></div>
   </div>`;
 
   const wrap = container.querySelector("#people-wrap");
-  const dossierView = wrap.querySelector("#people-dossier-view");
-  const networkView = wrap.querySelector("#people-network-view");
   const dossier = wrap.querySelector("#person-dossier");
   const qInput = wrap.querySelector("#people-q");
   const drop = wrap.querySelector("#people-suggest");
+  const doneLine = wrap.querySelector("#epic-road-done");
+  const nodeEls = [...wrap.querySelectorAll("#epic-nodes .epic-node")];
+  const stepBtns = [...wrap.querySelectorAll("#epic-steps .epic-step-btn")];
+  const playBtn = wrap.querySelector("#epic-play");
 
-  let netReady = false, netSvg = null, lines = [], pins = [], netViewObj = null;
-  const initNetwork = () => {
-    if (netReady) return;
-    netReady = true;
-    const netMap = wrap.querySelector(".net-map");
-    netSvg = netMap.querySelector("svg");
-    netViewObj = atlasStage(netMap);
-    netMap.parentElement.classList.add("net-stage");
-    lines = [...netSvg.querySelectorAll(".net-edges line")];
-    pins = [...netSvg.querySelectorAll(".net-nodes .pin")];
+  let stepIdx = 0;
+  const haltStory = () => { stopTimers(); playBtn.textContent = "▶ پخش قصه"; };
 
-    const syncOrphans = () => {
-      const activeKinds = new Set([...wrap.querySelectorAll("#net-kinds [data-active='1']")].map((c) => c.dataset.kind));
-      const connected = new Set();
-      for (const l of lines) if (activeKinds.has(l.dataset.kind)) { connected.add(l.dataset.a); connected.add(l.dataset.b); }
-      pins.forEach((p) => p.classList.toggle("orphan", !connected.has(p.dataset.id)));
-    };
-    wrap.querySelector("#net-kinds").onclick = (e) => {
-      const chip = e.target.closest("[data-kind]");
-      if (!chip) return;
-      const off = chip.dataset.active === "1";
-      chip.dataset.active = off ? "0" : "1";
-      netSvg.classList.toggle(`hide-${chip.dataset.kind}`, off);
-      syncOrphans();
-    };
-    netSvg.addEventListener("click", (e) => {
-      const pin = e.target.closest(".pin[data-person]");
-      if (pin) { e.stopPropagation(); switchSubView("dossier"); openPerson(pin.dataset.person); }
+  const showStep = (idx) => {
+    stepIdx = Math.max(0, Math.min(roadPts.length - 1, idx));
+    const st = roadPts[stepIdx];
+    doneLine.setAttribute("points", roadPts.slice(0, stepIdx + 1).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "));
+    nodeEls.forEach((el, k) => {
+      el.classList.toggle("past", k < stepIdx);
+      el.classList.toggle("now", k === stepIdx);
+      el.querySelector("circle").setAttribute("r", k === stepIdx ? "17" : "13");
     });
+    stepBtns.forEach((b, k) => b.classList.toggle("active", k === stepIdx));
+    wrap.querySelector("#epic-kicker").textContent = `منزل ${fa(stepIdx + 1)} از ${fa(roadPts.length)} · ${st.place}`;
+    wrap.querySelector("#epic-title").textContent = st.title;
+    wrap.querySelector("#epic-desc").textContent = st.story;
+    const matched = st.names.map(findByName).filter(Boolean);
+    wrap.querySelector("#epic-people").innerHTML = matched
+      .map((p) => `<button type="button" class="chip" data-person="${p.id}">${esc(p.name)}</button>`)
+      .join("");
   };
 
-  const switchSubView = (v) => {
-    subView = v;
-    wrap.querySelectorAll("[data-pview]").forEach((b) => b.classList.toggle("active", b.dataset.pview === v));
-    dossierView.hidden = v !== "dossier";
-    networkView.hidden = v !== "network";
-    if (v === "network") {
-      initNetwork();
-      setTimeout(() => netViewObj?.refresh(), 40);
-    }
+  playBtn.onclick = () => {
+    if (activeTimer) return haltStory();
+    if (stepIdx >= roadPts.length - 1) showStep(0);
+    playBtn.textContent = "❚❚ ایست";
+    activeTimer = setInterval(() => {
+      if (!document.body.contains(playBtn) || stepIdx >= roadPts.length - 1) return haltStory();
+      showStep(stepIdx + 1);
+    }, 2600);
   };
-  wrap.querySelectorAll("[data-pview]").forEach((b) => { b.onclick = () => switchSubView(b.dataset.pview); });
+  wrap.querySelector("#epic-prev").onclick = () => { haltStory(); showStep(stepIdx - 1); };
+  wrap.querySelector("#epic-next").onclick = () => { haltStory(); showStep(stepIdx + 1); };
+  wrap.querySelector("#epic-steps").onclick = (e) => {
+    const b = e.target.closest("[data-step]");
+    if (b) { haltStory(); showStep(Number(b.dataset.step)); }
+  };
+  wrap.querySelector("#epic-nodes").onclick = (e) => {
+    const g = e.target.closest("[data-step]");
+    if (g) { haltStory(); showStep(Number(g.dataset.step)); }
+  };
 
-  const openPerson = async (id, doScroll = false) => {
+  const openPerson = async (id, doScroll = true) => {
     const pid = Number(id);
     const person = byId.get(pid);
     if (!person) return;
-    if (subView !== "dossier") switchSubView("dossier");
+    haltStory();
     syncHash(`#/person/${pid}`);
-    wrap.querySelectorAll("#dynasty-chips .chip").forEach((c) => c.classList.toggle("on", Number(c.dataset.dynasty) === pid));
+    dossier.hidden = false;
     dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت شجره‌نامه و داستان ${esc(person.name)}…</span></div></div>`;
     if (doScroll) dossier.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -1746,6 +1848,7 @@ async function mountPeopleTool(container, params, isStale) {
             <h3>${esc(person.name)} <small class="muted" style="font-family:var(--font-ui);font-size:0.82rem;font-weight:600;">· ${fa(degree.get(pid) || kinList.length + affList.length)} پیوند در پیکره</small></h3>
             ${desc ? `<p class="muted small" style="margin:2px 0 0;">${esc(desc)}</p>` : ""}
           </div>
+          <button type="button" class="chip" id="close-person-dossier">بستن ×</button>
         </div>
         ${witness ? `<div class="witness-line"><a href="#/poem/${witness.poemId}">«${esc(witness.coupletText)}»</a></div>` : ""}
         ${famHtml}
@@ -1771,11 +1874,11 @@ async function mountPeopleTool(container, params, isStale) {
         }).join("")}</div>` : ""}
       </div>`;
 
+    dossier.querySelector("#close-person-dossier").onclick = () => { dossier.hidden = true; syncHash("#/people"); };
     const meNode = dossier.querySelector(".fmap .me");
     if (meNode) setTimeout(() => meNode.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
   };
 
-  // جستجوی آنی با منوی پیشنهادی
   qInput.addEventListener("input", () => {
     const q = normFa(qInput.value);
     if (q.length < 2) { drop.hidden = true; return; }
@@ -1798,7 +1901,17 @@ async function mountPeopleTool(container, params, isStale) {
     if (pBtn) { e.preventDefault(); openPerson(pBtn.dataset.person, true); }
   };
 
-  if (defaultPid) await openPerson(defaultPid, false);
+  showStep(0);
+  if (params.person) {
+    // اگر شخصیت خاصی در آدرس بود، هم منزل مرتبطش را روی نقشه نشان بده هم دوسیه‌اش را باز کن
+    const pObj = byId.get(Number(params.person));
+    if (pObj) {
+      const pNorm = normFa(pObj.name);
+      const matchStep = roadPts.findIndex((st) => st.names.some((nm) => normFa(nm) === pNorm));
+      if (matchStep >= 0) showStep(matchStep);
+    }
+    await openPerson(params.person, false);
+  }
 }
 
 /* ==========================================================================

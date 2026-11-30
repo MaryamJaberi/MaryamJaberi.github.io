@@ -831,6 +831,67 @@ html[data-theme="dark"] .atlas.realm .pin, html[data-theme="dark"] .atlas.realm 
 .rel-col h4 { margin: 0 0 8px; font-size: 0.88rem; color: var(--navy); display: flex; align-items: center; gap: 6px; }
 .rel-col .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
 
+/* ── راهِ حماسی شاهنامه روی نقشه ── */
+.epic-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+@media (min-width: 880px) { .epic-grid { grid-template-columns: 1.25fr 1fr; } }
+.epic-map-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: url("realm.svg") center / 100% 100% no-repeat #ebe4d5;
+  aspect-ratio: 1000 / 860;
+}
+html[data-theme="dark"] .epic-map-wrap { background-color: #1a2333; }
+.epic-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.epic-road-all { fill: none; stroke: rgba(184, 137, 42, 0.55); stroke-width: 3.2; stroke-dasharray: 7 6; stroke-linecap: round; }
+.epic-road-done { fill: none; stroke: #0a6b60; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.epic-node { cursor: pointer; }
+.epic-node circle { fill: #b8892a; stroke: #fffdf8; stroke-width: 3; transition: r .15s; }
+.epic-node.past circle { fill: #0a6b60; }
+.epic-node.now circle { fill: #b4233c; stroke-width: 4; }
+.epic-node text.num { font-size: 13px; font-weight: 800; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.epic-node text.lbl { font-size: 14px; font-weight: 800; fill: #14223d; text-anchor: middle; paint-order: stroke; stroke: rgba(255, 253, 248, 0.92); stroke-width: 4.5px; stroke-linejoin: round; pointer-events: none; }
+.epic-node.now text.lbl { fill: #b4233c; font-size: 16px; }
+
+.epic-story-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.epic-story-card h3 { margin: 0; font-family: var(--font-lit); font-size: 1.4rem; color: var(--navy); }
+.epic-story-card p { margin: 0; font-size: 0.93rem; color: var(--muted); line-height: 1.8; }
+.epic-steps-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.epic-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.epic-step-btn b {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--paper-deep);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+}
+.epic-step-btn.active { background: var(--turquoise); border-color: var(--turquoise); color: #fff; }
+.epic-step-btn.active b { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
 /* ── نوارهای تناسبی (آرایه‌ها و بحرها) ── */
 .fam-strip { display: flex; width: 100%; height: 48px; border-radius: var(--r-md); overflow: hidden; gap: 2px; margin: 10px 0; }
 .fam-seg { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--c, var(--turquoise)); color: #fff; border: 0; padding: 2px 4px; min-width: 4px; overflow: hidden; transition: opacity .15s, filter .15s; text-decoration: none; }
