@@ -1,79 +1,33 @@
-/* ==========================================================================
-   گنجور نو — معماری یکپارچهٔ تک‌لندینگ + دو زیرصفحه (v51)
-   بازطراحی‌شده بر پایهٔ تست کاربردپذیری ۱۰ پرسونا و بازبینی زندهٔ مرورگر:
-   - همگام‌سازی کامل Hash برای بازگشت دقیق مرورگر (Back/Forward)
-   - حالت شب‌خوانی مهتابی، بیت‌بندی دو ستونی دیوانی، شمارهٔ ابیات، آ+/آ−
-   - اتاق خلوت بدون قطع صوت، ذخیرهٔ خودکار یادداشت، جستجو درون دیوان و تفأل
-   - رفع کامل باگ‌های RTL، تشخیص اشتباه شاعر، انباشت شنونده‌ها و خوانایی نمودارها
-   ========================================================================== */
-
 const API = "https://api.ganjoor.net/api/ganjoor";
 const ROOT_API = "https://api.ganjoor.net/api";
-const DATA_SOURCES = [
-  "https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/",
-  "https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/",
-];
+const DATA_SOURCES = ["https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/", "https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/"];
 const STALE = new Error("stale");
 const REALM = { minLon: 43, maxLon: 73.5, minLat: 23, maxLat: 47.6 };
 
-const REGIONS = [
-  { key: "khorasan", name: "خراسان و فرارود", color: "#0a6b60" },
-  { key: "fars", name: "فارس و کرمان", color: "#b2532f" },
-  { key: "center", name: "عراق عجم و شمال", color: "#1e3a8a" },
-  { key: "azar", name: "آذربایجان و غرب", color: "#b8892a" },
-  { key: "hind", name: "هند و شبه‌قاره", color: "#5b6b1f" },
-  { key: "rum", name: "روم و عراق", color: "#7a3b5c" },
-  { key: "none", name: "بی‌نشان", color: "#8a8174" },
-];
+function project(lon, lat) {
+  return {
+    x: ((lon - REALM.minLon) / (REALM.maxLon - REALM.minLon)) * 100,
+    y: ((REALM.maxLat - lat) / (REALM.maxLat - REALM.minLat)) * 100,
+  };
+}
 
-const NET_KINDS = [
-  { key: "kin", name: "خویشی", color: "#b8892a" },
-  { key: "war", name: "دشمنی و نبرد", color: "#b4233c" },
-  { key: "court", name: "سپاه و دربار", color: "#1e3a8a" },
-  { key: "ally", name: "همراهی و جانشینی", color: "#0a6b60" },
-];
-
-const DEVICE_GROUP = {
-  0: "بیان",
-  1: "بدیع لفظی",
-  2: "بدیع معنوی",
-  3: "سایر آرایه‌ها",
-  Bayan: "بیان",
-  BadiLafzi: "بدیع لفظی",
-  BadiManavi: "بدیع معنوی",
-  Other: "سایر آرایه‌ها",
-};
-
-const TAB_ICONS = {
-  tree: `<svg viewBox="0 0 24 24"><path d="M3 12h18M6 7h6M10 17h8M14 7h4"/></svg>`,
-  bridges: `<svg viewBox="0 0 24 24"><path d="M4 17c3-9 13-9 16 0M4 17h16M8 12c2-4 6-4 8 0"/></svg>`,
-  people: `<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M12 10v3m0 0-4.5 2.5M12 13l4.5 2.5"/></svg>`,
-  devices: `<svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>`,
-  words: `<svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7v-4"/></svg>`,
-  places: `<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`,
-  vazn: `<svg viewBox="0 0 24 24"><path d="M4 12c2-5 4 5 6 0s4 5 6 0 4 5 4 0"/></svg>`,
-};
-
+function cityOf(poet) {
+  const place = poet.birthPlace || "نامشخص";
+  const name = `${poet.name || ""} ${poet.nickname || ""}`;
+  if (place === "مشهد" && /توس|طوس|فردوسی/.test(name)) return "توس";
+  return place;
+}
 const root = document.querySelector("#content");
 const bar = document.querySelector("#bar");
 const foot = document.querySelector("#foot");
 const mobile = document.querySelector("#mobile");
 const menuBtn = document.querySelector("#menu");
-const barForm = document.querySelector("#search-form");
-const barInput = document.querySelector("#q");
-const mobForm = document.querySelector("#mobile-search-form");
-const mobInput = document.querySelector("#mq");
-const themeBtn = document.querySelector("#theme-toggle");
-
+const form = document.querySelector("#search-form");
+const input = document.querySelector("#q");
 const cache = new Map();
-const files = new Map();
-let localData = null;
-let deviceList = null;
 let renderToken = 0;
 let audioNode = null;
-let activeTimer = 0;
 
-/* ── تم شب/روز و ذخیره‌سازی محلی ── */
 const store = {
   key: "ganjoor-no-read",
   get() {
@@ -82,17 +36,17 @@ const store = {
       data.marks = data.marks || [];
       data.notes = data.notes || {};
       data.history = data.history || [];
-      data.fontSize = data.fontSize || 1.24;
-      data.twoCol = data.twoCol !== false;
       return data;
     } catch {
-      return { marks: [], notes: {}, history: [], fontSize: 1.24, twoCol: true };
+      return { marks: [], notes: {}, history: [] };
     }
   },
-  set(data) { localStorage.setItem(this.key, JSON.stringify(data)); },
+  set(data) {
+    localStorage.setItem(this.key, JSON.stringify(data));
+  },
   toggle(id) {
     const data = this.get();
-    data.marks = data.marks.includes(id) ? data.marks.filter((x) => x !== id) : [id, ...data.marks];
+    data.marks = data.marks.includes(id) ? data.marks.filter((item) => item !== id) : [id, ...data.marks];
     this.set(data);
   },
   note(id, text) {
@@ -102,183 +56,30 @@ const store = {
   },
   visit(id) {
     const data = this.get();
-    data.history = [id, ...data.history.filter((x) => x !== id)].slice(0, 24);
-    this.set(data);
-  },
-  pref(k, v) {
-    const data = this.get();
-    data[k] = v;
+    data.history = [id, ...data.history.filter((item) => item !== id)].slice(0, 24);
     this.set(data);
   },
 };
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("ganjoor-no-theme", theme);
-  if (themeBtn) themeBtn.textContent = theme === "dark" ? "☀" : "☾";
-}
-applyTheme(localStorage.getItem("ganjoor-no-theme") || "light");
-themeBtn?.addEventListener("click", () => {
-  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(cur);
-});
-
-/* ── ابزارهای متنی و ریاضی ── */
 function esc(value) {
   const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
   return String(value ?? "").replace(/[&<>"]/g, (ch) => map[ch]);
 }
+
 function bare(text) {
   return String(text).replace(/[\u064B-\u065F\u0670\u0640]/g, "");
 }
-function normFa(text) {
-  return bare(String(text || ""))
-    .replace(/ي/g, "ی")
-    .replace(/ك/g, "ک")
-    .replace(/\u200c/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-function truncateWords(text, max) {
-  const s = String(text || "").trim();
-  if (s.length <= max) return s;
-  const cut = s.slice(0, max);
-  const sp = cut.lastIndexOf(" ");
-  return (sp > max * 0.5 ? cut.slice(0, sp) : cut) + "…";
-}
-const fa = (v) => Number(v || 0).toLocaleString("fa-IR");
-const yr = (v) => Number(v || 0).toLocaleString("fa-IR", { useGrouping: false });
-const toGregorian = (hijri) => Math.round(hijri * 0.970229 + 621.5643);
-const centuryOf = (year) => (year ? Math.floor((year - 1) / 100) + 1 : 0);
 
-function project(lon, lat) {
-  return {
-    x: ((lon - REALM.minLon) / (REALM.maxLon - REALM.minLon)) * 100,
-    y: ((REALM.maxLat - lat) / (REALM.maxLat - REALM.minLat)) * 100,
-  };
-}
-function cityOf(poet) {
-  const place = poet.birthPlace || "نامشخص";
-  const name = `${poet.name || ""} ${poet.nickname || ""}`;
-  if (place === "مشهد" && /توس|طوس|فردوسی/.test(name)) return "توس";
-  return place;
-}
-function regionOf(poet) {
-  const lat = poet.birthPlaceLatitude, lon = poet.birthPlaceLongitude;
-  if (!lat || !lon) return "none";
-  if (lon < 45) return "rum";
-  if (lon < 48.5) return "azar";
-  if (lon >= 66 && lat < 33) return "hind";
-  if ((lon >= 56 && lat >= 32.5) || lon >= 60.5) return "khorasan";
-  if (lat < 32.3) return "fars";
-  return "center";
-}
-function timelinePoets(list) {
-  return (Array.isArray(list) ? list : [])
-    .filter((p) => p.published !== false && (p.birthYearInLHijri || p.deathYearInLHijri))
-    .map((p) => {
-      let b = p.birthYearInLHijri || p.deathYearInLHijri - 60;
-      let d = p.deathYearInLHijri || p.birthYearInLHijri + 60;
-      const broken = d < b;
-      if (broken) [b, d] = [d, b];
-      return {
-        ...p,
-        b,
-        d,
-        broken,
-        sureB: Boolean(p.birthYearInLHijri && p.validBirthDate && !broken),
-        sureD: Boolean(p.deathYearInLHijri && p.validDeathDate && !broken),
-        region: regionOf(p),
-        label: p.nickname || p.name,
-      };
-    })
-    .sort((x, y) => x.b - y.b || x.d - y.d);
-}
-function yearsText(poet) {
-  return `${poet.birthYearInLHijri ? yr(poet.birthYearInLHijri) : ""}${poet.sureB ? "" : "؟"}–${poet.deathYearInLHijri ? yr(poet.deathYearInLHijri) : ""}${poet.sureD ? "" : "؟"} ق`;
-}
-function syncHash(hash) {
-  if (location.hash !== hash) history.replaceState(null, "", hash);
-}
-
-/* ── تطبیق دقیق شاعر برای جستجو (رفع تشخیص اشتباه «عشق»←عشقی و «دل»←بیدل) ── */
-function matchPoetStrict(poets, rawQ) {
-  const q = normFa(rawQ);
-  if (q.length < 2) return null;
-  const exact = poets.find((p) => normFa(p.nickname) === q || normFa(p.name) === q);
-  if (exact) return exact;
-  if (q.length < 3) return null;
-  return poets.find((p) => {
-    const wordsOf = `${normFa(p.nickname)} ${normFa(p.name)}`.split(" ").filter(Boolean);
-    return wordsOf.includes(q);
-  }) || null;
-}
-
-/* ── تبدیل خودکار ارقام به فارسی ── */
-const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-const SKIP_DIGITS = new Set(["TEXTAREA", "INPUT", "SCRIPT", "STYLE", "CODE"]);
-function persianDigits(node) {
-  if (!node) return;
-  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
-    acceptNode: (t) =>
-      /[0-9]/.test(t.nodeValue) && !SKIP_DIGITS.has(t.parentNode?.nodeName) && !t.parentNode?.closest?.(".latin")
-        ? NodeFilter.FILTER_ACCEPT
-        : NodeFilter.FILTER_REJECT,
-  });
-  const list = [];
-  while (walker.nextNode()) list.push(walker.currentNode);
-  for (const t of list) t.nodeValue = t.nodeValue.replace(/[0-9]/g, (d) => PERSIAN_DIGITS[d]);
-}
-new MutationObserver((records) => {
-  for (const r of records) {
-    if (r.type === "characterData") persianDigits(r.target.parentNode || r.target);
-    else r.addedNodes.forEach((n) => (n.nodeType === 3 ? persianDigits(n.parentNode) : n.nodeType === 1 && persianDigits(n)));
-  }
-}).observe(document.body, { childList: true, subtree: true, characterData: true });
-persianDigits(document.body);
-
-/* ── لایهٔ ارتباط با API ── */
-function pagingTotal(res) {
-  const raw = res.headers.get("paging-headers");
-  if (raw) {
-    try {
-      const info = JSON.parse(raw);
-      if (info.totalCount != null) return Number(info.totalCount);
-    } catch {}
-  }
-  return Number(res.headers.get("items-count") || 0);
-}
-async function api(path) {
-  if (cache.has(path)) return cache.get(path);
-  const token = renderToken;
-  const res = await fetch(API + path);
-  if (!res.ok) throw new Error(String(res.status));
-  const data = await res.json();
-  const packed = { data, total: pagingTotal(res) };
-  cache.set(path, packed);
-  if (token !== renderToken) throw STALE;
-  return packed;
-}
-async function rootApi(path) {
-  const key = `root:${path}`;
-  if (cache.has(key)) return cache.get(key).data;
-  const token = renderToken;
-  const res = await fetch(ROOT_API + path);
-  if (!res.ok) throw new Error(String(res.status));
-  const data = await res.json();
-  cache.set(key, { data, total: 0 });
-  if (token !== renderToken) throw STALE;
-  return data;
-}
+const files = new Map();
 async function fileJson(name) {
   if (files.has(name)) return files.get(name);
   const token = renderToken;
   let data = null;
   for (const base of DATA_SOURCES) {
     try {
-      const res = await fetch(`${base}${name}`);
-      if (!res.ok) continue;
-      data = await res.json();
+      const response = await fetch(`${base}${name}`);
+      if (!response.ok) continue;
+      data = await response.json();
       break;
     } catch {}
   }
@@ -287,58 +88,845 @@ async function fileJson(name) {
   if (token !== renderToken) throw STALE;
   return data;
 }
+
+let localData = null;
 async function local() {
   if (localData) return localData;
-  const res = await fetch("data.json");
-  if (!res.ok) throw new Error("data.json");
-  localData = await res.json();
+  const response = await fetch("data.json");
+  if (!response.ok) throw new Error("data.json");
+  localData = await response.json();
   return localData;
 }
-async function devices() {
-  if (!deviceList) deviceList = await rootApi("/ganjoor/literary/devices");
-  return deviceList;
+
+async function rootApi(path) {
+  const key = `root:${path}`;
+  if (cache.has(key)) return cache.get(key).data;
+  const token = renderToken;
+  const response = await fetch(ROOT_API + path);
+  if (!response.ok) throw new Error(String(response.status));
+  const data = await response.json();
+  cache.set(key, { data, total: 0 });
+  if (token !== renderToken) throw STALE;
+  return data;
 }
-function stopTimers() {
-  if (activeTimer) { clearInterval(activeTimer); activeTimer = 0; }
+
+async function placesOnVerses(poet) {
+  const slug = String(poet.fullUrl || "").replace(/^\//, "");
+  if (!slug) return [];
+  const [geo, locations] = await Promise.all([fileJson("geotags.json"), fileJson("locations.json")]);
+  const dated = geo.filter((item) => item.LunarYear);
+  const buckets = [...new Set(dated.map((item) => Math.floor(item.PoemId / 2000)))];
+  const index = {};
+  for (const bucket of buckets) Object.assign(index, await fileJson(`index/poems-by-id/${bucket}.json`));
+  const byId = new Map(locations.map((item) => [item.Id, item]));
+  const seen = new Set();
+  const stops = [];
+  for (const item of dated) {
+    const url = index[String(item.PoemId)] || "";
+    if (!url.startsWith(`/${slug}/`)) continue;
+    const place = byId.get(item.LocationId);
+    if (!place) continue;
+    const key = `${item.LunarYear}-${place.Name}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    stops.push({
+      year: item.LunarYear,
+      place: place.Name,
+      poemId: item.PoemId,
+      lat: place.Latitude,
+      lon: place.Longitude,
+      verified: Boolean(item.VerifiedDate),
+    });
+  }
+  return stops.sort((a, b) => a.year - b.year);
 }
-function paint(title, html) {
+
+function portrait(poet) {
+  const img = poet.imageUrl
+    ? `<img src="https://api.ganjoor.net${esc(poet.imageUrl)}" alt="">`
+    : `<span class="medal t1">${esc((poet.nickname || poet.name || "؟").slice(0, 1))}</span>`;
+  return `<figure class="ageshot portrait">${img}</figure>`;
+}
+
+function centuryOf(year) {
+  if (!year) return 0;
+  return Math.floor((year - 1) / 100) + 1;
+}
+
+async function api(path) {
+  if (cache.has(path)) return cache.get(path);
+  const token = renderToken;
+  const response = await fetch(API + path);
+  if (!response.ok) throw new Error(String(response.status));
+  const data = await response.json();
+  const total = pagingTotal(response);
+  const packed = { data, total };
+  cache.set(path, packed);
+  if (token !== renderToken) throw STALE;
+  return packed;
+}
+
+function pagingTotal(response) {
+  const raw = response.headers.get("paging-headers");
+  if (raw) {
+    try {
+      const info = JSON.parse(raw);
+      if (info.totalCount != null) return Number(info.totalCount);
+    } catch {}
+  }
+  return Number(response.headers.get("items-count") || 0);
+}
+
+const fa = (value) => Number(value || 0).toLocaleString("fa-IR");
+const TOOL_ROUTES = new Set(["discover", "map", "places", "tree", "bridges", "people", "person", "vazn", "devices", "device", "words"]);
+
+function routeName() {
+  return (location.hash || "#/").replace(/^#\/?/, "").split(/[/?]/)[0];
+}
+
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const SKIP_DIGITS = new Set(["TEXTAREA", "INPUT", "SCRIPT", "STYLE", "CODE"]);
+function persianDigits(node) {
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+    acceptNode: (text) => (/[0-9]/.test(text.nodeValue) && !SKIP_DIGITS.has(text.parentNode?.nodeName) && !text.parentNode?.closest?.(".latin") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const list = [];
+  while (walker.nextNode()) list.push(walker.currentNode);
+  for (const text of list) text.nodeValue = text.nodeValue.replace(/[0-9]/g, (digit) => PERSIAN_DIGITS[digit]);
+}
+new MutationObserver((records) => {
+  for (const record of records) {
+    if (record.type === "characterData") persianDigits(record.target.parentNode || record.target);
+    else record.addedNodes.forEach((added) => (added.nodeType === 3 ? persianDigits(added.parentNode) : added.nodeType === 1 && persianDigits(added)));
+  }
+}).observe(document.body, { childList: true, subtree: true, characterData: true });
+persianDigits(document.body);
+
+function paint(title, html, quiet = false) {
   document.title = `${title} — گنجور نو`;
-  document.body.classList.remove("quiet");
-  root.innerHTML = html;
+  document.body.classList.toggle("quiet", quiet);
+  bar.hidden = quiet;
+  foot.hidden = quiet;
+  const route = routeName();
+  const back = TOOL_ROUTES.has(route) && route !== "discover" && !html.trimStart().startsWith('<p class="crumb">') ? `<p class="crumb"><a href="#/discover">ابزارها</a></p>` : "";
+  root.innerHTML = `<div class="sheet">${back}${html}</div>`;
   root.removeAttribute("aria-busy");
   window.scrollTo(0, 0);
 }
+
 function loading(title) {
   paint(title, `<div class="loader" role="status"><span class="spin" aria-hidden="true"></span><span>در حال آوردن از گنجور…</span></div>`);
   root.setAttribute("aria-busy", "true");
 }
+
 function failed(error) {
   const offline = typeof navigator !== "undefined" && navigator.onLine === false;
   paint(
     "خطا",
-    `<section class="subpage" style="text-align:center;">
-       <h1>${offline ? "اینترنت وصل نیست" : "ارتباط برقرار نشد"}</h1>
-       <p class="muted">${offline ? "اتصال را برقرار کنید و دوباره امتحان کنید." : "گنجور الان پاسخ نداد. چند لحظه بعد دوباره امتحان کنید."}</p>
-       <p class="chips" style="justify-content:center;"><button class="btn primary" type="button" id="retry">تلاش دوباره</button><a class="chip" href="#/">بازگشت به صفحهٔ اول</a></p>
-       <p class="muted small">${esc(error?.message || "")}</p>
-     </section>`,
+    `<section class="empty-state"><h1>${offline ? "اینترنت وصل نیست" : "ارتباط برقرار نشد"}</h1>
+     <p>${offline ? "اتصال را برقرار کن و دوباره امتحان کن." : "گنجور الان جواب نداد. چند لحظه بعد دوباره امتحان کن."}</p>
+     <p class="chips"><button class="btn primary" type="button" id="retry">دوباره</button><a class="chip" href="#/">خانه</a></p>
+     <p class="muted">${esc(error.message)}</p></section>`,
   );
-  document.querySelector("#retry")?.addEventListener("click", () => { cache.clear(); render(); });
+  document.querySelector("#retry").onclick = () => {
+    cache.clear();
+    render();
+  };
 }
 
-/* ── موتور بوم گردش‌پذیر (با دکمهٔ تمام‌صفحه برای پروژکتور و کلاس) ── */
+function opening(poem) {
+  if (!poem?.id) return "";
+  const lines = String(poem.plainText || "")
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .slice(0, 4);
+  if (!lines.length) return "";
+  const poet = poem.category?.poet;
+  return `<h2 class="section">برای شروع</h2><a class="opening" href="#/poem/${poem.id}"><div class="kicker">${esc(poet?.nickname || poet?.name || "")}</div>${lines.map((line) => `<p>${esc(line)}</p>`).join("")}<span class="muted">${esc(poem.title || "")}</span></a>`;
+}
+
+function poetFace(poet) {
+  const letter = esc((poet.nickname || poet.name || "؟").slice(0, 1));
+  const img = poet.imageUrl ? `<img alt="" src="https://api.ganjoor.net${esc(poet.imageUrl)}" onerror="this.remove()" />` : "";
+  const years = poet.birthYearInLHijri ? `<bdi dir="ltr">${poet.birthYearInLHijri}–${poet.deathYearInLHijri || "؟"}</bdi>` : "";
+  return `<a class="face" href="#/poet/${poet.id}"><span class="medal">${img}<b>${letter}</b></span><strong>${esc(poet.nickname || poet.name)}</strong><small>${esc(poet.birthPlace || "")}${years ? " · " + years : ""}</small></a>`;
+}
+
+const ROSETTE = (() => {
+  const petals = Array.from({ length: 16 }, (_, i) => `<path d="M100 100 L100 18 Q112 52 100 100" transform="rotate(${i * 22.5} 100 100)" />`).join("");
+  const star = (r, rot) =>
+    Array.from({ length: 16 }, (_, i) => {
+      const a = ((i * 22.5 + rot) * Math.PI) / 180;
+      const rr = i % 2 ? r * 0.72 : r;
+      return `${(100 + Math.sin(a) * rr).toFixed(1)},${(100 - Math.cos(a) * rr).toFixed(1)}`;
+    }).join(" ");
+  return `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" class="ro-ring" /><circle cx="100" cy="100" r="88" class="ro-ring thin" /><g class="ro-petals">${petals}</g><polygon class="ro-star" points="${star(64, 0)}" /><polygon class="ro-star2" points="${star(40, 11.25)}" /><circle cx="100" cy="100" r="16" class="ro-core" /></svg>`;
+})();
+
+const FAMOUS = ["فردوسی", "رودکی", "خیام", "مولانا", "سعدی", "حافظ", "عطار", "نظامی", "سنایی", "ناصرخسرو", "جامی", "صائب", "پروین", "شهریار", "ایرج", "وحشی"];
+
+async function home() {
+  loading("خانه");
+  const [{ data: poets }, bit] = await Promise.all([
+    api("/poets"),
+    fetch(`${API}/poem/random?poetId=2`).then((response) => (response.ok ? response.json() : null)).catch(() => null),
+  ]);
+  const pinned = [...poets].filter((poet) => poet.pinOrder).sort((a, b) => a.pinOrder - b.pinOrder);
+  const pinnedIds = new Set(pinned.map((poet) => poet.id));
+  const everyone = pinned.concat(
+    poets
+      .filter((poet) => !pinnedIds.has(poet.id))
+      .sort((a, b) => (a.birthYearInLHijri || 9999) - (b.birthYearInLHijri || 9999) || (a.nickname || "").localeCompare(b.nickname || "", "fa")),
+  );
+  paint(
+    "خانه",
+    `<section class="welcome">
+       <div>
+         <p class="kicker">خواندن شعر فارسی</p>
+         <h1>به جهان شعر پارسی خوش آمدید</h1>
+         <p class="lead">همه شاعران و شعرهای منتشرشده گنجور اینجاست. متن را بخوان، صوت را بشنو، و نشان را برای خودت نگه دار.</p>
+         <form class="big-search" id="home-search">
+           <input name="q" placeholder="بیت، واژه یا نام شاعر…" aria-label="جستجو" />
+           <button class="btn primary" type="submit">جستجو</button>
+         </form>
+         <p class="chips">
+           <button class="chip on" id="random" type="button">یک شعر تصادفی</button>
+           <a class="chip" href="#/poets">همه شاعران</a>
+           <a class="chip" href="#/discover">همه ابزارها</a>
+         </p>
+       </div>
+       <div class="rosette" aria-hidden="true">${ROSETTE}</div>
+     </section>
+     ${opening(bit)}
+     <h2 class="section">ابزارها</h2>
+     <div class="toolbelt">${HOME_TOOLS.map(([href, title, text, icon]) => `<a class="tool" href="${href}"><span class="tool-icon" aria-hidden="true">${icon}</span><strong>${title}</strong><small>${text}</small></a>`).join("")}</div>
+     <p><a href="#/discover">همه ابزارها، دسته به دسته</a></p>
+     <h2 class="section">شاعران نامدار</h2>
+     <div class="faces">${FAMOUS.map((name) => poets.find((poet) => poet.nickname === name) || poets.find((poet) => (poet.nickname || poet.name || "").startsWith(name)))
+       .filter(Boolean)
+       .slice(0, 12)
+       .map(poetFace)
+       .join("")}</div>
+     <p class="more"><a class="btn" href="#/poets">همه ${fa(everyone.length)} شاعر</a></p>
+     <p class="note">متن و صوت از <a href="https://ganjoor.net" rel="noreferrer">گنجور</a> می‌آید. این سایت رسمی گنجور نیست؛ طراحی و ساختش با مریم جابری است.</p>`,
+  );
+  document.querySelector("#home-search").onsubmit = (event) => {
+    event.preventDefault();
+    const q = new FormData(event.currentTarget).get("q") || "";
+    location.hash = `#/search?q=${encodeURIComponent(String(q).trim())}`;
+  };
+  document.querySelector("#random").onclick = async () => {
+    document.querySelector("#random").textContent = "می‌آورم…";
+    try {
+    const response = await fetch(`${API}/poem/random`);
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    location.hash = `#/poem/${data.id}`;
+    } catch (error) {
+      failed(error);
+    }
+  };
+}
+
+async function poetsPage(query) {
+  loading("شاعران");
+  const { data: poets } = await api("/poets");
+  const century = Number(query.get("c") || 0);
+  const centuries = [...new Set(poets.map((poet) => centuryOf(poet.birthYearInLHijri)).filter(Boolean))].sort((a, b) => a - b);
+  paint(
+    "شاعران",
+    `<h1>شاعران</h1>
+     <p class="lead">${poets.length} شاعر منتشرشده.</p>
+     <div class="cents">${[`<a class="cent ${century ? "" : "on"}" href="#/poets">همه</a>`].concat(centuries.map((item) => `<a class="cent ${century === item ? "on" : ""}" href="#/poets?c=${item}">قرن ${item}</a>`)).join("")}</div>
+     <form class="big-search" id="poet-filter"><input id="poet-q" placeholder="نام را بنویس" aria-label="پالایش نام" /></form>
+     <div class="faces" id="poet-list"></div>`,
+  );
+  const box = document.querySelector("#poet-q");
+  const list = document.querySelector("#poet-list");
+  const draw = () => {
+    const q = box.value.trim();
+    const shown = poets.filter((poet) => {
+      const yearOk = !century || centuryOf(poet.birthYearInLHijri) === century;
+      const text = `${poet.name} ${poet.nickname} ${poet.birthPlace || ""}`;
+      return yearOk && (!q || text.includes(q));
+    });
+    list.innerHTML = shown.length ? shown.map(poetFace).join("") : `<p class="muted">کسی با این نام در این قرن نیست.</p>`;
+  };
+  box.oninput = draw;
+  draw();
+}
+
+async function poetPage(id) {
+  loading("شاعر");
+  const { data } = await api(`/poet/${id}`);
+  const poet = data.poet;
+  const cat = data.cat || {};
+  const children = cat.children || [];
+  const poems = cat.poems || [];
+  const books = children
+    .map((book, index) => `<a class="cover c${index % 4}" href="#/cat/${book.id}"><strong>${esc(book.title)}</strong><small>خواندن ←</small></a>`)
+    .join("");
+  const loose = poems
+    .map((poem) => `<a class="hit" href="#/poem/${poem.id}"><strong>${esc(poem.title)}</strong><p>${esc(poem.excerpt || "")}</p></a>`)
+    .join("");
+  paint(
+    poet.nickname || poet.name,
+    `<p class="crumb"><a href="#/poets">شاعران</a></p>
+     <div class="poet-head">
+       ${portrait(poet)}
+       <div>
+         <h1>${esc(poet.name)}</h1>
+         <p class="kicker">زاده ${esc(poet.birthPlace || "جای نامشخص")} <bdi dir="ltr">${poet.birthYearInLHijri || "؟"}</bdi> · درگذشته ${esc(poet.deathPlace || poet.birthPlace || "")} <bdi dir="ltr">${poet.deathYearInLHijri || "؟"}</bdi> ق${poet.deathYearInLHijri && poet.birthYearInLHijri ? ` · ${fa(poet.deathYearInLHijri - poet.birthYearInLHijri)} سال` : ""}</p>
+       </div>
+     </div>
+     <div class="bio" id="bio">${esc(poet.description || "")}</div>
+     ${(poet.description || "").length > 320 ? `<button class="btn" id="more" type="button">ادامه شرح</button>` : ""}
+     <p class="chips">
+       ${children[0] ? `<a class="btn primary" href="#/cat/${children[0].id}">شروع از ${esc(children[0].title)}</a>` : ""}
+       <a class="chip" href="https://ganjoor.net${esc(poet.fullUrl)}" rel="noreferrer">در گنجور</a>
+       ${poet.birthYearInLHijri ? `<a class="chip" href="#/map?y=${Math.round(((poet.birthYearInLHijri || 0) + (poet.deathYearInLHijri || poet.birthYearInLHijri)) / 2)}">هم‌عصران این سال‌ها</a>` : ""}
+       <a class="chip" href="#/bridges/${poet.id}">پل‌های ثبت‌شده</a><a class="chip" href="#/tree?poet=${poet.id}">جای او در درخت</a>
+     </p>
+     ${books ? `<h2 class="section">آثار</h2><div class="covers">${books}</div>` : ""}
+     ${loose ? `<h2 class="section">شعرها</h2><div class="grid">${loose}</div>` : ""}`,
+  );
+  document.querySelector("#more")?.addEventListener("click", () => document.querySelector("#bio").classList.toggle("open"));
+}
+
+async function catPage(id, query) {
+  loading("فهرست");
+  const { data } = await api(`/cat/${id}?poems=true&mainSections=false`);
+  const cat = data.cat || data;
+  const pageNo = Math.max(1, Number(query.get("p") || 1));
+  const size = 24;
+  const poems = cat.poems || [];
+  const slice = poems.slice((pageNo - 1) * size, pageNo * size);
+  const pages = Math.ceil(poems.length / size);
+  const children = (cat.children || [])
+    .map((book, index) => `<a class="cover c${index % 4}" href="#/cat/${book.id}"><strong>${esc(book.title)}</strong></a>`)
+    .join("");
+  const crumbs = [`<a href="#/poets">شاعران</a>`]
+    .concat((cat.ancestors || []).map((item) => `<a href="#/cat/${item.id}">${esc(item.title)}</a>`))
+    .join(" / ");
+  paint(
+    cat.title,
+    `<p class="crumb">${crumbs}</p>
+     <h1>${esc(cat.title)}</h1>
+     <p class="muted">${poems.length ? `${poems.length} شعر` : ""}</p>
+     ${children ? `<div class="covers">${children}</div>` : ""}
+     <div class="grid">${slice.map((poem) => `<a class="hit" href="#/poem/${poem.id}"><strong>${esc(poem.title)}</strong><p>${esc(poem.excerpt || "")}</p></a>`).join("")}</div>
+     ${pages > 1 ? `<p class="chips">${pageNo > 1 ? `<a class="chip" href="#/cat/${id}?p=${pageNo - 1}">قبلی</a>` : ""}<span class="chip">صفحه ${pageNo} از ${pages}</span>${pageNo < pages ? `<a class="chip" href="#/cat/${id}?p=${pageNo + 1}">بعدی</a>` : ""}</p>` : ""}`,
+  );
+}
+
+function linesOf(poem) {
+  const verses = [...(poem.verses || [])].sort((a, b) => a.vOrder - b.vOrder);
+  if (verses.length) {
+    return verses.map((verse) => ({
+      order: verse.vOrder,
+      text: verse.text,
+      end: verse.versePosition === 1 || verse.versePosition === 3,
+      misra: verse.versePosition === 1 || verse.versePosition === 3 ? 2 : 1,
+      couplet: verse.coupletIndex,
+      summary: verse.coupletSummary || "",
+    }));
+  }
+  return String(poem.plainText || "")
+    .split(/\r?\n/)
+    .map((text) => text.trim())
+    .filter(Boolean)
+    .map((text, index) => ({ order: index, text, end: index % 2 === 1, misra: (index % 2) + 1, couplet: Math.floor(index / 2), summary: "" }));
+}
+
+function words(text) {
+  let n = 0;
+  return String(text)
+    .split(/(\s+)/)
+    .map((part) => {
+      if (!part.trim()) return esc(part);
+      n += 1;
+      return `<button class="word" type="button" data-w="${n}">${esc(part)}</button>`;
+    })
+    .join("");
+}
+
+function marked(text, spans) {
+  const parts = String(text || "").split(/(\s+)/);
+  let n = 0;
+  return parts
+    .map((part) => {
+      if (!part.trim()) return esc(part);
+      n += 1;
+      const hit = spans.find((span) => n >= span.from && n <= span.to);
+      return hit ? `<mark title="${esc(hit.label)}">${esc(part)}</mark>` : esc(part);
+    })
+    .join("");
+}
+
+let deviceList = null;
+async function devices() {
+  if (!deviceList) deviceList = await rootApi("/ganjoor/literary/devices");
+  return deviceList;
+}
+
+const DEVICE_GROUP = { 0: "بیان", 1: "بدیع لفظی", 2: "بدیع معنوی", Bayan: "بیان", BadiLafzi: "بدیع لفظی", BadiManavi: "بدیع معنوی" };
+
+async function poemPage(id, query) {
+  loading("شعر");
+  const { data: poem } = await api(
+    `/poem/${id}?catInfo=true&navigation=true&recitations=true&verseDetails=true&comments=false&images=false&songs=false`,
+  );
+  store.visit(poem.id);
+  const saved = store.get();
+  const marked = saved.marks.includes(poem.id);
+  const cat = poem.category?.cat || {};
+  const poet = poem.category?.poet || {};
+  const recitations = poem.recitations || [];
+  const lines = linesOf(poem);
+  const section = (poem.sections || [])[0] || {};
+  const metre = section.ganjoorMetre;
+  const rhyme = section.rhymeLetters || "";
+  const quotes = (poem.top6QuotedPoems || []).filter((item) => item.published !== false && item.relatedPoemId);
+  const related = section.top6RelatedSections || [];
+  const quiet = query.get("quiet") === "1";
+  const count = section.coupletsCount || poem.coupletsCount;
+  const brief = String(poem.poemSummary || "");
+  paint(
+    poem.title,
+    `<article class="read stage">
+       <div class="parchment">
+         <p class="crumb">${poet.id ? `<a href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)}</a>` : ""} ${cat.id ? `/ <a href="#/cat/${cat.id}">${esc(cat.title)}</a>` : ""}</p>
+         <h1>${esc(poem.title)}</h1>
+         <div class="ornament" aria-hidden="true"></div>
+         <p class="byline">${esc(poet.name || "")}</p>
+         <p class="meta">${[
+           count ? `${fa(count)} بیت` : "",
+           metre ? `<a href="#/vazn?id=${metre.id}" title="همه شعرهای این وزن">${esc(metre.rhythm)}</a>` : "",
+           rhyme ? `قافیه «${esc(rhyme)}»` : "",
+           poem.sourceName ? `منبع: ${esc(poem.sourceName)}` : "",
+           `<a href="https://ganjoor.net${esc(poem.fullUrl)}" rel="noreferrer">در گنجور</a>`,
+         ]
+           .filter(Boolean)
+           .join(`<span aria-hidden="true"> · </span>`)}</p>
+         ${brief ? `<p class="lead summary">${esc(brief.length > 220 ? `${brief.slice(0, 220)}…` : brief)}</p>` : ""}
+         <div class="poem" id="verses">${lines
+           .map(
+             (line) =>
+               `<p class="verse ${line.end ? "end" : ""}" data-order="${line.order}" data-couplet="${line.couplet}" data-m="${line.misra}">${words(line.text)}</p>`,
+           )
+           .join("")}</div>
+         <p class="muted hint">روی بیت بزن تا شرحش بیاید؛ روی واژه بزن تا جای دیگرش را ببینی.</p>
+         <div class="dock">
+           ${recitations.length ? `<button class="btn primary" id="listen" type="button" aria-pressed="false">▶ گوش بده</button>` : ""}
+           <button class="btn" id="mark" type="button" aria-pressed="${marked}">${marked ? "★ نشان شد" : "☆ نشان"}</button>
+           <button class="btn" id="quiet" type="button">${quiet ? "بازگشت" : "اتاق خلوت"}</button>
+           ${poem.previous ? `<a class="btn" href="#/poem/${poem.previous.id}">قبلی</a>` : ""}
+           ${poem.next ? `<a class="btn" href="#/poem/${poem.next.id}">بعدی</a>` : ""}
+         </div>
+       </div>
+       <aside class="tools">
+         <nav class="rail">
+           ${poet.id ? `<a href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)}</a>` : ""}
+           ${cat.id ? `<a href="#/cat/${cat.id}">فهرست ${esc(cat.title || "")}</a>` : ""}
+           <a href="https://ganjoor.net${esc(poem.fullUrl)}" rel="noreferrer">متن در گنجور</a>
+           ${poem.previous ? `<a href="#/poem/${poem.previous.id}">قبلی</a>` : ""}
+           ${poem.next ? `<a href="#/poem/${poem.next.id}">بعدی</a>` : ""}
+         </nav>
+         <div class="panel" id="side">
+           <div class="side-head"><strong id="side-title">بیت ۱</strong><button class="close" id="side-close" type="button" aria-label="بستن">×</button></div>
+           <div class="tabs" id="tabs">
+             <button class="chip on" type="button" data-tab="mean">معنی</button>
+             <button class="chip" type="button" data-tab="quote">تضمین${quotes.length + related.length ? ` ${quotes.length + related.length}` : ""}</button>
+             <button class="chip" type="button" data-tab="music">موسیقی</button>
+             <button class="chip" type="button" data-tab="margin">حاشیه</button>
+             <button class="chip" type="button" data-tab="mirror">آینه</button>
+             <button class="chip" type="button" data-tab="device" id="device-tab">آرایه</button>
+             ${metre ? `<button class="chip" type="button" data-tab="kin">هم‌وزن</button>` : ""}
+           </div>
+           <div id="pane" aria-live="polite"></div>
+         </div>
+         ${
+           recitations.length
+             ? `<div class="panel player">
+                  <label>خوانش <select id="reciter">${recitations.map((item, index) => `<option value="${index}">${esc(item.audioArtist || "خوانش")}</option>`).join("")}</select></label>
+                  <audio id="player" controls preload="none" src="${esc(recitations[0].mp3Url)}"></audio>
+                  <p class="muted" id="sync-note"></p>
+                </div>`
+             : `<p class="muted">برای این شعر در گنجور خوانش ثبت نشده.</p>`
+         }
+         <label class="panel block">یادداشت من <textarea id="note" rows="4">${esc(saved.notes[poem.id] || "")}</textarea></label>
+       </aside>
+     </article>`,
+    quiet,
+  );
+  let tab = "mean";
+  let activeCouplet = lines[0]?.couplet ?? 0;
+  const pane = document.querySelector("#pane");
+  const side = document.querySelector("#side");
+  const narrow = () => window.matchMedia("(max-width: 959px)").matches;
+  function showAboveSheet(node) {
+    if (!node || !side.classList.contains("open")) return;
+    const box = node.getBoundingClientRect();
+    const room = window.innerHeight - side.getBoundingClientRect().height;
+    if (box.top < 70 || box.bottom > room - 8) window.scrollBy({ top: box.top - Math.max(70, (room - box.height) / 2), behavior: "smooth" });
+  }
+  function openSheet() {
+    if (!narrow()) return;
+    side.classList.add("open");
+    document.body.classList.add("sheet-on");
+    showAboveSheet(document.querySelector(".verse.pick"));
+  }
+  function closeSheet() {
+    side.classList.remove("open");
+    document.body.classList.remove("sheet-on");
+  }
+  document.querySelector("#side-close").onclick = closeSheet;
+  document.onkeydown = (event) => {
+    if (event.key === "Escape") closeSheet();
+  };
+  function markCouplet() {
+    document.querySelectorAll(".verse").forEach((node) => node.classList.toggle("pick", Number(node.dataset.couplet) === activeCouplet));
+    const title = document.querySelector("#side-title");
+    if (title) title.textContent = `بیت ${fa(activeCouplet + 1)}`;
+  }
+  let tagsCache = null;
+  async function poemTags() {
+    if (!tagsCache) {
+      const data = await rootApi(`/ganjoor/literary/poem/${poem.id}/tags`);
+      tagsCache = (Array.isArray(data) ? data : []).sort((a, b) => a.coupletIndex - b.coupletIndex);
+    }
+    return tagsCache;
+  }
+  function lightTag(tag) {
+    document.querySelectorAll(".word.hl").forEach((node) => node.classList.remove("hl"));
+    for (const part of tag.parts || []) {
+      if (!part.wordStart || part.coupletIndex < 0) continue;
+      const verse = document.querySelector(`.verse[data-couplet="${part.coupletIndex}"][data-m="${part.misra}"]`);
+      if (!verse) continue;
+      for (let w = part.wordStart; w <= (part.wordEnd || part.wordStart); w += 1) verse.querySelector(`.word[data-w="${w}"]`)?.classList.add("hl");
+      if (side.classList.contains("open")) showAboveSheet(verse);
+      else verse.scrollIntoView({ block: "nearest" });
+    }
+  }
+  poemTags()
+    .then((tags) => {
+      const label = document.querySelector("#device-tab");
+      if (label && tags.length) label.textContent = `آرایه ${tags.length}`;
+    })
+    .catch(() => {});
+  function summaryOf(index) {
+    return lines.find((line) => line.couplet === index && line.summary)?.summary || "";
+  }
+  async function renderPane() {
+    document.querySelectorAll("#tabs .chip").forEach((node) => node.classList.toggle("on", node.dataset.tab === tab));
+    if (tab === "mean") {
+      pane.innerHTML = `<p>${esc(summaryOf(activeCouplet) || poem.poemSummary || "شرح این بیت در گنجور ثبت نشده.")}</p>`;
+      return;
+    }
+    if (tab === "quote") {
+      const blocks = quotes
+        .map(
+          (item) =>
+            `<a class="hit" href="#/poem/${item.relatedPoemId}"><div class="kicker">${esc(item.cachedRelatedPoemPoetName || "")}</div><strong>${esc(item.relatedCoupletVerse2 || item.cachedRelatedPoemFullTitle || "")}</strong><p>${esc(item.coupletVerse1 || "")}</p></a>`,
+        )
+        .concat(
+          related.map(
+            (item) =>
+              `<a class="hit" href="#/poem/${item.targetPoemId}"><div class="kicker">استقبال · ${esc(item.poetName || "")}</div><strong>${esc(item.fullTitle || "")}</strong></a>`,
+          ),
+        );
+      pane.innerHTML = blocks.length ? blocks.join("") : `<p class="muted">تضمین یا استقبالی برای این شعر ثبت نشده.</p>`;
+      return;
+    }
+    if (tab === "mirror") {
+      pane.innerHTML = `<p class="muted">یک واژه از شعر را بزن.</p>`;
+      return;
+    }
+    if (tab === "device") {
+      pane.innerHTML = `<p class="muted">می‌آورم…</p>`;
+      try {
+        const [list, tags] = await Promise.all([devices(), poemTags()]);
+        const names = new Map(list.map((item) => [item.id, item.name]));
+        if (!tags.length) {
+          pane.innerHTML = `<p class="muted">برای این شعر هنوز آرایه‌ای در گنجور ثبت نشده.</p><p><a href="#/devices">آرایه‌ها در همه گنجور</a></p>`;
+          return;
+        }
+        const here = tags.filter((tag) => tag.coupletIndex === activeCouplet);
+        const show = here.length ? here : tags;
+        pane.innerHTML =
+          `<p class="muted">${here.length ? "آرایه‌های همین بیت." : `${tags.length} آرایه در این شعر. روی بیتی بزن تا فقط آرایه‌های همان بیت بیاید.`}</p>` +
+          show
+            .map(
+              (tag, index) =>
+                `<button class="hit device-hit" type="button" data-tag="${tags.indexOf(tag)}"><div class="kicker">${esc(names.get(tag.deviceId) || "آرایه")} · بیت ${tag.coupletIndex + 1}${tag.uncertain ? " · نامطمئن" : ""}</div><p>${(tag.parts || [])
+                  .map((part) => esc(part.concept?.name || part.text || ""))
+                  .filter(Boolean)
+                  .join(" ← ")}</p></button>`,
+            )
+            .join("") +
+          `<p><a href="#/devices">آرایه‌ها در همه گنجور</a></p>`;
+        pane.querySelectorAll("[data-tag]").forEach((node) => {
+          node.onclick = () => lightTag(tags[Number(node.dataset.tag)]);
+        });
+      } catch (error) {
+        if (error === STALE) return;
+        pane.innerHTML = `<p class="muted">آرایه‌ها نیامد. ${esc(error.message)}</p>`;
+      }
+      return;
+    }
+    if (tab === "kin") {
+      pane.innerHTML = `<p class="muted">می‌آورم…</p>`;
+      try {
+        const qs = `metre=${encodeURIComponent(metre.rhythm)}${rhyme ? `&rhyme=${encodeURIComponent(rhyme)}` : ""}&PageNumber=1&PageSize=9`;
+        const { data, total } = await api(`/poems/similar?${qs}`);
+        const kin = (Array.isArray(data) ? data : []).filter((item) => item.id !== poem.id).slice(0, 8);
+        pane.innerHTML =
+          `<p class="muted">شعرهایی با همین وزن${rhyme ? " و قافیه" : ""}${total ? ` · ${Math.max(total - 1, 0)} شعر` : ""}. جای خوبی برای پیدا کردن استقبال و جواب.</p>` +
+          (kin.length
+            ? kin
+                .map((item) => {
+                  const first = String(item.plainText || "").split(/\r?\n/).find((line) => line.trim()) || "";
+                  return `<a class="hit" href="#/poem/${item.id}"><div class="kicker">${esc(String(item.fullTitle || "").split("»")[0])}</div><strong>${esc(item.title)}</strong><p>${esc(first)}</p></a>`;
+                })
+                .join("")
+            : `<p class="muted">شعر دیگری با همین وزن و قافیه پیدا نشد.</p>`) +
+          `<p><a href="#/vazn?id=${metre.id}">همه شعرهای این وزن</a></p>`;
+      } catch (error) {
+        if (error === STALE) return;
+        pane.innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+      }
+      return;
+    }
+    pane.innerHTML = `<p class="muted">می‌آورم…</p>`;
+    try {
+      if (tab === "music") {
+        const { data } = await api(`/poem/${poem.id}?songs=true&verseDetails=false&recitations=false&comments=false&images=false&navigation=false&catInfo=false`);
+        const songs = data.songs || [];
+        pane.innerHTML = songs.length
+          ? songs
+              .slice(0, 8)
+              .map(
+                (song) =>
+                  `<p><a href="${esc(song.trackUrl)}" rel="noreferrer">${esc(song.artistName || "قطعه")} — ${esc(song.trackName || song.albumName || "")}</a></p>`,
+              )
+              .join("")
+          : `<p class="muted">قطعه موسیقی ثبت نشده.</p>`;
+      }
+      if (tab === "margin") {
+        const { data } = await api(`/poem/${poem.id}?comments=true&verseDetails=false&recitations=false&songs=false&images=false&navigation=false&catInfo=false`);
+        const comments = (data.comments || [])
+          .filter((item) => item.coupletIndex == null || item.coupletIndex === -1 || item.coupletIndex === activeCouplet)
+          .slice(0, 6);
+        const rows = comments
+          .map((item) => {
+            const box = document.createElement("div");
+            box.innerHTML = item.htmlComment || "";
+            return `<article class="card"><div class="kicker">${esc(item.authorName || "خواننده")}</div><p>${esc(box.textContent || "")}</p></article>`;
+          })
+          .join("");
+        pane.innerHTML =
+          (rows || `<p class="muted">حاشیه‌ای برای این بیت نیست.</p>`) +
+          `<p><a href="https://ganjoor.net${esc(poem.fullUrl)}" rel="noreferrer">نوشتن حاشیه در گنجور</a></p>`;
+      }
+    } catch (error) {
+      pane.innerHTML = `<p class="muted">این بخش نیامد. ${esc(error.message)}</p>`;
+    }
+  }
+  document.querySelector("#tabs").onclick = (event) => {
+    const button = event.target.closest("[data-tab]");
+    if (!button) return;
+    tab = button.dataset.tab;
+    renderPane();
+  };
+  document.querySelector("#verses").onclick = async (event) => {
+    const word = event.target.closest(".word");
+    const verse = event.target.closest(".verse");
+    if (!verse) return;
+    activeCouplet = Number(verse.dataset.couplet);
+    markCouplet();
+    openSheet();
+    if (word) {
+      tab = "mirror";
+      const term = bare(word.textContent || "");
+      pane.innerHTML = `<p class="muted">می‌گردم…</p>`;
+      document.querySelectorAll("#tabs .chip").forEach((node) => node.classList.toggle("on", node.dataset.tab === "mirror"));
+      try {
+        const poetFilter = poet.id ? `&poetId=${poet.id}` : "";
+        const { data, total } = await api(`/poems/search?term=${encodeURIComponent(term)}&pageNumber=1&pageSize=5${poetFilter}`);
+        const hits = (Array.isArray(data) ? data : [])
+          .map((item) => {
+            const first = String(item.plainText || "").split(/\r?\n/).find((line) => line.trim()) || "";
+            return `<a class="hit" href="#/poem/${item.id}"><strong>${esc(item.title)}</strong><p>${esc(first)}</p></a>`;
+          })
+          .join("");
+        pane.innerHTML = `<p>واژه «${esc(term)}» در آثار ${esc(poet.nickname || poet.name || "این شاعر")}${total ? `، ${total} شعر` : ""}</p>${hits || `<p class="muted">در آثار همین شاعر نیامد.</p>`}<p><a href="#/search?q=${encodeURIComponent(term)}">در همه گنجور</a></p>`;
+      } catch (error) {
+        pane.innerHTML = `<p class="muted">${esc(error.message)}</p>`;
+      }
+      return;
+    }
+    if (!["device", "margin"].includes(tab)) tab = "mean";
+    renderPane();
+  };
+  markCouplet();
+  renderPane();
+  document.querySelector("#mark").onclick = (event) => {
+    store.toggle(poem.id);
+    const on = store.get().marks.includes(poem.id);
+    event.currentTarget.textContent = on ? "★ نشان شد" : "☆ نشان";
+    event.currentTarget.setAttribute("aria-pressed", String(on));
+  };
+  document.querySelector("#quiet").onclick = () => {
+    location.hash = quiet ? `#/poem/${poem.id}` : `#/poem/${poem.id}?quiet=1`;
+  };
+  document.querySelector("#note").onchange = (event) => store.note(poem.id, event.target.value);
+  const player = document.querySelector("#player");
+  const picker = document.querySelector("#reciter");
+  if (player && picker) {
+    audioNode = player;
+    let times = [];
+    async function loadSync(rec) {
+      times = [];
+      const note = document.querySelector("#sync-note");
+      if (!rec.inSyncWithText || !rec.xmlText) {
+        if (note) note.textContent = rec.audioArtist ? `خوانش ${rec.audioArtist}` : "";
+        return;
+      }
+      try {
+        const xml = await fetch(rec.xmlText.startsWith("http") ? rec.xmlText : `https://api.ganjoor.net${rec.xmlText}`).then((response) => response.text());
+        times = [...xml.matchAll(/<VerseOrder>(\d+)<\/VerseOrder>\s*<AudioMiliseconds>(\d+)/g)].map((match) => ({
+          order: Number(match[1]),
+          at: Number(match[2]),
+        }));
+        if (note) note.textContent = "بیت با صدای خواننده پیش می‌رود.";
+      } catch {
+        if (note) note.textContent = "صوت هست؛ هم‌زمانی بیت‌ها نیامد.";
+      }
+    }
+    picker.onchange = () => {
+      const rec = recitations[Number(picker.value)];
+      player.src = rec.mp3Url;
+      loadSync(rec);
+    };
+    player.ontimeupdate = () => {
+      if (!times.length) return;
+      const now = player.currentTime * 1000;
+      let order = times[0].order;
+      for (const mark of times) if (mark.at <= now) order = mark.order;
+      document.querySelectorAll(".verse").forEach((node) => {
+        const on = Number(node.dataset.order) === order;
+        if (on && !node.classList.contains("on")) node.scrollIntoView({ block: "nearest" });
+        node.classList.toggle("on", on);
+      });
+    };
+    const listen = document.querySelector("#listen");
+    const syncListen = () => {
+      if (!listen) return;
+      listen.textContent = player.paused ? "▶ گوش بده" : "❚❚ مکث";
+      listen.setAttribute("aria-pressed", String(!player.paused));
+    };
+    if (listen) listen.onclick = () => (player.paused ? player.play() : player.pause());
+    player.onplay = syncListen;
+    player.onpause = syncListen;
+    player.onended = syncListen;
+    loadSync(recitations[0]);
+  }
+}
+
+async function searchPage(query) {
+  const q = (query.get("q") || "").trim();
+  const pageNo = Math.max(1, Number(query.get("p") || 1));
+  const poetId = Number(query.get("poet") || 0);
+  const poetPart = poetId ? `&poet=${poetId}` : "";
+  if (!q) {
+    paint(
+      "جستجو",
+      `<h1>جستجو</h1><p class="lead">یک واژه یا تکه‌ای از بیت را بنویس.</p>
+       <form class="big-search" id="page-search"><input name="q" placeholder="مثلاً سرو، یا: بشنو از نی" aria-label="جستجو" autofocus /><button class="btn primary" type="submit">جستجو</button></form>
+       <p class="chips">${["بشنو از نی", "سرو", "مستی", "توانا بود", "رند"].map((word) => `<a class="chip" href="#/search?q=${encodeURIComponent(word)}">${word}</a>`).join("")}</p>`,
+    );
+    if (input) input.value = "";
+    document.querySelector("#page-search").onsubmit = (event) => {
+      event.preventDefault();
+      const value = String(new FormData(event.currentTarget).get("q") || "").trim();
+      if (value) location.hash = `#/search?q=${encodeURIComponent(value)}`;
+    };
+    return;
+  }
+  loading("جستجو");
+  const { data, total } = await api(`/poems/search?term=${encodeURIComponent(q)}&pageNumber=${pageNo}&pageSize=8${poetId ? `&poetId=${poetId}` : ""}`);
+  const rows = (Array.isArray(data) ? data : [])
+    .map((poem) => {
+      const first = String(poem.plainText || "")
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .slice(0, 2)
+        .join(" / ");
+      const poet = poem.category?.poet;
+      return `<a class="hit" href="#/poem/${poem.id}"><div class="kicker">${esc(poet?.nickname || poet?.name || "")}</div><strong>${esc(poem.fullTitle || poem.title)}</strong><p>${esc(first)}</p></a>`;
+    })
+    .join("");
+  const pages = total ? Math.ceil(total / 8) : 0;
+  paint(
+    "جستجو",
+    `<h1>جستجو</h1>
+     <p class="lead">نتیجه «${esc(q)}»${poetId ? " در آثار یک شاعر" : ""}${total ? ` · ${total} شعر` : ""}</p>
+     ${poetId ? `<p class="chips"><a class="chip" href="#/search?q=${encodeURIComponent(q)}">در همه گنجور</a></p>` : ""}
+     ${!poetId && pageNo === 1 && !/\s/.test(q) ? `<section id="meter" class="meter" aria-live="polite"><p class="muted">شمار این واژه نزد شاعران را می‌آورم…</p></section>` : ""}
+     ${rows ? `<div class="grid">${rows}</div>` : `<p>چیزی پیدا نشد.</p>`}
+     ${pages > 1 ? `<p class="chips">${pageNo > 1 ? `<a class="chip" href="#/search?q=${encodeURIComponent(q)}${poetPart}&p=${pageNo - 1}">قبلی</a>` : ""}<span class="chip">${pageNo} از ${pages}</span>${pageNo < pages ? `<a class="chip" href="#/search?q=${encodeURIComponent(q)}${poetPart}&p=${pageNo + 1}">بعدی</a>` : ""}</p>` : ""}`,
+  );
+  if (input) input.value = q;
+  const meter = document.querySelector("#meter");
+  if (meter) meter.innerHTML = await wordMeter(q).catch((error) => (error === STALE ? "" : `<p class="muted">شمار واژه از گنجور نیامد.</p>`));
+}
+
+// which poets used this word most: count and rate per 10,000 words (formerly the separate «واژه‌سنج» page)
+async function wordMeter(q) {
+  const [{ data }, totalRow] = await Promise.all([
+    api(`/wordcounts/bycat?term=${encodeURIComponent(q)}&PageNumber=1&PageSize=40`),
+    api(`/wordcounts/bycat/count?term=${encodeURIComponent(q)}`).catch((error) => {
+      if (error === STALE) throw error;
+      return { data: null };
+    }),
+  ]);
+  const rows = (Array.isArray(data) ? data : []).filter((row) => row.count > 0);
+  if (!rows.length) return "";
+  const most = Math.max(1, ...rows.map((row) => row.count));
+  const rate = (row) => (row.totalWordCount ? (row.count / row.totalWordCount) * 10000 : 0);
+  const byRate = [...rows].filter((row) => row.totalWordCount > 2000).sort((a, b) => rate(b) - rate(a)).slice(0, 8);
+  const topRate = Math.max(0.0001, ...byRate.map(rate));
+  const total = totalRow?.data?.count;
+  const bar = (row, width, value, cls = "") =>
+    `<a class="barrow ${cls}" href="#/search?q=${encodeURIComponent(q)}&poet=${row.poetId}"><span>${esc(row.name)}</span><i style="width:${width.toFixed(1)}%"></i><b>${value}</b></a>`;
+  return `<h2 class="section">«${esc(q)}» نزد شاعران${total ? ` · ${Number(total).toLocaleString("fa-IR")} بار در همه گنجور` : ""}</h2>
+    <div class="meter-cols">
+      <div><p class="muted">بیشترین شمار</p><div class="bars">${rows.slice(0, 8).map((row) => bar(row, (row.count / most) * 100, row.count.toLocaleString("fa-IR"))).join("")}</div></div>
+      <div><p class="muted">بیشترین نسبت (در هر ده هزار واژه؛ دیوان‌های زیر دو هزار واژه حساب نشده)</p><div class="bars">${byRate.map((row) => bar(row, (rate(row) / topRate) * 100, rate(row).toLocaleString("fa-IR", { maximumFractionDigits: 1 }), "lapis")).join("")}</div></div>
+    </div>
+    <p class="muted">شمارش واژهٔ کامل است، نه پاره‌ای از واژهٔ دیگر. روی نام شاعر بزن تا شعرهایش با این واژه بیاید.</p>
+    <h2 class="section">شعرها</h2>`;
+}
+
+// A map you first see whole, then wander in: drag to pan, wheel or two fingers to zoom.
+// Pins keep one screen size; labels that would collide are hidden, biggest first wins.
 function atlasStage(atlas) {
   const stage = document.createElement("div");
   stage.className = "atlas-stage";
   stage.tabIndex = 0;
-  stage.setAttribute("aria-label", "بوم تعاملی؛ با کشیدن جابه‌جا شوید و با چرخ ماوس بزرگ‌نمایی کنید");
+  stage.setAttribute("aria-label", "نقشه؛ با کشیدن جابه‌جا شو، با چرخ یا دو انگشت بزرگ‌نمایی کن، صفر برای نمای کل");
   atlas.replaceWith(stage);
   stage.append(atlas);
   stage.insertAdjacentHTML(
     "beforeend",
-    `<div class="stage-ctl" role="toolbar" aria-label="بزرگ‌نمایی"><button type="button" data-zoom="in" aria-label="بزرگ‌تر">+</button><button type="button" data-zoom="out" aria-label="کوچک‌تر">−</button><button type="button" data-zoom="fit">نمای کل</button><button type="button" data-zoom="full">تمام‌صفحه</button></div>`,
+    `<div class="stage-ctl" role="toolbar" aria-label="بزرگ‌نمایی"><button type="button" data-zoom="in" aria-label="بزرگ‌تر">+</button><button type="button" data-zoom="out" aria-label="کوچک‌تر">−</button><button type="button" data-zoom="fit">نمای کل</button></div>`,
   );
-  let k = 1, tx = 0, ty = 0, frame = 0;
+  let k = 1;
+  let tx = 0;
+  let ty = 0;
+  let frame = 0;
   const size = () => ({ w: stage.clientWidth || 1, h: stage.clientHeight || 1 });
   const clamp = () => {
     const { w, h } = size();
@@ -348,6 +936,7 @@ function atlasStage(atlas) {
   };
   const declutter = () => {
     const box = stage.getBoundingClientRect();
+    // a label may not cover another label or another city's dot
     const dots = [...atlas.querySelectorAll(".pin i, .pin circle")].map((dot) => ({ r: dot.getBoundingClientRect(), pin: dot.parentElement }));
     const taken = [];
     const pins = [...atlas.querySelectorAll(".pin")].sort((a, b) => (Number(b.dataset.w) || 0) - (Number(a.dataset.w) || 0));
@@ -363,14 +952,17 @@ function atlasStage(atlas) {
       else taken.push(r);
     }
   };
-  const renderView = () => {
+  const render = () => {
     clamp();
     atlas.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${k.toFixed(4)})`;
     atlas.style.setProperty("--inv", (1 / k).toFixed(4));
     stage.classList.toggle("zoomed", k > 1.02);
     declutter();
   };
-  const draw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(renderView); };
+  const draw = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(render);
+  };
   const zoomAt = (sx, sy, factor) => {
     const next = Math.min(Math.max(k * factor, 1), 8);
     tx = sx - ((sx - tx) * next) / k;
@@ -379,31 +971,34 @@ function atlasStage(atlas) {
     draw();
   };
   const pointers = new Map();
-  let travelled = 0, pinch = 0;
-  stage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".stage-ctl")) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  let travelled = 0;
+  let pinch = 0;
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.target.closest(".stage-ctl")) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     travelled = 0;
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       pinch = Math.hypot(a.x - b.x, a.y - b.y);
     }
   });
-  stage.addEventListener("pointermove", (e) => {
-    const last = pointers.get(e.pointerId);
+  stage.addEventListener("pointermove", (event) => {
+    const last = pointers.get(event.pointerId);
     if (!last) return;
-    const now = { x: e.clientX, y: e.clientY };
+    const now = { x: event.clientX, y: event.clientY };
     const box = stage.getBoundingClientRect();
     if (pointers.size === 1) {
       travelled += Math.abs(now.x - last.x) + Math.abs(now.y - last.y);
       if (travelled > 6) {
-        if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+        if (!stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId);
         stage.classList.add("grab");
-        tx += now.x - last.x; ty += now.y - last.y; draw();
+        tx += now.x - last.x;
+        ty += now.y - last.y;
+        draw();
       }
-      pointers.set(e.pointerId, now);
+      pointers.set(event.pointerId, now);
     } else if (pointers.size === 2) {
-      pointers.set(e.pointerId, now);
+      pointers.set(event.pointerId, now);
       const [a, b] = [...pointers.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       travelled += 20;
@@ -411,499 +1006,768 @@ function atlasStage(atlas) {
       pinch = d;
     }
   });
-  const lift = (e) => {
-    pointers.delete(e.pointerId);
+  const lift = (event) => {
+    pointers.delete(event.pointerId);
     if (pointers.size < 2) pinch = 0;
     if (!pointers.size) stage.classList.remove("grab");
   };
   stage.addEventListener("pointerup", lift);
   stage.addEventListener("pointercancel", lift);
-  stage.addEventListener("click", (e) => {
-    if (travelled > 6 && !e.target.closest(".stage-ctl")) { e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  stage.addEventListener("wheel", (e) => {
-    if (!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault();
+  // a drag must not count as a click on a pin
+  stage.addEventListener(
+    "click",
+    (event) => {
+      if (travelled > 6 && !event.target.closest(".stage-ctl")) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    },
+    true,
+  );
+  stage.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      const box = stage.getBoundingClientRect();
+      zoomAt(event.clientX - box.left, event.clientY - box.top, Math.exp(-event.deltaY * (event.ctrlKey ? 0.01 : 0.0018)));
+    },
+    { passive: false },
+  );
+  stage.addEventListener("dblclick", (event) => {
+    event.preventDefault();
     const box = stage.getBoundingClientRect();
-    zoomAt(e.clientX - box.left, e.clientY - box.top, Math.exp(-e.deltaY * 0.008));
-  }, { passive: false });
-  stage.addEventListener("dblclick", (e) => {
-    e.preventDefault();
-    const box = stage.getBoundingClientRect();
-    zoomAt(e.clientX - box.left, e.clientY - box.top, 2);
+    zoomAt(event.clientX - box.left, event.clientY - box.top, 2);
   });
-  const reset = () => { k = 1; tx = 0; ty = 0; draw(); };
-  stage.querySelector(".stage-ctl").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-zoom]");
-    if (!btn) return;
+  const reset = () => {
+    k = 1;
+    tx = 0;
+    ty = 0;
+    draw();
+  };
+  stage.querySelector(".stage-ctl").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-zoom]");
+    if (!button) return;
     const { w, h } = size();
-    if (btn.dataset.zoom === "in") zoomAt(w / 2, h / 2, 1.6);
-    else if (btn.dataset.zoom === "out") zoomAt(w / 2, h / 2, 1 / 1.6);
-    else if (btn.dataset.zoom === "full") {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else stage.requestFullscreen?.().catch(() => stage.classList.toggle("wide"));
-    } else reset();
+    if (button.dataset.zoom === "in") zoomAt(w / 2, h / 2, 1.6);
+    else if (button.dataset.zoom === "out") zoomAt(w / 2, h / 2, 1 / 1.6);
+    else reset();
+  });
+  stage.addEventListener("keydown", (event) => {
+    const { w, h } = size();
+    const moves = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] };
+    if (moves[event.key]) {
+      event.preventDefault();
+      tx += moves[event.key][0];
+      ty += moves[event.key][1];
+      draw();
+    } else if (event.key === "+" || event.key === "=") zoomAt(w / 2, h / 2, 1.4);
+    else if (event.key === "-") zoomAt(w / 2, h / 2, 1 / 1.4);
+    else if (event.key === "0" || event.key === "۰") reset();
   });
   const watch = new ResizeObserver(() => (document.body.contains(stage) ? draw() : watch.disconnect()));
   watch.observe(stage);
+  // fly to a point given in percent of the map
+  const focusOn = (px, py, zoom = 2.6) => {
+    const { w, h } = size();
+    k = Math.max(k, zoom);
+    tx = w / 2 - (px / 100) * w * k;
+    ty = h / 2 - (py / 100) * h * k;
+    draw();
+  };
   draw();
   document.fonts?.ready.then(draw);
-  return { refresh: draw, reset };
+  return { refresh: draw, reset, focusOn };
 }
 
-/* ==========================================================================
-   صفحهٔ اصلی یکپارچه (Landing Page)
-   ========================================================================== */
-const STUDIO_TABS = [
-  { id: "tree", label: "هم‌عصران و نقشه" },
-  { id: "bridges", label: "پل‌های تضمین" },
-  { id: "people", label: "مردمان شعر" },
-  { id: "devices", label: "آرایه‌های ادبی" },
-  { id: "words", label: "واژه‌سنج و جستجو" },
-  { id: "places", label: "جای‌ها در شعر" },
-  { id: "vazn", label: "وزن‌ها و عروض" },
-];
+async function mapPage(query) {
+  loading("نقشه");
+  const { data: poets } = await api("/poets");
+  const placed = poets.filter((poet) => poet.birthPlaceLatitude && poet.birthPlaceLongitude && poet.birthYearInLHijri && poet.deathYearInLHijri);
+  const min = Math.min(...placed.map((poet) => poet.birthYearInLHijri));
+  const max = Math.max(...placed.map((poet) => poet.deathYearInLHijri));
+  let year = Number(query.get("y") || 750);
+  if (year < min) year = min;
+  if (year > max) year = max;
 
-let landingState = { mounted: false, poets: [], activeTool: "tree", activateTool: null };
-
-async function landingPage(opts = {}) {
-  const targetTool = opts.tool || "tree";
-  const scrollTarget = opts.scrollTo || null;
-
-  if (landingState.mounted && document.querySelector("#studio-stage") && landingState.activateTool) {
-    if (opts.tool) await landingState.activateTool(targetTool, opts.params || {}, false);
-    if (scrollTarget) document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
+  // every birthplace of every age, so the whole picture is always there in faint
+  const cities = new Map();
+  for (const poet of placed) {
+    const point = project(poet.birthPlaceLongitude, poet.birthPlaceLatitude);
+    if (point.x < 0 || point.x > 100 || point.y < 0 || point.y > 100) continue;
+    const city = cityOf(poet);
+    if (!cities.has(city)) cities.set(city, point);
   }
+  const ghosts = [...cities.values()].map((point) => `<i class="ghost" style="left:${point.x}%;top:${point.y}%"></i>`).join("");
 
-  loading("گنجور نو");
-  const { data: poetsRaw } = await api("/poets").catch(() => ({ data: [] }));
-  const poets = Array.isArray(poetsRaw) ? poetsRaw : [];
-  const tPoets = timelinePoets(poets);
-  landingState.poets = poets;
+  // how many poets were alive in each decade, drawn behind the slider
+  const decades = [];
+  for (let y = Math.floor(min / 10) * 10; y <= max; y += 10) decades.push({ y, n: placed.filter((poet) => poet.birthYearInLHijri <= y + 5 && poet.deathYearInLHijri >= y + 5).length });
+  const peak = Math.max(1, ...decades.map((item) => item.n));
+  const spark = `<svg class="spark" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 ${decades
+    .map((item) => `L${(((item.y + 5 - min) / (max - min)) * 1000).toFixed(1)},${(40 - (item.n / peak) * 36).toFixed(1)}`)
+    .join(" ")} L1000,40 Z"/></svg>`;
+  const ticks = [];
+  for (let mark = Math.ceil(min / 100) * 100; mark < max; mark += 100) ticks.push(mark);
 
   paint(
-    "اقلیم دیداری شعر پارسی",
-    `
-    <!-- ۱. هیروی تحریریه با حال‌وهوای ایرانی -->
-    <section class="hero">
-      <div class="hero-ornament">هزار سال شعر پارسی · ${fa(poets.length)} شاعر</div>
-      <h1 class="hero-title">اقلیم دیداری <span>شعر پارسی</span></h1>
-      <p class="hero-lead">از خط زمان هم‌عصران و نقشهٔ زادگاه‌ها تا پل‌های تضمین، تبارنامهٔ شاهنامه، آرایه‌ها و عروض — همه در یک صفحه.</p>
-      <div class="hero-search-wrap">
-        <form class="hero-search" id="hero-search-form" role="search">
-          <span class="hero-search-icon" aria-hidden="true">⌕</span>
-          <input id="hero-q" name="q" placeholder="نام شاعر (مثل بیدل، حافظ)، واژه یا تکه‌ای از بیت…" autocomplete="off" />
-          <button type="submit">جستجو</button>
-        </form>
-        <div class="suggest-drop" id="hero-suggest" hidden></div>
-      </div>
-      <div class="story-pills" id="story-pills" aria-label="پیشنهادهای کاوش">
-        <button type="button" class="story-pill" data-story="bidel"><i>✦</i> بیدل و هم‌عصران سبک هندی</button>
-        <button type="button" class="story-pill" data-story="eshgh"><i>≋</i> «عشق» نزد کدام شاعر پررنگ‌تر است؟</button>
-        <button type="button" class="story-pill" data-story="naser"><i>⌖</i> سفر هفت‌سالهٔ ناصرخسرو</button>
-        <button type="button" class="story-pill" data-story="rostam"><i>◈</i> تبارنامهٔ رستم در شاهنامه</button>
-      </div>
-    </section>
-
-    <!-- ۲. استودیوی یکپارچهٔ ۷ ابزار واقعی -->
-    <section class="studio" id="studio" aria-label="ابزارهای دیداری گنجور نو">
-      <nav class="studio-rail" id="studio-rail" role="tablist">
-        ${STUDIO_TABS.map(
-          (t) => `<button type="button" class="studio-tab ${t.id === targetTool ? "active" : ""}" role="tab" aria-selected="${t.id === targetTool}" data-tool="${t.id}">${TAB_ICONS[t.id]}<span>${t.label}</span></button>`,
-        ).join("")}
-      </nav>
-      <div class="studio-stage" id="studio-stage"></div>
-    </section>
-
-    <!-- ۳. تالار شاعران -->
-    <section class="landing-section" id="poets-wall">
-      <div class="section-head">
-        <div>
-          <h2>تالار شاعران</h2>
-          <p class="tool-sub">از رودکی تا امروز؛ روی هر شاعر بزنید تا وارد صفحهٔ دیوان و آثارش شوید.</p>
-        </div>
-        <div class="inline-search" style="margin:0;min-width:min(100%, 280px);">
-          <input id="poets-wall-q" placeholder="پالایش نام شاعر یا شهر…" autocomplete="off" />
-        </div>
-      </div>
-      <div class="poets-grid" id="poets-wall-grid"></div>
-      <p style="text-align:center;margin-top:14px;" id="poets-wall-more-wrap"></p>
-    </section>
-
-    <!-- ۴. کتابخانهٔ من -->
-    <section class="landing-section" id="my-shelf">
-      <div class="section-head">
-        <div>
-          <h2>کتابخانهٔ من</h2>
-          <p class="tool-sub">شعرهای نشان‌شده، یادداشت‌ها و آخرین خوانش‌های شما (ذخیره‌شده روی همین دستگاه).</p>
-        </div>
-      </div>
-      <div id="my-shelf-body"><p class="muted">در حال خواندن کتابخانه…</p></div>
-    </section>
-    `,
+    "نقشه",
+    `<h1>هم‌عصران</h1>
+     <nav class="views" aria-label="نما"><a href="#/tree">روی خط زمان</a><a href="#/map" aria-current="page">روی نقشهٔ زادگاه‌ها</a></nav>
+     <p class="lead">هر سال را که برگزینی، شاعرانی که آن سال زنده بودند در زادگاهشان روشن می‌شوند. نقطه‌های کم‌رنگ زادگاه همه شاعران همه دوره‌هاست. اندازه نقطه، شمار شاعران زنده آن شهر است. بکش، بزرگ کن، یا دکمه پخش را بزن تا زمان راه بیفتد.</p>
+     <div class="year">
+       <div class="year-top"><button type="button" class="play" id="play" aria-label="پخش">▶</button><span>سفر در زمان</span><strong id="year-label"></strong></div>
+       <div class="scale">${spark}
+         <input id="year" type="range" min="${min}" max="${max}" value="${year}" aria-label="سال هجری" />
+         <div class="ticks">${ticks.map((mark) => `<span class="${mark % 200 ? "minor" : ""}" style="left:${((mark - min) / (max - min)) * 100}%">${mark}</span>`).join("")}</div>
+       </div>
+     </div>
+     <div class="atlas realm" id="atlas" aria-label="گستره شهرهای شعر فارسی"><div class="ghosts">${ghosts}</div><div id="pins"></div></div>
+     <p class="muted" id="alive-count"></p>
+     <div class="grid" id="city-list"></div>
+     <div id="far"></div>`,
   );
+  const atlas = document.querySelector("#atlas");
+  const view = atlasStage(atlas);
+  const pinsBox = document.querySelector("#pins");
+  const slider = document.querySelector("#year");
+  const label = document.querySelector("#year-label");
+  const count = document.querySelector("#alive-count");
+  const list = document.querySelector("#city-list");
+  const farBox = document.querySelector("#far");
 
-  landingState.mounted = true;
-  const stageEl = document.querySelector("#studio-stage");
-  const railEl = document.querySelector("#studio-rail");
-
-  let toolToken = 0;
-  const activateTool = async (toolId, params = {}, updateUrl = true) => {
-    stopTimers();
-    const mine = ++toolToken;
-    landingState.activeTool = toolId;
-    railEl.querySelectorAll(".studio-tab").forEach((btn) => {
-      const on = btn.dataset.tool === toolId;
-      btn.classList.toggle("active", on);
-      btn.setAttribute("aria-selected", String(on));
-    });
-    if (updateUrl) {
-      const urlMap = {
-        tree: params.view === "map" ? `#/map${params.y ? `?y=${params.y}` : ""}` : `#/tree${params.poet ? `?poet=${params.poet}` : ""}`,
-        bridges: `#/bridges/${params.id || 2}`,
-        people: params.person ? `#/person/${params.person}` : "#/people",
-        devices: params.device ? `#/device/${params.device}${params.c ? `?c=${params.c}` : ""}` : "#/devices",
-        words: `#/search?q=${encodeURIComponent(params.q || "عشق")}`,
-        places: `#/places${params.all === "1" ? "?all=1" : ""}`,
-        vazn: `#/vazn${params.id ? `?id=${params.id}` : ""}`,
-      };
-      if (urlMap[toolId]) syncHash(urlMap[toolId]);
+  const drawYear = (value) => {
+    year = Number(value);
+    const alive = placed.filter((poet) => poet.birthYearInLHijri <= year && poet.deathYearInLHijri >= year);
+    const groups = new Map();
+    const far = [];
+    for (const poet of alive) {
+      const point = project(poet.birthPlaceLongitude, poet.birthPlaceLatitude);
+      if (point.x < 0 || point.x > 100 || point.y < 0 || point.y > 100) {
+        far.push(poet);
+        continue;
+      }
+      const city = cityOf(poet);
+      const group = groups.get(city) || { city, x: point.x, y: point.y, poets: [], noted: city === "توس" };
+      group.poets.push(poet);
+      groups.set(city, group);
     }
-    stageEl.innerHTML = `<div class="loader"><span class="spin"></span><span>در حال آماده‌سازی ابزار…</span></div>`;
-    try {
-      if (toolId === "tree") await mountContemporariesTool(stageEl, poets, tPoets, params, () => mine !== toolToken);
-      else if (toolId === "bridges") await mountBridgesTool(stageEl, poets, params, () => mine !== toolToken);
-      else if (toolId === "people") await mountPeopleTool(stageEl, params, () => mine !== toolToken);
-      else if (toolId === "devices") await mountDevicesTool(stageEl, params, () => mine !== toolToken);
-      else if (toolId === "words") await mountWordsTool(stageEl, poets, params, () => mine !== toolToken);
-      else if (toolId === "places") await mountPlacesTool(stageEl, params, () => mine !== toolToken);
-      else if (toolId === "vazn") await mountVaznTool(stageEl, params, () => mine !== toolToken);
-    } catch (err) {
-      if (err === STALE || mine !== toolToken) return;
-      stageEl.innerHTML = `<div class="panel"><p class="muted">دریافت داده برای این ابزار با خطا روبه‌رو شد: ${esc(err?.message || "")}</p></div>`;
-    }
-  };
-  landingState.activateTool = activateTool;
-
-  railEl.onclick = (e) => {
-    const btn = e.target.closest("[data-tool]");
-    if (btn) activateTool(btn.dataset.tool, {}, true);
-  };
-
-  /* ── پرسش‌های کنجکاوبرانگیز زیر هیرو ── */
-  document.querySelector("#story-pills").onclick = (e) => {
-    const pill = e.target.closest("[data-story]");
-    if (!pill) return;
-    document.getElementById("studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    const s = pill.dataset.story;
-    if (s === "bidel") activateTool("tree", { poet: 43, view: "timeline" }, true);
-    else if (s === "eshgh") activateTool("words", { q: "عشق" }, true);
-    else if (s === "naser") activateTool("places", {}, true);
-    else if (s === "rostam") activateTool("people", { person: 2 }, true);
+    const most = Math.max(1, ...[...groups.values()].map((group) => group.poets.length));
+    label.textContent = `سال ${yr(year)} هجری · حدود ${yr(toGregorian(year))} میلادی`;
+    pinsBox.innerHTML = [...groups.values()]
+      .map((group, index) => {
+        const people = group.poets.map((poet) => poet.nickname || poet.name).join("، ");
+        const note = group.noted ? " — گنجور مشهد نوشته" : "";
+        const size = Math.round(10 + Math.sqrt(group.poets.length / most) * 16);
+        const n = group.poets.length;
+        return `<a class="pin" data-city="${index}" data-w="${n}" style="left:${group.x}%;top:${group.y}%" href="#/map?y=${year}" title="${esc(group.city)}: ${esc(people)}${esc(note)}"><span>${esc(group.city)}${n > 1 ? ` <b>${fa(n)}</b>` : ""}</span><i style="width:${size}px;height:${size}px"></i></a>`;
+      })
+      .join("") || `<p class="muted empty-map">در این سال کسی در این گستره نیست.</p>`;
+    count.textContent = `${fa(alive.length)} شاعر در این سال، در ${fa(groups.size)} شهر این گستره.`;
+    list.innerHTML = [...groups.values()]
+      .map(
+        (group, index) =>
+          `<article class="card" id="city-${index}"><strong>${esc(group.city)}</strong>${group.noted ? `<p class="muted">گنجور این زادگاه را مشهد نوشته. در روزگار این شاعران شهر توس بوده، کنار همان نقطه.</p>` : ""}<p class="chips">${group.poets
+            .map((poet) => `<a class="chip" href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)}</a>`)
+            .join("")}</p></article>`,
+      )
+      .join("");
+    farBox.innerHTML = far.length
+      ? `<p class="muted">زادگاه این‌ها دورتر است، در هند یا آناتولی یا شام، و روی این صفحه جا نشده:</p><div class="chips">${far.map((poet) => `<a class="chip" href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)} · ${esc(poet.birthPlace || "")}</a>`).join("")}</div>`
+      : "";
+    history.replaceState(null, "", `#/map?y=${year}`);
+    view.refresh();
   };
 
-  /* ── جستجوی زندهٔ هیرو (کل ردیف قابل کلیک + گزینهٔ واژه‌سنج) ── */
-  const heroForm = document.querySelector("#hero-search-form");
-  const heroInput = document.querySelector("#hero-q");
-  const heroDrop = document.querySelector("#hero-suggest");
-
-  heroInput.addEventListener("input", () => {
-    const q = heroInput.value.trim();
-    const nq = normFa(q);
-    if (nq.length < 2) { heroDrop.hidden = true; return; }
-    const hits = poets.filter((p) => normFa(`${p.nickname || ""} ${p.name || ""} ${p.birthPlace || ""}`).includes(nq)).slice(0, 5);
-    heroDrop.hidden = false;
-    heroDrop.innerHTML =
-      hits
-        .map(
-          (p) => `
-      <div class="suggest-row" data-hero-tree="${p.id}">
-        <div>
-          <strong>${esc(p.nickname || p.name)}</strong>
-          <small>${p.birthYearInLHijri ? `${yr(p.birthYearInLHijri)}–${yr(p.deathYearInLHijri || 0)} ق` : ""}${p.birthPlace ? ` · ${esc(p.birthPlace)}` : ""}</small>
-        </div>
-        <div class="suggest-acts">
-          <button type="button" class="suggest-tag" data-hero-tree="${p.id}">روی خط زمان</button>
-          <a class="suggest-tag" href="#/poet/${p.id}">دیوان اشعار</a>
-        </div>
-      </div>`,
-        )
-        .join("") +
-      `<div class="suggest-row" data-hero-word="${esc(q)}"><div><strong>سنجش بسامد و جستجوی «${esc(q)}»</strong><small>مقایسه در کل دیوان‌های گنجور</small></div><span class="suggest-tag">واژه‌سنج ≋</span></div>`;
+  let timer = 0;
+  const play = document.querySelector("#play");
+  const stop = () => {
+    clearInterval(timer);
+    timer = 0;
+    play.textContent = "▶";
+    play.setAttribute("aria-label", "پخش");
+  };
+  play.onclick = () => {
+    if (timer) return stop();
+    if (year >= max - 5) slider.value = min;
+    play.textContent = "❚❚";
+    play.setAttribute("aria-label", "ایست");
+    timer = setInterval(() => {
+      if (!document.body.contains(play)) return stop();
+      const next = Math.min(max, Number(slider.value) + 5);
+      slider.value = next;
+      drawYear(next);
+      if (next >= max) stop();
+    }, 180);
+  };
+  slider.oninput = () => {
+    stop();
+    drawYear(slider.value);
+  };
+  pinsBox.addEventListener("click", (event) => {
+    const pin = event.target.closest(".pin[data-city]");
+    if (!pin) return;
+    event.preventDefault();
+    const card = document.getElementById(`city-${pin.dataset.city}`);
+    card?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    card?.classList.add("flash");
+    setTimeout(() => card?.classList.remove("flash"), 1200);
   });
-
-  heroDrop.addEventListener("click", (e) => {
-    if (e.target.closest("a")) { heroDrop.hidden = true; return; }
-    const wRow = e.target.closest("[data-hero-word]");
-    if (wRow) {
-      heroDrop.hidden = true;
-      heroInput.value = "";
-      document.getElementById("studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      activateTool("words", { q: wRow.dataset.heroWord }, true);
-      return;
-    }
-    const treeEl = e.target.closest("[data-hero-tree]");
-    if (treeEl) {
-      heroDrop.hidden = true;
-      heroInput.value = "";
-      document.getElementById("studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      activateTool("tree", { poet: treeEl.dataset.heroTree, view: "timeline" }, true);
-    }
-  });
-  document.addEventListener("click", (e) => {
-    if (heroDrop && !e.target.closest(".hero-search-wrap")) heroDrop.hidden = true;
-  });
-  heroForm.onsubmit = (e) => {
-    e.preventDefault();
-    const q = heroInput.value.trim();
-    if (!q) return;
-    heroDrop.hidden = true;
-    document.getElementById("studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    activateTool("words", { q }, true);
-  };
-
-  /* ── تالار شاعران ── */
-  const pinned = [...poets].filter((p) => p.pinOrder).sort((a, b) => a.pinOrder - b.pinOrder);
-  const pinnedIds = new Set(pinned.map((p) => p.id));
-  const orderedPoets = pinned.concat(
-    poets
-      .filter((p) => !pinnedIds.has(p.id))
-      .sort((a, b) => (a.birthYearInLHijri || 9999) - (b.birthYearInLHijri || 9999) || (a.nickname || "").localeCompare(b.nickname || "", "fa")),
-  );
-  const wallGrid = document.querySelector("#poets-wall-grid");
-  const wallQ = document.querySelector("#poets-wall-q");
-  const wallMore = document.querySelector("#poets-wall-more-wrap");
-  let showAllPoets = false;
-
-  const drawWall = () => {
-    const q = normFa(wallQ.value);
-    const list = orderedPoets.filter((p) => !q || normFa(`${p.nickname || ""} ${p.name || ""} ${p.birthPlace || ""}`).includes(q));
-    const slice = q || showAllPoets ? list : list.slice(0, 24);
-    wallGrid.innerHTML =
-      slice
-        .map((p) => {
-          const letter = esc((p.nickname || p.name || "؟").slice(0, 1));
-          const img = p.imageUrl ? `<img alt="" loading="lazy" src="https://api.ganjoor.net${esc(p.imageUrl)}" onerror="this.remove()" />` : "";
-          const yrs = p.birthYearInLHijri ? `${yr(p.birthYearInLHijri)}–${p.deathYearInLHijri ? yr(p.deathYearInLHijri) : "؟"} ق` : "";
-          return `<a class="face" href="#/poet/${p.id}"><span class="medal">${img}<b>${letter}</b></span><strong>${esc(p.nickname || p.name)}</strong><small>${esc(p.birthPlace || "")}${yrs ? " · " + yrs : ""}</small></a>`;
-        })
-        .join("") || `<p class="muted">شاعری با این نام پیدا نشد.</p>`;
-    wallMore.innerHTML =
-      !q && !showAllPoets && list.length > 24
-        ? `<button type="button" class="btn" id="btn-show-all-poets">نمایش همهٔ ${fa(list.length)} شاعر</button>`
-        : "";
-    document.querySelector("#btn-show-all-poets")?.addEventListener("click", () => { showAllPoets = true; drawWall(); });
-  };
-  wallQ.oninput = drawWall;
-  drawWall();
-
-  renderShelf(document.querySelector("#my-shelf-body"));
-  await activateTool(targetTool, opts.params || {}, false);
-  if (scrollTarget) {
-    setTimeout(() => document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-  }
+  drawYear(year);
 }
 
-async function renderShelf(container) {
-  if (!container) return;
-  const saved = store.get();
-  const noteIds = Object.entries(saved.notes).filter(([, t]) => String(t).trim()).map(([id]) => Number(id));
-  const ids = [...new Set([...saved.marks, ...noteIds, ...saved.history])].slice(0, 12);
-  if (!ids.length) {
-    container.innerHTML = `<p class="muted">هنوز شعری را نشان نکرده‌اید یا نخوانده‌اید. با باز کردن هر شعر می‌توانید آن را نشان کنید یا یادداشت بنویسید تا همین‌جا بماند.</p>`;
-    return;
-  }
-  const items = await Promise.all(
-    ids.map((id) =>
-      api(`/poem/${id}?catInfo=true&verseDetails=false&recitations=false&navigation=false&comments=false&images=false&songs=false`)
-        .then((r) => r.data)
-        .catch(() => null),
-    ),
-  );
-  const valid = items.filter(Boolean);
-  container.innerHTML = valid.length
-    ? `<div class="grid">${valid
-        .map((poem) => {
-          const p = poem.category?.poet;
-          const isMark = saved.marks.includes(poem.id);
-          const note = saved.notes[poem.id];
-          return `<a class="hit" href="#/poem/${poem.id}"><div class="kicker">${isMark ? "★ نشان‌شده · " : ""}${esc(p?.nickname || p?.name || "")}</div><strong>${esc(poem.title)}</strong>${note ? `<p>یادداشت: ${esc(truncateWords(note, 90))}</p>` : ""}</a>`;
-        })
+async function libraryPage() {
+  const data = store.get();
+  const block = async (ids, empty) => {
+    if (!ids.length) return `<p class="muted">${empty}</p>`;
+    const cards = await Promise.all(
+      ids.slice(0, 12).map(async (id) => {
+        try {
+          const { data: poem } = await api(`/poem/${id}?catInfo=true&verseDetails=false&recitations=false&navigation=false&comments=false&images=false&songs=false`);
+          const poet = poem.category?.poet;
+          return `<a class="card" href="#/poem/${id}"><div class="kicker">${esc(poet?.nickname || "")}</div><strong>${esc(poem.title)}</strong></a>`;
+        } catch (error) {
+          if (error === STALE) throw error;
+          return "";
+        }
+      }),
+    );
+    return `<div class="grid">${cards.join("")}</div>`;
+  };
+  loading("کتابخانه");
+  const notes = Object.entries(data.notes).filter(([, text]) => String(text).trim());
+  const [marksHtml, historyHtml] = await Promise.all([
+    block(data.marks, "هنوز شعری را نشان نکرده‌ای. در صفحه هر شعر دکمه «نشان» را بزن."),
+    block(data.history, "هنوز شعری نخوانده‌ای."),
+  ]);
+  const noteHtml = notes.length
+    ? `<div class="grid">${notes
+        .slice(0, 12)
+        .map(([id, text]) => `<article class="card"><a href="#/poem/${id}">یادداشت شعر</a><p class="muted">${esc(text)}</p></article>`)
         .join("")}</div>`
-    : `<p class="muted">موردی در کتابخانه نیست.</p>`;
+    : `<p class="muted">یادداشتی نیست.</p>`;
+  paint(
+    "کتابخانه",
+    `<h1>کتابخانه من</h1>
+     <p class="lead">نشان و یادداشت فقط روی همین دستگاه می‌ماند.</p>
+     <div class="stats"><div class="stat"><b>${data.marks.length}</b>نشان</div><div class="stat"><b>${notes.length}</b>یادداشت</div><div class="stat"><b>${data.history.length}</b>خوانده‌شده</div></div>
+     <h2 class="section">نشان‌ها</h2>${marksHtml}
+     <h2 class="section">یادداشت‌ها</h2>${noteHtml}
+     <h2 class="section">خاطره‌نگار</h2>${historyHtml}`,
+  );
 }
 
-/* ==========================================================================
-   ابزار ۱: هم‌عصران و نقشهٔ زادگاه‌ها (حفظ وضعیت شاعر/سال در سوییچ درجا!)
-   ========================================================================== */
-async function mountContemporariesTool(container, allPoets, poets, params, isStale) {
-  const learn = await local().catch(() => ({}));
-  if (isStale()) return;
-
-  let viewMode = params.view === "map" ? "map" : "timeline";
-  const shared = { poetId: params.poet ? String(params.poet) : null, year: Number(params.y || 750) };
-
-  container.innerHTML = `
-    <div class="tool-head">
-      <div>
-        <h2>هم‌عصران و جغرافیای زادگاه‌ها</h2>
-        <p class="tool-sub">زندگی ${fa(poets.length)} شاعر از راست به چپ؛ میان خط زمان و نقشهٔ زادگاه‌ها با حفظ سال و شاعر جابه‌جا شوید.</p>
-      </div>
-      <div class="seg-switch" role="tablist" aria-label="نمای هم‌عصران">
-        <button type="button" class="seg-btn ${viewMode === "timeline" ? "active" : ""}" data-subview="timeline">خط زمان</button>
-        <button type="button" class="seg-btn ${viewMode === "map" ? "active" : ""}" data-subview="map">نقشهٔ زادگاه‌ها</button>
-      </div>
-    </div>
-    <div id="contemp-body"></div>
-  `;
-
-  const body = container.querySelector("#contemp-body");
-  const switchView = (mode) => {
-    stopTimers();
-    viewMode = mode;
-    container.querySelectorAll("[data-subview]").forEach((b) => b.classList.toggle("active", b.dataset.subview === mode));
-    if (mode === "timeline") {
-      syncHash(`#/tree${shared.poetId ? `?poet=${shared.poetId}` : ""}`);
-      renderTimelineCanvas(body, poets, learn, shared);
-    } else {
-      syncHash(`#/map?y=${shared.year}`);
-      renderBirthplaceMap(body, allPoets, shared);
+async function bridgesPage(id) {
+  loading("پل‌ها");
+  const [{ data }, { data: quoted }] = await Promise.all([api(`/poet/${id}`), api(`/quoted?poetId=${id}&published=true`)]);
+  const poet = data.poet;
+  const links = new Map();
+  for (const item of Array.isArray(quoted) ? quoted : []) {
+    if (!item.relatedPoetId || item.relatedPoetId === poet.id || item.rejected) continue;
+    const row = links.get(item.relatedPoetId) || {
+      id: item.relatedPoetId,
+      name: item.cachedRelatedPoemPoetName || "شاعر",
+      died: item.cachedRelatedPoemPoetDeathYearInLHijri || 0,
+      n: 0,
+      before: 0,
+      after: 0,
+      both: 0,
+      samples: [],
+    };
+    row.n += 1;
+    if (item.isPriorToRelated) row.before += 1;
+    else row.after += 1;
+    if (item.claimedByBothPoets) row.both += 1;
+    if (row.samples.length < 3)
+      row.samples.push({
+        mine: item.poemId,
+        theirs: item.relatedPoemId,
+        line: [item.coupletVerse1, item.coupletVerse2].filter(Boolean).join(" / "),
+        other: [item.relatedCoupletVerse1, item.relatedCoupletVerse2].filter(Boolean).join(" / "),
+        title: item.cachedRelatedPoemFullTitle || "",
+      });
+    links.set(item.relatedPoetId, row);
+  }
+  const rows = [...links.values()].sort((a, b) => b.n - a.n);
+  // every linked poet on one time axis: bubbles above (area = links), arcs below (who came first)
+  const most = Math.max(1, ...rows.map((row) => row.n));
+  const own = poet.deathYearInLHijri || 0;
+  const dated = rows.filter((row) => row.died);
+  const undated = rows.filter((row) => !row.died);
+  const years = [...dated.map((row) => row.died), ...(own ? [own] : [])];
+  const lo = Math.floor((Math.min(...years, own || Infinity) - 20) / 50) * 50;
+  const hi = Math.ceil((Math.max(...years, own || -Infinity) + 20) / 50) * 50;
+  const GW = Math.round(Math.min(1000, Math.max(540, (root.clientWidth || 1000) * 1.5)));
+  const AXIS = 330;
+  const EDGE = 40;
+  const span = undated.length ? GW - EDGE * 2 - 70 : GW - EDGE * 2;
+  const gx = (year) => GW - EDGE - ((year - lo) / Math.max(1, hi - lo)) * span;
+  const radius = (row) => 4 + Math.sqrt(row.n / most) * 20;
+  const tone = (row) => (row.before && !row.after ? "late" : row.after && !row.before ? "early" : "both");
+  const placedB = [];
+  const bubbles = [...rows]
+    .sort((a, b) => b.n - a.n)
+    .map((row) => {
+      const r = radius(row);
+      const cx = row.died ? gx(row.died) : EDGE + 30;
+      let cy = AXIS - r - 6;
+      for (let tries = 0; tries < 400; tries++) {
+        if (!placedB.some((o) => Math.hypot(o.cx - cx, o.cy - cy) < o.r + r + 2)) break;
+        cy -= 2;
+      }
+      const item = { ...row, r, cx, cy };
+      placedB.push(item);
+      return item;
+    });
+  const ox = own ? gx(own) : GW / 2;
+  // a name is written only where it covers no other name and no other bubble; the rest show on hover
+  const boxes = [{ l: ox - 60, r: ox + 60, t: AXIS - 34, b: AXIS - 6 }];
+  const meets = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+  const hitsBubble = (box, self) => bubbles.some((o) => o !== self && o.cx + o.r * 0.7 > box.l && o.cx - o.r * 0.7 < box.r && o.cy + o.r * 0.7 > box.t && o.cy - o.r * 0.7 < box.b);
+  const labels = new Map();
+  for (const item of bubbles.slice(0, 30)) {
+    const text = `${item.name} ${fa(item.n)}`;
+    const wide = text.length * 6.6 + 4;
+    const spots = [
+      { x: item.cx - item.r - 3, y: item.cy + 4 },
+      { x: item.cx + item.r + 3 + wide, y: item.cy + 4 },
+      { x: item.cx + wide / 2, y: item.cy - item.r - 5 },
+      { x: item.cx - item.r * 0.5, y: item.cy - item.r * 0.7 - 2 },
+      { x: item.cx + item.r * 0.5 + wide, y: item.cy - item.r * 0.7 - 2 },
+    ];
+    for (const spot of spots) {
+      const x = spot.x;
+      const box = { l: x - wide, r: x, t: spot.y - 13, b: spot.y + 3 };
+      if (box.l < 2 || box.r > GW - 2) continue;
+      if (boxes.some((o) => meets(o, box)) || hitsBubble(box, item)) continue;
+      boxes.push(box);
+      labels.set(item.id, { x, y: spot.y, text });
+      break;
     }
+  }
+  // the biggest names that found no room get a callout above the swarm, with a thin leader line
+  const swarmTop = Math.min(...bubbles.map((item) => item.cy - item.r));
+  const rowsY = [swarmTop - 14, swarmTop - 34, swarmTop - 54];
+  const callouts = [];
+  for (const item of bubbles.slice(0, 10)) {
+    if (labels.has(item.id)) continue;
+    const text = `${item.name} ${fa(item.n)}`;
+    const wide = text.length * 6.6 + 4;
+    for (const y of rowsY) {
+      const x = Math.min(GW - 4, Math.max(wide + 4, item.cx + wide / 2));
+      const box = { l: x - wide, r: x, t: y - 13, b: y + 3 };
+      if (boxes.some((o) => meets(o, box))) continue;
+      boxes.push(box);
+      callouts.push({ x, y, text, cx: item.cx, cy: item.cy - item.r });
+      break;
+    }
+  }
+  const gTicks = [];
+  for (let year = lo; year <= hi; year += hi - lo > 600 ? 100 : 50) gTicks.push(year);
+  const top = Math.min(...bubbles.map((item) => item.cy - item.r), ...callouts.map((item) => item.y - 16)) - 10;
+  const graph = rows.length
+    ? `<div class="bridge-map"><svg class="bridge-svg" viewBox="0 ${top} ${GW} ${AXIS + 150 - top}" role="img" aria-label="پل‌های ${esc(poet.nickname || poet.name)} با ${fa(rows.length)} شاعر روی خط زمان">
+        <g class="b-axis">${gTicks.map((year) => `<line x1="${gx(year)}" x2="${gx(year)}" y1="${top}" y2="${AXIS}"/><text x="${gx(year)}" y="${AXIS + 136}">${yr(year)} ق</text>`).join("")}<line class="base" x1="${EDGE}" x2="${GW - EDGE}" y1="${AXIS}" y2="${AXIS}"/></g>
+        ${undated.length ? `<text class="b-note" x="${EDGE + 30}" y="${AXIS + 136}">بی‌تاریخ</text>` : ""}
+        <g class="b-arcs">${bubbles
+          .map((item) => {
+            const lift = Math.min(118, 14 + Math.abs(item.cx - ox) * 0.32);
+            return `<path class="${tone(item)}" d="M${ox.toFixed(1)},${AXIS} Q${((ox + item.cx) / 2).toFixed(1)},${(AXIS + lift * 2).toFixed(1)} ${item.cx.toFixed(1)},${AXIS}" style="stroke-width:${(0.8 + (item.n / most) * 5).toFixed(1)}"/>`;
+          })
+          .join("")}</g>
+        <g class="b-dots">${bubbles
+          .map(
+            (item) =>
+              `<a href="#/bridges/${item.id}"><circle class="${tone(item)}" cx="${item.cx.toFixed(1)}" cy="${item.cy.toFixed(1)}" r="${item.r.toFixed(1)}"><title>${esc(item.name)} · ${fa(item.n)} پیوند${item.died ? ` · درگذشت ${yr(item.died)} ق` : ""}</title></circle>${labels.has(item.id) ? `<text x="${labels.get(item.id).x.toFixed(1)}" y="${labels.get(item.id).y.toFixed(1)}">${esc(labels.get(item.id).text)}</text>` : ""}</a>`,
+          )
+          .join("")}</g>
+        <g class="b-call">${callouts.map((item) => `<line x1="${item.cx.toFixed(1)}" x2="${item.cx.toFixed(1)}" y1="${(item.y + 4).toFixed(1)}" y2="${item.cy.toFixed(1)}"/><text x="${item.x.toFixed(1)}" y="${item.y.toFixed(1)}">${esc(item.text)}</text>`).join("")}</g>
+        <g class="b-self"><line x1="${ox}" x2="${ox}" y1="${AXIS - 8}" y2="${AXIS + 8}"/><circle cx="${ox}" cy="${AXIS}" r="7"/><text x="${ox}" y="${AXIS - 14}">${esc(poet.nickname || poet.name)}</text></g>
+      </svg></div>
+      <p class="key muted b-key"><span class="sw late"></span> شعر ${esc(poet.nickname || poet.name)} پیش‌تر ثبت شده <span class="sw early"></span> شعر آن شاعر پیش‌تر است <span class="sw both"></span> هر دو سو. هر حباب یک شاعر است در سال درگذشتش؛ مساحت حباب و ضخامت کمان، شمار پیوندهاست. روی حباب بزن تا پل‌های آن شاعر باز شود.</p>`
+    : "";
+  const direction = (row) => {
+    if (row.before && !row.after) return `${esc(poet.nickname || poet.name)} پیش‌تر است`;
+    if (row.after && !row.before) return `${esc(row.name)} پیش‌تر است`;
+    return "دوسویه";
   };
-
-  container.querySelectorAll("[data-subview]").forEach((b) => { b.onclick = () => switchView(b.dataset.subview); });
-  switchView(viewMode);
+  paint(
+    "پل‌ها",
+    `<p class="crumb"><a href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)}</a></p>
+     <h1>پل‌های ثبت‌شده</h1>
+     <p class="lead">همه تضمین‌ها و بیت‌های مشترکی که گنجور برای ${esc(poet.nickname || poet.name)} ثبت و منتشر کرده: ${fa(quoted.length)} پیوند با ${fa(rows.length)} شاعر. همه روی خط زمان: چه کسانی پیش از او بودند و چه کسانی پس از او.</p>
+     ${graph}
+     ${
+       rows.length
+         ? `<div class="grid">${rows
+             .map(
+               (row) =>
+                 `<article class="card"><div class="kicker">${fa(row.n)} پیوند · ${direction(row)}${row.both ? ` · ${fa(row.both)} بیت در دیوان هر دو` : ""}</div><strong><a href="#/bridges/${row.id}">${esc(row.name)}</a></strong>${row.samples
+                   .map(
+                     (sample) =>
+                       `<p><a href="#/poem/${sample.mine}">${esc(sample.line)}</a>${sample.other && sample.other !== sample.line ? `<br><a class="muted" href="#/poem/${sample.theirs}">${esc(sample.other)}</a>` : ""}</p>`,
+                   )
+                   .join("")}</article>`,
+             )
+             .join("")}</div>`
+         : `<p>برای این شاعر تضمین یا بیت مشترکی منتشر نشده.</p>`
+     }
+     <p class="muted">«پیش‌تر» یعنی شعر کدام شاعر در گنجور مقدم ثبت شده است. استقبال‌ها (هم‌وزن و هم‌قافیه) را در زبانه «هم‌وزن» صفحه هر شعر ببین.</p>
+     <p><a class="chip" href="#/poet/${poet.id}">بازگشت به شاعر</a></p>`,
+  );
+  const map = document.querySelector(".bridge-map");
+  if (map) {
+    atlasStage(map);
+    map.parentElement.classList.add("bridge-stage");
+  }
 }
 
-function renderTimelineCanvas(container, poets, learn, shared) {
-  const byId = new Map(poets.map((p) => [String(p.id), p]));
-  const regionInfo = new Map(REGIONS.map((r) => [r.key, r]));
-  const used = REGIONS.filter((r) => poets.some((p) => p.region === r.key));
+async function vaznPage(query) {
+  loading("وزن");
+  const { data } = await api("/rhythms?sortOnVerseCount=true");
+  const selected = Number(query.get("id") || 0);
+  const pageNo = Math.max(1, Number(query.get("p") || 1));
+  const rhythms = [...data].sort((a, b) => b.verseCount - a.verseCount);
+  const current = rhythms.find((item) => item.id === selected);
+  let poemsHtml = "";
+  if (current) {
+    const size = 12;
+    const { data: poems, total } = await api(`/poems/similar?metre=${encodeURIComponent(current.rhythm)}&PageNumber=${pageNo}&PageSize=${size}`);
+    const list = Array.isArray(poems) ? poems : [];
+    const pages = total ? Math.ceil(total / size) : list.length === size ? pageNo + 1 : pageNo;
+    poemsHtml = `<h2 class="section">شعرهای این وزن${total ? ` · ${fa(total)}` : ""}</h2>
+      <div class="grid">${list
+        .map((item) => {
+          const first = String(item.plainText || "").split(/\r?\n/).filter((line) => line.trim()).slice(0, 2).join(" / ");
+          return `<a class="hit" href="#/poem/${item.id}"><div class="kicker">${esc(String(item.fullTitle || "").split("»")[0])}</div><strong>${esc(item.title)}</strong><p>${esc(first)}</p></a>`;
+        })
+        .join("")}</div>
+      <p class="chips">${pageNo > 1 ? `<a class="chip" href="#/vazn?id=${selected}&p=${pageNo - 1}">قبلی</a>` : ""}<span class="chip">صفحه ${pageNo}${total ? ` از ${pages}` : ""}</span>${pageNo < pages ? `<a class="chip" href="#/vazn?id=${selected}&p=${pageNo + 1}">بعدی</a>` : ""}</p>`;
+  }
+  // family = the bahr named in the parentheses (هزج، رمل، …); afaeel = the feet before it
+  const parse = (item) => {
+    const m = String(item.rhythm || "").match(/^(.*?)\s*\((.*)\)\s*$/);
+    const afaeel = m ? m[1] : item.rhythm;
+    const name = m ? m[2] : "";
+    const family = (name.split(/\s+/)[0] || "").replace(/[()]/g, "") || "بی‌نام";
+    return { ...item, afaeel, name, family };
+  };
+  const items = rhythms.map(parse);
+  const total = items.reduce((sum, item) => sum + (item.verseCount || 0), 0) || 1;
+  const famMap = new Map();
+  for (const item of items) {
+    const fam = famMap.get(item.family) || { name: item.family, count: 0, items: [] };
+    fam.count += item.verseCount || 0;
+    fam.items.push(item);
+    famMap.set(item.family, fam);
+  }
+  const PALETTE = ["#0a6b60", "#1c39bb", "#b2532f", "#9a7433", "#7a3b5c", "#5b6b1f", "#2f7fa6", "#a0456b", "#6b5aa8"];
+  const families = [...famMap.values()].sort((x, y) => y.count - x.count);
+  families.forEach((fam, i) => (fam.color = i < PALETTE.length ? PALETTE[i] : "#9a9184"));
+  const colorOf = new Map(families.map((fam) => [fam.name, fam.color]));
+  const top10 = items.slice(0, 10).reduce((sum, item) => sum + item.verseCount, 0);
+  const pct = (n) => `${fa(Math.round((n / total) * 1000) / 10)}٪`;
+  const strip = families
+    .map((fam) => {
+      const w = (fam.count / total) * 100;
+      return `<button type="button" class="fam-seg" data-fam="${esc(fam.name)}" style="flex:${w.toFixed(3)};--c:${fam.color}" title="${esc(fam.name)} · ${pct(fam.count)} مصراع · ${fa(fam.items.length)} وزن">${w > 6 ? `<span>${esc(fam.name)}</span><small>${pct(fam.count)}</small>` : ""}</button>`;
+    })
+    .join("");
+  const most = Math.max(1, ...items.map((item) => item.verseCount || 0));
+  const row = (item) =>
+    `<a class="vrow ${item.id === selected ? "on" : ""}" href="#/vazn?id=${item.id}" style="--c:${colorOf.get(item.family)}"><span class="vname"><strong>${esc(item.name || item.afaeel)}</strong>${item.name ? `<small>${esc(item.afaeel)}</small>` : ""}</span><span class="vbar"><i style="width:${Math.max(0.6, (item.verseCount / most) * 100).toFixed(1)}%"></i></span><b>${fa(item.verseCount)}</b></a>`;
+  const cur = current ? parse(current) : null;
+  paint(
+    "وزن",
+    `<h1>وزن‌ها</h1>
+     <p class="lead">وزن، ریتمِ هجاهای بلند و کوتاه در هر مصراع است؛ مثلاً شاهنامه همه‌جا بر «فعولن فعولن فعولن فعل» می‌رود. گنجور ${fa(items.length)} وزن ثبت کرده، اما فقط ده وزن ${pct(top10)} همهٔ مصراع‌ها را ساخته‌اند.</p>
+     ${cur ? `<section class="panel vpick" style="--c:${colorOf.get(cur.family)}"><div class="kicker">${esc(cur.family)}</div><strong>${esc(cur.afaeel)}</strong><p class="muted">${esc(cur.name)} · ${fa(cur.verseCount)} مصراع (${pct(cur.verseCount)} همهٔ مصراع‌ها)</p></section>${poemsHtml}` : ""}
+     <h2 class="section">خانواده‌های وزن</h2>
+     <p class="muted">هر وزن از یک «بحر» می‌آید. پهنای هر تکه، سهم آن بحر از همهٔ مصراع‌های گنجور است. روی یک بحر بزن تا فقط وزن‌های آن بماند.</p>
+     <div class="fam-strip" id="fam-strip">${strip}</div>
+     <h2 class="section" id="vazn-h">پرکاربردترین وزن‌ها</h2>
+     <form class="big-search" id="vazn-filter"><input id="vazn-q" placeholder="نام بحر یا افاعیل، مثلاً هزج یا مفاعیلن" aria-label="پالایش وزن" /></form>
+     <div class="vlist" id="vazn-list"></div>`,
+  );
+  const box = document.querySelector("#vazn-q");
+  const list = document.querySelector("#vazn-list");
+  const head = document.querySelector("#vazn-h");
+  let fam = "";
+  const draw = () => {
+    const q = box.value.trim();
+    const shown = items.filter((item) => (!q || item.rhythm.includes(q)) && (!fam || item.family === fam)).slice(0, q || fam ? 120 : 30);
+    head.textContent = fam ? `بحر ${fam}` : q ? "وزن‌های پیداشده" : "پرکاربردترین وزن‌ها";
+    document.querySelectorAll(".fam-seg").forEach((seg) => seg.classList.toggle("dim", Boolean(fam) && seg.dataset.fam !== fam));
+    list.innerHTML = shown.length
+      ? shown.map(row).join("") + (q || fam ? "" : `<p class="muted">سی وزن پرکاربرد. برای بقیه، بحری را از نوار بالا بزن یا نام وزن را بنویس.</p>`)
+      : `<p class="muted">وزنی با این نام نیست.</p>`;
+  };
+  document.querySelector("#fam-strip").onclick = (event) => {
+    const seg = event.target.closest("[data-fam]");
+    if (!seg) return;
+    fam = fam === seg.dataset.fam ? "" : seg.dataset.fam;
+    draw();
+  };
+  box.oninput = draw;
+  document.querySelector("#vazn-filter").onsubmit = (event) => event.preventDefault();
+  draw();
+}
 
+const REGIONS = [
+  { key: "rum", name: "روم و عراق", color: "#7a3b5c" },
+  { key: "azar", name: "آذربایجان و غرب", color: "#9a7433" },
+  { key: "center", name: "عراق عجم و شمال", color: "#1c39bb" },
+  { key: "fars", name: "فارس و کرمان", color: "#b2532f" },
+  { key: "khorasan", name: "خراسان و فرارود", color: "#0a6b60" },
+  { key: "hind", name: "هند", color: "#5b6b1f" },
+  { key: "none", name: "بی‌نشان", color: "#8a8174" },
+];
+
+function regionOf(poet) {
+  const lat = poet.birthPlaceLatitude;
+  const lon = poet.birthPlaceLongitude;
+  if (!lat || !lon) return "none";
+  if (lon < 45) return "rum";
+  if (lon < 48.5) return "azar";
+  if (lon >= 66 && lat < 33) return "hind";
+  if ((lon >= 56 && lat >= 32.5) || lon >= 60.5) return "khorasan";
+  if (lat < 32.3) return "fars";
+  return "center";
+}
+
+const yr = (value) => Number(value || 0).toLocaleString("fa-IR", { useGrouping: false });
+const toGregorian = (hijri) => Math.round(hijri * 0.970229 + 621.5643);
+
+function timelinePoets(list) {
+  return list
+    .filter((poet) => poet.published !== false && (poet.birthYearInLHijri || poet.deathYearInLHijri))
+    .map((poet) => {
+      let b = poet.birthYearInLHijri || poet.deathYearInLHijri - 60;
+      let d = poet.deathYearInLHijri || poet.birthYearInLHijri + 60;
+      const broken = d < b;
+      if (broken) [b, d] = [d, b];
+      return {
+        ...poet,
+        b,
+        d,
+        broken,
+        sureB: Boolean(poet.birthYearInLHijri && poet.validBirthDate && !broken),
+        sureD: Boolean(poet.deathYearInLHijri && poet.validDeathDate && !broken),
+        region: regionOf(poet),
+        label: poet.nickname || poet.name,
+      };
+    })
+    .sort((x, y) => x.b - y.b || x.d - y.d);
+}
+
+function yearsText(poet) {
+  return `${poet.birthYearInLHijri ? yr(poet.birthYearInLHijri) : ""}${poet.sureB ? "" : "؟"}–${poet.deathYearInLHijri ? yr(poet.deathYearInLHijri) : ""}${poet.sureD ? "" : "؟"} ق`;
+}
+
+async function treePage(query) {
+  loading("خط زمان شاعران");
+  const [{ data }, learn] = await Promise.all([api("/poets"), local().catch(() => ({}))]);
+  const poets = timelinePoets(data);
+  const byId = new Map(poets.map((poet) => [String(poet.id), poet]));
+  const regionInfo = new Map(REGIONS.map((region) => [region.key, region]));
+  const used = REGIONS.filter((region) => poets.some((poet) => poet.region === region.key));
+
+  // content space: time runs right to left, like the reading
   const PX = 0.86;
-  const from = Math.floor(Math.min(...poets.map((p) => p.b)) / 100) * 100;
-  const to = Math.ceil(Math.max(...poets.map((p) => p.d)) / 100) * 100;
+  const from = Math.floor(Math.min(...poets.map((poet) => poet.b)) / 100) * 100;
+  const to = Math.ceil(Math.max(...poets.map((poet) => poet.d)) / 100) * 100;
   const PAD = 18;
   const W = Math.round((to - from) * PX + PAD * 2);
   const x = (year) => W - PAD - (year - from) * PX;
   const yearAt = (cx) => from + (W - PAD - cx) / PX;
 
-  const ROW = 14, KREF = 1.4;
-  const labelYears = (p) => (p.label.length * (p.pinOrder ? 7.6 : 6.8) + 12) / (PX * KREF);
+  // lanes: each bar plus its name, packed so nothing overlaps
+  // names keep one screen size at every zoom, so lanes are packed for the zoom where names appear (KREF)
+  const ROW = 14;
+  const KREF = 1.4;
+  const labelYears = (poet) => (poet.label.length * (poet.pinOrder ? 7.6 : 6.8) + 12) / (PX * KREF);
   const laneEnd = [];
-  for (const p of poets) {
-    let lane = laneEnd.findIndex((end) => end < p.b - 3);
+  for (const poet of poets) {
+    let lane = laneEnd.findIndex((end) => end < poet.b - 3);
     if (lane < 0) lane = laneEnd.length;
-    laneEnd[lane] = p.d + labelYears(p);
-    p.lane = lane;
+    laneEnd[lane] = poet.d + labelYears(poet);
+    poet.lane = lane;
   }
   const H = laneEnd.length * ROW + 16;
-  const yOf = (p) => p.lane * ROW + 4;
+  const yOf = (poet) => poet.lane * ROW + 4;
 
+  // how many poets were alive in each decade
   const decades = [];
-  for (let year = from; year <= to; year += 10) decades.push({ year, n: poets.filter((p) => p.b <= year + 5 && p.d >= year + 5).length });
+  for (let year = from; year <= to; year += 10) decades.push({ year, n: poets.filter((poet) => poet.b <= year + 5 && poet.d >= year + 5).length });
   const peak = decades.reduce((best, item) => (item.n > best.n ? item : best), decades[0]);
-  const toHijri = (g) => Math.round((g - 621.5643) / 0.970229);
+
+  // moments in history (data.json, Gregorian) placed on the Hijri axis
+  const toHijri = (greg) => Math.round((greg - 621.5643) / 0.970229);
   const eras = (learn.events || []).map((item) => ({ ...item, h: toHijri(item.year) })).filter((item) => item.h >= from && item.h <= to);
 
   const gradients = used
-    .map((r) =>
-      [["b", "1", "0.3", "1", "0.6"], ["d", "0.3", "1", "0.4", "1"], ["bd", "0.3", "0.3", "0.35", "0.65"]]
-        .map(([kind, left, right, a, z]) => `<linearGradient id="g-${r.key}-${kind}"><stop offset="0" stop-color="${r.color}" stop-opacity="${left}"/><stop offset="${a}" stop-color="${r.color}"/><stop offset="${z}" stop-color="${r.color}"/><stop offset="1" stop-color="${r.color}" stop-opacity="${right}"/></linearGradient>`)
+    .map((region) =>
+      [
+        ["b", "1", "0.3", "1", "0.6"],
+        ["d", "0.3", "1", "0.4", "1"],
+        ["bd", "0.3", "0.3", "0.35", "0.65"],
+      ]
+        .map(
+          ([kind, left, right, a, z]) =>
+            `<linearGradient id="g-${region.key}-${kind}"><stop offset="0" stop-color="${region.color}" stop-opacity="${left}"/><stop offset="${a}" stop-color="${region.color}"/><stop offset="${z}" stop-color="${region.color}"/><stop offset="1" stop-color="${region.color}" stop-opacity="${right}"/></linearGradient>`,
+        )
         .join(""),
     )
     .join("");
-
-  const fill = (p) => {
-    const kind = (p.sureB ? "" : "b") + (p.sureD ? "" : "d");
-    return kind ? `url(#g-${p.region}-${kind})` : regionInfo.get(p.region).color;
+  const fill = (poet) => {
+    const kind = (poet.sureB ? "" : "b") + (poet.sureD ? "" : "d");
+    return kind ? `url(#g-${poet.region}-${kind})` : regionInfo.get(poet.region).color;
   };
-  const barSvg = (p) => {
-    const y = yOf(p), x1 = x(p.d), width = Math.max(3, x(p.b) - x1), strong = p.pinOrder ? " famous" : "";
-    return `<g class="life${strong}" data-id="${p.id}" data-region="${p.region}" tabindex="0" role="button"><title>${esc(p.name)} · ${esc(yearsText(p))}${p.birthPlace ? ` · ${esc(p.birthPlace)}` : ""}</title><rect class="hit" x="${(x1 - (p.label.length * 7 + 10) / KREF).toFixed(1)}" y="${y}" width="${(width + (p.label.length * 7 + 12) / KREF).toFixed(1)}" height="${ROW}"/><rect class="span" x="${x1.toFixed(1)}" y="${y + (p.pinOrder ? 4 : 5)}" width="${width.toFixed(1)}" height="${p.pinOrder ? 6 : 4}" rx="2" fill="${fill(p)}"/><text x="${(x1 - 3).toFixed(1)}" y="${y + 7}">${esc(p.label)}</text></g>`;
+  const bar = (poet) => {
+    const y = yOf(poet);
+    const x1 = x(poet.d);
+    const width = Math.max(3, x(poet.b) - x1);
+    const strong = poet.pinOrder ? " famous" : "";
+    return `<g class="life${strong}" data-id="${poet.id}" data-region="${poet.region}" tabindex="0" role="button" aria-label="${esc(poet.label)}، ${esc(yearsText(poet))}"><title>${esc(poet.name)} · ${esc(yearsText(poet))}${poet.birthPlace ? ` · ${esc(poet.birthPlace)}` : ""}</title><rect class="hit" x="${(x1 - (poet.label.length * 7 + 10) / KREF).toFixed(1)}" y="${y}" width="${(width + (poet.label.length * 7 + 12) / KREF).toFixed(1)}" height="${ROW}"/><rect class="span" x="${x1.toFixed(1)}" y="${y + (poet.pinOrder ? 4 : 5)}" width="${width.toFixed(1)}" height="${poet.pinOrder ? 6 : 4}" rx="2" fill="${fill(poet)}"/><text x="${(x1 - 3).toFixed(1)}" y="${y + 7}">${esc(poet.label)}</text></g>`;
   };
   const centuries = [];
   for (let year = from; year <= to; year += 100) centuries.push(year);
-  const MINI_W = 160, MINI_H = Math.max(58, Math.min(115, Math.round((MINI_W * H) / W)));
-  const mx = MINI_W / W, my = MINI_H / H;
+  const MINI_W = 168;
+  const MINI_H = Math.max(60, Math.min(120, Math.round((MINI_W * H) / W)));
+  const mx = MINI_W / W;
+  const my = MINI_H / H;
 
-  container.innerHTML = `
-    <div class="inline-search" id="tree-search-wrap">
-      <input id="tree-q" placeholder="پالایش روی خط زمان (نام شاعر یا شهر، مثلاً بیدل، صائب، شیراز…)" autocomplete="off" />
-      <div class="suggest-drop" id="tree-suggest" hidden></div>
-    </div>
-    <p class="chips" id="tree-regions">
-      <button class="chip on" type="button" data-region="">همه سرزمین‌ها</button>
-      ${used.map((r) => `<button class="chip" type="button" data-region="${r.key}" style="--tone:${r.color}"><i class="dot"></i>${r.name} · ${fa(poets.filter((p) => p.region === r.key).length)}</button>`).join("")}
-    </p>
-    <div class="stage" id="stage" tabindex="0">
-      <svg class="stage-head" id="shead" aria-hidden="true"></svg>
-      <svg class="chrono" id="chrono">
-        <defs>${gradients}</defs>
-        <g id="view">
-          <g class="axis">${centuries.map((year) => `<line x1="${x(year)}" x2="${x(year)}" y1="0" y2="${H}"/>`).join("")}</g>
-          <g class="eras">${eras.map((item) => `<line x1="${x(item.h)}" x2="${x(item.h)}" y1="0" y2="${H}"/>`).join("")}</g>
-          <rect class="band" id="band" y="0" height="${H}" hidden/>
-          <g id="arcs"></g>
-          <g id="lives">${poets.map(barSvg).join("")}</g>
-        </g>
-        <g id="tags" aria-hidden="true"></g>
-      </svg>
-      <div class="stage-ctl" role="toolbar">
-        <button type="button" data-zoom="in" aria-label="بزرگ‌تر">+</button>
-        <button type="button" data-zoom="out" aria-label="کوچک‌تر">−</button>
-        <button type="button" data-zoom="fit">نمای کل</button>
-        <button type="button" data-zoom="full">تمام‌صفحه</button>
-      </div>
-      <svg class="mini" id="mini" viewBox="0 0 ${MINI_W} ${MINI_H}" width="${MINI_W}" height="${MINI_H}">
-        ${poets.map((p) => `<rect x="${(x(p.d) * mx).toFixed(1)}" y="${(yOf(p) * my).toFixed(1)}" width="${Math.max(1, (x(p.b) - x(p.d)) * mx).toFixed(1)}" height="${Math.max(1, 4 * my).toFixed(1)}" fill="${regionInfo.get(p.region).color}"/>`).join("")}
-        <rect class="lens" id="lens"/>
-      </svg>
-      <p class="stage-hint">بکشید تا جابه‌جا شوید · اسکرول برای بزرگ‌نمایی · روی هر شاعر بزنید</p>
-      <div class="focus" id="tree-focus" hidden></div>
-    </div>
-    <p class="key muted"><span class="sw solid"></span> سال قطعی <span class="sw fade"></span> سال تقریبی · نوار ضخیم‌تر: شاعران شاخص · کمان زرین: پیوند تضمین · اوج هم‌زیستی: ${fa(peak.n)} شاعر (حدود ${yr(peak.year)} ق)</p>
-  `;
+  const uncertain = poets.filter((poet) => !poet.sureB || !poet.sureD).length;
+  paint(
+    "خط زمان شاعران",
+    `<h1>هم‌عصران</h1>
+     <nav class="views" aria-label="نما"><a href="#/tree" aria-current="page">روی خط زمان</a><a href="#/map">روی نقشهٔ زادگاه‌ها</a></nav>
+     <p class="lead">زندگی ${fa(poets.length)} شاعر گنجور، همه در یک نگاه. هر نوار از سال تولد تا سال درگذشت است و زمان از راست به چپ می‌رود. بکش تا در زمان گردش کنی، بزرگ کن تا نام‌ها پیدا شوند، و روی یک شاعر بزن تا هم‌عصران و تضمین‌هایش روشن شوند.</p>
+     <div class="tree-tools">
+       <form class="big-search" id="tree-filter"><input id="tree-q" placeholder="نام شاعر یا شهر، مثلاً شیراز" aria-label="پیدا کردن شاعر" autocomplete="off" /></form>
+       <p class="chips" id="tree-regions" aria-label="سرزمین زادگاه"><button class="chip on" type="button" data-region="">همه سرزمین‌ها</button>${used
+         .map((region) => `<button class="chip" type="button" data-region="${region.key}" style="--tone:${region.color}"><i class="dot"></i>${region.name} · ${fa(poets.filter((poet) => poet.region === region.key).length)}</button>`)
+         .join("")}</p>
+     </div>
+     <div class="stage" id="stage" tabindex="0" aria-label="خط زمان؛ با کشیدن جابه‌جا شو، با چرخ یا دو انگشت بزرگ‌نمایی کن، دکمه صفر برای نمای کل">
+       <svg class="stage-head" id="shead" aria-hidden="true"></svg>
+       <svg class="chrono" id="chrono" role="group" aria-label="خط زمان زندگی ${fa(poets.length)} شاعر">
+         <defs>${gradients}</defs>
+         <g id="view">
+           <g class="axis">${centuries.map((year) => `<line x1="${x(year)}" x2="${x(year)}" y1="0" y2="${H}"/>`).join("")}</g>
+           <g class="eras">${eras.map((item) => `<line x1="${x(item.h)}" x2="${x(item.h)}" y1="0" y2="${H}"/>`).join("")}</g>
+           <rect class="band" id="band" y="0" height="${H}" hidden/>
+           <g id="arcs"></g>
+           <g id="lives">${poets.map(bar).join("")}</g>
+         </g>
+         <g id="tags" aria-hidden="true"></g>
+       </svg>
+       <div class="stage-ctl" role="toolbar" aria-label="بزرگ‌نمایی">
+         <button type="button" data-zoom="in" title="بزرگ‌تر (+)" aria-label="بزرگ‌تر">+</button>
+         <button type="button" data-zoom="out" title="کوچک‌تر (−)" aria-label="کوچک‌تر">−</button>
+         <button type="button" data-zoom="fit" title="نمای کل (۰)">نمای کل</button>
+         <button type="button" data-zoom="full" title="تمام‌صفحه">تمام‌صفحه</button>
+       </div>
+       <svg class="mini" id="mini" viewBox="0 0 ${MINI_W} ${MINI_H}" width="${MINI_W}" height="${MINI_H}" role="img" aria-label="نقشه کوچک؛ بزن تا به آن نقطه بروی">
+         ${poets.map((poet) => `<rect x="${(x(poet.d) * mx).toFixed(1)}" y="${(yOf(poet) * my).toFixed(1)}" width="${Math.max(1, (x(poet.b) - x(poet.d)) * mx).toFixed(1)}" height="${Math.max(1, 4 * my).toFixed(1)}" fill="${regionInfo.get(poet.region).color}"/>`).join("")}
+         <rect class="lens" id="lens"/>
+       </svg>
+       <p class="stage-hint" id="stage-hint">بکش تا جابه‌جا شوی · چرخ یا دو انگشت برای بزرگ‌نمایی · دوبار بزن تا نزدیک شوی</p>
+       <div class="focus" id="tree-focus" hidden></div>
+     </div>
+     <p class="key muted"><span class="sw solid"></span> سال ثبت‌شده <span class="sw fade"></span> سال تقریبی؛ سر کم‌رنگ نوار یعنی گنجور آن سال را قطعی نمی‌داند (${fa(uncertain)} شاعر از ${fa(poets.length)}). نوار ضخیم‌تر: شاعران برگزیده گنجور، که نامشان در نمای دور هم پیداست.</p>
+     <p class="muted">بالای نمودار: شمار شاعران زنده در هر دهه (بیشترین ${fa(peak.n)} شاعر، حدود ${yr(peak.year)} ق). خط‌های طلایی عمودی چند رخداد تاریخی است که سال میلادی‌شان به هجری قمری برگردانده شده. سرزمین از مختصات زادگاهی که گنجور ثبت کرده ساخته شده و سال میلادی تقریبی است. کمان‌های طلایی پیوندهای تضمین و بیت مشترک است که گنجور منتشر کرده؛ ضخامت، شمار پیوند. جزئیاتش در <a href="#/bridges/2">پل‌های تضمین</a>.</p>`,
+  );
 
-  const stage = container.querySelector("#stage");
-  const chart = container.querySelector("#chrono");
+  const stage = document.querySelector("#stage");
+  const chart = document.querySelector("#chrono");
   const view = chart.querySelector("#view");
   const tags = chart.querySelector("#tags");
-  const headSvg = container.querySelector("#shead");
-  const lens = container.querySelector("#lens");
-  const mini = container.querySelector("#mini");
+  const headSvg = document.querySelector("#shead");
+  const lens = document.querySelector("#lens");
+  const mini = document.querySelector("#mini");
   const lives = [...chart.querySelectorAll(".life")];
   const band = chart.querySelector("#band");
   const arcs = chart.querySelector("#arcs");
-  const focus = container.querySelector("#tree-focus");
-  const box = container.querySelector("#tree-q");
-  const drop = container.querySelector("#tree-suggest");
+  const focus = document.querySelector("#tree-focus");
+  const box = document.querySelector("#tree-q");
+  let region = "";
+  let picked = null;
+  let ask = 0;
+  let linkedIds = new Set();
 
-  let region = "", picked = null, ask = 0, linkedIds = new Set();
-  let k = 1, tx = 0, ty = 0, fitK = 1, fitted = true, frame = 0, flight = 0;
-
+  // ── pan and zoom: screen = t + k * content ──
+  let k = 1;
+  let tx = 0;
+  let ty = 0;
+  let fitK = 1;
+  let fitted = true;
+  let frame = 0;
+  let flight = 0;
   const size = () => ({ w: chart.clientWidth || 1, h: chart.clientHeight || 1 });
-  const clampAxis = (t, span, room) => (span + 80 <= room ? (room - span) / 2 : Math.min(40, Math.max(room - span - 40, t)));
+  const clampAxis = (t, span, room) => {
+    const margin = 40;
+    if (span + margin * 2 <= room) return (room - span) / 2;
+    return Math.min(margin, Math.max(room - span - margin, t));
+  };
   const clamp = () => {
     const { w, h } = size();
     k = Math.min(Math.max(k, fitK * 0.8), 9);
     tx = clampAxis(tx, W * k, w);
     ty = clampAxis(ty, H * k, h);
   };
+  const fit = () => {
+    const { w, h } = size();
+    fitK = Math.min(w / W, h / H) * 0.97;
+    k = fitK;
+    tx = (w - W * k) / 2;
+    ty = (h - H * k) / 2;
+    fitted = true;
+    draw();
+  };
+  const zoomAt = (sx, sy, factor) => {
+    const next = Math.min(Math.max(k * factor, fitK * 0.8), 9);
+    tx = sx - ((sx - tx) * next) / k;
+    ty = sy - ((sy - ty) * next) / k;
+    k = next;
+    fitted = false;
+    draw();
+  };
+  const draw = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(render);
+  };
   const near = () => k >= KREF * 0.9;
+  const render = () => {
+    clamp();
+    view.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${k.toFixed(4)})`);
+    chart.classList.toggle("near", near());
+    stage.classList.toggle("zoomed", k > fitK * 1.15);
+    chart.style.setProperty("--fs", `${(11.5 / k).toFixed(3)}px`);
+    chart.style.setProperty("--fs-big", `${(12.5 / k).toFixed(3)}px`);
+    renderHead();
+    renderTags();
+    const { w, h } = size();
+    lens.setAttribute("x", ((-tx / k) * mx).toFixed(1));
+    lens.setAttribute("y", ((-ty / k) * my).toFixed(1));
+    lens.setAttribute("width", ((w / k) * mx).toFixed(1));
+    lens.setAttribute("height", ((h / k) * my).toFixed(1));
+  };
 
+  // axis, density and history moments, drawn in screen space so they stay readable
+  const HEAD = 92;
   const renderHead = () => {
     const { w } = size();
-    const HEAD = 92;
     headSvg.setAttribute("viewBox", `0 0 ${w} ${HEAD}`);
     const sx = (year) => tx + k * x(year);
-    const lo = Math.min(yearAt(-tx / k), yearAt((w - tx) / k));
-    const hi = Math.max(yearAt(-tx / k), yearAt((w - tx) / k));
+    const left = yearAt(-tx / k);
+    const right = yearAt((w - tx) / k);
+    const lo = Math.min(left, right);
+    const hi = Math.max(left, right);
     const step = [10, 20, 25, 50, 100, 200].find((item) => item * PX * k >= 74) || 200;
     const ticks = [];
     for (let year = Math.ceil(Math.max(lo, from) / step) * step; year <= Math.min(hi, to); year += step) ticks.push(year);
-    const top = 22, base = 58;
+    const top = 22;
+    const base = 58;
     const dy = (n) => base - (n / peak.n) * (base - top);
     const area = `M${sx(from).toFixed(1)},${base} ${decades.map((item) => `L${sx(item.year + 5).toFixed(1)},${dy(item.n).toFixed(1)}`).join(" ")} L${sx(to).toFixed(1)},${base} Z`;
     const placed = [];
@@ -913,64 +1777,52 @@ function renderTimelineCanvas(container, poets, learn, shared) {
       .sort((a, b) => b.at - a.at)
       .filter((item) => {
         const wide = item.title.length * 6.4 + 12;
-        if (placed.some((o) => o.at - item.at < o.wide) || item.at - wide < 0) return false;
+        if (placed.some((other) => other.at - item.at < other.wide)) return false;
+        if (item.at - wide < 0) return false;
         placed.push({ at: item.at, wide });
         return true;
       });
     const px = sx(peak.year + 5);
-    const peakTag = px > 110 && px < w - 12 ? `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${dy(peak.n).toFixed(1)}" y2="${base}"/><text x="${(px - 6).toFixed(1)}" y="${(dy(peak.n) + 10).toFixed(1)}">اوج: ${fa(peak.n)} شاعر</text>` : "";
+    const peakTag = px > 90 && px < w - 10 ? `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${dy(peak.n).toFixed(1)}" y2="${base}"/><text x="${(px - 4).toFixed(1)}" y="${base - 5}">اوج: ${fa(peak.n)} شاعر زنده</text>` : "";
     headSvg.innerHTML = `<g class="dens"><path d="${area}"/>${peakTag}</g>
-      <g class="eras">${eras.map((item) => `<line x1="${sx(item.h).toFixed(1)}" x2="${sx(item.h).toFixed(1)}" y1="16" y2="${HEAD}"/>`).join("")}${eraTags.map((item) => `<text x="${(item.at - 3).toFixed(1)}" y="12"><title>${esc(item.text)}</title>${esc(item.title)}</text>`).join("")}</g>
-      <g class="axis">${ticks.map((year) => `<line x1="${sx(year).toFixed(1)}" x2="${sx(year).toFixed(1)}" y1="${base}" y2="${base + 5}"/><text x="${sx(year).toFixed(1)}" y="${base + 18}">${yr(year)} ق</text><text class="greg" x="${sx(year).toFixed(1)}" y="${base + 31}">${yr(toGregorian(year))} م</text>`).join("")}</g>`;
+      <g class="eras">${eras.map((item) => `<line x1="${sx(item.h).toFixed(1)}" x2="${sx(item.h).toFixed(1)}" y1="16" y2="${HEAD}"/>`).join("")}${eraTags
+        .map((item) => `<text x="${(item.at - 3).toFixed(1)}" y="12"><title>${esc(item.text)}</title>${esc(item.title)}</text>`)
+        .join("")}</g>
+      <g class="axis">${ticks
+        .map(
+          (year) =>
+            `<line x1="${sx(year).toFixed(1)}" x2="${sx(year).toFixed(1)}" y1="${base}" y2="${base + 5}"/><text x="${sx(year).toFixed(1)}" y="${base + 18}">${yr(year)} ق</text><text class="greg" x="${sx(year).toFixed(1)}" y="${base + 31}">${yr(toGregorian(year))} م</text>`,
+        )
+        .join("")}</g>`;
   };
 
+  // in the far view the names would be unreadable dots: write the chosen few in screen space instead
   const renderTags = () => {
-    if (near()) { tags.innerHTML = ""; return; }
+    if (near()) {
+      tags.innerHTML = "";
+      return;
+    }
     const { w, h } = size();
     const boxes = [];
     const want = poets
-      .filter((p) => p.pinOrder || p === picked || linkedIds.has(String(p.id)))
+      .filter((poet) => poet.pinOrder || poet === picked || linkedIds.has(String(poet.id)))
       .sort((a, b) => (b === picked) - (a === picked) || (a.pinOrder || 99) - (b.pinOrder || 99));
     const out = [];
-    for (const p of want) {
-      const ax = tx + k * (x(p.d) - 3);
-      const ay = ty + k * (yOf(p) + 7) + 4.5;
-      const wide = p.label.length * 7.8 + 10;
-      const rect = { l: ax - wide, r: ax + 4, t: ay - 13, b: ay + 5 };
+    for (const poet of want) {
+      const ax = tx + k * (x(poet.d) - 3);
+      const ay = ty + k * (yOf(poet) + 7) + 4.5;
+      const wide = poet.label.length * 7.6 + 8;
+      const rect = { l: ax - wide, r: ax, t: ay - 12, b: ay + 4 };
       if (rect.l < 2 || rect.r > w - 2 || rect.t < 2 || rect.b > h - 2) continue;
       if (boxes.some((o) => rect.l < o.r && rect.r > o.l && rect.t < o.b && rect.b > o.t)) continue;
       boxes.push(rect);
-      const cls = p === picked ? "picked" : linkedIds.has(String(p.id)) ? "linked" : "";
-      out.push(`<text class="${cls}" x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" data-id="${p.id}">${esc(p.label)}</text>`);
+      const cls = poet === picked ? "picked" : linkedIds.has(String(poet.id)) ? "linked" : "";
+      out.push(`<text class="${cls}" x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" data-id="${poet.id}">${esc(poet.label)}</text>`);
     }
     tags.innerHTML = out.join("");
   };
 
-  const renderCanvas = () => {
-    clamp();
-    view.setAttribute("transform", `translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${k.toFixed(4)})`);
-    chart.classList.toggle("near", near());
-    stage.classList.toggle("zoomed", k > fitK * 1.15);
-    chart.style.setProperty("--fs", `${(12 / k).toFixed(3)}px`);
-    chart.style.setProperty("--fs-big", `${(13 / k).toFixed(3)}px`);
-    renderHead();
-    renderTags();
-    const { w, h } = size();
-    lens.setAttribute("x", ((-tx / k) * mx).toFixed(1));
-    lens.setAttribute("y", ((-ty / k) * my).toFixed(1));
-    lens.setAttribute("width", ((w / k) * mx).toFixed(1));
-    lens.setAttribute("height", ((h / k) * my).toFixed(1));
-  };
-  const draw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(renderCanvas); };
-  const fit = () => {
-    const { w, h } = size();
-    fitK = Math.min(w / W, h / H) * 0.97;
-    k = fitK; tx = (w - W * k) / 2; ty = (h - H * k) / 2; fitted = true; draw();
-  };
-  const zoomAt = (sx, sy, factor) => {
-    const next = Math.min(Math.max(k * factor, fitK * 0.8), 9);
-    tx = sx - ((sx - tx) * next) / k; ty = sy - ((sy - ty) * next) / k; k = next; fitted = false; draw();
-  };
+  // fly smoothly to a place in content space
   const flyTo = (cx, cy, targetK, at) => {
     const { w, h } = size();
     const spot = at || { x: w / 2, y: h / 2 };
@@ -980,162 +1832,215 @@ function renderTimelineCanvas(container, poets, learn, shared) {
     const t0 = performance.now();
     fitted = false;
     const step = (now) => {
-      const p = Math.min(1, (now - t0) / 480);
+      const p = Math.min(1, (now - t0) / 520);
       const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
       k = start.k + (end.k - start.k) * e;
       tx = start.tx + (end.tx - start.tx) * e;
       ty = start.ty + (end.ty - start.ty) * e;
-      renderCanvas();
+      render();
       if (p < 1) flight = requestAnimationFrame(step);
     };
     cancelAnimationFrame(flight);
     flight = requestAnimationFrame(step);
   };
-  const scrollToPoet = (p) => {
+  const scrollTo = (poet) => {
+    // aim at the part of the stage the open card does not cover
     const { w, h } = size();
     const open = !focus.hidden;
-    const spot = { x: open && w >= 640 ? Math.min(w - 120, focus.offsetWidth + 20 + (w - focus.offsetWidth - 20) / 2) : w / 2, y: h / 2 };
-    flyTo((x(p.b) + x(p.d)) / 2 - 20, yOf(p) + 7, Math.max(k, KREF * 1.6), spot);
+    const narrow = w < 640;
+    const spot = {
+      x: open && !narrow ? Math.min(w - 120, focus.offsetWidth + 20 + (w - focus.offsetWidth - 20) / 2) : w / 2,
+      y: open && narrow ? Math.max(60, (h - focus.offsetHeight - 60) / 2) : h / 2,
+    };
+    flyTo((x(poet.b) + x(poet.d)) / 2 - 20, yOf(poet) + 7, Math.max(k, KREF * 1.6), spot);
   };
 
+  // pointer: one finger or mouse pans, two fingers pinch
   const pointers = new Map();
-  let travelled = 0, pinch = null;
-  chart.addEventListener("pointerdown", (e) => {
+  let travelled = 0;
+  let pinch = null;
+  chart.addEventListener("pointerdown", (event) => {
     cancelAnimationFrame(flight);
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     travelled = 0;
-    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; }
-  });
-  chart.addEventListener("pointermove", (e) => {
-    const last = pointers.get(e.pointerId);
-    if (!last) return;
-    const now = { x: e.clientX, y: e.clientY };
-    const bRect = chart.getBoundingClientRect();
-    if (pointers.size === 1) {
-      travelled += Math.abs(now.x - last.x) + Math.abs(now.y - last.y);
-      if (travelled > 5) {
-        if (!chart.hasPointerCapture(e.pointerId)) chart.setPointerCapture(e.pointerId);
-        chart.classList.add("grab");
-        tx += now.x - last.x; ty += now.y - last.y; fitted = false; draw();
-      }
-      pointers.set(e.pointerId, now);
-    } else if (pointers.size === 2 && pinch) {
-      pointers.set(e.pointerId, now);
+    if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch.d > 0) zoomAt((a.x + b.x) / 2 - bRect.left, (a.y + b.y) / 2 - bRect.top, d / pinch.d);
-      pinch.d = d;
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) };
     }
   });
-  const endPtr = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) chart.classList.remove("grab"); };
-  chart.addEventListener("pointerup", endPtr);
-  chart.addEventListener("pointercancel", endPtr);
-  chart.addEventListener("wheel", (e) => {
-    e.preventDefault(); cancelAnimationFrame(flight);
-    const bRect = chart.getBoundingClientRect();
-    zoomAt(e.clientX - bRect.left, e.clientY - bRect.top, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)));
-  }, { passive: false });
-  chart.addEventListener("dblclick", (e) => {
-    e.preventDefault(); const bRect = chart.getBoundingClientRect(); zoomAt(e.clientX - bRect.left, e.clientY - bRect.top, 2.1);
+  chart.addEventListener("pointermove", (event) => {
+    const last = pointers.get(event.pointerId);
+    if (!last) return;
+    const now = { x: event.clientX, y: event.clientY };
+    const box = chart.getBoundingClientRect();
+    if (pointers.size === 1) {
+      const dx = now.x - last.x;
+      const dy = now.y - last.y;
+      travelled += Math.abs(dx) + Math.abs(dy);
+      if (travelled > 6) {
+        if (!chart.hasPointerCapture(event.pointerId)) chart.setPointerCapture(event.pointerId);
+        chart.classList.add("grab");
+        tx += dx;
+        ty += dy;
+        fitted = false;
+        draw();
+      }
+    } else if (pointers.size === 2 && pinch) {
+      pointers.set(event.pointerId, now);
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const midX = (a.x + b.x) / 2 - box.left;
+      const midY = (a.y + b.y) / 2 - box.top;
+      travelled += 20;
+      if (pinch.d > 0) zoomAt(midX, midY, d / pinch.d);
+      pinch.d = d;
+      return;
+    }
+    pointers.set(event.pointerId, now);
   });
-  mini.addEventListener("pointerdown", (e) => {
-    e.stopPropagation();
-    const bRect = mini.getBoundingClientRect();
-    const cx = ((e.clientX - bRect.left) / bRect.width) * W, cy = ((e.clientY - bRect.top) / bRect.height) * H;
+  const lift = (event) => {
+    pointers.delete(event.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (!pointers.size) chart.classList.remove("grab");
+  };
+  chart.addEventListener("pointerup", lift);
+  chart.addEventListener("pointercancel", lift);
+  chart.addEventListener(
+    "wheel",
+    (event) => {
+      event.preventDefault();
+      cancelAnimationFrame(flight);
+      const box = chart.getBoundingClientRect();
+      if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        tx -= event.deltaX;
+        fitted = false;
+        draw();
+        return;
+      }
+      const speed = event.ctrlKey ? 0.01 : 0.0018;
+      zoomAt(event.clientX - box.left, event.clientY - box.top, Math.exp(-event.deltaY * speed));
+    },
+    { passive: false },
+  );
+  chart.addEventListener("dblclick", (event) => {
+    event.preventDefault();
+    const box = chart.getBoundingClientRect();
+    zoomAt(event.clientX - box.left, event.clientY - box.top, 2.2);
+  });
+  const goMini = (event) => {
+    const box = mini.getBoundingClientRect();
+    const cx = ((event.clientX - box.left) / box.width) * W;
+    const cy = ((event.clientY - box.top) / box.height) * H;
     const { w, h } = size();
     if (k <= fitK * 1.05) k = fitK * 2.5;
-    tx = w / 2 - cx * k; ty = h / 2 - cy * k; fitted = false; draw();
+    tx = w / 2 - cx * k;
+    ty = h / 2 - cy * k;
+    fitted = false;
+    draw();
+  };
+  mini.addEventListener("pointerdown", (event) => {
+    event.stopPropagation();
+    mini.setPointerCapture(event.pointerId);
+    goMini(event);
+    mini.onpointermove = (move) => goMini(move);
   });
-  stage.querySelector(".stage-ctl").onclick = (e) => {
-    const btn = e.target.closest("[data-zoom]");
-    if (!btn) return;
+  mini.addEventListener("pointerup", () => (mini.onpointermove = null));
+  stage.querySelector(".stage-ctl").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-zoom]");
+    if (!button) return;
     const { w, h } = size();
-    if (btn.dataset.zoom === "in") zoomAt(w / 2, h / 2, 1.6);
-    else if (btn.dataset.zoom === "out") zoomAt(w / 2, h / 2, 1 / 1.6);
-    else if (btn.dataset.zoom === "fit") fit();
-    else if (btn.dataset.zoom === "full") {
+    const kind = button.dataset.zoom;
+    if (kind === "in") zoomAt(w / 2, h / 2, 1.6);
+    else if (kind === "out") zoomAt(w / 2, h / 2, 1 / 1.6);
+    else if (kind === "fit") fit();
+    else if (kind === "full") {
       if (document.fullscreenElement) document.exitFullscreen();
       else stage.requestFullscreen?.().catch(() => stage.classList.toggle("wide"));
     }
-  };
+  });
+  stage.addEventListener("keydown", (event) => {
+    if (event.target.closest("input, textarea")) return;
+    const { w, h } = size();
+    const moves = { ArrowLeft: [80, 0], ArrowRight: [-80, 0], ArrowUp: [0, 80], ArrowDown: [0, -80] };
+    if (moves[event.key]) {
+      event.preventDefault();
+      tx += moves[event.key][0];
+      ty += moves[event.key][1];
+      fitted = false;
+      draw();
+    } else if (event.key === "+" || event.key === "=") zoomAt(w / 2, h / 2, 1.4);
+    else if (event.key === "-") zoomAt(w / 2, h / 2, 1 / 1.4);
+    else if (event.key === "0" || event.key === "۰") fit();
+  });
+  const watch = new ResizeObserver(() => {
+    if (!document.body.contains(stage)) return watch.disconnect();
+    if (fitted) fit();
+    else {
+      const { w, h } = size();
+      fitK = Math.min(w / W, h / H) * 0.97;
+      draw();
+    }
+  });
+  watch.observe(stage);
 
   const paintState = () => {
-    const q = normFa(box.value);
-    const peers = picked ? new Set(poets.filter((o) => o.b <= picked.d && o.d >= picked.b).map((o) => String(o.id))) : null;
+    const q = box.value.trim();
+    const peers = picked ? new Set(poets.filter((other) => other.b <= picked.d && other.d >= picked.b).map((other) => String(other.id))) : null;
     chart.classList.toggle("dim", Boolean(q || region || picked));
     for (const node of lives) {
-      const p = byId.get(node.dataset.id);
-      const text = normFa(`${p.nickname || ""} ${p.name || ""} ${p.birthPlace || ""}`);
-      const match = (!q || text.includes(q)) && (!region || p.region === region) && (!peers || peers.has(node.dataset.id));
+      const poet = byId.get(node.dataset.id);
+      const text = `${poet.nickname || ""} ${poet.name || ""} ${poet.birthPlace || ""} ${poet.deathPlace || ""}`;
+      const match = (!q || text.includes(q)) && (!region || poet.region === region) && (!peers || peers.has(node.dataset.id));
       node.classList.toggle("on", match);
-      node.classList.toggle("picked", picked?.id === p.id);
+      node.classList.toggle("picked", picked?.id === poet.id);
     }
     renderTags();
   };
-
   const drawLinks = (links) => {
     if (!picked) return;
-    const most = Math.max(1, ...links.map((l) => l.n));
-    const cx = (p) => (x(p.b) + x(p.d)) / 2;
-    linkedIds = new Set(links.slice(0, 12).map((l) => String(l.id)));
-    arcs.innerHTML = links.slice(0, 12).map((link) => {
-      const other = byId.get(String(link.id));
-      if (!other) return "";
-      const ax = cx(picked), ay = yOf(picked) + 7, bx = cx(other), by = yOf(other) + 7;
-      const lift = Math.min(90, 18 + Math.hypot(bx - ax, by - ay) * 0.25);
-      return `<path d="M${ax.toFixed(1)},${ay.toFixed(1)} Q${((ax + bx) / 2).toFixed(1)},${(Math.min(ay, by) - lift).toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}" style="stroke-width:${(0.8 + (link.n / most) * 3.2).toFixed(1)}"/>`;
-    }).join("");
-    for (const l of links.slice(0, 12)) chart.querySelector(`.life[data-id="${l.id}"]`)?.classList.add("on", "linked");
+    const most = Math.max(1, ...links.map((link) => link.n));
+    const cx = (poet) => (x(poet.b) + x(poet.d)) / 2;
+    linkedIds = new Set(links.slice(0, 12).map((link) => String(link.id)));
+    arcs.innerHTML = links
+      .slice(0, 12)
+      .map((link) => {
+        const other = byId.get(String(link.id));
+        if (!other) return "";
+        const ax = cx(picked);
+        const ay = yOf(picked) + 7;
+        const bx = cx(other);
+        const by = yOf(other) + 7;
+        const lift = Math.min(ay > by ? by : ay, Math.min(160, 30 + Math.abs(ax - bx) * 0.25));
+        return `<path d="M${ax.toFixed(1)},${ay} Q${((ax + bx) / 2).toFixed(1)},${(Math.min(ay, by) - lift).toFixed(1)} ${bx.toFixed(1)},${by}" style="stroke-width:${(1 + (link.n / most) * 4).toFixed(1)}"><title>${esc(other.label)} · ${fa(link.n)} پیوند</title></path>`;
+      })
+      .join("");
+    for (const link of links.slice(0, 12)) chart.querySelector(`.life[data-id="${link.id}"]`)?.classList.add("on", "linked");
     renderTags();
   };
-
   const select = async (id, jump = false) => {
     const poet = byId.get(String(id));
     if (!poet) return;
     picked = poet;
-    shared.poetId = String(poet.id);
-    shared.year = Math.round((poet.b + poet.d) / 2);
-    syncHash(`#/tree?poet=${poet.id}`);
     linkedIds = new Set();
-    lives.forEach((n) => n.classList.remove("linked"));
+    lives.forEach((node) => node.classList.remove("linked"));
     arcs.innerHTML = "";
     band.removeAttribute("hidden");
     band.setAttribute("x", x(poet.d));
     band.setAttribute("width", Math.max(3, x(poet.b) - x(poet.d)));
     paintState();
-
-    const peers = poets.filter((o) => o.id !== poet.id && o.b <= poet.d && o.d >= poet.b);
-    const overlap = (o) => Math.max(0, Math.min(poet.d, o.d) - Math.max(poet.b, o.b));
-    const sortedPeers = [...peers].sort((a, b) => (a.pinOrder || 999) - (b.pinOrder || 999) || overlap(b) - overlap(a));
-    const renderPeerChips = (list) => list.map((o) => `<button class="chip" type="button" data-pick="${o.id}">${esc(o.label)} <small>(${fa(overlap(o))} سال)</small></button>`).join("");
-    const c1 = centuryOf(poet.b), c2 = centuryOf(poet.d);
-    const cText = c1 === c2 ? `قرن ${fa(c1)} ق` : `قرن ${fa(c1)} و ${fa(c2)} ق`;
-    const rName = regionInfo.get(poet.region)?.name || "";
-
+    const peers = poets.filter((other) => other.id !== poet.id && other.b <= poet.d && other.d >= poet.b);
+    const known = peers.filter((other) => other.pinOrder).sort((a, b) => a.pinOrder - b.pinOrder);
+    const peerChip = (other) => `<button class="chip" type="button" data-pick="${other.id}">${esc(other.label)}</button>`;
     focus.hidden = false;
-    focus.innerHTML = `
-      <button type="button" class="focus-x" id="tree-clear" aria-label="بستن">×</button>
-      <div class="focus-head">
-        <strong>${esc(poet.label)}</strong>
-        <span class="focus-badge">${cText} · ${esc(rName)}</span>
-      </div>
-      <div class="muted small">${esc(poet.name)}${poet.birthPlace ? ` · زاده ${esc(poet.birthPlace)}` : ""} · ${esc(yearsText(poet))} (${fa(poet.d - poet.b)} سال حیات)</div>
-      <p style="margin:6px 0 4px;font-size:0.86rem;"><strong>${fa(peers.length)} شاعر هم‌عصر</strong> (روشن روی نمودار):</p>
-      <div class="chips" id="focus-peers-box">${renderPeerChips(sortedPeers.slice(0, 6))}${sortedPeers.length > 6 ? `<button class="chip" type="button" id="show-all-peers">+ ${fa(sortedPeers.length - 6)} هم‌عصر دیگر</button>` : ""}</div>
-      <div class="focus-tip">تمام نوارهای روشن پس‌زمینه، شاعرانی هستند که هم‌زمان با ${esc(poet.label)} زیسته‌اند.</div>
-      <p id="tree-links" class="muted small">پیوندهای تضمین را می‌آورم…</p>
-      <div class="chips">
-        <a class="btn primary" href="#/poet/${poet.id}">صفحهٔ دیوان</a>
-        <button class="chip" type="button" data-open-bridges="${poet.id}">پل‌های تضمین</button>
-        <button class="chip" type="button" data-go="${poet.id}">تمرکز روی نوار</button>
-      </div>`;
-    focus.querySelector("#show-all-peers")?.addEventListener("click", () => {
-      const boxP = focus.querySelector("#focus-peers-box");
-      if (boxP) boxP.innerHTML = renderPeerChips(sortedPeers);
-    });
-    if (jump) scrollToPoet(poet);
-
+    focus.innerHTML = `<button type="button" class="focus-x" id="tree-clear" aria-label="بستن">×</button><div class="focus-body">
+      <strong>${esc(poet.label)}</strong> <span class="muted">${esc(poet.name)}${poet.birthPlace ? ` · زاده ${esc(poet.birthPlace)}` : ""} · ${esc(yearsText(poet))}${poet.broken ? " · سال‌ها در گنجور ناسازگارند" : ""}</span>
+      <p>${fa(peers.length)} هم‌عصر (روشن روی نمودار)${known.length ? `، از برگزیدگان: ${known.map(peerChip).join("")}` : ""}</p>
+      <p id="tree-links" class="muted">پیوندهای تضمین را از گنجور می‌آورم…</p>
+      <p class="chips"><a class="btn primary" href="#/poet/${poet.id}">صفحه شاعر</a><a class="chip" href="#/bridges/${poet.id}">همه پل‌ها</a><a class="chip" href="#/map?y=${Math.round((poet.b + poet.d) / 2)}">روی نقشه</a><button class="chip" type="button" data-go="${poet.id}">برو سراغش</button></p></div>`;
+    history.replaceState(null, "", `#/tree?poet=${poet.id}`);
+    if (jump) scrollTo(poet);
     const token = ++ask;
+    let links = [];
     try {
       const { data: quoted } = await api(`/quoted?poetId=${poet.id}&published=true`);
       const count = new Map();
@@ -1143,998 +2048,751 @@ function renderTimelineCanvas(container, poets, learn, shared) {
         if (!item.relatedPoetId || item.relatedPoetId === poet.id || item.rejected) continue;
         count.set(item.relatedPoetId, (count.get(item.relatedPoetId) || 0) + 1);
       }
-      const links = [...count].map(([other, n]) => ({ id: other, n })).sort((a, b) => b.n - a.n);
-      if (token !== ask || picked !== poet) return;
-      drawLinks(links);
-      const note = focus.querySelector("#tree-links");
-      if (note)
-        note.innerHTML = links.length
-          ? `پیوند تضمین با ${fa(links.length)} شاعر: ${links.slice(0, 5).map((l) => `<button class="chip" type="button" data-pick="${l.id}">${esc(byId.get(String(l.id))?.label || "شاعر")} · ${fa(l.n)}</button>`).join("")}`
-          : "در گنجور برای این شاعر پیوند تضمین ثبت نشده است.";
-    } catch {
+      links = [...count].map(([other, n]) => ({ id: other, n })).sort((a, b) => b.n - a.n);
+    } catch (error) {
       if (token !== ask) return;
-      const note = focus.querySelector("#tree-links");
-      if (note) note.textContent = "پیوندهای تضمین در دسترس نبود.";
-    }
-  };
-
-  const clear = () => {
-    picked = null; shared.poetId = null; linkedIds = new Set(); ask++;
-    band.setAttribute("hidden", ""); arcs.innerHTML = "";
-    lives.forEach((n) => n.classList.remove("linked"));
-    focus.hidden = true;
-    syncHash("#/tree");
-    paintState();
-  };
-
-  chart.addEventListener("click", (e) => {
-    if (travelled > 6) return;
-    const node = e.target.closest(".life, #tags text");
-    if (node) select(node.dataset.id);
-  });
-  focus.addEventListener("pointerdown", (e) => e.stopPropagation());
-  focus.addEventListener("click", (e) => {
-    if (e.target.closest("#tree-clear")) return clear();
-    const go = e.target.closest("[data-go]");
-    if (go) return scrollToPoet(byId.get(go.dataset.go));
-    const chip = e.target.closest("[data-pick]");
-    if (chip) return select(chip.dataset.pick, true);
-    const br = e.target.closest("[data-open-bridges]");
-    if (br && landingState.activateTool) landingState.activateTool("bridges", { id: br.dataset.openBridges }, true);
-  });
-
-  box.addEventListener("input", () => {
-    paintState();
-    const q = normFa(box.value);
-    if (q.length < 2) { drop.hidden = true; return; }
-    const hits = poets.filter((p) => normFa(`${p.nickname || ""} ${p.name || ""} ${p.birthPlace || ""}`).includes(q)).slice(0, 6);
-    if (!hits.length) { drop.hidden = true; return; }
-    drop.hidden = false;
-    drop.innerHTML = hits
-      .map((p) => `<div class="suggest-row" data-pick-id="${p.id}"><div><strong>${esc(p.label)}</strong><small>${esc(yearsText(p))}${p.birthPlace ? ` · ${esc(p.birthPlace)}` : ""}</small></div><span class="suggest-tag">نمایش ➜</span></div>`)
-      .join("");
-  });
-  box.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const q = normFa(box.value);
-      const hit = q && poets.find((p) => normFa(`${p.nickname || ""} ${p.name || ""} ${p.birthPlace || ""}`).includes(q));
-      if (hit) { drop.hidden = true; box.value = ""; select(hit.id, true); }
-    }
-  });
-  drop.addEventListener("click", (e) => {
-    const row = e.target.closest("[data-pick-id]");
-    if (!row) return;
-    drop.hidden = true; box.value = ""; select(row.dataset.pickId, true);
-  });
-  container.querySelector("#tree-regions").onclick = (e) => {
-    const chip = e.target.closest("[data-region]");
-    if (!chip) return;
-    region = chip.dataset.region;
-    container.querySelectorAll("#tree-regions .chip").forEach((n) => n.classList.toggle("on", n === chip));
-    paintState();
-  };
-
-  new ResizeObserver(() => { if (!document.body.contains(stage)) return; if (fitted) fit(); else draw(); }).observe(stage);
-  fit();
-  if (shared.poetId) setTimeout(() => select(shared.poetId, true), 60);
-}
-
-function renderBirthplaceMap(container, poets, shared) {
-  const placed = poets.filter((p) => p.birthPlaceLatitude && p.birthPlaceLongitude && p.birthYearInLHijri && p.deathYearInLHijri);
-  const regionColors = new Map(REGIONS.map((r) => [r.key, r.color]));
-  const min = Math.min(...placed.map((p) => p.birthYearInLHijri));
-  const max = Math.max(...placed.map((p) => p.deathYearInLHijri));
-  let year = Math.min(max, Math.max(min, Number(shared.year || 750)));
-
-  const cities = new Map();
-  for (const p of placed) {
-    const pt = project(p.birthPlaceLongitude, p.birthPlaceLatitude);
-    if (pt.x < 0 || pt.x > 100 || pt.y < 0 || pt.y > 100) continue;
-    const c = cityOf(p);
-    if (!cities.has(c)) cities.set(c, pt);
-  }
-  const ghosts = [...cities.values()].map((pt) => `<i class="ghost" style="left:${pt.x}%;top:${pt.y}%"></i>`).join("");
-  const decades = [];
-  for (let y = Math.floor(min / 10) * 10; y <= max; y += 10) decades.push({ y, n: placed.filter((p) => p.birthYearInLHijri <= y + 5 && p.deathYearInLHijri >= y + 5).length });
-  const peak = Math.max(1, ...decades.map((d) => d.n));
-  const spark = `<svg class="spark" viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="M0,40 ${decades.map((d) => `L${(((d.y + 5 - min) / (max - min)) * 1000).toFixed(1)},${(40 - (d.n / peak) * 36).toFixed(1)}`).join(" ")} L1000,40 Z"/></svg>`;
-  const ticks = [];
-  for (let m = Math.ceil(min / 100) * 100; m < max; m += 100) ticks.push(m);
-
-  container.innerHTML = `
-    <div class="year-bar">
-      <div class="year-top">
-        <button type="button" class="play" id="map-play" aria-label="پخش">▶</button>
-        <span class="muted small">سفر در زمان (رنگ نقاط هماهنگ با ۷ اقلیم خط زمان)</span>
-        <strong id="map-year-label"></strong>
-      </div>
-      <div class="scale">
-        ${spark}
-        <input id="map-year" type="range" min="${min}" max="${max}" value="${year}" aria-label="سال هجری" />
-        <div class="ticks">${ticks.map((m) => `<span style="left:${((m - min) / (max - min)) * 100}%">${yr(m)}</span>`).join("")}</div>
-      </div>
-    </div>
-    <div class="atlas realm" id="realm-atlas"><div class="ghosts">${ghosts}</div><div id="realm-pins"></div></div>
-    <p class="muted small" id="map-alive-count"></p>
-    <div id="map-far-box"></div>
-    <div class="grid" id="map-city-list"></div>
-  `;
-
-  const view = atlasStage(container.querySelector("#realm-atlas"));
-  const pinsBox = container.querySelector("#realm-pins");
-  const slider = container.querySelector("#map-year");
-  const label = container.querySelector("#map-year-label");
-  const countEl = container.querySelector("#map-alive-count");
-  const farEl = container.querySelector("#map-far-box");
-  const listEl = container.querySelector("#map-city-list");
-  const playBtn = container.querySelector("#map-play");
-
-  const drawYear = (val) => {
-    year = Number(val);
-    shared.year = year;
-    syncHash(`#/map?y=${year}`);
-    const alive = placed.filter((p) => p.birthYearInLHijri <= year && p.deathYearInLHijri >= year);
-    const groups = new Map();
-    const far = [];
-    for (const p of alive) {
-      const pt = project(p.birthPlaceLongitude, p.birthPlaceLatitude);
-      if (pt.x < 0 || pt.x > 100 || pt.y < 0 || pt.y > 100) {
-        far.push(p);
-        continue;
-      }
-      const city = cityOf(p);
-      const g = groups.get(city) || { city, x: pt.x, y: pt.y, poets: [], color: regionColors.get(regionOf(p)) || "#0a6b60" };
-      g.poets.push(p);
-      groups.set(city, g);
-    }
-    const most = Math.max(1, ...[...groups.values()].map((g) => g.poets.length));
-    label.textContent = `سال ${yr(year)} هـ.ق · حدود ${yr(toGregorian(year))} میلادی`;
-    pinsBox.innerHTML =
-      [...groups.values()]
-        .map((g, i) => {
-          const sz = Math.round(10 + Math.sqrt(g.poets.length / most) * 16);
-          return `<button type="button" class="pin" data-city="${i}" data-w="${g.poets.length}" style="left:${g.x}%;top:${g.y}%;background:none;border:0;padding:0;--tone:${g.color}" aria-label="${esc(g.city)} (${fa(g.poets.length)} شاعر)"><span>${esc(g.city)}${g.poets.length > 1 ? ` <b>${fa(g.poets.length)}</b>` : ""}</span><i style="width:${sz}px;height:${sz}px"></i></button>`;
-        })
-        .join("") || `<p class="muted" style="padding:16px;">در این سال شاعری در این گستره ثبت نشده.</p>`;
-    countEl.textContent = `${fa(alive.length)} شاعر زنده در این سال (${fa(groups.size)} شهر روی نقشه${far.length ? ` و ${fa(far.length)} شاعر در اقلیم‌های دوردست` : ""}).`;
-    farEl.innerHTML = far.length
-      ? `<div class="panel" style="margin:8px 0 12px;"><span class="kicker">اقلیم‌های دوردست (هند، شام و آناتولی — بیرون از کادر نقشه)</span><div class="chips">${far.map((p) => `<a class="chip" href="#/poet/${p.id}">${esc(p.nickname || p.name)} · ${esc(p.birthPlace || "")}</a>`).join("")}</div></div>`
-      : "";
-    listEl.innerHTML = [...groups.values()]
-      .map((g, i) => `<article class="card" id="mcity-${i}"><strong>${esc(g.city)}</strong><div class="chips">${g.poets.map((p) => `<a class="chip" href="#/poet/${p.id}">${esc(p.nickname || p.name)}</a>`).join("")}</div></article>`)
-      .join("");
-    view.refresh();
-  };
-
-  playBtn.onclick = () => {
-    if (activeTimer) { stopTimers(); playBtn.textContent = "▶"; return; }
-    if (year >= max - 5) slider.value = min;
-    playBtn.textContent = "❚❚";
-    activeTimer = setInterval(() => {
-      if (!document.body.contains(playBtn)) return stopTimers();
-      const next = Math.min(max, Number(slider.value) + 5);
-      slider.value = next;
-      drawYear(next);
-      if (next >= max) { stopTimers(); playBtn.textContent = "▶"; }
-    }, 180);
-  };
-  slider.oninput = () => { stopTimers(); playBtn.textContent = "▶"; drawYear(slider.value); };
-  pinsBox.onclick = (e) => {
-    const pin = e.target.closest(".pin[data-city]");
-    if (!pin) return;
-    const c = container.querySelector(`#mcity-${pin.dataset.city}`);
-    c?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    c?.classList.add("flash");
-    setTimeout(() => c?.classList.remove("flash"), 1200);
-  };
-  drawYear(year);
-}
-
-/* ==========================================================================
-   ابزار ۲: پل‌های تضمین (جستجوی هر شاعر + مقایسهٔ آینه‌ای دو بیت!)
-   ========================================================================== */
-async function mountBridgesTool(container, allPoets, params, isStale) {
-  const initialId = Number(params.id || 2);
-  const featured = [
-    { id: 2, name: "حافظ" }, { id: 7, name: "سعدی" }, { id: 5, name: "مولانا" },
-    { id: 1, name: "فردوسی" }, { id: 22, name: "صائب" }, { id: 3, name: "نظامی" }, { id: 9, name: "عطار" },
-  ];
-
-  container.innerHTML = `
-    <div class="tool-head">
-      <div>
-        <h2>پل‌های تضمین و بیت‌های مشترک</h2>
-        <p class="tool-sub">چه کسی بیتی از دیگری وام گرفته است؟ شاعر دلخواه را جستجو کنید یا روی هر حباب بزنید.</p>
-      </div>
-      <div class="chips" id="bridge-poet-picks">
-        ${featured.map((f) => `<button type="button" class="chip ${f.id === initialId ? "on" : ""}" data-bid="${f.id}">${f.name}</button>`).join("")}
-      </div>
-    </div>
-    <div class="inline-search" id="bridge-search-wrap">
-      <input id="bridge-q" placeholder="انتخاب هر شاعر دیگر (مثلاً خیام، عراقی، خواجو…)" autocomplete="off" />
-      <div class="suggest-drop" id="bridge-suggest" hidden></div>
-    </div>
-    <div id="bridges-body"><div class="loader"><span class="spin"></span><span>در حال رسم شبکهٔ تضمین‌ها…</span></div></div>
-  `;
-
-  const body = container.querySelector("#bridges-body");
-  const bInput = container.querySelector("#bridge-q");
-  const bDrop = container.querySelector("#bridge-suggest");
-
-  const loadPoetBridges = async (id) => {
-    syncHash(`#/bridges/${id}`);
-    container.querySelectorAll("#bridge-poet-picks .chip").forEach((b) => b.classList.toggle("on", Number(b.dataset.bid) === Number(id)));
-    body.innerHTML = `<div class="loader"><span class="spin"></span><span>در حال دریافت پیوندهای تضمین…</span></div>`;
-    const [{ data }, { data: quoted }] = await Promise.all([api(`/poet/${id}`), api(`/quoted?poetId=${id}&published=true`)]);
-    if (isStale()) return;
-
-    const poet = data.poet;
-    const links = new Map();
-    for (const item of Array.isArray(quoted) ? quoted : []) {
-      if (!item.relatedPoetId || item.relatedPoetId === poet.id || item.rejected) continue;
-      const row = links.get(item.relatedPoetId) || {
-        id: item.relatedPoetId, name: item.cachedRelatedPoemPoetName || "شاعر",
-        died: item.cachedRelatedPoemPoetDeathYearInLHijri || 0,
-        n: 0, before: 0, after: 0, both: 0, samples: [],
-      };
-      row.n += 1;
-      if (item.isPriorToRelated) row.before += 1; else row.after += 1;
-      if (item.claimedByBothPoets) row.both += 1;
-      if (row.samples.length < 2)
-        row.samples.push({
-          mine: item.poemId, theirs: item.relatedPoemId,
-          line: [item.coupletVerse1, item.coupletVerse2].filter(Boolean).join(" / "),
-          other: [item.relatedCoupletVerse1, item.relatedCoupletVerse2].filter(Boolean).join(" / "),
-        });
-      links.set(item.relatedPoetId, row);
-    }
-    const rows = [...links.values()].sort((a, b) => b.n - a.n);
-
-    if (!rows.length) {
-      body.innerHTML = `<div class="panel"><p class="muted">در بانک تضمین‌های گنجور، برای <strong>${esc(poet.nickname || poet.name)}</strong> پیوند تضمینی منتشر نشده است.</p><p><a class="btn primary" href="#/poet/${poet.id}">مشاهدهٔ دیوان ${esc(poet.nickname || poet.name)}</a></p></div>`;
+      const note = document.querySelector("#tree-links");
+      if (note) note.textContent = "پیوندهای تضمین از گنجور نیامد؛ بعداً دوباره بزن.";
       return;
     }
+    if (token !== ask || picked !== poet) return;
+    drawLinks(links);
+    const note = document.querySelector("#tree-links");
+    if (note)
+      note.innerHTML = links.length
+        ? `پیوند تضمین یا بیت مشترک با ${fa(links.length)} شاعر${links.length > 12 ? "؛ دوازده تای پرشمار روی نمودار" : ""}: ${links
+            .slice(0, 6)
+            .map((link) => `<button class="chip" type="button" data-pick="${link.id}">${esc(byId.get(String(link.id))?.label || "شاعر")} · ${fa(link.n)}</button>`)
+            .join("")}`
+        : "گنجور برای این شاعر تضمین یا بیت مشترکی منتشر نکرده.";
+  };
+  const clear = () => {
+    picked = null;
+    linkedIds = new Set();
+    ask++;
+    band.setAttribute("hidden", "");
+    arcs.innerHTML = "";
+    lives.forEach((node) => node.classList.remove("linked"));
+    focus.hidden = true;
+    history.replaceState(null, "", "#/tree");
+    paintState();
+  };
 
-    const most = Math.max(1, ...rows.map((r) => r.n));
-    const own = poet.deathYearInLHijri || 0;
-    const dated = rows.filter((r) => r.died);
-    const years = [...dated.map((r) => r.died), ...(own ? [own] : [])];
-    const lo = Math.floor((Math.min(...years) - 20) / 50) * 50;
-    const hi = Math.ceil((Math.max(...years) + 20) / 50) * 50;
-    const GW = 1000, AXIS = 320, EDGE = 44;
-    const span = GW - EDGE * 2 - (rows.some((r) => !r.died) ? 70 : 0);
-    const gx = (y) => GW - EDGE - ((y - lo) / Math.max(1, hi - lo)) * span;
-    const radius = (r) => 5 + Math.sqrt(r.n / most) * 20;
-    const tone = (r) => (r.before && !r.after ? "late" : r.after && !r.before ? "early" : "both");
-    const placedB = [];
-    const bubbles = rows.map((row) => {
-      const r = radius(row);
-      const cx = row.died ? gx(row.died) : EDGE + 30;
-      let cy = AXIS - r - 6;
-      for (let t = 0; t < 380; t++) {
-        if (!placedB.some((o) => Math.hypot(o.cx - cx, o.cy - cy) < o.r + r + 3)) break;
-        cy -= 2;
-      }
-      const item = { ...row, r, cx, cy };
-      placedB.push(item);
-      return item;
-    });
-    const ox = own ? gx(own) : GW / 2;
-    const gTicks = [];
-    for (let y = lo; y <= hi; y += hi - lo > 600 ? 100 : 50) gTicks.push(y);
-    const top = Math.min(...bubbles.map((b) => b.cy - b.r)) - 26;
-
-    // دفع تداخل برچسب‌های حباب‌ها (هم با برچسب‌های دیگر و هم با دایرهٔ حباب‌ها)
-    const boxes = [{ l: ox - 55, r: ox + 55, t: AXIS - 30, b: AXIS }];
-    const meets = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-    const hitsBubble = (box, self) => bubbles.some((o) => o !== self && o.cx + o.r + 2 > box.l && o.cx - o.r - 2 < box.r && o.cy + o.r + 2 > box.t && o.cy - o.r - 2 < box.b);
-    const lbls = new Map();
-    for (const b of bubbles.slice(0, 22)) {
-      const txt = `${b.name} ${fa(b.n)}`;
-      const wide = txt.length * 6.8 + 8;
-      const cand = [
-        { x: b.cx - b.r - 5, y: b.cy + 4 },
-        { x: b.cx + b.r + 5 + wide, y: b.cy + 4 },
-        { x: b.cx + wide / 2, y: b.cy - b.r - 7 },
-      ];
-      for (const c of cand) {
-        const box = { l: c.x - wide, r: c.x, t: c.y - 13, b: c.y + 3 };
-        if (box.l < 4 || box.r > GW - 4 || boxes.some((o) => meets(o, box)) || hitsBubble(box, b)) continue;
-        boxes.push(box);
-        lbls.set(b.id, { x: c.x, y: c.y, txt });
-        break;
-      }
+  chart.addEventListener("click", (event) => {
+    if (travelled > 6) return;
+    const node = event.target.closest(".life, #tags text");
+    if (node) select(node.dataset.id);
+  });
+  chart.addEventListener("keydown", (event) => {
+    const node = event.target.closest(".life");
+    if (node && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      event.stopPropagation();
+      select(node.dataset.id, true);
     }
-
-    body.innerHTML = `
-      <div class="bridge-map"><svg class="bridge-svg" viewBox="0 ${top} ${GW} ${AXIS + 150 - top}">
-        <g class="b-axis">${gTicks.map((y) => `<line x1="${gx(y)}" x2="${gx(y)}" y1="${top}" y2="${AXIS}"/><text x="${gx(y)}" y="${AXIS + 140}">${yr(y)} ق</text>`).join("")}<line class="base" x1="${EDGE}" x2="${GW - EDGE}" y1="${AXIS}" y2="${AXIS}"/></g>
-        <g class="b-arcs">${bubbles.map((b) => {
-          const lift = Math.min(96, 14 + Math.abs(b.cx - ox) * 0.26);
-          return `<path class="${tone(b)}" d="M${ox.toFixed(1)},${AXIS} Q${((ox + b.cx) / 2).toFixed(1)},${(AXIS + lift * 2).toFixed(1)} ${b.cx.toFixed(1)},${AXIS}" style="stroke-width:${(0.9 + (b.n / most) * 4.5).toFixed(1)}"/>`;
-        }).join("")}</g>
-        <g class="b-dots">${bubbles.map((b) => `<g data-bid="${b.id}" style="cursor:pointer;"><circle class="${tone(b)}" cx="${b.cx.toFixed(1)}" cy="${b.cy.toFixed(1)}" r="${b.r.toFixed(1)}"><title>${esc(b.name)} · ${fa(b.n)} پیوند</title></circle>${lbls.has(b.id) ? `<text x="${lbls.get(b.id).x.toFixed(1)}" y="${lbls.get(b.id).y.toFixed(1)}">${esc(lbls.get(b.id).txt)}</text>` : ""}</g>`).join("")}</g>
-        <g class="b-self"><line x1="${ox}" x2="${ox}" y1="${AXIS - 8}" y2="${AXIS + 8}"/><circle cx="${ox}" cy="${AXIS}" r="7"/><text x="${ox}" y="${AXIS - 14}">${esc(poet.nickname || poet.name)}</text></g>
-      </svg></div>
-      <p class="key muted"><span class="sw late"></span> شعر ${esc(poet.nickname || poet.name)} مقدم است <span class="sw early"></span> شاعر مقابل مقدم است <span class="sw both"></span> دوسویه · مجموعاً ${fa(quoted.length)} پیوند با ${fa(rows.length)} شاعر</p>
-      <div class="grid">${rows.slice(0, 18).map((row) => `
-        <article class="card">
-          <div class="kicker">${fa(row.n)} پیوند · ${row.before && !row.after ? `${esc(poet.nickname || poet.name)} پیش‌تر` : row.after && !row.before ? `${esc(row.name)} پیش‌تر` : "دوسویه"}</div>
-          <strong><a href="#/bridges/${row.id}" data-bid="${row.id}">${esc(row.name)}</a></strong>
-          ${row.samples.map((s) => `<div class="mirror-pair"><a href="#/poem/${s.mine}">${esc(s.line)}</a>${s.other && s.other !== s.line ? `<a class="other-v" href="#/poem/${s.theirs}">← ${esc(s.other)}</a>` : ""}</div>`).join("")}
-        </article>`).join("")}</div>
-    `;
-    const mapEl = body.querySelector(".bridge-map");
-    if (mapEl) { atlasStage(mapEl); mapEl.parentElement.classList.add("bridge-stage"); }
-    body.querySelectorAll("[data-bid]").forEach((el) => {
-      el.onclick = (e) => { e.preventDefault(); loadPoetBridges(el.dataset.bid); };
-    });
-  };
-
-  bInput.addEventListener("input", () => {
-    const q = normFa(bInput.value);
-    if (q.length < 2) { bDrop.hidden = true; return; }
-    const hits = allPoets.filter((p) => normFa(`${p.nickname || ""} ${p.name || ""}`).includes(q)).slice(0, 6);
-    if (!hits.length) { bDrop.hidden = true; return; }
-    bDrop.hidden = false;
-    bDrop.innerHTML = hits.map((p) => `<div class="suggest-row" data-pick-b="${p.id}"><strong>${esc(p.nickname || p.name)}</strong><span class="suggest-tag">نمایش پل‌ها</span></div>`).join("");
   });
-  bDrop.addEventListener("click", (e) => {
-    const r = e.target.closest("[data-pick-b]");
-    if (!r) return;
-    bDrop.hidden = true; bInput.value = ""; loadPoetBridges(r.dataset.pickB);
+  focus.addEventListener("pointerdown", (event) => event.stopPropagation());
+  focus.addEventListener("click", (event) => {
+    if (event.target.closest("#tree-clear")) return clear();
+    const go = event.target.closest("[data-go]");
+    if (go) return scrollTo(byId.get(go.dataset.go));
+    const chip = event.target.closest("[data-pick]");
+    if (chip) select(chip.dataset.pick, true);
   });
-  container.querySelector("#bridge-poet-picks").onclick = (e) => {
-    const btn = e.target.closest("[data-bid]");
-    if (btn) loadPoetBridges(btn.dataset.bid);
+  box.oninput = paintState;
+  document.querySelector("#tree-filter").onsubmit = (event) => {
+    event.preventDefault();
+    const q = box.value.trim();
+    const hit = q && poets.find((poet) => `${poet.nickname || ""} ${poet.name || ""} ${poet.birthPlace || ""}`.includes(q));
+    if (hit) {
+      box.value = "";
+      select(hit.id, true);
+    }
   };
-  await loadPoetBridges(initialId);
+  document.querySelector("#tree-regions").onclick = (event) => {
+    const chip = event.target.closest("[data-region]");
+    if (!chip) return;
+    region = chip.dataset.region;
+    document.querySelectorAll("#tree-regions .chip").forEach((node) => node.classList.toggle("on", node === chip));
+    paintState();
+  };
+  fit();
+  const start = query.get("poet");
+  if (start) select(start, true);
 }
 
-/* ==========================================================================
-   ابزار ۳: مردمان شعر و تبارنامهٔ شاهنامه (بدون انباشت شنونده + کنتراست عالی)
-   ========================================================================== */
+const HOME_TOOLS = [
+  ["#/tree", "هم‌عصران", "چه کسانی هم‌زمان می‌زیستند", "◎"],
+  ["#/devices", "آرایه‌ها", "لب ← لعل، ابرو ← کمان", "✦"],
+  ["#/people", "مردمان شعر", "خاندان و پیوندهای شاهنامه", "♙"],
+  ["#/search?q=%D8%B9%D8%B4%D9%82", "جستجو و واژه‌سنج", "کدام شاعر بیشتر گفته", "≋"],
+  ["#/vazn", "وزن‌ها", "بحرها و شعرهایشان", "♪"],
+  ["#/bridges/2", "پل‌های تضمین", "چه کسی از چه کسی گرفت", "⇄"],
+];
+
+const TOOL_GROUPS = [
+  {
+    title: "زمان و مکان",
+    about: "شاعران و شعرها روی نقشه و در گذر سال‌ها.",
+    tools: [
+      ["#/tree", "هم‌عصران", "همه شاعران روی خط زمان یا روی نقشه زادگاه‌ها؛ چه کسانی هم‌زمان می‌زیستند و از هم گرفتند.", "❦"],
+      ["#/places", "جای‌ها در شعر", "سفر هفت‌سالهٔ ناصرخسرو منزل‌به‌منزل روی نقشه، و شهرهایی که شاعران دیگر از آن‌ها گفته‌اند.", "⌖"],
+    ],
+  },
+  {
+    title: "پیوندها",
+    about: "چه کسی از چه کسی گرفت، و آدم‌های درون شعر با هم چه نسبتی دارند.",
+    tools: [
+      ["#/bridges/2", "پل‌های تضمین", "تضمین‌ها و بیت‌های مشترک هر شاعر با دیگران، با شمار واقعی.", "⇄"],
+      ["#/people", "مردمان شعر", "۶۶۲ شخصیت، بیشتر از شاهنامه: خاندان، پیوندها و بیت‌هایی که از آن‌ها نام برده‌اند.", "♙"],
+    ],
+  },
+  {
+    title: "زبان و صناعت",
+    about: "وزن، واژه و آرایه؛ ابزار کسی که می‌خواهد ببیند شعر چطور ساخته شده.",
+    tools: [
+      ["#/vazn", "وزن‌ها", "همه بحرها با شمار مصراع، و شعرهای هر وزن.", "♪"],
+      ["#/devices", "آرایه‌ها", "تشبیه، استعاره، کنایه و ایهام، با نمونه‌های واقعی و جفت‌های «این به آن مانند شده».", "✦"],
+    ],
+  },
+  {
+    title: "خواندن",
+    about: "راه‌های سبک برای رسیدن به یک شعر.",
+    tools: [
+      ["#/search", "جستجو و واژه‌سنج", "واژه یا تکه‌ای از بیت در همه شعرها، و اینکه کدام شاعر آن واژه را بیشتر گفته.", "⌕"],
+      ["#/library", "کتابخانه من", "نشان‌ها، یادداشت‌ها و شعرهای خوانده‌شده روی همین دستگاه.", "☆"],
+    ],
+  },
+];
+
+function discoverPage() {
+  paint(
+    "ابزارها",
+    `<h1>ابزارها</h1>
+     <p class="lead">راه‌های دیدن گنجینه، غیر از خواندن خطی. هر ابزار از داده باز گنجور ساخته شده؛ فهرستش در <a href="#/about">درباره</a> هست.</p>
+     ${TOOL_GROUPS.map(
+       (group) => `<h2 class="section">${group.title}</h2><p class="muted">${group.about}</p>
+         <div class="toolbelt wide">${group.tools.map(([href, title, text, icon]) => `<a class="tool" href="${href}"><span class="tool-icon" aria-hidden="true">${icon || "•"}</span><strong>${title}</strong><small>${text}</small></a>`).join("")}</div>`,
+     ).join("")}
+     <p class="note">داخل صفحه هر شعر هم ابزار هست: معنی بیت، تضمین، هم‌وزن، آرایه، موسیقی، حاشیه و آینه واژه. روی بیت یا واژه بزن.</p>`,
+  );
+}
+
+async function dataPage() {
+  loading("داده‌ها");
+  let manifest = null;
+  try {
+    manifest = await fileJson("manifest.json");
+  } catch (error) {
+    if (error === STALE) throw error;
+  }
+  const n = (key) => (manifest && manifest[key] != null ? Number(manifest[key]).toLocaleString("fa-IR") : "؟");
+  const row = (name, what, count, used) => `<tr><th>${name}</th><td data-label="چه دارد">${what}</td><td data-label="اندازه">${count}</td><td data-label="کجا">${used}</td></tr>`;
+  paint(
+    "درباره",
+    `<h1>درباره گنجور نو</h1>
+     <p class="lead">یک خوانش‌خانه برای شعر فارسی: شعر را از رابط گنجور می‌گیرد و با چیدمان خودش نشان می‌دهد.</p>
+     <p>متن، فهرست و فایل صوتی مال گنجور است و همان‌جا می‌ماند. نشان، یادداشت و اتاق خلوت روی دستگاه تو ذخیره می‌شود و به جایی فرستاده نمی‌شود. کنار خواندن، <a href="#/discover">ابزارهایی</a> هست برای دیدن شعر از راه‌های دیگر.</p>
+     <p class="chips"><a class="chip" href="https://ganjoor.net" rel="noreferrer">گنجور</a><a class="chip" href="https://github.com/maryamjaberi/ganjoor-no-new" rel="noreferrer">کد این سایت</a></p>
+     <h2 class="section" id="data">داده‌ها</h2>
+     <p>هر چه اینجا می‌بینی از سه سرچشمه می‌آید. این بخش آن‌ها را دسته‌بندی می‌کند و می‌گوید هر ابزار از کدام داده ساخته شده.</p>
+     ${manifest ? `<p class="muted">برون‌داد باز گنجور، به‌روز شده در ${esc(new Date(manifest.GeneratedAtUtc).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }))}.</p>` : ""}
+     <h2 class="section">۱. متن و آثار</h2>
+     <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+       ${row("شاعران", "نام، تخلص، سال زاد و مرگ هجری، زادگاه با مختصات، چهره", n("PoetsCount"), `<a href="#/poets">شاعران</a>، <a href="#/map">نقشه</a>، <a href="#/tree">درخت</a>`)}
+       ${row("بخش‌ها و کتاب‌ها", "فهرست درختی آثار هر شاعر", "—", "صفحه شاعر و فهرست")}
+       ${row("شعرها", "متن، بیت‌ها، جایگاه مصراع، شرح بیت، منبع", n("PoemsCount"), "صفحه شعر، جستجو")}
+       ${row("وزن و قافیه", "بحر عروضی هر بخش و حروف قافیه", "۲۱۲ وزن", `<a href="#/vazn">وزن‌ها</a>، زبانه هم‌وزن`)}
+     </tbody></table></div>
+     <h2 class="section">۲. صدا، موسیقی و گفتگو</h2>
+     <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+       ${row("خوانش‌ها", "فایل صوتی و زمان‌بندی هر بیت", "زنده از گنجور", "پخش‌کننده صفحه شعر، بیت هم‌گام")}
+       ${row("موسیقی", "آهنگ‌هایی که روی شعر ساخته شده", "زنده", "زبانه موسیقی")}
+       ${row("حاشیه‌ها", "یادداشت خوانندگان روی شعر یا بیت", "زنده", "زبانه حاشیه")}
+     </tbody></table></div>
+     <h2 class="section">۳. پیوند میان شعرها</h2>
+     <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+       ${row("تضمین و بیت مشترک", "بیت این شاعر و بیت شاعر دیگر، با جهت پیش و پس", "زنده", `<a href="#/bridges/2">پل‌ها</a>، زبانه تضمین`)}
+       ${row("استقبال", "بخش‌های هم‌وزن و هم‌قافیه", "زنده", "زبانه هم‌وزن و تضمین")}
+       ${row("شمار واژه", "بسامد هر واژه در آثار هر شاعر", "زنده", `<a href="#/search">جستجو</a>`)}
+     </tbody></table></div>
+     <h2 class="section">۴. آدم‌ها و جای‌ها</h2>
+     <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+       ${row("مردمان", "نام، نام‌های دیگر، شرح کوتاه", n("PeopleCount"), `<a href="#/people">مردمان شعر</a>`)}
+       ${row("خویشاوندی", "پدر و فرزند، نیا، همسر، خواهر و برادر؛ با بیت گواه و کتاب", "۳۲۷", "صفحه هر شخص، خاندان")}
+       ${row("پیوندهای دیگر", "کشنده، سپهسالار، وزیر، جانشین، هم‌پیمان…", "۳۲۴", "صفحه هر شخص")}
+       ${row("نام‌بردن از اشخاص", "بیت‌هایی که شخص در آن حاضر است یا به او اشاره شده", n("PersonTagsCount"), "صفحه هر شخص")}
+       ${row("جای‌ها", "نام شهر با مختصات", n("LocationsCount"), `<a href="#/places">جای‌ها در شعر</a>`)}
+       ${row("برچسب جا و تاریخ", "بیتی که به یک شهر و گاهی یک سال قمری بسته شده", n("GeoTagsCount"), `<a href="#/places">جای‌ها در شعر</a>، صفحه شاعر`)}
+     </tbody></table></div>
+     <h2 class="section">۵. آرایه‌های ادبی</h2>
+     <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+       ${row("آرایه‌ها", "تعریف، نمونه و جایگاه‌های هر آرایه", n("LiteraryDevicesCount"), `<a href="#/devices">آرایه‌ها</a>`)}
+       ${row("مفهوم‌ها", "چیزهایی که در تشبیه و استعاره به کار رفته: زلف، شمع، ماه…", n("LiteraryConceptsCount"), `<a href="#/devices">آرایه‌ها</a>`)}
+       ${row("برچسب آرایه", "آرایه روی بیت، با جای دقیق واژه‌ها", n("LiteraryTagsCount"), "صفحه آرایه، زبانه آرایه شعر")}
+     </tbody></table></div>
+     <h2 class="section">۶. لایه آموزشی خود این سایت</h2>
+     <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+     </tbody></table></div>
+     <h2 class="section">سرچشمه‌ها</h2>
+     <p><strong>رابط زنده گنجور</strong> (api.ganjoor.net): متن، صوت، حاشیه، تضمین، وزن، شمار واژه، آرایه و مردمان. هر بار زنده خوانده می‌شود.</p>
+     <p><strong>برون‌داد باز گنجور</strong> (<a href="https://github.com/ganjoor/ganjoor-data" rel="noreferrer">ganjoor-data</a>): پرونده‌های ثابت آدم‌ها، جای‌ها، برچسب‌ها و آرایه‌ها، مستقیم از گیت‌هاب.</p>
+     <p><strong>data.json همین مخزن</strong>: لایه آموزشی و دست‌نوشته؛ معنی‌ها ساده‌اند و شرح انتقادی نیستند.</p>
+     <p class="muted">بخشی از آرایه‌های غزل‌های حافظ از «پیکره متن ادبی فارسی» (Raji و همکاران، ۲۰۲۳، مجوز MIT) آمده: <a href="https://doi.org/10.5281/zenodo.7923612" rel="noreferrer">doi.org/10.5281/zenodo.7923612</a>. برخی برچسب‌ها با کمک هوش مصنوعی ساخته و به دست ویراستار گنجور بازبینی شده‌اند.</p>`,
+  );
+}
+
+const RELATION = {
+  0: ["فرزند", "پدر یا مادر"],
+  1: ["خواهر یا برادر", "خواهر یا برادر"],
+  2: ["همسر", "همسر"],
+  3: ["نواده", "نیا"],
+};
+const TIE = {
+  0: ["وزیرِ", "وزیرش"],
+  1: ["رایزنِ", "رایزنش"],
+  2: ["درباریِ", "درباری‌اش"],
+  3: ["پشتیبانِ", "پشتیبانش"],
+  4: ["هم‌پیمانِ", "هم‌پیمانش"],
+  5: ["دشمنِ", "دشمنش"],
+  6: ["خدمتگزارِ", "خدمتگزارش"],
+  7: ["همراهِ", "همراهش"],
+  8: ["جانشینِ", "جانشینش"],
+  9: ["پیوند مدح با", "پیوند مدح با"],
+  10: ["پیوند هجو با", "پیوند هجو با"],
+  11: ["سپهسالارِ", "سپهسالارش"],
+  12: ["پهلوانِ", "پهلوانش"],
+  13: ["هم‌روزگارِ", "هم‌روزگارش"],
+  14: ["کُشنده‌ی", "کشته به دستِ"],
+  15: ["دلداده‌ی", "دلداده‌اش"],
+  99: ["پیوند با", "پیوند با"],
+};
+
+async function peoplePage() {
+  loading("مردمان شعر");
+  const [people, roots, graph] = await Promise.all([rootApi("/people"), rootApi("/people/familytrees"), rootApi("/people/graph")]);
+  const degree = new Map();
+  for (const edge of graph.edges || []) {
+    degree.set(edge.person1Id, (degree.get(edge.person1Id) || 0) + 1);
+    degree.set(edge.person2Id, (degree.get(edge.person2Id) || 0) + 1);
+  }
+  const weight = new Map((graph.nodes || []).map((node) => [node.id, node.importance || 0]));
+  const list = [...people].sort((a, b) => (weight.get(b.id) || 0) - (weight.get(a.id) || 0) || (degree.get(b.id) || 0) - (degree.get(a.id) || 0));
+  const net = peopleNetwork(graph);
+  paint(
+    "مردمان شعر",
+    `<h1>مردمان شعر</h1>
+     <p class="lead">${people.length.toLocaleString("fa-IR")} شخصیت که روی بیت‌های گنجور برچسب خورده‌اند؛ بیشترشان از شاهنامه. خویشاوندی و پیوند هر کدام از خود بیت‌ها گواه دارد.</p>
+     ${roots.length ? `<h2 class="section">خاندان‌ها</h2><p class="chips">${roots.map((person) => `<a class="chip on" href="#/person/${person.id}">${esc(person.familyTreeCaption || person.name)}</a>`).join("")}</p>` : ""}
+     <h2 class="section">شبکهٔ پیوندها</h2>
+     <p class="muted">${fa(net.count)} شخصیت پرپیوند و ${fa(net.edges)} پیوند میانشان. اندازهٔ هر دایره، شمار پیوندهای اوست. نشانگر را روی یک نام ببر تا پیوندهایش روشن شود؛ بزن تا به صفحه‌اش بروی.</p>
+     <p class="chips net-kinds" id="net-kinds">${NET_KINDS.map((kind) => `<button type="button" class="chip on" data-kind="${kind.key}" style="--c:${kind.color}"><i class="dot"></i>${kind.name}</button>`).join("")}</p>
+     <div class="net-map">${net.svg}</div>
+     <h2 class="section">همهٔ نام‌ها</h2>
+     <form class="big-search" id="people-filter"><input id="people-q" placeholder="نام یا شرح، مثلاً رستم یا پادشاه" aria-label="پالایش نام" /></form>
+     <div class="grid" id="people-list"></div>`,
+  );
+  const netMap = document.querySelector(".net-map");
+  const netSvg = netMap.querySelector("svg");
+  const netView = atlasStage(netMap);
+  netMap.parentElement.classList.add("net-stage");
+  const vb = netSvg.viewBox.baseVal;
+  const fitNet = () => {
+    if (!netMap.clientWidth) return;
+    netMap.style.setProperty("--fit", Math.max(vb.width / netMap.clientWidth, vb.height / netMap.clientHeight).toFixed(4));
+    netView.refresh();
+  };
+  fitNet();
+  new ResizeObserver(fitNet).observe(netMap);
+  document.querySelector("#net-kinds").onclick = (event) => {
+    const chip = event.target.closest("[data-kind]");
+    if (!chip) return;
+    chip.classList.toggle("on");
+    netSvg.classList.toggle(`hide-${chip.dataset.kind}`, !chip.classList.contains("on"));
+  };
+  const lines = [...netSvg.querySelectorAll(".net-edges line")];
+  netSvg.addEventListener("pointerover", (event) => {
+    const pin = event.target.closest(".pin");
+    if (!pin) return;
+    const id = pin.dataset.id;
+    const near = new Set([id]);
+    for (const line of lines) {
+      const hot = line.dataset.a === id || line.dataset.b === id;
+      line.classList.toggle("hot", hot);
+      if (hot) near.add(line.dataset.a).add(line.dataset.b);
+    }
+    netSvg.classList.add("focus");
+    netSvg.querySelectorAll(".pin").forEach((node) => node.classList.toggle("near", near.has(node.dataset.id)));
+  });
+  netSvg.addEventListener("pointerleave", () => netSvg.classList.remove("focus"));
+  const box = document.querySelector("#people-q");
+  const area = document.querySelector("#people-list");
+  const draw = () => {
+    const q = box.value.trim();
+    const shown = list.filter((person) => !q || `${person.name} ${person.description || ""} ${(person.aliases || []).join?.(" ") || person.aliases || ""}`.includes(q));
+    area.innerHTML = shown.length
+      ? shown
+          .slice(0, q ? 120 : 60)
+          .map(
+            (person) =>
+              `<a class="card" href="#/person/${person.id}"><strong>${esc(person.name)}</strong>${degree.get(person.id) ? `<div class="kicker">${fa(degree.get(person.id))} پیوند</div>` : ""}<div class="muted">${esc(person.description || "")}</div></a>`,
+          )
+          .join("") + (!q && shown.length > 60 ? `<p class="muted">شصت نام پرپیوند. برای بقیه نام را بنویس.</p>` : "")
+      : `<p class="muted">کسی با این نام نیست.</p>`;
+  };
+  box.oninput = draw;
+  document.querySelector("#people-filter").onsubmit = (event) => event.preventDefault();
+  draw();
+}
+
+// people as one network: who is kin to whom, who fought whom, who served whom
+const NET_KINDS = [
+  { key: "kin", name: "خویشی", color: "#9a7433" },
+  { key: "war", name: "دشمنی و کشتن", color: "#b2322f" },
+  { key: "court", name: "خدمت و سپاه", color: "#1c39bb" },
+  { key: "ally", name: "همراهی و جانشینی", color: "#0a6b60" },
+];
 function netKind(edge) {
   if (edge.category === "Relation") return "kin";
   if (edge.typeValue === 5 || edge.typeValue === 14) return "war";
   if ([0, 1, 2, 3, 6, 11, 12].includes(edge.typeValue)) return "court";
   return "ally";
 }
-function buildPeopleNetwork(graph, limit = 72) {
-  const degree = new Map(), names = new Map();
-  for (const e of graph.edges || []) {
-    degree.set(e.person1Id, (degree.get(e.person1Id) || 0) + 1);
-    degree.set(e.person2Id, (degree.get(e.person2Id) || 0) + 1);
-    names.set(e.person1Id, e.person1Name);
-    names.set(e.person2Id, e.person2Name);
+function peopleNetwork(graph, limit = 90) {
+  const degree = new Map();
+  for (const edge of graph.edges || []) {
+    degree.set(edge.person1Id, (degree.get(edge.person1Id) || 0) + 1);
+    degree.set(edge.person2Id, (degree.get(edge.person2Id) || 0) + 1);
+  }
+  const names = new Map();
+  for (const edge of graph.edges || []) {
+    names.set(edge.person1Id, edge.person1Name);
+    names.set(edge.person2Id, edge.person2Name);
   }
   const ids = [...degree.keys()].sort((a, b) => degree.get(b) - degree.get(a)).slice(0, limit);
   const keep = new Set(ids);
-  const edges = (graph.edges || []).filter((e) => keep.has(e.person1Id) && keep.has(e.person2Id)).map((e) => ({ a: e.person1Id, b: e.person2Id, kind: netKind(e) }));
-  const W = 1000, H = 580;
+  const edges = (graph.edges || []).filter((edge) => keep.has(edge.person1Id) && keep.has(edge.person2Id)).map((edge) => ({ a: edge.person1Id, b: edge.person2Id, kind: netKind(edge) }));
+  // force layout, deterministic: start on a spiral, then springs + repulsion
+  const W = 1000;
+  const H = 700;
   const nodes = ids.map((id, i) => {
-    const t = i * 2.39996, r = 24 * Math.sqrt(i + 1);
+    const t = i * 2.39996;
+    const r = 18 * Math.sqrt(i + 1);
     return { id, name: names.get(id) || "", deg: degree.get(id), x: W / 2 + r * Math.cos(t), y: H / 2 + r * Math.sin(t), vx: 0, vy: 0 };
   });
-  const at = new Map(nodes.map((n) => [n.id, n]));
-  const links = edges.map((e) => [at.get(e.a), at.get(e.b)]);
-  for (let step = 0; step < 360; step++) {
-    const cool = 1 - step / 360;
+  const at = new Map(nodes.map((node) => [node.id, node]));
+  const links = edges.map((edge) => [at.get(edge.a), at.get(edge.b)]);
+  for (let step = 0; step < 420; step++) {
+    const cool = 1 - step / 420;
     for (let i = 0; i < nodes.length; i++) {
       for (let j = i + 1; j < nodes.length; j++) {
-        const p = nodes[i], q = nodes[j];
-        let dx = p.x - q.x, dy = p.y - q.y;
-        const d2 = dx * dx + dy * dy + 0.01, f = 4200 / d2, d = Math.sqrt(d2);
-        dx /= d; dy /= d; p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
+        const p = nodes[i];
+        const q = nodes[j];
+        let dx = p.x - q.x;
+        let dy = p.y - q.y;
+        const d2 = dx * dx + dy * dy + 0.01;
+        const f = 2600 / d2;
+        const d = Math.sqrt(d2);
+        dx /= d;
+        dy /= d;
+        p.vx += dx * f;
+        p.vy += dy * f;
+        q.vx -= dx * f;
+        q.vy -= dy * f;
       }
     }
     for (const [p, q] of links) {
-      const dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 92) * 0.022;
-      p.vx += (dx / d) * f; p.vy += (dy / d) * f; q.vx -= (dx / d) * f; q.vy -= (dy / d) * f;
+      const dx = q.x - p.x;
+      const dy = q.y - p.y;
+      const d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const f = (d - 70) * 0.02;
+      p.vx += (dx / d) * f;
+      p.vy += (dy / d) * f;
+      q.vx -= (dx / d) * f;
+      q.vy -= (dy / d) * f;
     }
-    for (const n of nodes) {
-      n.vx += (W / 2 - n.x) * 0.0035; n.vy += (H / 2 - n.y) * 0.0055;
-      n.x += Math.max(-14, Math.min(14, n.vx)) * cool; n.y += Math.max(-14, Math.min(14, n.vy)) * cool;
-      n.vx *= 0.5; n.vy *= 0.5;
+    for (const node of nodes) {
+      node.vx += (W / 2 - node.x) * 0.004;
+      node.vy += (H / 2 - node.y) * 0.006;
+      node.x += Math.max(-12, Math.min(12, node.vx)) * cool;
+      node.y += Math.max(-12, Math.min(12, node.vy)) * cool;
+      node.vx *= 0.5;
+      node.vy *= 0.5;
     }
   }
-  const xs = nodes.map((n) => n.x), ys = nodes.map((n) => n.y);
+  // fit into the box
+  const xs = nodes.map((node) => node.x);
+  const ys = nodes.map((node) => node.y);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const padX = 72, padY = 44;
-  const sx = (W - padX * 2) / (x1 - x0 || 1);
-  const sy = (H - padY * 2) / (y1 - y0 || 1);
-  for (const n of nodes) {
-    n.x = padX + (n.x - x0) * sx;
-    n.y = padY + (n.y - y0) * sy;
+  const s = Math.min((W - 120) / (x1 - x0 || 1), (H - 60) / (y1 - y0 || 1));
+  for (const node of nodes) {
+    node.x = 60 + (node.x - x0) * s;
+    node.y = 30 + (node.y - y0) * s;
   }
-  const most = Math.max(1, ...nodes.map((n) => n.deg));
-  const color = new Map(NET_KINDS.map((k) => [k.key, k.color]));
-  return `<svg class="net-svg" viewBox="0 0 ${W} ${H}">
-    <g class="net-edges">${edges.map((e) => { const p = at.get(e.a), q = at.get(e.b); return `<line class="k-${e.kind}" data-kind="${e.kind}" data-a="${e.a}" data-b="${e.b}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="${color.get(e.kind)}"/>`; }).join("")}</g>
-    <g class="net-nodes">${nodes.map((n) => { const r = (4.5 + Math.sqrt(n.deg / most) * 10).toFixed(1); return `<g class="pin" data-person="${n.id}" data-id="${n.id}" data-name="${esc(normFa(n.name))}" data-w="${n.deg}" tabindex="0" role="button" aria-label="${esc(n.name)} (${fa(n.deg)} پیوند)"><title>${esc(n.name)} · ${fa(n.deg)} پیوند</title><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}"/><text x="${n.x.toFixed(1)}" y="${(n.y + Number(r) + 4).toFixed(1)}">${esc(n.name)}</text></g>`; }).join("")}</g></svg>`;
+  const most = Math.max(1, ...nodes.map((node) => node.deg));
+  const color = new Map(NET_KINDS.map((kind) => [kind.key, kind.color]));
+  const svg = `<svg class="net-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="شبکهٔ ${fa(nodes.length)} شخصیت پرپیوند">
+    <g class="net-edges">${edges
+      .map((edge) => {
+        const p = at.get(edge.a);
+        const q = at.get(edge.b);
+        return `<line class="k-${edge.kind}" data-a="${edge.a}" data-b="${edge.b}" x1="${p.x.toFixed(1)}" y1="${p.y.toFixed(1)}" x2="${q.x.toFixed(1)}" y2="${q.y.toFixed(1)}" stroke="${color.get(edge.kind)}"/>`;
+      })
+      .join("")}</g>
+    <g class="net-nodes">${nodes
+      .map((node) => `<a class="pin" data-id="${node.id}" data-w="${node.deg}" href="#/person/${node.id}"><title>${esc(node.name)} · ${fa(node.deg)} پیوند</title><circle cx="${node.x.toFixed(1)}" cy="${node.y.toFixed(1)}" style="--r:${(3 + Math.sqrt(node.deg / most) * 11).toFixed(1)}"/><text x="${node.x.toFixed(1)}" y="${(node.y + 5 + Math.sqrt(node.deg / most) * 11).toFixed(1)}">${esc(node.name)}</text></a>`)
+      .join("")}</g></svg>`;
+  return { svg, count: nodes.length, edges: edges.length };
 }
 
-function buildMiniFamilySvg(tree, focusId) {
-  const persons = new Map((tree.persons || []).map((p) => [p.id, p]));
-  if (!persons.size) return "";
-  const kids = new Map(), parents = new Map(), spouses = new Map();
-  for (const e of tree.relations || []) {
-    if (e.relationType === 0) {
-      if (!kids.has(e.person1Id)) kids.set(e.person1Id, []);
-      if (!kids.get(e.person1Id).includes(e.person2Id)) kids.get(e.person1Id).push(e.person2Id);
-      if (!parents.has(e.person2Id)) parents.set(e.person2Id, e.person1Id);
-    } else if (e.relationType === 2) {
-      for (const [a, b] of [[e.person1Id, e.person2Id], [e.person2Id, e.person1Id]]) {
+function familyTree(tree, focus) {
+  const persons = new Map((tree.persons || []).map((person) => [person.id, person]));
+  const kids = new Map();
+  const hasParent = new Set();
+  const spouses = new Map();
+  for (const edge of tree.relations || []) {
+    if (edge.relationType === 0) {
+      if (!kids.has(edge.person1Id)) kids.set(edge.person1Id, []);
+      if (!kids.get(edge.person1Id).includes(edge.person2Id)) kids.get(edge.person1Id).push(edge.person2Id);
+      hasParent.add(edge.person2Id);
+    }
+    if (edge.relationType === 2) {
+      for (const [a, b] of [
+        [edge.person1Id, edge.person2Id],
+        [edge.person2Id, edge.person1Id],
+      ]) {
         if (!spouses.has(a)) spouses.set(a, []);
-        if (!spouses.get(a).includes(b)) spouses.get(a).push(b);
+        spouses.get(a).push(b);
       }
     }
   }
-  // فقط شاخهٔ متصل به همین شخصیت (بالا رفتن تا نیای اصلی همین خاندان، نه ۱۷۵ نفر پراکنده!)
-  let topAncestor = persons.has(focusId) ? focusId : tree.rootId;
-  const visitedUp = new Set();
-  while (parents.has(topAncestor) && !visitedUp.has(parents.get(topAncestor))) {
-    visitedUp.add(topAncestor);
-    topAncestor = parents.get(topAncestor);
-  }
-  const seen = new Set(), nodes = [], edges = [];
-  let slot = 0, depthMax = 0;
-  const place = (id, depth) => {
-    if (seen.has(id) || !persons.has(id) || depth > 14 || nodes.length > 65) return null;
+  const seen = new Set();
+  const node = (id, depth) => {
+    if (seen.has(id) || depth > 14) return "";
     seen.add(id);
-    const node = { id, depth, person: persons.get(id) };
+    const person = persons.get(id);
+    if (!person) return "";
+    const wives = (spouses.get(id) || []).map((other) => persons.get(other)?.name).filter(Boolean);
+    const children = (kids.get(id) || []).map((child) => node(child, depth + 1)).join("");
+    return `<li><a href="#/person/${id}" class="${id === focus ? "here" : ""}">${esc(person.name)}</a>${wives.length ? `<small> · همسر: ${esc(wives.join("، "))}</small>` : ""}${children ? `<ul>${children}</ul>` : ""}</li>`;
+  };
+  const roots = [tree.rootId, ...[...persons.keys()].filter((id) => !hasParent.has(id) && kids.has(id))];
+  return `<ul class="kin">${roots.map((id) => node(id, 0)).join("")}</ul>`;
+}
+
+// the whole family as one tree you can wander in: generations run right to left, everyone keeps a readable name
+function familyMap(tree, focus) {
+  const persons = new Map((tree.persons || []).map((person) => [person.id, person]));
+  const kids = new Map();
+  const parents = new Map();
+  const spouses = new Map();
+  const all = new Map();
+  for (const edge of tree.relations || []) {
+    if (edge.relationType === 0) {
+      if (!kids.has(edge.person1Id)) kids.set(edge.person1Id, []);
+      if (!kids.get(edge.person1Id).includes(edge.person2Id)) kids.get(edge.person1Id).push(edge.person2Id);
+      if (!all.has(edge.person2Id)) all.set(edge.person2Id, []);
+      all.get(edge.person2Id).push(edge.person1Id);
+    }
+    if (edge.relationType === 2) {
+      for (const [a, b] of [
+        [edge.person1Id, edge.person2Id],
+        [edge.person2Id, edge.person1Id],
+      ]) {
+        if (!spouses.has(a)) spouses.set(a, []);
+        spouses.get(a).push(b);
+      }
+    }
+  }
+  // each person hangs under one parent (the father where Ganjoor records one); the other parent gets a dashed link
+  for (const [child, list] of all) parents.set(child, list.find((id) => persons.get(id)?.gender === 1) ?? list[0]);
+  // start from the true ancestors, so the person sits inside their own line, not as a lonely root
+  const roots = [...[...persons.keys()].filter((id) => !parents.has(id) && kids.has(id)), tree.rootId];
+  const seen = new Set();
+  const nodes = [];
+  const edges = [];
+  let slot = 0;
+  let depthMax = 0;
+  const place = (id, depth) => {
+    if (seen.has(id) || !persons.has(id) || depth > 30) return null;
+    seen.add(id);
+    const node = { id, depth, person: persons.get(id), size: 1 };
     depthMax = Math.max(depthMax, depth);
-    const ch = (kids.get(id) || []).filter((c) => parents.get(c) === id).map((c) => place(c, depth + 1)).filter(Boolean);
-    if (ch.length) { node.slot = (ch[0].slot + ch[ch.length - 1].slot) / 2; for (const c of ch) edges.push([node, c]); }
-    else node.slot = slot++;
+    const children = (kids.get(id) || []).filter((child) => parents.get(child) === id).map((child) => place(child, depth + 1)).filter(Boolean);
+    if (children.length) {
+      node.slot = (children[0].slot + children[children.length - 1].slot) / 2;
+      node.size += children.reduce((sum, child) => sum + child.size, 0);
+      for (const child of children) edges.push([node, child]);
+    } else node.slot = slot++;
     nodes.push(node);
     return node;
   };
-  place(topAncestor, 0);
-  if (nodes.length < 2) return "";
-  const GEN = 158, ROW = 38, CW = 116, CH = 28;
-  const W = (depthMax + 1) * GEN + 60;
-  const H = Math.max(1, slot) * ROW + 40;
-  const nx = (n) => W - 80 - n.depth * GEN;
-  const ny = (n) => 26 + n.slot * ROW;
-  return `<p class="muted small" style="margin:0 0 6px;">شجره‌نامهٔ همین خاندان (${fa(nodes.length)} نفر) · جهت نسل‌ها: پیشینیان ⟵ پسینیان</p>
-    <div class="fmap" id="fmap-scroll"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-      ${edges.map(([a, b]) => {
-        const ax = nx(a) - CW / 2, bx = nx(b) + CW / 2, mid = (ax + bx) / 2;
-        return `<path d="M${ax},${ny(a)} C${mid},${ny(a)} ${mid},${ny(b)} ${bx},${ny(b)}"/>`;
-      }).join("")}
-      ${nodes.map((n) => {
-        const sp = (spouses.get(n.id) || []).map((sid) => persons.get(sid)?.name).filter(Boolean);
-        return `<g class="${n.id === focusId ? "me" : ""}" data-person="${n.id}" style="cursor:pointer;"><title>${esc(n.person.name)}${sp.length ? ` · همسر: ${esc(sp.join("، "))}` : ""}</title><rect x="${nx(n) - CW / 2}" y="${ny(n) - CH / 2}" width="${CW}" height="${CH}"/><text x="${nx(n)}" y="${ny(n)}">${esc(truncateWords(n.person.name, 15))}</text></g>`;
-      }).join("")}
-    </svg></div>`;
-}
-
-function relLabel(rel) {
-  if (rel.relationType === 0) return rel.subjectIsPerson1 ? "فرزند" : "والد";
-  if (rel.relationType === 1) return "برادر/خواهر";
-  if (rel.relationType === 2) return "همسر";
-  return rel.note || "خویشاوند";
-}
-
-/* ── منزل‌های حماسی شاهنامه به ترتیب داستان روی نقشهٔ ایران ── */
-const SHAHNAMEH_ROAD = [
-  {
-    place: "البرز و دماوند",
-    title: "سپیده‌دم پیشدادیان و قیام کاوه",
-    lon: 52.1,
-    lat: 35.95,
-    story: "داستان شاهنامه از کوهستان البرز و نخستین شاهان جهان (کیومرث، هوشنگ، طهمورث و جمشید) آغاز می‌شود؛ سپس درفش کاوه برمی‌خیزد، ضحاک در دماوند به بند کشیده می‌شود و فریدون جهان را میان سلم و تور و ایرج بخش می‌کند.",
-    names: ["کیومرث", "هوشنگ", "طهمورث", "جمشید", "ضحاک", "کاوه", "فریدون", "ایرج", "سلم", "تور", "منوچهر"],
-  },
-  {
-    place: "زابلستان و سیستان",
-    title: "آشیانهٔ سیمرغ و خاندان رستم",
-    lon: 61.5,
-    lat: 31.0,
-    story: "در سیستان و زابلستان، سام پهلوان فرزندش زال را به البرز می‌سپارد تا سیمرغ او را بپرورد؛ زال دل به رودابهٔ کابلی می‌بندد و از پیوندشان رستم دستان، پهلوان نامدار ایران‌زمین، چشم به جهان می‌گشاید.",
-    names: ["سام", "زال", "رودابه", "مهراب", "رستم", "رخش", "فرامرز", "نریمان"],
-  },
-  {
-    place: "مازندران",
-    title: "هفت‌خوان رستم و رهایی کیکاووس",
-    lon: 53.05,
-    lat: 36.56,
-    story: "کیکاووس شاه کیانی به سودای گشودن مازندران در بند دیو سپید گرفتار می‌شود؛ رستم تک‌وتنها از هفت‌خوان پرخطر می‌گذرد، دیو سپید را از پای درمی‌آورد و بینایی و تاج شاه را بازمی‌گرداند.",
-    names: ["کیکاووس", "کیقباد", "رستم", "گودرز", "گیو", "طوس", "فریبرز"],
-  },
-  {
-    place: "سمنگان و مرز توران",
-    title: "تراژدی رستم و سهراب",
-    lon: 68.0,
-    lat: 36.26,
-    story: "در سمنگان تهمینه مهرهٔ بازوبند رستم را برای فرزندش سهراب نگاه می‌دارد؛ سال‌ها بعد سهراب در پی یافتن پدر به مرز ایران می‌آید، با گردآفرید روبه‌رو می‌شود و در نبردی جان‌سوز به دست پدر ناشناس کشته می‌شود.",
-    names: ["سهراب", "تهمینه", "گردآفرید", "هجیر", "هومان", "رستم", "گژدهم"],
-  },
-  {
-    place: "توران و سمرقند",
-    title: "خون سیاوش و کین‌خواهی کیخسرو",
-    lon: 66.95,
-    lat: 39.65,
-    story: "سیاوش پس از گذر از آتش، به توران پناه می‌برد و سیاوش‌گرد را می‌سازد اما به دسیسهٔ گرسیوز و فرمان افراسیاب کشته می‌شود؛ سال‌ها بعد کیخسرو با یاری رستم، گیو و گودرز کین پدر را می‌ستاند.",
-    names: ["سیاوش", "فرنگیس", "افراسیاب", "پیران", "کیخسرو", "بیژن", "منیژه", "گرسیوز", "فرود"],
-  },
-  {
-    place: "بلخ و سیستان",
-    title: "گشتاسپ و رزم رستم و اسفندیار",
-    lon: 66.89,
-    lat: 36.75,
-    story: "در بلخ، گشتاسپ بر تخت می‌نشیند و آیین زرتشت آشکار می‌شود؛ نبردهای ارجاسب درمی‌گیرد و سرانجام اسفندیار رویین‌تن برای آوردن رستم با دست بسته راهی سیستان می‌شود تا بزرگ‌ترین دوئل شاهنامه رقم بخورد.",
-    names: ["لهراسپ", "گشتاسپ", "زریر", "اسفندیار", "پشوتن", "بهمن", "ارجسب", "کتایون"],
-  },
-  {
-    place: "اصطخر و پارس",
-    title: "دارا، اسکندر و برآمدن ساسانیان",
-    lon: 52.91,
-    lat: 29.98,
-    story: "با نبرد دارا و اسکندر، بخش اسطوره‌ای به تاریخ پیوند می‌خورد؛ پس از روزگار اشکانیان و اردوان، اردشیر بابکان در پارس دولت ساسانی را بنیاد می‌نهد و شاپور و بهرام گور نام‌آور می‌شوند.",
-    names: ["دارا", "اسکندر", "اردوان", "اردشیر", "شاپور", "بهرام گور"],
-  },
-  {
-    place: "تیسفون و مدائن",
-    title: "داد انوشیروان و داستان خسرو و شیرین",
-    lon: 44.58,
-    lat: 33.09,
-    story: "در تیسفون، انوشیروان دادگر با خرد بزرگمهر فرمان می‌راند؛ سپس شکوه و عشق پرشور خسرو پرویز و شیرین رقم می‌خورد و شاهنامه با سرگذشت یزدگرد سوم به پایان می‌رسد.",
-    names: ["انوشیروان", "هرمزد", "خسرو پرویز", "شیرین", "مریم", "بندوی", "یزدگرد"],
-  },
-];
-
-async function mountPeopleTool(container, params, isStale) {
-  const [people, roots, graph] = await Promise.all([rootApi("/people"), rootApi("/people/familytrees"), rootApi("/people/graph")]);
-  if (isStale()) return;
-
-  const byId = new Map(people.map((p) => [p.id, p]));
-  const byNormName = new Map();
-  for (const p of people) {
-    const k = normFa(p.name);
-    if (!byNormName.has(k)) byNormName.set(k, p);
+  for (const root of roots) {
+    if (place(root, 0)) slot += 0.6;
   }
-  const findByName = (nm) => {
-    const k = normFa(nm);
-    return byNormName.get(k) || people.find((p) => normFa(p.name).startsWith(k)) || null;
+  const byNode = new Map(nodes.map((node) => [node.id, node]));
+  const second = [];
+  for (const [child, list] of all) for (const parent of list) if (parent !== parents.get(child) && byNode.has(parent) && byNode.has(child) && (child === focus || parent === focus)) second.push([byNode.get(parent), byNode.get(child)]);
+  const line = new Set();
+  for (let id = focus; id != null && !line.has(id); id = parents.get(id)) line.add(id);
+  const GEN = 150;
+  const ROW = 24;
+  const W = (depthMax + 1) * GEN + 40;
+  const H = Math.max(1, slot) * ROW + 30;
+  const nx = (node) => W - 20 - node.depth * GEN - 8;
+  const ny = (node) => 20 + node.slot * ROW;
+  const weight = (node) => (node.id === focus ? 9999 : line.has(node.id) ? 5000 : 0) + (node.person.importance || 0) * 50 + node.size;
+  const svg = `<svg class="kin-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="درخت خاندان ${fa(nodes.length)} نفر">
+    <g class="kin-edges">${edges
+      .map(([a, b]) => {
+        const ax = nx(a);
+        const bx = nx(b);
+        const mid = ax - GEN * 0.45;
+        return `<path class="${line.has(a.id) && line.has(b.id) ? "line" : ""}" d="M${ax},${ny(a)} H${mid} V${ny(b)} H${bx}"/>`;
+      })
+      .join("")}${second
+      .map(([a, b]) => `<path class="other" d="M${nx(a)},${ny(a)} C${nx(a) - GEN * 0.6},${ny(a)} ${nx(b) + GEN * 0.6},${ny(b)} ${nx(b)},${ny(b)}"><title>${esc(a.person.name)} → ${esc(b.person.name)}</title></path>`)
+      .join("")}</g>
+    <g class="kin-nodes">${nodes
+      .map((node) => {
+        const wives = (spouses.get(node.id) || []).map((other) => persons.get(other)?.name).filter(Boolean);
+        const cls = node.id === focus ? "pin here" : line.has(node.id) ? "pin line" : "pin";
+        return `<a class="${cls}" data-w="${weight(node)}" href="#/person/${node.id}"><title>${esc(node.person.name)}${wives.length ? ` · همسر: ${esc(wives.join("، "))}` : ""}${node.person.familyTreeCaption ? ` · ${esc(node.person.familyTreeCaption)}` : ""}</title><circle cx="${nx(node)}" cy="${ny(node)}" r="${node.id === focus ? 6 : wives.length ? 4.5 : 3.5}" class="${wives.length ? "wed" : ""}"/><text x="${nx(node) - 8}" y="${ny(node)}">${esc(node.person.name)}</text></a>`;
+      })
+      .join("")}</g></svg>`;
+  return { svg, count: nodes.length, ratio: W / H };
+}
+
+async function personPage(id) {
+  loading("شخص");
+  const info = await rootApi(`/people/${id}/relations?evidenceLimit=1`);
+  const [mentions, tree] = await Promise.all([
+    rootApi(`/people/${id}/poems`).catch((error) => {
+      if (error === STALE) throw error;
+      return [];
+    }),
+    rootApi(`/people/${id}/familytree`).catch((error) => {
+      if (error === STALE) throw error;
+      return null;
+    }),
+  ]);
+  const person = info.person || {};
+  const evidence = (item) => {
+    const proof = (item.evidence || [])[0];
+    if (!proof) return item.note ? `<p class="muted">${esc(item.note)}</p>` : "";
+    return `<p class="muted"><a href="#/poem/${proof.poemId}">«${esc(proof.coupletText || "بیت گواه")}»</a>${proof.masterCatTitle ? ` · ${esc(proof.masterCatTitle)}` : ""}${item.evidenceCount > 1 ? ` · ${item.evidenceCount} گواه` : ""}</p>`;
   };
-
-  const degree = new Map();
-  for (const e of graph.edges || []) {
-    degree.set(e.person1Id, (degree.get(e.person1Id) || 0) + 1);
-    degree.set(e.person2Id, (degree.get(e.person2Id) || 0) + 1);
-  }
-  const sorted = [...people].sort((a, b) => (degree.get(b.id) || 0) - (degree.get(a.id) || 0));
-
-  const roadPts = SHAHNAMEH_ROAD.map((st) => {
-    const pt = project(st.lon, st.lat);
-    return { ...st, x: pt.x * 10, y: pt.y * 8.6 };
-  });
-
-  container.innerHTML = `<div id="people-wrap">
-    <div class="tool-head">
-      <div>
-        <h2>راهِ حماسی شاهنامه روی نقشه</h2>
-        <p class="tool-sub">قصهٔ شاهنامه را منزل‌به‌منزل روی نقشهٔ ایران دنبال کنید؛ از البرز و زابل تا توران و تیسفون. روی هر شخصیت بزنید تا شجره‌نامه و شعرهایش باز شود.</p>
-      </div>
-      <div class="inline-search" id="people-search-wrap" style="margin:0;min-width:min(100%, 300px);">
-        <input id="people-q" placeholder="جستجوی هر شخصیت (رستم، سهراب، شیرین…)" autocomplete="off" />
-        <div class="suggest-drop" id="people-suggest" hidden></div>
-      </div>
-    </div>
-
-    <div class="epic-steps-bar" id="epic-steps">
-      ${roadPts.map((st, i) => `<button type="button" class="epic-step-btn ${i === 0 ? "active" : ""}" data-step="${i}"><b>${fa(i + 1)}</b><span>${esc(st.place)}</span></button>`).join("")}
-    </div>
-
-    <div class="epic-grid">
-      <div class="epic-map-wrap">
-        <svg class="epic-svg" viewBox="0 0 1000 860" role="img" aria-label="مسیر داستانی شاهنامه روی نقشهٔ ایران">
-          <polyline class="epic-road-all" points="${roadPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}"/>
-          <polyline class="epic-road-done" id="epic-road-done" points=""/>
-          <g id="epic-nodes">
-            ${roadPts.map((p, i) => `
-              <g class="epic-node ${i === 0 ? "now" : ""}" data-step="${i}" tabindex="0" role="button" aria-label="منزل ${fa(i + 1)}: ${esc(p.place)}">
-                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === 0 ? 17 : 13}"/>
-                <text class="num" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}">${fa(i + 1)}</text>
-                <text class="lbl" x="${p.x.toFixed(1)}" y="${(p.y - 22).toFixed(1)}">${esc(p.place)}</text>
-              </g>`).join("")}
-          </g>
-        </svg>
-      </div>
-
-      <div class="epic-story-card" id="epic-story-card">
-        <div class="kicker" id="epic-kicker"></div>
-        <h3 id="epic-title"></h3>
-        <p id="epic-desc"></p>
-        <div>
-          <p class="kicker" style="margin:6px 0 4px;">مردمان این منزل (بزنید تا شجره‌نامه و شعرهایشان باز شود):</p>
-          <div class="chips" id="epic-people"></div>
-        </div>
-        <div class="jctl" style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);">
-          <button type="button" class="btn" id="epic-prev">منزل پیشین</button>
-          <button type="button" class="btn primary" id="epic-play">▶ پخش قصه</button>
-          <button type="button" class="btn" id="epic-next">منزل پسین</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="person-dossier" style="margin-top:16px;" hidden></div>
-  </div>`;
-
-  const wrap = container.querySelector("#people-wrap");
-  const dossier = wrap.querySelector("#person-dossier");
-  const qInput = wrap.querySelector("#people-q");
-  const drop = wrap.querySelector("#people-suggest");
-  const doneLine = wrap.querySelector("#epic-road-done");
-  const nodeEls = [...wrap.querySelectorAll("#epic-nodes .epic-node")];
-  const stepBtns = [...wrap.querySelectorAll("#epic-steps .epic-step-btn")];
-  const playBtn = wrap.querySelector("#epic-play");
-
-  let stepIdx = 0;
-  const haltStory = () => { stopTimers(); playBtn.textContent = "▶ پخش قصه"; };
-
-  const showStep = (idx) => {
-    stepIdx = Math.max(0, Math.min(roadPts.length - 1, idx));
-    const st = roadPts[stepIdx];
-    doneLine.setAttribute("points", roadPts.slice(0, stepIdx + 1).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "));
-    nodeEls.forEach((el, k) => {
-      el.classList.toggle("past", k < stepIdx);
-      el.classList.toggle("now", k === stepIdx);
-      el.querySelector("circle").setAttribute("r", k === stepIdx ? "17" : "13");
-    });
-    stepBtns.forEach((b, k) => b.classList.toggle("active", k === stepIdx));
-    wrap.querySelector("#epic-kicker").textContent = `منزل ${fa(stepIdx + 1)} از ${fa(roadPts.length)} · ${st.place}`;
-    wrap.querySelector("#epic-title").textContent = st.title;
-    wrap.querySelector("#epic-desc").textContent = st.story;
-    const matched = st.names.map(findByName).filter(Boolean);
-    wrap.querySelector("#epic-people").innerHTML = matched
-      .map((p) => `<button type="button" class="chip" data-person="${p.id}">${esc(p.name)}</button>`)
+  const kin = (info.relations || [])
+    .map((item) => {
+      const label = (RELATION[item.relationType] || ["خویش", "خویش"])[item.subjectIsPerson1 ? 0 : 1];
+      return `<article class="card"><div class="kicker">${label}</div><strong><a href="#/person/${item.otherPersonId}">${esc(item.otherPersonName)}</a></strong>${evidence(item)}</article>`;
+    })
+    .join("");
+  const ties = (info.affiliations || [])
+    .map((item) => {
+      const label = (TIE[item.affiliationType] || TIE[99])[item.subjectIsPerson1 ? 0 : 1];
+      const name = `<a href="#/person/${item.otherPersonId}">${esc(item.otherPersonName)}</a>`;
+      const line = item.subjectIsPerson1 || label.endsWith("ِ") || label.endsWith("با") ? `${label} ${name}` : `${label}: ${name}`;
+      return `<article class="card"><strong>${line}</strong>${evidence(item)}</article>`;
+    })
+    .join("");
+  const rows = Array.isArray(mentions) ? mentions : [];
+  const present = rows.filter((row) => row.personMention === 0);
+  const allusion = rows.filter((row) => row.personMention !== 0);
+  const mentionList = (list) =>
+    list
+      .slice(0, 24)
+      .map(
+        (row) =>
+          `<a class="hit" href="#/poem/${row.poemId}"><div class="kicker">${esc(String(row.poem?.fullTitle || "").split("»").slice(0, 2).join(" » "))}</div><strong>${esc(row.poem?.title || "")}</strong>${row.coupletText ? `<p>${esc(row.coupletText)}</p>` : ""}</a>`,
+      )
       .join("");
-  };
-
-  playBtn.onclick = () => {
-    if (activeTimer) return haltStory();
-    if (stepIdx >= roadPts.length - 1) showStep(0);
-    playBtn.textContent = "❚❚ ایست";
-    activeTimer = setInterval(() => {
-      if (!document.body.contains(playBtn) || stepIdx >= roadPts.length - 1) return haltStory();
-      showStep(stepIdx + 1);
-    }, 2600);
-  };
-  wrap.querySelector("#epic-prev").onclick = () => { haltStory(); showStep(stepIdx - 1); };
-  wrap.querySelector("#epic-next").onclick = () => { haltStory(); showStep(stepIdx + 1); };
-  wrap.querySelector("#epic-steps").onclick = (e) => {
-    const b = e.target.closest("[data-step]");
-    if (b) { haltStory(); showStep(Number(b.dataset.step)); }
-  };
-  wrap.querySelector("#epic-nodes").onclick = (e) => {
-    const g = e.target.closest("[data-step]");
-    if (g) { haltStory(); showStep(Number(g.dataset.step)); }
-  };
-
-  const openPerson = async (id, doScroll = true) => {
-    const pid = Number(id);
-    const person = byId.get(pid);
-    if (!person) return;
-    haltStory();
-    syncHash(`#/person/${pid}`);
-    dossier.hidden = false;
-    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت شجره‌نامه و داستان ${esc(person.name)}…</span></div></div>`;
-    if (doScroll) dossier.scrollIntoView({ behavior: "smooth", block: "start" });
-
-    const [tree, relData, poems] = await Promise.all([
-      rootApi(`/people/${pid}/familytree`).catch(() => null),
-      rootApi(`/people/${pid}/relations?evidenceLimit=1`).catch(() => null),
-      rootApi(`/people/${pid}/poems`).catch(() => []),
-    ]);
-    if (isStale()) return;
-
-    const kinList = Array.isArray(relData?.relations) ? relData.relations : [];
-    const affList = Array.isArray(relData?.affiliations) ? relData.affiliations : [];
-    const warList = affList.filter((a) => a.affiliationType === 5 || a.affiliationType === 14 || /کشت|نبرد|دشمن/.test(a.note || ""));
-    const allyList = affList.filter((a) => !warList.includes(a));
-    const poemList = Array.isArray(poems) ? poems : [];
-    const witness = [...kinList, ...affList].find((x) => x.evidence?.[0]?.coupletText)?.evidence?.[0] || null;
-    const desc = relData?.person?.description || person.description || "";
-    const famHtml = tree?.persons?.length ? buildMiniFamilySvg(tree, pid) : "";
-
-    dossier.innerHTML = `
-      <div class="inline-dossier">
-        <div class="inline-dossier-head">
-          <div>
-            <h3>${esc(person.name)} <small class="muted" style="font-family:var(--font-ui);font-size:0.82rem;font-weight:600;">· ${fa(degree.get(pid) || kinList.length + affList.length)} پیوند در پیکره</small></h3>
-            ${desc ? `<p class="muted small" style="margin:2px 0 0;">${esc(desc)}</p>` : ""}
-          </div>
-          <button type="button" class="chip" id="close-person-dossier">بستن ×</button>
-        </div>
-        ${witness ? `<div class="witness-line"><a href="#/poem/${witness.poemId}">«${esc(witness.coupletText)}»</a></div>` : ""}
-        ${famHtml}
-        <div class="rel-columns">
-          <div class="rel-col">
-            <h4><i class="dot" style="background:#b8892a"></i>خویشاوندان (${fa(kinList.length)})</h4>
-            ${kinList.length ? `<div class="chips">${kinList.slice(0, 14).map((r) => `<button type="button" class="chip" data-person="${r.otherPersonId}">${esc(r.otherPersonName || "؟")} <small class="muted">(${relLabel(r)})</small></button>`).join("")}</div>` : `<p class="muted small" style="margin:0;">خویشاوندی ثبت نشده.</p>`}
-          </div>
-          <div class="rel-col">
-            <h4><i class="dot" style="background:#b4233c"></i>نبردها و دشمنی‌ها (${fa(warList.length)})</h4>
-            ${warList.length ? `<div class="chips">${warList.slice(0, 14).map((a) => `<button type="button" class="chip" data-person="${a.otherPersonId}">${esc(a.otherPersonName || "؟")}${a.note ? ` <small class="muted">(${esc(truncateWords(a.note, 22))})</small>` : ""}</button>`).join("")}</div>` : `<p class="muted small" style="margin:0;">نبرد ثبت‌شده‌ای نیست.</p>`}
-          </div>
-          <div class="rel-col">
-            <h4><i class="dot" style="background:#0a6b60"></i>همراهان و پیوندها (${fa(allyList.length)})</h4>
-            ${allyList.length ? `<div class="chips">${allyList.slice(0, 14).map((a) => `<button type="button" class="chip" data-person="${a.otherPersonId}">${esc(a.otherPersonName || "؟")}${a.note ? ` <small class="muted">(${esc(truncateWords(a.note, 22))})</small>` : ""}</button>`).join("")}</div>` : `<p class="muted small" style="margin:0;">پیوند دیگری ثبت نشده.</p>`}
-          </div>
-        </div>
-        ${poemList.length ? `<p class="kicker" style="margin-top:12px;">بخش‌های مرتبط در شاهنامه و دیوان‌ها (${fa(poemList.length)} شعر)</p><div class="grid">${poemList.slice(0, 6).map((pm) => {
-          const pObj = pm.poem || pm;
-          const pTitle = pObj.title || pObj.fullTitle || "بخش مرتبط";
-          const pPath = pObj.fullTitle ? String(pObj.fullTitle).split("»").slice(0, 2).join(" › ") : "";
-          return `<a class="hit" href="#/poem/${pm.poemId || pObj.id}">${pPath ? `<div class="kicker">${esc(pPath)}</div>` : ""}<strong>${esc(truncateWords(pTitle, 85))}</strong></a>`;
-        }).join("")}</div>` : ""}
-      </div>`;
-
-    dossier.querySelector("#close-person-dossier").onclick = () => { dossier.hidden = true; syncHash("#/people"); };
-    const meNode = dossier.querySelector(".fmap .me");
-    if (meNode) setTimeout(() => meNode.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
-  };
-
-  qInput.addEventListener("input", () => {
-    const q = normFa(qInput.value);
-    if (q.length < 2) { drop.hidden = true; return; }
-    const hits = sorted.filter((p) => normFa(`${p.name} ${p.description || ""}`).includes(q)).slice(0, 8);
-    if (!hits.length) { drop.hidden = true; return; }
-    drop.hidden = false;
-    drop.innerHTML = hits.map((p) => `<div class="suggest-row" data-pick-p="${p.id}"><div><strong>${esc(p.name)}</strong><small>${fa(degree.get(p.id) || 0)} پیوند${p.description ? ` · ${esc(truncateWords(p.description, 45))}` : ""}</small></div><span class="suggest-tag">نمایش تبارنامه ➜</span></div>`).join("");
-  });
-  drop.addEventListener("click", (e) => {
-    const r = e.target.closest("[data-pick-p]");
-    if (!r) return;
-    drop.hidden = true; qInput.value = ""; openPerson(r.dataset.pickP, true);
-  });
-  document.addEventListener("click", (e) => {
-    if (drop && !e.target.closest("#people-search-wrap")) drop.hidden = true;
-  });
-
-  wrap.onclick = (e) => {
-    const pBtn = e.target.closest("[data-person]");
-    if (pBtn) { e.preventDefault(); openPerson(pBtn.dataset.person, true); }
-  };
-
-  showStep(0);
-  if (params.person) {
-    // اگر شخصیت خاصی در آدرس بود، هم منزل مرتبطش را روی نقشه نشان بده هم دوسیه‌اش را باز کن
-    const pObj = byId.get(Number(params.person));
-    if (pObj) {
-      const pNorm = normFa(pObj.name);
-      const matchStep = roadPts.findIndex((st) => st.names.some((nm) => normFa(nm) === pNorm));
-      if (matchStep >= 0) showStep(matchStep);
-    }
-    await openPerson(params.person, false);
+  const treeSize = tree ? (tree.persons || []).length : 0;
+  const family = treeSize > 1 ? familyMap(tree, Number(id)) : null;
+  const treeHtml = family
+    ? `<p class="muted">${fa(treeSize)} نفر در این خاندان. نسل‌ها از راست به چپ می‌آیند و خط طلایی، تبار همین شخص تا ریشه است. بکش و بزرگ کن تا نام همه پیدا شود؛ روی هر نام بزن تا به صفحه‌اش بروی.</p><div class="kin-map" style="aspect-ratio:${Math.max(0.9, Math.min(2.4, family.ratio)).toFixed(2)}">${family.svg}</div><details class="tree-box"><summary>همین خاندان به صورت فهرست</summary>${familyTree(tree, Number(id))}</details>`
+    : "";
+  paint(
+    person.name || "شخص",
+    `<p class="crumb"><a href="#/people">مردمان شعر</a></p>
+     <h1>${esc(person.name || "")}</h1>
+     ${person.description ? `<p class="lead">${esc(person.description)}</p>` : ""}
+     ${person.aliases ? `<p class="muted">نام‌های دیگر: ${esc([].concat(person.aliases).join("، "))}</p>` : ""}
+     ${person.wikiUrl ? `<p><a class="chip" href="${esc(person.wikiUrl)}" rel="noreferrer">ویکی‌پدیا</a></p>` : ""}
+     ${kin ? `<h2 class="section">خویشان</h2><div class="grid">${kin}</div>` : ""}
+     ${ties ? `<h2 class="section">پیوندها</h2><div class="grid">${ties}</div>` : ""}
+     ${treeHtml ? `<h2 class="section">خاندان${tree.books?.length ? ` · ${esc(tree.books.map((book) => book.title).join("، "))}` : ""}</h2>${treeHtml}` : ""}
+     ${present.length ? `<h2 class="section">حاضر در روایت · ${fa(present.length)}</h2><div class="grid">${mentionList(present)}</div>` : ""}
+     ${allusion.length ? `<h2 class="section">اشاره در شعر شاعران · ${fa(allusion.length)}</h2><div class="grid">${mentionList(allusion)}</div>` : ""}
+     ${!kin && !ties && !rows.length ? `<p class="muted">برای این شخص هنوز پیوند یا بیتی ثبت نشده.</p>` : ""}
+     <p class="muted">پیوندها و برچسب‌ها در گنجور بخشی با کمک هوش مصنوعی ساخته و به دست ویراستار بازبینی شده‌اند. هر کدام بیت گواه دارد؛ آن را بخوان.</p>`,
+  );
+  const map = document.querySelector(".kin-map");
+  if (map) {
+    const view = atlasStage(map);
+    map.parentElement.classList.add("kin-stage");
+    // svg units → screen px, so names stay one size whatever the tree's size
+    const box = map.querySelector("svg").viewBox.baseVal;
+    const fitText = () => {
+      if (!map.clientWidth) return;
+      map.style.setProperty("--fit", Math.max(box.width / map.clientWidth, box.height / map.clientHeight).toFixed(4));
+      view.refresh();
+    };
+    fitText();
+    new ResizeObserver(fitText).observe(map);
   }
 }
 
-/* ==========================================================================
-   ابزار ۴: آرایه‌های ادبی (راهنمای رنگ دسته‌ها + برش تمیز کلمات + نقش آرایه)
-   ========================================================================== */
-async function mountDevicesTool(container, params, isStale) {
+async function devicesPage() {
+  loading("آرایه‌ها");
   const [list, overview] = await Promise.all([devices(), rootApi("/ganjoor/literary/stats/overview")]);
-  if (isStale()) return;
-
-  const stats = new Map((overview.devices || []).map((i) => [i.deviceId, i]));
-  const shown = list.filter((i) => stats.get(i.id)?.tagCount || i.isCore);
-  const groups = [...new Set(shown.map((i) => i.category))];
-  const countOf = (i) => stats.get(i.id)?.tagCount || 0;
-  const total = shown.reduce((s, i) => s + countOf(i), 0) || 1;
+  const stats = new Map((overview.devices || []).map((item) => [item.deviceId, item]));
+  const shown = list.filter((item) => stats.get(item.id)?.tagCount || item.isCore);
+  const groups = [...new Set(shown.map((item) => item.category))];
+  const countOf = (item) => stats.get(item.id)?.tagCount || 0;
+  const total = shown.reduce((sum, item) => sum + countOf(item), 0) || 1;
   const most = Math.max(1, ...shown.map(countOf));
-  const COLORS = ["#0a6b60", "#1e3a8a", "#b2532f", "#8c6419"];
-  const gColor = new Map(groups.map((g, idx) => [g, COLORS[idx % COLORS.length]]));
-
+  const COLORS = ["#0a6b60", "#1c39bb", "#b2532f", "#9a7433"];
+  const groupColor = new Map(groups.map((group, i) => [group, COLORS[i % COLORS.length]]));
+  // the whole picture: every device as a segment, grouped, width = its share of all tags
   const strip = groups
-    .map((g) =>
+    .map((group) =>
       shown
-        .filter((i) => i.category === g)
-        .sort((a, b) => countOf(b) - countOf(a))
-        .map((i) => {
-          const w = (countOf(i) / total) * 100;
-          return w > 0 ? `<button type="button" class="fam-seg" data-dev="${i.id}" style="flex:${w.toFixed(3)};--c:${gColor.get(g)}" title="${esc(i.name)} · ${fa(countOf(i))} نمونه">${w > 8.5 ? `<span>${esc(i.name)}</span><small>${fa(Math.round(w))}٪</small>` : ""}</button>` : "";
+        .filter((item) => item.category === group)
+        .sort((x, y) => countOf(y) - countOf(x))
+        .map((item) => {
+          const w = (countOf(item) / total) * 100;
+          return w > 0
+            ? `<a class="fam-seg" href="#/device/${item.id}" style="flex:${w.toFixed(3)};--c:${groupColor.get(group)}" title="${esc(item.name)} · ${fa(countOf(item))} نمونه">${w > 7 ? `<span>${esc(item.name)}</span><small>${fa(Math.round(w))}٪</small>` : ""}</a>`
+            : "";
         })
         .join(""),
     )
     .join("");
-
-  container.innerHTML = `<div id="devices-wrap">
-    <div class="tool-head">
-      <div>
-        <h2>آرایه‌های ادبی و شبکه‌های تصویری</h2>
-        <p class="tool-sub">${fa(overview.totalTags || 0)} آرایه برچسب‌خورده روی ${fa(overview.totalPoems || 0)} شعر؛ روی هر آرایه بزنید تا نمونه‌های نشان‌دار باز شوند.</p>
-      </div>
-    </div>
-    <div class="fam-strip">${strip}</div>
-    <p class="key muted">${groups.map((g) => `<span><i class="sw" style="background:${gColor.get(g)}"></i>${DEVICE_GROUP[g] || g}</span>`).join("")}</p>
-    <div id="device-dossier" hidden></div>
-    <div class="grid">${shown
-      .filter((i) => countOf(i) >= 10)
-      .sort((a, b) => countOf(b) - countOf(a))
-      .map((i) => `<article class="card" data-dev="${i.id}" style="cursor:pointer;--c:${gColor.get(i.category)}"><strong>${esc(i.name)}</strong><div class="dev-bar"><i style="width:${((countOf(i) / most) * 100).toFixed(1)}%"></i></div><div class="kicker">${DEVICE_GROUP[i.category] || ""} · ${fa(countOf(i))} نمونه در ${fa(stats.get(i.id)?.poemCount || 0)} شعر</div><p>${esc(truncateWords(i.definition || "", 115))}</p></article>`)
-      .join("")}</div>
-  </div>`;
-
-  const wrap = container.querySelector("#devices-wrap");
-  const dossier = wrap.querySelector("#device-dossier");
-  const openDevice = async (id, concept = 0) => {
-    const dev = list.find((i) => i.id === Number(id));
-    if (!dev) return;
-    syncHash(`#/device/${id}${concept ? `?c=${concept}` : ""}`);
-    dossier.hidden = false;
-    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت نمونه‌های ${esc(dev.name)}…</span></div></div>`;
-    dossier.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    const [top, page] = await Promise.all([
-      rootApi(`/ganjoor/literary/stats/device/${id}/top-concepts?take=24`).catch(() => []),
-      rootApi(`/ganjoor/literary/stats/tags?deviceId=${id}${concept ? `&conceptId=${concept}` : ""}&skip=0&take=9`),
-    ]);
-    if (isStale()) return;
-    const items = page.items || [];
-    dossier.innerHTML = `
-      <div class="inline-dossier">
-        <div class="inline-dossier-head">
-          <div><h3>${esc(dev.name)}</h3><p class="muted small" style="margin:2px 0 0;">${esc(dev.definition || "")}</p></div>
-          <button type="button" class="chip" id="close-dev-dossier">بستن ×</button>
-        </div>
-        ${top.length ? `<div class="chips"><button type="button" class="chip ${concept ? "" : "on"}" data-dev-c="0">همه مفاهیم</button>${top.slice(0, 14).map((c) => `<button type="button" class="chip ${c.conceptId === concept ? "on" : ""}" data-dev-c="${c.conceptId}">${esc(c.name)} · ${fa(c.usageCount)}</button>`).join("")}</div>` : ""}
-        <div class="grid">${items.map((item) => {
-          const spans = (m) => (item.parts || []).filter((p) => p.misra === m && p.wordStart).map((p) => ({ from: p.wordStart, to: p.wordEnd || p.wordStart, label: p.slotName }));
-          const roles = (item.parts || []).map((p) => `${esc(p.slotName)}: ${esc(p.conceptName || p.words || "")}`).filter(Boolean).join(" · ");
-          return `<article class="card"><div class="kicker">${esc(item.poemFullTitle || "")}</div><p class="couplet">${marked(item.hemistich1, spans(1))}<br>${marked(item.hemistich2, spans(2))}</p>${roles ? `<p class="muted small">${roles}</p>` : ""}<a class="chip" href="#/poem/${item.poemId}" style="margin-top:8px;">خواندن شعر ←</a></article>`;
-        }).join("")}</div>
-      </div>`;
-    dossier.querySelector("#close-dev-dossier").onclick = () => { dossier.hidden = true; syncHash("#/devices"); };
-    dossier.querySelectorAll("[data-dev-c]").forEach((b) => { b.onclick = () => openDevice(id, Number(b.dataset.devC)); });
-  };
-
-  wrap.onclick = (e) => {
-    const d = e.target.closest("[data-dev]");
-    if (d) openDevice(d.dataset.dev, 0);
-  };
-  if (params.device) openDevice(params.device, Number(params.c || 0));
+  const RARE = 10;
+  const concepts = (overview.topConcepts || []).slice(0, 30);
+  const topUse = Math.max(1, ...concepts.map((item) => item.usageCount || 0));
+  paint(
+    "آرایه‌ها",
+    `<h1>آرایه‌ها</h1>
+     <p class="lead">آرایه، هنرِ ساختن بیت است: تشبیه، استعاره، ایهام و مانند آن‌ها. گنجور تا امروز ${fa(overview.totalTags || 0)} آرایه را روی ${fa(overview.totalPoems || 0)} شعر برچسب زده، با جای دقیق واژه‌ها؛ بیشترشان در غزل‌های حافظ. پس این تصویرِ «آرایه در شعر فارسی» نیست، تصویرِ آن چیزی است که تا امروز برچسب خورده.</p>
+     <div class="fam-strip dev-strip">${strip}</div>
+     <p class="key muted">${groups.map((group) => `<span class="sw" style="background:${groupColor.get(group)}"></span> ${DEVICE_GROUP[group] || group}`).join(" ")} · پهنای هر تکه، سهم آن آرایه از همهٔ برچسب‌ها</p>
+     ${groups
+       .map((group) => {
+         const items = shown.filter((item) => item.category === group).sort((x, y) => countOf(y) - countOf(x));
+         const big = items.filter((item) => countOf(item) >= RARE);
+         const rare = items.filter((item) => countOf(item) < RARE);
+         return `<h2 class="section">${DEVICE_GROUP[group] || group}</h2>
+           ${big.length ? `<div class="grid">${big
+             .map((item) => `<a class="card dev-card" href="#/device/${item.id}" style="--c:${groupColor.get(group)}"><strong>${esc(item.name)}</strong><div class="dev-bar"><i style="width:${((countOf(item) / most) * 100).toFixed(1)}%"></i></div><div class="kicker">${fa(countOf(item))} نمونه در ${fa(stats.get(item.id)?.poemCount || 0)} شعر</div><p class="muted">${esc(item.definition || "")}</p></a>`)
+             .join("")}</div>` : ""}
+           ${rare.length ? `<p class="muted small">هنوز کم برچسب خورده‌اند: ${rare.map((item) => `<a href="#/device/${item.id}" title="${esc(item.definition || "")}">${esc(item.name)}</a> (${fa(countOf(item))})`).join("، ")}</p>` : ""}`;
+       })
+       .join("")}
+     ${concepts.length ? `<h2 class="section">مفهوم‌های پرکاربرد</h2><p class="muted">مفهوم‌هایی که بیش از همه در این آرایه‌ها آمده‌اند، مثل «لعل» که بارها به جای لب نشسته. اندازهٔ واژه، شمار کاربرد است.</p><p class="cloud">${concepts.map((item) => `<span style="font-size:${(0.85 + Math.sqrt(item.usageCount / topUse) * 1.1).toFixed(2)}rem" title="${fa(item.usageCount)} بار">${esc(item.name)}</span>`).join(" ")}</p>` : ""}
+     <p class="muted">بخشی از آرایه‌های غزل‌های حافظ از «پیکره متن ادبی فارسی» (Raji و همکاران، ۲۰۲۳، مجوز MIT) به گنجور آمده. <a href="#/about">درباره داده‌ها</a></p>`,
+  );
 }
 
-/* ==========================================================================
-   ابزار ۵: واژه‌سنج و جستجو (تطبیق دقیق شاعر + حفظ نمودار هنگام فیلتر شاعر!)
-   ========================================================================== */
-async function mountWordsTool(container, allPoets, params, isStale) {
-  const initialQ = (params.q || "عشق").trim();
-  const samples = ["عشق", "می", "سرو", "دل", "آینه", "خورشید", "رند"];
-  const poetById = new Map(allPoets.map((p) => [p.id, p]));
-
-  container.innerHTML = `
-    <div class="tool-head">
-      <div>
-        <h2>واژه‌سنج و جستجوی پیکره</h2>
-        <p class="tool-sub">بسامد هر واژه را در کل گنجینهٔ شعر فارسی مقایسه کنید؛ روی نام هر شاعر بزنید تا فقط شعرهای او پالایش شود.</p>
-      </div>
-      <div class="chips" id="word-samples">${samples.map((w) => `<button type="button" class="chip ${w === initialQ ? "on" : ""}" data-word="${w}">${w}</button>`).join("")}</div>
-    </div>
-    <form class="inline-search" id="word-search-form">
-      <input id="word-q" value="${esc(initialQ)}" placeholder="واژه، تکه‌ای از بیت یا نام شاعر…" autocomplete="off" />
-      <button type="submit" class="btn primary">سنجش و جستجو</button>
-    </form>
-    <div id="word-results"></div>
-  `;
-
-  const resBox = container.querySelector("#word-results");
-  const wInput = container.querySelector("#word-q");
-
-  const runSearch = async (q, poetId = 0) => {
-    q = q.trim();
-    if (!q) return;
-    wInput.value = q;
-    syncHash(`#/search?q=${encodeURIComponent(q)}${poetId ? `&poet=${poetId}` : ""}`);
-    container.querySelectorAll("#word-samples .chip").forEach((b) => b.classList.toggle("on", b.dataset.word === q));
-    resBox.innerHTML = `<div class="loader"><span class="spin"></span><span>در حال سنجش بسامد «${esc(q)}»…</span></div>`;
-
-    const matchedPoet = !poetId ? matchPoetStrict(allPoets, q) : null;
-    const [{ data: poems, total }, meterHtml] = await Promise.all([
-      api(`/poems/search?term=${encodeURIComponent(q)}&pageNumber=1&pageSize=9${poetId ? `&poetId=${poetId}` : ""}`).catch(() => ({ data: [], total: 0 })),
-      !/\s/.test(q) ? buildWordMeter(q).catch(() => "") : Promise.resolve(""),
-    ]);
-    if (isStale()) return;
-
-    const banner = matchedPoet
-      ? `<div class="poet-match-banner">
-           <div class="pmb-avatar">${esc((matchedPoet.nickname || matchedPoet.name).slice(0, 1))}</div>
-           <div class="pmb-body">
-             <span class="kicker">شاعر شناسایی‌شده</span>
-             <h3>${esc(matchedPoet.nickname || matchedPoet.name)}</h3>
-             <p>${matchedPoet.birthYearInLHijri ? `${yr(matchedPoet.birthYearInLHijri)} تا ${yr(matchedPoet.deathYearInLHijri)} ق` : ""}${matchedPoet.birthPlace ? ` · زاده ${esc(matchedPoet.birthPlace)}` : ""}</p>
-           </div>
-           <div class="chips">
-             <button type="button" class="btn primary" data-jump-tree="${matchedPoet.id}">نمایش روی خط زمان</button>
-             <a class="chip" href="#/poet/${matchedPoet.id}">صفحهٔ دیوان</a>
-           </div>
-         </div>`
-      : "";
-
-    const activePoetName = poetId ? poetById.get(poetId)?.nickname || poetById.get(poetId)?.name || "شاعر برگزیده" : "";
-    const filterBar = poetId
-      ? `<div class="chips"><span class="chip on">پالایش‌شده برای: ${esc(activePoetName)}</span><button type="button" class="chip" id="clear-poet-filter">× بازگشت به همهٔ شاعران</button></div>`
-      : "";
-
-    const rows = (Array.isArray(poems) ? poems : [])
-      .map((poem) => {
-        const first = String(poem.plainText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, 2).join(" / ");
-        const p = poem.category?.poet;
-        return `<a class="hit" href="#/poem/${poem.id}"><div class="kicker">${esc(p?.nickname || p?.name || "")}</div><strong>${esc(poem.fullTitle || poem.title)}</strong><p>${esc(first)}</p></a>`;
-      })
-      .join("");
-
-    resBox.innerHTML = `
-      ${banner}
-      ${meterHtml}
-      ${filterBar}
-      <p class="kicker" style="margin-top:14px;">نمونه شعرها${activePoetName ? ` در آثار ${esc(activePoetName)}` : ""} (${fa(total)} شعر در گنجور)</p>
-      ${rows ? `<div class="grid">${rows}</div>` : `<p class="muted">شعری با این عبارت پیدا نشد.</p>`}
-    `;
-
-    resBox.querySelectorAll("[data-jump-tree]").forEach((b) => {
-      b.onclick = () => landingState.activateTool?.("tree", { poet: b.dataset.jumpTree, view: "timeline" }, true);
-    });
-    resBox.querySelectorAll("[data-filter-poet]").forEach((b) => {
-      b.onclick = (e) => { e.preventDefault(); runSearch(q, Number(b.dataset.filterPoet)); };
-    });
-    resBox.querySelector("#clear-poet-filter")?.addEventListener("click", () => runSearch(q, 0));
-  };
-
-  container.querySelector("#word-search-form").onsubmit = (e) => { e.preventDefault(); runSearch(wInput.value, 0); };
-  container.querySelector("#word-samples").onclick = (e) => {
-    const b = e.target.closest("[data-word]");
-    if (b) runSearch(b.dataset.word, 0);
-  };
-  await runSearch(initialQ, Number(params.poet || 0));
+async function devicePairs(id) {
+  const [meta, concepts, tags] = await Promise.all([fileJson("literary-devices.json"), fileJson("literary-concepts.json"), fileJson(`index/literary-tags/${id}.json`)]);
+  const device = meta.find((item) => item.Id === Number(id));
+  if (!device) return [];
+  const order = new Map(device.Slots.map((slot) => [slot.Id, slot.Order]));
+  const names = new Map(concepts.map((item) => [item.Id, item.Name]));
+  const pairs = new Map();
+  for (const tag of tags) {
+    const parts = (tag.Parts || []).filter((part) => part.ConceptId).sort((a, b) => (order.get(a.SlotId) ?? 0) - (order.get(b.SlotId) ?? 0));
+    if (parts.length < 2) continue;
+    const key = `${parts[0].ConceptId}-${parts[1].ConceptId}`;
+    const row = pairs.get(key) || { a: parts[0].ConceptId, b: parts[1].ConceptId, n: 0 };
+    row.n += 1;
+    pairs.set(key, row);
+  }
+  return [...pairs.values()]
+    .map((row) => ({ ...row, aName: names.get(row.a) || "", bName: names.get(row.b) || "" }))
+    .sort((x, y) => y.n - x.n);
 }
 
-async function buildWordMeter(q) {
-  const [{ data }, totalRow] = await Promise.all([
-    api(`/wordcounts/bycat?term=${encodeURIComponent(q)}&PageNumber=1&PageSize=40`),
-    api(`/wordcounts/bycat/count?term=${encodeURIComponent(q)}`).catch(() => ({ data: null })),
+async function devicePage(id, query) {
+  loading("آرایه");
+  const concept = Number(query.get("c") || 0);
+  const pageNo = Math.max(1, Number(query.get("p") || 1));
+  const size = 12;
+  const [list, top, page] = await Promise.all([
+    devices(),
+    rootApi(`/ganjoor/literary/stats/device/${id}/top-concepts?take=40`),
+    rootApi(`/ganjoor/literary/stats/tags?deviceId=${id}${concept ? `&conceptId=${concept}` : ""}&skip=${(pageNo - 1) * size}&take=${size}`),
   ]);
-  const rows = (Array.isArray(data) ? data : []).filter((r) => r.count > 0);
-  if (!rows.length) return "";
-  const most = Math.max(1, ...rows.map((r) => r.count));
-  const rate = (r) => (r.totalWordCount ? (r.count / r.totalWordCount) * 10000 : 0);
-  const byRate = [...rows].filter((r) => r.totalWordCount > 2000).sort((a, b) => rate(b) - rate(a)).slice(0, 8);
-  const topRate = Math.max(0.0001, ...byRate.map(rate));
-  const total = totalRow?.data?.count;
-  const bar = (r, w, val, cls = "") =>
-    `<a class="barrow ${cls}" href="javascript:void(0)" data-filter-poet="${r.poetId}"><span>${esc(r.name)}</span><div class="bar-track"><i style="width:${w.toFixed(1)}%"></i></div><b>${val}</b></a>`;
-  return `
-    <p class="kicker">«${esc(q)}» نزد شاعران${total ? ` · ${fa(total)} بار در کل گنجور` : ""}</p>
-    <div class="meter-cols">
-      <div><p class="muted small" style="margin:0 0 6px;">بیشترین شمار کل در دیوان</p><div class="bars">${rows.slice(0, 8).map((r) => bar(r, (r.count / most) * 100, fa(r.count))).join("")}</div></div>
-      <div><p class="muted small" style="margin:0 0 6px;">بیشترین بسامد نسبی (در هر ۱۰٬۰۰۰ واژه — مستقل از حجم دیوان)</p><div class="bars">${byRate.map((r) => bar(r, (rate(r) / topRate) * 100, rate(r).toLocaleString("fa-IR", { maximumFractionDigits: 1 }), "lapis")).join("")}</div></div>
-    </div>`;
+  let pairs = [];
+  try {
+    pairs = await devicePairs(id);
+  } catch (error) {
+    if (error === STALE) throw error;
+  }
+  const device = list.find((item) => item.id === Number(id)) || {};
+  const items = page.items || [];
+  const pages = Math.ceil((page.total || 0) / size);
+  const conceptName = concept ? top.find((item) => item.conceptId === concept)?.name || pairs.find((row) => row.a === concept)?.aName || pairs.find((row) => row.b === concept)?.bName || "" : "";
+  const here = (p) => `#/device/${id}?${concept ? `c=${concept}&` : ""}p=${p}`;
+  const pairLink = (row) =>
+    `<a class="pair ${concept === row.a ? "on" : ""}" href="#/device/${id}?c=${row.a}"><b>${esc(row.aName)}</b><span aria-hidden="true">←</span><b>${esc(row.bName)}</b><small>${fa(row.n)}</small></a>`;
+  const card = (item) => {
+    const spans = (misra) =>
+      (item.parts || [])
+        .filter((part) => part.misra === misra && part.wordStart)
+        .map((part) => ({ from: part.wordStart, to: part.wordEnd || part.wordStart, label: part.slotName }));
+    return `<article class="card"><div class="kicker">${esc(item.poemFullTitle || "")}</div>
+      <p class="couplet">${marked(item.hemistich1, spans(1))}<br>${marked(item.hemistich2, spans(2))}</p>
+      <p class="muted">${(item.parts || [])
+        .map((part) => `${esc(part.slotName)}: ${part.conceptId ? `<a href="#/device/${id}?c=${part.conceptId}">${esc(part.conceptName || part.words || "")}</a>` : esc(part.words || part.conceptName || "")}`)
+        .join(" · ")}${item.uncertain ? " · نامطمئن" : ""}</p>
+      ${item.note ? `<p class="muted">${esc(item.note)}</p>` : ""}
+      <a href="#/poem/${item.poemId}">خواندن شعر</a></article>`;
+  };
+  paint(
+    device.name || "آرایه",
+    `<p class="crumb"><a href="#/devices">آرایه‌ها</a></p>
+     <h1>${esc(device.name || "")}${conceptName ? ` · ${esc(conceptName)}` : ""}</h1>
+     <p class="lead">${esc(device.definition || "")}</p>
+     ${device.example ? `<p class="panel">${esc(device.example)}</p>` : ""}
+     ${
+       pairs.length
+         ? `<h2 class="section">${Number(id) === 1 ? "چه چیز به چه مانند شده" : "جفت‌های پرتکرار"}</h2>
+            <div class="pairs">${pairs.slice(0, 8).map(pairLink).join("")}</div>
+            ${pairs.length > 8 ? `<details class="more-box"><summary>${fa(Math.min(pairs.length, 40) - 8)} جفت دیگر</summary><div class="pairs">${pairs.slice(8, 40).map(pairLink).join("")}</div></details>` : ""}`
+         : ""
+     }
+     ${
+       top.length
+         ? `<details class="more-box" ${concept ? "open" : ""}><summary>پالایش با مفهوم${conceptName ? `: ${esc(conceptName)}` : ""}</summary><p class="chips"><a class="chip ${concept ? "" : "on"}" href="#/device/${id}">همه</a>${top.map((item) => `<a class="chip ${item.conceptId === concept ? "on" : ""}" href="#/device/${id}?c=${item.conceptId}">${esc(item.name)} · ${fa(item.usageCount)}</a>`).join("")}</p></details>`
+         : ""
+     }
+     <h2 class="section" id="samples">نمونه‌ها${conceptName ? ` با «${esc(conceptName)}»` : ""} · ${fa(page.total || 0)}</h2>
+     ${items.length ? `<div class="grid">${items.map(card).join("")}</div>` : `<p class="muted">نمونه‌ای ثبت نشده.</p>`}
+     ${pages > 1 ? `<p class="chips">${pageNo > 1 ? `<a class="chip" href="${here(pageNo - 1)}">قبلی</a>` : ""}<span class="chip">صفحه ${pageNo} از ${pages}</span>${pageNo < pages ? `<a class="chip" href="${here(pageNo + 1)}">بعدی</a>` : ""}</p>` : ""}`,
+  );
+  if (concept || pageNo > 1) document.querySelector("#samples")?.scrollIntoView();
 }
 
-/* ==========================================================================
-   ابزار ۶: جای‌ها در شعر و سفر هفت‌سالهٔ ناصرخسرو (رفع باگ دکمه پخش + راهنما)
-   ========================================================================== */
-async function mountPlacesTool(container, params, isStale) {
+async function placesPage(query) {
+  loading("جای‌ها در شعر");
   const [geo, locations, manifest, base] = await Promise.all([
     fileJson("geotags.json"),
     fileJson("locations.json"),
     fileJson("manifest.json"),
-    fetch("mideast.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch("mideast.json").then((response) => (response.ok ? response.json() : null)).catch(() => null),
   ]);
-  if (isStale()) return;
-
-  const buckets = [...new Set(geo.map((i) => Math.floor(i.PoemId / 2000)))];
+  const buckets = [...new Set(geo.map((item) => Math.floor(item.PoemId / 2000)))];
   const index = {};
-  const shards = await Promise.all(buckets.map((b) => fileJson(`index/poems-by-id/${b}.json`).catch(() => ({}))));
-  if (isStale()) return;
-  for (const s of shards) Object.assign(index, s);
-
-  const poetBySlug = new Map((manifest.Poets || []).map((p) => [p.FullUrl, p]));
-  const byId = new Map(locations.map((l) => [l.Id, l]));
+  const shards = await Promise.all(buckets.map((bucket) => fileJson(`index/poems-by-id/${bucket}.json`).catch((error) => {
+    if (error === STALE) throw error;
+    return {};
+  })));
+  for (const shard of shards) Object.assign(index, shard);
+  const poetBySlug = new Map((manifest.Poets || []).map((poet) => [poet.FullUrl, poet]));
+  const byId = new Map(locations.map((item) => [item.Id, item]));
   const tags = geo
     .map((tag, order) => {
       const place = byId.get(tag.LocationId);
@@ -2145,778 +2803,284 @@ async function mountPlacesTool(container, params, isStale) {
     })
     .filter(Boolean);
 
+  // Naser Khosrow's Safarnameh: the only text whose places are tagged stop by stop with a year
   const journey = [];
-  for (const tag of tags.filter((i) => i.url.startsWith("/naserkhosro/safarname") && i.year).sort((a, b) => a.year - b.year || a.poemId - b.poemId || a.order - b.order)) {
+  for (const tag of tags.filter((item) => item.url.startsWith("/naserkhosro/safarname") && item.year).sort((a, b) => a.year - b.year || a.poemId - b.poemId || a.couplet - b.couplet || a.order - b.order)) {
     if (journey.length && journey[journey.length - 1].place.Id === tag.place.Id) continue;
     journey.push(tag);
   }
+  const mode = query.get("all") === "1" || !journey.length || !base ? "all" : "journey";
+  const views = `<nav class="views" aria-label="نما"><a href="#/places"${mode === "journey" ? ' aria-current="page"' : ""}>سفر ناصرخسرو</a><a href="#/places?all=1"${mode === "all" ? ' aria-current="page"' : ""}>همهٔ جاها</a></nav>`;
+  const others = tags.filter((item) => !item.url.startsWith("/naserkhosro/safarname"));
+  const lead = `<p class="lead">گنجور تا امروز روی ${fa(tags.length)} بیت یا بند، نام جایی را برچسب زده. بیشترشان از سفرنامهٔ ناصرخسرو است که منزل‌به‌منزل سال دارد؛ بقیه از دیوان بهار، حافظ، تاریخ بیهقی، شاهنامه و چند شاعر دیگر. این نقشه زادگاه شاعران نیست؛ جاهایی است که خود متن از آن‌ها حرف می‌زند.</p>`;
 
-  let mode = params.all === "1" || !journey.length || !base ? "all" : "journey";
-  container.innerHTML = `
-    <div class="tool-head">
-      <div>
-        <h2>جای‌ها در شعر و سفر هفت‌سالهٔ ناصرخسرو</h2>
-        <p class="tool-sub">جاهایی که خود شعر و سفرنامه از آن‌ها نام برده‌اند (${fa(tags.length)} برچسب مکانی).</p>
-      </div>
-      <div class="seg-switch">
-        <button type="button" class="seg-btn ${mode === "journey" ? "active" : ""}" data-pmode="journey">سفر ناصرخسرو</button>
-        <button type="button" class="seg-btn ${mode === "all" ? "active" : ""}" data-pmode="all">همهٔ شهرها</button>
-      </div>
-    </div>
-    <div id="places-body"></div>
-  `;
-
-  const body = container.querySelector("#places-body");
-  const renderMode = (m) => {
-    stopTimers();
-    mode = m;
-    syncHash(`#/places${m === "all" ? "?all=1" : ""}`);
-    container.querySelectorAll("[data-pmode]").forEach((b) => b.classList.toggle("active", b.dataset.pmode === m));
-    if (m === "journey" && base && journey.length) {
-      const [LON0, , , LAT1] = base.bbox;
-      const P = (lon, lat) => [(lon - LON0) * base.k * base.c, (LAT1 - lat) * base.k];
-      const pts = journey.map((s) => P(s.place.Longitude, s.place.Latitude));
-      const first = journey[0], last = journey[journey.length - 1];
-      const cities = new Set(journey.map((s) => s.place.Id)).size;
-      body.innerHTML = `
-        <div class="journey">
-          <div class="journey-map" id="jmap"><svg viewBox="0 0 ${base.w} ${base.h}">
-            <rect width="${base.w}" height="${base.h}" class="sea"/>
-            <path class="land" d="${base.land}"/>
-            <path class="river" d="${base.rivers}"/>
-            <polyline class="route-all" points="${pts.map((p) => p.map((v) => v.toFixed(0)).join(",")).join(" ")}"/>
-            <polyline class="route-done" id="jdone" points=""/>
-            <g id="jstops">${journey.map((s, i) => `<circle class="stop" data-i="${i}" cx="${pts[i][0].toFixed(0)}" cy="${pts[i][1].toFixed(0)}" r="4"><title>${esc(s.place.Name)} · ${yr(s.year)} ق</title></circle>`).join("")}</g>
-            <g id="jnames"></g>
-          </svg></div>
-          <div class="journey-side">
-            <p class="jstat"><b>${fa(cities)}</b> شهر · سال <b>${yr(first.year)}</b> تا <b>${yr(last.year)}</b> ق</p>
-            <div class="jcard" id="jcard"></div>
-            <div class="jctl">
-              <button type="button" class="btn" id="jprev">منزل پیشین</button>
-              <button type="button" class="btn primary" id="jplay">▶ پخش سفر</button>
-              <button type="button" class="btn" id="jnext">منزل پسین</button>
-            </div>
-            <input type="range" id="jrange" min="0" max="${journey.length - 1}" value="0" />
-            <p class="key muted" style="margin-top:10px;"><span class="sw" style="background:#b4233c"></span>منزل کنونی <span class="sw" style="background:#0a6b60"></span>پیموده‌شده <span class="sw" style="background:#b8892a"></span>در پیش رو</p>
-          </div>
-        </div>
-        <ol class="stops-list" id="jlist">${journey.map((s, i) => `<li><button type="button" data-i="${i}">${fa(i + 1)}. ${esc(s.place.Name)}</button></li>`).join("")}</ol>
-      `;
-      const done = body.querySelector("#jdone"), names = body.querySelector("#jnames"), card = body.querySelector("#jcard");
-      const range = body.querySelector("#jrange"), play = body.querySelector("#jplay");
-      const circles = [...body.querySelectorAll("#jstops .stop")], listBtns = [...body.querySelectorAll("#jlist button")];
-      let at = 0;
-      const halt = () => { stopTimers(); play.textContent = "▶ پخش سفر"; };
-      const show = (i) => {
-        at = Math.max(0, Math.min(journey.length - 1, i));
-        range.value = at;
-        done.setAttribute("points", pts.slice(0, at + 1).map((p) => p.map((v) => v.toFixed(0)).join(",")).join(" "));
-        circles.forEach((c, k) => { c.classList.toggle("past", k < at); c.classList.toggle("now", k === at); c.setAttribute("r", k === at ? 8 : 4); });
-        const [lx, ly] = pts[at];
-        names.innerHTML = `<text class="now" x="${(lx + 10).toFixed(0)}" y="${(ly + 5).toFixed(0)}">${esc(journey[at].place.Name)}</text>`;
-        const st = journey[at];
-        card.innerHTML = `<div class="kicker">منزل ${fa(at + 1)} از ${fa(journey.length)}</div><strong>${esc(st.place.Name)}</strong><p class="muted small">سال ${yr(st.year)} ق · حدود ${yr(toGregorian(st.year))} م</p><a class="chip" href="#/poem/${st.poemId}" style="margin-top:6px;">خواندن این بخش از سفرنامه ←</a>`;
-        listBtns.forEach((b, k) => b.classList.toggle("on", k === at));
-      };
-      play.onclick = () => {
-        if (activeTimer) return halt();
-        if (at >= journey.length - 1) show(0);
-        play.textContent = "❚❚ ایست";
-        activeTimer = setInterval(() => {
-          if (!document.body.contains(play) || at >= journey.length - 1) return halt();
-          show(at + 1);
-        }, 700);
-      };
-      body.querySelector("#jprev").onclick = () => { halt(); show(at - 1); };
-      body.querySelector("#jnext").onclick = () => { halt(); show(at + 1); };
-      range.oninput = () => { halt(); show(Number(range.value)); };
-      body.querySelector("#jlist").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { halt(); show(Number(b.dataset.i)); } };
-      body.querySelector("#jstops").onclick = (e) => { const c = e.target.closest("[data-i]"); if (c) { halt(); show(Number(c.dataset.i)); } };
-      show(0);
-      atlasStage(body.querySelector("#jmap"));
-    } else {
-      const others = tags.filter((i) => !i.url.startsWith("/naserkhosro/safarname"));
-      const groups = new Map();
-      for (const t of others.length ? others : tags) {
-        const g = groups.get(t.place.Id) || { place: t.place, tags: [] };
-        if (!g.tags.some((x) => x.poemId === t.poemId)) g.tags.push(t);
-        groups.set(t.place.Id, g);
-      }
-      const inside = [...groups.values()]
-        .map((g) => ({ ...g, pt: project(g.place.Longitude, g.place.Latitude) }))
-        .filter((g) => g.pt.x >= 0 && g.pt.x <= 100 && g.pt.y >= 0 && g.pt.y <= 100)
-        .sort((a, b) => b.tags.length - a.tags.length);
-      const most = Math.max(1, ...inside.map((g) => g.tags.length));
-      body.innerHTML = `
-        <div class="atlas realm" id="places-all-atlas">${inside.map((g) => {
-          const sz = Math.round(8 + Math.sqrt(g.tags.length / most) * 18);
-          return `<button type="button" class="pin" data-place="${g.place.Id}" data-w="${g.tags.length}" style="left:${g.pt.x}%;top:${g.pt.y}%;background:none;border:0;padding:0;"><span>${esc(g.place.Name)} <b>${fa(g.tags.length)}</b></span><i style="width:${sz}px;height:${sz}px"></i></button>`;
-        }).join("")}</div>
-        <div class="grid">${inside.map((g) => `<article class="card" id="pcard-${g.place.Id}"><strong>${esc(g.place.Name)}</strong><div class="kicker">${fa(g.tags.length)} شعر</div><div class="chips">${g.tags.slice(0, 6).map((t) => `<a class="chip" href="#/poem/${t.poemId}">${esc(t.poet || "شعر")}</a>`).join("")}</div></article>`).join("")}</div>
-      `;
-      atlasStage(body.querySelector("#places-all-atlas"));
-      body.querySelectorAll(".pin[data-place]").forEach((p) => {
-        p.onclick = () => {
-          const c = body.querySelector(`#pcard-${p.dataset.place}`);
-          c?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-          c?.classList.add("flash");
-          setTimeout(() => c?.classList.remove("flash"), 1200);
-        };
-      });
-    }
-  };
-  container.querySelectorAll("[data-pmode]").forEach((b) => { b.onclick = () => renderMode(b.dataset.pmode); });
-  renderMode(mode);
-}
-
-/* ==========================================================================
-   ابزار ۷: وزن‌ها و عروض (نشان ردیف فعال + دکمه نمایش همه)
-   ========================================================================== */
-async function mountVaznTool(container, params, isStale) {
-  const { data } = await api("/rhythms?sortOnVerseCount=true");
-  if (isStale()) return;
-
-  const parse = (item) => {
-    const m = String(item.rhythm || "").match(/^(.*?)\s*\((.*)\)\s*$/);
-    const afaeel = m ? m[1] : item.rhythm;
-    const name = m ? m[2] : "";
-    const family = (name.split(/\s+/)[0] || "").replace(/[()]/g, "") || "سایر";
-    return { ...item, afaeel, name, family };
-  };
-  const items = [...data].sort((a, b) => b.verseCount - a.verseCount).map(parse);
-  const total = items.reduce((s, i) => s + (i.verseCount || 0), 0) || 1;
-  const famMap = new Map();
-  for (const item of items) {
-    const fam = famMap.get(item.family) || { name: item.family, count: 0, items: [] };
-    fam.count += item.verseCount || 0; fam.items.push(item); famMap.set(item.family, fam);
-  }
-  const PALETTE = ["#0a6b60", "#1e3a8a", "#b2532f", "#8c6419", "#7a3b5c", "#5b6b1f", "#2f7fa6", "#a0456b"];
-  const families = [...famMap.values()].sort((a, b) => b.count - a.count);
-  families.forEach((f, i) => (f.color = PALETTE[i % PALETTE.length]));
-  const colorOf = new Map(families.map((f) => [f.name, f.color]));
-  const pct = (n) => `${fa(Math.round((n / total) * 1000) / 10)}٪`;
-  const most = Math.max(1, ...items.map((i) => i.verseCount || 0));
-
-  container.innerHTML = `
-    <div class="tool-head">
-      <div>
-        <h2>وزن‌ها و بحرهای عروضی</h2>
-        <p class="tool-sub">${fa(items.length)} وزن عروضی در گنجور؛ روی هر بحر بزنید تا پالایش شود و روی هر وزن بزنید تا شعرهایش باز شوند.</p>
-      </div>
-    </div>
-    <div class="fam-strip" id="vazn-strip">${families.map((f) => {
-      const w = (f.count / total) * 100;
-      return `<button type="button" class="fam-seg" data-fam="${esc(f.name)}" style="flex:${w.toFixed(3)};--c:${f.color}" title="${esc(f.name)} · ${pct(f.count)}">${w > 8 ? `<span>${esc(f.name)}</span><small>${pct(f.count)}</small>` : ""}</button>`;
-    }).join("")}</div>
-    <div id="vazn-dossier" hidden></div>
-    <div class="inline-search"><input id="vazn-q" placeholder="جستجوی نام بحر یا افاعیل (مثلاً هزج، مفاعیلن، رمل…)" autocomplete="off" /></div>
-    <div class="vlist" id="vazn-list"></div>
-    <p style="text-align:center;margin-top:10px;" id="vazn-more-wrap"></p>
-  `;
-
-  const dossier = container.querySelector("#vazn-dossier");
-  const listEl = container.querySelector("#vazn-list");
-  const moreEl = container.querySelector("#vazn-more-wrap");
-  const qEl = container.querySelector("#vazn-q");
-  let fam = "", activeId = Number(params.id || 0), showAll = false;
-
-  const openMeter = async (id) => {
-    const cur = items.find((i) => i.id === Number(id));
-    if (!cur) return;
-    activeId = cur.id;
-    syncHash(`#/vazn?id=${cur.id}`);
-    draw();
-    dossier.hidden = false;
-    dossier.innerHTML = `<div class="inline-dossier"><div class="loader"><span class="spin"></span><span>در حال دریافت شعرهای وزن ${esc(cur.afaeel)}…</span></div></div>`;
-    dossier.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    const { data: poems, total: pt } = await api(`/poems/similar?metre=${encodeURIComponent(cur.rhythm)}&PageNumber=1&PageSize=9`);
-    if (isStale()) return;
-    const list = Array.isArray(poems) ? poems : [];
-    dossier.innerHTML = `
-      <div class="inline-dossier">
-        <div class="inline-dossier-head">
-          <div>
-            <h3>${esc(cur.afaeel)}</h3>
-            <p class="muted small" style="margin:2px 0 0;">${esc(cur.name)} · ${fa(cur.verseCount)} مصراع (${pct(cur.verseCount)} کل گنجور)${pt ? ` · ${fa(pt)} شعر` : ""}</p>
-          </div>
-          <button type="button" class="chip" id="close-vazn-dossier">بستن ×</button>
-        </div>
-        <div class="grid">${list.map((pm) => {
-          const first = String(pm.plainText || "").split(/\r?\n/).filter((l) => l.trim()).slice(0, 2).join(" / ");
-          return `<a class="hit" href="#/poem/${pm.id}"><div class="kicker">${esc(String(pm.fullTitle || "").split("»")[0])}</div><strong>${esc(pm.title)}</strong><p>${esc(first)}</p></a>`;
-        }).join("")}</div>
-      </div>`;
-    dossier.querySelector("#close-vazn-dossier").onclick = () => { dossier.hidden = true; activeId = 0; syncHash("#/vazn"); draw(); };
-  };
-
-  const draw = () => {
-    const q = normFa(qEl.value);
-    const allMatch = items.filter((i) => (!q || normFa(i.rhythm).includes(q)) && (!fam || i.family === fam));
-    const shown = q || fam || showAll ? allMatch.slice(0, 80) : allMatch.slice(0, 20);
-    container.querySelectorAll("#vazn-strip .fam-seg").forEach((s) => s.classList.toggle("dim", Boolean(fam) && s.dataset.fam !== fam));
-    listEl.innerHTML = shown
-      .map((i) => `<button type="button" class="vrow ${i.id === activeId ? "on" : ""}" data-vid="${i.id}" style="--c:${colorOf.get(i.family)}"><span class="vname"><strong>${esc(i.name || i.afaeel)}</strong>${i.name ? `<small>${esc(i.afaeel)}</small>` : ""}</span><span class="vbar"><i style="width:${Math.max(1, (i.verseCount / most) * 100).toFixed(1)}%"></i></span><b>${fa(i.verseCount)}</b></button>`)
-      .join("") || `<p class="muted">وزنی با این نام پیدا نشد.</p>`;
-    moreEl.innerHTML = !q && !fam && !showAll && allMatch.length > 20 ? `<button type="button" class="btn" id="vazn-show-more">نمایش وزن‌های بیشتر (${fa(allMatch.length)} وزن)</button>` : "";
-    container.querySelector("#vazn-show-more")?.addEventListener("click", () => { showAll = true; draw(); });
-  };
-  container.querySelector("#vazn-strip").onclick = (e) => {
-    const s = e.target.closest("[data-fam]");
-    if (!s) return;
-    fam = fam === s.dataset.fam ? "" : s.dataset.fam;
-    draw();
-  };
-  listEl.onclick = (e) => { const r = e.target.closest("[data-vid]"); if (r) openMeter(r.dataset.vid); };
-  qEl.oninput = draw;
-  draw();
-  if (activeId) openMeter(activeId);
-}
-
-/* ==========================================================================
-   زیرصفحه ۱: شاعر و آثار (#/poet/:id و #/cat/:id با جستجوی درون‌دیوانی و تفأل!)
-   ========================================================================== */
-async function poetSubpage(id) {
-  landingState.mounted = false;
-  loading("شاعر");
-  const { data } = await api(`/poet/${id}`);
-  const poet = data.poet;
-  const cat = data.cat || {};
-  const children = cat.children || [];
-  const poems = cat.poems || [];
-  const letter = esc((poet.nickname || poet.name || "؟").slice(0, 1));
-  const img = poet.imageUrl ? `<img src="https://api.ganjoor.net${esc(poet.imageUrl)}" alt="" onerror="this.remove()">` : "";
-
-  paint(
-    poet.nickname || poet.name,
-    `<article class="subpage">
-       <p class="crumb"><a href="#/">→ بازگشت به گنجور نو</a></p>
-       <div class="poet-head">
-         <figure class="ageshot portrait">${img}<span>${letter}</span></figure>
-         <div>
-           <h1 style="margin:0 0 4px;color:var(--navy);font-family:var(--font-lit);">${esc(poet.name)}</h1>
-           <p class="kicker" style="margin:0;">زاده ${esc(poet.birthPlace || "نامشخص")} ${poet.birthYearInLHijri ? yr(poet.birthYearInLHijri) : "؟"} · درگذشته ${poet.deathYearInLHijri ? yr(poet.deathYearInLHijri) : "؟"} ق${poet.deathYearInLHijri && poet.birthYearInLHijri ? ` · ${fa(poet.deathYearInLHijri - poet.birthYearInLHijri)} سال حیات` : ""}</p>
-         </div>
-       </div>
-       ${poet.description ? `<div class="bio" id="bio">${esc(poet.description)}</div>${poet.description.length > 300 ? `<button class="chip" id="more-bio" type="button">ادامه شرح حال…</button>` : ""}` : ""}
-       <div class="chips" style="margin:14px 0;">
-         ${children[0] ? `<a class="btn primary" href="#/cat/${children[0].id}">شروع از ${esc(children[0].title)}</a>` : ""}
-         ${poet.birthYearInLHijri ? `<a class="chip" href="#/tree?poet=${poet.id}">هم‌عصران روی خط زمان</a>` : ""}
-         <a class="chip" href="#/bridges/${poet.id}">پل‌های تضمین</a>
-         <a class="chip" href="https://ganjoor.net${esc(poet.fullUrl)}" rel="noreferrer">در گنجور اصلی</a>
-       </div>
-       ${children.length ? `<h2 style="font-size:1.15rem;color:var(--navy);margin:20px 0 8px;">آثار و دفترها</h2><div class="covers">${children.map((b, i) => `<a class="cover c${i % 4}" href="#/cat/${b.id}"><strong>${esc(b.title)}</strong><small>باز کردن ←</small></a>`).join("")}</div>` : ""}
-       ${poems.length ? `<h2 style="font-size:1.15rem;color:var(--navy);margin:20px 0 8px;">شعرها</h2><div class="grid">${poems.map((p) => `<a class="hit" href="#/poem/${p.id}"><strong>${esc(p.title)}</strong><p>${esc(truncateWords(p.excerpt || "", 120))}</p></a>`).join("")}</div>` : ""}
-     </article>`,
-  );
-  document.querySelector("#more-bio")?.addEventListener("click", (e) => {
-    const bio = document.querySelector("#bio");
-    const open = bio.classList.toggle("open");
-    e.currentTarget.textContent = open ? "بستن شرح حال" : "ادامه شرح حال…";
-  });
-}
-
-async function catSubpage(id, query) {
-  landingState.mounted = false;
-  loading("فهرست آثار");
-  const { data } = await api(`/cat/${id}?poems=true&mainSections=false`);
-  const cat = data.cat || data;
-  const poet = data.poet || {};
-  const pageNo = Math.max(1, Number(query.get("p") || 1));
-  const size = 24;
-  const poems = cat.poems || [];
-  const children = cat.children || [];
-  const crumbs = [`<a href="#/">→ گنجور نو</a>`];
-  if (poet.id) crumbs.push(`<a href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)}</a>`);
-  for (const a of (cat.ancestors || []).slice(poet.id ? 1 : 0)) crumbs.push(`<a href="#/cat/${a.id}">${esc(a.title)}</a>`);
-
-  paint(
-    cat.title,
-    `<article class="subpage">
-       <p class="crumb">${crumbs.join(" / ")}</p>
-       <div class="tool-head">
-         <div>
-           <h1 style="margin:0;color:var(--navy);font-family:var(--font-lit);">${esc(cat.title)}</h1>
-           <p class="muted small" style="margin:2px 0 0;">${poems.length ? `${fa(poems.length)} شعر` : ""}</p>
-         </div>
-         <div class="chips" style="margin:0;">
-           ${poems.length > 2 ? `<button type="button" class="btn primary" id="cat-random">✦ تفأل / شعر تصادفی</button>` : ""}
-           ${poet.id ? `<a class="chip" href="#/tree?poet=${poet.id}">هم‌عصران ${esc(poet.nickname || poet.name)}</a>` : ""}
-         </div>
-       </div>
-       ${children.length ? `<div class="covers">${children.map((b, i) => `<a class="cover c${i % 4}" href="#/cat/${b.id}"><strong>${esc(b.title)}</strong><small>باز کردن ←</small></a>`).join("")}</div>` : ""}
-       ${poems.length > 10 ? `<div class="inline-search" style="margin-top:12px;"><input id="cat-filter-q" placeholder="جستجوی سریع در عنوان یا مطلع این ${fa(poems.length)} شعر…" autocomplete="off" /></div>` : ""}
-       <div class="grid" id="cat-poems-grid"></div>
-       <div class="chips" id="cat-pager" style="margin-top:14px;"></div>
-     </article>`,
-  );
-
-  document.querySelector("#cat-random")?.addEventListener("click", () => {
-    const rnd = poems[Math.floor(Math.random() * poems.length)];
-    if (rnd) location.hash = `#/poem/${rnd.id}`;
-  });
-
-  const grid = document.querySelector("#cat-poems-grid");
-  const pager = document.querySelector("#cat-pager");
-  const filterIn = document.querySelector("#cat-filter-q");
-
-  const drawCat = () => {
-    const q = filterIn ? normFa(filterIn.value) : "";
-    const list = q ? poems.filter((p) => normFa(`${p.title || ""} ${p.excerpt || ""}`).includes(q)) : poems;
-    const pages = Math.ceil(list.length / size);
-    const slice = q ? list.slice(0, 48) : list.slice((pageNo - 1) * size, pageNo * size);
-    grid.innerHTML = slice.map((p) => `<a class="hit" href="#/poem/${p.id}"><strong>${esc(p.title)}</strong><p>${esc(truncateWords(p.excerpt || "", 120))}</p></a>`).join("") || `<p class="muted">شعری با این عبارت در این دفتر یافت نشد.</p>`;
-    pager.innerHTML = !q && pages > 1
-      ? `${pageNo > 1 ? `<a class="chip" href="#/cat/${id}?p=${pageNo - 1}">قبلی</a>` : ""}<span class="chip">صفحه ${fa(pageNo)} از ${fa(pages)}</span>${pageNo < pages ? `<a class="chip" href="#/cat/${id}?p=${pageNo + 1}">بعدی</a>` : ""}`
-      : "";
-  };
-  filterIn?.addEventListener("input", drawCat);
-  drawCat();
-}
-
-/* ==========================================================================
-   زیرصفحه ۲: اتاق خوانش شعر (بیت‌بندی دو ستونی دیوانی + شماره ابیات + آ+/آ− + اتاق خلوت بی‌وقفه)
-   ========================================================================== */
-function coupletsOf(poem) {
-  const verses = [...(poem.verses || [])].sort((a, b) => a.vOrder - b.vOrder);
-  const map = new Map();
-  if (verses.length) {
-    for (const v of verses) {
-      const idx = v.coupletIndex ?? Math.floor(v.vOrder / 2);
-      const row = map.get(idx) || { index: idx, m1: null, m2: null, summary: "" };
-      if (v.coupletSummary && !row.summary) row.summary = v.coupletSummary;
-      if (!row.m1) row.m1 = { order: v.vOrder, text: v.text, misra: 1 };
-      else if (!row.m2) row.m2 = { order: v.vOrder, text: v.text, misra: 2 };
-      else map.set(idx + 0.1 * v.vOrder, { index: idx, m1: { order: v.vOrder, text: v.text, misra: 1 }, m2: null, summary: "" });
-      map.set(idx, row);
-    }
-    return [...map.values()];
-  }
-  const lines = String(poem.plainText || "").split(/\r?\n/).map((t) => t.trim()).filter(Boolean);
-  const out = [];
-  for (let i = 0; i < lines.length; i += 2) {
-    out.push({ index: i / 2, m1: { order: i, text: lines[i], misra: 1 }, m2: lines[i + 1] ? { order: i + 1, text: lines[i + 1], misra: 2 } : null, summary: "" });
-  }
-  return out;
-}
-
-function words(text) {
-  let n = 0;
-  return String(text || "").split(/(\s+)/).map((p) => (/\s+/.test(p) ? p : `<span class="word" data-w="${++n}">${esc(p)}</span>`)).join("");
-}
-function marked(text, spans) {
-  let n = 0;
-  return String(text || "").split(/(\s+)/).map((p) => {
-    if (/\s+/.test(p)) return p;
-    n += 1;
-    const hit = spans.find((s) => n >= s.from && n <= s.to);
-    return hit ? `<mark title="${esc(hit.label)}">${esc(p)}</mark>` : esc(p);
-  }).join("");
-}
-
-async function poemSubpage(id) {
-  landingState.mounted = false;
-  loading("شعر");
-  const { data: poem } = await api(`/poem/${id}?catInfo=true&navigation=true&recitations=true&verseDetails=true&comments=false&images=false&songs=false`);
-  store.visit(poem.id);
-  const saved = store.get();
-  const isMarked = saved.marks.includes(poem.id);
-  const cat = poem.category?.cat || {};
-  const poet = poem.category?.poet || {};
-  // حذف خوانش‌های تکراری با نام و آدرس یکسان
-  const seenRec = new Set();
-  const recitations = (poem.recitations || []).filter((r) => {
-    const k = `${r.audioArtist}|${r.mp3Url}`;
-    if (seenRec.has(k)) return false;
-    seenRec.add(k); return true;
-  });
-  const couplets = coupletsOf(poem);
-  const section = (poem.sections || [])[0] || {};
-  const metre = section.ganjoorMetre;
-  const rhyme = section.rhymeLetters || "";
-  const quotes = (poem.top6QuotedPoems || []).filter((i) => i.published !== false && i.relatedPoemId);
-  const related = section.top6RelatedSections || [];
-  const count = section.coupletsCount || couplets.length;
-
-  let fontSize = saved.fontSize || 1.24;
-  let twoCol = saved.twoCol !== false;
-
-  paint(
-    poem.title,
-    `<button type="button" class="btn primary quiet-exit" id="quiet-exit">خروج از اتاق خلوت</button>
-     <article class="read-grid">
-       <div class="parchment">
-         <div class="parchment-top">
-           <p class="crumb" style="margin:0;"><a href="#/">→ گنجور نو</a> ${poet.id ? `/ <a href="#/poet/${poet.id}">${esc(poet.nickname || poet.name)}</a>` : ""} ${cat.id ? `/ <a href="#/cat/${cat.id}">${esc(cat.title)}</a>` : ""}</p>
-           <div class="read-controls" aria-label="تنظیمات خوانایی">
-             <button type="button" id="font-up" title="درشت‌تر کردن قلم">آ+</button>
-             <button type="button" id="font-down" title="ریزتر کردن قلم">آ−</button>
-             <button type="button" id="layout-toggle" class="${twoCol ? "on" : ""}" title="نمایش دو ستونی دیوانی">${twoCol ? "دوستونه" : "تک‌ستونه"}</button>
-           </div>
-         </div>
-         <h1>${esc(poem.title)}</h1>
-         <p class="byline">${esc(poet.name || "")}</p>
-         <p class="meta">${[
-           count ? `${fa(count)} بیت` : "",
-           metre ? `<a href="#/vazn?id=${metre.id}">${esc(metre.rhythm)}</a>` : "",
-           rhyme ? `قافیه «${esc(rhyme)}»` : "",
-           `<a href="https://ganjoor.net${esc(poem.fullUrl)}" rel="noreferrer">در گنجور</a>`,
-         ].filter(Boolean).join(" · ")}</p>
-         <div class="poem ${twoCol ? "two-col" : ""}" id="verses" style="--poem-size:${fontSize}rem">
-           ${couplets.map((c, idx) => `
-             <div class="couplet-row" data-couplet="${c.index}" data-o1="${c.m1?.order ?? -1}" data-o2="${c.m2?.order ?? -1}">
-               <span class="couplet-num">${fa(idx + 1)}</span>
-               <div class="couplet-body">
-                 <span class="m1" data-m="1">${words(c.m1?.text || "")}</span>
-                 <span class="m-sep" aria-hidden="true">✦</span>
-                 <span class="m2" data-m="2">${c.m2 ? words(c.m2.text) : ""}</span>
-               </div>
-             </div>`).join("")}
-         </div>
-         <p class="muted small" style="text-align:center;">روی هر بیت بزنید تا معنی و آرایه‌اش در پنل کناری دیده شود.</p>
-         <div class="dock">
-           ${recitations.length ? `<button class="btn primary" id="listen" type="button">▶ گوش بده</button>` : ""}
-           <button class="btn" id="mark" type="button">${isMarked ? "★ نشان شد" : "☆ نشان"}</button>
-           <button class="btn" id="quiet" type="button">اتاق خلوت</button>
-           ${poem.previous ? `<a class="btn" href="#/poem/${poem.previous.id}">شعر قبلی</a>` : ""}
-           ${poem.next ? `<a class="btn" href="#/poem/${poem.next.id}">شعر بعدی</a>` : ""}
-         </div>
-       </div>
-       <aside class="tools-aside">
-         ${recitations.length ? `<div class="panel player"><label class="small muted">خوانش <select id="reciter">${recitations.map((r, i) => `<option value="${i}">${esc(r.audioArtist || "خوانش")}</option>`).join("")}</select></label><audio id="player" controls preload="none" src="${esc(recitations[0].mp3Url)}"></audio><p class="muted small" id="sync-note" style="margin:6px 0 0;"></p></div>` : ""}
-         <div class="panel" id="side">
-           <div class="side-head"><strong id="side-title">بیت ۱</strong></div>
-           <div class="tabs" id="tabs">
-             <button class="chip on" type="button" data-tab="mean">معنی</button>
-             <button class="chip" type="button" data-tab="quote">تضمین${quotes.length + related.length ? ` ${fa(quotes.length + related.length)}` : ""}</button>
-             <button class="chip" type="button" data-tab="device" id="device-tab">آرایه</button>
-             ${metre ? `<button class="chip" type="button" data-tab="kin">هم‌وزن</button>` : ""}
-             <button class="chip" type="button" data-tab="mirror">واژه‌کاوی</button>
-             <button class="chip" type="button" data-tab="music">موسیقی</button>
-             <button class="chip" type="button" data-tab="margin">حاشیه</button>
-           </div>
-           <div id="pane" aria-live="polite"></div>
-         </div>
-         <label class="panel"><span class="small muted">یادداشت من</span><span class="save-badge" id="note-saved">✓ ذخیره شد</span><textarea id="note" rows="3" placeholder="یادداشتی برای این شعر بنویسید…">${esc(saved.notes[poem.id] || "")}</textarea></label>
-       </aside>
-     </article>`,
-  );
-
-  const versesEl = document.querySelector("#verses");
-  document.querySelector("#font-up").onclick = () => {
-    fontSize = Math.min(1.85, +(fontSize + 0.1).toFixed(2));
-    versesEl.style.setProperty("--poem-size", `${fontSize}rem`);
-    store.pref("fontSize", fontSize);
-  };
-  document.querySelector("#font-down").onclick = () => {
-    fontSize = Math.max(0.95, +(fontSize - 0.1).toFixed(2));
-    versesEl.style.setProperty("--poem-size", `${fontSize}rem`);
-    store.pref("fontSize", fontSize);
-  };
-  document.querySelector("#layout-toggle").onclick = (e) => {
-    twoCol = !twoCol;
-    versesEl.classList.toggle("two-col", twoCol);
-    e.currentTarget.classList.toggle("on", twoCol);
-    e.currentTarget.textContent = twoCol ? "دوستونه" : "تک‌ستونه";
-    store.pref("twoCol", twoCol);
-  };
-
-  let tab = "mean", activeCouplet = couplets[0]?.index ?? 0, tagsCache = null;
-  const pane = document.querySelector("#pane");
-  const markCouplet = () => {
-    document.querySelectorAll(".couplet-row").forEach((n) => n.classList.toggle("pick", Number(n.dataset.couplet) === activeCouplet));
-    const idx = couplets.findIndex((c) => c.index === activeCouplet);
-    const t = document.querySelector("#side-title");
-    if (t) t.textContent = `بیت ${fa(idx >= 0 ? idx + 1 : 1)}`;
-  };
-  const poemTags = async () => {
-    if (!tagsCache) {
-      const d = await rootApi(`/ganjoor/literary/poem/${poem.id}/tags`).catch(() => []);
-      tagsCache = (Array.isArray(d) ? d : []).sort((a, b) => a.coupletIndex - b.coupletIndex);
-    }
-    return tagsCache;
-  };
-  poemTags().then((tags) => {
-    const el = document.querySelector("#device-tab");
-    if (el && tags.length) el.textContent = `آرایه ${fa(tags.length)}`;
-  });
-
-  const renderPane = async () => {
-    versesEl.classList.toggle("word-mode", tab === "mirror");
-    document.querySelectorAll("#tabs .chip").forEach((n) => n.classList.toggle("on", n.dataset.tab === tab));
-    if (tab === "mean") {
-      const sum = couplets.find((c) => c.index === activeCouplet)?.summary || "";
-      pane.innerHTML = `<p style="margin:0;font-size:0.92rem;">${esc(sum || poem.poemSummary || "شرح این بیت در گنجور ثبت نشده.")}</p>`;
-      return;
-    }
-    if (tab === "mirror") {
-      pane.innerHTML = `<p class="muted small">حالت واژه‌کاوی فعال است؛ اکنون روی هر واژه‌ای از شعر بزنید تا کاربردش در دیوان ${esc(poet.nickname || poet.name || "شاعر")} دیده شود.</p>`;
-      return;
-    }
-    if (tab === "quote") {
-      const blocks = quotes.map((i) => `<a class="hit" href="#/poem/${i.relatedPoemId}" style="margin-bottom:6px;"><div class="kicker">${esc(i.cachedRelatedPoemPoetName || "")}</div><strong>${esc(i.relatedCoupletVerse2 || i.cachedRelatedPoemFullTitle || "")}</strong><p>${esc(i.coupletVerse1 || "")}</p></a>`)
-        .concat(related.map((i) => `<a class="hit" href="#/poem/${i.targetPoemId}" style="margin-bottom:6px;"><div class="kicker">استقبال · ${esc(i.poetName || "")}</div><strong>${esc(i.fullTitle || "")}</strong></a>`));
-      pane.innerHTML = (blocks.length ? blocks.join("") : `<p class="muted small">تضمین یا استقبالی ثبت نشده.</p>`) + (poet.id ? `<p style="margin-top:8px;"><a class="chip" href="#/bridges/${poet.id}">همه پل‌های ${esc(poet.nickname || poet.name)}</a></p>` : "");
-      return;
-    }
-    if (tab === "device") {
-      pane.innerHTML = `<p class="muted small">در حال دریافت آرایه‌ها…</p>`;
-      const [list, tags] = await Promise.all([devices(), poemTags()]);
-      const names = new Map(list.map((i) => [i.id, i.name]));
-      if (!tags.length) { pane.innerHTML = `<p class="muted small">برای این شعر آرایه‌ای ثبت نشده.</p><p><a class="chip" href="#/devices">همه آرایه‌های گنجور</a></p>`; return; }
-      const here = tags.filter((t) => t.coupletIndex === activeCouplet);
-      const show = here.length ? here : tags;
-      pane.innerHTML = show.map((t) => `<button class="hit device-hit" type="button" data-tag="${tags.indexOf(t)}"><div class="kicker">${esc(names.get(t.deviceId) || "آرایه")} · بیت ${fa(t.coupletIndex + 1)}</div><p>${(t.parts || []).map((p) => esc(p.concept?.name || p.text || "")).filter(Boolean).join(" ← ")}</p></button>`).join("");
-      pane.querySelectorAll("[data-tag]").forEach((btn) => {
-        btn.onclick = () => {
-          document.querySelectorAll(".word.hl").forEach((n) => n.classList.remove("hl"));
-          const tag = tags[Number(btn.dataset.tag)];
-          for (const part of tag.parts || []) {
-            if (!part.wordStart || part.coupletIndex < 0) continue;
-            const row = document.querySelector(`.couplet-row[data-couplet="${part.coupletIndex}"] [data-m="${part.misra}"]`);
-            for (let w = part.wordStart; w <= (part.wordEnd || part.wordStart); w++) row?.querySelector(`.word[data-w="${w}"]`)?.classList.add("hl");
-          }
-        };
-      });
-      return;
-    }
-    if (tab === "kin" && metre) {
-      pane.innerHTML = `<p class="muted small">در حال جستجوی هم‌وزن‌ها…</p>`;
-      const qs = `metre=${encodeURIComponent(metre.rhythm)}${rhyme ? `&rhyme=${encodeURIComponent(rhyme)}` : ""}&PageNumber=1&PageSize=7`;
-      const { data: kin } = await api(`/poems/similar?${qs}`).catch(() => ({ data: [] }));
-      const list = (Array.isArray(kin) ? kin : []).filter((i) => i.id !== poem.id).slice(0, 6);
-      pane.innerHTML = (list.length ? list.map((i) => `<a class="hit" href="#/poem/${i.id}" style="margin-bottom:6px;"><div class="kicker">${esc(String(i.fullTitle || "").split("»")[0])}</div><strong>${esc(i.title)}</strong></a>`).join("") : `<p class="muted small">هم‌وزنی با این قافیه پیدا نشد.</p>`) + `<p style="margin-top:8px;"><a class="chip" href="#/vazn?id=${metre.id}">همه شعرهای این وزن (بی‌قید قافیه)</a></p>`;
-      return;
-    }
-    pane.innerHTML = `<p class="muted small">در حال دریافت…</p>`;
-    if (tab === "music") {
-      const { data: d } = await api(`/poem/${poem.id}?songs=true&verseDetails=false&recitations=false&comments=false&images=false&navigation=false&catInfo=false`).catch(() => ({ data: {} }));
-      const songs = d.songs || [];
-      pane.innerHTML = songs.length ? songs.slice(0, 6).map((s) => `<p class="small"><a href="${esc(s.trackUrl)}" rel="noreferrer">${esc(s.artistName || "")} — ${esc(s.trackName || s.albumName || "")}</a></p>`).join("") : `<p class="muted small">قطعهٔ موسیقی ثبت نشده.</p>`;
-    } else if (tab === "margin") {
-      const { data: d } = await api(`/poem/${poem.id}?comments=true&verseDetails=false&recitations=false&songs=false&images=false&navigation=false&catInfo=false`).catch(() => ({ data: {} }));
-      const cmts = (d.comments || []).slice(0, 5);
-      pane.innerHTML = cmts.length
-        ? `<div style="max-height:280px;overflow-y:auto;padding-inline-end:4px;">${cmts.map((c) => { const div = document.createElement("div"); div.innerHTML = c.htmlComment || ""; return `<article class="card" style="margin-bottom:6px;padding:10px;"><div class="kicker">${esc(c.authorName || "خواننده")}</div><p>${esc(truncateWords(div.textContent || "", 200))}</p></article>`; }).join("")}</div>`
-        : `<p class="muted small">حاشیه‌ای ثبت نشده.</p>`;
-    }
-  };
-
-  document.querySelector("#tabs").onclick = (e) => { const b = e.target.closest("[data-tab]"); if (b) { tab = b.dataset.tab; renderPane(); } };
-  versesEl.onclick = async (e) => {
-    const row = e.target.closest(".couplet-row");
-    if (!row) return;
-    activeCouplet = Number(row.dataset.couplet);
-    markCouplet();
-    if (tab === "mirror") {
-      const word = e.target.closest(".word");
-      if (word) {
-        const term = bare(word.textContent || "");
-        pane.innerHTML = `<p class="muted small">جستجوی «${esc(term)}»…</p>`;
-        const { data: hits } = await api(`/poems/search?term=${encodeURIComponent(term)}&pageNumber=1&pageSize=5${poet.id ? `&poetId=${poet.id}` : ""}`).catch(() => ({ data: [] }));
-        pane.innerHTML = `<p class="small">واژهٔ «${esc(term)}» در آثار ${esc(poet.nickname || poet.name || "")}:</p>` + (Array.isArray(hits) && hits.length ? hits.map((h) => `<a class="hit" href="#/poem/${h.id}" style="margin-bottom:6px;"><strong>${esc(h.title)}</strong></a>`).join("") : `<p class="muted small">یافت نشد.</p>`) + `<p style="margin-top:8px;"><a class="chip" href="#/search?q=${encodeURIComponent(term)}">سنجش در کل گنجور ←</a></p>`;
-        return;
-      }
-    }
-    renderPane();
-  };
-  markCouplet();
-  renderPane();
-
-  document.querySelector("#mark").onclick = (e) => {
-    store.toggle(poem.id);
-    e.currentTarget.textContent = store.get().marks.includes(poem.id) ? "★ نشان شد" : "☆ نشان";
-  };
-  const toggleQuiet = () => {
-    const q = document.body.classList.toggle("quiet");
-    document.querySelector("#quiet").textContent = q ? "خروج از اتاق خلوت" : "اتاق خلوت";
-  };
-  document.querySelector("#quiet").onclick = toggleQuiet;
-  document.querySelector("#quiet-exit").onclick = toggleQuiet;
-
-  // ذخیرهٔ خودکار یادداشت روی تایپ با بازخورد فوری
-  const noteEl = document.querySelector("#note");
-  const savedBadge = document.querySelector("#note-saved");
-  let noteTimer = 0;
-  noteEl.addEventListener("input", () => {
-    clearTimeout(noteTimer);
-    noteTimer = setTimeout(() => {
-      store.note(poem.id, noteEl.value);
-      savedBadge.classList.add("show");
-      setTimeout(() => savedBadge.classList.remove("show"), 1600);
-    }, 350);
-  });
-
-  const player = document.querySelector("#player");
-  const picker = document.querySelector("#reciter");
-  if (player && picker) {
-    audioNode = player;
-    let times = [];
-    const loadSync = async (rec) => {
-      times = [];
-      const note = document.querySelector("#sync-note");
-      if (!rec.inSyncWithText || !rec.xmlText) { if (note) note.textContent = rec.audioArtist ? `خوانش ${rec.audioArtist}` : ""; return; }
-      try {
-        const xml = await fetch(rec.xmlText.startsWith("http") ? rec.xmlText : `https://api.ganjoor.net${rec.xmlText}`).then((r) => r.text());
-        times = [...xml.matchAll(/<VerseOrder>(\d+)<\/VerseOrder>\s*<AudioMiliseconds>(\d+)/g)].map((m) => ({ order: Number(m[1]), at: Number(m[2]) }));
-        if (note) note.textContent = "بیت‌ها هم‌زمان با صدا روشن و دنبال می‌شوند.";
-      } catch {}
+  if (mode === "journey") {
+    const [LON0, , , LAT1] = base.bbox;
+    const P = (lon, lat) => [(lon - LON0) * base.k * base.c, (LAT1 - lat) * base.k];
+    const pts = journey.map((stop) => P(stop.place.Longitude, stop.place.Latitude));
+    const km = (a, b) => {
+      const R = 6371;
+      const r = (deg) => (deg * Math.PI) / 180;
+      const dLat = r(b.Latitude - a.Latitude);
+      const dLon = r(b.Longitude - a.Longitude);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a.Latitude)) * Math.cos(r(b.Latitude)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(h));
     };
-    picker.onchange = () => { const rec = recitations[Number(picker.value)]; player.src = rec.mp3Url; loadSync(rec); };
-    player.ontimeupdate = () => {
-      if (!times.length) return;
-      const now = player.currentTime * 1000;
-      let order = times[0].order;
-      for (const m of times) if (m.at <= now) order = m.order;
-      document.querySelectorAll(".couplet-row").forEach((n) => {
-        const on = Number(n.dataset.o1) === order || Number(n.dataset.o2) === order;
-        if (on && !n.classList.contains("on")) n.scrollIntoView({ block: "nearest", behavior: "smooth" });
-        n.classList.toggle("on", on);
-      });
-    };
-    const listen = document.querySelector("#listen");
-    if (listen) {
-      listen.onclick = () => (player.paused ? player.play() : player.pause());
-      player.onplay = player.onpause = player.onended = () => { listen.textContent = player.paused ? "▶ گوش بده" : "❚❚ مکث"; };
+    let total = 0;
+    const sofar = [0];
+    for (let i = 1; i < journey.length; i++) {
+      total += km(journey[i - 1].place, journey[i].place);
+      sofar.push(total);
     }
-    loadSync(recitations[0]);
+    const first = journey[0];
+    const last = journey[journey.length - 1];
+    const cities = new Set(journey.map((stop) => stop.place.Id)).size;
+    // a few names always written on the map; the rest appear when their stop is reached
+    const famous = new Set(["مرو", "نیشابور", "تبریز", "حلب", "بیت‌المقدس", "قاهره", "مکه", "بصره", "اصفهان", "طرابلس (لبنان)", "اسوان", "طائف", "سرخس", "ری", "ارزروم", "بلخ"]);
+    paint(
+      "جای‌ها در شعر",
+      `<h1>جای‌ها در شعر</h1>
+       ${views}
+       ${lead}
+       <div class="journey">
+         <div class="journey-map" id="jmap"><svg viewBox="0 0 ${base.w} ${base.h}" role="img" aria-label="مسیر سفر ناصرخسرو روی نقشه">
+           <rect width="${base.w}" height="${base.h}" class="sea"/>
+           <path class="land" d="${base.land}"/>
+           <path class="river" d="${base.rivers}"/>
+           <polyline class="route-all" points="${pts.map((p) => p.map((v) => v.toFixed(0)).join(",")).join(" ")}"/>
+           <polyline class="route-done" id="done" points=""/>
+           <g id="stops">${journey
+             .map((stop, i) => `<circle class="stop" data-i="${i}" cx="${pts[i][0].toFixed(0)}" cy="${pts[i][1].toFixed(0)}" r="4"><title>${esc(stop.place.Name)} · ${fa(stop.year)} ق</title></circle>`)
+             .join("")}</g>
+           <g id="names" aria-hidden="true"></g>
+         </svg></div>
+         <div class="journey-side">
+           <p class="jstat"><b>${fa(cities)}</b> شهر · <b>${fa(Math.round(total / 100) * 100)}</b> کیلومتر در خط مستقیم · سال <b>${yr(first.year)}</b> تا <b>${yr(last.year)}</b> ق</p>
+           <div class="jcard" id="jcard" aria-live="polite"></div>
+           <div class="jctl">
+             <button type="button" class="btn" id="jprev" aria-label="منزل قبلی">→</button>
+             <button type="button" class="btn primary" id="jplay">▶ پخش سفر</button>
+             <button type="button" class="btn" id="jnext" aria-label="منزل بعدی">←</button>
+           </div>
+           <input type="range" id="jrange" min="0" max="${journey.length - 1}" value="0" aria-label="منزل" />
+           <p class="muted small">ناصرخسرو در سال ${yr(first.year)} ق (حدود ${yr(toGregorian(first.year))} م) از ${esc(first.place.Name)} راه افتاد و هفت سال بعد به ${esc(last.place.Name)} برگشت. هر نقطه یک منزل است که گنجور برایش سال ثبت کرده؛ فاصله‌ها خط مستقیم‌اند، نه راه واقعی کاروان.</p>
+         </div>
+       </div>
+       <h2 class="section">همهٔ منزل‌ها</h2>
+       <ol class="stops-list" id="jlist">${journey
+         .map((stop, i) => `<li><button type="button" data-i="${i}"><b>${fa(i + 1)}</b> ${esc(stop.place.Name)} <small>${yr(stop.year)} ق</small></button></li>`)
+         .join("")}</ol>
+       <p class="muted">نقشهٔ پایه: Natural Earth. جاها و سال‌ها: برچسب‌های گنجور روی سفرنامه.</p>`,
+    );
+    const done = document.querySelector("#done");
+    const names = document.querySelector("#names");
+    const card = document.querySelector("#jcard");
+    const range = document.querySelector("#jrange");
+    const play = document.querySelector("#jplay");
+    const circles = [...document.querySelectorAll("#stops .stop")];
+    const listButtons = [...document.querySelectorAll("#jlist button")];
+    let at = 0;
+    let timer = 0;
+    const label = (i, cls) => {
+      const [x, y] = pts[i];
+      const left = x > base.w - 120;
+      return `<text class="${cls}" x="${(x + (left ? -8 : 8)).toFixed(0)}" y="${(y + 4).toFixed(0)}" text-anchor="${left ? "end" : "start"}">${esc(journey[i].place.Name)}</text>`;
+    };
+    const show = (i) => {
+      at = Math.max(0, Math.min(journey.length - 1, i));
+      range.value = at;
+      done.setAttribute("points", pts.slice(0, at + 1).map((p) => p.map((v) => v.toFixed(0)).join(",")).join(" "));
+      circles.forEach((circle, k) => {
+        circle.classList.toggle("past", k < at);
+        circle.classList.toggle("now", k === at);
+        circle.setAttribute("r", k === at ? 8 : 4);
+      });
+      // names: the reached famous cities, without overlap, and always the current one
+      const taken = [];
+      const out = [];
+      const fits = (k) => {
+        const [x, y] = pts[k];
+        const w = journey[k].place.Name.length * 10 + 12;
+        const left = x > base.w - 120;
+        const box = { l: left ? x - w : x, r: left ? x : x + w, t: y - 13, b: y + 9 };
+        if (taken.some((o) => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t)) return false;
+        taken.push(box);
+        return true;
+      };
+      fits(at);
+      out.push(label(at, "now"));
+      const seen = new Set([journey[at].place.Id]);
+      for (let k = 0; k < journey.length; k++) {
+        const stop = journey[k];
+        if (seen.has(stop.place.Id) || !famous.has(stop.place.Name)) continue;
+        seen.add(stop.place.Id);
+        if (fits(k)) out.push(label(k, k <= at ? "past" : "later"));
+      }
+      names.innerHTML = out.join("");
+      const stop = journey[at];
+      card.innerHTML = `<div class="kicker">منزل ${fa(at + 1)} از ${fa(journey.length)}</div><strong>${esc(stop.place.Name)}</strong><p>سال ${yr(stop.year)} ق · حدود ${yr(toGregorian(stop.year))} م · ${fa(Math.round(sofar[at]))} کیلومتر از ${esc(first.place.Name)}</p><a class="chip" href="#/poem/${stop.poemId}">این بخش از سفرنامه را بخوان ←</a>`;
+      listButtons.forEach((button, k) => button.classList.toggle("on", k === at));
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+      play.textContent = "▶ پخش سفر";
+    };
+    play.onclick = () => {
+      if (timer) return stop();
+      if (at >= journey.length - 1) show(0);
+      play.textContent = "❚❚ ایست";
+      timer = setInterval(() => {
+        if (!document.body.contains(play)) return stop();
+        if (at >= journey.length - 1) return stop();
+        show(at + 1);
+      }, 700);
+    };
+    document.querySelector("#jprev").onclick = () => (stop(), show(at - 1));
+    document.querySelector("#jnext").onclick = () => (stop(), show(at + 1));
+    range.oninput = () => (stop(), show(Number(range.value)));
+    document.querySelector("#jlist").onclick = (event) => {
+      const button = event.target.closest("[data-i]");
+      if (!button) return;
+      stop();
+      show(Number(button.dataset.i));
+      document.querySelector("#jmap").scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+    document.querySelector("#stops").onclick = (event) => {
+      const circle = event.target.closest("[data-i]");
+      if (circle) (stop(), show(Number(circle.dataset.i)));
+    };
+    show(0);
+    atlasStage(document.querySelector("#jmap"));
+    return;
   }
+
+  // every other tagged place, filterable by poet
+  const groups = new Map();
+  for (const tag of others.length ? others : tags) {
+    const group = groups.get(tag.place.Id) || { place: tag.place, tags: [] };
+    if (!group.tags.some((item) => item.poemId === tag.poemId)) group.tags.push(tag);
+    groups.set(tag.place.Id, group);
+  }
+  const poets = [...others.reduce((map, tag) => map.set(tag.poet || "؟", (map.get(tag.poet || "؟") || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+  const all = [...groups.values()].sort((a, b) => b.tags.length - a.tags.length);
+  const inside = [];
+  const outside = [];
+  for (const group of all) {
+    const point = project(group.place.Longitude, group.place.Latitude);
+    if (point.x < 0 || point.x > 100 || point.y < 0 || point.y > 100) outside.push(group);
+    else inside.push({ ...group, point });
+  }
+  const most = Math.max(1, ...inside.map((group) => group.tags.length));
+  const poetsOf = (group) => [...new Set(group.tags.map((item) => item.poet).filter(Boolean))];
+  const card = (group) =>
+    `<article class="card" id="place-${group.place.Id}" data-poets="${esc(poetsOf(group).join("|"))}"><strong>${esc(group.place.Name)}</strong><div class="kicker">${fa(group.tags.length)} شعر · ${esc(poetsOf(group).join("، "))}</div><p class="chips">${group.tags
+      .slice(0, 8)
+      .map((item) => `<a class="chip" href="#/poem/${item.poemId}">${esc(item.poet || "شعر")}${item.year ? ` · ${fa(item.year)}` : ""}</a>`)
+      .join("")}</p></article>`;
+  paint(
+    "جای‌ها در شعر",
+    `<h1>جای‌ها در شعر</h1>
+     ${views}
+     ${lead}
+     <p class="chips" id="poet-filter"><button class="chip on" type="button" data-poet="">همه · ${fa(others.length)}</button>${poets
+       .map(([name, n]) => `<button class="chip" type="button" data-poet="${esc(name)}">${esc(name)} · ${fa(n)}</button>`)
+       .join("")}</p>
+     <div class="atlas realm dense">${inside
+       .map((group) => {
+         const size = Math.round(8 + Math.sqrt(group.tags.length / most) * 18);
+         return `<a class="pin" style="left:${group.point.x}%;top:${group.point.y}%" href="#/places?all=1" data-place="${group.place.Id}" data-poets="${esc(poetsOf(group).join("|"))}" data-w="${group.tags.length}" title="${esc(group.place.Name)}: ${group.tags.length} شعر · ${esc(poetsOf(group).join("، "))}"><span>${esc(group.place.Name)}</span><i style="width:${size}px;height:${size}px"></i></a>`;
+       })
+       .join("")}</div>
+     <p class="muted">اندازهٔ نقطه، شمار شعرهایی است که از آن شهر نام برده‌اند. روی نام شاعر بزن تا فقط جاهای او بماند؛ روی نقطه بزن تا شعرهایش را ببینی.</p>
+     <h2 class="section">شهرها</h2>
+     <div class="grid" id="place-cards">${inside.map(card).join("")}</div>
+     ${outside.length ? `<h2 class="section">بیرون از این نقشه</h2><div class="grid">${outside.map(card).join("")}</div>` : ""}`,
+  );
+  const view = atlasStage(document.querySelector(".atlas.realm.dense"));
+  document.querySelector("#poet-filter").onclick = (event) => {
+    const chip = event.target.closest("[data-poet]");
+    if (!chip) return;
+    const who = chip.dataset.poet;
+    document.querySelectorAll("#poet-filter .chip").forEach((node) => node.classList.toggle("on", node === chip));
+    document.querySelectorAll(".pin[data-poets], .card[data-poets]").forEach((node) => {
+      node.classList.toggle("off", Boolean(who) && !node.dataset.poets.split("|").includes(who));
+    });
+    view.refresh();
+  };
+  document.querySelectorAll(".pin[data-place]").forEach((pin) => {
+    pin.onclick = (event) => {
+      event.preventDefault();
+      const target = document.getElementById(`place-${pin.dataset.place}`);
+      target?.scrollIntoView({ block: "center", behavior: "smooth" });
+      target?.classList.add("flash");
+      setTimeout(() => target?.classList.remove("flash"), 1200);
+    };
+  });
 }
 
-/* ==========================================================================
-   مودال راهنمای کاربری (زبان ساده + دکمه شروع از دیوان حافظ + کلید Escape)
-   ========================================================================== */
-function openGuideModal() {
-  let modal = document.querySelector("#g-guide-modal-container");
-  if (!modal) {
-    modal = document.createElement("div");
-    modal.id = "g-guide-modal-container";
-    modal.innerHTML = `
-      <div class="g-guide-overlay" id="g-guide-overlay"></div>
-      <div class="g-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="g-guide-title">
-        <header class="g-guide-head">
-          <h3 id="g-guide-title">راهنمای سادهٔ گنجور نو</h3>
-          <button type="button" class="g-guide-close" id="g-guide-close" aria-label="بستن">×</button>
-        </header>
-        <div class="g-guide-body">
-          <div class="g-guide-step"><span class="g-guide-num">۱</span><div><h4>چطور هر شاعری را سریع پیدا کنم؟</h4><p>نام شاعر (مثلاً بیدل، حافظ یا سعدی) را در کادر جستجوی بالای صفحه بنویسید؛ فوراً دو دکمه می‌آید: «روی خط زمان» و «دیوان اشعار».</p></div></div>
-          <div class="g-guide-step"><span class="g-guide-num">۲</span><div><h4>چطور هم‌عصران و نقشه را ببینم؟</h4><p>روی هر شاعر در خط زمان بزنید تا تمام شاعران هم‌دورهٔ او روشن شوند و سال‌های دقیق هم‌پوشانی زیست‌شان دیده شود. با دکمهٔ «نقشهٔ زادگاه‌ها» همان دوره روی نقشه باز می‌شود.</p></div></div>
-          <div class="g-guide-step"><span class="g-guide-num">۳</span><div><h4>چطور شعر بخوانم، صوت بشنوم و قلم را درشت کنم؟</h4><p>در صفحهٔ هر شعر دکمه‌های «آ+» و «آ−» برای درشت‌نمایی قلم، دکمهٔ «☾» در بالا برای حالت شب، و دکمهٔ «▶ گوش بده» برای شنیدن دکلمه قرار دارد.</p></div></div>
-          <div class="g-guide-step"><span class="g-guide-num">۴</span><div><h4>چطور شعرهایم را ذخیره کنم؟</h4><p>در هر شعر روی «☆ نشان» بزنید یا یادداشت بنویسید؛ به‌صورت خودکار ذخیره می‌شود و در بخش «کتابخانهٔ من» در پایین صفحهٔ اول می‌ماند.</p></div></div>
-        </div>
-        <footer class="g-guide-foot">
-          <a class="chip" href="#/poet/2" id="g-guide-hafez">شروع خواندن از دیوان حافظ ←</a>
-          <button type="button" class="btn primary" id="g-guide-ok">متوجه شدم</button>
-        </footer>
-      </div>`;
-    document.body.appendChild(modal);
-    const close = () => (modal.hidden = true);
-    modal.querySelector("#g-guide-close").onclick = close;
-    modal.querySelector("#g-guide-ok").onclick = close;
-    modal.querySelector("#g-guide-overlay").onclick = close;
-    modal.querySelector("#g-guide-hafez").onclick = close;
-  }
-  modal.hidden = false;
-}
-
-/* ==========================================================================
-   مسیریاب هوشمند (۱ لندینگ یکپارچه + فقط ۲ زیرصفحه)
-   ========================================================================== */
 async function render() {
-  stopTimers();
-  if (audioNode) { audioNode.pause(); audioNode = null; }
+  if (audioNode) {
+    audioNode.pause();
+    audioNode = null;
+  }
   const mine = ++renderToken;
   const hash = location.hash || "#/";
   const [pathPart, queryPart] = hash.split("?");
   const query = new URLSearchParams(queryPart || "");
   const parts = pathPart.replace(/^#\/?/, "").split("/").filter(Boolean);
-  const first = parts[0] || "";
-
-  const isSubpage = first === "poet" || first === "cat" || first === "poem";
-  document.body.classList.toggle("is-home", !isSubpage);
-  if (isSubpage) document.body.classList.remove("scrolled");
+  const path = `#/${parts.join("/")}`;
   mobile.hidden = true;
   menuBtn.setAttribute("aria-expanded", "false");
-
+  if (input && parts[0] !== "search" && document.activeElement !== input) input.value = "";
+  document.querySelectorAll(".desk a, .mobile a, .footlinks a").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    const on = href === path || (href !== "#/" && path.startsWith(href)) || (href === "#/discover" && TOOL_ROUTES.has(parts[0] || ""));
+    if (on) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   try {
-    if (first === "poet" && parts[1]) return await poetSubpage(parts[1]);
-    if (first === "cat" && parts[1]) return await catSubpage(parts[1], query);
-    if (first === "poem" && parts[1]) return await poemSubpage(parts[1]);
-
-    if (first === "tree" || first === "sky") return await landingPage({ tool: "tree", params: { poet: query.get("poet"), view: "timeline" }, scrollTo: "studio" });
-    if (first === "map") return await landingPage({ tool: "tree", params: { y: query.get("y"), view: "map" }, scrollTo: "studio" });
-    if (first === "bridges") return await landingPage({ tool: "bridges", params: { id: parts[1] || 2 }, scrollTo: "studio" });
-    if (first === "people") return await landingPage({ tool: "people", params: {}, scrollTo: "studio" });
-    if (first === "person" && parts[1]) return await landingPage({ tool: "people", params: { person: parts[1] }, scrollTo: "studio" });
-    if (first === "devices") return await landingPage({ tool: "devices", params: {}, scrollTo: "studio" });
-    if (first === "device" && parts[1]) return await landingPage({ tool: "devices", params: { device: parts[1], c: query.get("c") }, scrollTo: "studio" });
-    if (first === "places") return await landingPage({ tool: "places", params: { all: query.get("all") }, scrollTo: "studio" });
-    if (first === "vazn") return await landingPage({ tool: "vazn", params: { id: query.get("id") }, scrollTo: "studio" });
-    if (first === "search" || first === "words") return await landingPage({ tool: "words", params: { q: query.get("q") || "عشق", poet: query.get("poet") }, scrollTo: "studio" });
-    if (first === "poets") return await landingPage({ tool: "tree", scrollTo: "poets-wall" });
-    if (first === "library") return await landingPage({ tool: "tree", scrollTo: "my-shelf" });
-    return await landingPage({ tool: "tree" });
-  } catch (err) {
-    if (err === STALE || mine !== renderToken) return;
-    failed(err);
+    if (!parts.length) await home();
+    else if (parts[0] === "poets") await poetsPage(query);
+    else if (parts[0] === "poet" && parts[1]) await poetPage(parts[1]);
+    else if (parts[0] === "bridges" && parts[1]) await bridgesPage(parts[1]);
+    else if (parts[0] === "cat" && parts[1]) await catPage(parts[1], query);
+    else if (parts[0] === "poem" && parts[1]) await poemPage(parts[1], query);
+    else if (parts[0] === "search") await searchPage(query);
+    else if (parts[0] === "map") await mapPage(query);
+    else if (parts[0] === "tree" || parts[0] === "sky") await treePage(query);
+    else if (parts[0] === "vazn") await vaznPage(query);
+    else if (parts[0] === "discover") discoverPage();
+    else if (parts[0] === "data") await dataPage();
+    else if (parts[0] === "faal") location.replace("#/");
+    else if (parts[0] === "words") location.replace(query.get("q") ? `#/search?q=${encodeURIComponent(query.get("q"))}` : "#/search");
+    else if (parts[0] === "people") await peoplePage();
+    else if (parts[0] === "person" && parts[1]) await personPage(parts[1]);
+    else if (parts[0] === "devices") await devicesPage();
+    else if (parts[0] === "device" && parts[1]) await devicePage(parts[1], query);
+    else if (parts[0] === "places") await placesPage(query);
+    else if (parts[0] === "layers") location.replace("#/discover");
+    else if (parts[0] === "library") await libraryPage();
+    else if (parts[0] === "about") await dataPage();
+    else paint("نیست", `<section class="empty-state"><h1>این صفحه نیست</h1><p>شاید نشانی عوض شده باشد.</p><p class="chips"><a class="btn primary" href="#/">خانه</a><a class="chip" href="#/discover">ابزارها</a><a class="chip" href="#/search">جستجو</a></p></section>`);
+  } catch (error) {
+    if (error === STALE || mine !== renderToken) return;
+    failed(error);
   }
 }
 
-/* ── رویدادهای سراسری و میانبرهای کیبورد ── */
 menuBtn.addEventListener("click", () => {
   const open = mobile.hidden;
   mobile.hidden = !open;
-  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
 });
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    const modal = document.querySelector("#g-guide-modal-container");
-    if (modal && !modal.hidden) modal.hidden = true;
-    else if (document.body.classList.contains("quiet")) document.body.classList.remove("quiet");
-  }
-});
-
-document.addEventListener("click", (e) => {
-  if (e.target.closest("[data-action='guide']")) {
-    e.preventDefault();
-    mobile.hidden = true;
-    openGuideModal();
-    return;
-  }
-  const jump = e.target.closest("[data-jump]");
-  if (jump) {
-    e.preventDefault();
-    mobile.hidden = true;
-    const targetId = jump.dataset.jump;
-    if (document.body.classList.contains("is-home") && document.getElementById(targetId)) {
-      document.getElementById(targetId).scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      location.hash = targetId === "poets-wall" ? "#/poets" : targetId === "my-shelf" ? "#/library" : "#/tree";
-    }
-  }
-});
-
-const handleGlobalSearch = (q) => {
-  q = q.trim();
-  if (!q) return;
+mobile.addEventListener("click", () => {
   mobile.hidden = true;
-  if (document.body.classList.contains("is-home") && landingState.activateTool) {
-    document.getElementById("studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    landingState.activateTool("words", { q }, true);
-  } else {
-    location.hash = `#/search?q=${encodeURIComponent(q)}`;
-  }
-};
-barForm?.addEventListener("submit", (e) => { e.preventDefault(); handleGlobalSearch(barInput.value); });
-mobForm?.addEventListener("submit", (e) => { e.preventDefault(); handleGlobalSearch(mobInput.value); });
-
-window.addEventListener("scroll", () => {
-  if (!document.body.classList.contains("is-home")) return;
-  const heroSearch = document.querySelector("#hero-search-form");
-  if (heroSearch) document.body.classList.toggle("scrolled", heroSearch.getBoundingClientRect().bottom < 64);
-  else document.body.classList.toggle("scrolled", window.scrollY > 180);
-}, { passive: true });
-
+});
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  mobile.hidden = true;
+  location.hash = `#/search?q=${encodeURIComponent(input.value.trim())}`;
+});
 window.addEventListener("hashchange", render);
 render();
