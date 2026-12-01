@@ -56,7 +56,7 @@ function yl(t){return t<0?fa(-t)+" پ.م.":fa(t)+" م."}
 var NS="http://www.w3.org/2000/svg",E={},sel=null;
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 var gp=document.getElementById("pts"),gl=document.getElementById("lk"),list=document.getElementById("list");
-D.E.forEach(function(e){var o={id:e[0],lon:e[1],lat:e[2],t:e[3],tl:e[4],fam:e[5],title:e[6],story:e[7],doc:e[8],st:e[9],src:e[10],q:e[11],g:e[12]};E[o.id]=o;
+D.E.forEach(function(e){var o={id:e[0],lon:e[1],lat:e[2],t:e[3],tl:e[4],fam:e[5],title:e[6],story:e[7],doc:e[8],st:e[9],src:e[10],q:e[11],gn:e[12]};E[o.id]=o;
   var xy=P(o.lon,o.lat);o.xy=xy;var g=el("g",{"class":"pt",tabindex:"0"},gp);el("circle",{cx:xy[0],cy:xy[1],r:9,fill:C[o.fam]},g);
   var lb=LB[o.id]||[o.title.split(":")[0],12,5,"start"];var tx=el("text",{x:xy[0]+lb[1],y:xy[1]+lb[2],"text-anchor":lb[3]},g);tx.textContent=lb[0];o.g=g;
   g.addEventListener("click",function(){show(o.id)});g.addEventListener("keydown",function(ev){if(ev.key==="Enter")show(o.id)});
@@ -73,7 +73,7 @@ function show(id){var o=E[id];sel=id;for(var k in E)E[k].g.classList.toggle("sel
   if(o.q){var bq=document.createElement("blockquote");bq.className="q";var qh=document.createElement("b");qh.textContent=o.q[0]==="ترجمه"?"از متن منبع (ترجمهٔ فارسی Claude)":(o.q[0]==="متن فارسی"?"از متن اصلی":"چکیدهٔ منبع");bq.appendChild(qh);
     var qp=document.createElement("p");qp.textContent=o.q[1];bq.appendChild(qp);var qa=document.createElement("a");qa.href=o.q[3];qa.target="_blank";qa.rel="noopener";qa.textContent=o.q[2];var qm=document.createElement("small");qm.appendChild(qa);bq.appendChild(qm);c.appendChild(bq)}
   if(D.ENT&&D.ENT[o.id]){var ep=document.createElement("p");var ea=document.createElement("a");ea.href=D.ENT[o.id];ea.target="_blank";ea.rel="noopener";ea.className="ent";ea.textContent="داستان کامل در دانش‌سرا ←";ep.appendChild(ea);c.appendChild(ep)}
-  if(o.g){var gd=document.createElement("div");gd.className="gj";var gh=document.createElement("b");gh.textContent="بخوان در شاهنامهٔ گنجور نو:";gd.appendChild(gh);o.g.forEach(function(x){var a=document.createElement("a");a.href=x[1];a.target="_blank";a.rel="noopener";a.textContent=x[0];gd.appendChild(a)});c.appendChild(gd)}
+  if(o.gn){var gd=document.createElement("div");gd.className="gj";var gh=document.createElement("b");gh.textContent="بخوان در شاهنامهٔ گنجور نو:";gd.appendChild(gh);o.gn.forEach(function(x){var a=document.createElement("a");a.href=x[1];a.target="_blank";a.rel="noopener";a.textContent=x[0];gd.appendChild(a)});c.appendChild(gd)}
   var rel=LK.filter(function(l){return l.a.id===id||l.b.id===id});
   if(rel.length){var u=document.createElement("ul");u.style.margin="0";u.style.paddingInlineStart="18px";rel.forEach(function(l){var li=document.createElement("li");li.style.fontSize=".85rem";li.textContent=l.a.title.split(":")[0]+" ← "+l.b.title.split(":")[0]+": "+l.note+" ("+KN[l.kind]+")";u.appendChild(li)});c.appendChild(u)}
   var r=document.createElement("p");r.className="meta";r.textContent="منبع: ";o.src.forEach(function(x,i){if(i)r.appendChild(document.createTextNode("، "));var a=document.createElement("a");a.href=x[1];a.target="_blank";a.rel="noopener";a.textContent=x[0];r.appendChild(a)});c.appendChild(r)}
