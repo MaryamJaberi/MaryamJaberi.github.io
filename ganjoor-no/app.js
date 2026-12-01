@@ -1,15 +1,29 @@
 const API = "https://api.ganjoor.net/api/ganjoor";
 // پیوند بخش‌های شاهنامه به دانش‌سرا (اسطورهٔ اژدهاکشی)
 const DS = "https://maryamjaberi.github.io/daneshsara/soc/";
-const DANESHSARA_LINKS = Object.fromEntries(
-  [1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1351, 1352, 1353, 1354, 1355, 1356, 1357, 1436, 1563].map((id) => [
-    id,
-    [
-      ["«قهرمان مار را کشت»: ضحاک و اژدهاکشی در اسطوره‌های جهان", DS + "entries.html#hero-slays-serpent"],
-      ["نقشهٔ زمانی‌مکانی اژدهاکشی، از سومر تا قصه‌های ایرانی", DS + "tools/hero-slays-serpent-map.html"],
-    ],
-  ]),
-);
+const DS_DRAGON = [
+  ["«قهرمان مار را کشت»: ضحاک و اژدهاکشی در اسطوره‌های جهان", DS + "entries.html#hero-slays-serpent"],
+  ["نقشهٔ زمانی‌مکانی اژدهاکشی، از سومر تا قصه‌های ایرانی", DS + "tools/hero-slays-serpent-map.html"],
+];
+const DS_CHILD = [
+  ["کودک رهاشده که شاه می‌شود: سارگون، موسی، کوروش، زال و کیخسرو", DS + "entries.html#exposed-child-becomes-king"],
+  ["نقشهٔ زمانی‌مکانی این داستان", DS + "tools/exposed-child-becomes-king-map.html"],
+];
+const DS_SOHRAB = [
+  ["نبرد پدر و پسر: رستم و سهراب، هیلدبراند و کوهولین", DS + "entries.html#father-son-combat-myth"],
+  ["نقشهٔ زمانی‌مکانی این داستان", DS + "tools/father-son-combat-myth-map.html"],
+];
+const DS_YIMA = [
+  ["توفان بزرگ: از گیلگمش تا نوح، مانو و ور جمشید", DS + "entries.html#great-flood-myth"],
+  ["جهان از تن یک موجود: گاو یکتاآفریده و کیومرث", DS + "entries.html#cosmos-from-a-body-myth"],
+];
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const DANESHSARA_LINKS = Object.fromEntries([
+  ...[...range(1343, 1357), 1436, 1563].map((id) => [id, DS_DRAGON]),
+  ...[1379, 1380, 1492, 1496, 1497].map((id) => [id, DS_CHILD]),
+  ...range(1459, 1479).map((id) => [id, DS_SOHRAB]),
+  ...[1335, 1342].map((id) => [id, DS_YIMA]),
+]);
 const ROOT_API = "https://api.ganjoor.net/api";
 const DATA_SOURCES = ["https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/", "https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/"];
 const STALE = new Error("stale");
