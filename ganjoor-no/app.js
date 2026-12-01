@@ -1,4 +1,15 @@
 const API = "https://api.ganjoor.net/api/ganjoor";
+// پیوند بخش‌های شاهنامه به دانش‌سرا (اسطورهٔ اژدهاکشی)
+const DS = "https://maryamjaberi.github.io/daneshsara/soc/";
+const DANESHSARA_LINKS = Object.fromEntries(
+  [1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1351, 1352, 1353, 1354, 1355, 1356, 1357, 1436, 1563].map((id) => [
+    id,
+    [
+      ["«قهرمان مار را کشت»: ضحاک و اژدهاکشی در اسطوره‌های جهان", DS + "entries.html#hero-slays-serpent"],
+      ["نقشهٔ زمانی‌مکانی اژدهاکشی، از سومر تا قصه‌های ایرانی", DS + "tools/hero-slays-serpent-map.html"],
+    ],
+  ]),
+);
 const ROOT_API = "https://api.ganjoor.net/api";
 const DATA_SOURCES = ["https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/", "https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/"];
 const STALE = new Error("stale");
@@ -516,6 +527,7 @@ async function poemPage(id, query) {
                `<p class="verse ${line.end ? "end" : ""}" data-order="${line.order}" data-couplet="${line.couplet}" data-m="${line.misra}">${words(line.text)}</p>`,
            )
            .join("")}</div>
+         ${DANESHSARA_LINKS[poem.id] ? `<p class="chips"><span class="muted">این داستان در دانش‌سرا:</span> ${DANESHSARA_LINKS[poem.id].map(([t, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" ")}</p>` : ""}
          <p class="muted hint">روی بیت بزن تا شرحش بیاید؛ روی واژه بزن تا جای دیگرش را ببینی.</p>
          <div class="dock">
            ${recitations.length ? `<button class="btn primary" id="listen" type="button" aria-pressed="false">▶ گوش بده</button>` : ""}
