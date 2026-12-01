@@ -17,12 +17,27 @@ const DS_YIMA = [
   ["توفان بزرگ: از گیلگمش تا نوح، مانو و ور جمشید", DS + "entries.html#great-flood-myth"],
   ["جهان از تن یک موجود: گاو یکتاآفریده و کیومرث", DS + "entries.html#cosmos-from-a-body-myth"],
 ];
+const DS_FIRE = [
+  ["آتش از کجا آمد: هوشنگ، پرومته و امیرانی", DS + "entries.html#fire-hushang-sada"],
+  ["نقشهٔ زمانی‌مکانی این داستان", DS + "tools/fire-theft-myth-map.html"],
+];
+const DS_SIYAVASH = [
+  ["سوگ ایزد جوان: سیاوش، دوموزی، آدونیس و اوزیریس", DS + "entries.html#mourned-god-siyavash"],
+  ["نقشهٔ زمانی‌مکانی این داستان", DS + "tools/dying-god-myth-map.html"],
+];
+const DS_JAMSHID = [
+  ["جمشید و یمه: نخستین انسان، نخستین شاه", DS + "entries.html#first-king-jamshid"],
+  ["نقشهٔ زمانی‌مکانی این داستان", DS + "tools/first-man-first-king-myth-map.html"],
+];
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const DANESHSARA_LINKS = Object.fromEntries([
   ...[...range(1343, 1357), 1436, 1563].map((id) => [id, DS_DRAGON]),
   ...[1379, 1380, 1492, 1496, 1497].map((id) => [id, DS_CHILD]),
   ...range(1459, 1479).map((id) => [id, DS_SOHRAB]),
-  ...[1335, 1342].map((id) => [id, DS_YIMA]),
+  ...[1335].map((id) => [id, DS_YIMA]),
+  ...[1342, 1345].map((id) => [id, DS_JAMSHID]),
+  ...[1338].map((id) => [id, DS_FIRE]),
+  ...[1483, 1489, 1490, 1491, 1493].map((id) => [id, DS_SIYAVASH]),
 ]);
 const ROOT_API = "https://api.ganjoor.net/api";
 const DATA_SOURCES = ["https://raw.githubusercontent.com/ganjoor/ganjoor-data/main/", "https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/"];
