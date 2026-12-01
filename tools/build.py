@@ -68,31 +68,46 @@ EN = dict(
     labels=dict(role="Role", built="Built", status="Status", decision="Decision"),
     aka="Live as", aka_wip="Working name",
     features=[
-        dict(key="tw", aka="Workplace Wellbeing Check", tags=["B2B service"], case="case/wellbeing-check.html",
+        dict(key="tw", aka="Workplace Wellbeing Check", tags=["B2B service"], case="case/wellbeing-check.html", lens="pm",
              p="A weather report for a team's inner climate. Employees answer anonymously; HR gets a forecast by job level and a plan of workshops.",
              facts=[("role", "Founder: problem framing, service design, scoring method"),
                     ("built", "Survey in 9 languages, report by job level, workshop plan, absence-cost calculator"),
                     ("status", "Shown to psychologists and HR managers; looking for first pilot organisations")]),
-        dict(key="tik", aka="Dour and Dour: Language", tags=["Games", "Learning"], case="case/dour.html", phones=True,
+        dict(key="tik", aka="Dour and Dour: Language", tags=["Games", "Learning"], case="case/dour.html", phones=True, lens="pm design",
              p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, offline, in nine languages. Polyglot Party turns the same loop into language practice.",
              facts=[("role", "Game and product design, spec, QA, release"),
-                    ("built", "Installable offline web app; CEFR-levelled learning spin-off with three modes"),
-                    ("status", "Live; playtests with real groups are next")]),
-        dict(key="planet", aka="Chrono Atlas", tags=["Education", "Data"],
-             p="Drag one band from the Big Bang to 1,000 years ahead and watch continents, life and societies change. A true-scale strip under it shows how thin the human story really is.",
-             facts=[("role", "Product vision, release roadmap, data principles, information design"),
-                    ("built", "Log-scale time band; maps from a published plate model (Merdith et al. 2021) with today's Tehran marked; a catalogue of scholarly databases"),
-                    ("decision", "Every claim carries its source; missing data is shown as missing, never as empty land")]),
-        dict(key="verse", aka="Ganjoor No", tags=["Data visualisation", "Culture"],
-             p="Persian poetry, read slowly, and seen whole: 246 poets on one zoomable timeline, birthplaces lighting up as the centuries play, who borrowed lines from whom, and the Shahnameh's families as a real tree.",
-             facts=[("role", "Product and information design: what to show, at what zoom, for whom"),
-                    ("built", "A reader on Ganjoor's open API; five pan-and-zoom views of the whole archive"),
-                    ("decision", "Show the whole first, then let people wander; names never overlap and the important ones are never left unnamed")]),
+                    ("built", "Live on Google Play & offline PWA; CEFR-levelled learning spin-off with Android closed beta"),
+                    ("status", "Live on web & Google Play; playtests with real groups underway")]),
+        dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
+             p="Two linked Persian knowledge systems: Ganjoor No puts 246 poets on a zoomable timeline, birthplace map and Shahnameh family tree; Daneshsara connects five science wikis (psychology, sociology, genetics, philosophy, linguistics) via 25 mapped bridges with graded sources.",
+             facts=[("role", "Product & information architecture, shared JSON schema, automated validation"),
+                    ("built", "5 pan-and-zoom literary views on Ganjoor's API + 5 interlinked wikis with validate.py CI"),
+                    ("decision", "Show the whole map first, grade every source, and keep cross-disciplinary links verifiable")]),
     ],
-    more_h="More projects",
-    more_p="Smaller, stranger or more personal. Each one taught me something the bigger ones needed.",
+    spotlight=dict(
+        eyebrow="Spotlight · Deep-time atlas",
+        title="Once Upon a Planet",
+        aka="Chrono Atlas",
+        p="Drag one log-scale band from the Big Bang to 1,000 years ahead and watch tectonic plates, life, humans and science move together. A true-scale strip underneath reveals how thin the human story really is — paired with Tabar, a Persian human-origins wiki.",
+        cta_open="Open Chrono Atlas",
+        cta_case="Read the case study",
+        layer_labels=["Earth & map", "Life", "Humans", "Science of the age"],
+        eras=[
+            ("13.8B years ago", "Big Bang & early Earth", "Universe expands; billions of years later Earth cools into crust and oceans.", "Pre-biotic chemistry; no living organisms yet.", "Not yet on the timeline — 99.997% of history precedes us.", "Cosmology, stellar nucleosynthesis and planetary formation."),
+            ("250M years ago", "Pangaea supercontinent", "Plate model (Merdith et al. 2021) shows today's Tehran on the Cimmerian margin.", "Permian recovery gives way to early dinosaurs and conifers.", "Still 250 million years away.", "Paleogeography, plate tectonics and deep-time stratigraphy."),
+            ("300K years ago", "Dawn of Homo sapiens", "Modern continents in place; ice-age corridors open and close across Africa and Eurasia.", "Megafauna coexists with spreading hominins.", "Homo sapiens emerges in Africa; linked to the Persian Tabar origins wiki.", "Paleoanthropology, ancient DNA and archaeological dating."),
+            ("+1,000 years", "Projected futures", "Explicitly labelled as projections, never forecasts; sea-level and climate bands.", "Managed ecosystems, restoration and synthetic biology.", "Multi-generational stewardship and planetary-scale societies.", "Climate modelling, foresight scenarios and uncertainty bounds."),
+        ],
+    ),
+    lenses=[
+        ("all", "All work", "Showing all flagship products across PM strategy, B2B service design, games and knowledge systems."),
+        ("pm", "PM hiring lens", "Highlighting enterprise-ready B2B framing, Dutch compliance, Google Play release and QA discipline."),
+        ("design", "Design & data lens", "Highlighting information architecture, zoomable literary/scientific visualisations and game UX."),
+    ],
+    open_ganjoor="Open Ganjoor No", open_danesh="Open Daneshsara",
+    more_h="Product lab",
+    more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and federated matching.",
     more=[
-        ("bazaar", "Daneshsara", "Five Persian wikis that talk to each other: psychology, sociology, genetics, philosophy and linguistics, joined by 25 mapped bridges. Every source graded."),
         ("night", "Miz Khoda", "The Mafia narrator's assistant: deal roles, run the night, count the votes. Rules are data, so a new scenario needs no developer."),
         ("side", "Hamrah", "Find someone to work, learn or go out with — body doubling, language exchange and mentorship. Live MVP built with Next.js and Supabase; the next six releases are specified."),
         ("darang", "Darang", "Paste one short Persian sentence, see every unintended reading with its ambiguity type, pick what you meant, and get two clean rewrites. Runs in the browser with your own API key."),
@@ -100,11 +115,11 @@ EN = dict(
     ],
     how_h="How I work",
     how_p="The same five steps for a team of twenty or a team of one. AI writes most of my code now; the judgement is in the framing, the spec and the testing.",
-    steps=[("Frame the problem", "Who is stuck, how often, and what it costs them. One sentence I can test."),
-           ("Research", "People, evidence and what already exists. For Teamweather: Dutch absence data and validated scales."),
-           ("Write the spec", "User stories with acceptance criteria, a data model and open questions, so anyone can build from it."),
-           ("Build the first version", "With AI coding tools (Claude, Google AI Studio, Antigravity), one milestone at a time."),
-           ("Test and iterate", "Against my own checklist first, then with experts and users. Tik-Tak has a 10-scenario release checklist.")],
+    steps=[("Frame the problem", "Who is stuck, how often, and what it costs them. One sentence I can test.", "case/wellbeing-check.html", "Teamweather"),
+           ("Research", "People, evidence and what already exists. For Teamweather: Dutch absence data and validated scales.", "case/chrono-atlas.html", "Chrono Atlas"),
+           ("Write the spec", "User stories with acceptance criteria, a data model and open questions, so anyone can build from it.", "#more", "Hamrah & ParkShare"),
+           ("Build the first version", "With AI coding tools (Claude, Google AI Studio, Antigravity), one milestone at a time.", "#work", "Ganjoor No & Daneshsara"),
+           ("Test and iterate", "Against my own checklist first, then with experts and users. Tik-Tak has a 10-scenario release checklist.", "case/dour.html", "Dour QA checklist")],
     xp_h="Experience",
     skills=[("Product", ["Roadmaps and backlog ownership", "Discovery and prioritisation", "Stakeholder management", "Agile and Scrum", "Metrics and A/B testing"]),
             ("Design", ["UX research and usability testing", "Information architecture", "Data visualisation and information design", "Service and game design", "Prototyping"]),
@@ -160,31 +175,46 @@ FA = dict(
     labels=dict(role="نقش من", built="ساخته‌شده", status="وضعیت", decision="تصمیم"),
     aka="نام محصول", aka_wip="نام کاری",
     features=[
-        dict(key="tw", aka="Workplace Wellbeing Check", tags=["خدمت سازمانی"], case="case/wellbeing-check.html",
+        dict(key="tw", aka="Workplace Wellbeing Check", tags=["خدمت سازمانی"], case="case/wellbeing-check.html", lens="pm",
              p="پیش‌بینی هوای درونی تیم. کارکنان ناشناس پاسخ می‌دهند؛ منابع انسانی گزارشی به تفکیک ردهٔ شغلی و برنامهٔ کارگاه می‌گیرد.",
              facts=[("role", "بنیان‌گذار: تعریف مسئله، طراحی خدمت، روش امتیازدهی"),
                     ("built", "پرسش‌نامه به ۹ زبان، گزارش به تفکیک رده، برنامهٔ کارگاه، ماشین‌حساب هزینهٔ غیبت"),
                     ("status", "به روان‌شناس‌ها و مدیران منابع انسانی نشان داده شده؛ دنبال اولین سازمان‌ها برای اجرای آزمایشی")]),
-        dict(key="tik", aka="دور و دور: زبان", tags=["بازی", "یادگیری"], case="case/dour.html", phones=True,
+        dict(key="tik", aka="دور و دور: زبان", tags=["بازی", "یادگیری"], case="case/dour.html", phones=True, lens="pm design",
              p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون اینترنت و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
              facts=[("role", "طراحی بازی و محصول، مستندات، تست، انتشار"),
-                    ("built", "وب‌اپ نصب‌شدنی و آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و سه حالت بازی"),
-                    ("status", "منتشر شده؛ قدم بعدی بازی‌آزمایی با گروه‌های واقعی")]),
-        dict(key="planet", aka="Chrono Atlas", tags=["آموزش", "داده"],
-             p="یک نوار را از مهبانگ تا هزار سال بعد بکشید و ببینید قاره‌ها، زندگی و جامعه‌ها چطور عوض می‌شوند. نوار مقیاس واقعی زیرش نشان می‌دهد داستان انسان چقدر باریک است.",
-             facts=[("role", "چشم‌انداز محصول، نقشهٔ راه انتشار، اصول داده، طراحی اطلاعات"),
-                    ("built", "نوار زمان لگاریتمی؛ نقشه‌ها از مدل منتشرشدهٔ حرکت ورقه‌ها (Merdith و همکاران ۲۰۲۱) با جای تهرانِ امروز؛ فهرست پایگاه‌های داده‌ای علمی"),
-                    ("decision", "هر ادعا منبع دارد؛ جای خالیِ داده، خالی نشان داده می‌شود، نه سرزمین خالی")]),
-        dict(key="verse", aka="گنجور نو", tags=["مصورسازی داده", "فرهنگ"],
-             p="شعر فارسی را آهسته بخوانید و یک‌جا ببینید: ۲۴۶ شاعر روی یک خط زمانِ بزرگ‌شدنی، زادگاه‌هایی که با گذر سده‌ها روشن می‌شوند، اینکه چه کسی از چه کسی بیت گرفت، و خاندان‌های شاهنامه به شکل درختی واقعی.",
-             facts=[("role", "طراحی محصول و اطلاعات: چه چیزی، در چه بزرگ‌نمایی، برای چه کسی"),
-                    ("built", "خوانش‌خانه‌ای روی رابط باز گنجور؛ پنج نمای گردش‌پذیر از کل گنجینه"),
-                    ("decision", "اول کل تصویر، بعد گردش؛ نام‌ها روی هم نمی‌افتند و نام‌های مهم هرگز بی‌نام نمی‌مانند")]),
+                    ("built", "زنده در گوگل پلی و وب‌اپ آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
+                    ("status", "منتشرشده در وب و گوگل پلی؛ بازی‌آزمایی با گروه‌های واقعی در جریان است")]),
+        dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
+             p="دو سامانهٔ به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند؛ «دانش‌سرا» پنج ویکی علمی (روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه، زبان‌شناسی) را با ۲۵ پلِ میان‌رشته‌ای و منبع درجه‌بندی‌شده به هم وصل می‌کند.",
+             facts=[("role", "معماری اطلاعات و محصول، اسکیمای مشترک داده، اعتبارسنجی خودکار"),
+                    ("built", "۵ نمای گردش‌پذیر روی رابط باز گنجور + ۵ ویکی پیوسته با کنترل کیفیت validate.py"),
+                    ("decision", "اول کل نقشه و بعد جزئیات؛ هر منبع درجه‌بندی می‌شود و پیوندهای میان‌رشته‌ای قابل راستی‌آزمایی‌اند")]),
     ],
-    more_h="پروژه‌های دیگر",
-    more_p="کوچک‌تر، عجیب‌تر یا شخصی‌تر. هر کدام چیزی یادم داد که پروژه‌های بزرگ‌تر لازمش داشتند.",
+    spotlight=dict(
+        eyebrow="بخش ویژه · اطلس زمان عمیق",
+        title="روزی روزگاری، زمین",
+        aka="Chrono Atlas",
+        p="یک نوار لگاریتمی را از مهبانگ تا ۱۰۰۰ سال بعد بکشید و هم‌زمان جابه‌جایی ورقه‌های تکتونیک، زیست، انسان و علم هر دوره را ببینید. نوار مقیاس واقعی زیر آن نشان می‌دهد داستان انسان چقدر باریک است — همراه با ویکی فارسی «تبار» دربارهٔ خاستگاه انسان.",
+        cta_open="باز کردن اطلس زمان",
+        cta_case="خواندن کیس‌استادی",
+        layer_labels=["زمین و نقشه", "زیست", "انسان", "علم آن عصر"],
+        eras=[
+            ("۱۳٫۸ میلیارد سال پیش", "مهبانگ تا زمین آغازین", "جهان منبسط می‌شود؛ میلیاردها سال بعد زمین با پوسته و اقیانوس سرد می‌شود.", "شیمی پیشازیستی؛ هنوز موجود زنده‌ای شکل نگرفته است.", "هنوز روی خط زمان نیستیم — ۹۹٫۹۹۷٪ تاریخ پیش از ماست.", "کیهان‌شناسی، سنتز هسته‌ای ستاره‌ای و شکل‌گیری سیاره‌ها."),
+            ("۲۵۰ میلیون سال پیش", "ابرقارهٔ پانگه‌آ", "مدل ورقه‌های تکتونیک (Merdith و همکاران ۲۰۲۱) جای تهرانِ امروز را در حاشیهٔ سیمری نشان می‌دهد.", "بازگشت زیست پس از پرمین و آغاز عصر دایناسورها و مخروطیان.", "هنوز ۲۵۰ میلیون سال تا ظهور انسان فاصله است.", "جغرافیای دیرینه، زمین‌ساخت ورقه‌ای و چینه‌شناسی."),
+            ("۳۰۰ هزار سال پیش", "طلوع انسان خردمند", "قاره‌های امروزی شکل گرفته‌اند؛ گذرگاه‌های عصر یخبندان در آفریقا و اوراسیا باز و بسته می‌شوند.", "جانوران غول‌پیکر هم‌زمان با گسترش انسان‌تباران.", "ظهور هوموساپینس در آفریقا؛ متصل به ویکی فارسی «تبار».", "دیرین‌انسان‌شناسی، DNA باستانی و تاریخ‌گذاری باستان‌شناختی."),
+            ("۱۰۰۰ سال آینده", "سناریوهای پیش‌بینی‌شده", "به‌صراحت با برچسب «برآورد» (نه پیش‌گویی قطعی)؛ نوارهای اقلیم و سطح دریا.", "بوم‌سازگان‌های مدیریت‌شده، بازسازی طبیعت و زیست‌شناسی مصنوعی.", "مسئولیت بین‌نسلی و جامعه‌های در مقیاس سیاره‌ای.", "مدل‌سازی اقلیم، آینده‌پژوهی و کران‌های عدم‌قطعیت."),
+        ],
+    ),
+    lenses=[
+        ("all", "همهٔ کارها", "نمایش همهٔ پرچمدارها در مدیریت محصول، طراحی خدمت B2B، بازی و معماری دانش."),
+        ("pm", "لنز مدیریت محصول (PM)", "برجسته‌کردن تعریف مسئلهٔ B2B، انطباق با قوانین هلند، انتشار گوگل پلی و انضباط QA."),
+        ("design", "لنز طراحی و داده (UX)", "برجسته‌کردن معماری اطلاعات، مصورسازی ادبی/علمی و طراحی تجربهٔ بازی."),
+    ],
+    open_ganjoor="باز کردن گنجور نو", open_danesh="باز کردن دانش‌سرا",
+    more_h="آزمایشگاه محصول",
+    more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و شبکهٔ فدرال.",
     more=[
-        ("bazaar", "دانش‌سرا", "پنج ویکی فارسی که با هم حرف می‌زنند: روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه و زبان‌شناسی، با ۲۵ پلِ مشخص میانشان. هر منبع درجه‌بندی شده."),
         ("night", "میز خدا", "دستیار گردانندهٔ مافیا: پخش نقش، اجرای شب، شمارش رأی. قانون‌ها داده‌اند، پس سناریوی تازه برنامه‌نویس لازم ندارد."),
         ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، زبان تمرین کنید یا منتور بگیرید. نسخهٔ اول زنده با Next.js و Supabase ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
         ("darang", "درنگ", "یک جملهٔ کوتاه فارسی بنویسید تا خوانش‌های پنهان و نوع ابهام آن را نشان دهد؛ منظورتان را انتخاب کنید و دو بازنویسی روشن بگیرید. مستقیم در مرورگر و با کلید خودتان."),
@@ -192,11 +222,11 @@ FA = dict(
     ],
     how_h="روش کار من",
     how_p="همین پنج قدم، چه تیم بیست نفر باشد چه یک نفر. این روزها بیشتر کد را هوش مصنوعی می‌نویسد؛ قضاوت در تعریف مسئله، مستندات و تست است.",
-    steps=[("تعریف مسئله", "چه کسی گیر کرده، چند وقت یک بار، و چه هزینه‌ای برایش دارد. یک جمله که بشود آزمودش."),
-           ("پژوهش", "آدم‌ها، شواهد، و آنچه از قبل هست. برای هوای تیم: آمار غیبت در هلند و پرسش‌نامه‌های معتبر."),
-           ("نوشتن مستندات", "داستان‌های کاربری با معیار پذیرش، مدل داده و پرسش‌های باز، تا هر کسی بتواند از رویش بسازد."),
-           ("ساختن نسخهٔ اول", "با ابزارهای کدنویسی هوش مصنوعی (Claude، Google AI Studio، Antigravity)، یک مرحله در هر بار."),
-           ("تست و بهبود", "اول با چک‌لیست خودم، بعد با متخصص‌ها و کاربرها. تیک‌تاک یک چک‌لیست ۱۰ سناریویی برای هر انتشار دارد.")],
+    steps=[("تعریف مسئله", "چه کسی گیر کرده، چند وقت یک بار، و چه هزینه‌ای برایش دارد. یک جمله که بشود آزمودش.", "case/wellbeing-check.html", "هوای تیم"),
+           ("پژوهش", "آدم‌ها، شواهد، و آنچه از قبل هست. برای هوای تیم: آمار غیبت در هلند و پرسش‌نامه‌های معتبر.", "case/chrono-atlas.html", "اطلس زمان"),
+           ("نوشتن مستندات", "داستان‌های کاربری با معیار پذیرش، مدل داده و پرسش‌های باز، تا هر کسی بتواند از رویش بسازد.", "#more", "همراه و ParkShare"),
+           ("ساختن نسخهٔ اول", "با ابزارهای کدنویسی هوش مصنوعی (Claude، Google AI Studio، Antigravity)، یک مرحله در هر بار.", "#work", "گنجور نو و دانش‌سرا"),
+           ("تست و بهبود", "اول با چک‌لیست خودم، بعد با متخصص‌ها و کاربرها. تیک‌تاک یک چک‌لیست ۱۰ سناریویی برای هر انتشار دارد.", "case/dour.html", "چک‌لیست تست دور")],
     xp_h="سابقه",
     skills=[("مهارت‌های محصول", ["مالکیت نقشهٔ راه و بک‌لاگ", "کشف و اولویت‌بندی", "مدیریت ذی‌نفعان", "اجایل و اسکرام", "معیارها و تست A/B"]),
             ("مهارت‌های طراحی", ["پژوهش کاربر و تست کاربردپذیری", "معماری اطلاعات", "مصورسازی داده و طراحی اطلاعات", "طراحی خدمت و بازی", "نمونه‌سازی"]),
@@ -486,7 +516,51 @@ def home_page(t):
 </div>
 </header>''')
     out.append(f'<section class="proof" aria-label="Highlights"><div class="wrap"><ul>\n{proof}\n</ul></div></section>\n<main>')
-    # selected work
+    # dedicated Chrono Atlas spotlight band with interactive 4-era mini-timeline
+    sp = t["spotlight"]
+    era_btns = []
+    for idx, (when, label, earth, life, humans, sci) in enumerate(sp["eras"]):
+        pressed = "true" if idx == 0 else "false"
+        era_btns.append(
+            f'<button type="button" class="era-btn" aria-pressed="{pressed}" '
+            f'data-earth="{earth}" data-life="{life}" data-humans="{humans}" data-science="{sci}">'
+            f'<b>{label}</b><span>{when}</span></button>'
+        )
+    e0 = sp["eras"][0]
+    era_layers = "".join(
+        f'<div class="era-layer"><span>{lbl}</span><p>{val}</p></div>'
+        for lbl, val in zip(sp["layer_labels"], e0[2:6])
+    )
+    out.append(f'''<section class="sec spotlight-sec" id="chrono" aria-labelledby="chrono-h">
+<div class="wrap">
+<div class="spotlight-card">
+<div class="spotlight-grid">
+<div>
+<p class="eyebrow">{sp["eyebrow"]}</p>
+<div class="meta"><span class="pill live">{t["live"]}</span><span class="pill case">{t["case"]}</span></div>
+<div class="title-row">{icon("planet", "ic lg")}<h2 id="chrono-h">{sp["title"]}</h2></div>
+<p class="aka">{t["aka"]}: <span class="ltr">{sp["aka"]}</span></p>{pulse_line(t, "planet")}
+<p class="lede">{sp["p"]}</p>
+<div class="links">
+<a class="btn gold" href="{URL["planet"]}">{sp["cta_open"]}</a>
+<a class="btn ghost" href="case/chrono-atlas.html">{sp["cta_case"]}</a>
+<a class="btn ghost sm" href="{CODE["planet"]}" target="_blank" rel="noopener">{t["code"]}</a>
+</div>
+</div>
+<div class="spotlight-shot"><img src="{img}atlas.webp" alt="{sp["title"]}" loading="lazy" width="1200" height="750"></div>
+</div>
+<div class="era-panel" role="region" aria-label="{sp["title"]}">
+<div class="era-tabs" role="group" aria-label="Eras">
+{chr(10).join(era_btns)}
+</div>
+<div class="era-layers">
+{era_layers}
+</div>
+</div>
+</div>
+</div>
+</section>''')
+    # selected work (Flagship Trio + Visitor Lens switcher)
     rows = []
     lab = t["labels"]
     for f in t["features"]:
@@ -495,6 +569,10 @@ def home_page(t):
             shot = f'<div class="shot phones"><img src="{img}dour.webp" alt="{names["tik"]}" loading="lazy" width="390" height="780"><img src="{img}lang.webp" alt="{names["poly"]}" loading="lazy" width="390" height="780"></div>'
             title = f'{names["tik"]} & {names["poly"]}' if L == "en" else f'{names["tik"]} و {names["poly"]}'
             icons = icon("tik", "ic lg") + icon("poly", "ic lg")
+        elif f.get("dual_knowledge"):
+            shot = f'<div class="shot"><img src="{img}verse.webp" alt="{names["verse"]}" loading="lazy" width="1200" height="750"></div>'
+            title = f'{names["verse"]} & {names["bazaar"]}' if L == "en" else f'{names["verse"]} و {names["bazaar"]}'
+            icons = icon("verse", "ic lg") + icon("bazaar", "ic lg")
         else:
             src = {"tw": "wb-report", "verse": "verse"}.get(k, "atlas")
             shot = f'<div class="shot"><img src="{img}{src}.webp" alt="{names[k]}" loading="lazy" width="1200" height="750"></div>'
@@ -512,10 +590,15 @@ def home_page(t):
             else:
                 u = rel + URL[k] if not URL[k].startswith("http") else URL[k]
                 links = f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a><a class="textlink" href="{u}">{t["open_product"]}</a>'
+        elif f.get("dual_knowledge"):
+            links = (f'<a class="btn sm solid" href="{URL["verse"]}">{t["open_ganjoor"]}</a>'
+                     f'<a class="btn sm" href="{rel + URL["bazaar"]}">{t["open_danesh"]}</a>'
+                     f'<a class="textlink" href="{CODE["verse"]}" target="_blank" rel="noopener">{t["code"]}</a>')
         else:
             links = f'<a class="btn sm" href="{URL[k]}">{t["open"]}</a><a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>'
         beta = t["beta_html"] if f.get("phones") else ""
-        rows.append(f'''<article class="feature">
+        lens_attr = f' data-lens="{f.get("lens", "all")}"'
+        rows.append(f'''<article class="feature"{lens_attr}>
 {shot}
 <div>
 <div class="meta">{pills}</div>
@@ -527,9 +610,17 @@ def home_page(t):
 <div class="links">{links}</div>
 </div>
 </article>''')
+    lens_btns = "".join(
+        f'<button type="button" class="lbtn" data-lens="{lid}" data-note="{lnote}" aria-pressed="{"true" if i == 0 else "false"}">{llabel}</button>'
+        for i, (lid, llabel, lnote) in enumerate(t["lenses"])
+    )
     out.append(f'''<section class="sec" id="work" aria-labelledby="work-h">
 <div class="wrap">
 <div class="sec-head"><h2 id="work-h">{t["work_h"]}</h2><p>{t["work_p"]}</p></div>
+<div class="lens-wrap">
+<div class="lens-tabs" role="group" aria-label="Visitor lens">{lens_btns}</div>
+<p class="lens-note">{t["lenses"][0][2]}</p>
+</div>
 <div class="features">
 {chr(10).join(rows)}
 </div>
@@ -562,7 +653,7 @@ def home_page(t):
 </ul>
 </div>
 </section>''')
-    steps = "".join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t["steps"])
+    steps = "".join(f'<li><h3>{a}</h3><p>{b}</p><div class="step-proof"><a href="{href}">{plab} ↗</a></div></li>' for a, b, href, plab in t["steps"])
     out.append(f'''<section class="sec loom-sec" id="loom" aria-labelledby="loom-h">
 <div class="wrap">
 <div class="loom-card">
@@ -719,7 +810,7 @@ CASES = {
 <div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p>'''),
             ],
-            next=("wellbeing-check.html", "A weather report for a team's inner climate"),
+            next=("chrono-atlas.html", "From the Big Bang to 1,000 years ahead"),
         ),
         fa=dict(
             title="تیک‌تاک — کیس‌استادی — مریم جابری",
@@ -750,6 +841,57 @@ CASES = {
 <div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
 <h3>اگر دوباره می‌ساختم</h3><p>نُه زبان را پیش از تست با حتی یک گروه اضافه کردم و حالا کیفیت ناهمسان فهرست کلمه‌ها یک ریسک است. دفعهٔ بعد اول حلقه را با یک یا دو زبان ثابت می‌کنم، بعد گسترش می‌دهم.</p>'''),
             ],
+            next=("chrono-atlas.html", "از مهبانگ تا هزار سال بعد روی یک نوار"),
+        ),
+    ),
+    "chrono-atlas": dict(
+        icon="planet",
+        en=dict(
+            title="Once Upon a Planet — case study — Maryam Jaberi",
+            desc="Case study: how I designed Chrono Atlas (Earth Through Time), a deep-time educational map from the Big Bang to 1,000 years ahead with tectonic plates, sourced layers and Tabar.",
+            h1="From the Big Bang to 1,000 years ahead",
+            lede="How I designed Chrono Atlas (Earth Through Time): one log-scale timeline linking tectonic plates, life, human origins and science — plus a true-scale strip that shows how thin human history really is.",
+            aka="Live as Chrono Atlas (Earth Through Time)",
+            overview=[("My role", "Product vision, release roadmap, data principles, information design"), ("Data", "Merdith et al. 2021 plate model, scholarly databases, Tabar wiki"),
+                      ("Layers", "Earth & map, Life, Humans, Science of the age"), ("Status", "Live interactive teaching atlas")],
+            cover=("atlas", "Chrono Atlas interactive deep-time map and logarithmic timeline"),
+            primary=("Open Chrono Atlas", "https://maryamjaberi.github.io/earth-through-time/"), secondary=("View source on GitHub", "https://github.com/MaryamJaberi/earth-through-time-new"),
+            chapters=[
+                ("The problem", '''<p>Human intuition breaks completely at geological scales. Textbooks split the universe, plate tectonics, biological evolution and human history into separate chapters with incompatible timelines — so learners never feel how 13.8 billion years actually stack up.</p>
+<p class="quote">How might one interactive band let someone drag from the Big Bang to 1,000 years ahead and feel both the continuity and the true scale of time?</p>'''),
+                ("Information architecture", '''<p>To prevent cognitive overload across 14 billion years, every era is structured into four synchronised layers that move together as you scrub:</p>
+<ul><li><b>Earth &amp; map:</b> continental positions generated from the published plate model (Merdith et al. 2021), with today's Tehran marked so Persian learners can anchor deep time to a place they know.</li><li><b>Life:</b> major evolutionary transitions from pre-biotic chemistry to modern ecosystems.</li><li><b>Humans:</b> hominin emergence and societies, connected directly to <b>Tabar</b>, a Persian human-origins wiki built from academic podcasts, books and papers.</li><li><b>Science of the age:</b> how we know what we claim for each era.</li></ul>'''),
+                ("Decisions", '''<div class="decision"><div><b>Log-scale band + true-scale strip</b>The interactive slider uses a logarithmic scale so recent centuries are browsable; a linear strip underneath shows that Homo sapiens occupies a hairline at the far edge.</div><div class="no"><b>Instead of</b>One distorted timeline that quietly exaggerates the human era.</div></div>
+<div class="decision"><div><b>Show missing data as missing</b>When paleogeographic or historical records are uncertain or absent, the interface marks them explicitly.</div><div class="no"><b>Instead of</b>Rendering blank land that looks like "nothing happened there".</div></div>
+<div class="decision"><div><b>Projections, never forecasts</b>Future eras (+10, +100, +1,000 years) are clearly labelled as scientific projections with uncertainty bounds.</div><div class="no"><b>Instead of</b>Presenting speculative futures with the same visual certainty as measured fossils.</div></div>
+<div class="decision"><div><b>Every claim carries its source</b>A built-in catalogue of scholarly databases and Persian/English references backs the narrative.</div><div class="no"><b>Instead of</b>Unsourced AI-generated trivia that teachers cannot trust.</div></div>'''),
+                ("Result and next", '''<p>Chrono Atlas is live at <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">earth-through-time</a> with keyboard/play controls, four synchronised layers per era, paleogeographic maps and the Persian Tabar human-origins wiki.</p>
+<h3>What I'd do next</h3><ul><li>Classroom and self-learner usability tests to see where learners pause or get lost on the log-scale transition.</li><li>Side-by-side comparison mode to compare two eras directly on one screen.</li></ul>'''),
+            ],
+            next=("wellbeing-check.html", "A weather report for a team's inner climate"),
+        ),
+        fa=dict(
+            title="روزی روزگاری، زمین — کیس‌استادی — مریم جابری",
+            desc="کیس‌استادی: طراحی اطلس زمان (Chrono Atlas)، نقشهٔ آموزشی تعاملی از مهبانگ تا ۱۰۰۰ سال بعد با مدل ورقه‌های تکتونیک، لایه‌های منبع‌محور و ویکی تبار.",
+            h1="از مهبانگ تا هزار سال بعد روی یک نوار",
+            lede="چطور اطلس زمان (Chrono Atlas) را طراحی کردم: یک خط زمان لگاریتمی که ورقه‌های تکتونیک، زیست، خاستگاه انسان و علم هر عصر را به هم وصل می‌کند — با نوار مقیاس واقعی که نشان می‌دهد داستان انسان چقدر باریک است.",
+            aka="نام محصول: Chrono Atlas (Earth Through Time)",
+            overview=[("نقش من", "چشم‌انداز محصول، نقشهٔ راه، اصول داده، طراحی اطلاعات"), ("داده‌ها", "مدل ورقه‌های Merdith 2021، پایگاه‌های علمی، ویکی تبار"),
+                      ("لایه‌ها", "زمین و نقشه، زیست، انسان، علم آن عصر"), ("وضعیت", "منتشرشده و زنده به شکل اطلس آموزشی")],
+            cover=("atlas", "اطلس زمان تعاملی با نقشهٔ زمین و خط زمان لگاریتمی"),
+            primary=("باز کردن اطلس زمان", "https://maryamjaberi.github.io/earth-through-time/"), secondary=("دیدن کد در گیت‌هاب", "https://github.com/MaryamJaberi/earth-through-time-new"),
+            chapters=[
+                ("مسئله", '''<p>شهود انسان در مقیاس‌های زمین‌شناسی کاملاً می‌شکند. کتاب‌های درسی کیهان‌شناسی، تکتونیک، فرگشت و تاریخ انسان را در فصل‌های جدا با مقیاس‌های ناسازگار می‌آورند؛ در نتیجه خواننده هیچ‌وقت حس نمی‌کند ۱۴ میلیارد سال واقعاً چطور روی هم چیده شده است.</p>
+<p class="quote">چطور می‌شود با یک نوار تعاملی از مهبانگ تا ۱۰۰۰ سال آینده حرکت کرد و هم پیوستگی و هم مقیاس واقعی زمان را یک‌جا حس کرد؟</p>'''),
+                ("معماری اطلاعات", '''<p>برای جلوگیری از شلوغی ذهنی در طول ۱۴ میلیارد سال، هر دوره در چهار لایهٔ هم‌زمان چیده شده که با حرکت نوار با هم عوض می‌شوند:</p>
+<ul><li><b>زمین و نقشه:</b> جای قاره‌ها از مدل علمی منتشرشده (Merdith و همکاران ۲۰۲۱) تولید شده و جای تهرانِ امروز روی آن مشخص است تا مخاطب فارسی‌زبان زمان عمیق را به مکانی آشنا گره بزند.</li><li><b>زیست:</b> گذارهای بزرگ فرگشتی از شیمی پیشازیستی تا زیست‌بوم‌های امروزی.</li><li><b>انسان:</b> پیدایش انسان‌تباران و جامعه‌ها، متصل به <b>ویکی فارسی تبار</b> (ساخته‌شده از منابع دانشگاهی، کتاب‌ها و گفت‌وگوهای علمی).</li><li><b>علم آن عصر:</b> اینکه اصلاً از کجا می‌دانیم در آن دوره چه گذشته است.</li></ul>'''),
+                ("تصمیم‌ها", '''<div class="decision"><div><b>نوار لگاریتمی + نوار مقیاس واقعی</b>نوار اصلی لگاریتمی است تا سده‌های اخیر قابل گشت‌وگذار باشند؛ نوار خطی زیر آن نشان می‌دهد کل تاریخ انسان فقط یک خط باریک در لبهٔ انتهایی است.</div><div class="no"><b>به‌جای</b>یک خط زمان تحریف‌شده که بی‌صدا دوران انسان را بزرگ‌نمایی می‌کند.</div></div>
+<div class="decision"><div><b>نمایش جای خالی داده به شکل شفاف</b>هرجا شواهد دیرینه‌جغرافیایی یا تاریخی ناقص است، نبود داده صریح نشان داده می‌شود.</div><div class="no"><b>به‌جای</b>کشیدن سرزمین خالی که انگار «هیچ اتفاقی آنجا نیفتاده».</div></div>
+<div class="decision"><div><b>برآورد، نه پیش‌گویی</b>دوره‌های آینده (+۱۰، +۱۰۰ و +۱۰۰۰ سال) با برچسب روشن «برآورد علمی» و کران عدم‌قطعیت نمایش داده می‌شوند.</div><div class="no"><b>به‌جای</b>نمایش آینده با همان قطعیت بصریِ فسیل‌های ثبت‌شده.</div></div>
+<div class="decision"><div><b>هر ادعا منبع دارد</b>فهرست پایگاه‌های علمی و منابع فارسی و انگلیسی پشت تک‌تک لایه‌ها قرار دارد.</div><div class="no"><b>به‌جای</b>متن‌های بی‌منبع که معلم یا پژوهشگر نمی‌تواند به آن‌ها تکیه کند.</div></div>'''),
+                ("نتیجه و قدم بعد", '''<p>اطلس زمان در <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">earth-through-time</a> با کنترل صفحه‌کلید و پخش خودکار، چهار لایهٔ هم‌زمان، نقشه‌های دیرینه‌جغرافیایی و ویکی فارسی «تبار» زنده است.</p>
+<h3>قدم بعدی</h3><ul><li>تست کاربردپذیری با دانش‌آموزان و علاقه‌مندان برای دیدن نقاط مکث در گذار لگاریتمی.</li><li>حالت مقایسهٔ دوتایی برای دیدن دو دوره کنار هم در یک صفحه.</li></ul>'''),
+            ],
             next=("wellbeing-check.html", "پیش‌بینی هوای درونی یک تیم"),
         ),
     ),
@@ -767,7 +909,7 @@ def case_page(slug, L):
     next_label = "Next case study" if L == "en" else "کیس‌استادی بعدی"
     read = "Read it" if L == "en" else "بخوانید"
     skip = "Skip to the case study" if L == "en" else "رفتن به کیس‌استادی"
-    out = [head(t, d["title"], d["desc"], rel, f"case/{slug}.html", f"assets/img/{L}/" + ("wb-report.webp" if slug == "wellbeing-check" else "dour.webp")), "</head>\n<body>", SPRITE,
+    out = [head(t, d["title"], d["desc"], rel, f"case/{slug}.html", f"assets/img/{L}/" + ({"wellbeing-check": "wb-report.webp", "dour": "dour.webp", "chrono-atlas": "atlas.webp"}.get(slug, "atlas.webp"))), "</head>\n<body>", SPRITE,
            f'<a class="skip" href="#main">{skip}</a>', nav(t, rel, "../", switch, full=False)]
     ov = "".join(f'<div><span>{a}</span>{b}</div>' for a, b in d["overview"])
     if d.get("phones"):
@@ -823,9 +965,13 @@ def projects():
     fa_p = {f["key"]: (f["aka"], f["p"]) for f in FA["features"]}
     en_p.update({k: (aka, p) for k, aka, p in EN["more"]})
     fa_p.update({k: (aka, p) for k, aka, p in FA["more"]})
-    # Dour and Dour: Language share one feature card; give the second its own record.
+    # Standalone records for Chrono Atlas (spotlight), Dour/Dour: Language, and Ganjoor No/Daneshsara
+    en_p["planet"], fa_p["planet"] = (EN["spotlight"]["aka"], EN["spotlight"]["p"]), (FA["spotlight"]["aka"], FA["spotlight"]["p"])
     en_p["poly"], fa_p["poly"] = ("Dour: Language", en_p["tik"][1]), ("دور: زبان", fa_p["tik"][1])
     en_p["tik"], fa_p["tik"] = ("Dour", en_p["tik"][1]), ("دور", fa_p["tik"][1])
+    en_p["verse"], fa_p["verse"] = ("Ganjoor No", en_p["verse"][1]), ("گنجور نو", fa_p["verse"][1])
+    en_p["bazaar"] = ("Daneshsara", "Five Persian wikis that talk to each other: psychology, sociology, genetics, philosophy and linguistics, joined by 25 mapped bridges. Every source graded.")
+    fa_p["bazaar"] = ("دانش‌سرا", "پنج ویکی فارسی که با هم حرف می‌زنند: روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه و زبان‌شناسی، با ۲۵ پلِ مشخص میانشان. هر منبع درجه‌بندی شده.")
     out = []
     for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "darang", "park"]:
         u = URL.get(k)

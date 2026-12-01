@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://maryamjaberi.github.io/"
-ROOT_PAGES = ["", "fa/", "case/dour.html", "case/wellbeing-check.html", "fa/case/dour.html", "fa/case/wellbeing-check.html", "cv.html"]
+ROOT_PAGES = ["", "fa/", "case/dour.html", "case/wellbeing-check.html", "case/chrono-atlas.html", "fa/case/dour.html", "fa/case/wellbeing-check.html", "fa/case/chrono-atlas.html", "cv.html"]
 UA = "Mozilla/5.0 (portfolio link check; +https://maryamjaberi.github.io/)"
 BLOCKED = {401, 403, 429, 999}          # the host answered, but not to a robot
 CLOSED_TEST = {                         # closed-test URLs return 404 until the visitor joins the tester group

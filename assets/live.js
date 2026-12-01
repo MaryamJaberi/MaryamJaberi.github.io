@@ -57,6 +57,37 @@
     if (cap) cap.hidden = false;
   }
 
+  // Interactive 4-era mini-timeline inside Chrono Atlas spotlight
+  const eraPanel = document.querySelector(".era-panel");
+  if (eraPanel) {
+    const ebtns = [...eraPanel.querySelectorAll(".era-btn")];
+    const slots = [...eraPanel.querySelectorAll(".era-layer p")];
+    ebtns.forEach(btn => btn.addEventListener("click", () => {
+      ebtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      const vals = [btn.dataset.earth, btn.dataset.life, btn.dataset.humans, btn.dataset.science];
+      slots.forEach((p, idx) => { if (vals[idx] !== undefined) p.textContent = vals[idx]; });
+    }));
+  }
+
+  // Interactive Visitor Lens switcher (All / PM / Design & Data)
+  const lensWrap = document.querySelector(".lens-wrap");
+  if (lensWrap) {
+    const lbtns = [...lensWrap.querySelectorAll(".lbtn")];
+    const note = lensWrap.querySelector(".lens-note");
+    const cards = [...document.querySelectorAll(".features .feature[data-lens]")];
+    lbtns.forEach(btn => btn.addEventListener("click", () => {
+      const l = btn.dataset.lens;
+      lbtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      if (note && btn.dataset.note) note.textContent = btn.dataset.note;
+      cards.forEach(c => {
+        if (l === "all") { c.classList.remove("lens-hit", "lens-dim"); return; }
+        const hit = (c.dataset.lens || "").split(" ").includes(l);
+        c.classList.toggle("lens-hit", hit);
+        c.classList.toggle("lens-dim", !hit);
+      });
+    }));
+  }
+
   // Interactive filter bar for More Projects
   const fbar = document.querySelector(".filter-bar");
   if (fbar) {
