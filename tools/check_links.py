@@ -22,6 +22,9 @@ SITE = "https://maryamjaberi.github.io/"
 ROOT_PAGES = ["", "fa/", "case/dour.html", "case/wellbeing-check.html", "fa/case/dour.html", "fa/case/wellbeing-check.html", "cv.html"]
 UA = "Mozilla/5.0 (portfolio link check; +https://maryamjaberi.github.io/)"
 BLOCKED = {401, 403, 429, 999}          # the host answered, but not to a robot
+CLOSED_TEST = {                         # closed-test URLs return 404 until the visitor joins the tester group
+    "https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour",
+}
 SKIP = ("mailto:", "tel:", "data:", "javascript:", "#")
 ATTR = re.compile(r'(?<![\w-])(?:href|src)="([^"]+)"')   # not data-src="…"
 
@@ -73,8 +76,8 @@ def main():
             where.setdefault(url, []).append(rel or "/")
     with ThreadPoolExecutor(10) as ex:
         results = dict(zip(where, ex.map(lambda u: fetch(u)[0], where)))
-    broken = sorted((s, u) for u, s in results.items() if s != 200 and s not in BLOCKED)
-    blocked = sorted((s, u) for u, s in results.items() if s in BLOCKED)
+    broken = sorted((s, u) for u, s in results.items() if s != 200 and s not in BLOCKED and u not in CLOSED_TEST)
+    blocked = sorted((s, u) for u, s in results.items() if s in BLOCKED or (s != 200 and u in CLOSED_TEST))
     print(f"Checked {len(pages)} pages and {len(results)} links.\n")
     if dead_pages or broken:
         print("## Broken\n")

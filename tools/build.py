@@ -13,6 +13,10 @@ LI = "https://www.linkedin.com/in/maryam-jaberi-05b988140/"
 GH = "https://github.com/MaryamJaberi"
 MAIL = "m.jaberi1212@gmail.com"
 SITE = "https://maryamjaberi.github.io/"
+PLAY_DOUR = "https://play.google.com/store/apps/details?id=com.solonovate.dour"
+BETA_GROUP = "https://groups.google.com/g/language-learning-party-game-dour"
+BETA_ANDROID = "https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour"
+BETA_WEB = "https://play.google.com/apps/testing/io.github.maryamjaberi.dour"
 
 # Product links (same for both languages; the apps pick their own language).
 URL = {
@@ -59,7 +63,8 @@ EN = dict(
     work_h="Selected work",
     work_p="Early-stage, and honest about it: tested by me and shown to experts, not yet used at scale. The case studies include what I would change.",
     case="Case study", read_case="Read the case study", open_product="Open the product",
-    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
+    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", play_store="Google Play", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
+    beta_html=f'<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>',
     labels=dict(role="Role", built="Built", status="Status", decision="Decision"),
     aka="Live as", aka_wip="Working name",
     features=[
@@ -150,7 +155,8 @@ FA = dict(
     work_h="نمونه‌کارهای برگزیده",
     work_p="هنوز در مرحلهٔ اول‌اند و این را پنهان نمی‌کنم: خودم تستشان کرده‌ام و به متخصص‌ها نشانشان داده‌ام، ولی هنوز کاربر واقعی در مقیاس ندارند. در کیس‌استادی‌ها نوشته‌ام چه چیزی را عوض می‌کردم.",
     case="کیس‌استادی", read_case="خواندن کیس‌استادی", open_product="باز کردن محصول",
-    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
+    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", play_store="گوگل پلی", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
+    beta_html=f'<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>',
     labels=dict(role="نقش من", built="ساخته‌شده", status="وضعیت", decision="تصمیم"),
     aka="نام محصول", aka_wip="نام کاری",
     features=[
@@ -500,6 +506,7 @@ def home_page(t):
         if f.get("case"):
             if f.get("phones"):
                 links = (f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a>'
+                         f'<a class="btn sm" href="{PLAY_DOUR}" target="_blank" rel="noopener">{t["play_store"]}</a>'
                          f'<a class="textlink" href="{URL["tik"]}">{t["play_tik"]}</a>'
                          f'<a class="textlink" href="{URL["poly"]}">{t["play_poly"]}</a>')
             else:
@@ -507,6 +514,7 @@ def home_page(t):
                 links = f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a><a class="textlink" href="{u}">{t["open_product"]}</a>'
         else:
             links = f'<a class="btn sm" href="{URL[k]}">{t["open"]}</a><a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>'
+        beta = t["beta_html"] if f.get("phones") else ""
         rows.append(f'''<article class="feature">
 {shot}
 <div>
@@ -515,6 +523,7 @@ def home_page(t):
 <p class="aka">{t["aka"]}: <span class="ltr">{f["aka"]}</span></p>{pulse_line(t, k)}
 <p>{f["p"]}</p>
 <ul class="facts">{facts}</ul>
+{beta}
 <div class="links">{links}</div>
 </div>
 </article>''')
@@ -705,8 +714,9 @@ CASES = {
                 ("Polyglot Party", '''<p>Guessing a word from a teammate's description is exactly what a language learner needs to practise. So I rebuilt the loop as Polyglot Party:</p>
 <ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A1 to C1.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
 <p>The next design problem is difficulty: I'm specifying an adaptive algorithm that makes cards harder or easier per player, so rounds stay close.</p>'''),
-                ("Result and next", '''<p>Both games are live as installable web apps. Neither has real users yet. Next come structured playtests with real groups, measuring:</p>
+                ("Result and next", f'''<p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">Google Play</a>. Next come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
+<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p>'''),
             ],
             next=("wellbeing-check.html", "A weather report for a team's inner climate"),
@@ -735,8 +745,9 @@ CASES = {
                 ("مهمانی زبان‌ها", '''<p>حدس‌زدن کلمه از روی توضیح هم‌تیمی دقیقاً همان تمرینی است که زبان‌آموز لازم دارد. پس حلقه را دوباره ساختم و شد «مهمانی زبان‌ها»:</p>
 <ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A1 تا C1.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
 <p>مسئلهٔ طراحی بعدی سختی است: دارم الگوریتمی تطبیقی را مستند می‌کنم که کارت‌ها را برای هر بازیکن سخت‌تر یا آسان‌تر کند تا دورها نزدیک بمانند.</p>'''),
-                ("نتیجه و قدم بعد", '''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و هنوز کاربر واقعی ندارند. قدم بعدی بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
+                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید دور در <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. قدم بعدی بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
 <ul><li>تعداد دور در هر نشست، و چند گروه در همان هفته دوباره بازی می‌کنند.</li><li>چند بار و کجا دکمهٔ برگشت زده می‌شود: نقشه‌ای از جاهایی که ضربه‌ها اشتباه می‌روند.</li><li>دوری که بازیکن‌ها در آن دست می‌کشند، برای تنظیم طول و سختی.</li></ul>
+<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
 <h3>اگر دوباره می‌ساختم</h3><p>نُه زبان را پیش از تست با حتی یک گروه اضافه کردم و حالا کیفیت ناهمسان فهرست کلمه‌ها یک ریسک است. دفعهٔ بعد اول حلقه را با یک یا دو زبان ثابت می‌کنم، بعد گسترش می‌دهم.</p>'''),
             ],
             next=("wellbeing-check.html", "پیش‌بینی هوای درونی یک تیم"),
@@ -818,7 +829,7 @@ def projects():
     out = []
     for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "darang", "park"]:
         u = URL.get(k)
-        out.append({
+        rec = {
             "key": k,
             "name": {"en": EN["names"][k], "fa": FA["names"][k]},
             "liveAs": {"en": en_p[k][0], "fa": fa_p[k][0]},
@@ -827,7 +838,12 @@ def projects():
             "code": CODE.get(k),
             "status": "live" if u else ("code only" if k == "park" else "in progress"),
             "lastChange": PULSE["rows"].get(k, {}).get("last"),
-        })
+        }
+        if k == "tik":
+            rec["playStore"] = PLAY_DOUR
+        if k == "poly":
+            rec["betaTest"] = {"group": BETA_GROUP, "android": BETA_ANDROID, "web": BETA_WEB}
+        out.append(rec)
     return out
 
 
