@@ -18,7 +18,7 @@ SITE = "https://maryamjaberi.github.io/"
 URL = {
     "tw": "wellbeing-check/", "planet": SITE + "earth-through-time/", "tik": SITE + "Dour/",
     "poly": SITE + "Language-Learning-Party-Game/", "bazaar": "daneshsara/", "night": "mafia/",
-    "verse": SITE + "ganjoor-no/",
+    "verse": SITE + "ganjoor-no/", "side": "https://index-alpha-one-81.vercel.app/", "darang": "darang/",
 }
 CODE = {
     "planet": GH + "/earth-through-time-new", "tik": GH + "/Dour-new", "poly": GH + "/Language-Learning-Party-Game-new",
@@ -29,11 +29,12 @@ CODE = {
 EN = dict(
     lang="en", dir="ltr", other="fa", other_label="فا", other_name="فارسی",
     title="Maryam Jaberi — Product Manager & Product Designer, Rotterdam",
-    desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; nine products of her own.",
+    desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; ten products of her own.",
     skip="Skip to selected work",
     nav=dict(work="Work", how="How I work", xp="Experience", cv="CV", contact="Contact"),
     names=dict(tw="Teamweather", planet="Once Upon a Planet", tik="Tik-Tak", poly="Polyglot Party",
-               bazaar="Knowledge Bazaar", night="Night Shift", verse="Slow Verse", side="Side by Side", park="ParkShare"),
+               bazaar="Knowledge Bazaar", night="Night Shift", verse="Slow Verse", side="Side by Side",
+               darang="Pause", park="ParkShare"),
     kicker="Product Manager & Product Designer in Rotterdam",
     h1="I turn fuzzy ideas into products people can use.",
     lede="Six years in product at search, streaming and education platforms with millions of users. These days I also build the first version myself, so a team can test an idea instead of debating it.",
@@ -55,7 +56,7 @@ EN = dict(
     work_h="Selected work",
     work_p="Early-stage, and honest about it: tested by me and shown to experts, not yet used at scale. The case studies include what I would change.",
     case="Case study", read_case="Read the case study", open_product="Open the product",
-    play="Play", open="Open", code="Code", soon="In progress",
+    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
     labels=dict(role="Role", built="Built", status="Status", decision="Decision"),
     aka="Live as", aka_wip="Working name",
     features=[
@@ -85,7 +86,8 @@ EN = dict(
     more=[
         ("bazaar", "Daneshsara", "Five Persian wikis that talk to each other: psychology, sociology, genetics, philosophy and linguistics, joined by 25 mapped bridges. Every source graded."),
         ("night", "Miz Khoda", "The Mafia narrator's assistant: deal roles, run the night, count the votes. Rules are data, so a new scenario needs no developer."),
-        ("side", "Hamrah", "Find someone to work, learn or go out with. MVP built; the next six releases are specified."),
+        ("side", "Hamrah", "Find someone to work, learn or go out with — body doubling, language exchange and mentorship. Live MVP built with Next.js and Supabase; the next six releases are specified."),
+        ("darang", "Darang", "Paste one short Persian sentence, see every unintended reading with its ambiguity type, pick what you meant, and get two clean rewrites. Runs in the browser with your own API key."),
         ("park", "ParkShare", "A federated network for sharing parking between neighbours and buildings. Residents book and release spaces, building managers set the rules, and seven matching engines pair requests with what is free. Each community keeps control of its own data."),
     ],
     how_h="How I work",
@@ -100,7 +102,7 @@ EN = dict(
             ("Design", ["UX research and usability testing", "Information architecture", "Data visualisation and information design", "Service and game design", "Prototyping"]),
             ("Education", ["MSc Industrial Engineering, 2023", "Google UX Design certificate", "IBM Product Manager certificate", "Agile and Scrum, IBM / SkillUp"])],
     jobs=[("2022 – now", "Independent product and game designer", "Rotterdam",
-           "Built nine products of my own: seven are live, two are built and shared as code. Founded SoloNovate to offer Teamweather to Dutch organisations."),
+           "Built ten products of my own: nine are live, one is built and shared as code. Founded SoloNovate to offer Teamweather to Dutch organisations."),
           ("2020 – 2022", "Product Manager, Search", "Hamrahe Aval (MCI), 1,000+ employees",
            "Led the shopping-search roadmap. Started Persian speech recognition from zero with 3,000 hours of validated audio. Onboarded 1,000+ retailers, launched answer boxes on 20+ services (+10% correct clicks) and cut cross-team release errors by 10%."),
           ("2018 – 2020", "Associate Product Manager", "Arshan Media (GapFilm)",
@@ -115,11 +117,12 @@ EN = dict(
 FA = dict(
     lang="fa", dir="rtl", other="en", other_label="EN", other_name="English",
     title="مریم جابری — مدیر محصول و طراح محصول، روتردام",
-    desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و نه محصول از خودش.",
+    desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و ده محصول از خودش.",
     skip="رفتن به نمونه‌کارها",
     nav=dict(work="کارها", how="روش کار", xp="سابقه", cv="رزومه", contact="تماس"),
     names=dict(tw="هوای تیم", planet="روزی روزگاری، زمین", tik="تیک‌تاک", poly="مهمانی زبان‌ها",
-               bazaar="بازارچهٔ دانش", night="شب‌گردان", verse="شعرِ آهسته", side="شانه‌به‌شانه", park="پارک‌شر"),
+               bazaar="بازارچهٔ دانش", night="شب‌گردان", verse="شعرِ آهسته", side="شانه‌به‌شانه",
+               darang="درنگ", park="پارک‌شر"),
     kicker="مدیر محصول و طراح محصول در روتردام",
     h1="ایده‌های مبهم را به محصولی تبدیل می‌کنم که آدم‌ها واقعاً از آن استفاده کنند.",
     lede="شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش، با میلیون‌ها کاربر. این روزها نسخهٔ اول را هم خودم می‌سازم تا تیم به‌جای بحث دربارهٔ ایده، خودِ ایده را آزمایش کند.",
@@ -141,7 +144,7 @@ FA = dict(
     work_h="نمونه‌کارهای برگزیده",
     work_p="هنوز در مرحلهٔ اول‌اند و این را پنهان نمی‌کنم: خودم تستشان کرده‌ام و به متخصص‌ها نشانشان داده‌ام، ولی هنوز کاربر واقعی در مقیاس ندارند. در کیس‌استادی‌ها نوشته‌ام چه چیزی را عوض می‌کردم.",
     case="کیس‌استادی", read_case="خواندن کیس‌استادی", open_product="باز کردن محصول",
-    play="بازی کنید", open="باز کردن", code="کد", soon="در حال ساخت",
+    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
     labels=dict(role="نقش من", built="ساخته‌شده", status="وضعیت", decision="تصمیم"),
     aka="نام محصول", aka_wip="نام کاری",
     features=[
@@ -171,7 +174,8 @@ FA = dict(
     more=[
         ("bazaar", "دانش‌سرا", "پنج ویکی فارسی که با هم حرف می‌زنند: روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه و زبان‌شناسی، با ۲۵ پلِ مشخص میانشان. هر منبع درجه‌بندی شده."),
         ("night", "میز خدا", "دستیار گردانندهٔ مافیا: پخش نقش، اجرای شب، شمارش رأی. قانون‌ها داده‌اند، پس سناریوی تازه برنامه‌نویس لازم ندارد."),
-        ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، یاد بگیرید یا بیرون بروید. نسخهٔ اول ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
+        ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، زبان تمرین کنید یا منتور بگیرید. نسخهٔ اول زنده با Next.js و Supabase ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
+        ("darang", "درنگ", "یک جملهٔ کوتاه فارسی بنویسید تا خوانش‌های پنهان و نوع ابهام آن را نشان دهد؛ منظورتان را انتخاب کنید و دو بازنویسی روشن بگیرید. مستقیم در مرورگر و با کلید خودتان."),
         ("park", "ParkShare", "شبکه‌ای فدرال برای به‌اشتراک‌گذاشتن پارکینگ میان همسایه‌ها و ساختمان‌ها. ساکنان جا رزرو و آزاد می‌کنند، مدیر ساختمان قانون‌ها را می‌گذارد و هفت موتور تطبیق، درخواست‌ها را با جاهای خالی جور می‌کنند. هر جامعه اختیار داده‌های خودش را دارد."),
     ],
     how_h="روش کار من",
@@ -186,7 +190,7 @@ FA = dict(
             ("مهارت‌های طراحی", ["پژوهش کاربر و تست کاربردپذیری", "معماری اطلاعات", "مصورسازی داده و طراحی اطلاعات", "طراحی خدمت و بازی", "نمونه‌سازی"]),
             ("تحصیلات", ["کارشناسی ارشد مهندسی صنایع، ۲۰۲۳", "گواهی طراحی UX گوگل", "گواهی مدیر محصول IBM", "اجایل و اسکرام، IBM / SkillUp"])],
     jobs=[("۲۰۲۲ تا امروز", "طراح مستقل محصول و بازی", "روتردام",
-           "نه محصول از خودم ساخته‌ام: هفت‌تا منتشر شده و دوتا ساخته شده و فقط کدشان در دسترس است. SoloNovate را راه انداختم تا هوای تیم را به سازمان‌های هلندی عرضه کنم."),
+           "ده محصول از خودم ساخته‌ام: نُه‌تا زنده و منتشرشده‌اند و یکی ساخته شده و کدش در دسترس است. SoloNovate را راه انداختم تا هوای تیم را به سازمان‌های هلندی عرضه کنم."),
           ("۲۰۲۰ تا ۲۰۲۲", "مدیر محصول جست‌وجو", "همراه اول، بیش از ۱۰۰۰ کارمند",
            "نقشهٔ راه جست‌وجوی خرید را رهبری کردم. تشخیص گفتار فارسی را از صفر با ۳۰۰۰ ساعت صدای اعتبارسنجی‌شده شروع کردم. بیش از ۱۰۰۰ فروشنده را وارد کردم، جعبه‌های پاسخ را در بیش از ۲۰ سرویس راه انداختم (۱۰٪ کلیک درست بیشتر) و خطاهای انتشار بین‌تیمی را ۱۰٪ کم کردم."),
           ("۲۰۱۸ تا ۲۰۲۰", "Associate Product Manager", "آرشان مدیا (گپ‌فیلم)",
@@ -259,7 +263,7 @@ def nav(t, rel, home, switch_href, full=True):
 </nav>'''
 
 
-SCRIPT = "<script>const n=document.querySelector('.nav');addEventListener('scroll',()=>n.classList.toggle('scrolled',scrollY>8),{passive:true});</script>"
+SCRIPT = "<script>const n=document.querySelector('.nav');addEventListener('scroll',()=>{n.classList.toggle('scrolled',scrollY>8);const h=document.documentElement.scrollHeight-innerHeight;n.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)},{passive:true});</script>"
 
 
 import json
@@ -267,11 +271,12 @@ from datetime import date, datetime, timedelta
 
 PULSE = json.loads((ROOT / "assets/pulse.json").read_text(encoding="utf-8")) if (ROOT / "assets/pulse.json").exists() else {"start": "2026-10-26", "rows": {}}
 LOOM_START = date.fromisoformat(PULSE["start"])
-LOOM_ROWS = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "park"]
+LOOM_ROWS = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "darang", "park"]
 # knot colours on the dark field: (few changes, many changes)
 KNOT = {"tw": ("#F7C04A", "#EE6F7C"), "planet": ("#8A8FF0", "#C3A8FF"), "tik": ("#F0509E", "#C59BFF"),
         "poly": ("#FF9A3C", "#F2457F"), "bazaar": ("#3FA982", "#8EE0B8"), "night": ("#9A7BE0", "#F2D06B"),
-        "verse": ("#B98258", "#E8C49A"), "park": ("#3FB6C9", "#9DE8EE")}
+        "verse": ("#B98258", "#E8C49A"), "side": ("#4A9EE8", "#9ADDF7"), "darang": ("#C84266", "#F0B864"),
+        "park": ("#3FB6C9", "#9DE8EE")}
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 FA_MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
 
@@ -283,7 +288,7 @@ def num(t, n):
 def day_label(t, d):
     if t["lang"] == "fa":
         return f"{d.day} {FA_MONTHS[d.month - 1]}".translate(FA_DIGITS)
-    return d.strftime("%-d %b")
+    return f"{d.day} {d.strftime('%b')}"
 
 
 def mix(a, b, k):
@@ -414,10 +419,13 @@ def rug_svg(t, order, href, wide=False):
     apps = []
     for n, k in enumerate(order):
         a = math.radians(-90 + n * 360 / len(order))
-        x, y = (cx + 400 * math.cos(a), cy + 142 * math.sin(a)) if wide else (cx + 128 * math.cos(a), cy + 178 * math.sin(a))
-        s = 58 if wide else 52
-        apps.append(f'<a class="rug-app" href="{href(k)}" style="--i:{n}"><use href="#i-{k}" x="{x - s / 2:.1f}" y="{y - s / 2 - 8:.1f}" width="{s}" height="{s}"/>'
-                    f'<text x="{x:.1f}" y="{y + s / 2 + 6:.1f}" text-anchor="middle">{t["names"][k]}</text></a>')
+        x, y = (cx + 408 * math.cos(a), cy + 148 * math.sin(a)) if wide else (cx + 132 * math.cos(a), cy + 188 * math.sin(a))
+        s = 56 if wide else 50
+        u = href(k)
+        ext = ' target="_blank" rel="noopener"' if u.startswith("http") and not u.startswith(SITE) else ""
+        label = t["names"][k]
+        apps.append(f'<a class="rug-app" href="{u}"{ext} aria-label="{label}" style="--i:{n}"><title>{label}</title><use href="#i-{k}" x="{x - s / 2:.1f}" y="{y - s / 2 - 8:.1f}" width="{s}" height="{s}"/>'
+                    f'<text x="{x:.1f}" y="{y + s / 2 + 6:.1f}" text-anchor="middle">{label}</text></a>')
     return (f'<svg class="rug {"rug-wide" if wide else "rug-tall"}" viewBox="0 0 {W} {H}" role="group" aria-label="{t["home_caption"]}">'
             + "".join(parts) + rug + f'<g class="rug-apps">{"".join(apps)}</g></svg>')
 
@@ -434,9 +442,8 @@ def home_page(t):
     out.append(f'<a class="skip" href="#work">{t["skip"]}</a>')
     out.append(nav(t, rel, "./", "fa/" if L == "en" else "../"))
     # hero
-    order = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "park"]
+    order = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "darang", "park"]
     def app_href(k):
-        if k == "tw": return "#work"
         if k in NO_LIVE: return "#more"
         u = URL[k]
         return u if u.startswith("http") else rel + u
@@ -474,13 +481,20 @@ def home_page(t):
             src = {"tw": "wb-report", "verse": "verse"}.get(k, "atlas")
             shot = f'<div class="shot"><img src="{img}{src}.webp" alt="{names[k]}" loading="lazy" width="1200" height="750"></div>'
             title, icons = names[k], icon(k, "ic lg")
-        pills = ("".join(f'<span class="pill case">{t["case"]}</span>' for _ in [1] if f.get("case"))
+        pills = (f'<span class="pill live">{t["live"]}</span>'
+                 + (f'<span class="pill case">{t["case"]}</span>' if f.get("case") else "")
                  + "".join(f'<span class="pill">{x}</span>' for x in f["tags"]))
         facts = "".join(f'<li><span>{lab[a]}</span>{b}</li>' for a, b in f["facts"])
         if f.get("case"):
-            links = f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a><a class="textlink" href="{rel + URL[k] if not URL[k].startswith("http") else URL[k]}">{t["open_product"] if k == "tw" else t["play"]}</a>'
+            if f.get("phones"):
+                links = (f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a>'
+                         f'<a class="textlink" href="{URL["tik"]}">{t["play_tik"]}</a>'
+                         f'<a class="textlink" href="{URL["poly"]}">{t["play_poly"]}</a>')
+            else:
+                u = rel + URL[k] if not URL[k].startswith("http") else URL[k]
+                links = f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a><a class="textlink" href="{u}">{t["open_product"]}</a>'
         else:
-            links = f'<a class="btn sm" href="{URL[k]}">{t["open"]}</a><a class="textlink" href="{CODE[k]}">{t["code"]}</a>'
+            links = f'<a class="btn sm" href="{URL[k]}">{t["open"]}</a><a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>'
         rows.append(f'''<article class="feature">
 {shot}
 <div>
@@ -504,11 +518,14 @@ def home_page(t):
     items = []
     for k, aka, p in t["more"]:
         if k in NO_LIVE:
-            links = (f'<span class="soon">{t["soon"]}</span>' if k == "side" else "") + (f'<a class="textlink" href="{CODE[k]}">{t["code"]}</a>' if k in CODE else "")
+            badge = f'<span class="pill">{t["code_only"]}</span>'
+            links = f'<a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>' if k in CODE else ""
         else:
+            badge = f'<span class="pill live">{t["live"]}</span>'
             u = URL[k] if URL[k].startswith("http") else rel + URL[k]
-            links = f'<a class="textlink" href="{u}">{t["open"]}</a>' + (f'<a class="textlink" href="{CODE[k]}">{t["code"]}</a>' if k in CODE else "")
-        items.append(f'<li>{icon(k, "ic lg")}<div><h3>{names[k]}</h3><p class="aka" style="margin:0">{t["aka_wip"] if k == "side" else t["aka"]}: {aka}</p><p>{p}</p>{pulse_line(t, k)}<div class="links">{links}</div></div></li>')
+            ext = ' target="_blank" rel="noopener"' if u.startswith("http") and not u.startswith(SITE) else ""
+            links = f'<a class="btn sm" href="{u}"{ext}>{t["open"]}</a>' + (f'<a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>' if k in CODE else "")
+        items.append(f'<li><div class="mhead">{icon(k, "ic lg")}{badge}</div><div><h3>{names[k]}</h3><p class="aka" style="margin:0">{t["aka"]}: <span class="ltr">{aka}</span></p><p>{p}</p>{pulse_line(t, k)}<div class="links">{links}</div></div></li>')
     out.append(f'''<section class="sec" id="more" aria-labelledby="more-h">
 <div class="wrap">
 <div class="sec-head"><h2 id="more-h">{t["more_h"]}</h2><p>{t["more_p"]}</p></div>
@@ -545,7 +562,7 @@ def home_page(t):
 <div>
 <p><a class="mail ltr" href="mailto:{MAIL}">{MAIL}</a></p>
 <p class="small">{t["contact_p"]}</p>
-<div class="links" style="margin-top:22px"><a class="btn solid" href="{rel}cv.pdf" download>{t["cta_cv"]}</a><a class="btn" href="{LI}">LinkedIn</a><a class="textlink" href="{GH}">GitHub</a></div>
+<div class="links" style="margin-top:22px"><a class="btn solid" href="{rel}cv.pdf" download>{t["cta_cv"]}</a><a class="btn" href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="{GH}" target="_blank" rel="noopener">GitHub</a></div>
 </div>
 </div>
 </section>
@@ -755,7 +772,7 @@ def case_page(slug, L):
 
 # Old addresses that still circulate (renamed repos, earlier Pages paths) -> the folder that is live now.
 # Keys are lower-case first path segments; the 404 page sends visitors on.
-NO_LIVE = ("side", "park")   # built, but no hosted copy: the card shows the code link instead of an Open button
+NO_LIVE = ("park",)   # built, but no hosted copy: the card shows the code link instead of an Open button
 
 MOVED = {
     "mafia": "mafia", "mafia-new": "mafia", "miz-khoda": "mafia",
@@ -764,6 +781,7 @@ MOVED = {
     "earth-through-time": "earth-through-time", "earth-through-time-new": "earth-through-time", "chrono-atlas": "earth-through-time",
     "ganjoor-no": "ganjoor-no", "ganjoor-no-new": "ganjoor-no",
     "wellbeing-check": "wellbeing-check", "daneshsara": "daneshsara", "psychology-wiki": "psychology-wiki",
+    "darang": "darang",
 }
 
 
@@ -777,7 +795,7 @@ def projects():
     en_p["poly"], fa_p["poly"] = ("Dour: Language", en_p["tik"][1]), ("دور: زبان", fa_p["tik"][1])
     en_p["tik"], fa_p["tik"] = ("Dour", en_p["tik"][1]), ("دور", fa_p["tik"][1])
     out = []
-    for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "park"]:
+    for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "darang", "park"]:
         u = URL.get(k)
         out.append({
             "key": k,

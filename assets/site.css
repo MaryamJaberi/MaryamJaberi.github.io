@@ -344,34 +344,42 @@ html.boot .rug-app{opacity:0;animation:fadeIn .45s forwards;animation-delay:calc
 
 
 /* ================= Kashi layout (Nov 2026) ================= */
+/* subtle saffron scroll progress hairline */
+.nav::after{content:"";position:absolute;inset-inline-start:0;bottom:-1px;width:100%;height:2px;background:linear-gradient(90deg,var(--plum),var(--saffron));transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+[dir=rtl] .nav::after{transform-origin:100% 50%}
+
+/* live status pill */
+.pill.live{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--ok) 13%,transparent);color:#0F6E68}
+.pill.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
 /* hero: a lapis wall, the headline across it, the carpet hung over its lower edge */
-.hero{--hang:210px;background:linear-gradient(to bottom,var(--night) calc(100% - var(--hang)),var(--paper) calc(100% - var(--hang)));color:#fff;padding:64px 0 0;position:relative}
+.hero{--hang:195px;background:linear-gradient(to bottom,var(--night) calc(100% - var(--hang)),var(--paper) calc(100% - var(--hang)));color:#fff;padding:42px 0 0;position:relative}
 .hero::after{content:"";position:absolute;inset-inline:0;bottom:calc(var(--hang) - 18px);height:18px;background:var(--band)}
 .hero .wrap{display:block}
-.hero .kicker{color:var(--saffron);font-size:16px;margin-bottom:18px}
-.hero h1{max-width:13em;margin:0 0 40px;color:#fff}
-.hero-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+.hero .kicker{color:var(--saffron);font-size:16px;margin-bottom:12px}
+.hero h1{max-width:13em;margin:0 0 24px;color:#fff;font-size:clamp(46px,6.4vw,92px)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:start}
 .hero .lede{color:#CDD3EE;margin:0;max-width:32em}
-.hero .avail{color:#B7BFE0;margin-top:20px}
+.hero .avail{color:#B7BFE0;margin-top:16px}
 .hero .avail i{background:#3FD0C4;box-shadow:0 0 0 4px rgba(63,208,196,.22)}
 .hero .btn,.contact .btn{border-color:rgba(255,255,255,.7);color:#fff}
 .hero .btn:hover,.contact .btn:hover{background:#fff;border-color:#fff;color:var(--night)}
 .hero .btn.solid,.contact .btn.solid{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
 .hero .btn.solid:hover,.contact .btn.solid:hover{background:#fff;border-color:#fff}
 .hero :focus-visible,.contact :focus-visible{outline-color:var(--saffron)}
-.hero .rug-fig{max-width:none;justify-self:auto;margin:60px 0 0;position:relative;z-index:1}
+.hero .rug-fig{max-width:none;justify-self:auto;margin:38px 0 0;position:relative;z-index:1}
 .rug{filter:drop-shadow(0 26px 34px rgba(8,11,40,.38))}
 .rug-tall{display:none}
-.rug-wide .rug-app text{font-size:15.5px}
-[lang=fa] .rug-wide .rug-app text{font-size:16px}
+.rug-wide .rug-app text{font-size:15px}
+[lang=fa] .rug-wide .rug-app text{font-size:15.5px}
 .rug .fringe line{stroke:#C4CCDC}
-.hero .rug-fig figcaption{margin-top:18px;color:var(--muted)}
+.hero .rug-fig figcaption{margin-top:16px;color:var(--muted)}
 @media (max-width:760px){
-  .hero{padding-top:36px}
-  .hero-row{grid-template-columns:1fr;gap:26px}
+  .hero{padding-top:32px}
+  .hero-row{grid-template-columns:1fr;gap:24px}
   .rug-wide{display:none}.rug-tall{display:block}
   .hero{--hang:230px}
-  .hero .rug-fig{max-width:400px;margin:44px auto 0}
+  .hero .rug-fig{max-width:400px;margin:36px auto 0}
 }
 
 /* proof: five plain claims under the carpet */
@@ -380,21 +388,36 @@ html.boot .rug-app{opacity:0;animation:fadeIn .45s forwards;animation-delay:calc
 .proof li{gap:4px}
 .proof b{font-family:var(--serif);font-weight:500;font-size:27px;line-height:1.05}
 [dir=rtl] .proof b{font-family:"Markazi Text",Vazirmatn,serif;font-weight:700;line-height:1.25}
+@media (max-width:560px){
+  .proof li:last-child:nth-child(odd){grid-column:1 / -1;padding-top:10px;border-top:1px solid var(--line)}
+}
 
 /* selected work: four plates, two by two, so the whole set is visible at once */
-.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 48px}
-.features .feature{display:block;padding:0;border:0}
-.features .feature .shot{order:0;margin-bottom:26px;border-radius:var(--r-lg);border:1px solid var(--line);aspect-ratio:16/10;box-shadow:var(--shadow)}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 44px}
+.features .feature{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);box-shadow:0 2px 6px rgba(19,24,56,.04);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.features .feature:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--plum) 35%,var(--line));box-shadow:var(--shadow)}
+.features .feature .shot{order:0;margin-bottom:22px;border-radius:var(--r-md);border:1px solid var(--line);aspect-ratio:16/10;box-shadow:none}
+.features .feature .shot img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.features .feature:hover .shot img{transform:scale(1.02)}
+.features .feature > div:last-child{display:flex;flex-direction:column;flex:1}
+.features .feature .links{margin-top:auto;padding-top:6px}
 .features .title-row .ic.lg{width:52px;height:52px;border-radius:13px}
 .features .facts{border-top:1px solid var(--line);padding-top:16px}
-@media (max-width:860px){.features{grid-template-columns:1fr;gap:56px}}
+@media (max-width:860px){.features{grid-template-columns:1fr;gap:40px}.features .feature{padding:18px}}
+@media (prefers-reduced-motion:reduce){
+  .features .feature,.features .feature .shot img,.mlist li{transition:none}
+  .features .feature:hover,.mlist li:hover{transform:none}
+  .features .feature:hover .shot img{transform:none}
+}
 
-/* more projects: three columns */
-.mlist{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px}
-.mlist li{grid-template-columns:1fr;gap:14px;padding:28px 0 30px;border-top:2px solid var(--ink);align-content:start}
+/* more projects: glazed Kashi cards, auto-balanced for 5+ projects */
+.mlist{grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:24px}
+.mlist li{display:flex;flex-direction:column;gap:14px;padding:24px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--plum);border-radius:var(--r-md);box-shadow:0 2px 6px rgba(19,24,56,.04);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.mlist li:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-top-color:var(--saffron)}
+.mlist li > div:last-child{display:flex;flex-direction:column;flex:1}
+.mlist .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mlist .ic.lg{width:52px;height:52px;border-radius:13px}
-@media (max-width:1080px){.mlist{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.mlist{grid-template-columns:1fr}}
+.mlist .links{margin-top:auto;padding-top:8px}
 
 /* contact: the lapis wall again, closing the page */
 .contact{background:var(--night);color:#fff;position:relative;padding:106px 0 88px}
@@ -403,4 +426,5 @@ html.boot .rug-app{opacity:0;animation:fadeIn .45s forwards;animation-delay:calc
 .contact .mail{color:var(--saffron)}
 .contact .small{color:#B7BFE0}
 .contact .textlink{color:#fff;text-decoration-color:rgba(255,255,255,.4)}
+.contact .links{gap:12px 14px}
 footer{background:var(--night);color:#9AA3CC;border-top:1px solid rgba(255,255,255,.12)}

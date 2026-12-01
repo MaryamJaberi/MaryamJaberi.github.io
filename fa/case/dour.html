@@ -18,7 +18,7 @@
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Markazi+Text:wght@400..700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=a1d3e948">
+<link rel="stylesheet" href="../../assets/site.css?v=adb5afe3">
 
 </head>
 <body>
@@ -33,6 +33,7 @@
 <linearGradient id="g-verse" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A4E33"/><stop offset="1" stop-color="#D2A273"/></linearGradient>
 <linearGradient id="g-park" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E8FA6"/><stop offset="1" stop-color="#6FD6C8"/></linearGradient>
 <linearGradient id="g-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B7FD9"/><stop offset="1" stop-color="#7FD0F2"/></linearGradient>
+<linearGradient id="g-darang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8284B"/><stop offset="1" stop-color="#E8A24A"/></linearGradient>
 </defs>
 
 <!-- Teamweather: a weather report for a team's inner climate -->
@@ -59,6 +60,8 @@
 <!-- Side by Side: Hamrah, find a companion -->
 <symbol id="i-park" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#g-park)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 38V11h8.5a7.5 7.5 0 0 1 0 15H17"/></g><path d="M36 33l3 3-3 3M12 9" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-side" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#g-side)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="4.5"/><circle cx="31" cy="15" r="4.5"/><path d="M9 37v-6a8 8 0 0 1 16 0v6M23 31a8 8 0 0 1 16 0v6"/></g><path d="M24 22.5c-1.6-1.6-4 .4-2 2.4L24 27l2-2.1c2-2-.4-4-2-2.4z" fill="#fff"/></symbol>
+<!-- Darang: Persian ambiguity & rewrite tool -->
+<symbol id="i-darang" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#g-darang)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24h10c3 0 5-7 10-7h4"/><path d="M22 24c3 0 5 7 10 7h4"/><path d="M33 14l3 3-3 3M33 28l3 3-3 3"/></g><circle cx="12" cy="24" r="2.4" fill="#fff"/></symbol>
 </svg>
 
 <a class="skip" href="#main">رفتن به کیس‌استادی</a>
@@ -104,6 +107,6 @@
 </div>
 </main>
 <footer style="margin-top:80px"><div class="wrap"><span>© 2026 مریم جابری</span><a class="textlink ltr" href="mailto:m.jaberi1212@gmail.com">m.jaberi1212@gmail.com</a></div></footer>
-<script>const n=document.querySelector('.nav');addEventListener('scroll',()=>n.classList.toggle('scrolled',scrollY>8),{passive:true});</script>
+<script>const n=document.querySelector('.nav');addEventListener('scroll',()=>{n.classList.toggle('scrolled',scrollY>8);const h=document.documentElement.scrollHeight-innerHeight;n.style.setProperty('--p',h>0?Math.min(1,scrollY/h):0)},{passive:true});</script>
 </body>
 </html>
