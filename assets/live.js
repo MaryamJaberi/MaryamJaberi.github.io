@@ -1,4 +1,4 @@
-/* The living layer: relative times, Rotterdam's sky behind the home screen, and the loom. */
+/* The living layer: relative times, Rotterdam's sky behind the product dock, filters, copy-email, and the loom. */
 (() => {
   const lang = document.documentElement.lang || "en";
   const DAY = 864e5;
@@ -25,30 +25,60 @@
     const H = (gmst + lon) * r - ra;
     return Math.asin(Math.sin(lat * r) * Math.sin(dec) + Math.cos(lat * r) * Math.cos(dec) * Math.cos(H)) / r;
   }
-  const home = document.querySelector("[data-sky]");
-  if (home) {
+
+  const dock = document.querySelector("[data-sky]");
+  if (dock) {
     const a = sunAltitude(Date.now());
-    const sky = a < -12 ? ["#191335", "#3A2A66", 1] : a < -4 ? ["#262563", "#7B4F93", 1]
-      : a < 4 ? ["#F0B6A4", "#D9C2EC", 0] : a < 18 ? ["#EADFF6", "#FAE0DD", 0] : ["#E4E6FA", "#F6E4EE", 0];
-    home.style.setProperty("--sky1", sky[0]);
-    home.style.setProperty("--sky2", sky[1]);
-    if (sky[2]) home.classList.add("night");
-    if (sky[2]) home.querySelectorAll(".rug .field").forEach(field => {
-      const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "g");
-      const fx = +field.getAttribute("x"), fy = +field.getAttribute("y"), fw = +field.getAttribute("width"), fh = +field.getAttribute("height");
-      let s = 7;
+    const sky = a < -12 ? ["#121530", "#241E4E", 1] : a < -4 ? ["#1A204C", "#523B78", 1]
+      : a < 4 ? ["#2B3368", "#7A4C6E", 1] : a < 18 ? ["#DCE5F8", "#F4E4DC", 0] : ["#D8E4FA", "#EFE8F6", 0];
+    dock.style.setProperty("--sky1", sky[0]);
+    dock.style.setProperty("--sky2", sky[1]);
+    if (!sky[2]) dock.classList.add("day");
+    if (sky[2]) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("class", "dock-stars");
+      svg.setAttribute("viewBox", "0 0 400 260");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      svg.setAttribute("aria-hidden", "true");
+      let s = 11;
       const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
-      for (let i = 0; i < 34; i++) {
+      for (let i = 0; i < 36; i++) {
         const c = document.createElementNS(ns, "circle");
-        c.setAttribute("class", "star");
-        c.setAttribute("cx", (fx + rnd() * fw).toFixed(1)); c.setAttribute("cy", (fy + rnd() * fh).toFixed(1));
-        c.setAttribute("r", (0.5 + rnd() * 1.1).toFixed(2)); c.setAttribute("opacity", (0.3 + rnd() * 0.6).toFixed(2));
-        g.appendChild(c);
+        c.setAttribute("cx", (rnd() * 400).toFixed(1));
+        c.setAttribute("cy", (rnd() * 260).toFixed(1));
+        c.setAttribute("r", (0.5 + rnd() * 1.1).toFixed(2));
+        c.setAttribute("opacity", (0.25 + rnd() * 0.55).toFixed(2));
+        svg.appendChild(c);
       }
-      field.after(g);
-    });
-    const cap = home.querySelector(".sky-cap");
+      dock.prepend(svg);
+    }
+    const cap = dock.querySelector(".sky-cap");
     if (cap) cap.hidden = false;
+  }
+
+  // Interactive filter bar for More Projects
+  const fbar = document.querySelector(".filter-bar");
+  if (fbar) {
+    const btns = [...fbar.querySelectorAll(".fbtn")];
+    const cards = [...document.querySelectorAll(".mlist li[data-kind]")];
+    btns.forEach(btn => btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      cards.forEach(c => c.classList.toggle("filtered-hide", f !== "all" && c.dataset.kind !== f));
+    }));
+  }
+
+  // One-click Copy email
+  const copyBtn = document.querySelector(".copy-btn");
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(copyBtn.dataset.copy).then(() => {
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = copyBtn.dataset.done;
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      }).catch(() => {});
+    });
   }
 
   // The loom: move the shuttle to this week, and weave once when it comes into view
@@ -89,6 +119,6 @@
   fig.classList.add("js");
   const io = new IntersectionObserver(es => {
     if (es.some(e => e.isIntersecting)) { fig.classList.add("in"); io.disconnect(); }
-  }, { threshold: 0.35 });
+  }, { threshold: 0.3 });
   io.observe(fig);
 })();

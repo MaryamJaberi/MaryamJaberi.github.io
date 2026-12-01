@@ -35,13 +35,16 @@ EN = dict(
     names=dict(tw="Teamweather", planet="Once Upon a Planet", tik="Tik-Tak", poly="Polyglot Party",
                bazaar="Knowledge Bazaar", night="Night Shift", verse="Slow Verse", side="Side by Side",
                darang="Pause", park="ParkShare"),
-    kicker="Product Manager & Product Designer in Rotterdam",
-    h1="I turn fuzzy ideas into products people can use.",
+    kicker="Product Manager & Product Designer · Rotterdam",
+    h1="I turn fuzzy ideas into <em>products people use.</em>",
     lede="Six years in product at search, streaming and education platforms with millions of users. These days I also build the first version myself, so a team can test an idea instead of debating it.",
-    cta_work="See selected work", cta_cv="Download CV",
-    avail="Open to Product Owner, Product Manager and Product Designer roles in the Netherlands or remote. EU work permit, no sponsorship needed.",
-    home_caption="Every app on this carpet is one I made.",
-    sky_caption="Its field is the sky over Rotterdam, right now.",
+    cta_work="Explore selected work", cta_cv="Download CV",
+    avail="Open to Product Owner, PM & Product Designer roles · EU work permit",
+    dock_title="10 products I built",
+    home_caption="Click any app to open it.",
+    sky_caption="Rotterdam sky, live",
+    copy_email="Copy email", copied="Copied!",
+    f_all="All", f_live="Live apps", f_code="Code only",
     last_change="Last change", 
     loom_h="Every change is a knot",
     loom_p="This loom weaves itself. Every six hours it reads the history of my products and ties a knot for every week one of them changed. The bare threads are the weeks still to come.",
@@ -123,13 +126,16 @@ FA = dict(
     names=dict(tw="هوای تیم", planet="روزی روزگاری، زمین", tik="تیک‌تاک", poly="مهمانی زبان‌ها",
                bazaar="بازارچهٔ دانش", night="شب‌گردان", verse="شعرِ آهسته", side="شانه‌به‌شانه",
                darang="درنگ", park="پارک‌شر"),
-    kicker="مدیر محصول و طراح محصول در روتردام",
-    h1="ایده‌های مبهم را به محصولی تبدیل می‌کنم که آدم‌ها واقعاً از آن استفاده کنند.",
+    kicker="مدیر محصول و طراح محصول · روتردام",
+    h1="ایده‌های مبهم را به <em>محصولی واقعی</em> تبدیل می‌کنم.",
     lede="شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش، با میلیون‌ها کاربر. این روزها نسخهٔ اول را هم خودم می‌سازم تا تیم به‌جای بحث دربارهٔ ایده، خودِ ایده را آزمایش کند.",
     cta_work="دیدن نمونه‌کارها", cta_cv="دانلود رزومه",
-    avail="آمادهٔ همکاری در نقش‌های Product Owner، مدیر محصول و طراح محصول در هلند یا دورکاری. اجازهٔ کار در اروپا دارم و به اسپانسر نیاز ندارم.",
-    home_caption="همهٔ اپ‌های این فرش را خودم ساخته‌ام.",
-    sky_caption="زمینه‌اش آسمانِ همین حالای روتردام است.",
+    avail="آمادهٔ همکاری در نقش‌های PO، مدیر محصول و طراح محصول · اجازهٔ کار در اروپا",
+    dock_title="۱۰ محصولی که ساخته‌ام",
+    home_caption="روی هر محصول بزنید تا باز شود.",
+    sky_caption="آسمان زندهٔ روتردام",
+    copy_email="کپی ایمیل", copied="کپی شد!",
+    f_all="همه", f_live="محصولات زنده", f_code="فقط کد",
     last_change="آخرین تغییر",
     loom_h="هر تغییر، یک گره",
     loom_p="این دار قالی خودش می‌بافد. هر شش ساعت تاریخچهٔ محصول‌هایم را می‌خواند و برای هر هفته‌ای که یکی‌شان تغییر کرده، گره‌ای می‌زند. تارهای خالی، هفته‌هایی‌اند که هنوز نیامده‌اند.",
@@ -210,7 +216,7 @@ PROOF_ICONS = [
     '<circle cx="17" cy="17" r="12"/><path d="M5 17h24M17 5c4 4 4 20 0 24M17 5c-4 4-4 20 0 24"/>',
 ]
 MARK = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 27C9 17 15 8 26 5c-1 9-7 16-16 18"/><path d="M7 27 21 11M12 20h6M15 15.5h6"/></svg>'
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Markazi+Text:wght@400..700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Markazi+Text:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">'
 
 
 import hashlib
@@ -242,7 +248,7 @@ def head(t, title, desc, rel, path, og_img):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE}{og_img}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B2466">
+<meta name="theme-color" content="#0B0E1A">
 <link rel="icon" href="{rel}assets/mark.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="{rel}assets/site.css?v={VER["site.css"]}">
@@ -447,24 +453,30 @@ def home_page(t):
         if k in NO_LIVE: return "#more"
         u = URL[k]
         return u if u.startswith("http") else rel + u
-    apps = "\n".join(f'<li class="app" style="--i:{n}"><a href="{app_href(k)}">{icon(k)}<span>{names[k]}</span></a></li>' for n, k in enumerate(order))
+    dock_items = []
+    for k in order:
+        u = app_href(k)
+        ext = ' target="_blank" rel="noopener"' if u.startswith("http") and not u.startswith(SITE) else ""
+        dock_items.append(f'<a class="dock-app" href="{u}"{ext} aria-label="{names[k]}">{icon(k)}<span>{names[k]}</span></a>')
     proof = "\n".join(f'<li><b>{b}</b><span>{s}</span></li>' for b, s in t["proof"])
     out.append(f'''<header class="hero">
 <div class="wrap">
-<p class="kicker">{t["kicker"]}</p>
-<h1>{t["h1"]}</h1>
-<div class="hero-row">
-<p class="lede">{t["lede"]}</p>
+<div class="hero-grid">
 <div>
-<div class="links"><a class="btn solid" href="#work">{t["cta_work"]}</a><a class="btn" href="{rel}cv.pdf" download>{t["cta_cv"]}</a></div>
-<p class="avail"><i aria-hidden="true"></i>{t["avail"]}</p>
+<p class="avail-pill"><i aria-hidden="true"></i>{t["avail"]}</p>
+<h1>{t["h1"]}</h1>
+<p class="lede">{t["lede"]}</p>
+<div class="links"><a class="btn gold" href="#work">{t["cta_work"]}</a><a class="btn ghost" href="{rel}cv.pdf" download>{t["cta_cv"]}</a></div>
+<p class="hero-sub">{t["kicker"]}</p>
+</div>
+<div class="dock-card" data-sky>
+<div class="dock-head"><span class="dock-title">{MARK}{t["dock_title"]}</span><span class="dock-sky sky-cap" hidden>{t["sky_caption"]}</span></div>
+<div class="dock-grid">
+{chr(10).join(dock_items)}
+</div>
+<p class="dock-foot"><span>{t["home_caption"]}</span><span>{"9 live · 1 code" if L == "en" else "۹ زنده · ۱ کد"}</span></p>
 </div>
 </div>
-<figure class="rug-fig" data-sky>
-{rug_svg(t, order, app_href, wide=True)}
-{rug_svg(t, order, app_href)}
-<figcaption>{t["home_caption"]} <span class="sky-cap" hidden>{t["sky_caption"]}</span></figcaption>
-</figure>
 </div>
 </header>''')
     out.append(f'<section class="proof" aria-label="Highlights"><div class="wrap"><ul>\n{proof}\n</ul></div></section>\n<main>')
@@ -518,17 +530,24 @@ def home_page(t):
     items = []
     for k, aka, p in t["more"]:
         if k in NO_LIVE:
+            kind = "code"
             badge = f'<span class="pill">{t["code_only"]}</span>'
             links = f'<a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>' if k in CODE else ""
         else:
+            kind = "live"
             badge = f'<span class="pill live">{t["live"]}</span>'
             u = URL[k] if URL[k].startswith("http") else rel + URL[k]
             ext = ' target="_blank" rel="noopener"' if u.startswith("http") and not u.startswith(SITE) else ""
             links = f'<a class="btn sm" href="{u}"{ext}>{t["open"]}</a>' + (f'<a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>' if k in CODE else "")
-        items.append(f'<li><div class="mhead">{icon(k, "ic lg")}{badge}</div><div><h3>{names[k]}</h3><p class="aka" style="margin:0">{t["aka"]}: <span class="ltr">{aka}</span></p><p>{p}</p>{pulse_line(t, k)}<div class="links">{links}</div></div></li>')
+        items.append(f'<li data-kind="{kind}"><div class="mhead">{icon(k, "ic lg")}{badge}</div><div><h3>{names[k]}</h3><p class="aka" style="margin:0">{t["aka"]}: <span class="ltr">{aka}</span></p><p>{p}</p>{pulse_line(t, k)}<div class="links">{links}</div></div></li>')
     out.append(f'''<section class="sec" id="more" aria-labelledby="more-h">
 <div class="wrap">
 <div class="sec-head"><h2 id="more-h">{t["more_h"]}</h2><p>{t["more_p"]}</p></div>
+<div class="filter-bar" role="group" aria-label="Filter projects">
+<button type="button" class="fbtn" data-filter="all" aria-pressed="true">{t["f_all"]}</button>
+<button type="button" class="fbtn" data-filter="live" aria-pressed="false">{t["f_live"]}</button>
+<button type="button" class="fbtn" data-filter="code" aria-pressed="false">{t["f_code"]}</button>
+</div>
 <ul class="mlist">
 {chr(10).join(items)}
 </ul>
@@ -537,22 +556,24 @@ def home_page(t):
     steps = "".join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in t["steps"])
     out.append(f'''<section class="sec loom-sec" id="loom" aria-labelledby="loom-h">
 <div class="wrap">
+<div class="loom-card">
 <div class="sec-head"><h2 id="loom-h">{t["loom_h"]}</h2><p>{t["loom_p"]}</p></div>
 {loom_svg(t)}
 </div>
+</div>
 </section>''')
-    out.append(f'''<section class="dark" id="how" aria-labelledby="how-h">
+    out.append(f'''<section class="process-band" id="how" aria-labelledby="how-h">
 <div class="wrap">
 <div class="sec-head"><h2 id="how-h">{t["how_h"]}</h2><p>{t["how_p"]}</p></div>
 <ol class="process">{steps}</ol>
 </div>
 </section>''')
-    side = "".join(f'<h3>{h}</h3><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul>' for h, xs in t["skills"])
+    side = "".join(f'<div class="skill-group"><h3>{h}</h3><ul class="chips">{"".join(f"<li>{x}</li>" for x in xs)}</ul></div>' for h, xs in t["skills"])
     jobs = "".join(f'<div class="job"><div class="yr">{y}</div><div><h3>{a}</h3><p class="co">{c}</p><p>{d}</p></div></div>' for y, a, c, d in t["jobs"])
     out.append(f'''<section class="sec" id="experience" aria-labelledby="xp-h">
 <div class="wrap xp">
 <div class="side"><h2 id="xp-h">{t["xp_h"]}</h2>{side}</div>
-<div>{jobs}</div>
+<div class="timeline">{jobs}</div>
 </div>
 </section>
 </main>''')
@@ -560,9 +581,9 @@ def home_page(t):
 <div class="wrap">
 <div><h2 id="contact-h">{t["contact_h"]}</h2></div>
 <div>
-<p><a class="mail ltr" href="mailto:{MAIL}">{MAIL}</a></p>
+<div class="mail-row"><a class="mail ltr" href="mailto:{MAIL}">{MAIL}</a><button type="button" class="copy-btn" data-copy="{MAIL}" data-done="{t["copied"]}">{t["copy_email"]}</button></div>
 <p class="small">{t["contact_p"]}</p>
-<div class="links" style="margin-top:22px"><a class="btn solid" href="{rel}cv.pdf" download>{t["cta_cv"]}</a><a class="btn" href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="{GH}" target="_blank" rel="noopener">GitHub</a></div>
+<div class="links" style="margin-top:22px"><a class="btn gold" href="{rel}cv.pdf" download>{t["cta_cv"]}</a><a class="btn ghost" href="{LI}" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="{GH}" target="_blank" rel="noopener">GitHub</a></div>
 </div>
 </div>
 </section>
@@ -821,7 +842,7 @@ def not_found_page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — Maryam Jaberi</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1B2466">
+<meta name="theme-color" content="#0B0E1A">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={VER["site.css"]}">
