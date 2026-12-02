@@ -48,7 +48,7 @@ h1{font-size:2rem;margin:.2em 0 .1em}
   <div class="layers" id="layers"></div>
   <div class="side" id="side"></div>
 </div>
-<p class="legend">🔒 یعنی آن طبقه در گاوصندوق رمزدار است و فقط با رمز خودتان باز می‌شود. عدد کنار هر بخش شمار صفحه‌ها یا مدخل‌های آن است.</p>
+<p class="legend">عدد کنار هر بخش شمار صفحه‌ها یا مدخل‌های آن است.</p>
 </div>
 <script>
 const fa = n => Number(n).toLocaleString("fa-IR");
@@ -58,16 +58,16 @@ const EXTRA = {"core/library.html":["کتابخانهٔ یکپارچه","همه�
 const L = [
  {k:"1", t:"لایهٔ ۱: علم", d:"علم‌ها یکی‌یکی، با منبع سنجیده؛ ابزارهای نمایش و پیوند میان علم‌ها.", c:"#2A6F7A", rooms:[["psy","روان‌شناسی"],["soc","جامعه"],["phil","فلسفه"],["tabar","تبار و ژنتیک"],["tarikh","تاریخ و ایران‌شناسی"],["atlas","اطلس‌ها و ابزارهای میان‌رشته‌ای"]]},
  {k:"1-2", t:"پل علم و ایران", d:"جایی که مفهوم‌های علمی به آسیب‌ها و داده‌های ایران وصل می‌شوند.", c:"#9F1239", rooms:[["miyan","ارتباط رشته‌ها و ریشه‌یابی"]]},
- {k:"2", t:"لایهٔ ۲: ایران 🔒", d:"آمار ایران، ریشه‌یابی و وضع امروز برای هر مفهوم.", c:"#B45309", lock:1, rooms:[["vault:iran","ایران در گاوصندوق"]]},
- {k:"3", t:"لایهٔ ۳: سیمرغ 🔒", d:"تمثیل، بازی و راه‌حل؛ پَرِ سیمرغ و نقش‌ها.", c:"#5B4B8A", lock:1, rooms:[["vault:simorgh","سیمرغ در گاوصندوق"]]},
- {k:"4", t:"لایهٔ ۴: ساخت ایران 🔒", d:"میز کار، روز بعد، صندلی‌های متخصص‌ها.", c:"#2F6B4F", lock:1, rooms:[["vault:sakht","ساخت در گاوصندوق"]]}
+ {k:"2", t:"لایهٔ ۲: ایران", d:"آمار ایران، ریشه‌یابی و وضع امروز برای هر مفهوم.", c:"#B45309", rooms:[["vault:iran","ایران"]]},
+ {k:"3", t:"لایهٔ ۳: سیمرغ", d:"تمثیل، بازی و راه‌حل؛ پَرِ سیمرغ و نقش‌ها.", c:"#5B4B8A", rooms:[["vault:simorgh","سیمرغ"]]},
+ {k:"4", t:"لایهٔ ۴: ساخت ایران", d:"میز کار، روز بعد، صندلی‌های متخصص‌ها.", c:"#2F6B4F", rooms:[["vault:sakht","ساخت ایران"]]}
 ];
 fetch("preview.json").then(r => r.json()).then(P => {
   const pages = Object.assign({}, Object.fromEntries(Object.entries(P.p).map(([k, v]) => [k, v])), EXTRA);
   const inDir = d => Object.entries(pages).filter(([u]) => u.startsWith(d + "/")).sort((a, b) => a[0].localeCompare(b[0]));
   const sub = (u) => u.includes("/tools/") ? "ابزار" : u.includes("/lessons/") ? "درس" : u.includes("/topics/") ? "کتاب و موضوع" : u.includes("/stories/") ? "داستان" : "";
   const room = ([d, name], lock) => {
-    if (d.startsWith("vault:")) return `<div class="room"><h3><a href="../vault.html#${d.slice(6)}/index.html">${esc(name)}</a><small>رمزدار</small></h3><div style="font-size:.8rem;color:var(--ink-3)">با رمز گاوصندوق باز می‌شود.</div></div>`;
+    if (d.startsWith("vault:")) return `<div class="room"><h3><a href="../${d.slice(6)}/index.html">${esc(name)}</a></h3></div>`;
     const ps = inDir(d);
     const groups = {}; ps.forEach(([u, v]) => (groups[sub(u)] = groups[sub(u)] || []).push([u, v]));
     const idx = ps.find(([u]) => u === d + "/index.html");
@@ -76,7 +76,7 @@ fetch("preview.json").then(r => r.json()).then(P => {
   };
   document.getElementById("layers").innerHTML = L.map(l => `<section class="L ${l.lock ? "lock" : ""}" style="background:${l.c}"><h2>${l.t}</h2><p>${l.d}</p><div class="rooms">${l.rooms.map(r => room(r, l.lock)).join("")}</div></section>`).join("");
   const side = [["core", "راهنما و هسته"], ["wellbeing", "محصول: سنجش سلامت سازمان"]];
-  document.getElementById("side").innerHTML = `<div style="font-weight:700">کنار طبقه‌ها</div>` + side.map(r => room(r)).join("") + `<div class="room"><h3><a href="../call.html">فراخوان باز همکاری</a></h3></div><div class="room"><h3><a href="../vault.html">گاوصندوق</a><small>🔒</small></h3><div style="font-size:.8rem;color:var(--ink-3)">لایه‌های ۲ تا ۴، کارنامه‌ها و یادداشت‌های خصوصی.</div></div>`;
+  document.getElementById("side").innerHTML = `<div style="font-weight:700">کنار طبقه‌ها</div>` + side.map(r => room(r)).join("") + `<div class="room"><h3><a href="../call.html">فراخوان باز همکاری</a></h3></div>`;
 });
 </script>
 </body>

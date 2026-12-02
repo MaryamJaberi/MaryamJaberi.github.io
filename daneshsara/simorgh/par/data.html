@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>میزِ داده — پَرِ سیمرغ</title>
+<meta name="description" content="همهٔ ادعاهای عددیِ این پروژه در یک جدول — با منبع، ردهٔ اعتبار، و آنچه هر کدام را رد می‌کند.">
+<meta property="og:title" content="میزِ داده — پَرِ سیمرغ">
+<meta property="og:description" content="همهٔ ادعاهای عددیِ این پروژه در یک جدول — با منبع، ردهٔ اعتبار، و آنچه هر کدام را رد می‌کند.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Lalezar&family=Markazi+Text:wght@400;600&family=Gulzar&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/tools.css">
+<script>window.SHELL_BASE="";window.SHELL_ASSETS="assets/";window.SHELL_OTHER=null;</script>
+<script defer src="assets/art.js"></script>
+<script defer src="assets/shell.js"></script>
+<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
+<body>
+<div class="wrap">
+<header class="hero db">
+  <div class="txt">
+    <p class="kick">لایهٔ داده</p>
+    <h1>میزِ داده</h1>
+    <p class="dek">هر عددی که در این سایت خوانده‌اید، این‌جا یک سطر است — با منبعش،
+      با ردهٔ اعتبارش، و با یک چیزِ نامعمول: <b>آنچه ردش می‌کند</b>.
+      اگر ادعایی نمی‌تواند بگوید چه شواهدی آن را باطل می‌کند، ادعا نیست؛ شعار است.</p>
+    <div class="intro-kit" style="border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:1.1rem 1.2rem;margin:1.6rem 0 0">
+      <p style="margin:0 0 .6rem;color:var(--zar);font-weight:700">این بخش چطور کار می‌کند</p>
+      <p style="margin:0 0 .7rem">
+        هر چیزی که در این مجموعه ادعا شده، یک جای مشخص برای وارسی دارد. شش صفحه هست و هر کدام کارِ خودش را می‌کند:
+      </p>
+      <ul style="margin:0 0 .7rem;padding-inline-start:1.2rem;line-height:2">
+        <li><b><a href="data.html">میزِ داده</a></b> — هر ادعا یک سطر: منبع، ردهٔ اعتبار، و آنچه ردش می‌کند.</li>
+        <li><b><a href="inspect.html">بازرسیِ ادعا</a></b> — اگر به سطری شک داری، چهار قدم که خودت وارسی‌اش کنی.</li>
+        <li><b><a href="argmap.html">نقشهٔ استدلال</a></b> — کل استدلال روی یک صفحه؛ می‌بینی هر ادعا به کجا وصل است.</li>
+        <li><b><a href="audit.html">دفترِ ممیزی</a></b> — ضعف‌هایی که خودمان پیدا کردیم، نه نقدِ مخالفان.</li>
+        <li><b><a href="health.html">سلامتِ دیتاست</a></b> — همان ممیزی، ولی خودکار: هر بار باز شود، داده را از نو می‌شمارد.</li>
+        <li><b><a href="status.html">وضعیتِ سند</a></b> — این تحلیل تا کِی را می‌بیند و کجایش کهنه شده.</li>
+      </ul>
+      <p style="margin:0;color:var(--muted)">
+        قاعدهٔ همهٔ این صفحه‌ها یکی است: ادعایی که نتواند بگوید چه شواهدی باطلش می‌کند، ادعا نیست.
+      </p>
+    </div>
+    <p class="dek">این صفحه از دلِ متن ساخته نشده — <b>متن از دلِ این ساخته می‌شود</b>.
+      جدولِ زیر تنها منبعِ حقیقتِ عددیِ پروژه است و خطِ زمان و دفترِ ممیزی هر دو نمایی از همین‌اند.</p>
+  </div>
+  <div class="art"><div data-art="ledger"></div></div>
+</header>
+
+<section class="blk" id="tiles"><div class="wrap">
+  <div class="tiles">
+    <div class="tile"><b>۸۴</b><span>ادعای ثبت‌شده</span></div>
+    <div class="tile"><b>۲۱</b><span>ردهٔ ۱ — سند یا دادهٔ اولیه</span></div>
+    <div class="tile"><b>۳۲</b><span>ردهٔ ۲ — پژوهشِ منتشرشده</span></div>
+    <div class="tile em"><b>۳۱</b><span>ردهٔ ۳ — برآورد، گزارش یا مدل</span></div>
+    <div class="tile em"><b>۱۲</b><span>ادعایی که خودِ این سایت به چالش کشیده</span></div>
+  </div>
+  <p class="note">نزدیک به <b>۳۷٪</b> ادعاهای این پروژه
+    ردهٔ ۳ است — برآورد، گزارش یا مدل. این ضعف نیست اگر گفته شود؛ ضعف است اگر پنهان شود.
+    <a href="audit.html">دفترِ ممیزی</a> می‌گوید کدام‌ها سست‌ترند و چرا.</p>
+</div></section>
+
+<section class="blk" id="rahnama"><div class="wrap">
+  <h2>سه رده، و معنیِ دقیقشان</h2>
+  <div class="tiers">
+    <div class="td tc1"><b>ردهٔ ۱ — دادهٔ اولیه یا سندِ نهادی</b>
+      <p>یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی.</p></div><div class="td tc2"><b>ردهٔ ۲ — پژوهشِ منتشرشده</b>
+      <p>کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند.</p></div><div class="td tc3"><b>ردهٔ ۳ — برآورد، گزارش، یا مدل</b>
+      <p>بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن.</p></div>
+  </div>
+  <p class="note">رده دربارهٔ <b>نوعِ شاهد</b> است، نه دربارهٔ درست بودنِ ادعا.
+    یک برآوردِ ردهٔ ۳ می‌تواند درست باشد و یک سندِ ردهٔ ۱ بد تفسیر شود.
+    رده فقط می‌گوید برای بررسی باید سراغِ چه جور چیزی بروید.</p>
+</div></section>
+
+<section class="blk" id="jadval"><div class="wrap">
+  <h2>همهٔ ادعاها</h2>
+  <div class="filters">
+    <input id="cq" type="search" placeholder="جست‌وجو در ادعاها، منابع و قیدها…" aria-label="جست‌وجو">
+    <div class="chips" role="group" aria-label="فیلترِ موضوع"><button class="chip" data-f="topic" data-v="resistance">مقاومتِ مدنی<i>۱۶</i></button><button class="chip" data-f="topic" data-v="economy">اقتصاد<i>۹</i></button><button class="chip" data-f="topic" data-v="demography">جمعیت<i>۷</i></button><button class="chip" data-f="topic" data-v="politics">سیاست و افکارِ عمومی<i>۸</i></button><button class="chip" data-f="topic" data-v="iran-israel">ایران و اسرائیل<i>۱۱</i></button><button class="chip" data-f="topic" data-v="history">تاریخ<i>۱۸</i></button><button class="chip" data-f="topic" data-v="model">مدلِ خودِ پروژه<i>۱۱</i></button><button class="chip" data-f="topic" data-v="security">امنیت و اروپا<i>۳</i></button><button class="chip" data-f="topic" data-v="war">جنگِ ۱۴۰۴–۱۴۰۵<i>۱</i></button></div>
+    <div class="chips" role="group" aria-label="فیلترِ رده"><button class="chip tc1" data-f="tier" data-v="1">ردهٔ ۱<i>۲۱</i></button><button class="chip tc2" data-f="tier" data-v="2">ردهٔ ۲<i>۳۲</i></button><button class="chip tc3" data-f="tier" data-v="3">ردهٔ ۳<i>۳۱</i></button>
+      <button class="chip warn" data-f="contested" data-v="1">فقط مناقشه‌دارها<i>۱۲</i></button>
+      <button class="chip clear" id="cclear">پاک‌کردنِ فیلترها</button>
+    </div>
+    <p class="count" id="ccount" aria-live="polite"></p>
+  </div>
+  <div class="claims"><article class="cl" id="c-navco-success"
+    data-topic="resistance" data-tier="1"
+    data-contested="0"
+    data-q="در ۳۲۳ خیزشِ ثبت‌شدهٔ ۱۹۰۰–۲۰۰۶، خیزش‌های خشونت‌پرهیز ۵۳٪ و خیزش‌های مسلحانه ۲۶٪ به هدفِ اعلام‌شده‌شان رسیدند. ۵۳٪ در برابر ۲۶٪ چنووث و استفان، why civil resistance works (۲۰۱۱) — دادهٔ navco ">
+  <div class="cl-h">
+    <span class="n">۱</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">در ۳۲۳ خیزشِ ثبت‌شدهٔ ۱۹۰۰–۲۰۰۶، خیزش‌های خشونت‌پرهیز ۵۳٪ و خیزش‌های مسلحانه ۲۶٪ به هدفِ اعلام‌شده‌شان رسیدند.</p>
+  <div class="cl-v"><b>۵۳٪ در برابر ۲۶٪</b><span>۱۹۰۰–۲۰۰۶</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>چنووث و استفان، Why Civil Resistance Works (۲۰۱۱) — دادهٔ NAVCO</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">بازتحلیلِ NAVCO با تعریفِ دیگری از «موفقیت»، یا افزودنِ خیزش‌های پس از ۲۰۰۶، که نسبت را برگرداند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#amar">قدمِ تو</a><a href="rules.html">قاعده‌ها</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#navco-success">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-rule-35"
+    data-topic="resistance" data-tier="1"
+    data-contested="1"
+    data-q="هیچ خیزشی که ۳٫۵٪ جمعیت را به‌طور فعال و پیوسته به میدان آورده باشد در دادهٔ ثبت‌شده شکست نخورده — ولی این یک مشاهدهٔ آماری است، نه قانون. ۳٫۵٪ اریکا چنووث؛ و civil resistance: what everyone needs to know (۲۰۲۱) ">
+  <div class="cl-h">
+    <span class="n">۲</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">هیچ خیزشی که ۳٫۵٪ جمعیت را به‌طور فعال و پیوسته به میدان آورده باشد در دادهٔ ثبت‌شده شکست نخورده — ولی این یک مشاهدهٔ آماری است، نه قانون.</p>
+  <div class="cl-v"><b>۳٫۵٪</b><span>۱۹۰۰–۲۰۰۶</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>اریکا چنووث؛ و Civil Resistance: What Everyone Needs to Know (۲۰۲۱)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">یک خیزشِ مستند با مشارکتِ فعالِ بالای ۳٫۵٪ که به هدفش نرسیده باشد. خودِ چنووث می‌گوید سازمان‌یافتگی و تداوم دستِ‌کم به‌اندازهٔ تعداد مهم‌اند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#amar">قدمِ تو</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#rule-35">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-rule-35-inverse"
+    data-topic="resistance" data-tier="1"
+    data-contested="0"
+    data-q="همان قاعده یعنی در آن خیزش‌های موفق، ۹۶٫۵٪ جمعیت شرکت نکردند. ۹۶٫۵٪ نتیجهٔ حسابیِ همان عدد ">
+  <div class="cl-h">
+    <span class="n">۳</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">همان قاعده یعنی در آن خیزش‌های موفق، ۹۶٫۵٪ جمعیت شرکت نکردند.</p>
+  <div class="cl-v"><b>۹۶٫۵٪</b><span>۱۹۰۰–۲۰۰۶</span><span>محاسبهٔ مستقیم</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>نتیجهٔ حسابیِ همان عدد</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مستقل نیست: حسابِ صرف روی سطرِ rule-35 است. اگر برآوردی معتبر نشان دهد اوجِ مشارکت در خیزش‌های موفق معمولاً بسیار بالاتر از ۳٫۵٪ بوده، سهمِ «شرکت‌نکرده» کوچک‌تر و این سطر رد می‌شود.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#natars">کارتِ «نمی‌خواهم یا می‌ترسم»</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#rule-35-inverse">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-wave-interval"
+    data-topic="resistance" data-tier="1"
+    data-contested="0"
+    data-q="فاصلهٔ میانِ موج‌های اعتراضی کوتاه‌تر شده: از مشروطه تا ۵۷ هفتاد و دو سال؛ از ۹۶ تا امروز چهار موج در هشت سال. ۷۲ سال ← ۸ سال گاه‌شمارِ رویدادها؛ تفصیل در «هفت شب» ">
+  <div class="cl-h">
+    <span class="n">۴</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">فاصلهٔ میانِ موج‌های اعتراضی کوتاه‌تر شده: از مشروطه تا ۵۷ هفتاد و دو سال؛ از ۹۶ تا امروز چهار موج در هشت سال.</p>
+  <div class="cl-v"><b>۷۲ سال ← ۸ سال</b><span>۱۲۸۵–۱۴۰۵</span><span>گاه‌شمار</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>گاه‌شمارِ رویدادها؛ تفصیل در «هفت شب»</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تعریفِ دیگری از «موج» که فاصله‌ها را یکنواخت کند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="nights.html">هفت شب</a><a href="gam.html#amar">قدمِ تو</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#wave-interval">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-defection"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="لحظهٔ تعیین‌کنندهٔ خیزش‌ها، لحظهٔ ریزشِ نیروهای امنیتی است؛ پیوندهای خانوادگی و محلی میانِ معترضان و نیروها یکی از سازوکارهای اصلیِ آن است. کیفی چنووث و استفان، همان پژوهش ">
+  <div class="cl-h">
+    <span class="n">۵</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">لحظهٔ تعیین‌کنندهٔ خیزش‌ها، لحظهٔ ریزشِ نیروهای امنیتی است؛ پیوندهای خانوادگی و محلی میانِ معترضان و نیروها یکی از سازوکارهای اصلیِ آن است.</p>
+  <div class="cl-v"><b>کیفی</b><span>—</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>چنووث و استفان، همان پژوهش</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مجموعه‌ای از خیزش‌های موفق بدونِ ریزشِ معنادارِ نیروهای امنیتی.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#amar">قدمِ تو</a><a href="gam.html#niroo">کارتِ نیروی امنیتی</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#defection">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-success-declining"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="نرخِ موفقیتِ خیزش‌ها — از هر نوع — در دههٔ اخیر افت کرده، چون حکومت‌ها یاد گرفته‌اند. روندِ نزولی کارهای متأخرِ چنووث ">
+  <div class="cl-h">
+    <span class="n">۶</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">نرخِ موفقیتِ خیزش‌ها — از هر نوع — در دههٔ اخیر افت کرده، چون حکومت‌ها یاد گرفته‌اند.</p>
+  <div class="cl-v"><b>روندِ نزولی</b><span>≈۲۰۱۰ به بعد</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>کارهای متأخرِ چنووث</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">نسخهٔ تازهٔ NAVCO یا دادهٔ هم‌ارز که نرخِ موفقیتِ کارزارهای پس از ۲۰۱۰ را برابر یا بالاتر از دهه‌های ۱۹۹۰ و ۲۰۰۰ نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#who">کسانی که مخالف‌اند</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#success-declining">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-preference-falsification"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="مردم ترجیحِ واقعیِ خود را پنهان می‌کنند تا لحظه‌ای که آبشارِ اطلاعاتی بشکند؛ در ۵۷ هم تا هفته‌های آخر خودِ شرکت‌کننده‌ها فکر نمی‌کردند ممکن باشد. کیفی تیمور کوران، private truths, public lies (۱۹۹۵)؛ چارلز کرزمن، the unthinkable revolution in iran (۲۰۰۴) ">
+  <div class="cl-h">
+    <span class="n">۷</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">مردم ترجیحِ واقعیِ خود را پنهان می‌کنند تا لحظه‌ای که آبشارِ اطلاعاتی بشکند؛ در ۵۷ هم تا هفته‌های آخر خودِ شرکت‌کننده‌ها فکر نمی‌کردند ممکن باشد.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۹۸۹ · ۱۳۵۷</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>تیمور کوران، Private Truths, Public Lies (۱۹۹۵)؛ چارلز کرزمن، The Unthinkable Revolution in Iran (۲۰۰۴)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی که نشان دهد پیش از ۵۷ نظرِ عمومی به‌درستی قابلِ اندازه‌گیری و پیش‌بینی بود.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#amar">قدمِ تو</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#preference-falsification">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-oil-strike-57"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="ضربهٔ نهاییِ ۵۷ را اعتصابِ کارگرانِ نفت در پاییزِ ۱۳۵۷ زد — که شبکه‌های کارگری و چپ سازمانش دادند، نه مسجد. کیفی ادبیاتِ انقلاب ۵۷؛ آبراهامیان ">
+  <div class="cl-h">
+    <span class="n">۸</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">ضربهٔ نهاییِ ۵۷ را اعتصابِ کارگرانِ نفت در پاییزِ ۱۳۵۷ زد — که شبکه‌های کارگری و چپ سازمانش دادند، نه مسجد.</p>
+  <div class="cl-v"><b>کیفی</b><span>پاییز ۱۳۵۷</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ادبیاتِ انقلاب ۵۷؛ آبراهامیان</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سندی که نشان دهد هماهنگیِ اعتصابِ نفت از شبکهٔ مسجد آمد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">دو ایران</a><a href="gam.html#kargar">کارتِ کارگر</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#oil-strike-57">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-truckers"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="اعتصاب‌های کامیون‌دارانِ ۱۳۹۷ و ۱۳۹۸ از مؤثرترین حرکت‌های دههٔ اخیر بودند، به یک دلیلِ ساختاری: پخش‌بودن. کیفی ادبیاتِ اعتراضاتِ ایران؛ ارجاع در کتابخانه ">
+  <div class="cl-h">
+    <span class="n">۹</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">اعتصاب‌های کامیون‌دارانِ ۱۳۹۷ و ۱۳۹۸ از مؤثرترین حرکت‌های دههٔ اخیر بودند، به یک دلیلِ ساختاری: پخش‌بودن.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۳۹۷–۱۳۹۸</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ادبیاتِ اعتراضاتِ ایران؛ ارجاع در کتابخانه</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">ارزیابی‌ای که اثرِ اقتصادیِ آن اعتصاب‌ها را ناچیز نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#ranande">کارتِ راننده</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#truckers">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-home-bargaining"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="یکی از ماندگارترین تغییراتِ ۱۴۰۱، جابه‌جاییِ قدرتِ چانه‌زنی داخلِ خودِ خانه بود — نه در خیابان. کیفی پژوهشِ محمدعلی کدیور دربارهٔ ۱۴۰۱ ">
+  <div class="cl-h">
+    <span class="n">۱۰</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">یکی از ماندگارترین تغییراتِ ۱۴۰۱، جابه‌جاییِ قدرتِ چانه‌زنی داخلِ خودِ خانه بود — نه در خیابان.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۴۰۱</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>پژوهشِ محمدعلی کدیور دربارهٔ ۱۴۰۱</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">پیمایشی که نشان دهد ساختارِ قدرت در خانواده‌ها پس از ۱۴۰۱ تغییرِ معناداری نکرد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#khanedar">کارتِ زنِ خانه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#home-bargaining">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-student-movement"
+    data-topic="resistance" data-tier="2"
+    data-contested="1"
+    data-q="جنبشِ دانشجویی به‌تنهایی هرگز در ایران حکومتی را عوض نکرده؛ ۷۸ و ۸۸ و ۱۴۰۱ همه شروعِ درخشان داشتند و به‌تنهایی ماندند. کیفی ارزیابیِ خودِ این مجموعه بر پایهٔ گاه‌شمار ">
+  <div class="cl-h">
+    <span class="n">۱۱</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">جنبشِ دانشجویی به‌تنهایی هرگز در ایران حکومتی را عوض نکرده؛ ۷۸ و ۸۸ و ۱۴۰۱ همه شروعِ درخشان داشتند و به‌تنهایی ماندند.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۳۷۸ · ۱۳۸۸ · ۱۴۰۱</span><span>گاه‌شمار</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ارزیابیِ خودِ این مجموعه بر پایهٔ گاه‌شمار</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">موردی که در آن اعتراضِ دانشجویی به‌تنهایی تغییرِ حکومتی آورده باشد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#daneshjoo">کارتِ دانشجو</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#student-movement">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-bazaar-lever"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="در مشروطه و در ۵۷، بستنِ بازار یکی از دو سه اهرمی بود که واقعاً کار کرد. کیفی ادبیاتِ مشروطه و ۵۷؛ نیکی کدی ">
+  <div class="cl-h">
+    <span class="n">۱۲</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">در مشروطه و در ۵۷، بستنِ بازار یکی از دو سه اهرمی بود که واقعاً کار کرد.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۲۸۵ · ۱۳۵۷</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ادبیاتِ مشروطه و ۵۷؛ نیکی کدی</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تحلیلی که سهمِ بازار در آن دو رویداد را حاشیه‌ای نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#kasb">کارتِ کاسب</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#bazaar-lever">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-kadivar-durability"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="دموکراسی‌هایی که از بسیجِ طولانی و سازمان‌یافتهٔ مردمی بیرون آمده‌اند بیشتر دوام آورده‌اند تا آن‌هایی که در سکون متولد شدند: در تحلیلِ بقای ۱۱۲ دموکراسیِ تازه در ۸۰ کشور، هرچه بسیج طولانی‌تر، احتمالِ ماندنِ دموکراسی بیشتر. ۱۱۲ دموکراسی · ۸۰ کشور محمدعلی کدیور، «mass mobilization and the durability of new democracies»، american sociological review ۸۳(۲): ۳۹۰–۴۱۷ (۲۰۱۸) سازوکاری که کدیور نشان می‌دهد «ساختارِ سازمانی» است: کادرِ رهبری، پیوند با جامعه، و مهارِ دولتِ پس از گذار. کارتِ «تنگ‌دست» آن را به «شبکهٔ روزمرهٔ کمکِ متقابل» تعمیم داده که نزدیک است ولی همان نیست. اینکه شوراهای صنفیِ معلمان «پیوسته‌ترین تشکل»اند هنوز سطرِ جدا ندارد.">
+  <div class="cl-h">
+    <span class="n">۱۳</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">دموکراسی‌هایی که از بسیجِ طولانی و سازمان‌یافتهٔ مردمی بیرون آمده‌اند بیشتر دوام آورده‌اند تا آن‌هایی که در سکون متولد شدند: در تحلیلِ بقای ۱۱۲ دموکراسیِ تازه در ۸۰ کشور، هرچه بسیج طولانی‌تر، احتمالِ ماندنِ دموکراسی بیشتر.</p>
+  <div class="cl-v"><b>۱۱۲ دموکراسی · ۸۰ کشور</b><span>نیم‌قرنِ اخیر</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>محمدعلی کدیور، «Mass Mobilization and the Durability of New Democracies»، American Sociological Review ۸۳(۲): ۳۹۰–۴۱۷ (۲۰۱۸)</dd>
+    <dt>قید</dt><dd class="warn-i">سازوکاری که کدیور نشان می‌دهد «ساختارِ سازمانی» است: کادرِ رهبری، پیوند با جامعه، و مهارِ دولتِ پس از گذار. کارتِ «تنگ‌دست» آن را به «شبکهٔ روزمرهٔ کمکِ متقابل» تعمیم داده که نزدیک است ولی همان نیست. اینکه شوراهای صنفیِ معلمان «پیوسته‌ترین تشکل»اند هنوز سطرِ جدا ندارد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">بازتحلیلی با دادهٔ گسترده‌تر که نشان دهد طولِ بسیج پیش از گذار با دوامِ دموکراسیِ بعدی رابطه‌ای ندارد یا رابطه‌اش منفی است.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#moallem">کارتِ معلم</a><a href="gam.html#faghir">کارتِ تنگ‌دست</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#kadivar-durability">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-admin-noncooperation"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="«عدمِ همکاریِ اداری» در فهرستِ ۱۹۸ روشِ جین شارپ یک خانوادهٔ کامل است: امتناعِ گزینشی از کمک، بستنِ مسیرِ فرمان و اطلاعات، کُندکاری و ممانعت، عدمِ همکاریِ اداریِ عمومی، و ناکارآمدیِ عمدی. روش‌های ۱۴۲–۱۴۷ جین شارپ، the politics of nonviolent action، جلدِ ۲: the methods of nonviolent action (۱۹۷۳) شارپ فهرست و نمونهٔ تاریخی می‌دهد، نه اندازه‌گیریِ خطر. اینکه این روش‌ها «تقریباً غیرقابلِ‌مجازات»اند برداشتِ کارت است و هنوز شاهدِ مستقل ندارد.">
+  <div class="cl-h">
+    <span class="n">۱۴</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">«عدمِ همکاریِ اداری» در فهرستِ ۱۹۸ روشِ جین شارپ یک خانوادهٔ کامل است: امتناعِ گزینشی از کمک، بستنِ مسیرِ فرمان و اطلاعات، کُندکاری و ممانعت، عدمِ همکاریِ اداریِ عمومی، و ناکارآمدیِ عمدی.</p>
+  <div class="cl-v"><b>روش‌های ۱۴۲–۱۴۷</b><span>فهرستِ ۱۹۷۳</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>جین شارپ، The Politics of Nonviolent Action، جلدِ ۲: The Methods of Nonviolent Action (۱۹۷۳)</dd>
+    <dt>قید</dt><dd class="warn-i">شارپ فهرست و نمونهٔ تاریخی می‌دهد، نه اندازه‌گیریِ خطر. اینکه این روش‌ها «تقریباً غیرقابلِ‌مجازات»اند برداشتِ کارت است و هنوز شاهدِ مستقل ندارد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">برای خودِ فهرست: متنِ شارپ. برای ادعای کارت: شواهدی که نشان دهد کارمندانی که این روش‌ها را به کار برده‌اند به همان شدتِ معترضانِ خیابانی مجازات شده‌اند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#karmand">کارتِ کارمند</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#admin-noncooperation">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-common-knowledge"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="برای هماهنگی، دانستن کافی نیست؛ «دانشِ مشترک» لازم است — هر کس باید بداند که بقیه هم می‌دانند. آیین‌ها، مراسم و رویدادهای همگانی ابزارهای ساختنِ همین دانش‌اند. کیفی مایکل سوک-یانگ چوی، rational ritual: culture, coordination, and common knowledge (پرینستون، ۲۰۰۱؛ ویراستِ ۲۰۱۳) اینکه یک ترانه «از یک بیانیه خطرناک‌تر است» برداشتِ کارت است؛ چوی سازوکار را توضیح می‌دهد، نه این مقایسه را.">
+  <div class="cl-h">
+    <span class="n">۱۵</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">برای هماهنگی، دانستن کافی نیست؛ «دانشِ مشترک» لازم است — هر کس باید بداند که بقیه هم می‌دانند. آیین‌ها، مراسم و رویدادهای همگانی ابزارهای ساختنِ همین دانش‌اند.</p>
+  <div class="cl-v"><b>کیفی</b><span>—</span><span>چارچوبِ نظری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مایکل سوک-یانگ چوی، Rational Ritual: Culture, Coordination, and Common Knowledge (پرینستون، ۲۰۰۱؛ ویراستِ ۲۰۱۳)</dd>
+    <dt>قید</dt><dd class="warn-i">اینکه یک ترانه «از یک بیانیه خطرناک‌تر است» برداشتِ کارت است؛ چوی سازوکار را توضیح می‌دهد، نه این مقایسه را.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدِ تجربی که نشان دهد مشارکت در کنشِ جمعی به دانستنِ «اینکه دیگران هم می‌دانند» حساس نیست.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#honar">کارتِ هنرمند</a><a href="game.html#par">پَر</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#common-knowledge">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-external-support"
+    data-topic="resistance" data-tier="2"
+    data-contested="0"
+    data-q="در دادهٔ چنووث و استفان، حمایتِ دولتِ خارجی با موفقیتِ شورش‌های مسلحانه همبسته است، نه با موفقیتِ خیزش‌های خشونت‌پرهیز؛ مطالعهٔ بعدیِ همان دو شاهدی نیافت که حمایتِ بیرونی برای پیروزیِ کارزارِ خشونت‌پرهیز لازم یا کافی باشد. کیفی چنووث و استفان، why civil resistance works (۲۰۱۱)؛ همان دو، the role of external support in nonviolent campaigns (icnc، ۲۰۲۱) این پژوهش دربارهٔ حمایتِ دولت‌هاست، نه دیاسپورا. اینکه دیاسپورا در مستندسازی، کمک به خانوادهٔ زندانی و زیرساختِ فنی مؤثرتر است، توصیهٔ کارت است و هنوز سطرِ جدا ندارد.">
+  <div class="cl-h">
+    <span class="n">۱۶</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مقاومتِ مدنی</span>
+  </div>
+  <p class="cl-s">در دادهٔ چنووث و استفان، حمایتِ دولتِ خارجی با موفقیتِ شورش‌های مسلحانه همبسته است، نه با موفقیتِ خیزش‌های خشونت‌پرهیز؛ مطالعهٔ بعدیِ همان دو شاهدی نیافت که حمایتِ بیرونی برای پیروزیِ کارزارِ خشونت‌پرهیز لازم یا کافی باشد.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۹۰۰–۲۰۰۶</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>چنووث و استفان، Why Civil Resistance Works (۲۰۱۱)؛ همان دو، The Role of External Support in Nonviolent Campaigns (ICNC، ۲۰۲۱)</dd>
+    <dt>قید</dt><dd class="warn-i">این پژوهش دربارهٔ حمایتِ دولت‌هاست، نه دیاسپورا. اینکه دیاسپورا در مستندسازی، کمک به خانوادهٔ زندانی و زیرساختِ فنی مؤثرتر است، توصیهٔ کارت است و هنوز سطرِ جدا ندارد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">بازتحلیلی که نشان دهد حمایتِ بیرونی احتمالِ موفقیتِ کارزارهای خشونت‌پرهیز را به‌طورِ معنادار بالا می‌برد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#mohajer">کارتِ مهاجر</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#external-support">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-secularism-survey"
+    data-topic="politics" data-tier="1"
+    data-contested="1"
+    data-q="۷۲٫۹٪ موافقِ جدایی نهادِ دین از حکومت — بر پایهٔ پیمایشِ خودِ دستگاهِ حاکم، که در هشت سال از ۳۰٫۷٪ به اینجا رسیده. ۳۰٫۷٪ ← ۷۲٫۹٪ پیمایشِ منتشرشده از سوی دستگاهِ پیمایشیِ حاکمیت، نقل‌شده در گزارشِ مبنا قوی‌ترین عددِ پروژه از این نظر که از منبعِ مخالف می‌آید. ولی تفسیرش محدود است: این پشتیبانی از براندازی یا از هیچ آلترناتیوِ مشخصی نیست.">
+  <div class="cl-h">
+    <span class="n">۱۷</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">۷۲٫۹٪ موافقِ جدایی نهادِ دین از حکومت — بر پایهٔ پیمایشِ خودِ دستگاهِ حاکم، که در هشت سال از ۳۰٫۷٪ به اینجا رسیده.</p>
+  <div class="cl-v"><b>۳۰٫۷٪ ← ۷۲٫۹٪</b><span>≈۸ سال</span><span>پیمایش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>پیمایشِ منتشرشده از سوی دستگاهِ پیمایشیِ حاکمیت، نقل‌شده در گزارشِ مبنا</dd>
+    <dt>قید</dt><dd class="warn-i">قوی‌ترین عددِ پروژه از این نظر که از منبعِ مخالف می‌آید. ولی تفسیرش محدود است: این پشتیبانی از براندازی یا از هیچ آلترناتیوِ مشخصی نیست.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">متنِ اصلیِ پیمایش که پرسش را جورِ دیگری صورت‌بندی کرده باشد، یا نمونه‌گیریِ غیرِ نماینده.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#par">پَرِ یکم</a><a href="gam.html#amar">قدمِ تو</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#secularism-survey">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-coordination-game"
+    data-topic="politics" data-tier="2"
+    data-contested="0"
+    data-q="این یک بازیِ مجموع‌صفر نیست؛ یک بازیِ هماهنگی با تعادل‌های چندگانه است — پس تقاضا اشباع است و منابع باید صرفِ ساختنِ باورِ مشترک شود. کیفی نظریهٔ بازی؛ ادبیاتِ آبشارِ اطلاعاتی (کوران، شلینگ) ">
+  <div class="cl-h">
+    <span class="n">۱۸</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">این یک بازیِ مجموع‌صفر نیست؛ یک بازیِ هماهنگی با تعادل‌های چندگانه است — پس تقاضا اشباع است و منابع باید صرفِ ساختنِ باورِ مشترک شود.</p>
+  <div class="cl-v"><b>کیفی</b><span>—</span><span>چارچوبِ نظری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>نظریهٔ بازی؛ ادبیاتِ آبشارِ اطلاعاتی (کوران، شلینگ)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی که نشان دهد مسئله همچنان متقاعدکردنِ مردم دربارهٔ وضعِ موجود است، نه نبودِ گزینهٔ بعدی.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#rah">سه راه</a><a href="rules.html">قاعده‌ها</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#coordination-game">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-revolutionary-durability"
+    data-topic="politics" data-tier="2"
+    data-contested="1"
+    data-q="نظام‌هایی که از دلِ یک انقلابِ اجتماعیِ واقعی بیرون آمده‌اند — با حزب و ارتشِ خودساخته — به‌طرزِ غیرعادی بادوام‌اند. سپاه، ارتشِ شاه نیست. کیفی ادبیاتِ دوامِ رژیم‌های انقلابی (لویتسکی و وِی) این نقدی است بر خودِ این پروژه: قیاسِ ایرانِ امروز با اروپای شرقیِ ۱۹۸۹ را زیرِ سؤال می‌برد.">
+  <div class="cl-h">
+    <span class="n">۱۹</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">نظام‌هایی که از دلِ یک انقلابِ اجتماعیِ واقعی بیرون آمده‌اند — با حزب و ارتشِ خودساخته — به‌طرزِ غیرعادی بادوام‌اند. سپاه، ارتشِ شاه نیست.</p>
+  <div class="cl-v"><b>کیفی</b><span>—</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ادبیاتِ دوامِ رژیم‌های انقلابی (لویتسکی و وِی)</dd>
+    <dt>قید</dt><dd class="warn-i">این نقدی است بر خودِ این پروژه: قیاسِ ایرانِ امروز با اروپای شرقیِ ۱۹۸۹ را زیرِ سؤال می‌برد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">موردِ کافیِ رژیم‌های انقلابی که با فشارِ مدنی فروپاشیده‌اند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#who">کسانی که مخالف‌اند</a><a href="library.html">کتابخانه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#revolutionary-durability">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-iraq-2003"
+    data-topic="politics" data-tier="2"
+    data-contested="0"
+    data-q="در ۲۰۰۳ انحلالِ یک‌بارهٔ ارتش و دستگاهِ حزبی، دولت را از بین برد — نه پاکش کرد و نه دموکراسی آورد. کیفی ادبیاتِ عراقِ پس از ۲۰۰۳؛ ارجاع در بخشِ «بعد از سقوط» کتابخانه ">
+  <div class="cl-h">
+    <span class="n">۲۰</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">در ۲۰۰۳ انحلالِ یک‌بارهٔ ارتش و دستگاهِ حزبی، دولت را از بین برد — نه پاکش کرد و نه دموکراسی آورد.</p>
+  <div class="cl-v"><b>کیفی</b><span>۲۰۰۳</span><span>موردِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ادبیاتِ عراقِ پس از ۲۰۰۳؛ ارجاع در بخشِ «بعد از سقوط» کتابخانه</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">ارزیابی‌ای که انحلالِ یک‌بارهٔ نهادهای امنیتی را در جایی موفق نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#who">کسانی که مخالف‌اند</a><a href="library.html#bad">بعد از سقوط</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#iraq-2003">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-michels"
+    data-topic="politics" data-tier="2"
+    data-contested="1"
+    data-q="«هر نهادی تا وقتی بیرون از قدرت است متحدِ مردم است» صورتِ دیگری از قانونِ آهنینِ الیگارشیِ میخلز است — و نقض دارد. کیفی رابرت میخلز؛ نقضِ موردی: کلیسای کاتولیکِ لهستان پس از ۱۹۸۹، کنگرهٔ ملیِ آفریقا خودِ متنِ «دو ایران» این قاعده را به‌خاطرِ جبرگرایی نقد می‌کند.">
+  <div class="cl-h">
+    <span class="n">۲۱</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">«هر نهادی تا وقتی بیرون از قدرت است متحدِ مردم است» صورتِ دیگری از قانونِ آهنینِ الیگارشیِ میخلز است — و نقض دارد.</p>
+  <div class="cl-v"><b>کیفی</b><span>—</span><span>چارچوبِ نظری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>رابرت میخلز؛ نقضِ موردی: کلیسای کاتولیکِ لهستان پس از ۱۹۸۹، کنگرهٔ ملیِ آفریقا</dd>
+    <dt>قید</dt><dd class="warn-i">خودِ متنِ «دو ایران» این قاعده را به‌خاطرِ جبرگرایی نقد می‌کند.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">همان دو نقضِ موردی که در متن آمده — و هر موردِ سومی مثلِ آن‌ها.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">دو ایران</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#michels">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-coalition-size"
+    data-topic="politics" data-tier="3"
+    data-contested="1"
+    data-q="ائتلافِ حاکم ۱۰–۱۵٪ و اکثریتِ مقابل ۸۰–۸۵٪ — ولی این برآوردِ کیفیِ دو تحلیل‌گر است، نه یافتهٔ پیمایشی. ۱۰–۱۵٪ در برابر ۸۰–۸۵٪ برآوردِ کیفیِ دو تحلیل‌گر، نقل‌شده در گزارشِ مبنا خودِ سند می‌گوید آنچه با داده قابلِ دفاع است این است: «اکثریتی بزرگ، جایی میان دوسوم تا سه‌چهارم». استدلال به بازهٔ محافظه‌کارانه هم مقاوم است.">
+  <div class="cl-h">
+    <span class="n">۲۲</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">ائتلافِ حاکم ۱۰–۱۵٪ و اکثریتِ مقابل ۸۰–۸۵٪ — ولی این برآوردِ کیفیِ دو تحلیل‌گر است، نه یافتهٔ پیمایشی.</p>
+  <div class="cl-v"><b>۱۰–۱۵٪ در برابر ۸۰–۸۵٪</b><span>≈۱۴۰۴</span><span>برآوردِ کیفی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>برآوردِ کیفیِ دو تحلیل‌گر، نقل‌شده در گزارشِ مبنا</dd>
+    <dt>قید</dt><dd class="warn-i">خودِ سند می‌گوید آنچه با داده قابلِ دفاع است این است: «اکثریتی بزرگ، جایی میان دوسوم تا سه‌چهارم». استدلال به بازهٔ محافظه‌کارانه هم مقاوم است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">هر پیمایشِ مستقلِ قابلِ اتکا — که وجود ندارد. تا آن زمان این عدد احرازشدنی نیست.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#chars">نقش‌ها</a><a href="roles.html">۴۷ نقش</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#coalition-size">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-transitional-justice"
+    data-topic="politics" data-tier="2"
+    data-contested="0"
+    data-q="ادبیاتِ عدالتِ انتقالی بر یک نکته هم‌صداست: آنچه در زمانِ سرکوب ثبت و نگه‌داری شود، دامنهٔ حقیقت‌یابی و دادرسیِ پس از گذار را تعیین می‌کند. کیفی جان الستر، closing the books (۲۰۰۴)؛ پریسیلا هاینر، unspeakable truths (۲۰۰۱)؛ روتی تایتل، transitional justice (۲۰۰۰) این جمع‌بندیِ ما از سه کتاب است، نه یافتهٔ کمّیِ یکی از آن‌ها؛ هیچ‌کدام برای «سقفِ عدالتِ فردا» عددی نمی‌دهند.">
+  <div class="cl-h">
+    <span class="n">۲۳</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">ادبیاتِ عدالتِ انتقالی بر یک نکته هم‌صداست: آنچه در زمانِ سرکوب ثبت و نگه‌داری شود، دامنهٔ حقیقت‌یابی و دادرسیِ پس از گذار را تعیین می‌کند.</p>
+  <div class="cl-v"><b>کیفی</b><span>گذارهای ۱۹۸۰–۲۰۰۰</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>جان الستر، Closing the Books (۲۰۰۴)؛ پریسیلا هاینر، Unspeakable Truths (۲۰۰۱)؛ روتی تایتل، Transitional Justice (۲۰۰۰)</dd>
+    <dt>قید</dt><dd class="warn-i">این جمع‌بندیِ ما از سه کتاب است، نه یافتهٔ کمّیِ یکی از آن‌ها؛ هیچ‌کدام برای «سقفِ عدالتِ فردا» عددی نمی‌دهند.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">گذارهایی که در آن‌ها، با وجودِ نبودِ سوابقِ دورهٔ سرکوب، حقیقت‌یابی یا دادرسی به همان اندازه پیش رفته باشد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#darman">کارتِ کادرِ درمان</a><a href="gam.html#vakil">کارتِ وکیل</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#transitional-justice">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-elite-split"
+    data-topic="politics" data-tier="2"
+    data-contested="1"
+    data-q="در مطالعهٔ تطبیقیِ گذار از اقتدارگرایی، گذاری پیدا نشد که آغازش — مستقیم یا غیرمستقیم — پیامدِ شکافی مهم درونِ خودِ رژیم نباشد. کیفی گیرمو اودانل و فیلیپ اشمیتر، transitions from authoritarian rule: tentative conclusions about uncertain democracies (۱۹۸۶) اودانل و اشمیتر از شکافِ «درونِ رژیم» حرف می‌زنند، نه مشخصاً ریزشِ نخبگانِ اقتصادی که کارت می‌گوید. ادعای دومِ کارت — «بیشترین اثر به‌ازای هر ریال در دفاعِ حقوقی و خانوادهٔ زندانی است» — در هیچ گزارشی پیدا نشد؛ تا منبع پیدا شود باید نرم یا حذف شود.">
+  <div class="cl-h">
+    <span class="n">۲۴</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">سیاست و افکارِ عمومی</span>
+  </div>
+  <p class="cl-s">در مطالعهٔ تطبیقیِ گذار از اقتدارگرایی، گذاری پیدا نشد که آغازش — مستقیم یا غیرمستقیم — پیامدِ شکافی مهم درونِ خودِ رژیم نباشد.</p>
+  <div class="cl-v"><b>کیفی</b><span>گذارهای ۱۹۷۴–۱۹۸۶</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>گیرمو اودانل و فیلیپ اشمیتر، Transitions from Authoritarian Rule: Tentative Conclusions about Uncertain Democracies (۱۹۸۶)</dd>
+    <dt>قید</dt><dd class="warn-i">اودانل و اشمیتر از شکافِ «درونِ رژیم» حرف می‌زنند، نه مشخصاً ریزشِ نخبگانِ اقتصادی که کارت می‌گوید. ادعای دومِ کارت — «بیشترین اثر به‌ازای هر ریال در دفاعِ حقوقی و خانوادهٔ زندانی است» — در هیچ گزارشی پیدا نشد؛ تا منبع پیدا شود باید نرم یا حذف شود.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">گذاری مستند که بی‌هیچ شکافِ درونیِ رژیم آغاز شده باشد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#pooldar">کارتِ کسی که پول دارد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#elite-split">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-poverty"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="نرخِ فقر در دو سال حدود هشت واحد بالا رفت و روی ۳۰٪ تثبیت شد. ۳۰٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۲۵</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">نرخِ فقر در دو سال حدود هشت واحد بالا رفت و روی ۳۰٪ تثبیت شد.</p>
+  <div class="cl-v"><b>۳۰٪</b><span>≈۱۴۰۰–۱۴۰۲</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ رسمیِ خطِ فقر که تثبیت روی ۳۰٪ را نشان ندهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html">متنِ کاملِ بازی</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#poverty">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-middle-class"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="طبقهٔ متوسط از ۸۴٪ (سناریوی بدونِ تحریم) به ۵۶٪ واقعیت افتاد — اختلافِ ≈۲۸ واحد، بیست و چند میلیون نفر. ۸۴٪ ← ۵۶٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها عددِ ۸۴٪ یک سناریوی فرضی است نه اندازه‌گیری؛ پس این اختلاف یک برآوردِ مدل‌شده است.">
+  <div class="cl-h">
+    <span class="n">۲۶</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">طبقهٔ متوسط از ۸۴٪ (سناریوی بدونِ تحریم) به ۵۶٪ واقعیت افتاد — اختلافِ ≈۲۸ واحد، بیست و چند میلیون نفر.</p>
+  <div class="cl-v"><b>۸۴٪ ← ۵۶٪</b><span>≈۱۳۹۰–۱۴۰۲</span><span>برآوردِ ضدواقعی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">عددِ ۸۴٪ یک سناریوی فرضی است نه اندازه‌گیری؛ پس این اختلاف یک برآوردِ مدل‌شده است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مدلِ ضدواقعیِ دیگری با فرض‌های متفاوت که شکاف را به‌مراتب کوچک‌تر بدهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html">متنِ کاملِ بازی</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#middle-class">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-informal"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="حدودِ ۶۰٪ اشتغالِ ایران غیررسمی است — یعنی یک هفته توقفِ کار، یک هفته گرسنگی. ۶۰٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۲۷</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">حدودِ ۶۰٪ اشتغالِ ایران غیررسمی است — یعنی یک هفته توقفِ کار، یک هفته گرسنگی.</p>
+  <div class="cl-v"><b>۶۰٪</b><span>≈۱۴۰۲</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">آمارِ ILO یا مرکز آمار که سهمِ غیررسمی را به‌مراتب کمتر بدهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html">متنِ کاملِ بازی</a><a href="gam.html#khatar">بخشِ خطر</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#informal">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-braindrain"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="هزینهٔ فرارِ مغزها ≈۵۰ میلیارد دلار در سال — در برابرِ کلِ صادراتِ نفتِ ۲۰۱۹ که ≈۲۰ میلیارد دلار بود. ≈۵۰ میلیارد $/سال برآوردِ منسوب به بانک جهانی، نقل‌شده در گزارشِ مبنا ارجاعِ دقیق به گزارشِ بانک جهانی در متن نیامده؛ این ضعیف‌ترین حلقهٔ استنادیِ بخشِ اقتصاد است.">
+  <div class="cl-h">
+    <span class="n">۲۸</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">هزینهٔ فرارِ مغزها ≈۵۰ میلیارد دلار در سال — در برابرِ کلِ صادراتِ نفتِ ۲۰۱۹ که ≈۲۰ میلیارد دلار بود.</p>
+  <div class="cl-v"><b>≈۵۰ میلیارد $/سال</b><span>۲۰۱۹ به بعد</span><span>برآورد</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>برآوردِ منسوب به بانک جهانی، نقل‌شده در گزارشِ مبنا</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ دقیق به گزارشِ بانک جهانی در متن نیامده؛ این ضعیف‌ترین حلقهٔ استنادیِ بخشِ اقتصاد است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">یافتنِ گزارشِ اصلیِ بانک جهانی و دیدنِ اینکه عدد یا روشِ آن چیزِ دیگری است.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#braindrain">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-gdp-capita"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="درآمدِ سرانه ۵٬۶۱۷ دلار (۲۰۲۵، قیمتِ ثابتِ ۲۰۱۵) در برابرِ ۷٬۴۴۲ دلار در ۱۹۷۶. ۵٬۶۱۷$ در برابر ۷٬۴۴۲$ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۲۹</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">درآمدِ سرانه ۵٬۶۱۷ دلار (۲۰۲۵، قیمتِ ثابتِ ۲۰۱۵) در برابرِ ۷٬۴۴۲ دلار در ۱۹۷۶.</p>
+  <div class="cl-v"><b>۵٬۶۱۷$ در برابر ۷٬۴۴۲$</b><span>۱۹۷۶ ← ۲۰۲۵</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ WDI با همان مبنای قیمتی که این دو رقم را تأیید نکند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#gdp-capita">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-inflation"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="تورمِ نقطه‌به‌نقطه ۸۷٫۹٪ (تیر ۱۴۰۵)؛ پوششِ سبدِ معیشت ≈۴۴٪. ۸۷٫۹٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۰</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">تورمِ نقطه‌به‌نقطه ۸۷٫۹٪ (تیر ۱۴۰۵)؛ پوششِ سبدِ معیشت ≈۴۴٪.</p>
+  <div class="cl-v"><b>۸۷٫۹٪</b><span>تیر ۱۴۰۵</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ رسمیِ تورم برای همان ماه با رقمِ متفاوت.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#inflation">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-food-inflation"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="تورمِ خوراکی ۱۱۲٫۷٪ در برابرِ تورمِ عمومی — یعنی شوک بیشتر روی دهک‌های پایین می‌نشیند. ۱۱۲٫۷٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۱</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">تورمِ خوراکی ۱۱۲٫۷٪ در برابرِ تورمِ عمومی — یعنی شوک بیشتر روی دهک‌های پایین می‌نشیند.</p>
+  <div class="cl-v"><b>۱۱۲٫۷٪</b><span>≈۱۴۰۵</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تفکیکِ رسمیِ تورمِ گروه‌های کالایی که این شکاف را نشان ندهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#naghd">میزِ نقد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#food-inflation">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-growth-no-poverty"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="رشدِ اقتصادیِ ۴٫۵ درصدیِ ۱۴۰۲ نرخِ فقر را پایین نیاورد — رشدِ کل، توزیع نیست. ۴٫۵٪ رشد، فقر ثابت «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۲</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">رشدِ اقتصادیِ ۴٫۵ درصدیِ ۱۴۰۲ نرخِ فقر را پایین نیاورد — رشدِ کل، توزیع نیست.</p>
+  <div class="cl-v"><b>۴٫۵٪ رشد، فقر ثابت</b><span>۱۴۰۲</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ فقر که در همان سال کاهشِ معنادار نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#naghd">میزِ نقد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#growth-no-poverty">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-grad-unemployment"
+    data-topic="economy" data-tier="3"
+    data-contested="0"
+    data-q="۴۰٪ بیکارانِ کشور فارغ‌التحصیلِ دانشگاهی‌اند. ۴۰٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۳</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">اقتصاد</span>
+  </div>
+  <p class="cl-s">۴۰٪ بیکارانِ کشور فارغ‌التحصیلِ دانشگاهی‌اند.</p>
+  <div class="cl-v"><b>۴۰٪</b><span>≈۱۴۰۲</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">آمارِ رسمیِ بیکاری به تفکیکِ تحصیلات با نسبتِ متفاوت.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html">متنِ کاملِ بازی</a><a href="gam.html#motekhases">کارتِ متخصص</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#grad-unemployment">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-fertility"
+    data-topic="demography" data-tier="3"
+    data-contested="0"
+    data-q="باروری ۱٫۳۵ تا ۱٫۷ — زیرِ سطحِ جانشینی. ۱٫۳۵–۱٫۷ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۴</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">باروری ۱٫۳۵ تا ۱٫۷ — زیرِ سطحِ جانشینی.</p>
+  <div class="cl-v"><b>۱٫۳۵–۱٫۷</b><span>≈۱۴۰۲–۱۴۰۵</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ رسمیِ باروریِ کل با رقمِ بالاتر از ۲٫۱.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#fertility">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-students"
+    data-topic="demography" data-tier="3"
+    data-contested="0"
+    data-q="جمعیتِ دانشجویی از اوجِ ۴٫۸ میلیون به حدودِ ۳٫۱۸ میلیون سقوط کرده. ۴٫۸م ← ۳٫۱۸م «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۵</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">جمعیتِ دانشجویی از اوجِ ۴٫۸ میلیون به حدودِ ۳٫۱۸ میلیون سقوط کرده.</p>
+  <div class="cl-v"><b>۴٫۸م ← ۳٫۱۸م</b><span>≈۱۳۹۴–۱۴۰۳</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">آمارِ مؤسسهٔ پژوهش و برنامه‌ریزی آموزش عالی با روندِ متفاوت.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#si">سی مرغ</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#students">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-aging"
+    data-topic="demography" data-tier="3"
+    data-contested="0"
+    data-q="سالمندی با پنج برابرِ نرخِ رشدِ کلِ جمعیت پیش می‌رود. ۵× نرخِ رشدِ کل «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۶</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">سالمندی با پنج برابرِ نرخِ رشدِ کلِ جمعیت پیش می‌رود.</p>
+  <div class="cl-v"><b>۵× نرخِ رشدِ کل</b><span>≈۱۴۰۰ به بعد</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">هرمِ سنیِ رسمی که این نسبت را تأیید نکند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#aging">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-cohort"
+    data-topic="demography" data-tier="3"
+    data-contested="0"
+    data-q="بزرگ‌ترین کوهورتِ تاریخِ ایران در دههٔ ۶۰ متولد شد — ۱٫۹ تا ۲٫۵ میلیون تولد در سال. ۱٫۹–۲٫۵ میلیون/سال «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۷</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">بزرگ‌ترین کوهورتِ تاریخِ ایران در دههٔ ۶۰ متولد شد — ۱٫۹ تا ۲٫۵ میلیون تولد در سال.</p>
+  <div class="cl-v"><b>۱٫۹–۲٫۵ میلیون/سال</b><span>دههٔ ۱۳۶۰</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ سالانهٔ ثبتِ احوال یا سرشماری‌های ۱۳۶۵ و ۱۳۷۵ که اوجِ تولد را بیرون از دههٔ ۶۰ یا زیرِ ۱٫۹ میلیون در سال نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html">متنِ کاملِ بازی</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#cohort">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-urbanization"
+    data-topic="demography" data-tier="3"
+    data-contested="0"
+    data-q="شهرنشینی ۷۷٪ — یکی از سه تعدیلی که مدلِ هزینهٔ این پروژه بر آن سوار است. ۷۷٪ «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۸</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">شهرنشینی ۷۷٪ — یکی از سه تعدیلی که مدلِ هزینهٔ این پروژه بر آن سوار است.</p>
+  <div class="cl-v"><b>۷۷٪</b><span>≈۱۴۰۰</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سرشماری یا برآوردِ رسمیِ تازه‌تر (مرکز آمار یا بانک جهانی) که سهمِ جمعیتِ شهری را بیرون از بازهٔ ۷۵–۷۹٪ بگذارد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#urbanization">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-population"
+    data-topic="demography" data-tier="3"
+    data-contested="0"
+    data-q="جمعیتِ مبنای همهٔ مدل‌های هزینهٔ این پروژه: ۸۷ میلیون نفر. ۸۷ میلیون «ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.">
+  <div class="cl-h">
+    <span class="n">۳۹</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">جمعیتِ مبنای همهٔ مدل‌های هزینهٔ این پروژه: ۸۷ میلیون نفر.</p>
+  <div class="cl-v"><b>۸۷ میلیون</b><span>≈۱۴۰۳</span><span>مبنای مدل</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>«ایران، از تبار تا تأسیس» — گزارشِ مدوّن، با اتکا به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی، پیمایش اجتماعی ایران و پیمایش ملی ارزش‌ها</dd>
+    <dt>قید</dt><dd class="warn-i">ارجاعِ جمعی است، نه ارجاعِ سطربه‌سطر؛ عددِ تک‌تک به منبعِ مشخص وصل نشده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">برآوردِ جمعیتیِ به‌مراتب متفاوت، که کلِ جدولِ هزینه را مقیاس می‌دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#population">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-literacy"
+    data-topic="demography" data-tier="1"
+    data-contested="0"
+    data-q="حدودِ ۸۹٪ بزرگسالانِ ایران (۱۵ سال به بالا) خواندن و نوشتن می‌دانند — یعنی تقریباً یک نفر از هر نُه بزرگسال نمی‌داند؛ در جوانانِ ۱۵ تا ۲۴ سال این نرخ نزدیکِ ۹۹٪ است. ۸۸٫۹٪ بانک جهانی، شاخصِ se.adt.litr.zs (دادهٔ مؤسسهٔ آمارِ یونسکو) سواد در این تعریف یعنی خواندنِ یک جملهٔ سادهٔ روزمره. «سختی در خواندن» که کارت از آن حرف می‌زند گروهِ بزرگ‌تری است و عددِ جدا ندارد. شکاف در سنینِ بالا و میانِ زنان بیشتر است.">
+  <div class="cl-h">
+    <span class="n">۴۰</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">جمعیت</span>
+  </div>
+  <p class="cl-s">حدودِ ۸۹٪ بزرگسالانِ ایران (۱۵ سال به بالا) خواندن و نوشتن می‌دانند — یعنی تقریباً یک نفر از هر نُه بزرگسال نمی‌داند؛ در جوانانِ ۱۵ تا ۲۴ سال این نرخ نزدیکِ ۹۹٪ است.</p>
+  <div class="cl-v"><b>۸۸٫۹٪</b><span>۲۰۲۳</span><span>اندازه‌گیری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>بانک جهانی، شاخصِ SE.ADT.LITR.ZS (دادهٔ مؤسسهٔ آمارِ یونسکو)</dd>
+    <dt>قید</dt><dd class="warn-i">سواد در این تعریف یعنی خواندنِ یک جملهٔ سادهٔ روزمره. «سختی در خواندن» که کارت از آن حرف می‌زند گروهِ بزرگ‌تری است و عددِ جدا ندارد. شکاف در سنینِ بالا و میانِ زنان بیشتر است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سریِ تازه‌ترِ یونسکو یا سرشماریِ رسمی که نرخِ سوادِ بزرگسالان را بیرون از بازهٔ ۸۷–۹۱٪ بدهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#bisavad">کارتِ کم‌سواد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#literacy">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-transition-models"
+    data-topic="model" data-tier="2"
+    data-contested="0"
+    data-q="الگوهای قیاسیِ گذارِ میثاقی: آفریقای جنوبی ۱۹۹۰–۹۴ (چند هزار کشته، بدونِ جنگِ داخلی)، لهستان ۱۹۸۹ (نزدیک به صفر)، شیلی ۱۹۸۸–۹۰. سه موردِ مرجع ادبیاتِ گذار؛ ارجاع در کتابخانه ">
+  <div class="cl-h">
+    <span class="n">۴۱</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">الگوهای قیاسیِ گذارِ میثاقی: آفریقای جنوبی ۱۹۹۰–۹۴ (چند هزار کشته، بدونِ جنگِ داخلی)، لهستان ۱۹۸۹ (نزدیک به صفر)، شیلی ۱۹۸۸–۹۰.</p>
+  <div class="cl-v"><b>سه موردِ مرجع</b><span>۱۹۸۸–۱۹۹۴</span><span>موردِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ادبیاتِ گذار؛ ارجاع در کتابخانه</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">نشان‌دادنِ اینکه شرایطِ اولیهٔ ایران آن‌قدر متفاوت است که قیاس نامعتبر باشد — همان نقدی که در «کسانی که مخالف‌اند» آمده.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#rah">سه راه</a><a href="library.html#gozar">ادبیاتِ گذار</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#transition-models">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-cost-covenant"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="گذارِ میثاقی: هزینهٔ اجرا ۳۰–۶۰ میلیارد دلار؛ اثرِ ده‌ساله +۴۰۰ تا ۸۰۰ میلیارد دلار. ۳۰–۶۰ میلیارد $ / +۴۰۰–۸۰۰ مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.">
+  <div class="cl-h">
+    <span class="n">۴۲</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">گذارِ میثاقی: هزینهٔ اجرا ۳۰–۶۰ میلیارد دلار؛ اثرِ ده‌ساله +۴۰۰ تا ۸۰۰ میلیارد دلار.</p>
+  <div class="cl-v"><b>۳۰–۶۰ میلیارد $ / +۴۰۰–۸۰۰</b><span>افقِ ده‌ساله</span><span>مدلِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مقایسه با گذارهای واقعی (لهستان ۱۹۸۹، آفریقای جنوبی ۱۹۹۰–۹۴، شیلی ۱۹۸۸–۹۰) که بازه را بیرون بیندازد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#cost-covenant">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-cost-rupture"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="گسستِ سریع: ۸۰–۱۵۰ میلیارد دلار؛ اثرِ ده‌ساله +۵۰ تا ۳۰۰ میلیارد دلار؛ افتِ تولید ۱۵–۲۵٪ به مدتِ ۲ تا ۳ سال. ۸۰–۱۵۰ میلیارد $ مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.">
+  <div class="cl-h">
+    <span class="n">۴۳</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">گسستِ سریع: ۸۰–۱۵۰ میلیارد دلار؛ اثرِ ده‌ساله +۵۰ تا ۳۰۰ میلیارد دلار؛ افتِ تولید ۱۵–۲۵٪ به مدتِ ۲ تا ۳ سال.</p>
+  <div class="cl-v"><b>۸۰–۱۵۰ میلیارد $</b><span>افقِ ده‌ساله</span><span>مدلِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مجموعه‌ای از گذارهای سریعِ قابلِ‌مقایسه که میانگینِ افتِ تولید در سه سالِ اولشان بیرون از ۱۵–۲۵٪ باشد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#cost-rupture">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-cost-violence"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="چرخهٔ خشونت: ۲۵۰–۵۰۰ میلیارد دلار؛ اثرِ ده‌ساله −۶۰۰ تا ۱٬۲۰۰ میلیارد دلار؛ افتِ تولید ۴۰–۷۰٪ برای پنج سال و بیشتر. ۲۵۰–۵۰۰ میلیارد $ مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.">
+  <div class="cl-h">
+    <span class="n">۴۴</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">چرخهٔ خشونت: ۲۵۰–۵۰۰ میلیارد دلار؛ اثرِ ده‌ساله −۶۰۰ تا ۱٬۲۰۰ میلیارد دلار؛ افتِ تولید ۴۰–۷۰٪ برای پنج سال و بیشتر.</p>
+  <div class="cl-v"><b>۲۵۰–۵۰۰ میلیارد $</b><span>افقِ ده‌ساله</span><span>مدلِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مقایسه با سوریه، عراق و لیبی که بازه را بیرون بیندازد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#cost-violence">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-cost-status-quo"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="ادامهٔ وضعِ موجود: بدونِ رخدادِ واحد، −۴۰۰ تا ۶۰۰ میلیارد دلار هزینهٔ فرصت — با خروجِ نخبگان، سقوطِ باروری و سالمندی. −۴۰۰ تا ۶۰۰ میلیارد $ مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی نکتهٔ اصلیِ این سطر: «ماندن» هم قیمت دارد و قیمتش کمتر از بقیه نیست، فقط آهسته‌تر پرداخت می‌شود.">
+  <div class="cl-h">
+    <span class="n">۴۵</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">ادامهٔ وضعِ موجود: بدونِ رخدادِ واحد، −۴۰۰ تا ۶۰۰ میلیارد دلار هزینهٔ فرصت — با خروجِ نخبگان، سقوطِ باروری و سالمندی.</p>
+  <div class="cl-v"><b>−۴۰۰ تا ۶۰۰ میلیارد $</b><span>افقِ ده‌ساله</span><span>مدلِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">نکتهٔ اصلیِ این سطر: «ماندن» هم قیمت دارد و قیمتش کمتر از بقیه نیست، فقط آهسته‌تر پرداخت می‌شود.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سناریوی پایه‌ای که فرسایشِ جمعیتی و سرمایهٔ انسانی را جبران‌پذیر نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#cost-status-quo">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-deaths"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="هزینهٔ جانیِ سناریوی خشونت: ۱۰۰ هزار تا بیش از یک میلیون؛ صدکِ ۵۰ ≈۲۵۰ هزار. ۱۰۰هزار تا &gt;۱ میلیون · میانه ≈۲۵۰هزار مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی سقفِ این سناریو در بازنگری از ۵۰۰ هزار به بیش از یک میلیون تصحیح و صدک گزارش شد — یعنی خودِ مدل یک بار در جهتِ بدبینانه اصلاح شده.">
+  <div class="cl-h">
+    <span class="n">۴۶</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">هزینهٔ جانیِ سناریوی خشونت: ۱۰۰ هزار تا بیش از یک میلیون؛ صدکِ ۵۰ ≈۲۵۰ هزار.</p>
+  <div class="cl-v"><b>۱۰۰هزار تا &gt;۱ میلیون · میانه ≈۲۵۰هزار</b><span>افقِ ده‌ساله</span><span>مدلِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">سقفِ این سناریو در بازنگری از ۵۰۰ هزار به بیش از یک میلیون تصحیح و صدک گزارش شد — یعنی خودِ مدل یک بار در جهتِ بدبینانه اصلاح شده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">مقایسه با سوریه (صدها هزار کشته و بیش از ۱۲ میلیون آواره از جمعیتی حدودِ یک‌چهارمِ ایران) که بازه را بیرون بیندازد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#hazine">برآوردِ هزینه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#deaths">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-plan-90-9-600"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="برنامهٔ پیشنهادی سه افق دارد: ۹۰ روز، ۹ ماه، ۶۰۰ روز. افقِ فازِ سوم در بازنگری از ۹۰۰ به ۶۰۰ روز کوتاه شد. ۹۰ / ۹ / ۶۰۰ مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی ">
+  <div class="cl-h">
+    <span class="n">۴۷</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">برنامهٔ پیشنهادی سه افق دارد: ۹۰ روز، ۹ ماه، ۶۰۰ روز. افقِ فازِ سوم در بازنگری از ۹۰۰ به ۶۰۰ روز کوتاه شد.</p>
+  <div class="cl-v"><b>۹۰ / ۹ / ۶۰۰</b><span>پیشنهاد</span><span>پیشنهادِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">هر گذارِ مستندی که نشان دهد این افق‌ها غیرواقعی‌اند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#rah">سه راه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#plan-90-9-600">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-signature-diversity"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="شاخصِ پیشرو: تنوعِ امضا — نسبتِ امضاکنندگانِ غیرِ پادشاهی‌خواه. هدف بیش از ۵۰٪؛ زیرِ ۳۰٪ یعنی شکستِ نقطهٔ کانونی. &gt;۵۰٪ هدف · &lt;۳۰٪ شکست مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی ارزشِ این سطر در این است که از پیش شرطِ شکستِ خودش را تعریف کرده.">
+  <div class="cl-h">
+    <span class="n">۴۸</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">شاخصِ پیشرو: تنوعِ امضا — نسبتِ امضاکنندگانِ غیرِ پادشاهی‌خواه. هدف بیش از ۵۰٪؛ زیرِ ۳۰٪ یعنی شکستِ نقطهٔ کانونی.</p>
+  <div class="cl-v"><b>&gt;۵۰٪ هدف · &lt;۳۰٪ شکست</b><span>۹۰ روز</span><span>شاخصِ پیشنهادی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">ارزشِ این سطر در این است که از پیش شرطِ شکستِ خودش را تعریف کرده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">خودِ شاخص ابطال‌پذیر است — اندازه‌گیری‌اش جواب می‌دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#rah">سه راه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#signature-diversity">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-fund-coverage"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="شاخصِ پیشرو: پوششِ صندوقِ اعتصاب — تعدادِ کسانی که سه ماه حقوقشان تضمین شود. هدفِ اولیه: ۱۰٬۰۰۰ نفر. ۱۰٬۰۰۰ نفر مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی با اشتغالِ غیررسمیِ ۶۰٪، اعتصاب بدونِ صندوق عملاً ناممکن است — این دو سطر به هم وصل‌اند.">
+  <div class="cl-h">
+    <span class="n">۴۹</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">شاخصِ پیشرو: پوششِ صندوقِ اعتصاب — تعدادِ کسانی که سه ماه حقوقشان تضمین شود. هدفِ اولیه: ۱۰٬۰۰۰ نفر.</p>
+  <div class="cl-v"><b>۱۰٬۰۰۰ نفر</b><span>۹۰ روز</span><span>شاخصِ پیشنهادی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">با اشتغالِ غیررسمیِ ۶۰٪، اعتصاب بدونِ صندوق عملاً ناممکن است — این دو سطر به هم وصل‌اند.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شاخص است، نه ادعا. فرضِ پشتش رد می‌شود اگر صندوق‌هایی با این پوشش وجود داشته باشند و اعتصاب‌ها باز هم پیش از سه ماه بشکنند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#rah">سه راه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#fund-coverage">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-supporter-behavior"
+    data-topic="model" data-tier="3"
+    data-contested="1"
+    data-q="طبقِ ارزیابیِ نقل‌شده در منبع، موضع‌گیریِ صریح نسبت به رفتارِ هواداران «۸۰ تا ۹۰ درصدِ مسئله» است. ۸۰–۹۰٪ مسئله ارزیابیِ نقل‌شده در گزارشِ مبنا یک عددِ کیفی است که شکلِ کمّی به خود گرفته. باید با احتیاط خوانده شود.">
+  <div class="cl-h">
+    <span class="n">۵۰</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">طبقِ ارزیابیِ نقل‌شده در منبع، موضع‌گیریِ صریح نسبت به رفتارِ هواداران «۸۰ تا ۹۰ درصدِ مسئله» است.</p>
+  <div class="cl-v"><b>۸۰–۹۰٪ مسئله</b><span>—</span><span>ارزیابیِ کیفی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ارزیابیِ نقل‌شده در گزارشِ مبنا</dd>
+    <dt>قید</dt><dd class="warn-i">یک عددِ کیفی است که شکلِ کمّی به خود گرفته. باید با احتیاط خوانده شود.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">هیچ روشی برای اندازه‌گیریِ این نسبت ارائه نشده — این ضعفِ خودِ ادعاست.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#naghd">میزِ نقد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#supporter-behavior">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-initiative-cost"
+    data-topic="model" data-tier="3"
+    data-contested="0"
+    data-q="شش ابتکارِ پیشنهادی مجموعاً در مرتبهٔ ده‌ها میلیون دلار هزینهٔ اجرایی دارند — در برابرِ تفاوتِ ده‌سالهٔ سناریوها که در مرتبهٔ صدها میلیارد دلار است. ده‌ها میلیون در برابر صدها میلیارد مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.">
+  <div class="cl-h">
+    <span class="n">۵۱</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">مدلِ خودِ پروژه</span>
+  </div>
+  <p class="cl-s">شش ابتکارِ پیشنهادی مجموعاً در مرتبهٔ ده‌ها میلیون دلار هزینهٔ اجرایی دارند — در برابرِ تفاوتِ ده‌سالهٔ سناریوها که در مرتبهٔ صدها میلیارد دلار است.</p>
+  <div class="cl-v"><b>ده‌ها میلیون در برابر صدها میلیارد</b><span>افقِ ده‌ساله</span><span>مدلِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مدلِ خودِ این پروژه — قیاسِ گذارهای مستندِ جهانی، مقیاس‌شده به جمعیتِ ۸۷ میلیونی</dd>
+    <dt>قید</dt><dd class="warn-i">این پیش‌بینی نیست. مرتبهٔ بزرگی است، نه رقم. ارزشش در مقایسهٔ نسبیِ ستون‌هاست، نه در تک‌عدد. عدمِ قطعیت بالاست.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">اگر بازه‌های سناریو رد شوند، این نسبت هم بی‌معنا می‌شود.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="game.html#rah">سه راه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#initiative-cost">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-47-2600"
+    data-topic="iran-israel" data-tier="1"
+    data-contested="0"
+    data-q="دشمنیِ رسمیِ دو دولت ۴۷ سال عمر دارد؛ رابطه حدودِ ۲۶۰۰ سال — یعنی دشمنی کمتر از دو درصدِ عمرِ رابطه است. ۴۷ در برابر ۲۶۰۰ سال (۱٫۸٪) گاه‌شمار؛ تفصیل و منابع در صفحهٔ «ایرانیان و اسرائیلی‌ها» ">
+  <div class="cl-h">
+    <span class="n">۵۲</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">دشمنیِ رسمیِ دو دولت ۴۷ سال عمر دارد؛ رابطه حدودِ ۲۶۰۰ سال — یعنی دشمنی کمتر از دو درصدِ عمرِ رابطه است.</p>
+  <div class="cl-v"><b>۴۷ در برابر ۲۶۰۰ سال (۱٫۸٪)</b><span>≈۵۳۷ پ.م تا امروز</span><span>محاسبهٔ گاه‌شماری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>گاه‌شمار؛ تفصیل و منابع در صفحهٔ «ایرانیان و اسرائیلی‌ها»</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تعریفِ دیگری از «شروعِ رابطه» که مبنا را جابه‌جا کند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#hesab">حسابِ ساده</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#47-2600">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-sardari"
+    data-topic="iran-israel" data-tier="1"
+    data-contested="0"
+    data-q="روایتِ مشهور می‌گوید سرداری ۱۵۰۰ گذرنامه صادر کرد. موزه این عدد را تأیید نمی‌کند و «به‌طرزِ باورنکردنی بزرگ» می‌خواند؛ آنچه سند دارد فهرستی از ۹۱ نفر در مِیِ ۱۹۴۳ است. ۹۱ مستند، نه ۱۵۰۰ موزهٔ یادبودِ هولوکاستِ ایالات متحده (ushmm)، مدخلِ عبدالحسین سرداری این جایی است که پروژه عددِ محبوبِ خودش را رد کرده — و همان قاعده را که بر دیگران می‌گذارد بر خودش اجرا کرده.">
+  <div class="cl-h">
+    <span class="n">۵۳</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">روایتِ مشهور می‌گوید سرداری ۱۵۰۰ گذرنامه صادر کرد. موزه این عدد را تأیید نمی‌کند و «به‌طرزِ باورنکردنی بزرگ» می‌خواند؛ آنچه سند دارد فهرستی از ۹۱ نفر در مِیِ ۱۹۴۳ است.</p>
+  <div class="cl-v"><b>۹۱ مستند، نه ۱۵۰۰</b><span>۱۹۴۰–۱۹۴۴</span><span>سندِ نهادی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>موزهٔ یادبودِ هولوکاستِ ایالات متحده (USHMM)، مدخلِ عبدالحسین سرداری</dd>
+    <dt>قید</dt><dd class="warn-i">این جایی است که پروژه عددِ محبوبِ خودش را رد کرده — و همان قاعده را که بر دیگران می‌گذارد بر خودش اجرا کرده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سندِ تازه‌ای که شمارِ بزرگ‌تری را مستند کند. تا آن زمان عددِ کوچک‌ترِ مستند معتبر است.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">یک تصحیح</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#sardari">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-cyrus-cylinder"
+    data-topic="iran-israel" data-tier="1"
+    data-contested="0"
+    data-q="استوانهٔ کوروش «نخستین منشورِ حقوقِ بشر» نیست؛ یک کتیبهٔ استانداردِ شاهانهٔ بین‌النهرینی است و خوانشِ حقوق‌بشری عمدتاً ساختهٔ دههٔ ۱۹۵۰–۱۹۷۰ و جشن‌های ۲۵۰۰ ساله است. رد شد موزهٔ بریتانیا؛ متن‌شناسانِ کتیبه‌های بین‌النهرین سیاستِ تحملِ کوروش واقعی بود، ولی ابزارِ حکمرانی بود نه اعلامیهٔ اخلاقی.">
+  <div class="cl-h">
+    <span class="n">۵۴</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">استوانهٔ کوروش «نخستین منشورِ حقوقِ بشر» نیست؛ یک کتیبهٔ استانداردِ شاهانهٔ بین‌النهرینی است و خوانشِ حقوق‌بشری عمدتاً ساختهٔ دههٔ ۱۹۵۰–۱۹۷۰ و جشن‌های ۲۵۰۰ ساله است.</p>
+  <div class="cl-v"><b>رد شد</b><span>≈۵۳۹ پ.م / خوانشِ قرنِ بیستم</span><span>سندِ نهادی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>موزهٔ بریتانیا؛ متن‌شناسانِ کتیبه‌های بین‌النهرین</dd>
+    <dt>قید</dt><dd class="warn-i">سیاستِ تحملِ کوروش واقعی بود، ولی ابزارِ حکمرانی بود نه اعلامیهٔ اخلاقی.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">خوانشِ متن‌شناسانهٔ تازه‌ای که قالبِ کتیبه را استثنایی نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">قدیمی‌ترین رشته</a><a href="two-irans.html">دو ایران</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#cyrus-cylinder">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-recognition-1950"
+    data-topic="iran-israel" data-tier="1"
+    data-contested="0"
+    data-q="ایران در ۱۹۴۷ به تقسیمِ فلسطین رأیِ مخالف داد، اما در ۶ مارسِ ۱۹۵۰ اسرائیل را عملاً به‌رسمیت شناخت. ۶ مارس ۱۹۵۰ encyclopaedia iranica، مدخلِ israel i. relations with iran ">
+  <div class="cl-h">
+    <span class="n">۵۵</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">ایران در ۱۹۴۷ به تقسیمِ فلسطین رأیِ مخالف داد، اما در ۶ مارسِ ۱۹۵۰ اسرائیل را عملاً به‌رسمیت شناخت.</p>
+  <div class="cl-v"><b>۶ مارس ۱۹۵۰</b><span>۱۹۴۷ · ۱۹۵۰</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>Encyclopaedia Iranica، مدخلِ ISRAEL i. Relations with Iran</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">سندِ دیپلماتیکِ متفاوت دربارهٔ تاریخ یا ماهیتِ شناسایی.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">سی سالی که کسی یادش نمی‌آورد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#recognition-1950">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-trade-1970s"
+    data-topic="iran-israel" data-tier="1"
+    data-contested="0"
+    data-q="صادرات از ۲۲٫۳ میلیون دلار در ۱۹۷۰ به ۱۰۳٫۲ میلیون دلار در ۱۹۷۷ رسید؛ خطِ لولهٔ ایلات–اشکلون پس از بسته‌شدنِ سوئز در ۱۹۶۷ مشترکاً ساخته شد. ۲۲٫۳م$ ← ۱۰۳٫۲م$ encyclopaedia iranica، مدخلِ israel i. relations with iran ">
+  <div class="cl-h">
+    <span class="n">۵۶</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">صادرات از ۲۲٫۳ میلیون دلار در ۱۹۷۰ به ۱۰۳٫۲ میلیون دلار در ۱۹۷۷ رسید؛ خطِ لولهٔ ایلات–اشکلون پس از بسته‌شدنِ سوئز در ۱۹۶۷ مشترکاً ساخته شد.</p>
+  <div class="cl-v"><b>۲۲٫۳م$ ← ۱۰۳٫۲م$</b><span>۱۹۷۰–۱۹۷۷</span><span>آمارِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>Encyclopaedia Iranica، مدخلِ ISRAEL i. Relations with Iran</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">آمارِ رسمیِ تجارتِ خارجیِ اسرائیل یا منبعِ اولیهٔ دیگری که برای ۱۹۷۰ یا ۱۹۷۷ عددی بیش از ۲۰٪ متفاوت بدهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">سی سالی که کسی یادش نمی‌آورد</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#trade-1970s">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-talmud"
+    data-topic="iran-israel" data-tier="2"
+    data-contested="0"
+    data-q="تلمودِ بابلی — بنیادی‌ترین متنِ یهودیتِ ربانی پس از تورات — در خاکِ ساسانی نوشته شد، با وام‌واژه‌های فارسیِ میانه و ردِ حقوقِ ساسانی. کیفی شای سکوندا دربارهٔ تلمودِ ایرانی ">
+  <div class="cl-h">
+    <span class="n">۵۷</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">تلمودِ بابلی — بنیادی‌ترین متنِ یهودیتِ ربانی پس از تورات — در خاکِ ساسانی نوشته شد، با وام‌واژه‌های فارسیِ میانه و ردِ حقوقِ ساسانی.</p>
+  <div class="cl-v"><b>کیفی</b><span>≈قرن ۳–۶ م</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>شای سکوندا دربارهٔ تلمودِ ایرانی</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">زبان‌شناسیِ تاریخی که وام‌واژه‌ها را از مسیرِ دیگری توضیح دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">قدیمی‌ترین رشته</a><a href="two-irans.html">رشتهٔ یهودی</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#talmud">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-not-always-good"
+    data-topic="iran-israel" data-tier="2"
+    data-contested="0"
+    data-q="«تا ۱۹۷۹ تقریباً بی‌وقفه مثبت» اغراق است: در صفوی و اوایلِ قاجار موجِ تغییرِ دینِ اجباری، محله‌های جدا و احکامِ نجاست هست. قابِ درست «بهتر از اروپای هم‌دوره» است. تصحیحِ ادعا تاریخِ اجتماعیِ یهودیانِ ایران؛ تصحیحِ «دو ایران» این تصحیحی است که متنِ تازه بر صفحهٔ قدیمیِ خودِ سایت تحمیل کرد.">
+  <div class="cl-h">
+    <span class="n">۵۸</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">«تا ۱۹۷۹ تقریباً بی‌وقفه مثبت» اغراق است: در صفوی و اوایلِ قاجار موجِ تغییرِ دینِ اجباری، محله‌های جدا و احکامِ نجاست هست. قابِ درست «بهتر از اروپای هم‌دوره» است.</p>
+  <div class="cl-v"><b>تصحیحِ ادعا</b><span>۱۵۰۱–۱۹۲۵</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>تاریخِ اجتماعیِ یهودیانِ ایران؛ تصحیحِ «دو ایران»</dd>
+    <dt>قید</dt><dd class="warn-i">این تصحیحی است که متنِ تازه بر صفحهٔ قدیمیِ خودِ سایت تحمیل کرد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تاریخِ اجتماعی‌ای که آن دوره‌ها را استثناهای کوچک نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#nemigooyad">آنچه نمی‌گوید</a><a href="two-irans.html">دو ایران</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#not-always-good">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-jews-population"
+    data-topic="iran-israel" data-tier="3"
+    data-contested="0"
+    data-q="پیش از ۱۳۵۷ نزدیک به ۱۰۰٬۰۰۰ یهودی در ایران زندگی می‌کردند؛ امروز برآوردها ۸٬۵۰۰ تا ۹٬۱۰۰ نفر است. ≈۱۰۰٬۰۰۰ ← ۸٬۵۰۰–۹٬۱۰۰ ویکی‌پدیای انگلیسی «iranian jews»؛ کنگرهٔ جهانیِ یهود برآوردها بازه‌اند، نه عددِ دقیق. خودِ متنِ «دو ایران» می‌گوید این رقم باید با احتیاط نقل شود.">
+  <div class="cl-h">
+    <span class="n">۵۹</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">پیش از ۱۳۵۷ نزدیک به ۱۰۰٬۰۰۰ یهودی در ایران زندگی می‌کردند؛ امروز برآوردها ۸٬۵۰۰ تا ۹٬۱۰۰ نفر است.</p>
+  <div class="cl-v"><b>≈۱۰۰٬۰۰۰ ← ۸٬۵۰۰–۹٬۱۰۰</b><span>۱۳۵۷ ← امروز</span><span>برآورد</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ویکی‌پدیای انگلیسی «Iranian Jews»؛ کنگرهٔ جهانیِ یهود</dd>
+    <dt>قید</dt><dd class="warn-i">برآوردها بازه‌اند، نه عددِ دقیق. خودِ متنِ «دو ایران» می‌گوید این رقم باید با احتیاط نقل شود.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">برآوردِ نهادیِ مستقل (انجمنِ کلیمیانِ تهران، سرشماری، یا جمعیت‌شناسیِ یهودی) که عددِ امروز را بیرون از ۸٬۵۰۰–۹٬۱۰۰ یا عددِ پیش از ۱۳۵۷ را زیرِ ۸۰٬۰۰۰ بدهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">آنچه واقعاً مشترک است</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#jews-population">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-israeli-iranian-descent"
+    data-topic="iran-israel" data-tier="3"
+    data-contested="0"
+    data-q="۲۰۰٬۰۰۰ تا ۲۵۰٬۰۰۰ اسرائیلی تبارِ ایرانی دارند — کامل یا از یک سو. ۲۰۰٬۰۰۰–۲۵۰٬۰۰۰ همان منابعِ جمعیتی بازهٔ تخمین؛ در «دو ایران» صریحاً جزوِ ارقامِ محتاطانه‌خوان آمده.">
+  <div class="cl-h">
+    <span class="n">۶۰</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">۲۰۰٬۰۰۰ تا ۲۵۰٬۰۰۰ اسرائیلی تبارِ ایرانی دارند — کامل یا از یک سو.</p>
+  <div class="cl-v"><b>۲۰۰٬۰۰۰–۲۵۰٬۰۰۰</b><span>امروز</span><span>برآورد</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>همان منابعِ جمعیتی</dd>
+    <dt>قید</dt><dd class="warn-i">بازهٔ تخمین؛ در «دو ایران» صریحاً جزوِ ارقامِ محتاطانه‌خوان آمده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">دادهٔ رسمیِ اسرائیل دربارهٔ کشورِ خاستگاه با ارقامِ متفاوت.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">آنچه واقعاً مشترک است</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#israeli-iranian-descent">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-israel-2023"
+    data-topic="iran-israel" data-tier="3"
+    data-contested="1"
+    data-q="در ۲۰۲۳ صدها هزار اسرائیلی علیهِ طرحِ تغییرِ قوهٔ قضائیه به خیابان آمدند — بیش از ۲۰۰٬۰۰۰ نفر در یک رویداد. &gt;۲۰۰٬۰۰۰ در یک رویداد گزارش‌های خبریِ آن دوره قیدِ روشی: آن جنبش اصلاحی بود نه براندازانه، پس «قاعدهٔ ۳٫۵٪» به آن منتقل نمی‌شود. مقایسه از این جهت نامعتبر است.">
+  <div class="cl-h">
+    <span class="n">۶۱</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">در ۲۰۲۳ صدها هزار اسرائیلی علیهِ طرحِ تغییرِ قوهٔ قضائیه به خیابان آمدند — بیش از ۲۰۰٬۰۰۰ نفر در یک رویداد.</p>
+  <div class="cl-v"><b>&gt;۲۰۰٬۰۰۰ در یک رویداد</b><span>۲۰۲۳</span><span>گزارشِ خبری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>گزارش‌های خبریِ آن دوره</dd>
+    <dt>قید</dt><dd class="warn-i">قیدِ روشی: آن جنبش اصلاحی بود نه براندازانه، پس «قاعدهٔ ۳٫۵٪» به آن منتقل نمی‌شود. مقایسه از این جهت نامعتبر است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">برآوردهای جمعیتیِ مستقل از آن تجمع‌ها با ارقامِ به‌مراتب کمتر.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#moshtarak">شباهت‌ها</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#israel-2023">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-no-material-root"
+    data-topic="iran-israel" data-tier="3"
+    data-contested="0"
+    data-q="این خصومت — برخلاف تقریباً هر منازعهٔ دیگرِ خاورمیانه — هیچ ریشهٔ مادی ندارد: نه مرزِ مشترک، نه جنگِ سرزمینی، نه آوارگی، نه رقابت بر سرِ آب. کیفی تحلیلِ «دو ایران» نتیجه‌ای که از آن می‌گیرد: چیزی که ریشهٔ مادی ندارد، با تغییرِ سیاست برمی‌گردد. این یک استنتاج است، نه یک یافته.">
+  <div class="cl-h">
+    <span class="n">۶۲</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">ایران و اسرائیل</span>
+  </div>
+  <p class="cl-s">این خصومت — برخلاف تقریباً هر منازعهٔ دیگرِ خاورمیانه — هیچ ریشهٔ مادی ندارد: نه مرزِ مشترک، نه جنگِ سرزمینی، نه آوارگی، نه رقابت بر سرِ آب.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۳۵۷ به بعد</span><span>استدلالِ این پروژه</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>تحلیلِ «دو ایران»</dd>
+    <dt>قید</dt><dd class="warn-i">نتیجه‌ای که از آن می‌گیرد: چیزی که ریشهٔ مادی ندارد، با تغییرِ سیاست برمی‌گردد. این یک استنتاج است، نه یک یافته.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">نشان‌دادنِ یک منفعتِ مادیِ ساختاری که خصومت را مستقل از تصمیمِ سیاسی نگه می‌دارد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">رشتهٔ یهودی</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#no-material-root">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-oljaitu"
+    data-topic="history" data-tier="1"
+    data-contested="0"
+    data-q="ایلخان الجایتو در ۱۳۱۰ رسماً به تشیعِ دوازده‌امامی گروید — دو قرن پیش از صفویه. ۱۳۱۰ ریولا ابی‌صعب، converting persia (۲۰۰۴) ">
+  <div class="cl-h">
+    <span class="n">۶۳</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">ایلخان الجایتو در ۱۳۱۰ رسماً به تشیعِ دوازده‌امامی گروید — دو قرن پیش از صفویه.</p>
+  <div class="cl-v"><b>۱۳۱۰</b><span>۱۳۱۰</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ریولا ابی‌صعب، Converting Persia (۲۰۰۴)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">بازخوانیِ منابعِ ایلخانی که این گرویدن را موقت یا صوری نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">چرا شیعه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#oljaitu">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-karaki"
+    data-topic="history" data-tier="1"
+    data-contested="1"
+    data-q="نخستین ادعای اقتدارِ سیاسی برای فقیه در ایران، حدودِ ۱۵۳۰ ثبت شده: فرمانِ شاه طهماسب که محقق کرکی «نایبِ امام» است. ≈۱۵۳۰ ریولا ابی‌صعب، converting persia (۲۰۰۴)؛ اندرو نیومن، safavid iran (۲۰۰۶) خودِ متن می‌گوید دامنهٔ این فرمان محلِ بحث است.">
+  <div class="cl-h">
+    <span class="n">۶۴</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">نخستین ادعای اقتدارِ سیاسی برای فقیه در ایران، حدودِ ۱۵۳۰ ثبت شده: فرمانِ شاه طهماسب که محقق کرکی «نایبِ امام» است.</p>
+  <div class="cl-v"><b>≈۱۵۳۰</b><span>۱۵۳۰</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ریولا ابی‌صعب، Converting Persia (۲۰۰۴)؛ اندرو نیومن، Safavid Iran (۲۰۰۶)</dd>
+    <dt>قید</dt><dd class="warn-i">خودِ متن می‌گوید دامنهٔ این فرمان محلِ بحث است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">بازخوانیِ فرمان که دامنه‌اش را صرفاً تشریفاتی نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">چرا شیعه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#karaki">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-qatifi"
+    data-topic="history" data-tier="1"
+    data-contested="0"
+    data-q="شکافِ «همکاری با قدرت» در برابر «کناره‌گیری از آن» از روز اول درونِ روحانیت بود: ابراهیم قطیفی در برابرِ کرکی، گرفتنِ منصب و پول از حاکمِ جائر را حرام می‌دانست. کیفی اندرو نیومن، «the myth of the clerical migration to safawid iran»، die welt des islams ۳۳ (۱۹۹۳)؛ ابی‌صعب، converting persia (۲۰۰۴) همان شکافی که در مشروطه، در ۵۷، و امروز در حوزه تکرار می‌شود.">
+  <div class="cl-h">
+    <span class="n">۶۵</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">شکافِ «همکاری با قدرت» در برابر «کناره‌گیری از آن» از روز اول درونِ روحانیت بود: ابراهیم قطیفی در برابرِ کرکی، گرفتنِ منصب و پول از حاکمِ جائر را حرام می‌دانست.</p>
+  <div class="cl-v"><b>کیفی</b><span>قرن ۱۶</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>اندرو نیومن، «The Myth of the Clerical Migration to Safawid Iran»، Die Welt des Islams ۳۳ (۱۹۹۳)؛ ابی‌صعب، Converting Persia (۲۰۰۴)</dd>
+    <dt>قید</dt><dd class="warn-i">همان شکافی که در مشروطه، در ۵۷، و امروز در حوزه تکرار می‌شود.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">منابعِ دورهٔ صفوی که نشان دهد مناقشهٔ قطیفی و کرکی بر سرِ مشروعیتِ همکاری با شاه نبود، یا اینکه این دوگانگی در روحانیت بعدها برساخته شده.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">چرا شیعه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#qatifi">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-nader"
+    data-topic="history" data-tier="1"
+    data-contested="0"
+    data-q="نادرشاه (۱۷۳۶–۱۷۴۷) خواست تشیع را از هویتِ رسمیِ ایران پایین بکشد — پیشنهادِ «مذهبِ جعفری» به‌عنوانِ مذهبِ پنجم؛ اوقاف را مصادره و ملاباشی را اعدام کرد. ۱۷۳۶–۱۷۴۷ ارنست تاکر، nadir shah&#x27;s quest for legitimacy in post-safavid iran (۲۰۰۶) قیدِ خودِ متن: این روایت نقشِ نادر را بزرگ می‌کند؛ مهاجرت به عتبات پیش از او هم جریان داشت.">
+  <div class="cl-h">
+    <span class="n">۶۶</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">نادرشاه (۱۷۳۶–۱۷۴۷) خواست تشیع را از هویتِ رسمیِ ایران پایین بکشد — پیشنهادِ «مذهبِ جعفری» به‌عنوانِ مذهبِ پنجم؛ اوقاف را مصادره و ملاباشی را اعدام کرد.</p>
+  <div class="cl-v"><b>۱۷۳۶–۱۷۴۷</b><span>۱۷۳۶–۱۷۴۷</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ارنست تاکر، Nadir Shah&#x27;s Quest for Legitimacy in Post-Safavid Iran (۲۰۰۶)</dd>
+    <dt>قید</dt><dd class="warn-i">قیدِ خودِ متن: این روایت نقشِ نادر را بزرگ می‌کند؛ مهاجرت به عتبات پیش از او هم جریان داشت.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی که مهاجرتِ روحانیت به عتبات را عمدتاً مستقل از فشارِ نادر نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#nader">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-ansari"
+    data-topic="history" data-tier="1"
+    data-contested="0"
+    data-q="پس از درگذشتِ صاحبِ جواهر در ۱۸۵۰، شیخ مرتضی انصاری برای نخستین بار مرجعِ تقلیدِ بلامنازعِ کلِ جهانِ شیعه شد و نظامِ دریافتِ وجوهات را قاعده‌مند کرد. ۱۸۵۰ مئیر لیتواک، shi&#x27;i scholars of nineteenth-century iraq (۱۹۹۸) ">
+  <div class="cl-h">
+    <span class="n">۶۷</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">پس از درگذشتِ صاحبِ جواهر در ۱۸۵۰، شیخ مرتضی انصاری برای نخستین بار مرجعِ تقلیدِ بلامنازعِ کلِ جهانِ شیعه شد و نظامِ دریافتِ وجوهات را قاعده‌مند کرد.</p>
+  <div class="cl-v"><b>۱۸۵۰</b><span>۱۸۵۰–۱۸۶۴</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مئیر لیتواک، Shi&#x27;i Scholars of Nineteenth-Century Iraq (۱۹۹۸)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی از مراجعِ هم‌ترازِ هم‌زمان که «بلامنازع» را نقض کند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#ansari">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-reuter"
+    data-topic="history" data-tier="1"
+    data-contested="0"
+    data-q="امتیازِ رویتر در ۱۸۷۲ تقریباً کلِ منابعِ اقتصادیِ کشور را به یک تبعهٔ بریتانیا واگذار کرد؛ لردکرزن آن را «کامل‌ترین واگذاریِ منابعِ یک کشور به یک بیگانه در تمامِ تاریخ» خواند. ۱۸۷۲ نیکی کدی، roots of revolution (۱۹۸۱)؛ نقلِ کرزن از persia and the persian question (۱۸۹۲) ">
+  <div class="cl-h">
+    <span class="n">۶۸</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">امتیازِ رویتر در ۱۸۷۲ تقریباً کلِ منابعِ اقتصادیِ کشور را به یک تبعهٔ بریتانیا واگذار کرد؛ لردکرزن آن را «کامل‌ترین واگذاریِ منابعِ یک کشور به یک بیگانه در تمامِ تاریخ» خواند.</p>
+  <div class="cl-v"><b>۱۸۷۲</b><span>۱۸۷۲</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>نیکی کدی، Roots of Revolution (۱۹۸۱)؛ نقلِ کرزن از Persia and the Persian Question (۱۸۹۲)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">متنِ امتیاز که دامنه‌اش را محدودتر نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#reuter">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-left-borrowed"
+    data-topic="history" data-tier="1"
+    data-contested="0"
+    data-q="چپِ ایران زبانِ بسیجش را به روحانیت قرض داد؛ روحانیت با همان زبان خودش را حاکم کرد و چپ را حذف: مجاهدین از ۱۳۶۰، حزب توده در ۱۳۶۲، و کشتارِ ۱۳۶۷. ۱۳۶۰–۱۳۶۷ یرواند آبراهامیان، radical islam: the iranian mojahedin (۱۹۸۹) و khomeinism (۱۹۹۳) متن این را یک خطای شناختی می‌داند نه یک موضعِ ایدئولوژیک — و همان الگو را در افغانستان و در رشدِ حماس نشان می‌دهد.">
+  <div class="cl-h">
+    <span class="n">۶۹</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">چپِ ایران زبانِ بسیجش را به روحانیت قرض داد؛ روحانیت با همان زبان خودش را حاکم کرد و چپ را حذف: مجاهدین از ۱۳۶۰، حزب توده در ۱۳۶۲، و کشتارِ ۱۳۶۷.</p>
+  <div class="cl-v"><b>۱۳۶۰–۱۳۶۷</b><span>۱۳۵۷–۱۳۶۷</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>یرواند آبراهامیان، Radical Islam: The Iranian Mojahedin (۱۹۸۹) و Khomeinism (۱۹۹۳)</dd>
+    <dt>قید</dt><dd class="warn-i">متن این را یک خطای شناختی می‌داند نه یک موضعِ ایدئولوژیک — و همان الگو را در افغانستان و در رشدِ حماس نشان می‌دهد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی که ائتلافِ چپ و روحانیت را تاکتیکیِ کوتاه و کم‌اثر نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">سرخ و سیاه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#left-borrowed">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-sunni-1501"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="تا ۱۵۰۱ میلادی — نُه قرن پس از ورودِ اسلام — اکثریتِ مردمِ ایران سنی بودند. ۱۵۰۱ اندرو نیومن، safavid iran: rebirth of a persian empire (۲۰۰۶)؛ ریولا ابی‌صعب، converting persia (۲۰۰۴) قیدِ خودِ متن: «اکثریت سنی بودند» درست است؛ «تشیع در ایران بیگانه بود» غلط است — قم، کاشان، سبزوار و ری قرن‌ها پیش‌تر مراکزِ شیعی بودند.">
+  <div class="cl-h">
+    <span class="n">۷۰</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">تا ۱۵۰۱ میلادی — نُه قرن پس از ورودِ اسلام — اکثریتِ مردمِ ایران سنی بودند.</p>
+  <div class="cl-v"><b>۱۵۰۱</b><span>۶۵۱–۱۵۰۱</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>اندرو نیومن، Safavid Iran: Rebirth of a Persian Empire (۲۰۰۶)؛ ریولا ابی‌صعب، Converting Persia (۲۰۰۴)</dd>
+    <dt>قید</dt><dd class="warn-i">قیدِ خودِ متن: «اکثریت سنی بودند» درست است؛ «تشیع در ایران بیگانه بود» غلط است — قم، کاشان، سبزوار و ری قرن‌ها پیش‌تر مراکزِ شیعی بودند.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدِ جمعیتیِ مذهبیِ پیش از صفویه که اکثریتِ شیعه را نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">چرا شیعه</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#sunni-1501">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-isfahan-1722"
+    data-topic="history" data-tier="2"
+    data-contested="1"
+    data-q="سقوطِ اصفهان در ۱۷۲۲ را ارتشی کوچک از غلجایی‌های قندهار رقم زد — نشانهٔ پوسیدگیِ نظامی، نه نتیجهٔ سیاستِ دینی. ۱۷۲۲ رودی متی، persia in crisis: safavid decline and the fall of isfahan (۲۰۱۲) این ردِ صریحِ تحلیلِ رایج است که سقوطِ صفویه را به گردنِ تعصبِ مجلسی می‌اندازد؛ مورخانِ اقتصادی بحرانِ مالی و فروپاشیِ قزلباش را سنگین‌تر می‌دانند.">
+  <div class="cl-h">
+    <span class="n">۷۱</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">سقوطِ اصفهان در ۱۷۲۲ را ارتشی کوچک از غلجایی‌های قندهار رقم زد — نشانهٔ پوسیدگیِ نظامی، نه نتیجهٔ سیاستِ دینی.</p>
+  <div class="cl-v"><b>۱۷۲۲</b><span>۱۷۲۲</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>رودی متی، Persia in Crisis: Safavid Decline and the Fall of Isfahan (۲۰۱۲)</dd>
+    <dt>قید</dt><dd class="warn-i">این ردِ صریحِ تحلیلِ رایج است که سقوطِ صفویه را به گردنِ تعصبِ مجلسی می‌اندازد؛ مورخانِ اقتصادی بحرانِ مالی و فروپاشیِ قزلباش را سنگین‌تر می‌دانند.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تحلیلِ اقتصادی‌ای که عاملِ دینی را تعیین‌کننده نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#isfahan-1722">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-oudh"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="از حدودِ ۱۸۵۰ جریانِ بزرگی از پول به نجف و کربلا سرازیر شد: موقوفهٔ نوابانِ اَوَده در هند — که انتقال و توزیعش را خودِ بریتانیا اداره می‌کرد. ≈۱۸۵۰ به بعد مئیر لیتواک دربارهٔ عتبات و موقوفهٔ اوده این روایتِ رایج را که استقلالِ مالیِ روحانیت فقط از خمسِ مردمِ ایران آمد، پیچیده می‌کند.">
+  <div class="cl-h">
+    <span class="n">۷۲</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">از حدودِ ۱۸۵۰ جریانِ بزرگی از پول به نجف و کربلا سرازیر شد: موقوفهٔ نوابانِ اَوَده در هند — که انتقال و توزیعش را خودِ بریتانیا اداره می‌کرد.</p>
+  <div class="cl-v"><b>≈۱۸۵۰ به بعد</b><span>۱۸۵۰–</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>مئیر لیتواک دربارهٔ عتبات و موقوفهٔ اوده</dd>
+    <dt>قید</dt><dd class="warn-i">این روایتِ رایج را که استقلالِ مالیِ روحانیت فقط از خمسِ مردمِ ایران آمد، پیچیده می‌کند.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">حساب‌رسیِ تاریخی که سهمِ اوده را در برابرِ خمس ناچیز نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#oudh">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-tobacco"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="تحریمِ سراسریِ تنباکو (۱۸۹۰) کار کرد و قرارداد در ۱۸۹۲ لغو شد — با غرامتی که نخستین بدهیِ خارجیِ ایران را رقم زد. ۱۸۹۰–۱۸۹۲ نیکی کدی دربارهٔ جنبشِ تنباکو پیوندِ بازار و روحانیت در این‌جا ساختاری بود نه اتفاقی — همان ائتلافی که موتورِ ۱۸۹۱، مشروطه و ۱۳۵۷ است.">
+  <div class="cl-h">
+    <span class="n">۷۳</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">تحریمِ سراسریِ تنباکو (۱۸۹۰) کار کرد و قرارداد در ۱۸۹۲ لغو شد — با غرامتی که نخستین بدهیِ خارجیِ ایران را رقم زد.</p>
+  <div class="cl-v"><b>۱۸۹۰–۱۸۹۲</b><span>۱۸۹۰–۱۸۹۲</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>نیکی کدی دربارهٔ جنبشِ تنباکو</dd>
+    <dt>قید</dt><dd class="warn-i">پیوندِ بازار و روحانیت در این‌جا ساختاری بود نه اتفاقی — همان ائتلافی که موتورِ ۱۸۹۱، مشروطه و ۱۳۵۷ است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">تحلیلی که لغوِ امتیاز را عمدتاً به فشارِ روسیه یا مالیِ دولت نسبت دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a><a href="gam.html#kasb">کارتِ کاسب</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#tobacco">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-nuri-1909"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="در مشروطه (۱۹۰۵–۱۹۱۱) روحانیت دو نیم شد؛ شیخ فضل‌الله نوری «مشروعه» خواست و در ۱۹۰۹ اعدام شد. جمهوری اسلامی وارثِ نوری است، نه بهبهانی. ۱۹۰۹ یرواند آبراهامیان، iran between two revolutions (۱۹۸۲) نتیجه‌ای که متن می‌گیرد: خطِ حاکمِ امروز خطی است که یک بار، در ۱۹۰۹، باخته بود. این یک تفسیر است.">
+  <div class="cl-h">
+    <span class="n">۷۴</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">در مشروطه (۱۹۰۵–۱۹۱۱) روحانیت دو نیم شد؛ شیخ فضل‌الله نوری «مشروعه» خواست و در ۱۹۰۹ اعدام شد. جمهوری اسلامی وارثِ نوری است، نه بهبهانی.</p>
+  <div class="cl-v"><b>۱۹۰۹</b><span>۱۹۰۵–۱۹۱۱</span><span>سندِ تاریخی + تفسیر</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>یرواند آبراهامیان، Iran Between Two Revolutions (۱۹۸۲)</dd>
+    <dt>قید</dt><dd class="warn-i">نتیجه‌ای که متن می‌گیرد: خطِ حاکمِ امروز خطی است که یک بار، در ۱۹۰۹، باخته بود. این یک تفسیر است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">خوانشی که پیوندِ فکریِ جمهوری اسلامی را به خطِ مشروطه‌خواهِ روحانیت وصل کند.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#nuri-1909">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-borujerdi"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="آیت‌الله بروجردی تا ۱۹۶۱ سیاست‌گریزی را اصل کرد و جلوی ورودِ حوزه به سیاست را گرفت؛ مرگِ او دری را باز کرد که خمینی از آن وارد شد. ۱۹۶۱ شاهرخ اخوی، religion and politics in contemporary iran (۱۹۸۰)؛ نیکی کدی، modern iran (۲۰۰۳) ">
+  <div class="cl-h">
+    <span class="n">۷۵</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">آیت‌الله بروجردی تا ۱۹۶۱ سیاست‌گریزی را اصل کرد و جلوی ورودِ حوزه به سیاست را گرفت؛ مرگِ او دری را باز کرد که خمینی از آن وارد شد.</p>
+  <div class="cl-v"><b>۱۹۶۱</b><span>–۱۹۶۱</span><span>سندِ تاریخی + تفسیر</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>شاهرخ اخوی، Religion and Politics in Contemporary Iran (۱۹۸۰)؛ نیکی کدی، Modern Iran (۲۰۰۳)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی از فعالیتِ سیاسیِ سازمان‌یافتهٔ حوزه در دورهٔ بروجردی.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#borujerdi">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-velayat"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="نوآوریِ خمینی در مفهومِ نیابت نبود، در دامنهٔ آن بود: ملا احمد نراقی (د. ۱۸۲۹) پیش‌تر از نیابتِ عامهٔ فقیه گفته بود. ۱۹۷۰ · ۱۸۲۹ سعید امیرارجمند، the shadow of god and the hidden imam (۱۹۸۴)؛ یرواند آبراهامیان، khomeinism (۱۹۹۳) این ردِ صریحِ ادعای رایجِ «کاملاً بی‌سابقه» است.">
+  <div class="cl-h">
+    <span class="n">۷۶</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">نوآوریِ خمینی در مفهومِ نیابت نبود، در دامنهٔ آن بود: ملا احمد نراقی (د. ۱۸۲۹) پیش‌تر از نیابتِ عامهٔ فقیه گفته بود.</p>
+  <div class="cl-v"><b>۱۹۷۰ · ۱۸۲۹</b><span>۱۸۲۹ ← ۱۹۷۰</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>سعید امیرارجمند، The Shadow of God and the Hidden Imam (۱۹۸۴)؛ یرواند آبراهامیان، Khomeinism (۱۹۹۳)</dd>
+    <dt>قید</dt><dd class="warn-i">این ردِ صریحِ ادعای رایجِ «کاملاً بی‌سابقه» است.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">خوانشِ عوائد الایام که ادعای نراقی را به‌مراتب محدودتر نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#velayat">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-only-network"
+    data-topic="history" data-tier="2"
+    data-contested="1"
+    data-q="پرسشِ درستِ ۱۳۵۷ این نیست که چرا مردم مذهبی‌تر شدند — نشدند — بلکه این است که چرا وقتی رژیم افتاد فقط یک نیرو آمادهٔ گرفتنِ قدرت بود. ساواک هر شبکهٔ سراسری را نابود کرده بود، به‌جز یکی. کیفی آبراهامیان دربارهٔ ۱۳۵۷؛ کرزمن برای نقدِ ساختارگرایی قیدِ خودِ متن: شبکهٔ مسجد توضیح می‌دهد چرا روحانیت توانست هماهنگ کند؛ توضیح نمی‌دهد چرا در نبردِ قدرتِ ۱۳۵۸–۱۳۶۰ برنده شد. آن را سازماندهی، خشونت و کاریزما توضیح می‌دهد.">
+  <div class="cl-h">
+    <span class="n">۷۷</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    <span class="flag">خودِ سایت به چالشش کشیده</span>
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">پرسشِ درستِ ۱۳۵۷ این نیست که چرا مردم مذهبی‌تر شدند — نشدند — بلکه این است که چرا وقتی رژیم افتاد فقط یک نیرو آمادهٔ گرفتنِ قدرت بود. ساواک هر شبکهٔ سراسری را نابود کرده بود، به‌جز یکی.</p>
+  <div class="cl-v"><b>کیفی</b><span>۱۳۳۲–۱۳۵۷</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>آبراهامیان دربارهٔ ۱۳۵۷؛ کرزمن برای نقدِ ساختارگرایی</dd>
+    <dt>قید</dt><dd class="warn-i">قیدِ خودِ متن: شبکهٔ مسجد توضیح می‌دهد چرا روحانیت توانست هماهنگ کند؛ توضیح نمی‌دهد چرا در نبردِ قدرتِ ۱۳۵۸–۱۳۶۰ برنده شد. آن را سازماندهی، خشونت و کاریزما توضیح می‌دهد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">شواهدی از یک شبکهٔ سراسریِ رقیب که در ۵۷ سالم مانده بود.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a><a href="nights.html">هفت شب</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#only-network">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-babi"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="جنبشِ باب از ۱۸۴۴ آغاز شد و باب در ۱۸۵۰ اعدام شد؛ اثرِ ساختاری‌اش این بود که روحانیتِ رسمی خود را در کنارِ دولت نگهبانِ نظم تعریف کرد و یک دشمنِ داخلیِ دائمی به دست آورد. ۱۸۴۴–۱۸۵۰ عباس امانت، resurrection and renewal: the making of the babi movement in iran (۱۹۸۹) ">
+  <div class="cl-h">
+    <span class="n">۷۸</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">جنبشِ باب از ۱۸۴۴ آغاز شد و باب در ۱۸۵۰ اعدام شد؛ اثرِ ساختاری‌اش این بود که روحانیتِ رسمی خود را در کنارِ دولت نگهبانِ نظم تعریف کرد و یک دشمنِ داخلیِ دائمی به دست آورد.</p>
+  <div class="cl-v"><b>۱۸۴۴–۱۸۵۰</b><span>۱۸۴۴–۱۸۵۰</span><span>سندِ تاریخی + تفسیر</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>عباس امانت، Resurrection and Renewal: The Making of the Babi Movement in Iran (۱۹۸۹)</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">روایتی که آزارِ بهائیان را عمدتاً پس از ۱۳۵۷ و بی‌ارتباط با این دوره نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">پانصد سال</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#babi">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-thread-2700"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="رابطهٔ ایران و یهودیت یکی از قدیمی‌ترین و پیوسته‌ترین روابطِ دو تمدن در تاریخِ بشر است — حدودِ ۲۷۰۰ سال. ≈۲۷۰۰ سال هومن سرشار (ویراستار)، esther&#x27;s children: a portrait of iranian jews (۲۰۰۲) عددِ ۲۷۰۰ (از اسارتِ آشور) با عددِ ۲۶۰۰ (از کوروش) در صفحهٔ دیگرِ همین سایت فرق دارد؛ هر دو درست‌اند چون مبدأشان فرق می‌کند. این را باید صریح گفت.">
+  <div class="cl-h">
+    <span class="n">۷۹</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">رابطهٔ ایران و یهودیت یکی از قدیمی‌ترین و پیوسته‌ترین روابطِ دو تمدن در تاریخِ بشر است — حدودِ ۲۷۰۰ سال.</p>
+  <div class="cl-v"><b>≈۲۷۰۰ سال</b><span>≈۷۰۰ پ.م تا امروز</span><span>پژوهش</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>هومن سرشار (ویراستار)، Esther&#x27;s Children: A Portrait of Iranian Jews (۲۰۰۲)</dd>
+    <dt>قید</dt><dd class="warn-i">عددِ ۲۷۰۰ (از اسارتِ آشور) با عددِ ۲۶۰۰ (از کوروش) در صفحهٔ دیگرِ همین سایت فرق دارد؛ هر دو درست‌اند چون مبدأشان فرق می‌کند. این را باید صریح گفت.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">گاه‌شماری که حضورِ پیوسته را قطع‌شده نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="two-irans.html">رشتهٔ یهودی</a><a href="shared.html#hesab">حسابِ ساده</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#thread-2700">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-montazeri-1989"
+    data-topic="history" data-tier="2"
+    data-contested="0"
+    data-q="آیت‌الله منتظری، جانشینِ تعیین‌شدهٔ رهبری از ۱۳۶۴ (۱۹۸۵)، پس از اعتراض به اعدامِ دسته‌جمعیِ زندانیانِ سیاسی در ۱۳۶۷، در فروردینِ ۱۳۶۸ (مارسِ ۱۹۸۹) کنار گذاشته شد. ۱۳۶۴ ← ۱۳۶۸ باقر معین، khomeini: life of the ayatollah (۱۹۹۹)؛ و خاطراتِ منتظری این سطر یک نمونه است، نه اثبات. ادعای کارت — که مخالفتِ روحانی برای حکومتِ دینی از هر نقدِ بیرونی گران‌تر است — تفسیر است؛ این نمونه نشان می‌دهد حکومت این مخالفت را چقدر جدی گرفت، نه اینکه چقدر به آن ضربه زد.">
+  <div class="cl-h">
+    <span class="n">۸۰</span>
+    <span class="tier t2" title="کتاب یا مقالهٔ پژوهشیِ ثانویه که دادهٔ اولیه را تفسیر می‌کند."><i>ردهٔ ۲</i>پژوهشِ منتشرشده</span>
+    
+    <span class="topic">تاریخ</span>
+  </div>
+  <p class="cl-s">آیت‌الله منتظری، جانشینِ تعیین‌شدهٔ رهبری از ۱۳۶۴ (۱۹۸۵)، پس از اعتراض به اعدامِ دسته‌جمعیِ زندانیانِ سیاسی در ۱۳۶۷، در فروردینِ ۱۳۶۸ (مارسِ ۱۹۸۹) کنار گذاشته شد.</p>
+  <div class="cl-v"><b>۱۳۶۴ ← ۱۳۶۸</b><span>۱۳۶۷–۱۳۶۸</span><span>سندِ تاریخی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>باقر معین، Khomeini: Life of the Ayatollah (۱۹۹۹)؛ و خاطراتِ منتظری</dd>
+    <dt>قید</dt><dd class="warn-i">این سطر یک نمونه است، نه اثبات. ادعای کارت — که مخالفتِ روحانی برای حکومتِ دینی از هر نقدِ بیرونی گران‌تر است — تفسیر است؛ این نمونه نشان می‌دهد حکومت این مخالفت را چقدر جدی گرفت، نه اینکه چقدر به آن ضربه زد.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">اسنادی که نشان دهد کنارگذاشتنِ منتظری ربطی به اعتراضش به اعدام‌ها نداشت.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="gam.html#rohani">کارتِ اهلِ منبر</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#montazeri-1989">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-eu-irgc"
+    data-topic="security" data-tier="1"
+    data-contested="0"
+    data-q="شورای اتحادیهٔ اروپا در ۱۹ فوریهٔ ۲۰۲۶ سپاه را در فهرستِ تروریستیِ اتحادیه قرار داد. ۱۹ فوریه ۲۰۲۶ تصمیم (cfsp) ۲۰۲۶/۴۲۱ و آیین‌نامهٔ اجرایی (eu) ۲۰۲۶/۴۲۰ ">
+  <div class="cl-h">
+    <span class="n">۸۱</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">امنیت و اروپا</span>
+  </div>
+  <p class="cl-s">شورای اتحادیهٔ اروپا در ۱۹ فوریهٔ ۲۰۲۶ سپاه را در فهرستِ تروریستیِ اتحادیه قرار داد.</p>
+  <div class="cl-v"><b>۱۹ فوریه ۲۰۲۶</b><span>۲۰۲۶</span><span>سندِ رسمی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>تصمیم (CFSP) ۲۰۲۶/۴۲۱ و آیین‌نامهٔ اجرایی (EU) ۲۰۲۶/۴۲۰</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">متنِ رسمیِ تصمیم — مستقیماً قابلِ بررسی است.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="europe.html">ارائهٔ اروپا</a><a href="downloads.html">منابع</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#eu-irgc">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-icct"
+    data-topic="security" data-tier="1"
+    data-contested="0"
+    data-q="عملیاتِ برون‌مرزیِ ایران در اروپا و پیوندش با جنایتِ سازمان‌یافته — ارقامِ ۲۱۸ / ۱۰۲ / ۵۴ و نقلِ‌قولِ dgsi. ۲۱۸ / ۱۰۲ / ۵۴ icct — مرکز بین‌المللی مقابله با تروریسم معنای دقیقِ هر سه رقم در خودِ گزارشِ icct است؛ در این سایت فقط ارجاع داده شده.">
+  <div class="cl-h">
+    <span class="n">۸۲</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">امنیت و اروپا</span>
+  </div>
+  <p class="cl-s">عملیاتِ برون‌مرزیِ ایران در اروپا و پیوندش با جنایتِ سازمان‌یافته — ارقامِ ۲۱۸ / ۱۰۲ / ۵۴ و نقلِ‌قولِ DGSI.</p>
+  <div class="cl-v"><b>۲۱۸ / ۱۰۲ / ۵۴</b><span>—</span><span>پژوهشِ نهادی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>ICCT — مرکز بین‌المللی مقابله با تروریسم</dd>
+    <dt>قید</dt><dd class="warn-i">معنای دقیقِ هر سه رقم در خودِ گزارشِ ICCT است؛ در این سایت فقط ارجاع داده شده.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">متنِ گزارشِ ICCT که این ارقام یا نقلِ‌قولِ DGSI را نداشته باشد، یا ارقامِ دیگری بدهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="europe.html">ارائهٔ اروپا</a><a href="downloads.html">منابع</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#icct">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-joint-statement"
+    data-topic="security" data-tier="1"
+    data-contested="0"
+    data-q="بیانیهٔ مشترکِ چهارده کشور دربارهٔ توطئه‌های ترور و ربایشِ فرامرزی، ۲۰۲۵. ۱۴ کشور بیانیهٔ مشترک، ۲۰۲۵ ">
+  <div class="cl-h">
+    <span class="n">۸۳</span>
+    <span class="tier t1" title="یک دیتاست، یک سندِ رسمی، یا انتشارِ خودِ نهادِ مرجع. مستقیماً قابلِ بررسی."><i>ردهٔ ۱</i>دادهٔ اولیه یا سندِ نهادی</span>
+    
+    <span class="topic">امنیت و اروپا</span>
+  </div>
+  <p class="cl-s">بیانیهٔ مشترکِ چهارده کشور دربارهٔ توطئه‌های ترور و ربایشِ فرامرزی، ۲۰۲۵.</p>
+  <div class="cl-v"><b>۱۴ کشور</b><span>۲۰۲۵</span><span>سندِ رسمی</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>بیانیهٔ مشترک، ۲۰۲۵</dd>
+    
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">متنِ رسمیِ بیانیه که شمارِ امضاکنندگان را غیر از ۱۴ یا تاریخش را غیر از ۲۰۲۵ نشان دهد.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="downloads.html">منابع</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#joint-statement">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article>
+<article class="cl" id="c-war-1404"
+    data-topic="war" data-tier="3"
+    data-contested="0"
+    data-q="از اسفندِ ۱۴۰۴ جنگی در جریان بوده که در آن ایران زیرِ حملهٔ آمریکا و اسرائیل قرار گرفت؛ آتش‌بسِ فروردینِ ۱۴۰۵ در خرداد تمدید شد اما گزارش‌ها می‌گویند هر دو طرف بارها نقضش کرده‌اند. اسفند ۱۴۰۴ – گزارش‌های خبریِ دوره؛ وضعیت روزانه تغییر می‌کند بزرگ‌ترین بدهیِ این پروژه: تحلیلِ اصلیِ «متنِ کاملِ بازی» پیش از این رویدادها نوشته شده و حکومتی منسجم با رأسِ مشخص فرض می‌کند. آن فرض دیگر بدیهی نیست. این سطر رویدادی در جریان را ثبت می‌کند و باید در هر بازبینیِ سند دوباره دیده شود.">
+  <div class="cl-h">
+    <span class="n">۸۴</span>
+    <span class="tier t3" title="بازهٔ تخمینی، گزارشِ خبری، یا مدل‌سازیِ خودِ این پروژه. کمترین وزن."><i>ردهٔ ۳</i>برآورد، گزارش، یا مدل</span>
+    
+    <span class="topic">جنگِ ۱۴۰۴–۱۴۰۵</span>
+  </div>
+  <p class="cl-s">از اسفندِ ۱۴۰۴ جنگی در جریان بوده که در آن ایران زیرِ حملهٔ آمریکا و اسرائیل قرار گرفت؛ آتش‌بسِ فروردینِ ۱۴۰۵ در خرداد تمدید شد اما گزارش‌ها می‌گویند هر دو طرف بارها نقضش کرده‌اند.</p>
+  <div class="cl-v"><b>اسفند ۱۴۰۴ –</b><span>۱۴۰۴–۱۴۰۵</span><span>گزارشِ خبری</span></div>
+  <dl class="cl-m">
+    <dt>منبع</dt><dd>گزارش‌های خبریِ دوره؛ وضعیت روزانه تغییر می‌کند</dd>
+    <dt>قید</dt><dd class="warn-i">بزرگ‌ترین بدهیِ این پروژه: تحلیلِ اصلیِ «متنِ کاملِ بازی» پیش از این رویدادها نوشته شده و حکومتی منسجم با رأسِ مشخص فرض می‌کند. آن فرض دیگر بدیهی نیست. این سطر رویدادی در جریان را ثبت می‌کند و باید در هر بازبینیِ سند دوباره دیده شود.</dd>
+    <dt>چه چیزی ردش می‌کند</dt><dd class="fals">هر گزارشِ معتبر که تاریخ‌های این سطر را نقض کند: آغاز در اسفندِ ۱۴۰۴ و آتش‌بسِ فروردینِ ۱۴۰۵.</dd>
+    <dt>کجای سایت</dt><dd class="wh"><a href="shared.html#hesab">جایی که ایستاده‌ایم</a></dd>
+    <dt>بازرسی</dt><dd><a href="inspect.html#war-1404">این سطر را خودتان بررسی کنید ›</a></dd>
+  </dl>
+</article></div>
+  <p class="none" id="cnone" hidden>هیچ ادعایی با این فیلترها نیست.</p>
+</div></section>
+</div>
+<footer class="site"><div class="wrap">
+  <p><b>پَرِ سیمرغ</b> — مجموعه‌ای دربارهٔ وضعیتِ امروزِ ایران، به زبانِ یک بازی و یک اسطوره.</p>
+  <p>هیچ نمادِ حزبی، دولتی یا دینی در این مجموعه به کار نرفته؛ همهٔ نمادها از شاهنامه و اسطوره‌های ایرانی‌اند. هیچ نقلِ‌قولی به شخصِ واقعی نسبت داده نشده مگر با منبع. برآوردهای هزینه <b>مدل</b> هستند، نه پیش‌بینی.</p>
+  <p>برای جست‌وجو در همهٔ مطالب، کلیدِ <code>/</code> را بزنید یا دکمهٔ «همهٔ مطالب» را.</p>
+</div></footer>
+<script>
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-open-shell]");
+  if(a){e.preventDefault();var b=document.getElementById("tb-menu");if(b)b.click();}
+});
+</script>
+<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="argmap.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">نقشهٔ استدلال</a> <span style="opacity:.6">(بعدی در همین بخش)</span><br><span style="opacity:.6;font-size:.85em">بخش: شواهد و بازرسی · آخرین بررسی: 2026-11-24</span></nav></body>
+</html>

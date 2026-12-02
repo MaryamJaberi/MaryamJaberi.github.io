@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقشهٔ شکنندگی ایران | ویکی ایران | دانش‌سرا</title>
+<meta name="description" content="گره‌های حیاتی ایران (آب، گاز، برق، اینترنت، نفت، ریال، غذا، تهران، اعتماد)، زنجیره‌های آبشاری میانشان و درس فروپاشی عصر برنز؛ هر عدد با منبع.">
+<link rel="stylesheet" href="../../core/design/tokens.css">
+<style>
+/* VOICE: آرام، دقیق، مثل میز نقشه‌کشی یک دفتر برنامه‌ریزی؛ هر عدد با منبعش
+   IDEA: نقشهٔ مدار — گره‌ها و سیم‌هایی که شوک را از یکی به دیگری می‌برند
+   PICTURE: شبکهٔ گره‌ها که با «شوک بزن» موج آبشاری را روی خودش نشان می‌دهد
+   COLOUR and TYPE: سنگی #e7e4df، سیاه، آجری #c8371e برای شوک؛ Vazirmatn
+   LAYOUT: نقشه بالا و بزرگ، پنل گره کنارش (زیرش در موبایل)، درس عصر برنز پایین */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5d5850,#a39d94);--panel:light-dark(#fff,#211e1b);--line:light-dark(#b9b3aa,#4a453f);--hot:#c8371e;--warm:light-dark(#f3d9d2,#4a1f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--font-body,Vazirmatn),Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.3;margin:0 0 12px;font-weight:800}
+h3{font-size:17px;margin:18px 0 6px;font-weight:800}
+.lead{max-width:62ch;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.fig{position:relative;height:clamp(380px,62vh,620px);touch-action:none;cursor:grab}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-inline-start:auto}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;max-height:clamp(440px,74vh,720px);overflow:auto}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--warm);margin:0 0 8px}
+.side ul{margin:4px 0;padding-inline-start:20px}.side li{margin:4px 0}
+.src{font-size:13px;color:var(--mute)}.src a{color:inherit}
+.slot{border:2px dashed var(--line);border-radius:6px;padding:10px 12px;margin-top:14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;font-size:14px;padding:0 10px}
+.n circle{stroke:var(--ink);stroke-width:1.5;fill:var(--panel);transition:fill .3s}
+.n text{fill:var(--ink);font:600 15px Vazirmatn,sans-serif;text-anchor:middle;paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+.n.shock circle{fill:var(--ink)}.n.shock text{fill:var(--ink)}
+.n.sel circle{stroke:var(--hot);stroke-width:4}
+.n.hit circle{fill:var(--hot)}
+.e{stroke:var(--line);stroke-width:1.6;fill:none}.e.hit{stroke:var(--hot);stroke-width:3}
+.ah{fill:var(--line)}.ah.hit{fill:var(--hot)}
+.lesson{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card b{display:block;font-size:17px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:start;vertical-align:top}
+th{font-weight:800}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800}}
+@media(prefers-reduced-motion:reduce){.n circle{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#8a8578));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17))}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#layers">لایهٔ ایران</a><i>›</i><a href="../../iran/">ویکی ایران</a><i>›</i><a href="../../iran/tools/">ابزارها</a><i>›</i><b>نقشهٔ شکنندگی ایران</b></nav><script src="../../core/nav.js" defer></script>
+<section class="band"><div class="wrap">
+<h1>نقشهٔ شکنندگی ایران: یک شوک کجاها می‌رود؟</h1>
+<p class="lead">در فروپاشی عصر برنز هیچ علتی به‌تنهایی کار را تمام نکرد. چند شوکِ هم‌زمان از راه شبکه‌ای که همه را به هم وصل کرده بود به همه‌جا رسید. این نقشه همان نگاه را روی ایرانِ امروز می‌گذارد: کدام گره‌ها حیاتی‌اند، شوک از هر کدام به کجا می‌رود، و یک نفر همین حالا چه کاری از دستش برمی‌آید.</p>
+
+<div class="grid">
+ <div class="map">
+  <div class="fig" id="fig"><svg id="svg" viewBox="0 0 1000 700" aria-label="نقشهٔ گره‌ها و زنجیره‌های آبشاری"></svg></div>
+  <div class="tools">
+   <button class="go" id="shock">شوک بزن به این گره</button>
+   <button id="zin" aria-label="بزرگ‌نمایی">+</button><button id="zout" aria-label="کوچک‌نمایی">−</button><button id="reset">کل نقشه</button>
+   <span class="note">روی هر گره بزنید. نقشه را می‌شود کشید و بزرگ کرد.</span>
+  </div>
+ </div>
+ <aside class="side" id="side" aria-live="polite"></aside>
+</div>
+<div class="chips" id="chips" style="margin-top:12px" aria-label="فهرست گره‌ها"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>سه درس عصر برنز برای «روز بعد»</h2>
+<div class="lesson">
+ <div class="card"><b>یک گره نباید همه را با خودش پایین بکشد</b>کاخ‌های میسنی همه‌چیز را در مرکز جمع کرده بودند. وقتی کاخ سوخت، کشاورز و صنعتگر هم بی‌کار ماندند. آیندهٔ ایران به استان‌ها و شبکه‌های محلی نیاز دارد که اگر مرکز از کار افتاد، خودشان بتوانند ادامه بدهند.</div>
+ <div class="card"><b>ظرفیت اضافه بیمه است، نه هدر دادن</b>اوگاریت ذخیرهٔ کافی نداشت و با اولین قطع تجارت گرفتار شد. مخزن، انبار غله و منبع برق پشتیبان بیمه‌اند، حتی وقتی در روزهای عادی «بی‌مصرف» به نظر برسند.</div>
+ <div class="card"><b>تمرکززدایی به‌تنهایی کافی نیست</b>مصر تا حدی به‌خاطر انبارهای غلهٔ حکومت مرکزی دوام آورد. ترکیب درست، حکومت مرکزیِ کارآمد و شفاف به‌اضافهٔ شبکه‌های محلیِ خودکفاست. فروپاشی هم پایان کار نیست: بعد از آن الفبا و شهر-دولت‌ها ساخته شدند.</div>
+</div>
+
+<h2 style="margin-top:34px">جدول گره‌ها، یک‌جا</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>گره</th><th>هم‌ارز در عصر برنز</th><th>کار یک نفر از همین حالا</th><th>کار برای روز بعد (پیشنهاد)</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="src" style="margin-top:14px">بعد از این: <a href="matrix.html">ماتریس مسئله × رشته</a> · <a href="../../simorgh/par/problems.html">نقشهٔ مشکل‌ها</a> · <a href="../../sakht/day.html">روز بعد</a>. آخرین بررسی: ۱۰ آذر ۱۴۰۵.<br>این صفحه پیش‌نویس است و همهٔ ارقام، با تاریخ، از منبع کنارشان آمده‌اند. «کار برای روز بعد» پیشنهاد است، نه نتیجهٔ پژوهش. هر جا که خط‌چین است یعنی داده یا منبعی کم است و هر کسی می‌تواند پیدایش کند.</p>
+</div></section>
+
+<script>
+{
+const N=[
+{id:'drought',t:'خشکسالی و اقلیم',x:120,y:110,shock:1,
+ s:['تهران وارد ششمین سال پیاپی خشکسالی شده است (آوریل ۲۰۲۶).'],
+ src:[['bne IntelliNews، ۱۴ آوریل ۲۰۲۶','https://www.intellinews.com/tehran-enters-sixth-consecutive-year-of-drought-as-dam-levels-drop-437183/']],
+ bz:'خشکسالی چندساله دورهٔ ۱۲۰۰ پ.م. که کشاورزی کل منطقه را زیر فشار برد.',one:'—',after:'—',
+ slot:'پیش‌بینی بارش ۱۰ تا ۲۰ سال آینده به تفکیک حوضهٔ آبریز'},
+{id:'war',t:'جنگ و تحریم',x:880,y:110,shock:1,
+ s:['۱۸ مارس ۲۰۲۶، ۲۶ پرتابه به شش پالایشگاه خورد و ۲۸٪ ظرفیت تولید گاز از کار افتاد.','پس از شروع محاصرهٔ دریایی، بارگیری نفت به حدود ۳۰۰ هزار بشکه در روز رسید. میانگین سال پیش حدود ۱٫۶ میلیون بود.'],
+ src:[['الجزیره، ۱۶ نوامبر ۲۰۲۶','https://www.aljazeera.com/news/2026/11/16/iran-braces-for-natural-gas-shortages-during-winter-energy-imbalance'],['IranWire، ۴ ژوئن ۲۰۲۶','https://iranwire.com/en/news/153262-iranian-oil-deliveries-to-china-drop-to-lowest-level/']],
+ bz:'«مردمان دریا» و جنگ‌ها: شوک بیرونی که روی سیستمِ از قبل ضعیف‌شده فرود آمد.',one:'—',after:'—',
+ slot:'فهرست کامل زیرساخت‌های آسیب‌دیده و وضع تعمیرشان (از منبع مستقل)'},
+{id:'water',t:'آب',x:250,y:290,
+ s:['۹۰٪ آب ایران صرف کشاورزی کم‌بازده می‌شود.','در حدود ۷۷٪ خاک ایران برداشت از آب زیرزمینی بسیار بیش از حد است. ۲۰۰۲ تا ۲۰۱۵ حدود ۷۴ کیلومتر مکعب از ذخیرهٔ آب زیرزمینی کم شد.','بیشتر فرونشست زمین در ایران برگشت‌ناپذیر است و حدود ۶۵۰ هزار نفر در معرض خطر متوسط یا بالاتر آن‌اند.'],
+ src:[['الجزیره، ۱۲ نوامبر ۲۰۲۵','https://www.aljazeera.com/news/2025/11/12/as-the-dams-feeding-tehran-run-dry-iran-struggles-with-a-dire-water-crisis'],['Ashraf, Nazemi, AghaKouchak — Scientific Reports 2021','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8080627/'],['Payne و همکاران — JGR Solid Earth 2025','https://eprints.whiterose.ac.uk/id/eprint/232403']],
+ bz:'خشکسالی عصر برنز. فرقش این است که فرسودن آبخوان‌ها کار خودِ ماست، نه فقط آسمان.',
+ one:'مصرف خانه را کم کنید. در تهران فقط ۲۵ لیتر کمتر برای هر نفر در روز، به اندازهٔ دو برابر ظرفیت سد لتیان آب نگه داشت (bne IntelliNews، مه ۲۰۲۶).',
+ after:'اصلاح قیمت آب، کم کردن آبِ کشاورزی کم‌بازده، شورای آب برای هر حوضه، تغذیهٔ دوبارهٔ آبخوان‌ها.',
+ slot:'تعداد چاه‌های غیرمجاز به تفکیک استان (عدد رسمی و مستقل، کنار هم)'},
+{id:'gas',t:'گاز',x:760,y:270,
+ s:['گاز ۷۳٪ سبد انرژی ایران است.','ایران با دومین ذخیرهٔ گاز ثابت‌شدهٔ جهان، هر زمستان و تابستان کمبود دارد.'],
+ src:[['الجزیره، ۱۶ نوامبر ۲۰۲۶','https://www.aljazeera.com/news/2026/11/16/iran-braces-for-natural-gas-shortages-during-winter-energy-imbalance'],['الجزیره، ۳ ژوئن ۲۰۲۶','https://www.aljazeera.com/economy/2026/6/3/iran-faces-a-new-energy-imbalance-but-its-options-are-limited']],
+ bz:'قلع: یک مادهٔ حیاتی که بقیهٔ اقتصاد بدون آن نمی‌چرخید.',
+ one:'عایق‌کاری ساده (درز پنجره، پرده)، و راه گرم شدن بدون گاز برای چند روز.',
+ after:'سبد انرژی متنوع (خورشیدی، باد)، بهره‌وری، و قیمتی که مصرف بی‌حساب را تشویق نکند.',
+ slot:'وابستگی هر نیروگاه به گاز و سوخت جایگزینش، به تفکیک استان'},
+{id:'power',t:'برق',x:560,y:400,
+ s:['در تابستان ۲۰۲۶ شهرک‌های صنعتی روزی ۴ تا ۶ ساعت خاموشی داشتند.','کمبود گاز مستقیم به خاموشیِ نیروگاه‌ها می‌رسد.'],
+ src:[['الجزیره، ۱۹ ژوئیهٔ ۲۰۲۶','https://www.aljazeera.com/news/2026/7/19/iranians-suffer-from-power-blackouts-during-war-and-heatwave'],['الجزیره، ۱۶ نوامبر ۲۰۲۶','https://www.aljazeera.com/news/2026/11/16/iran-braces-for-natural-gas-shortages-during-winter-energy-imbalance']],
+ bz:'کارگاه‌های مفرغ‌سازی کاخ: وقتی مواد نرسید، تولید هم خوابید.',
+ one:'پاوربانک شارژشده، چراغ‌قوه، و اگر شد یک پنل خورشیدی کوچک.',
+ after:'خورشیدی روی بام‌ها، شبکه‌های کوچک محلی (میکروگرید) برای بیمارستان و آب‌رسانی.',
+ slot:'نقشهٔ خاموشی‌ها به تفکیک شهر و ساعت'},
+{id:'internet',t:'اینترنت',x:820,y:470,
+ s:['قطع اینترنت از ۹ ژانویهٔ ۲۰۲۶، طولانی‌ترین قطعی ملی ثبت‌شده در یک جامعهٔ متصل.','به گفتهٔ وزیر ارتباطات حدود ۱۰ میلیون شغل به اینترنت وابسته است.','برآورد NetBlocks: هر روز قطعی بیش از ۳۷ میلیون دلار هزینه دارد.'],
+ src:[['ThePrint / NetBlocks، ژوئن ۲۰۲۶','https://theprint.in/world/irans-70-day-internet-blackout-cripples-businesses-threatens-mass-layoffs/2926794/'],['AP، مه ۲۰۲۶','https://finance.yahoo.com/news/irans-monthslong-internet-shutdown-crushing-050912519.html'],['The National، ژانویهٔ ۲۰۲۶','https://www.thenationalnews.com/news/mena/2026/01/26/view-from-tehran-internet-shutdown-deepens-economic-pain-as-uncertainty-drags-on']],
+ bz:'راه‌های تجاری و کاتبان. بعد از فروپاشی، خط B میسنی کلاً از یاد رفت.',
+ one:'شماره‌های مهم روی کاغذ، نسخهٔ آفلاین اطلاعات ضروری، و کسب‌وکاری که فقط به یک پلتفرم وابسته نباشد.',
+ after:'دسترسی به اینترنت به‌عنوان حق، بدون «کلید خاموشی» متمرکز، و چند مسیر ارتباطی موازی.',
+ slot:'برآورد مستقل تعداد کسب‌وکارهای تعطیل‌شده بر اثر قطعی'},
+{id:'oil',t:'صادرات نفت',x:900,y:300,
+ s:['حدود ۹۰٪ نفت صادراتی ایران را چین می‌خرد.','درآمد نفت حدود ۶۵٪ کل صادرات کشور است (بانک مرکزی).'],
+ src:[['USCC، ۱۶ مارس ۲۰۲۶','https://www.uscc.gov/research/china-iran-fact-sheet-short-primer-relationship'],['MEF به نقل از بانک مرکزی','https://www.meforum.org/mef-observer/irans-oil-production-and-exports-enter-a-steep-decline']],
+ bz:'وابستگی اوگاریت به تجارت دریایی: یک مسیر و یک مشتری.',
+ one:'بیش از یک منبع درآمد، و مهارتی که بیرون از نفت و دولت خریدار داشته باشد.',
+ after:'تنوع صادرات، صندوق ثروت ملی با قاعدهٔ روشن، و بودجه‌ای که به نفت معتاد نباشد.',
+ slot:'سهم نفت در بودجهٔ عمومی، سال به سال (عدد رسمی)'},
+{id:'rial',t:'ریال و تورم',x:640,y:590,
+ s:['تورم در ژوئن ۲۰۲۶ نزدیک ۹۰٪ بود و تورم غذا ۱۳۴٪.','اعتراض‌های ۲۸ دسامبر ۲۰۲۵ بعد از رسیدن دلار به بیش از ۱٫۴ میلیون ریال شروع شد.'],
+ src:[['الجزیره، ۲۱ ژوئیهٔ ۲۰۲۶','https://www.aljazeera.com/news/2026/7/21/iranians-struggle-to-get-by-amid-us-war-and-domestic-woes'],['Fast Company، ژانویهٔ ۲۰۲۶','https://www.fastcompany.com/91477598/iran-protests-internet-blackout-costs']],
+ bz:'از کار افتادن اقتصادِ بازتوزیعیِ کاخ: دیگر چیزی برای تقسیم نمانده بود.',
+ one:'پس‌انداز در یک شکل نگه ندارید. من مشاور مالی نیستم؛ این فقط اصل تنوع است.',
+ after:'بانک مرکزی مستقل و قاعده‌مند، و پایان کسری بودجه‌ای که با چاپ پول پر می‌شود.',
+ slot:'تورم به تفکیک دهک‌های درآمدی'},
+{id:'food',t:'غذا و گندم',x:330,y:520,
+ s:['فائو (نوامبر ۲۰۲۶): برداشت غلات ۲۰۲۶ نزدیک به میانگین بود، ولی کشت زمستانهٔ ۲۰۲۷ با مخزن‌های کم‌آب شروع شده است.','قیمت خوراکی‌ها در مرداد و شهریور ۱۴۰۵ حدود ۱۲۲٪ بالاتر از سال قبل بود.'],
+ src:[['FAO GIEWS، ۱۰ نوامبر ۲۰۲۶','https://www.fao.org/giews/countrybrief/country.jsp?code=IRN&lang=en']],
+ bz:'نامه‌های قحطیِ هیتی‌ها که برای زنده ماندن به کشتی‌های غلهٔ مصر و اوگاریت چشم دوخته بودند.',
+ one:'ذخیرهٔ غذای خشک برای ۳ تا ۱۰ روز، همان توصیهٔ بریتانیا و آلمان، که مدام مصرف و جایگزین شود.',
+ after:'ذخیرهٔ راهبردی غله (الگوی مصر)، و کشتی که با آبِ هر منطقه جور باشد.',
+ slot:'وضع انبارهای راهبردی غله (حجم و محل، در حد عمومی)'},
+{id:'tehran',t:'تمرکز در تهران',x:180,y:430,
+ s:['رئیس‌جمهور گفته ایران به‌خاطر بحران آب «چاره‌ای جز» جابه‌جا کردن پایتخت ندارد.','نزدیک ۱۵ میلیون نفر در استان تهران با کم‌آبی شدید روبه‌رو بوده‌اند.'],
+ src:[['CSIS','https://www.csis.org/analysis/satellite-imagery-shows-tehrans-accelerating-water-crisis'],['SBS','https://www.sbs.com.au/news/article/tehran-only-has-a-few-days-of-water-left/c7u3x80ig']],
+ bz:'کاخ‌های میسنی: هرچه در مرکز جمع شده بود، با سقوط مرکز با هم رفت.',
+ one:'اگر می‌شود، پیوندی با یک شهر یا روستای دیگر داشته باشید (خانواده، دوست، جای امن).',
+ after:'تقسیم قدرت و بودجه با استان‌ها، و پراکنده کردن نهادهای حیاتی.',
+ slot:'سهم تهران از بودجه، صنعت و جمعیت، کنار هم'},
+{id:'trust',t:'اعتماد و همبستگی',x:470,y:660,
+ s:['این گره عدد ساده ندارد. هر شوکی که به نان و آب و کار برسد، اینجا هم می‌رسد.'],
+ src:[],
+ bz:'شورش‌های داخلی: بخشی از فروپاشی، از درون بود.',
+ one:'یک گروه کوچک محلی (همسایه‌ها، فامیل) که بدانید در بحران چه کسی چه می‌کند.',
+ after:'دادهٔ باز و شفاف، داوری مستقل، و شبکه‌های مردمی که حکومت را جایگزین نمی‌کنند ولی کنارش می‌ایستند.',
+ slot:'پیمایش معتبر اعتماد اجتماعی در ایران (جدیدترین)'}
+];
+const E=[['drought','water'],['water','food'],['water','power'],['water','tehran'],['gas','power'],['power','water'],['power','internet'],['war','gas'],['war','oil'],['war','internet'],['oil','rial'],['rial','food'],['rial','trust'],['internet','rial'],['internet','trust'],['food','trust'],['tehran','trust'],['power','rial']];
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+const svg=document.getElementById('svg'),side=document.getElementById('side');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel='water';
+function draw(){
+ const R=46;
+ svg.innerHTML='<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah hit" d="M0,0L10,5L0,10z"/></marker></defs>'+
+ E.map(([a,b],i)=>{const p=by[a],q=by[b],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+  return `<line class="e" id="e${i}" marker-end="url(#a)" x1="${p.x+ux*R}" y1="${p.y+uy*R}" x2="${q.x-ux*(R+4)}" y2="${q.y-uy*(R+4)}"/>`}).join('')+
+ N.map(n=>`<g class="n${n.shock?' shock':''}" id="n-${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><circle cx="${n.x}" cy="${n.y}" r="${R}"/><text x="${n.x}" y="${n.y+R+24}">${esc(n.t)}</text></g>`).join('');
+ N.forEach(n=>{const g=document.getElementById('n-'+n.id);g.onclick=()=>pick(n.id);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(n.id)}}});
+}
+function pick(id){
+ sel=id;const n=by[id];
+ document.querySelectorAll('.n').forEach(g=>g.classList.toggle('sel',g.id==='n-'+id));
+ const out=E.filter(e=>e[0]===id).map(e=>by[e[1]].t),inn=E.filter(e=>e[1]===id).map(e=>by[e[0]].t);
+ side.innerHTML=`<span class="tag">${n.shock?'شوک بیرونی':'گره'}</span><h2>${esc(n.t)}</h2>
+ <h3>وضع امروز</h3><ul>${n.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${n.src.length?`<p class="src">منبع: ${n.src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>`:''}
+ <h3>زنجیره</h3><p>${inn.length?'از این‌ها ضربه می‌خورد: '+inn.map(esc).join('، ')+'.<br>':''}${out.length?'ضربه را به این‌ها می‌رساند: '+out.map(esc).join('، ')+'.':''}</p>
+ <h3>هم‌ارز در عصر برنز</h3><p>${esc(n.bz)}</p>
+ ${n.one!=='—'?`<h3>کار یک نفر از همین حالا</h3><p>${esc(n.one)}</p><h3>کار برای روز بعد (پیشنهاد)</h3><p>${esc(n.after)}</p>`:''}
+ <div class="slot"><b>جای خالی:</b> ${esc(n.slot)}. اگر منبعش را پیدا کردید، بفرستید.</div>`;
+ document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+}
+let timers=[];
+function shock(){
+ timers.forEach(clearTimeout);timers=[];
+ document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));
+ document.querySelectorAll('.e').forEach(l=>l.setAttribute('marker-end','url(#a)'));
+ const lvl={[sel]:0},q=[sel],red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ while(q.length){const c=q.shift();E.forEach(([a,b],i)=>{if(a===c&&lvl[b]===undefined){lvl[b]=lvl[c]+1;q.push(b)}})}
+ Object.entries(lvl).forEach(([id,l])=>{timers.push(setTimeout(()=>{
+  document.getElementById('n-'+id).classList.add('hit');
+  E.forEach(([a,b],i)=>{if(b===id&&lvl[a]===l-1){const el=document.getElementById('e'+i);el.classList.add('hit');el.setAttribute('marker-end','url(#ah)')}});
+ },red?0:l*650))});
+ const k=Object.keys(lvl).length-1;
+ timers.push(setTimeout(()=>{side.querySelector('.tag').textContent=`این شوک در ${new Intl.NumberFormat('fa').format(Math.max(...Object.values(lvl)))} گام به ${new Intl.NumberFormat('fa').format(k)} گره دیگر رسید`},red?0:(Math.max(...Object.values(lvl))+1)*650));
+}
+// pan / zoom
+let vb={x:0,y:0,w:1000,h:700};const setVB=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){const w=Math.min(1400,Math.max(300,vb.w*f)),h=w*0.7;vb={x:cx-(cx-vb.x)*w/vb.w,y:cy-(cy-vb.y)*h/vb.h,w,h};setVB()}
+const fig=document.getElementById('fig');let drag=null;
+fig.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),s=Math.max(vb.w/r.width,vb.h/r.height);zoom(e.deltaY>0?1.12:0.89,vb.x+(e.clientX-r.left)*s,vb.y+(e.clientY-r.top)*s)},{passive:false});
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('.n'))return;drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};fig.setPointerCapture(e.pointerId);fig.style.cursor='grabbing'});
+fig.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect(),s=Math.max(vb.w/r.width,vb.h/r.height);vb.x=drag.vx-(e.clientX-drag.x)*s;vb.y=drag.vy-(e.clientY-drag.y)*s;setVB()});
+fig.addEventListener('pointerup',()=>{drag=null;fig.style.cursor='grab'});
+document.getElementById('zin').onclick=()=>zoom(0.8);document.getElementById('zout').onclick=()=>zoom(1.25);
+document.getElementById('reset').onclick=()=>{vb={x:0,y:0,w:1000,h:700};setVB()};
+document.getElementById('shock').onclick=shock;
+document.getElementById('chips').innerHTML=N.map(n=>`<button data-id="${n.id}">${esc(n.t)}</button>`).join('');
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>pick(b.dataset.id));
+document.getElementById('tb').innerHTML=N.filter(n=>!n.shock).map(n=>`<tr><td><b>${esc(n.t)}</b></td><td>${esc(n.bz)}</td><td>${esc(n.one)}</td><td>${esc(n.after)}</td></tr>`).join('');
+draw();pick(sel);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پرسش و پاسخِ سایت</title><style>:root{--bg:#fbf9f5;--fg:#1d1b17;--dim:#6b6558;--line:#e3ddd1;--accent:#7a5c2e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--fg:#ece7dd;--dim:#9d968a;--line:#332f2a;--accent:#d6b06a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171614;--fg:#ece7dd;--dim:#9d968a;--line:#332f2a;--accent:#d6b06a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.95 Vazirmatn,Tahoma,system-ui,sans-serif;margin:0}
+main{max-width:52rem;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 80px}
+h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:1.7rem}h2{font-size:1.3rem;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+a{color:var(--accent)}.back{font-size:.9rem}table{border-collapse:collapse;width:100%;font-size:.92rem}.t{overflow-x:auto}
+td,th{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:right}th{background:color-mix(in srgb,var(--line) 45%,transparent)}
+code{font-size:.85em}blockquote{border-inline-start:3px solid var(--accent);margin:0;padding:0 14px;color:var(--dim)}</style><style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head><body><main><p class="back"><a href="../index.html">← پَرِ سیمرغ</a></p><h1>سند QA — سایتِ پَرِ سیمرغ</h1>
+<p><strong>تاریخ اجرا:</strong> ۱۴ سپتامبر ۲۰۲۶ · <strong>نتیجه:</strong> ۱۰۷ از ۱۰۷ سبز · <strong>حکم:</strong> منتشر شد</p>
+<hr />
+<nav data-ds="toc" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent);margin:1.2rem 0 1.6rem"><b>در این صفحه</b><br><a href="#ds-s1" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۱ · بازطراحیِ این دور</a> · <a href="#ds-s2" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۲ · چه چیزی تازه است</a> · <a href="#ds-s3" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۳ · باگ‌هایی که این دور پیدا و رفع شد</a> · <a href="#ds-s4" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۴ · نتایج تست — ۹۷ مورد</a> · <a href="#ds-s5" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۵ · محدودیت‌های باقی‌مانده</a> · <a href="#ds-s6" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۶ · دستورها</a> · <a href="#ds-s7" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۷ · دورِ «دو ایران» (۱۱ سپتامبر)</a> · <a href="#ds-s8" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۸ · بازچینیِ معماری — لایهٔ داده (۱۴ سپتامبر)</a> · <a href="#ds-s9" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۹ · یکپارچه‌سازیِ صفحه‌های قدیمی</a></nav><h2 id="ds-s1">۱ · بازطراحیِ این دور</h2>
+<p>پیش از این، سایت سه پروژهٔ متفاوت زیرِ یک پوسته بود: لایهٔ بازی (که با آنالوژیِ مافیا
+کار می‌کرد)، لایهٔ استدلال (ارائهٔ اروپا)، و لایهٔ تازهٔ کنش (کارت‌ها، کتابخانه، اشتراکات)
+که آنالوژی را کنار گذاشته بود. هیچ ستونِ روایی مشترکی نداشتند.</p>
+<p><strong>تصمیم:</strong> آنالوژیِ <strong>میزِ مافیا و کارت‌ها</strong> ستونِ کلِ سایت شد. پنج پله:</p>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>پله</th>
+<th>صفحه</th>
+<th>چه می‌گوید</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱ · میز</td>
+<td><code>index.html</code></td>
+<td>این چیست و چه چیزی این‌جا هست</td>
+</tr>
+<tr>
+<td>۲ · قاعده‌ها</td>
+<td><code>rules.html</code></td>
+<td>چهار قاعدهٔ میز، و اینکه چرا اصلاً بازی</td>
+</tr>
+<tr>
+<td>۳ · بازیکن‌ها</td>
+<td><code>players.html</code></td>
+<td>سه دایره، و مسیر به ون و کتابِ شخصیت‌ها</td>
+</tr>
+<tr>
+<td>۴ · هفت شب</td>
+<td><code>nights.html</code></td>
+<td>هر دور، و الگویی که تکرار شده</td>
+</tr>
+<tr>
+<td>۵ · کارتِ تو</td>
+<td><code>gam.html</code></td>
+<td>۱۸ کارت — امشب چه می‌شود کرد</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>نکتهٔ کلیدیِ این بازطراحی: <strong><code>gam.html</code> از قبل یک دستِ کارتِ نقش بود</strong> — هجده کارت —
+و فقط اسمِ آنالوژی رویش گذاشته نشده بود. حالا هست.</p>
+<hr />
+<h2 id="ds-s2">۲ · چه چیزی تازه است</h2>
+<p><strong>پوستهٔ تازه (<code>shell.js</code> + <code>shell.css</code>)</strong> — به‌جای یک دکمهٔ شناور:
+- <strong>نوارِ چسبانِ بالا</strong> با «همهٔ مطالب»، مسیرِ «خانه › ① میز»، دکمهٔ اشتراک، و کلیدِ زبان
+- <strong>نوارِ پنج پله</strong> که همیشه می‌گوید کجایید و فقط یکی «جاری» است
+- <strong>اشتراکِ آسان</strong>: دکمهٔ کلی (<code>navigator.share</code> با پس‌افتِ کپی) و دکمهٔ کپیِ نشانی
+  کنارِ هر عنوان — ۲۴ لنگرِ مستقیم در <code>gam.html</code>
+- بیلد به هر <code>&lt;section class="blk"&gt;</code> بی‌شناسه، <strong>شناسهٔ پایدار</strong> از متنِ عنوانش می‌دهد،
+  تا نشانی‌های اشتراکی بین بیلدها نشکنند</p>
+<p><strong>دوزبانه</strong> — فارسی در ریشه، انگلیسی در <code>en/</code>:
+- ستونِ اصلی کامل ترجمه شد: میز، قاعده‌ها، بازیکن‌ها، هفت شب، کارتِ تو، کتابخانه، اشتراکات
+- متنِ عمیق (بازی، ۴۷ نقش، کمیک، رمان) فارسی ماند و <strong>در منوی انگلیسی برچسبِ
+  «Persian only» خورد</strong> — پنهان نشده، فقط ترجمه‌نشده
+- کلیدِ زبان روی هر صفحه، و <strong>رفت‌وبرگشتش تست می‌شود</strong> (۷ جفت)
+- جست‌وجو زبان‌آگاه است: <code>search-index.json</code> فیلدِ <code>lang</code> دارد و زبان‌ها قاطی نمی‌شوند</p>
+<hr />
+<h2 id="ds-s3">۳ · باگ‌هایی که این دور پیدا و رفع شد</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>باگ</th>
+<th>چطور پیدا شد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td><code>map.html</code> از کشوی ناوبری افتاده بود — یک افتِ واقعیِ دسترسی</td>
+<td>تست (<code>aria-current</code>)</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>منوی انگلیسی به <code>europe.html</code> لینک می‌داد که از <code>en/</code> به فایلِ ناموجود می‌رسید</td>
+<td>تست لینک‌ها</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>نوارِ پله‌ها با توضیح‌ها از عرضِ صفحه بیرون می‌زد و پلهٔ ۵ دیده نمی‌شد</td>
+<td><strong>اسکرین‌شات</strong></td>
+</tr>
+<tr>
+<td>۴</td>
+<td>دکمهٔ کپیِ نشانی فقط سه بخش را می‌گرفت (بقیهٔ بخش‌ها شناسه نداشتند)</td>
+<td>تست جدید</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>و سه <strong>باگِ خودِ تست</strong> که سایت را بی‌گناه قرمز می‌کرد: تست مسیرهای نسبی را به‌جای
+پوشهٔ خودِ صفحه به ریشهٔ سایت می‌چسباند، پس <code>../index.html</code> از <code>en/</code> را گم می‌کرد؛
+و انتظار داشت همهٔ صفحه‌ها <code>fa/rtl</code> باشند. هر سه اصلاح شد.</p>
+<hr />
+<h2 id="ds-s4">۴ · نتایج تست — ۹۷ مورد</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>گروه</th>
+<th>تعداد</th>
+<th>چه تضمین می‌کند</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>بارگذاری</td>
+<td>۲۱</td>
+<td>هر ۲۱ صفحه (۱۴ فارسی + ۷ انگلیسی) با HTTP 200 و صفر خطای JS</td>
+</tr>
+<tr>
+<td>پوسته</td>
+<td>۲۵</td>
+<td>دکمه و کشو در همه · Escape · کلیدِ <code>/</code> · <strong>پنج پله با دقیقاً یک «جاری»</strong> · مسیرِ «کجایم» حتی در صفحه‌های عمیق</td>
+</tr>
+<tr>
+<td>زبان</td>
+<td>۲</td>
+<td><strong>۷ جفت رفت‌وبرگشت می‌کنند</strong> · ۵ مدخل «فقط فارسی» علامت خورده</td>
+</tr>
+<tr>
+<td>اشتراک</td>
+<td>۲</td>
+<td>دکمهٔ اشتراک · <strong>۲۴ لنگرِ بخش، همه واقعی</strong></td>
+</tr>
+<tr>
+<td>لینک</td>
+<td>۳</td>
+<td>همهٔ لینک‌های داخلی (با حلِ درستِ مسیرِ نسبی) · همهٔ لنگرها · ۴ فایلِ دانلودی</td>
+</tr>
+<tr>
+<td>تصویر</td>
+<td>۴</td>
+<td>۱۴ تصویرِ SVG · همه رنگ دارند · هیچ متغیرِ CSS ناموجود</td>
+</tr>
+<tr>
+<td>جست‌وجو</td>
+<td>۴</td>
+<td>۴۴۷ مدخل · هم‌سان‌سازیِ فارسی · تفکیکِ زبان</td>
+</tr>
+<tr>
+<td>ریسپانسیو</td>
+<td>۶</td>
+<td>۵ اندازه × ۲۱ صفحه، بدونِ سرریزِ افقی</td>
+</tr>
+<tr>
+<td>محتوا</td>
+<td>۸</td>
+<td>مسیرها، دفترها، کمیک، ون، رمان، منابع، noopener</td>
+</tr>
+<tr>
+<td>یک قدم</td>
+<td>۸</td>
+<td>۱۸ کارتِ کامل · نمودارها · نقدهای مخالف · افتِ نرمِ دکمهٔ صدا</td>
+</tr>
+<tr>
+<td><strong>انگلیسی</strong></td>
+<td><strong>۴</strong></td>
+<td><strong>۱۸ کارت + کارتِ «نمی‌خواهم» · بخشِ خطر با Access Now و EFF · قیدِ فلسطین · تصحیحِ ۹۱ در برابر ۱۵۰۰</strong></td>
+</tr>
+<tr>
+<td>کتابخانه</td>
+<td>۱</td>
+<td>۵۰ مدخل · ۱۶ هسته · ۵ مخالف</td>
+</tr>
+<tr>
+<td>انتشار</td>
+<td>۳</td>
+<td>فایل‌های Pages · بدونِ مسیرِ مطلق · <code>fa/rtl</code> و <code>en/ltr</code> هر دو درست</td>
+</tr>
+</tbody>
+</table></div></div>
+<p><strong>تعهدهایی که در تست قفل شده‌اند</strong> (نه فقط در متن): کارتِ «نمی‌خواهم یا می‌ترسم»،
+ارجاعِ خطر به نهادهای متخصص، حداقل چهار نقدِ علمیِ مخالف، قیدِ فلسطین،
+و ردِ صریحِ عددِ ۱۵۰۰ در پروندهٔ سرداری — <strong>در هر دو زبان</strong>.</p>
+<hr />
+<h2 id="ds-s5">۵ · محدودیت‌های باقی‌مانده</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>محدودیت</th>
+<th>وضع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>متنِ عمیق ترجمه نشده</strong></td>
+<td>بازی، ۴۷ نقش، کمیک و رمان فارسی‌اند؛ در منوی انگلیسی علامت خورده‌اند</td>
+</tr>
+<tr>
+<td><strong>تحلیل از رویدادهای ۱۴۰۴–۱۴۰۵ عقب است</strong></td>
+<td><code>game.html</code> حکومتی منسجم با رأسِ مشخص فرض می‌کند. <strong>بزرگ‌ترین بدهیِ پروژه</strong></td>
+</tr>
+<tr>
+<td>خواندنِ بلند به صدای مرورگر وابسته است</td>
+<td>روی بعضی دستگاه‌ها دکمه ظاهر نمی‌شود؛ نسخهٔ صوتیِ واقعی ساخته نشده</td>
+</tr>
+<tr>
+<td>فقط کرومیوم تست شد</td>
+<td>کدِ خاصِ کروم استفاده نشده</td>
+</tr>
+<tr>
+<td>کشِ GitHub Pages</td>
+<td>بعد از انتشار، چند دقیقه ممکن است نسخهٔ قدیمِ <code>assets/</code> سرو شود</td>
+</tr>
+</tbody>
+</table></div></div>
+<hr />
+<h2 id="ds-s6">۶ · دستورها</h2>
+<p><code>bash
+node build-site.js     # می‌سازد site/  (fa در ریشه، en در en/)
+node test-site.js      # ۹۷ تست؛ کدِ خروج ۱ اگر چیزی بیفتد</code></p>
+<p>قبل از هر انتشار هر دو را اجرا کنید — <strong>و بعد به اسکرین‌شات نگاه کنید.</strong>
+در دو دورِ آخر، بدترین باگ‌ها (تصویرهای نامرئی، برچسبِ بریده، نوارِ سرریز)
+همه از تست‌ها رد شده بودند و فقط با نگاه‌کردن پیدا شدند.</p>
+<hr />
+<h2 id="ds-s7">۷ · دورِ «دو ایران» (۱۱ سپتامبر)</h2>
+<p>جستارِ مستقلِ <strong>«دو ایران»</strong> به سایت وارد شد: <code>two-irans.html</code>.</p>
+<p><strong>چطور وارد شد.</strong> جستار CSS و پالتِ خودش را داشت و اسمِ کلاس‌هایش با سایت یکی بود.
+بیلد حالا یک <strong>واردکنندهٔ جستار</strong> دارد که:</p>
+<ul>
+<li>همهٔ انتخابگرهای CSS جستار را زیرِ <code>.essay</code> محدود می‌کند (پارسرِ شمارشِ آکولاد)</li>
+<li>بلوکِ <code>:root</code> و تمِ تاریکِ خودش را می‌اندازد و متغیرهایش را به توکن‌های سایت (<code>--s-*</code>) نگاشت می‌کند، تا تمِ تاریکِ سایت رویش کار کند</li>
+<li><strong>اسمِ همهٔ کلاس‌ها را در HTML و CSS با پیشوندِ <code>e-</code> جدا می‌کند</strong></li>
+<li>به هر <code>&lt;section&gt;</code> شناسهٔ پایدار از عنوانش می‌دهد تا لنگرِ اشتراکی بگیرد</li>
+</ul>
+<p><strong>باگی که فقط با اسکرین‌شات پیدا شد — باز هم.</strong> ۱۰۱ تست سبز بود ولی صفحه
+میانِ بندها حفره‌های خالیِ ۹۰ پیکسلی داشت: کلاسِ <code>.prose</code> در جستار یک
+<strong>پاراگراف</strong> است و در <code>page.css</code> سایت یک <strong>قابِ صفحه</strong> با <code>padding:34px 0 90px</code>.
+تصادمِ اسمِ کلاس. پیشوندِ <code>e-</code> همین را حل کرد.</p>
+<p><strong>تصحیح‌هایی که جستار به <code>shared.html</code> تحمیل کرد</strong> (در هر دو زبان، و در تست قفل شده):</p>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>ادعای قبلی</th>
+<th>تصحیح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«تا ۱۹۷۹ تقریباً بی‌وقفه مثبت»</td>
+<td>اغراق است؛ قابِ درست «بهتر از اروپای هم‌دوره» است</td>
+</tr>
+<tr>
+<td>استوانهٔ کوروش ≈ منشورِ حقوقِ بشر</td>
+<td>نه؛ خوانشِ دههٔ ۱۹۵۰ به بعد است، متن کتیبهٔ شاهانهٔ استانداردِ بین‌النهرین است</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>تلمودِ بابلی در خاکِ ساسانی نوشته شد</strong> — محکم‌ترین فاکتِ این رشته، که نداشتیم</td>
+</tr>
+</tbody>
+</table></div></div>
+<p><strong>۴ تستِ تازه:</strong> سالم‌بودنِ واردکردن (۹ بخشِ لنگردار، پوسته دست‌نخورده)
+و حضورِ هر سه تصحیح در فارسی و انگلیسی.</p>
+<p><strong>تصویرِ تازه:</strong> <code>twoPoles</code> — دو ستون روی یک زمین، با رشته‌ای میانشان.</p>
+<hr />
+<h2 id="ds-s8">۸ · بازچینیِ معماری — لایهٔ داده (۱۴ سپتامبر)</h2>
+<p><strong>مسئله.</strong> سایت یک ستونِ پنج‌پله‌ای داشت و زیرِ آن دو گروهِ درختی.
+سه صفحهٔ «قاعده‌ها»، «بازیکن‌ها» و «هفت شب» <strong>کلمه‌به‌کلمه</strong> خلاصهٔ فصل‌های
+۱ تا ۳ متنِ کامل بودند: یک محتوا در سه جا، با خطرِ واگرایی.
+و ادعاهای عددی در دلِ پاراگراف‌ها پخش بودند، بعضی با منبع و بعضی بی‌منبع.</p>
+<p><strong>تصمیم.</strong> گروه‌بندی برداشته شد. جایش:</p>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>لایه</th>
+<th>چه شد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>دیتاست</strong></td>
+<td><code>claims.json</code> — ۷۶ ادعا، هر کدام با <code>value</code>, <code>period</code>, <code>basis</code>, <code>tier</code>, <code>source</code>, <code>falsifier</code>, <code>where</code></td>
+</tr>
+<tr>
+<td><strong>چهار نما</strong></td>
+<td>میزِ داده · خطِ زمان · دفترِ ممیزی · نقشهٔ مشکل‌ها — <strong>هیچ‌کدام دستی نوشته نمی‌شود</strong></td>
+</tr>
+<tr>
+<td><strong>نمایهٔ تخت</strong></td>
+<td>۱۴ مدخلِ هم‌تراز + چهار وجهِ متقاطع (شواهد/تاریخ/کنش/روایت) به‌جای درخت</td>
+</tr>
+<tr>
+<td><strong>حذفِ تکرار</strong></td>
+<td>سه صفحهٔ خلاصه حذف و به لنگرِ متنِ کامل ریدایرکت شدند</td>
+</tr>
+</tbody>
+</table></div></div>
+<p><strong>ردهٔ اعتبار.</strong> ۱ = دادهٔ اولیه یا سندِ نهادی · ۲ = پژوهشِ منتشرشده ·
+۳ = برآورد، گزارش یا مدل. توزیع: <strong>۲۰ / ۲۵ / ۳۱</strong>. یعنی ۴۱٪ ادعاهای پروژه
+ردهٔ ۳‌اند — و این حالا روی صفحهٔ اول نوشته شده، نه پنهان.</p>
+<p><strong>آنچه ممیزی پیدا کرد</strong> (<code>audit.html</code>، ۶ یافته):</p>
+<ol>
+<li><strong>۱۴ ادعا (۱۸٪) به یک ارجاعِ جمعی بند است</strong> — کلِ بلوکِ اقتصاد و جمعیت.</li>
+<li><strong>متنِ اصلی از جنگِ ۱۴۰۴–۱۴۰۵ عقب است</strong> — بزرگ‌ترین بدهی، حالا صریح.</li>
+<li><strong>۲۶۰۰ در برابر ۲۷۰۰</strong> — دو صفحه دو عدد می‌دادند و مبدأشان گفته نشده بود. تصحیح شد.</li>
+<li>«۸۰ تا ۹۰ درصدِ مسئله» عددی است بی‌روش.</li>
+<li>برآوردِ ۵۰ میلیارد دلاری فرارِ مغزها گزارشِ مشخص ندارد.</li>
+<li>ارقامِ ۱۰–۱۵٪ / ۸۰–۸۵٪ احرازشدنی نیستند (از پیش اعلام شده بود).</li>
+</ol>
+<p><strong>نقشهٔ مشکل‌ها.</strong> دو محور — فراوانی و شدتِ زیسته — با ۲۴ نقطه و چهار ربع.
+قیدِ اصلی در تست قفل شده: <strong>جایگاهِ نقطه‌ها چارچوبِ آموزشی است، نه برآوردِ آماری</strong>،
+و این صفحه برخلافِ میزِ داده ادعای عددی نمی‌کند.</p>
+<p><strong>باگ‌هایی که فقط اسکرین‌شات پیدا کرد</strong> — باز هم، با تست‌های سبز:</p>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>باگ</th>
+<th>ریشه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تصویرِ هدر غول‌پیکر شد</td>
+<td>صفحه‌های ساخته‌شده <code>.grid</code> نداشتند و CSS قدیمی رویشان نمی‌افتاد</td>
+</tr>
+<tr>
+<td>ربع‌های نقشه آینه‌ای شدند</td>
+<td><code>inset-inline-end</code> در RTL لبهٔ <strong>چپ</strong> است. نمودار به هندسهٔ فیزیکی (LTR) برگشت</td>
+</tr>
+<tr>
+<td>«ردهٔ ۱ ·» به شکلِ «ردهٔ ۰۱»</td>
+<td>همان باگِ bidi: رقمِ فارسی کنارِ جداکننده جابه‌جا می‌شود. جداکننده حذف شد</td>
+</tr>
+<tr>
+<td>فاصله‌های خراب در مقدارها</td>
+<td>IBM Plex Mono گلیفِ فارسی ندارد؛ مونو فقط روی عدد ماند</td>
+</tr>
+<tr>
+<td>ده برچسبِ روی‌هم</td>
+<td>نقطه‌ها بدونِ تغییرِ ربع جابه‌جا شدند</td>
+</tr>
+</tbody>
+</table></div></div>
+<p><strong>۱۰ تستِ تازه</strong> (۹۵ → ۱۰۵): سلامتِ دیتاست، واقعی‌بودنِ هر ارجاعِ «کجای سایت»،
+دقتِ غربالِ رده، قیدِ مقیاسِ خطِ زمان، وجودِ یافته و راهِ‌حل در ممیزی،
+قیدِ نقشهٔ مشکل‌ها، نبودِ ستونِ پله، سالم‌بودنِ ریدایرکت‌ها، تختیِ نمایه، و غربالِ کشو.</p>
+<p><strong>آنچه انجام نشد.</strong> ۷۶ ادعا فارسی‌اند و ترجمه نشده‌اند؛ پس میزِ داده، خطِ زمان،
+ممیزی و نقشهٔ مشکل‌ها در منوی انگلیسی «Persian only» علامت خورده‌اند.
+نمایه اما دوزبانه است، چون ناوبری است نه محتوا.</p>
+<hr />
+<h2 id="ds-s9">۹ · یکپارچه‌سازیِ صفحه‌های قدیمی</h2>
+<p><strong>گزارشِ کاربر:</strong> «می‌زنم روی میزِ نقد، یهو وارد یه جای دیگه می‌شه که اونجا هم
+یه سری تبِ جدید هست.» درست بود. چهار صفحهٔ <code>game</code>, <code>roles</code>, <code>map</code>, <code>europe</code>
+اپ‌های مستقلِ قدیمی بودند که فقط پوسته رویشان گذاشته شده بود.</p>
+<p><strong>سه ریشه، که با هم آن حس را می‌ساختند:</strong></p>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>ریشه</th>
+<th>رفع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td><code>game.html</code> <strong>پیش‌فرض تاریک</strong> بود (<code>--ground:#0A0E1A</code>) و سایت روشن</td>
+<td><code>frag.css</code> — متغیرهای پالتشان به توکن‌های <code>--s-*</code> گره خورد</td>
+</tr>
+<tr>
+<td>۲</td>
+<td>ناوبریِ داخلیِ خودشان، با شکل و جای متفاوت</td>
+<td>همان فایل، همه را به یک «ریلِ بخش» زیرِ نوارِ بالا تبدیل کرد</td>
+</tr>
+<tr>
+<td>۳</td>
+<td><strong><code>game.html</code> خواننده‌ی فصل‌به‌فصل است</strong> — ۱۱ فصل از ۱۲ <code>display:none</code></td>
+<td>لینکِ عمیق حالا اول ناوبریِ خودِ صفحه را صدا می‌زند، بعد اسکرول</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>ریشهٔ سوم مهم‌ترین بود: هر لینکِ عمیق — از جمله «میزِ نقد» — روی <strong>فصلِ یکم</strong>
+فرود می‌آمد، نه مقصد. کاربر بی‌آنکه بداند کجاست، وسطِ سندی ۳۳۶ کیلوبایتی رها می‌شد.</p>
+<p><strong>به‌علاوه:</strong> مسیرِ بالا حالا <strong>پلهٔ سوم</strong> دارد — نامِ بخشی که کاربر واقعاً در
+آن ایستاده، هم از روی لنگر و هم با اسکرول (IntersectionObserver).
+و ریلِ فصل‌ها فصلِ جاری را علامت می‌زند.</p>
+<p><strong>باگی که در راه پیدا شد:</strong> <code>frag.css</code> به <code>site/assets/</code> کپی نمی‌شد (۴۰۴) و در
+ترتیبِ استایل‌ها هم قبل از <code>&lt;style&gt;</code> خودِ صفحه می‌آمد. هر دو رفع شد — حالا
+آخرین استایلِ سند است.</p>
+<p><strong>۲ تستِ تازه</strong> (۱۰۵ → ۱۰۷): هم‌رنگیِ هر چهار صفحه با سایت، و اینکه
+<code>game.html#naghd</code> واقعاً فصلِ درست را باز می‌کند، ریل علامتش می‌زند و مسیر نامش را می‌گوید.</p></main><nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="qa-europe.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">گزارش تستِ ارائهٔ اروپا</a> <span style="opacity:.6">(قبلی)</span> <a href="../old/full-game-shahrivar.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">نسخهٔ شهریور ۱۴۰۵</a> <span style="opacity:.6">(اول این بخش)</span><br><span style="opacity:.6;font-size:.85em">بخش: بایگانی · آخرین بررسی: 2026-11-24</span></nav></body></html>

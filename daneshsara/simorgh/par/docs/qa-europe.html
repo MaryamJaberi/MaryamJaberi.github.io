@@ -1,0 +1,325 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پرسش و پاسخِ ارائهٔ اروپا</title><style>:root{--bg:#fbf9f5;--fg:#1d1b17;--dim:#6b6558;--line:#e3ddd1;--accent:#7a5c2e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--fg:#ece7dd;--dim:#9d968a;--line:#332f2a;--accent:#d6b06a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171614;--fg:#ece7dd;--dim:#9d968a;--line:#332f2a;--accent:#d6b06a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.95 Vazirmatn,Tahoma,system-ui,sans-serif;margin:0}
+main{max-width:52rem;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 80px}
+h1,h2,h3{line-height:1.4;text-wrap:balance}h1{font-size:1.7rem}h2{font-size:1.3rem;border-top:1px solid var(--line);padding-top:18px;margin-top:30px}
+a{color:var(--accent)}.back{font-size:.9rem}table{border-collapse:collapse;width:100%;font-size:.92rem}.t{overflow-x:auto}
+td,th{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:right}th{background:color-mix(in srgb,var(--line) 45%,transparent)}
+code{font-size:.85em}blockquote{border-inline-start:3px solid var(--accent);margin:0;padding:0 14px;color:var(--dim)}</style><style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head><body><main><p class="back"><a href="../index.html">← پَرِ سیمرغ</a></p><h1>سند QA — پَرِ سیمرغ (ارائهٔ اروپا)</h1>
+<p><strong>نسخه:</strong> ۱.۰.۰ · <strong>تاریخ اجرا:</strong> ۳ سپتامبر ۲۰۲۶
+<strong>نتیجهٔ نهایی:</strong> ۵۱ از ۵۱ تستِ خودکار سبز + ۱۶ تستِ درون‌برنامه‌ای سبز + آزمونِ PWA سبز
+<strong>حکم:</strong> آمادهٔ ارائه.</p>
+<hr />
+<nav data-ds="toc" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent);margin:1.2rem 0 1.6rem"><b>در این صفحه</b><br><a href="#ds-s1" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۱ · چه چیزی تست شد</a> · <a href="#ds-s2" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۲ · ماتریسِ تست — نتایج واقعی</a> · <a href="#ds-s3" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۳ · باگ‌هایی که پیدا و رفع شد</a> · <a href="#ds-s4" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۴ · تصمیم‌های محتوایی که باید بدانید</a> · <a href="#ds-s5" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۵ · محدودیت‌های شناخته‌شده (صادقانه)</a> · <a href="#ds-s6" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۶ · چطور خودتان تست بگیرید</a> · <a href="#ds-s7" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۷ · چک‌لیستِ شبِ ارائه</a></nav><h2 id="ds-s1">۱ · چه چیزی تست شد</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>فایل</th>
+<th>چیست</th>
+<th>چطور تست شد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>simorgh-europe.html</code></td>
+<td>اپلیکیشنِ کاملِ تک‌فایلی (۵۹ کیلوبایت)</td>
+<td>۵۱ تستِ Playwright روی کرومیوم</td>
+</tr>
+<tr>
+<td><code>simorgh-europe.artifact.html</code></td>
+<td>همان، برای انتشار روی claude.ai</td>
+<td>آزمونِ دود: ساختار، رندر، ۱۶ تستِ داخلی</td>
+</tr>
+<tr>
+<td><code>simorgh-europe-pwa.zip</code></td>
+<td>نسخهٔ نصب‌شدنی و آفلاین</td>
+<td>سرو روی HTTP واقعی + بارگذاریِ مجددِ کاملاً آفلاین</td>
+</tr>
+<tr>
+<td><code>test-deck.js</code></td>
+<td>خودِ مجموعهٔ تست</td>
+<td><code>node test-deck.js</code> — کدِ خروج ۱ اگر یک تست بیفتد</td>
+</tr>
+</tbody>
+</table></div></div>
+<hr />
+<h2 id="ds-s2">۲ · ماتریسِ تست — نتایج واقعی</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>گروه</th>
+<th>تست‌ها</th>
+<th>نتیجه</th>
+<th>چه چیزی را تضمین می‌کند</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>بارگذاری</td>
+<td>۳</td>
+<td>✅ ۳/۳</td>
+<td>صفر خطای اسکریپت · <strong>رندرِ خوانا بدونِ اینترنت</strong> · زبان و جهتِ درستِ اولیه</td>
+</tr>
+<tr>
+<td>تست‌های درون‌برنامه‌ای</td>
+<td>۱ (شاملِ ۱۶)</td>
+<td>✅</td>
+<td>یکتاییِ شناسه‌ها، برابریِ تعدادِ بندِ فارسی/انگلیسی، وجودِ یادداشتِ گوینده در همه، اعتبارِ منابع</td>
+</tr>
+<tr>
+<td>حالت روایت</td>
+<td>۳</td>
+<td>✅ ۳/۳</td>
+<td>همهٔ ۱۵ اسلاید رندر می‌شود · هیچ اسلایدِ بی‌عنوان یا بی‌محتوا · ۷ منبعِ https</td>
+</tr>
+<tr>
+<td>دو زبانه</td>
+<td>۴</td>
+<td>✅ ۴/۴</td>
+<td>فارسی↔انگلیسی، تعویضِ RTL/LTR، جایگزینیِ واقعیِ متن، دوزبانه شدنِ منابع</td>
+</tr>
+<tr>
+<td>حالت ارائه</td>
+<td>۹</td>
+<td>✅ ۹/۹</td>
+<td>ورود/خروج، بعدی/قبلی، <strong>کلیدهای جهت‌دارِ آگاه از راست‌به‌چپ</strong>، Home/End، نقطه‌های ناوبری، نوارِ پیشرفت، تایمر، یادداشتِ گوینده، Escape</td>
+</tr>
+<tr>
+<td>پنلِ محتوا</td>
+<td>۸</td>
+<td>✅ ۸/۸</td>
+<td>۱۵ ویرایشگر × ۲ زبان = ۳۰ پنجره · ویرایشِ زنده · <strong>ماندگاری بعد از رفرش</strong> · بازگشت به نسخهٔ اصلی · مخفی کردن · جابه‌جایی (و برگشت‌پذیری‌اش) · خروجیِ JSON · Escape</td>
+</tr>
+<tr>
+<td>تم</td>
+<td>۱</td>
+<td>✅</td>
+<td>روشن↔تاریک واقعاً رنگِ پس‌زمینه را عوض می‌کند</td>
+</tr>
+<tr>
+<td>ریسپانسیو</td>
+<td>۱۲</td>
+<td>✅ ۱۲/۱۲</td>
+<td>۶ اندازه × (روایت + ارائه) — <strong>هیچ سرریزِ افقی در هیچ‌کدام</strong></td>
+</tr>
+<tr>
+<td>لمسی</td>
+<td>۱</td>
+<td>✅</td>
+<td>کشیدنِ انگشت اسلاید را عوض می‌کند (با جهتِ درستِ RTL)</td>
+</tr>
+<tr>
+<td>دسترس‌پذیری</td>
+<td>۳</td>
+<td>✅ ۳/۳</td>
+<td>همهٔ دکمه‌ها ≥۳۲px · دقیقاً یک <code>h2</code> در هر اسلاید · <code>rel=noopener</code> روی همهٔ لینک‌های بیرونی</td>
+</tr>
+<tr>
+<td>چاپ / PDF</td>
+<td>۱</td>
+<td>✅</td>
+<td>نوارِ ابزار پنهان، یادداشتِ گوینده در چاپ حاضر</td>
+</tr>
+<tr>
+<td>امنیت</td>
+<td>۱</td>
+<td>✅</td>
+<td>محتوای واردشده از JSON اجرا نمی‌شود (تستِ تزریقِ واقعی با <code>&lt;img onerror&gt;</code> و <code>&lt;script&gt;</code>)</td>
+</tr>
+<tr>
+<td><strong>صحّتِ محتوا</strong></td>
+<td>۴</td>
+<td>✅ ۴/۴</td>
+<td>جملهٔ تفکیکِ «دولت، نه دین» در هر دو زبان · وجودِ اسلایدِ سؤال‌های سخت · چارچوبِ رفراندوم (نه تحمیلِ نهاد) · هیچ نقلِ‌قولِ بی‌منبع</td>
+</tr>
+</tbody>
+</table></div></div>
+<h3>اندازه‌های تست‌شده</h3>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>نام</th>
+<th>ابعاد</th>
+<th>روایت</th>
+<th>ارائه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>موبایل کوچک</td>
+<td>۳۶۰×۷۴۰</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>موبایل</td>
+<td>۳۹۰×۸۴۴</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>تبلت</td>
+<td>۸۲۰×۱۱۸۰</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>لپ‌تاپ</td>
+<td>۱۲۸۰×۸۰۰</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>پروژکتور</td>
+<td>۱۹۲۰×۱۰۸۰</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>موبایلِ خوابیده</td>
+<td>۸۴۴×۳۹۰</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div></div>
+<h3>آزمونِ PWA (جدا)</h3>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>بند</th>
+<th>نتیجه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>سرویس‌ورکر ثبت و فعال می‌شود</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>manifest معتبر است (standalone، ۲ آیکون)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>بارگذاریِ مجدد در حالتِ کاملاً آفلاین</strong></td>
+<td>✅ — همهٔ ۱۵ اسلاید آمد</td>
+</tr>
+<tr>
+<td>بدونِ خطای جاوااسکریپت</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div></div>
+<hr />
+<h2 id="ds-s3">۳ · باگ‌هایی که پیدا و رفع شد</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>باگ</th>
+<th>چطور پیدا شد</th>
+<th>ریسکِ واقعی</th>
+<th>رفع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>۱</td>
+<td><strong>فونت‌ها نقطهٔ شکستِ واحد بودند</strong> — کلِ تایپوگرافی به گوگل‌فونت وصل بود</td>
+<td>تستِ بارگذاری روی خطای شبکه گیر کرد</td>
+<td>سالنِ ارائه بدونِ وای‌فای ⇒ متنِ فارسی خراب</td>
+<td>زنجیرهٔ جایگزین (<code>Vazirmatn → IRANSans → Sahel → Segoe UI → Tahoma → system-ui</code>) + بارگذاریِ غیرمسدودکننده + تستِ جدیدِ «رندر بدونِ اینترنت»</td>
+</tr>
+<tr>
+<td>۲</td>
+<td><strong>باگِ دوجهته</strong> — نقطهٔ وسط (<code>·</code>) بینِ ارقامِ فارسی جابه‌جا رندر می‌شد؛ «۷ مورد» به شکلِ «۷۰» دیده می‌شد</td>
+<td>بازرسیِ چشمیِ اسکرین‌شاتِ موبایل</td>
+<td><strong>عددِ غلط روی پرده</strong> — اعتبارِ ارائه را می‌برد</td>
+<td>جداکننده‌ها به <code>؛</code> و شماره‌ها به <code>۱.</code> عوض شد</td>
+</tr>
+<tr>
+<td>۳</td>
+<td>اسلایدِ درخواست‌ها با ۶ بند از کادر بیرون می‌زد و گلوله‌ها با شماره‌ها تصادم داشت</td>
+<td>اسکرین‌شاتِ انگلیسی</td>
+<td>خواننده بندِ ششم را نمی‌دید</td>
+<td>فاصله‌ها فشرده، گلولهٔ تکراری حذف</td>
+</tr>
+<tr>
+<td>۴</td>
+<td>ساختِ نسخهٔ آرتیفکت هندلرِ inline را نگه می‌داشت</td>
+<td>گاردِ خودِ اسکریپتِ ساخت</td>
+<td>CSP آن را بلاک می‌کرد ⇒ فونت هرگز نمی‌آمد</td>
+<td>حذفِ صریح + گاردِ دائمی در <code>build-artifact.js</code></td>
+</tr>
+</tbody>
+</table></div></div>
+<hr />
+<h2 id="ds-s4">۴ · تصمیم‌های محتوایی که باید بدانید</h2>
+<p>اینها انتخابِ سرمقاله‌ای‌اند، نه باگ. اگر با هرکدام موافق نیستید بگویید تا عوض کنم.</p>
+<p><strong>الف · «رفراندوم» به‌جای «بازگرداندنِ پادشاهی».</strong>
+موضعِ رسمیِ خودِ شاهزاده رضا پهلوی این است: گذار «از راهِ رفراندومِ ملی و مجلس مؤسسان» و «من نسبت به نتیجهٔ نهایی بی‌طرفم، به شرطی که یک دموکراسیِ سکولار باشد». ارائه همین را می‌گوید و بعد رأیِ شخصیِ شما (پادشاهیِ مشروطه) را صریح اعلام می‌کند. شنوندهٔ اروپایی «بازگرداندنِ نهاد» را «رژیمِ تحمیلی» می‌شنود و می‌بندد؛ «رفراندوم، و رأیِ من این است» هم صادقانه‌تر است هم برنده‌تر.</p>
+<p><strong>ب · جملهٔ تفکیک، اجباری است.</strong>
+اسلایدِ افراط‌گرایی با این شروع می‌شود: «این دربارهٔ یک دولت است، نه یک دین و نه یک جامعه.» یک تستِ خودکار وجودِ این جمله را در هر دو زبان چک می‌کند و اگر حذفش کنید تست می‌افتد. بدونِ آن، استدلال به ضدِ مسلمانانِ اروپا تعبیر می‌شود و هم غلط است هم ارائه را می‌بازد.</p>
+<p><strong>پ · اسلایدِ سؤال‌های سخت.</strong>
+ساواک، پراکندگیِ اپوزیسیون، نداشتنِ ساختارِ گذار، اتهامِ «تغییرِ رژیمِ آمریکایی» — همه با پاسخ آمده‌اند. این‌ها را منتقدانِ واقعیِ اروپایی در سفرِ بهارِ ۲۰۲۶ مطرح کردند. سالن وقتی می‌بیند جوابِ سختِ سؤالِ سختش را دارید، تازه باورتان می‌کند.</p>
+<p><strong>ت · هیچ عددِ ساختگی، هیچ نقلِ‌قولِ ساختگی.</strong>
+هر رقم منبع دارد و منبعش پایینِ صفحه لینک است. دو نقلِ‌قولِ مستقیم (DGSI و شاهزاده) عیناً از منبع آمده‌اند. یک تستِ خودکار چک می‌کند هر بندِ گیومه‌دار در اسلایدی باشد که منبعش ذکر شده.</p>
+<hr />
+<h2 id="ds-s5">۵ · محدودیت‌های شناخته‌شده (صادقانه)</h2>
+<div class="t"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead>
+<tr>
+<th>محدودیت</th>
+<th>اثر</th>
+<th>راهِ دورزدن</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>مرورگرِ تست فقط <strong>کرومیوم</strong> بود</td>
+<td>سافاری/فایرفاکس تست نشده</td>
+<td>قبل از ارائه یک بار در مرورگرِ خودتان باز کنید؛ کدِ خاصِ کروم استفاده نشده</td>
+</tr>
+<tr>
+<td>ویرایش‌های پنل در <strong>همان مرورگر</strong> ذخیره می‌شود</td>
+<td>روی گوشیِ دیگر نیست</td>
+<td>پنل → خروجی JSON → در دستگاه دوم ورودی JSON</td>
+</tr>
+<tr>
+<td>سرویس‌ورکر روی <code>file://</code> کار نمی‌کند</td>
+<td>نسخهٔ تک‌فایلی «نصب» نمی‌شود</td>
+<td>پوشهٔ <code>pwa/</code> را سرو کنید (README دارد)</td>
+</tr>
+<tr>
+<td>کنتراستِ رنگ به‌صورت خودکار سنجیده نشد</td>
+<td>احتمالِ کمِ ضعفِ کنتراست در تمِ روشن</td>
+<td>تمِ تاریک برای پروژکتور بهتر است؛ دکمهٔ ◐</td>
+</tr>
+<tr>
+<td>اعدادِ منبعِ ICCT تا زمانِ انتشارِ آن گزارش‌اند</td>
+<td>ممکن است حالا بیشتر باشند</td>
+<td>قبل از ارائه یک بار منابع را چک کنید — همه لینک‌دارند</td>
+</tr>
+</tbody>
+</table></div></div>
+<hr />
+<h2 id="ds-s6">۶ · چطور خودتان تست بگیرید</h2>
+<p><strong>قبل از هر ارائهٔ مهم، درونِ خودِ اپ:</strong> دکمهٔ <strong>تست</strong> → <strong>اجرای تست‌ها</strong>. ۱۶ بند باید سبز باشد. این کار ۲ ثانیه است و بعد از هر ویرایشی در پنل ارزشش را دارد — مخصوصاً چک می‌کند فارسی و انگلیسی هم‌تعداد بند داشته باشند و هیچ اسلایدی بی‌یادداشت نمانده باشد.</p>
+<p><strong>مجموعهٔ کامل (توسعه‌ای):</strong>
+<code>node test-deck.js          # ۵۱ تست؛ کدِ خروج ۱ اگر چیزی بیفتد</code>
+نتیجهٔ ماشین‌خوان در <code>test-results.json</code> نوشته می‌شود.</p>
+<p><strong>بعد از هر تغییر در محتوا یا کد:</strong>
+<code>node build.js &amp;&amp; node build-artifact.js &amp;&amp; node test-deck.js</code></p>
+<hr />
+<h2 id="ds-s7">۷ · چک‌لیستِ شبِ ارائه</h2>
+<ul>
+<li>[ ] اپ را یک بار <strong>با اینترنت</strong> باز کنید تا فونت‌ها کش شوند</li>
+<li>[ ] دکمهٔ <strong>تست</strong> → همه سبز</li>
+<li>[ ] زبان را روی <strong>English</strong> بگذارید (اگر مخاطب اروپایی است)</li>
+<li>[ ] <strong>یادداشت</strong> را روشن کنید و یک دور از اول تا آخر بخوانید — ۱۵ اسلاید، حدودِ ۱۸ تا ۲۲ دقیقه</li>
+<li>[ ] تمِ <strong>تاریک</strong> برای پروژکتور، <strong>روشن</strong> برای اتاقِ روشن</li>
+<li>[ ] <strong>تمام‌صفحه</strong> را قبل از شروع بزنید، نه وسطِ ارائه</li>
+<li>[ ] اسلایدِ <strong>سؤال‌های سخت</strong> را از ارائهٔ رسمی مخفی کنید (پنل → مخفی) و برای پرسش‌وپاسخ نگه دارید</li>
+<li>[ ] یک <strong>PDF چاپی</strong> هم بگیرید و روی گوشی داشته باشید — اگر لپ‌تاپ خراب شد، ارائه از دست نمی‌رود</li>
+</ul></main><nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="qa-site.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">گزارش تستِ سایت</a> <span style="opacity:.6">(بعدی در همین بخش)</span> <a href="../../../core/need.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">چیزهایی که باید بگیریم</a> <span style="opacity:.6">(قبلی)</span><br><span style="opacity:.6;font-size:.85em">بخش: بایگانی · آخرین بررسی: 2026-11-24</span></nav></body></html>

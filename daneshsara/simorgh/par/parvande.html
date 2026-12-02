@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>پروندهٔ سیمرغ — از این‌جا شروع کن</title>
+<meta name="description" content="هجده پرسشی که هر کس اول بار سیمرغ را می‌بیند می‌پرسد، با جواب کوتاه، منبع، و جاهایی که خودمان مطمئن نیستیم.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Lalezar&family=Markazi+Text:wght@400;600&family=Gulzar&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shell.css">
+<link rel="stylesheet" href="assets/page.css">
+<script>window.SHELL_BASE="";window.SHELL_ASSETS="assets/";</script>
+<script defer src="assets/shell.js"></script>
+<style>
+.pv{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 4rem max(16px,env(safe-area-inset-left,0px))}
+.pv h1{font-size:clamp(2rem,7vw,3rem);line-height:1.25;margin:.3rem 0 1rem;text-wrap:balance}
+.pv h2{font-size:clamp(1.25rem,4.6vw,1.6rem);line-height:1.4;margin:0 0 .3rem;text-wrap:balance}
+.pv p{margin:0 0 .9rem;line-height:2}
+.pv .eye{color:var(--s-zar);font-weight:700;font-size:.85rem;letter-spacing:.06em;padding-top:2rem}
+.pv .lead{font-size:1.08rem}
+.pv .box{border:1px solid var(--s-line);background:var(--s-surface);border-radius:14px;padding:1.1rem 1.2rem;margin:1.2rem 0}
+.pv .box>b:first-child{display:block;margin-bottom:.5rem}
+.pv .rules{display:grid;gap:.7rem;margin:1.2rem 0}
+.pv .rules div{border-inline-start:3px solid var(--s-zar);padding:.1rem .9rem}
+.pv .rules b{display:block}
+.pv .safe{border-color:var(--s-shangarf)}
+.pv .safe>b:first-child{color:var(--s-shangarf)}
+.pv .safe ul,.pv .box ul{margin:.3rem 0 0;padding-inline-start:1.2em}
+.pv li{margin-bottom:.45rem;line-height:1.9}
+.pv .nums{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0}
+.pv .nums span{border:1px solid var(--s-line);border-radius:999px;padding:.3rem .85rem;font-size:.85rem;color:var(--s-muted)}
+.pv .nums b{color:var(--s-text)}
+.pv .idx{display:grid;gap:.45rem;margin:1rem 0 0}
+.pv .idx a{display:flex;justify-content:space-between;gap:1rem;text-decoration:none;color:inherit;
+  border:1px solid var(--s-line);background:var(--s-surface);border-radius:12px;padding:.7rem 1rem}
+.pv .idx a:hover{border-color:var(--s-zar)}
+.pv .idx small{color:var(--s-muted);white-space:nowrap}
+.pv section{margin-top:3rem;scroll-margin-top:80px}
+.pv .st{color:var(--s-firuze);font-weight:700;font-size:.82rem;letter-spacing:.05em}
+.pv .sub{color:var(--s-muted);margin-bottom:1rem}
+.pv details{border:1px solid var(--s-line);background:var(--s-surface);border-radius:14px;margin-bottom:.6rem;overflow:hidden}
+.pv summary{cursor:pointer;list-style:none;padding:.95rem 1.1rem;font-weight:700;line-height:1.7;display:flex;gap:.7rem;align-items:baseline}
+.pv summary::-webkit-details-marker{display:none}
+.pv summary .n{flex:none;color:var(--s-zar);font-family:"IBM Plex Mono",monospace;font-size:.85rem;min-width:1.6em}
+.pv details[open] summary{border-bottom:1px solid var(--s-line)}
+.pv .a{padding:1rem 1.1rem .4rem}
+.pv .today{background:var(--s-surface2);border-radius:10px;padding:.7rem .9rem;margin:.3rem 0 .9rem}
+.pv .today b{color:var(--s-firuze)}
+.pv .more{font-size:.88rem;color:var(--s-muted);margin-bottom:.9rem}
+.pv .more a{margin-inline-end:.9rem;white-space:nowrap}
+.pv a{color:var(--s-lajvard)}
+.pv .two{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:.4rem 0 1rem}
+.pv .two>div{border:1px solid var(--s-line);border-radius:10px;padding:.7rem .9rem}
+.pv .two b{display:block;margin-bottom:.3rem}
+.pv .two ul{margin:0;padding-inline-start:1.1em}
+.pv .scroll{overflow-x:auto;max-width:100%;margin-bottom:.9rem}
+.pv table{border-collapse:collapse;font-size:.88rem;min-width:520px;width:100%}
+.pv th,.pv td{text-align:start;padding:.5rem .6rem;border-bottom:1px solid var(--s-line);vertical-align:top}
+.pv th{color:var(--s-muted);font-weight:600;font-size:.8rem}
+.pv .thin li b{color:var(--s-shangarf)}
+.pv .ask{border:2px solid var(--s-zar);border-radius:16px;padding:1.2rem 1.3rem;margin:1.2rem 0;background:var(--s-surface)}
+.pv .ask ol{margin:.5rem 0 .8rem;padding-inline-start:1.3em}
+.pv .map{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.pv .map b{display:block;margin-bottom:.3rem}
+.pv .map a{display:block;padding:.2rem 0}
+.pv .foot{color:var(--s-muted);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--s-line);padding-top:1rem}
+</style>
+<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
+<body>
+<main class="pv">
+
+<div class="eye">از این‌جا شروع کن</div>
+<h1>پروندهٔ سیمرغ</h1>
+
+<p class="lead">این پرونده دربارهٔ چیزی است که بیشتر ما از نزدیک می‌شناسیم. می‌دانی که خیلی‌ها مثل تو فکر می‌کنند. در تاکسی، سر سفره و در صف شنیده‌ای. و باز هر کس تنها می‌ماند، چون هیچ‌کس مطمئن نیست که اگر قدمی بردارد، بقیه هم برمی‌دارند.</p>
+<p>سیمرغ تلاشی است برای فهمیدن همین گره: چرا اکثریتی که می‌داند چه نمی‌خواهد، نمی‌تواند با هم کاری بکند، و چه چیزهایی باید ساخته شود تا بتواند. حرفش را با یک بازی می‌زند، چون بازی را می‌شود با هم مرور کرد و سرش دعوا نکرد.</p>
+<p>اگر فقط همین صفحه را بخوانی، کل ماجرا را می‌دانی. بقیهٔ صفحه‌ها برای وقتی است که بخواهی یک جا را عمیق‌تر ببینی یا درستیِ یک حرف را خودت بسنجی.</p>
+
+<div class="rules">
+  <div><b>۱. این یک مدل است، نه پیشگویی.</b> هیچ‌کس نمی‌داند فردا چه می‌شود، ما هم نمی‌دانیم. مدل فقط نشان می‌دهد کدام حرکت‌ها وزن دارند و هر کدام چه قیمتی.</div>
+  <div><b>۲. هر عدد منبع دارد و راهِ رد شدن.</b> ۸۴ ادعای این کار در یک جدول آمده‌اند. کنار هر کدام نوشته شده از کجا آمده، چقدر محکم است، و چه چیزی آن را باطل می‌کند.</div>
+  <div><b>۳. ساختار، نه آدم.</b> هیچ آدم واقعی این‌جا برچسب نمی‌خورد و برای هیچ‌کس پرونده ساخته نمی‌شود. نقش‌های بازی تیپ‌اند، نه شخص.</div>
+</div>
+
+<div class="box safe"><b>پیش از هر چیز: امنیت</b>
+<ul>
+  <li>خواندن این صفحه از تو هیچ کاری نمی‌خواهد.</li>
+  <li>این کار از هیچ‌کس که داخل ایران است کار پرخطر نمی‌خواهد. اگر جایی چنین برداشتی کردی، اشتباه از متن ماست و باید به ما بگویی.</li>
+  <li>نام یا عکس هیچ‌کس، بی‌اجازهٔ خودش، جایی نمی‌رود.</li>
+  <li>تا وقتی راهنمای امنیت آماده نشده، دربارهٔ این حلقه بیرون از حلقه حرف نمی‌زنیم. این راهنما هنوز نوشته نشده و این یکی از جاهای خالی ماست.</li>
+</ul></div>
+
+<div class="nums">
+  <span><b>۱۸</b> پرسش</span><span><b>۶</b> ایستگاه</span><span><b>۸۴</b> ادعای ثبت‌شده</span>
+  <span><b>۹</b> موضع منتقد</span><span><b>۱۷</b> تغییر پس از نقد</span><span><b>۳۷٪</b> برآورد یا مدل، نه اندازه‌گیری</span>
+</div>
+
+<h2>هجده پرسش، در شش ایستگاه</h2>
+<p class="sub">این‌ها پرسش‌های کسی است که بار اول این کار را می‌بیند. هر جواب کوتاه است و زیرش یک خط «همین امروز» دارد: کاری کوچک و بی‌خطر که در چند دقیقه می‌شود کرد.</p>
+<nav class="idx">
+  <a href="#s1"><span>ایستگاه یک · این چیست؟</span><small>۳ پرسش</small></a>
+  <a href="#s2"><span>ایستگاه دو · حرف اصلی چیست؟</span><small>۴ پرسش</small></a>
+  <a href="#s3"><span>ایستگاه سه · از کجا بدانم راست است؟</span><small>۳ پرسش</small></a>
+  <a href="#s4"><span>ایستگاه چهار · چه راه‌هایی هست و هر کدام چقدر می‌ارزد؟</span><small>۴ پرسش</small></a>
+  <a href="#s5"><span>ایستگاه پنج · خطرش چیست؟</span><small>۱ پرسش</small></a>
+  <a href="#s6"><span>ایستگاه شش · از من چه می‌خواهی؟</span><small>۳ پرسش</small></a>
+</nav>
+
+<!-- ───────── ایستگاه ۱ ───────── -->
+<section id="s1">
+<div class="st">ایستگاه یک</div>
+<h2>این چیست؟</h2>
+<p class="sub">پیش از اینکه دربارهٔ درست و غلطش حرف بزنیم، باید معلوم باشد دربارهٔ چه حرف می‌زنیم.</p>
+
+<details open><summary><span class="n">۱</span>این کار چه هست و چه نیست؟</summary><div class="a">
+<p>سه چیز کنار هم: یک دانش‌سرا که دانش منبع‌دار را به زبان ساده می‌نویسد، یک بازی برای تمرین اعتماد و همکاری، و یک نقشه برای «روز بعد»: آب، برق، نان، عدالت.</p>
+<div class="two">
+  <div><b>هست</b><ul><li>شبکه‌ای که هر نفر در آن یک قدم کوچک برمی‌دارد</li><li>شفاف در روش و در پول</li><li>رایگان و باز</li></ul></div>
+  <div><b>نیست</b><ul><li>حزب یا گروه سیاسی با رهبر</li><li>سازمان مخفی</li><li>دادگاه یا رسانهٔ خبری</li><li>دولت در تبعید یا جایگزین حکومت</li></ul></div>
+</div>
+<div class="today"><b>همین امروز:</b> فهرست «نیست» را دوباره بخوان. اگر یکی از این پنج خط به نظرت با بقیهٔ متن نمی‌خواند، همان را یادداشت کن. این مهم‌ترین نقدی است که می‌توانی بدهی.</div>
+</div></details>
+
+<details><summary><span class="n">۲</span>چرا با بازی مافیا؟</summary><div class="a">
+<p>در مافیا عده‌ای شب بیدارند و همدیگر را می‌شناسند. بقیه روز بیدارند و نمی‌دانند کنار دستی‌شان کیست. اقلیت با تعداد نمی‌برد، با هماهنگی می‌برد. این دقیق‌ترین تصویر ساده‌ای است که از گرهِ بالا سراغ داریم.</p>
+<p>استعاره حد دارد. «مافیا» این‌جا اسم یک جایگاه در بازی است، نه ناسزا به آدم‌ها. از ۳۷ نقش روی میز، هشت نقش نه کاملاً این‌طرف‌اند نه آن‌طرف، و متن می‌گوید سرنوشت بازی همان‌جا تعیین می‌شود. هر جا استعاره کم می‌آورد، در متن گفته شده.</p>
+<div class="today"><b>همین امروز:</b> چند پرسش کوتاه جواب بده و ببین خودت کجای میز ایستاده‌ای.</div>
+<p class="more"><a href="map.html">کجای میز ایستاده‌ای؟</a><a href="roles.html">نقش‌ها روی میز</a><a href="game.html#qavaed">قواعد بازی</a></p>
+</div></details>
+
+<details><summary><span class="n">۳</span>چرا اسمش سیمرغ است؟</summary><div class="a">
+<p>سیمرغ در ادبیات ما دو چهره دارد و این کار هر دو را لازم دارد.</p>
+<p>در شاهنامه، سیمرغ دانشِ انباشته است. زال پَر را دو بار سوزاند و هر دو بار سیمرغ سلاح نیاورد، روش آورد: چطور بزایانی، چطور درمان کنی. در منطق‌الطیر عطار، سی مرغ پس از هفت وادی به قله رسیدند و در آب دیدند آن سیمرغی که دنبالش بودند خودشان‌اند.</p>
+<p>پس سیمرغ یعنی دانش متخصص به‌اضافهٔ جمعِ هماهنگ. نه یک نفر است و نه یک حزب. نجات‌دهنده‌ای در کار نیست.</p>
+<p>عطار هزینه را هم پنهان نکرده: از آن همه مرغ، سی‌تا رسیدند. و رسیدن به آبگیر پایان کار نبود، آغاز کار سخت بود.</p>
+<div class="today"><b>همین امروز:</b> مؤخرهٔ متن اصلی را بخوان. دو دقیقه است و تنها جایی است که متن از داده حرف نمی‌زند.</div>
+<p class="more"><a href="game.html#si">مؤخره: سی مرغ</a><a href="game.html#par">داستان پَر</a></p>
+</div></details>
+</section>
+
+<!-- ───────── ایستگاه ۲ ───────── -->
+<section id="s2">
+<div class="st">ایستگاه دو</div>
+<h2>حرف اصلی چیست؟</h2>
+<p class="sub">چهار جواب که اگر فقط همین‌ها را بدانی، استدلال را کامل داری.</p>
+
+<details><summary><span class="n">۴</span>اگر بیشتر مردم موافق تغییرند، چرا چیزی عوض نمی‌شود؟</summary><div class="a">
+<p>چون مسئله قانع‌کردن نیست، هماهنگ‌شدن است. در پیمایشی که خودِ حاکمیت انجام داده، ۷۲٫۹٪ موافق جدایی نهاد دین از حکومت‌اند. هشت سال پیش این عدد ۳۰٫۷٪ بود. نظر مردم سال‌هاست عوض شده.</p>
+<p>چیزی که عوض نشده، باور هر نفر دربارهٔ رفتار بقیه است. اگر من وارد شوم و بقیه صبر کنند، هزینهٔ کامل را من می‌دهم. اگر من صبر کنم و بقیه وارد شوند، بی‌هزینه سود می‌برم. پس همه صبر می‌کنند و همه با هم فرسوده می‌شوند. در نظریهٔ بازی به این می‌گویند بازی هماهنگی.</p>
+<p>نتیجهٔ عملی‌اش این است: وقت و پول نباید خرج «قانع‌کردنِ بیشتر» شود. باید خرج این شود که هر کس بداند بقیه هم می‌دانند.</p>
+<div class="today"><b>همین امروز:</b> سطرِ این عدد را در جدول داده باز کن و ببین منبعش چیست و چه چیزی آن را رد می‌کند.</div>
+<p class="more"><a href="data.html#c-secularism-survey">سطر ۷۲٫۹٪</a><a href="data.html#c-coordination-game">سطر بازی هماهنگی</a><a href="game.html#rah">ماتریس چهارخانه</a></p>
+</div></details>
+
+<details><summary><span class="n">۵</span>«پَر» دقیقاً چیست؟</summary><div class="a">
+<p>پَر نشانه‌ای است که از پیش دربارهٔ آن توافق شده. وقتی روشن شود، همه می‌بینند و می‌دانند که بقیه هم دیده‌اند. نشانه باید هزینه داشته باشد، وگرنه کسی باورش نمی‌کند.</p>
+<p>آتش در این استعاره واقعی نیست. آنچه می‌سوزد سه چیز نادیدنی است که خیال می‌کنیم دارایی‌اند:</p>
+<ul>
+  <li><b>ترس خصوصی.</b> این گمان که «فقط من این‌طور فکر می‌کنم». یک عدد معتبر آن را می‌سوزاند. ارزان‌ترین پَر است.</li>
+  <li><b>همکاری روزمره.</b> این فرض که چرخ باید بچرخد. هزینه‌اش برای فرد سنگین است و بدون صندوق پشتیبانی شدنی نیست.</li>
+  <li><b>حق انتقام.</b> گران‌ترینِ سه‌تا. اعلام مکتوب اینکه فردا دادگاه هست، اما انتقام نیست.</li>
+</ul>
+<p>و سه چیز که هرگز نمی‌سوزد: <b>جان</b>، <b>زیرساخت</b>، و <b>ایران</b>. متن دربارهٔ این سه صریح است: هر خشونتی پَر را خیس می‌کند، نه روشن.</p>
+<div class="today"><b>همین امروز:</b> از خودت بپرس کدام‌یک از این سه برایت سخت‌تر است و چرا. جوابت برای ما مهم است.</div>
+<p class="more"><a href="game.html#par">دفتر پنجم: پَر</a></p>
+</div></details>
+
+<details><summary><span class="n">۶</span>«آستانه» کِی می‌رسد؟</summary><div class="a">
+<p>آستانه یک عدد نیست، یک هم‌زمانی است. متن سه شرط می‌گذارد که باید با هم برقرار باشند:</p>
+<ul>
+  <li>اندازهٔ واقعی اکثریت برای خودِ اکثریت آشکار شده باشد.</li>
+  <li>دست‌کم سه صنف سراسری بتوانند یک روز هم‌زمان بایستند و از گرسنگی نمیرند.</li>
+  <li>کسانی که از فردا می‌ترسند، متنی مکتوب در دست داشته باشند که فردایشان را تعریف کند.</li>
+</ul>
+<p>ارزیابی خودِ متن از امروز: اراده هست، فرصت هست، فرایند نیست.</p>
+<div class="today"><b>همین امروز:</b> به نظر تو کدام‌یک از این سه شرط از بقیه دورتر است؟ یک خط بنویس.</div>
+<p class="more"><a href="game.html#par">آستانه در متن اصلی</a><a href="argmap.html">نقشهٔ استدلال</a></p>
+</div></details>
+
+<details><summary><span class="n">۷</span>پس چه چیزی کم است؟</summary><div class="a">
+<p>نهاد. متن می‌گوید شهر ضعیف نیست، ناقص است: ده کارت در دفترچه‌اش خالی مانده. این ده‌تا آدم نیستند. سازوکارند، یعنی چیزی که چند نفر می‌سازند و بعد بدون سازندگانش هم کار می‌کند. آمارگر مستقل، نهاد شفافیت، صندوق پشتیبانی و نویسندهٔ قانون از این دسته‌اند.</p>
+<p>درسی که متن از چهار دهه می‌گیرد: در ایران نه انگیزه کم بوده و نه استعداد. نهاد کم بوده.</p>
+<div class="today"><b>همین امروز:</b> ده کارت خالی را نگاه کن و ببین کدام به کار یا تخصص تو نزدیک است.</div>
+<p class="more"><a href="game.html#naghsh-e-nou">ده نقشی که هنوز ساخته نشده</a></p>
+</div></details>
+</section>
+
+<!-- ───────── ایستگاه ۳ ───────── -->
+<section id="s3">
+<div class="st">ایستگاه سه</div>
+<h2>از کجا بدانم راست است؟</h2>
+<p class="sub">حرف ما را باور نکن. این سه صفحه برای همین ساخته شده‌اند.</p>
+
+<details><summary><span class="n">۸</span>این عددها از کجا آمده؟</summary><div class="a">
+<p>هر عدد در «میز داده» یک سطر دارد: منبع، ردهٔ اعتبار، و شرطی که اگر برقرار شود آن ادعا غلط است. الان ۸۴ سطر هست.</p>
+<p>بیشتر داده‌ها از گزارش «ایران، از تبار تا تأسیس» می‌آید که خودش به مرکز آمار ایران، مرکز پژوهش‌های مجلس، بانک جهانی و چند پیمایش تکیه دارد. این وابستگی به یک گزارش، خودش یک ضعف است و در دفتر ممیزی ثبت شده.</p>
+<div class="today"><b>همین امروز:</b> یک سطر را بردار و چهار قدمِ بازرسی را برو. ده دقیقه طول می‌کشد و حکمت به کار می‌آید.</div>
+<p class="more"><a href="data.html">میز داده</a><a href="inspect.html">بازرسی یک ادعا</a><a href="health.html">سلامت داده</a></p>
+</div></details>
+
+<details><summary><span class="n">۹</span>کجای این کار سست است؟</summary><div class="a">
+<p>این‌ها را خودمان نوشته‌ایم، پیش از اینکه منتقد بنویسد:</p>
+<ul class="thin">
+  <li><b>متن اصلی از رویدادهای ۱۴۰۴ و ۱۴۰۵ عقب است.</b> تحلیل پیش از آن نوشته شده و فرض‌هایی دارد که دیگر بدیهی نیستند. جدول هزینه، نقشهٔ نقش‌ها و بخش «سه راه» روی همان فرض‌ها سوارند. این بزرگ‌ترین بدهی این کار است.</li>
+  <li><b>۳۷٪ ادعاها برآورد یا مدل‌اند</b>، نه اندازه‌گیری.</li>
+  <li><b>«۱۰ تا ۱۵ درصد» و «۸۰ تا ۸۵ درصد» قابل اثبات نیستند.</b> برآورد دو تحلیل‌گرند. آنچه با داده می‌شود از آن دفاع کرد: اکثریتی بزرگ، جایی میان دوسوم تا سه‌چهارم.</li>
+  <li><b>رقم ۵۰ میلیارد دلار فرار مغزها</b> منبع دقیق ندارد.</li>
+  <li><b>بسیاری از رقم‌های اقتصادی</b> هنوز به جدول رسمیِ خودشان وصل نشده‌اند.</li>
+</ul>
+<div class="today"><b>همین امروز:</b> اگر ضعفی دیدی که در این فهرست نیست، آن را بنویس. دفتر ممیزی با همین‌ها کامل می‌شود.</div>
+<p class="more"><a href="audit.html">دفتر ممیزی</a><a href="status.html">وضعیت سند</a><a href="problems.html">مشکل‌های باز</a></p>
+</div></details>
+
+<details><summary><span class="n">۱۰</span>مخالفان چه می‌گویند؟</summary><div class="a">
+<p>متن از نُه موضع سیاسی نقد شده که بعضی با هم دشمن‌اند. هر نقد در قوی‌ترین شکلش نوشته شده. زیر هر کدام آمده که چه چیزی از آن پذیرفته شد و چه چیزی نه، و چرا. هفده تغییر از این نقدها وارد متن شد.</p>
+<p>یک آزمون هم از دل این نقدها بیرون آمد: اگر در بندی نام یک جریان را با نام جریان دیگر عوض کنی و آن بند بی‌معنا یا ناخوشایند شود، آن بند جانبدارانه است و باید بازنویسی شود.</p>
+<p>در کتابخانه هم منابعی هست که حرف ما را رد می‌کنند. عمداً کنار بقیه آمده‌اند.</p>
+<div class="today"><b>همین امروز:</b> نقدِ موضعی را بخوان که از همه به تو دورتر است. ببین منصفانه نوشته شده یا نه.</div>
+<p class="more"><a href="game.html#naghd">میز نقد</a><a href="library.html">کتابخانه</a></p>
+</div></details>
+</section>
+
+<!-- ───────── ایستگاه ۴ ───────── -->
+<section id="s4">
+<div class="st">ایستگاه چهار</div>
+<h2>چه راه‌هایی هست و هر کدام چقدر می‌ارزد؟</h2>
+<p class="sub">این بخش روی فرض‌هایی سوار است که از رویدادهای ۱۴۰۴ و ۱۴۰۵ عقب‌اند. با همین احتیاط بخوان.</p>
+
+<details><summary><span class="n">۱۱</span>چه راه‌هایی روی میز است؟</summary><div class="a">
+<p>سه راه، و یک راه صفر که خودش انتخاب است. هر کدام جایی در جهان رفته شده و نتیجه‌اش را می‌دانیم. فرقشان در «حق بودن» نیست، در هزینه است.</p>
+<ul>
+  <li><b>گذار میثاقی</b> (توصیهٔ متن). توافق حداقلی از پیش نوشته‌شده، تاریخ مشخص رأی‌گیری، حفظ زیرساخت و اداره‌ها. الگو: لهستان ۱۹۸۹، شیلی، آفریقای جنوبی. خطر اصلی: نخبگان به توافق نرسند.</li>
+  <li><b>گسست سریع.</b> فروپاشی زیر فشار، بدون توافق قبلی. سریع‌تر است، اما فردایش نقشه ندارد.</li>
+  <li><b>چرخهٔ خشونت.</b> سقوط با انتقام. الگو: لیبی، سوریه، عراق. راهی که باید از آن پرهیز کرد.</li>
+  <li><b>ادامهٔ وضع موجود.</b> ارزان به نظر می‌رسد چون آهسته پرداخت می‌شود. تنها راهی است که در آن هیچ‌کس نمی‌برد.</li>
+</ul>
+<div class="today"><b>همین امروز:</b> اگر با توصیهٔ متن مخالفی، قوی‌ترین دلیلت را در یک جمله بنویس.</div>
+<p class="more"><a href="game.html#rah">دفتر ششم: سه راه</a><a href="timeline.html">خط زمان</a></p>
+</div></details>
+
+<details><summary><span class="n">۱۲</span>هر راه چقدر هزینه دارد؟</summary><div class="a">
+<p>این سخت‌ترین بخش است. عددهای زیر <b>پیش‌بینی نیستند</b>. بازه‌هایی‌اند که از مقایسه با گذارهای ثبت‌شدهٔ جهان ساخته و به جمعیت ایران مقیاس شده‌اند. هر عدد یک مرتبهٔ بزرگی است. ارزش جدول در مقایسهٔ ردیف‌هاست، نه در تک‌تک رقم‌ها.</p>
+<div class="scroll"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+<thead><tr><th>راه</th><th>تلفات مستقیم</th><th>دورهٔ ناامنی</th><th>حاصل ده‌ساله (میلیارد دلار)</th></tr></thead>
+<tbody>
+<tr><td>گذار میثاقی</td><td>۱ تا ۱۵ هزار</td><td>۱ تا ۳ سال</td><td>۴۰۰ تا ۸۰۰ سود</td></tr>
+<tr><td>گسست سریع</td><td>۵ تا ۵۰ هزار</td><td>۲ تا ۵ سال</td><td>۵۰ تا ۳۰۰ سود</td></tr>
+<tr><td>چرخهٔ خشونت</td><td>۱۰۰ تا ۵۰۰ هزار و بیشتر</td><td>۱۰ تا ۲۰ سال</td><td>۶۰۰ تا ۱٬۲۰۰ زیان</td></tr>
+<tr><td>وضع موجود</td><td>مرگ‌های آرام، بی رخداد واحد</td><td>نامحدود</td><td>۴۰۰ تا ۶۰۰ زیان</td></tr>
+</tbody></table></div></div>
+<p>عدم قطعیت این جدول بسیار بالاست و متن خودش این را می‌گوید.</p>
+<div class="today"><b>همین امروز:</b> روش ساخت این بازه‌ها را بخوان و بگو کدام فرضش به نظرت از همه شکننده‌تر است.</div>
+<p class="more"><a href="game.html#hazine">دفتر هفتم: برآورد هزینه</a><a href="data.html#c-cost-status-quo">سطر هزینهٔ وضع موجود</a></p>
+</div></details>
+
+<details><summary><span class="n">۱۳</span>چرا این‌قدر روی پرهیز از خشونت تأکید می‌شود؟</summary><div class="a">
+<p>چون حساب عددی است، نه فقط حرف اخلاقی. در ۳۲۳ خیزش ثبت‌شده از ۱۹۰۰ تا ۲۰۰۶، خیزش‌های خشونت‌پرهیز در ۵۳٪ موارد به هدف رسیدند و خیزش‌های مسلحانه در ۲۶٪. لحظهٔ تعیین‌کننده معمولاً وقتی است که نیروهای امنیتی دیگر همراهی نمی‌کنند، و خشونت دقیقاً همین را سخت‌تر می‌کند.</p>
+<p>متن این را «قانون طلایی میز» می‌نامد: موفقیت گذار با میزان خشونت نسبت عکس دارد.</p>
+<div class="today"><b>همین امروز:</b> سطر این پژوهش را باز کن و ببین چه چیزی آن را رد می‌کند. این عدد منتقد جدی هم دارد.</div>
+<p class="more"><a href="data.html#c-navco-success">سطر ۳۲۳ خیزش</a><a href="library.html">منابع موافق و مخالف</a></p>
+</div></details>
+
+<details><summary><span class="n">۱۴</span>«۹۰ / ۹ / ۶۰۰» یعنی چه؟</summary><div class="a">
+<p>اگر راه اول بخواهد از حرف به فرایند برسد، متن سه بازه برایش پیشنهاد می‌کند:</p>
+<ul>
+  <li><b>۹۰ روز.</b> ساختن آمارگر مستقل و نهاد شفافیت، تا ترجیح پنهان به عدد عمومی تبدیل شود. و انتشار نسخهٔ صفرِ یک میثاق حداقلی در چهار بند.</li>
+  <li><b>۹ ماه.</b> صندوق پشتیبانی و شبکهٔ حقوقی و درمانی داوطلب. و متن عدالت انتقالی با چارچوب عفو مشروط.</li>
+  <li><b>۶۰۰ روز.</b> رأی مؤسسان: قانون اساسی با بیشترین مشارکت در نوشتن، و تاریخ همه‌پرسی که از روز اول اعلام شده باشد.</li>
+</ul>
+<p>این یک پیشنهاد در متن است، نه برنامهٔ این حلقه. کار این حلقه کوچک‌تر و نزدیک‌تر است و در ایستگاه شش آمده.</p>
+<div class="today"><b>همین امروز:</b> ببین کدام‌یک از این سه بازه به نظرت خوش‌بینانه است.</div>
+<p class="more"><a href="game.html#rah">برنامه در متن اصلی</a><a href="sanad-rahbordi.html">سند راهبردی</a></p>
+</div></details>
+</section>
+
+<!-- ───────── ایستگاه ۵ ───────── -->
+<section id="s5">
+<div class="st">ایستگاه پنج</div>
+<h2>خطرش چیست؟</h2>
+
+<details><summary><span class="n">۱۵</span>همراهی با این کار برای من یا نزدیکانم خطر دارد؟</summary><div class="a">
+<p>جواب صادقانه: بستگی دارد کجا هستی و چه می‌کنی. برای همین قاعده‌ها ساده و سخت‌گیرانه‌اند.</p>
+<ul>
+  <li>رشد سریع را به بهای امنیت آدم‌ها نمی‌خواهیم.</li>
+  <li>از کسی که داخل ایران است هیچ کار پرخطری خواسته نمی‌شود.</li>
+  <li>این سایت نام، ایمیل یا حساب نمی‌خواهد و خودش چیزی از تو ذخیره نمی‌کند. محتوا رمزگذاری‌شده است و با رمز باز می‌شود. ولی مثل هر سایت دیگری، شرکت میزبان (گیت‌هاب) و سرویس قلم‌ها (گوگل) نشانی اینترنتی بازدیدکننده را می‌بینند.</li>
+  <li>دعوت فقط رودررو است. هیچ تبلیغی در کار نیست.</li>
+</ul>
+<p>و چیزی که هنوز نداریم: یک «نگهبان امنیت» و یک راهنمای امنیت نوشته‌شده. تا آن روز، هیچ چیزی که از مردم داده بگیرد راه نمی‌افتد.</p>
+<p>صفحهٔ «قدم تو» برای هر گروه نوشته که خطر نسبیِ هر کار چقدر است. تصمیم دربارهٔ کوچه و خانه و جان تو، فقط با خود توست.</p>
+<div class="today"><b>همین امروز:</b> دربارهٔ این حلقه و این نشانی با کسی بیرون از حلقه حرف نزن. همین.</div>
+<p class="more"><a href="gam.html#khatar">بخش خطر</a><a href="gam.html#natars">دربارهٔ ترس</a></p>
+</div></details>
+</section>
+
+<!-- ───────── ایستگاه ۶ ───────── -->
+<section id="s6">
+<div class="st">ایستگاه شش</div>
+<h2>از من چه می‌خواهی؟</h2>
+
+<details open><summary><span class="n">۱۶</span>از این حلقه چه می‌خواهم؟</summary><div class="a">
+<div class="two">
+  <div><b>می‌خواهم</b><ul><li>نقد صریح</li><li>هر نفر مسئول یک چیز، نه کمک به همه‌چیز</li><li>آهسته اما پیوسته: هفته‌ای یک قدم</li><li>اگر نمی‌توانی، زود و راحت بگویی «نه»</li></ul></div>
+  <div><b>نمی‌خواهم</b><ul><li>تأیید از سر تعارف</li><li>قولی که پشتش وقت نیست</li><li>اینکه همه‌چیز به یک نفر وابسته بماند</li></ul></div>
+</div>
+<p>«نه» گفتن این‌جا هیچ هزینه‌ای ندارد و دوستی را عوض نمی‌کند.</p>
+</div></details>
+
+<details><summary><span class="n">۱۷</span>قدم خودِ من چیست؟</summary><div class="a">
+<p>صفحه‌ای هست که برای هر جور آدمی یک کارت دارد: کاسب، معلم، پرستار، راننده، کارمند، مهاجر، برنامه‌نویس و بقیه. هر کارت حدود یک دقیقه است و می‌گوید پژوهش دربارهٔ آن جایگاه چه می‌داند. به تو نمی‌گوید چه کار کن.</p>
+<p>برای کسی که بیرون از ایران است، قدم‌ها بیشتر از جنس ساختن‌اند: نوشتن، بازبینی، ترجمه، طراحی، وصل‌کردن آدم‌ها.</p>
+<div class="today"><b>همین امروز:</b> کارت خودت را بخوان و بگو با زندگی واقعی‌ات جور درمی‌آید یا نه.</div>
+<p class="more"><a href="gam.html">قدم تو</a><a href="shared.html">ایرانیان و اسرائیلی‌ها</a><a href="two-irans.html">دو ایران</a></p>
+</div></details>
+
+<details><summary><span class="n">۱۸</span>بعدش چه می‌شود؟</summary><div class="a">
+<p>چند صندلی خالی داریم. هر کدام یک مسئولیت مشخص است:</p>
+<ul>
+  <li><b>نگهبان امنیت.</b> پیش از هر چیزی که از مردم داده بگیرد.</li>
+  <li><b>مالی و حقوقی.</b> شکل حقوقی، حساب جدا، شفافیت پول.</li>
+  <li><b>گردانندهٔ بازی.</b> یک دور آزمایشی با همین حلقه و گرفتن بازخورد.</li>
+  <li><b>بازبین علمی.</b> یک نفر برای هر بخش دانش‌سرا.</li>
+</ul>
+<p>دربارهٔ پول هم قاعده روشن است: منبع روشن، بدون شرط سیاسی، و سیمرغ هیچ‌وقت سهام‌دار ندارد.</p>
+<div class="today"><b>همین امروز:</b> اگر یکی از این صندلی‌ها به تو می‌خورد، یا کسی را می‌شناسی که می‌خورد، فقط همین را بگو.</div>
+</div></details>
+</section>
+
+<div class="ask" id="ask">
+  <h2>سه پرسش که جوابت را لازم دارم</h2>
+  <ol>
+    <li>کجای این حرف را باور نکردی؟</li>
+    <li>کجا نفهمیدی یا حوصله‌ات سر رفت؟</li>
+    <li>اگر قرار بود فقط یک مسئولیت برداری، کدام بود؟ «هیچ‌کدام» هم جواب است.</li>
+  </ol>
+  <p style="margin:0">جوابت را رودررو بده، یا از همان راهی که این نشانی به تو رسید. لازم نیست مرتب یا مؤدبانه باشد.</p>
+</div>
+
+<section id="thin">
+<h2>جاهای نازک</h2>
+<p class="sub">چیزهایی که هنوز نمی‌دانیم یا درست نکرده‌ایم.</p>
+<ul class="thin">
+  <li><b>متن اصلی باید بازنویسی شود.</b> از رویدادهای ۱۴۰۴ و ۱۴۰۵ عقب است و چند جمله ویرایش کافی نیست.</li>
+  <li><b>راهنمای امنیت نداریم.</b> تا نوشته نشود، حلقه بزرگ‌تر نمی‌شود.</li>
+  <li><b>بازی هنوز با آدم واقعی آزموده نشده.</b> همهٔ آنچه دربارهٔ اثرش می‌گوییم فرض است.</li>
+  <li><b>اقتصاد کم‌کارترین بخش ماست</b>، با اینکه بیشتر رنج روزمره از همان‌جا می‌آید.</li>
+  <li><b>این کار بیشتر از بیرون ایران نوشته شده.</b> هر جا با تجربهٔ کسی که آن‌جا زندگی می‌کند نمی‌خواند، حق با اوست.</li>
+</ul>
+</section>
+
+<section id="map">
+<h2>نقشهٔ صفحه‌ها</h2>
+<p class="sub">هیچ‌کدام لازم نیست. هر کدام برای وقتی است که بخواهی یک جا را عمیق‌تر ببینی.</p>
+<div class="map">
+  <div><b>متن</b><a href="game.html">متن کامل بازی (۳۰ دقیقه)</a><a href="map.html">کجای میز ایستاده‌ای؟</a><a href="roles.html">نقش‌ها روی میز</a><a href="gam.html">قدم تو</a></div>
+  <div><b>شواهد</b><a href="data.html">میز داده</a><a href="inspect.html">بازرسی یک ادعا</a><a href="argmap.html">نقشهٔ استدلال</a><a href="library.html">کتابخانه</a></div>
+  <div><b>نقدِ خودمان</b><a href="audit.html">دفتر ممیزی</a><a href="status.html">وضعیت سند</a><a href="problems.html">مشکل‌های باز</a><a href="health.html">سلامت داده</a></div>
+  <div><b>تاریخ</b><a href="timeline.html">خط زمان</a><a href="two-irans.html">دو ایران</a><a href="shared.html">ایرانیان و اسرائیلی‌ها</a></div>
+  <div><b>برای تصمیم‌گیر</b><a href="sanad-rahbordi.html">سند راهبردی</a><a href="eraee-rahbordi.html">ارائهٔ راهبردی</a></div>
+</div>
+</section>
+
+<p class="foot">این پرونده خلاصهٔ صفحه‌های دیگر است و چیزی به آن‌ها اضافه نمی‌کند. اگر جایی با متن اصلی نمی‌خواند، متن اصلی و میز داده ملاک‌اند و این صفحه باید درست شود. آخرین بازنویسی: ۶ آذر ۱۴۰۵.</p>
+
+</main>
+<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کامل بازی</a> <span style="opacity:.6">(بعدی در همین بخش)</span><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · متن اصلی · آخرین بررسی: 2026-11-27</span></nav></body>
+</html>

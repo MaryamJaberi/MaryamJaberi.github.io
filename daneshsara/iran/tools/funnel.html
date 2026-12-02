@@ -1,7 +1,226 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>بخش خصوصی | دانش‌سرا</title>
-<meta http-equiv="refresh" content="0; url=../../vault.html#iran/tools/funnel.html">
-<style>body{font:16px/1.9 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 16px;color:#2b2922;background:#faf8f3}@media (prefers-color-scheme:dark){body{color:#eee;background:#1b1a17}a{color:#9cc}}</style>
-</head><body><p>این بخش خصوصی است و در گاوصندوق نگه داشته می‌شود. <a href="../../vault.html#iran/tools/funnel.html">ورود به گاوصندوق</a></p></body></html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قیفِ نسل بعد — دانش‌سرا</title>
+<link rel="stylesheet" href="../../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:var(--lh);font-size:var(--body)}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:var(--s8)}
+h1{font-size:clamp(1.7rem,5.5vw,2.4rem);font-weight:800;line-height:1.25;margin:0 0 var(--s3);text-wrap:balance}
+h2{font-size:clamp(1.2rem,4vw,1.6rem);font-weight:700;margin:var(--s10) 0 var(--s3)}
+h3{font-size:var(--h4);font-weight:700;margin:0 0 var(--s2)}
+p{margin:0 0 var(--s4);max-width:var(--measure)}
+.sm{font-size:var(--small)} .cap{font-size:var(--caption);color:var(--ink-3)}
+.muted{color:var(--ink-2)}
+a{color:var(--primary)}
+
+.flag{background:var(--story-soft);border:1px solid color-mix(in srgb,var(--story) 35%,transparent);
+  border-radius:var(--r-lg);padding:var(--s5);margin-block:var(--s6)}
+.flag b{color:var(--story);display:block;margin-bottom:var(--s2)}
+.flag p{margin:0;font-size:var(--small)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5);margin-bottom:var(--s4)}
+.drv{display:grid;gap:var(--s2);padding-block:var(--s4);border-bottom:1px solid var(--line)}
+.drv:last-child{border-bottom:0}
+.drv .top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.drv .val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--primary)}
+.g{font-size:var(--chip);border-radius:var(--r-full);padding:2px 8px;font-weight:700}
+.gA{background:color-mix(in srgb,var(--grade-a) 18%,transparent);color:var(--grade-a)}
+.gB{background:color-mix(in srgb,var(--grade-b) 18%,transparent);color:var(--grade-b)}
+.gC{background:color-mix(in srgb,var(--grade-c) 20%,transparent);color:var(--grade-c)}
+.gD{background:color-mix(in srgb,var(--grade-d) 18%,transparent);color:var(--grade-d)}
+input[type=range]{width:100%;accent-color:var(--primary);direction:ltr}
+details{margin-top:var(--s2)}
+summary{cursor:pointer;font-size:var(--caption);color:var(--ink-3)}
+details p{font-size:var(--caption);color:var(--ink-2);margin:var(--s2) 0 0}
+
+.big{background:var(--primary-soft);border-radius:var(--r-xl);padding:var(--s6);margin-block:var(--s6);text-align:center}
+.big .n{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:800;color:var(--primary);line-height:1.1;font-variant-numeric:tabular-nums}
+.big .lbl{font-size:var(--small);color:var(--ink-2);margin-top:var(--s2)}
+
+table{width:100%;border-collapse:collapse;font-size:var(--small)}
+.scroll{overflow-x:auto;max-width:100%}
+th,td{text-align:start;padding:var(--s3) var(--s2);border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:var(--caption);color:var(--ink-3);font-weight:600;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.up{color:var(--err)} .flat{color:var(--ink-3)}
+
+.sens{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.sens div{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--caption);
+  background:var(--surface-subtle);border-radius:var(--r-sm);padding:var(--s2) var(--s3)}
+button{font:inherit;cursor:pointer}
+.reset{background:transparent;border:1px solid var(--line-strong);border-radius:var(--r-full);
+  padding:var(--s2) var(--s5);color:var(--ink-2);font-size:var(--small)}
+.reg{border-inline-start:4px solid var(--accent);background:var(--accent-soft);
+  border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s5)}
+.reg b{color:var(--accent);font-size:var(--caption);letter-spacing:.06em}
+ul{padding-inline-start:1.2em} li{margin-bottom:var(--s2);font-size:var(--small)}
+footer{margin-top:var(--s12);padding-top:var(--s5);border-top:1px solid var(--line);color:var(--ink-3);font-size:var(--small)}
+</style>
+<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
+<body>
+<div class="wrap">
+
+<p class="cap"><a href="../index.html">لایهٔ ایران</a> ← ابزار</p>
+<h1 id="t">قیفِ نسل بعد</h1>
+<p class="muted" id="q"></p>
+
+<div class="flag"><b>پیش از هر عددی، این را بخوان</b><p id="warn"></p></div>
+
+<nav data-ds="toc" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent);margin:1.2rem 0 1.6rem"><b>در این صفحه</b><br><a href="#ds-s1" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۱. چه می‌دانیم دربارهٔ کودکان امروز ایران</a> · <a href="#ds-s2" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۲. سه فرضی که همه‌چیز به آن‌ها بند است</a> · <a href="#ds-s3" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۳. نتیجه</a> · <a href="#ds-s4" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۴. جواب به کدام فرض حساس است؟</a> · <a href="#ds-s5" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">۵. آزمونِ مدل</a> · <a href="#ds-s6" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">خط‌های قرمز</a> · <a href="#ds-s7" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">اندازهٔ اثرها از کجا آمده</a></nav><h2 id="ds-s1">۱. چه می‌دانیم دربارهٔ کودکان امروز ایران</h2>
+<p class="sm muted">این‌ها ورودی‌های مدل‌اند. هر کدام را می‌توانی عوض کنی. رنگِ رده می‌گوید عدد چقدر محکم است — <b>A</b> محکم، <b>D</b> حدس.</p>
+<div class="card" id="drivers"></div>
+
+<h2 id="ds-s2">۲. سه فرضی که همه‌چیز به آن‌ها بند است</h2>
+<div class="card" id="assume"></div>
+<button class="reset" onclick="reset()">برگرداندن همهٔ فرض‌ها به حالت اول</button>
+
+<h2 id="ds-s3">۳. نتیجه</h2>
+<div class="big">
+  <div class="n" id="p4">—</div>
+  <div class="lbl">سهمِ برآوردیِ کودکانِ امروز که چهار تجربهٔ ناگوار یا بیشتر دارند<br>
+  <span class="cap" id="p4past"></span></div>
+</div>
+<p class="sm muted">و این یعنی نسل بعد، نسبت به نسل امروز، چقدر بیشتر با این‌ها روبه‌رو می‌شود:</p>
+<div class="scroll"><div data-ds="scroll" style="overflow-x:auto;max-width:100%"><table>
+ <thead><tr><th>پیامد</th><th>چند برابر</th><th>بازه</th><th>نرخ امروز در ایران</th></tr></thead>
+ <tbody id="out"></tbody>
+</table></div></div>
+<p class="cap">«چند برابر» یعنی نسبت نرخ در نسل بعد به نرخ در نسل قبل، نه نرخ مطلق. ستون آخر خالی است چون آن عدد را برای ایران نداریم.</p>
+
+<h2 id="ds-s4">۴. جواب به کدام فرض حساس است؟</h2>
+<p class="sm muted">اگر هر فرض را از کمینه تا بیشینه ببری، عددِ «چهار تجربه یا بیشتر» این‌قدر جابه‌جا می‌شود. هر چه بازه بزرگ‌تر، تکیه‌کردن به جواب بی‌معناتر.</p>
+<div class="sens" id="sens"></div>
+
+<h2 id="ds-s5">۵. آزمونِ مدل</h2>
+<div class="card"><h3 id="bt_t"></h3><p class="sm" id="bt"></p>
+  <p class="cap" id="bt_n"></p></div>
+
+<div class="reg"><b>پیش‌بینیِ ثبت‌شده</b>
+ <p class="sm" id="reg_c" style="margin:var(--s2) 0"></p>
+ <p class="cap" id="reg_m" style="margin:0"></p></div>
+
+<h2 id="ds-s6">خط‌های قرمز</h2>
+<ul id="red"></ul>
+
+<h2 id="ds-s7">اندازهٔ اثرها از کجا آمده</h2>
+<p class="sm" id="esrc"></p>
+<ul id="ecav"></ul>
+
+<footer>
+ <p>این ابزار بخشی از <a href="../../naghshe.html">نقشهٔ مسئله</a> است. اگر عددی را غلط می‌بینی یا منبع بهتری داری، آنجا زیر همین موضوع بنویس.</p>
+</footer>
+</div>
+
+<script>
+const fn=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const pc=x=>fn((x*100).toFixed(1))+'٪';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null, S={};
+
+/* سهم کسانی که دست‌کم k تجربه دارند، اگر تجربه‌ها مستقل باشند */
+function atLeastIndep(ps,k){
+  let dp=[1];
+  for(const p of ps){
+    const nd=new Array(dp.length+1).fill(0);
+    for(let i=0;i<dp.length;i++){ nd[i]+=dp[i]*(1-p); nd[i+1]+=dp[i]*p; }
+    dp=nd;
+  }
+  return dp.slice(k).reduce((a,b)=>a+b,0);
+}
+/* اگر تجربه‌ها همیشه با هم بیایند، سهمِ «k تا یا بیشتر» برابر k-اُمین شایع‌ترین است */
+function atLeastNested(ps,k){ const s=[...ps].sort((a,b)=>b-a); return s[k-1]||0; }
+
+function P4(which){
+  const ps=D.drivers.filter(d=>d.id!=='poverty')
+    .map(d=> which==='now' ? S.drv[d.id] : d.past);
+  const k=S.cluster;
+  return (1-k)*atLeastIndep(ps,4) + k*atLeastNested(ps,4);
+}
+function ratio(or,p1,p0){
+  const rr=1+(or-1)*S.causal*S.transfer;
+  return (1+p1*(rr-1))/(1+p0*(rr-1));
+}
+
+function render(){
+  const p1=P4('now'), p0=P4('past');
+  document.getElementById('p4').textContent=pc(p1);
+  document.getElementById('p4past').textContent=
+    'نسل پیش با همین روش: '+pc(p0)+' — یعنی '+
+    (p1>p0?'بیشتر شده':(p1<p0?'کمتر شده':'تغییری نکرده'));
+
+  document.getElementById('out').innerHTML=D.outcomes.map(o=>{
+    const r=ratio(o.or,p1,p0), lo=ratio(o.lo,p1,p0), hi=ratio(o.hi,p1,p0);
+    const cls=r>1.05?'up':'flat';
+    return '<tr><td>'+esc(o.fa)+'</td>'+
+      '<td class="n '+cls+'">×'+fn(r.toFixed(2))+'</td>'+
+      '<td class="cap">'+fn(lo.toFixed(2))+' تا '+fn(hi.toFixed(2))+'</td>'+
+      '<td class="cap">'+(o.base!=null?pc(o.base):'—')+'</td></tr>';
+  }).join('');
+
+  const keep={...S}, sens=[];
+  for(const [k,lbl] of [['cluster','هم‌آیندی'],['causal','تخفیف علیت'],['transfer','انتقال‌پذیری']]){
+    S[k]=0; const a=P4('now'); S[k]=1; const b=P4('now'); S[k]=keep[k];
+    if(Math.abs(a-b)>1e-9) sens.push([lbl,a,b]);
+  }
+  for(const d of D.drivers.filter(x=>x.id!=='poverty')){
+    const o=S.drv[d.id];
+    S.drv[d.id]=Math.max(0,o-0.15); const a=P4('now');
+    S.drv[d.id]=Math.min(1,o+0.15); const b=P4('now');
+    S.drv[d.id]=o; sens.push([d.fa+' (±۱۵ واحد)',a,b]);
+  }
+  sens.sort((x,y)=>Math.abs(y[1]-y[2])-Math.abs(x[1]-x[2]));
+  document.getElementById('sens').innerHTML=sens.slice(0,6).map(([l,a,b])=>
+    '<div><span>'+esc(l)+'</span><span>'+pc(Math.min(a,b))+' تا '+pc(Math.max(a,b))+'</span></div>').join('');
+}
+
+function reset(){
+  S={cluster:D.defaults.cluster,causal:D.defaults.causal,transfer:D.defaults.transfer,drv:{}};
+  D.drivers.forEach(d=>S.drv[d.id]=d.now);
+  build(); render();
+}
+function build(){
+  document.getElementById('drivers').innerHTML=D.drivers.map(d=>
+   '<div class="drv"><div class="top"><div><b>'+esc(d.fa)+'</b> '+
+     '<span class="g g'+d.grade+'">'+d.grade+'</span>'+
+     (d.id==='poverty'?' <span class="cap">(زمینه، نه یکی از گونه‌ها)</span>':'')+
+     '<div class="cap">'+esc(d.unit)+'</div></div>'+
+     '<div class="val" id="v_'+d.id+'">'+pc(S.drv[d.id])+'</div></div>'+
+   '<input type="range" min="0" max="100" step="1" value="'+Math.round(S.drv[d.id]*100)+
+     '" oninput="setDrv(\''+d.id+'\',this.value)" aria-label="'+esc(d.fa)+'">'+
+   '<details><summary>این عدد از کجا آمده؟</summary><p>'+esc(d.note)+
+     '<br><span class="cap">منبع: '+esc(d.src)+(d.year?' · سال '+fn(d.year):'')+'</span></p></details></div>').join('');
+
+  document.getElementById('assume').innerHTML=[['cluster','هم‌آیندی'],['causal','تخفیف علیت'],['transfer','انتقال‌پذیری']]
+   .map(([k,lbl])=>'<div class="drv"><div class="top"><b>'+lbl+'</b>'+
+     '<div class="val" id="v_'+k+'">'+fn(S[k].toFixed(2))+'</div></div>'+
+     '<input type="range" min="0" max="100" step="1" value="'+Math.round(S[k]*100)+
+       '" oninput="setA(\''+k+'\',this.value)" aria-label="'+lbl+'">'+
+     '<p class="cap" style="margin:0">'+esc(D.defaults_note[k])+'</p></div>').join('');
+}
+function setDrv(id,v){ S.drv[id]=v/100; document.getElementById('v_'+id).textContent=pc(v/100); render(); }
+function setA(k,v){ S[k]=v/100; document.getElementById('v_'+k).textContent=fn((v/100).toFixed(2)); render(); }
+
+(async function(){
+  D=await (await fetch('../../data/iran/funnel.json')).json();
+  document.getElementById('t').textContent=D.title;
+  document.getElementById('q').textContent=D.q;
+  document.getElementById('warn').textContent=D.warning;
+  document.getElementById('bt_t').textContent=D.backtest.fa;
+  document.getElementById('bt').textContent=D.backtest.text;
+  document.getElementById('bt_n').textContent='برای اینکه بدانیم کدام: '+D.backtest.needs.join('، ');
+  document.getElementById('reg_c').textContent=D.registered.claim;
+  document.getElementById('reg_m').textContent='ثبت‌شده در '+fn(D.registered.on)+
+    ' · زمان بررسی: '+fn(D.registered.check)+' · '+D.registered.falsify;
+  document.getElementById('red').innerHTML=D.redlines.map(x=>'<li>'+esc(x)+'</li>').join('');
+  document.getElementById('esrc').innerHTML=esc(D.effects_src.fa)+
+    ' — <a href="'+D.effects_src.url+'">مقاله</a>';
+  document.getElementById('ecav').innerHTML=D.effects_src.caveats.map(x=>'<li>'+esc(x)+'</li>').join('');
+  reset();
+})();
+</script>
+<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><span style='opacity:.6'>تنها صفحهٔ این بخش است</span><br><span style="opacity:.6;font-size:.85em">بخش: بقیه · آخرین بررسی: 2026-11-27</span></nav></body>
+</html>
