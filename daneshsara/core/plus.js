@@ -13,15 +13,17 @@ const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace
   .replace(/[ً-ٰٟٔ]/g, "").replace(/[‌‍­]/g, " ").replace(/\s+/g, " ").trim();
 
 /* ---------- لایه‌ها ---------- */
-const LAYERS = [
-  [/^(psy|soc|phil|tabar|tarikh)\//, "۱", "علم", "#2A6F7A"],
-  [/^miyan\//, "۱→۲", "پل علم و ایران", "#9F1239"],
-  [/^atlas\//, "۱", "اطلس‌ها", "#1C39BB"],
+const LAYERS = [   /* شش حلقهٔ سیمرغ: ۱ علم، ۲ ایران، ۳ وضعیت کنونی، ۴ کارها، ۵ سیمرغ، ۶ کار من */
+  [/^(psy|soc|phil|tabar|tarikh|zaban)\//, "۱", "علم", "#2A6F7A"],
+  [/^miyan\//, "۱ و ۲", "پل علم و ایران", "#9F1239"],
+  [/^atlas\//, "۱", "علم: اطلس‌ها", "#1C39BB"],
   [/^iran\//, "۲", "ایران", "#B45309"],
-  [/^simorgh\//, "۳", "سیمرغ", "#5B4B8A"],
-  [/^sakht\//, "۴", "ساخت ایران", "#2F6B4F"],
+  [/^naghshe\.html/, "۳", "وضعیت کنونی", "#8A3B12"],
+  [/^sakht\//, "۴", "کارها: ساخت ایران", "#2F6B4F"],
+  [/^simorgh\//, "۵", "سیمرغ", "#5B4B8A"],
+  [/^core\/(contribute|need)\.html/, "۶", "کار من", "#0A6B60"],
   [/^wellbeing\//, "محصول", "سنجش سلامت سازمان", "#0A6B60"],
-  [/^(core\/|vault)/, "راهنما", "هسته و ابزارها", "#5C574F"]
+  [/^(core\/|vault)/, "راهنما", "راهنمای سایت", "#5C574F"]
 ];
 const layer = LAYERS.find(l => l[0].test(PATH));
 
@@ -102,7 +104,7 @@ function boot() {
   /* برچسب لایه */
   if (bar && layer && !bar.querySelector(".ds-layer")) {
     const c = document.createElement("span"); c.className = "ds-layer"; c.style.background = layer[3];
-    c.textContent = (/^\d|۱|۲|۳|۴/.test(layer[1]) ? "لایهٔ " + layer[1] + ": " : layer[1] + ": ") + layer[2];
+    c.textContent = (/^\d|[۱-۶]/.test(layer[1]) ? "حلقهٔ " + layer[1] + ": " : layer[1] + ": ") + layer[2];
     c.title = "لایه‌ای که این صفحه در آن است"; bar.insertBefore(c, bar.firstChild);
   }
   /* «اینجا»: بخش فعلی صفحه */

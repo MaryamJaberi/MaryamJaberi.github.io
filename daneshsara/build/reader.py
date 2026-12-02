@@ -39,9 +39,25 @@ for cid, c in concepts.items():
 lids |= {x for v in list(BACK.values()) + list(SAME.values()) for x in v if x not in concepts}
 ext = {k: {'title': reg[k]['title'], 'url': '../' + reg[k]['url']} for k in lids if k in reg}
 order = load(f'{R}/data/{W}/order.json') if os.path.exists(f'{R}/data/{W}/order.json') else []
-DATA = {'wiki': W, 'order': order, 'concepts': list(concepts.values()), 'people': {k: people[k] for k in pids if k in people},
-        'sources': {k: sources[k] for k in sids if k in sources}, 'iran': {k: irans[k] for k in iids if k in irans}, 'ext': ext,
-        'back': BACK, 'same': SAME,
+# ---- سبک‌سازی: صفحه فقط فهرست سبک را دارد؛ متن کامل هر مدخل جدا در {W}/e/<slug>.json است تا روی اینترنت کند هم زود باز شود
+import shutil
+LIGHT_KEYS = ('id', 'kind', 'field', 'parent', 'title', 'summary', 'aliases')
+def light(c): return c if c['kind'] == 'root' else {k: c[k] for k in LIGHT_KEYS if k in c}
+EDIR = f'{R}/{W}/e'
+if os.path.isdir(EDIR): shutil.rmtree(EDIR)
+os.makedirs(EDIR, exist_ok=True)
+for cid, c in concepts.items():
+    if c['kind'] == 'root': continue
+    slug = cid.split(':')[1]
+    cs = set(c.get('sources', [])) | {x for pt in c.get('points', []) for x in pt.get('sources', [])}
+    near = {l['to'] for l in c.get('links', [])} | set(BACK.get(slug, [])) | set(SAME.get(slug, []))
+    one = {'c': c, 'sources': {k: sources[k] for k in cs if k in sources}, 'people': {k: people[k] for k in c.get('people', []) if k in people},
+           'iran': {c['iran']: irans[c['iran']]} if c.get('iran') in irans else {}, 'ext': {k: ext[k] for k in near if k in ext},
+           'back': BACK.get(slug, []), 'same': SAME.get(slug, [])}
+    json.dump(one, open(f'{EDIR}/{slug}.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+_rootlinks = {l['to'] for c in concepts.values() if c['kind'] == 'root' for l in c.get('links', [])}
+DATA = {'wiki': W, 'order': order, 'concepts': [light(c) for c in concepts.values()], 'people': {}, 'sources': {}, 'iran': {}, 'ext': {k: ext[k] for k in _rootlinks if k in ext},
+        'back': {}, 'same': {},
         'merged': {a.split(':')[1]: b.split(':')[0] for a, b in (load(f'{R}/data/merged-concepts.json') if os.path.exists(f'{R}/data/merged-concepts.json') else {}).items() if a.startswith(W + ':')},
         'renamed': {a.split(':')[1]: b.split(':')[1] for a, b in (load(f'{R}/data/renamed-concepts.json') if os.path.exists(f'{R}/data/renamed-concepts.json') else {}).items() if a.startswith(W + ':')}}
 root = next((c for c in concepts.values() if c['kind'] == 'root'), None)

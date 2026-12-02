@@ -64,6 +64,10 @@ function cssPath(el) {
 function find(sel) { try { return document.querySelector(sel); } catch (e) { return null; } }
 const snippet = el => (el.innerText || el.alt || el.title || el.tagName).replace(/\s+/g, " ").trim().slice(0, 90);
 
+/* ---------- فقط برای سازندهٔ سایت: با ?qa=1 روشن و با ?qa=0 خاموش می‌شود و در همین مرورگر می‌ماند ---------- */
+try { const m = location.search.match(/[?&]qa=([01])/); if (m) localStorage.setItem("ds-qa", m[1]); } catch (e) {}
+let QA_ON = false; try { QA_ON = localStorage.getItem("ds-qa") === "1" || (localStorage.getItem(KEY) || "[]").length > 2; } catch (e) {}
+if (!QA_ON) return;
 /* ---------- UI in a shadow root so site styles don't leak ---------- */
 const host = document.createElement("div");
 host.id = "ds-qa-host";

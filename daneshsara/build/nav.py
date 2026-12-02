@@ -27,16 +27,20 @@ for p in glob.glob('iran/*.json'):
     C[n['id']] = [n['question']['fa'], cut((n.get('finding') or {}).get('fa') or ''), 'ایران']
 json.dump({'p': P, 'c': C}, open('core/preview.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
-NAV = [
- ['۱ · علم', [['psy/', 'روان‌شناسی'], ['psy/entries.html', 'مدخل‌های روان'], ['soc/', 'جامعه'], ['phil/', 'فلسفه'], ['tabar/', 'تبار و ژنتیک'], ['tarikh/', 'تاریخ و ایران‌شناسی'], ['zaban/', 'زبان و نشانه'], ['miyan/', 'ارتباط رشته‌ها'], ['miyan/roots.html', 'ریشه‌یابی آسیب'], ['miyan/aces-columns.html', 'درون هر ستون (ACE)'], ['soc/stories/preference-falsification.html', 'داستان‌ها: تحریف ترجیحات']]],
- ['۲ · ایران', [['iran/', 'ویکی ایران'], ['iran/tools/', 'ابزارهای ایران']]],
- ['۳ · سیمرغ', [['simorgh/plan.html', 'نقشهٔ کلان سیمرغ'], ['simorgh/', 'درگاه سیمرغ']]],
- ['۴ · ساخت ایران', [['sakht/', 'نهادها، گذار، ریسک'], ['sakht/day.html', 'روز بعد'], ['sakht/work.html', 'میز کار متخصص‌ها']]],
- ['اطلس‌ها و ابزارها', [['atlas/world.html', 'جهان دانش'], ['atlas/lands.html', 'سرزمین دانش'], ['atlas/', 'اطلس رشته‌ها'], ['atlas/library-plan.html', 'کتابخانه'], ['atlas/tools/', 'ابزارهای میان‌رشته‌ای'], ['atlas/hidden-bridges.html', 'پل‌های پنهان'], ['soc/tools/games.html', 'آزمایشگاه بازی'], ['soc/tools/cooperation.html', 'تکامل همکاری'], ['soc/tools/compass.html', 'قطب‌نمای سیاسی'], ['soc/tools/rules-lab.html', 'آزمایشگاه قاعده‌ها'], ['phil/tools/thinking-lab.html', 'آزمایشگاه اندیشه'], ['psy/tools/', 'ابزارهای روان']]],
- ['راهنما', [['core/map.html', 'نقشهٔ لایه‌ها'], ['core/insights.html', 'بینش‌ها: دانش‌سرا در عدد'], ['core/library.html', 'کتابخانهٔ یکپارچه'], ['core/archive.html', 'بایگانی پژوهشی ۱۲ حوزه'], ['core/ideas.html', 'ایده‌های ابزار'], ['core/ask.html', 'بپرس از دانش‌سرا'], ['core/log.html', 'دفتر پروژه: چه تغییر کرد'], ['core/need.html', 'چیزهایی که باید بگیریم'], ['atlas/coverage.html', 'نقشهٔ پوشش و نقشهٔ راه'], ['atlas/story.html', 'داستان پروژه'], ['atlas/sitemap.html', 'نقشهٔ کامل سایت'], ['atlas/collection.html', 'مخزن کتاب‌ها'], ['core/sources.html', 'منابع'], ['core/people.html', 'چهره‌ها'], ['core/contribute.html', 'مشارکت']]],
+NAV = [   # به ترتیب شش حلقهٔ سیمرغ (طرح دستی مریم، ۲۸ نوامبر)؛ «شروع» و «راهنما» بیرون از حلقه‌ها
+ ['شروع', [['index.html', 'صفحهٔ اول'], ['core/users.html', 'این سایت برای کیست و چطور کار می‌کند'], ['core/map.html', 'نقشهٔ حلقه‌ها']]],
+ ['۱ · علم', [['psy/', 'روان‌شناسی'], ['soc/', 'جامعه'], ['phil/', 'فلسفه'], ['tabar/', 'تبار و ژنتیک'], ['tarikh/', 'تاریخ و ایران‌شناسی'], ['zaban/', 'زبان و نشانه'], ['miyan/', 'ارتباط رشته‌ها'], ['soc/entries.html#myth-patterns', 'اسطوره‌ها'], ['atlas/world.html', 'جهان دانش'], ['core/library.html', 'کتابخانه']]],
+ ['۲ · علم و ایران', [['iran/', 'ویکی ایران: عددها با منبع'], ['iran/tools/', 'ابزارهای ایران'], ['miyan/roots.html', 'ریشه‌یابی آسیب'], ['miyan/aces-columns.html', 'درون هر ستون (ACE)'], ['soc/stories/preference-falsification.html', 'داستان‌ها']]],
+ ['۳ · وضعیت کنونی', [['naghshe.html', 'نقشهٔ مسئله'], ['core/seen.html', 'دیده‌ها: ادعاها سنجیده']]],
+ ['۴ · کارها', [['sakht/', 'ساخت ایران'], ['sakht/day.html', 'روز بعد'], ['sakht/work.html', 'میز کار متخصص‌ها'], ['sakht/map.html', 'نقشهٔ ساخت']]],
+ ['۵ · سیمرغ', [['simorgh/', 'ویکی سیمرغ'], ['simorgh/plan.html', 'نقشهٔ کلان'], ['simorgh/birds.html', 'پرندگان'], ['simorgh/why.html', 'چرا سیمرغ']]],
+ ['۶ · کار من', [['core/contribute.html', 'از کجا کمک کنم'], ['core/need.html', 'چیزهایی که باید پیدا کنیم'], ['core/ask.html', 'بپرس']]],
+ ['ابزارها', [['atlas/tools/', 'ابزارهای میان‌رشته‌ای'], ['psy/tools/', 'ابزارهای روان'], ['soc/tools/games.html', 'آزمایشگاه بازی'], ['soc/tools/cooperation.html', 'تکامل همکاری'], ['soc/tools/compass.html', 'قطب‌نمای سیاسی'], ['phil/tools/thinking-lab.html', 'آزمایشگاه اندیشه'], ['atlas/hidden-bridges.html', 'پل‌های پنهان']]],
+ ['راهنما', [['core/log.html', 'چه تازه است'], ['core/insights.html', 'دانش‌سرا در عدد'], ['core/sources.html', 'منابع'], ['core/people.html', 'چهره‌ها'], ['atlas/sitemap.html', 'نقشهٔ کامل سایت']]],
 ]
 # هر چه در این نسخه نیست (لایه‌های گاوصندوق) از نقشه برداشته می‌شود؛ بقیه باید واقعاً باشند.
 def _here(u):
+    u = u.split('#')[0]
     f = u + 'index.html' if u.endswith('/') else u
     # a public redirect stub to the vault (meta refresh to vault.html#…) does not count as present
     return os.path.exists(f) and 'vault.html#' not in open(f, encoding='utf-8').read(2000)
@@ -91,7 +95,7 @@ function build() {
   const dir = cur.replace(/[^/]*$/, "");
   map.innerHTML = `<div class="in"><div class="top"><b>نقشهٔ دانش‌سرا</b><span><a href="${ROOT}index.html" data-nopv>صفحهٔ اول</a> &nbsp; <button type="button" class="x">بستن</button></span></div><div class="g">` +
     NAV.map(([h, items]) => `<div><h3>${esc(h)}</h3><ul>` + items.map(([u, t]) => { const p = u.endsWith("/") ? u + "index.html" : u; const on = p === cur || (u.endsWith("/") && dir === u && !items.some(([v]) => (v.endsWith("/") ? v + "index.html" : v) === cur)); return `<li><a href="${ROOT}${u}"${on ? ' class="on" aria-current="page"' : ""}>${esc(t)}</a></li>`; }).join("") + "</ul></div>").join("") +
-    `</div><p class="w">چهار لایه روی هم: علم ← ایران ← سیمرغ ← ساخت. جای فعلی شما پررنگ است. روی هر پیوند نگه دارید تا خلاصه‌اش را ببینید.</p></div>`;
+    `</div><p class="w">شش حلقه، از درون به بیرون: علم، ایران، وضعیت کنونی، کارها، سیمرغ، کار من. جای فعلی شما پررنگ است. روی هر پیوند نگه دارید تا خلاصه‌اش را ببینید.</p></div>`;
   document.body.appendChild(map);
   map.addEventListener("click", e => { if (e.target === map || e.target.closest(".x")) toggle(false); });
 }
