@@ -31,7 +31,7 @@ NAV = [   # به ترتیب شش حلقهٔ سیمرغ (طرح دستی مریم
  ['شروع', [['index.html', 'صفحهٔ اول'], ['core/users.html', 'این سایت برای کیست و چطور کار می‌کند'], ['core/map.html', 'نقشهٔ حلقه‌ها']]],
  ['۱ · علم', [['psy/', 'روان‌شناسی'], ['soc/', 'جامعه'], ['phil/', 'فلسفه'], ['tabar/', 'تبار و ژنتیک'], ['tarikh/', 'تاریخ و ایران‌شناسی'], ['zaban/', 'زبان و نشانه'], ['miyan/', 'ارتباط رشته‌ها'], ['soc/entries.html#myth-patterns', 'اسطوره‌ها'], ['atlas/world.html', 'جهان دانش'], ['core/library.html', 'کتابخانه']]],
  ['۲ · علم و ایران', [['iran/', 'ویکی ایران: عددها با منبع'], ['iran/tools/', 'ابزارهای ایران'], ['miyan/roots.html', 'ریشه‌یابی آسیب'], ['miyan/aces-columns.html', 'درون هر ستون (ACE)'], ['soc/stories/preference-falsification.html', 'داستان‌ها']]],
- ['۳ · وضعیت کنونی', [['naghshe.html', 'نقشهٔ مسئله'], ['core/seen.html', 'دیده‌ها: ادعاها سنجیده']]],
+ ['۳ · وضعیت کنونی', [['naghshe.html', 'نقشهٔ مسئله'], ['core/seen.html', 'دیده‌ها: از سرنخ تا مسئله']]],
  ['۴ · کارها', [['sakht/', 'ساخت ایران'], ['sakht/day.html', 'روز بعد'], ['sakht/work.html', 'میز کار متخصص‌ها'], ['sakht/map.html', 'نقشهٔ ساخت']]],
  ['۵ · سیمرغ', [['simorgh/', 'ویکی سیمرغ'], ['simorgh/plan.html', 'نقشهٔ کلان'], ['simorgh/birds.html', 'پرندگان'], ['simorgh/why.html', 'چرا سیمرغ']]],
  ['۶ · کار من', [['core/contribute.html', 'از کجا کمک کنم'], ['core/need.html', 'چیزهایی که باید پیدا کنیم'], ['core/ask.html', 'بپرس']]],
