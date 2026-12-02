@@ -11,6 +11,7 @@ REG = json.load(open(f'{R}/core/registry.json', encoding='utf-8'))['entries']
 P = json.load(open(f'{R}/core/people.json', encoding='utf-8'))
 S = json.load(open(f'{R}/core/sources.json', encoding='utf-8'))
 ROOTS = {'psy': 'psy:psyche', 'soc': 'soc:soc', 'phil': 'phil:phil', 'tabar': 'tabar:tabar', 'tarikh': 'tarikh:tarikh'}
+C = {k: v for k, v in C.items() if k.split(':')[0] in ROOTS}  # only the science wikis are drawn on the world map
 ORDER = ['soc', 'phil', 'tarikh', 'psy', 'tabar']
 kids = collections.defaultdict(list)
 for i, d in C.items():

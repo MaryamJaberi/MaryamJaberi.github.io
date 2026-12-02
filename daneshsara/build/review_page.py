@@ -23,6 +23,7 @@ def cred(c):
 items = []
 for p in glob.glob(f'{R}/data/*/concepts/*.json'):
     c = load(p)
+    if c['id'] not in reg: continue  # a concept whose wiki is not built in this copy
     if c['status'] == 'draft' and c['kind'] in ('concept', 'subfield'):
         items.append({'id': c['id'], 'wiki': c['id'].split(':')[0], 'title': c['title'], 'url': '../' + reg[c['id']]['url'], 'points': len(c.get('points', [])), 'sources': len(c.get('sources', [])), 'flags': sorted({f for pt in c.get('points', []) for f in pt.get('flags', [])}), 'cred': cred(c)})
 for p in glob.glob(f'{R}/atlas/bridges/*.json'):
