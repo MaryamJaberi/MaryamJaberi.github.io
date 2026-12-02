@@ -24,22 +24,23 @@
     "project_id": "e355ed72-1b36-4280-b4b6-cd030b353b97",
     "tab_file_id": "7af43e3f-d0a8",
     "body_node_id": "54eeae04-789f",
-    "version": "2.2",
-    "last_rev": 209,
+    "version": "2.3",
+    "last_rev": 219,
     "widgets": {
       "recommended_path_revenue": "d9ac61b6-436d"
     },
-    "next_hypothesis_id": "H29",
+    "next_hypothesis_id": "H30",
     "sections": {
       "8.4": "NL registration checklist",
       "8.5": "KVK + government rules",
       "8.6": "IP / copy protection",
-      "6.4": "gates G0-G4",
+      "6.4": "gates G0-G4 (G0 has 10 criteria since v2.3: + legal adviser, + crisis deputy)",
       "7.4": "assumption register with tests",
       "7.5": "sensitivity",
       "8.7": "Rah-e Roshd collaboration (needs legal review)",
       "6.5": "gates on PIs, G0 coverage in PI 1, one customer across PIs, epics x scenarios x hypotheses",
-      "7.6": "SAFe process load on Maryam's hours"
+      "7.6": "SAFe process load on Maryam's hours",
+      "6.6": "scenarios vs strategy 'deliberately not doing' list (not-now labels)"
     }
   },
   "assumptions": {
@@ -748,7 +749,7 @@
       "G2": "PI 7 sprint 4 (IP); work PI 3-7",
       "G3": "PI 8-10 (2028-01-06..2028-06-21); comparison feature done one PI before month 6 of first cycle (PI 5 or 6)",
       "G4": "PI 11 sprint 1; work PI 8-10",
-      "g0_coverage_in_pi1": "3 of 8 criteria are committed PI objectives (psychologist contract, kit v1, Firebase rules); manager course only in backlog; native review only stretch; licence letters H5, R44/R45/R53, 3 facilitator quotes have no feature",
+      "g0_coverage_in_pi1": "3 of 10 criteria are committed PI objectives (psychologist contract, kit v1, Firebase rules); manager course only in backlog; native review only stretch; 5 have no feature: licence letters H5, R44/R45/R53, 3 facilitator quotes, legal adviser, crisis deputy + 'if Maryam is unavailable' sheet",
       "customer_cycle": "26 weeks = 3.25 PIs: PI n stages 1-2 (+start 3), PI n+1 stages 3-4, PI n+2 stage 5, first sprint of PI n+3 stage 6"
     },
     "epics": {
@@ -822,6 +823,37 @@
         ]
       },
       "wsjf_note": "kit 5.8 and manager course 3.6 rank above round comparison 2.0; matches content-first recommendation; decision 5 still open"
+    },
+    "strategy_alignment": {
+      "source": "Maryam confirmed diagnosis + guiding policy on 2026-12-02 (strategy doc rev 11)",
+      "guiding_policy": "small and deep: few organisations via warm introduction, full cycle, specialist partners, anonymity never traded",
+      "crux": "first organisation that completes the full cycle",
+      "scenario_status": {
+        "A": "core",
+        "D": "after first full cycle; direct D to new orgs not before G3",
+        "C": "not now",
+        "I": "not now unless own A/D customer asks",
+        "G": "not now",
+        "B": "not now",
+        "E": "not now",
+        "F": "not now",
+        "H": "not now"
+      },
+      "g0_new_conditions": [
+        "legal adviser found",
+        "crisis deputy named with 'if Maryam is unavailable' sheet"
+      ],
+      "maryam_facts": "no legal adviser, no crisis deputy (stated 2026-12-02)",
+      "legal_adviser_cost_eur": "unknown, unquoted, not in fixed costs",
+      "numbers_changed": false,
+      "only_count_changed": "G0 criteria 8 -> 10, without feature 3 -> 5",
+      "open_decisions": {
+        "13": "who is legal adviser",
+        "14": "who is crisis deputy",
+        "15": "accept the 'not doing' list",
+        "16": "year-1 sales with warm introductions only vs list of 30 / 10 contacts / 3 pilots by G1"
+      },
+      "hypothesis": "H29 (HR managers feel 'no change after surveys' as own pain; test: interviews via warm introductions; no numeric threshold set yet)"
     }
   },
   "pending_business_impacts": [
@@ -842,8 +874,9 @@
   "ip_register_last_reviewed": "2026-11-16",
   "business_last_handled": {
     "date": "2026-12-02",
-    "trigger": "Maryam: rewrite for team operating rhythm (scaled-down Essential SAFe), v2.2",
-    "doc_rev": 209
+    "trigger": "Maryam confirmed strategy diagnosis and guiding policy 'small and deep'; no legal adviser, no crisis deputy (both now G0 conditions), v2.3",
+    "doc_rev": 219,
+    "note": "No price, revenue, cost, hour or date changed; chart untouched. pending_business_impacts from tech-docs (2026-12-02, SAFe mapping) NOT handled in this run and left in place."
   },
   "strategy_doc": {
     "title": "استراتژی و رهبری Teamweather: هشت خروجی",
