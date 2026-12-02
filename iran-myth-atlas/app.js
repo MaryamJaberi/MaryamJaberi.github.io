@@ -6,6 +6,7 @@ let activeStoryId = 'MYTH-0001'; // Start cleanly on Dragon-Slayer instead of du
 let activeEraIndex = 5; // Achaemenid
 let selectedVariantId = 'VAR-0102'; // Fereydun & Zahhak (Iran)
 let selectedIranSiteId = 'SITE-DAMAVAND';
+let activeJourneyStep = 0; // Step index in window.STORY_JOURNEYS[activeStoryId]
 let playTimer = null;
 
 const MECH_META = {
@@ -230,7 +231,15 @@ function renderMap() {
     const fill = v.is_iran ? 'var(--iran)' : (isSel ? 'var(--primary)' : 'var(--origin)');
 
     const g = nodeG.append('g').attr('class', 'map-node')
-      .on('click', () => { selectedVariantId = v.variant_id; renderMap(); })
+      .on('click', () => {
+        selectedVariantId = v.variant_id;
+        const j = window.STORY_JOURNEYS?.[activeStoryId];
+        if (j) {
+          const stIdx = j.stops.findIndex(s => s.variantId === v.variant_id);
+          if (stIdx >= 0) activeJourneyStep = stIdx;
+        }
+        renderMap();
+      })
       .on('mouseenter', evt => showTip(evt, `<strong>${v.translated_title}</strong><br><span style="color:var(--iran);">${v.culture_name}</span> · ${v.estimated_composition_date || ''}`))
       .on('mouseleave', hideTip);
 
@@ -246,6 +255,43 @@ function renderMap() {
         .text(v.is_iran ? v.translated_title.split(' ')[0] : v.culture_name);
     }
   });
+
+  // 8. Illustrated Step-by-Step Story Journey Route (1 -> 2 -> 3 -> ...)
+  const journey = window.STORY_JOURNEYS?.[activeStoryId];
+  if (journey && journey.stops?.length) {
+    if (activeJourneyStep >= journey.stops.length) activeJourneyStep = 0;
+    const jG = svg.append('g');
+    for (let i = 0; i < journey.stops.length - 1; i++) {
+      const s1 = journey.stops[i], s2 = journey.stops[i + 1];
+      const p1 = worldProj([s1.lon, s1.lat]), p2 = worldProj([s2.lon, s2.lat]);
+      if (!p1 || !p2) continue;
+      const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - 24;
+      const isCurrentSeg = i === activeJourneyStep - 1 || i === activeJourneyStep;
+      jG.append('path')
+        .attr('d', `M ${p1[0]} ${p1[1]} Q ${mx} ${my} ${p2[0]} ${p2[1]}`)
+        .attr('class', isCurrentSeg ? 'arc-flow' : '')
+        .attr('fill', 'none').attr('stroke', 'var(--iran)')
+        .attr('stroke-width', isCurrentSeg ? 3.2 : 1.8)
+        .attr('stroke-dasharray', '7,4')
+        .attr('opacity', isCurrentSeg ? 0.95 : 0.45)
+        .attr('marker-end', 'url(#arr-diff)');
+    }
+    journey.stops.forEach((st, idx) => {
+      const p = worldProj([st.lon, st.lat]);
+      if (!p) return;
+      const isCur = idx === activeJourneyStep;
+      const badge = jG.append('g').attr('class', 'map-node')
+        .on('click', () => setJourneyStep(idx))
+        .on('mouseenter', evt => showTip(evt, `<strong style="color:var(--iran);">ایستگاه ${st.step.toLocaleString('fa-IR')}: ${st.label}</strong><br>${st.people} (${st.period})`))
+        .on('mouseleave', hideTip);
+      badge.append('circle').attr('cx', p[0]).attr('cy', p[1] + 15).attr('r', isCur ? 10.5 : 8.5)
+        .attr('fill', isCur ? 'var(--iran)' : 'var(--surface)')
+        .attr('stroke', 'var(--iran)').attr('stroke-width', 1.8);
+      badge.append('text').attr('x', p[0]).attr('y', p[1] + 19).attr('text-anchor', 'middle')
+        .attr('fill', isCur ? '#1c1917' : 'var(--iran)').attr('font-size', 10.5).attr('font-weight', 800)
+        .text(st.step.toLocaleString('fa-IR'));
+    });
+  }
 
   renderVariantInspector();
 }
@@ -296,15 +342,54 @@ function renderIranZoom(svg) {
   `;
 }
 
+function setJourneyStep(idx) {
+  const j = window.STORY_JOURNEYS?.[activeStoryId];
+  if (!j) return;
+  activeJourneyStep = (idx + j.stops.length) % j.stops.length;
+  const st = j.stops[activeJourneyStep];
+  if (st.variantId) selectedVariantId = st.variantId;
+  renderMap();
+}
+
 function renderVariantInspector() {
   const v = DATA.myth.variants.find(item => item.variant_id === selectedVariantId);
   const panel = document.getElementById('inspector');
-  if (!v) { panel.innerHTML = `<div class="muted text-xs">روی یکی از نقاط نقشه کلیک کنید.</div>`; return; }
+  const journey = window.STORY_JOURNEYS?.[activeStoryId];
+
+  let journeyHtml = '';
+  if (journey && journey.stops?.length) {
+    const st = journey.stops[activeJourneyStep] || journey.stops[0];
+    journeyHtml = `
+      <div class="subcard" style="border-color:var(--iran); padding:0; overflow:hidden;">
+        <img src="${journey.image}" alt="${journey.title}" style="width:100%; aspect-ratio:16/9; object-fit:cover; display:block;" onerror="this.style.display='none'" />
+        <div style="padding:11px; display:flex; flex-direction:column; gap:7px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="badge badge-iran">مسیر داستان · ایستگاه ${st.step.toLocaleString('fa-IR')} از ${journey.stops.length.toLocaleString('fa-IR')}</span>
+            <div style="display:flex; gap:4px;">
+              <button onclick="setJourneyStep(${activeJourneyStep - 1})" style="padding:2px 8px; font-size:11.5px;">قبلی</button>
+              <button onclick="setJourneyStep(${activeJourneyStep + 1})" style="padding:2px 8px; font-size:11.5px;">بعدی</button>
+            </div>
+          </div>
+          <div style="font-weight:800; font-size:13.5px;">${st.label} <span class="text-xs muted">(${st.period})</span></div>
+          <div class="text-xs" style="background:var(--surface); padding:8px; border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--primary);">خصوصیات قوم و قبیله (${st.people}):</strong>
+            <div style="margin-top:2px;">${st.peopleTraits}</div>
+          </div>
+          <div class="text-xs" style="background:var(--surface); padding:8px; border-radius:8px; border:1px solid var(--border);">
+            <strong style="color:var(--iran);">تغییر شخصیت‌ها و داستان در این ایستگاه:</strong>
+            <div style="margin-top:2px;">${st.transformation}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (!v) { panel.innerHTML = journeyHtml || `<div class="muted text-xs">روی یکی از نقاط نقشه کلیک کنید.</div>`; return; }
 
   const conns = DATA.myth.connections.filter(c => c.source_variant_id === v.variant_id || c.target_variant_id === v.variant_id);
   const vMap = new Map(DATA.myth.variants.map(item => [item.variant_id, item]));
 
-  panel.innerHTML = `
+  panel.innerHTML = journeyHtml + `
     <div style="border-bottom:1px solid var(--border); padding-bottom:10px;">
       <div style="display:flex; justify-content:space-between; gap:6px;">
         ${v.is_iran ? `<span class="badge badge-iran">ایران‌زمین</span>` : `<span class="badge">${v.culture_name}</span>`}
@@ -455,7 +540,7 @@ document.getElementById('mode-iran').addEventListener('click', () => {
   document.getElementById('mode-world').classList.remove('active');
   renderMap();
 });
-document.getElementById('story-select').addEventListener('change', e => { activeStoryId = e.target.value; selectedVariantId = null; renderMap(); });
+document.getElementById('story-select').addEventListener('change', e => { activeStoryId = e.target.value; activeJourneyStep = 0; selectedVariantId = null; renderMap(); });
 ['layer-borders', 'layer-roads', 'layer-dna'].forEach(id => document.getElementById(id).addEventListener('change', renderMap));
 document.getElementById('iran-slider').addEventListener('input', e => setEra(Number(e.target.value)));
 document.getElementById('era-prev').addEventListener('click', () => setEra(activeEraIndex - 1));
