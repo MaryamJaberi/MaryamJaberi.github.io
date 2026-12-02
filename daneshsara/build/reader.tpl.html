@@ -170,7 +170,8 @@ function nextBlock(c, f){
   return `<nav class="nextb" aria-label="${esc(N[0])}"><h2 class="sec">${esc(N[0])}</h2><div class="rels">${up}${tool}${rel}<a href="./" data-back>${esc(N[6])}</a></div><p class="nx"><button type="button" class="back" data-share data-done="${esc(N[5])}">${esc(N[4])}</button> <a href="../core/contribute.html">${esc(N[7])}</a></p></nav>`;
 }
 function render(){
-  const h = location.hash.slice(1); const c = h && BY[D.wiki + ":" + h];
+  let h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith(D.wiki + ":")) h = h.slice(D.wiki.length + 1);   /* پیوندهای «wiki:slug» هم کار کنند */
+  const c = h && BY[D.wiki + ":" + h];
   if (h && !c && D.renamed && D.renamed[h]) { location.replace("#" + D.renamed[h]); return; }
   if (h && !c && D.merged && D.merged[h]) { location.replace("../" + D.merged[h] + "/entries.html#" + h); return; }
   if (c && c.kind !== "root" && !FULL[c.id]) { load(c); window.scrollTo({top: 0}); return; }
