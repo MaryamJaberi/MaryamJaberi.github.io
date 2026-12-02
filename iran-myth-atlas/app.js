@@ -52,15 +52,16 @@ const DNA_MIGRATIONS = [
 ];
 
 const IRAN_LANDMARKS = [
-  { id: 'SITE-DAMAVAND', name: 'دماوند و البرز', lat: 35.95, lon: 52.11, kind: 'اسطوره‌ای / طبیعی', arch: 'بلندترین آتشفشان آسیا؛ کانون دیرینه فرهنگ‌های البرز.', myth: 'بند ضحاک توسط فریدون؛ پرتاب تیر آرش کمانگیر؛ آشیانه سیمرغ.', linked: ['VAR-0102', 'VAR-IRN-04', 'VAR-IRN-06'] },
-  { id: 'SITE-SUSA', name: 'شوش و چغازنبیل', lat: 32.19, lon: 48.24, kind: 'عیلامی / باستان‌شناسی', arch: 'پایتخت سه‌هزارساله عیلام (از ۳۲۰۰ پ.م.) و آغازگاه راه شاهی.', myth: 'کانون پیوند فرهنگی ایران با سومر و بابل.', linked: ['VAR-0201', 'VAR-0501'] },
-  { id: 'SITE-BISOTUN', name: 'بیستون و گنج‌دره', lat: 34.39, lon: 47.44, kind: 'پارینه‌سنگی / هخامنشی', arch: 'غارهای پارینه‌سنگی زاگرس، گنج‌دره (۸۰۰۰ پ.م.) و کتیبه داریوش.', myth: 'کلید رمزگشایی خط میخی خاورنزدیک و آیین‌های کهن زاگرس.', linked: ['VAR-IRN-08'] },
-  { id: 'SITE-PERSEPOLIS', name: 'تخت جمشید و پارس', lat: 29.93, lon: 52.89, kind: 'هخامنشی / اسطوره‌ای', arch: 'پایتخت آیینی هخامنشیان (۵۱۸ پ.م.) و کانون جشن نوروز.', myth: 'پیوند با جمشید (وَرجمکرد) و کاوه آهنگر در حافظه ایرانی.', linked: ['VAR-IRN-01', 'VAR-IRN-05'] },
-  { id: 'SITE-SISTN', name: 'سیستان و شهر سوخته', lat: 30.85, lon: 61.33, kind: 'تمدنی / حماسی', arch: 'شهر سوخته (۳۲۰۰ پ.م.) با کهن‌ترین انیمیشن سفالی جهان.', myth: 'خاستگاه رستم، زال، گرشاسپ و دریاچه مقدس کیانسه.', linked: ['VAR-IRN-06', 'VAR-0602'] },
-  { id: 'SITE-JIROFT', name: 'جیرفت (هلیل‌رود)', lat: 28.67, lon: 57.74, kind: 'عصر مفرغ', arch: 'تمدن هزاره سوم پ.م. با نقوش نبرد انسان با مار روی سنگ صابون.', myth: 'کهن‌ترین شواهد تصویری نبرد با مار و درخت زندگی در ایران.', linked: ['VAR-0102', 'VAR-0502'] },
-  { id: 'SITE-TAKHT', name: 'تخت سلیمان (آذربایجان)', lat: 36.60, lon: 47.23, kind: 'آیینی / حماسی', arch: 'آتشکده آذرگشنسب ساسانی گرداگرد دریاچه آتشفشانی.', myth: 'کانون آیین‌های آب و آتش، تیشتر و حماسه عاشیقی کوراوغلو.', linked: ['VAR-IRN-02', 'VAR-IRN-07'] },
-  { id: 'SITE-HAWRAMAN', name: 'اورامانات (پیر شالیار)', lat: 35.25, lon: 46.26, kind: 'سنت زنده شفاهی', arch: 'معماری پلکانی هزارساله در قلب زاگرس.', myth: 'تداوم زنده آیین‌های باران‌خواهی و پیر شالیار.', linked: ['VAR-IRN-08'] },
-  { id: 'SITE-TUS', name: 'توس و خراسان', lat: 36.48, lon: 59.52, kind: 'حماسی / فرهنگی', arch: 'کانون زبان فارسی دری در عصر سامانی روی جاده ابریشم.', myth: 'زادگاه شاهنامه فردوسی و جاودانه‌سازی اسطوره‌های ایران.', linked: ['VAR-IRN-03', 'VAR-0602', 'VAR-0804'] }
+  { id: 'SITE-DAMAVAND', name: 'دماوند و البرز', lat: 35.95, lon: 52.11, kind: 'اسطوره‌ای / طبیعی', eras: ['iran_tethys','medes','tahirid_saffarid_samanid','qajar_pahlavi_modern'], arch: 'بلندترین آتشفشان آسیا؛ کانون دیرینه فرهنگ‌های البرز.', myth: 'بند ضحاک توسط فریدون؛ پرتاب تیر آرش کمانگیر؛ آشیانه سیمرغ.', linked: ['VAR-0102', 'VAR-IRN-04', 'VAR-IRN-06'] },
+  { id: 'SITE-SUSA', name: 'شوش و چغازنبیل', lat: 32.19, lon: 48.24, kind: 'عیلامی / باستان‌شناسی', eras: ['iran_neolithic','elam_pilot','achaemenid_pilot','parthian_pilot'], arch: 'پایتخت سه‌هزارساله عیلام (از ۳۲۰۰ پ.م.) و آغازگاه راه شاهی.', myth: 'کانون پیوند فرهنگی ایران با سومر و بابل.', linked: ['VAR-0201', 'VAR-0501', 'VAR-1303'] },
+  { id: 'SITE-BISOTUN', name: 'بیستون و گنج‌دره', lat: 34.39, lon: 47.44, kind: 'پارینه‌سنگی / هخامنشی', eras: ['iran_paleolithic','iran_neolithic','medes','achaemenid_pilot','parthian_pilot'], arch: 'غارهای پارینه‌سنگی زاگرس، گنج‌دره (۸۰۰۰ پ.م.) و کتیبه داریوش.', myth: 'کلید رمزگشایی خط میخی خاورنزدیک و آیین‌های کهن زاگرس.', linked: ['VAR-IRN-08'] },
+  { id: 'SITE-PERSEPOLIS', name: 'تخت جمشید و پارس', lat: 29.93, lon: 52.89, kind: 'هخامنشی / ساسانی', eras: ['achaemenid_pilot','sasanian_pilot'], arch: 'پایتخت آیینی هخامنشیان (۵۱۸ پ.م.) و کانون جشن نوروز.', myth: 'پیوند با جمشید (وَرجمکرد)، سیاوش و کاوه آهنگر در حافظه ایرانی.', linked: ['VAR-IRN-01', 'VAR-1201', 'VAR-IRN-05'] },
+  { id: 'SITE-ISFAHAN', name: 'اصفهان (نقش جهان)', lat: 32.65, lon: 51.67, kind: 'سلجوقی / صفوی', eras: ['seljuk','safavid_pilot','qajar_pahlavi_modern'], arch: 'پایتخت باشکوه سلجوقیان و شاهنشاهی صفوی (میدان نقش جهان، عالی‌قاپو، مسجد شاه).', myth: 'مرکز پیوند هنر، معماری و نگارگری شاهنامه در دوره صفوی.', linked: ['VAR-0102', 'VAR-1201'] },
+  { id: 'SITE-SISTN', name: 'سیستان و شهر سوخته', lat: 30.85, lon: 61.33, kind: 'تمدنی / حماسی', eras: ['iran_neolithic','elam_pilot','parthian_pilot','tahirid_saffarid_samanid'], arch: 'شهر سوخته (۳۲۰۰ پ.م.) با کهن‌ترین انیمیشن سفالی جهان.', myth: 'خاستگاه رستم و سهراب، زال، گرشاسپ و دریاچه مقدس کیانسه.', linked: ['VAR-1401', 'VAR-IRN-06', 'VAR-0602'] },
+  { id: 'SITE-JIROFT', name: 'جیرفت (هلیل‌رود)', lat: 28.67, lon: 57.74, kind: 'عصر مفرغ', eras: ['iran_neolithic','elam_pilot'], arch: 'تمدن هزاره سوم پ.م. با نقوش نبرد انسان با مار روی سنگ صابون.', myth: 'کهن‌ترین شواهد تصویری نبرد با مار و درخت زندگی در ایران.', linked: ['VAR-0102', 'VAR-0502'] },
+  { id: 'SITE-TAKHT', name: 'تخت سلیمان (آذربایجان)', lat: 36.60, lon: 47.23, kind: 'آیینی / ساسانی / صفوی', eras: ['medes','sasanian_pilot','safavid_pilot'], arch: 'آتشکده آذرگشنسب ساسانی گرداگرد دریاچه آتشفشانی و کانون آذربایجان.', myth: 'کانون آیین‌های آب و آتش، تیشتر و حماسه عاشیقی کوراوغلو.', linked: ['VAR-IRN-02', 'VAR-IRN-07', 'VAR-1501'] },
+  { id: 'SITE-HAWRAMAN', name: 'اورامانات (پیر شالیار)', lat: 35.25, lon: 46.26, kind: 'سنت زنده شفاهی', eras: ['iran_paleolithic','qajar_pahlavi_modern'], arch: 'معماری پلکانی هزارساله در قلب زاگرس.', myth: 'تداوم زنده آیین‌های باران‌خواهی و پیر شالیار.', linked: ['VAR-IRN-08'] },
+  { id: 'SITE-TUS', name: 'توس و خراسان', lat: 36.48, lon: 59.52, kind: 'اشکانی / سامانی / شاهنامه', eras: ['parthian_pilot','tahirid_saffarid_samanid','seljuk'], arch: 'کانون زبان فارسی دری در عصر سامانی روی جاده ابریشم.', myth: 'زادگاه شاهنامه فردوسی و جاودانه‌سازی اسطوره‌های ایران (سیاوش، رستم، اسفندیار).', linked: ['VAR-IRN-03', 'VAR-1201', 'VAR-1401'] }
 ];
 
 const tipEl = document.getElementById('floating-tip');
@@ -297,26 +298,52 @@ function renderMap() {
 }
 
 function renderIranZoom(svg) {
-  document.getElementById('story-one-liner').textContent = 'روی هر نقطه از ایران‌زمین کلیک کنید تا لایه باستان‌شناسی و اسطوره‌ای آن را ببینید';
+  const era = DATA.iran.timeline[activeEraIndex];
+  const terrCoords = IRAN_TERRITORIES[era.id] || IRAN_TERRITORIES.qajar_pahlavi_modern;
+  const activeSites = IRAN_LANDMARKS.filter(s => (s.eras || []).includes(era.id));
+
+  document.getElementById('story-one-liner').textContent =
+    `دوره فعال روی نقشه: ${era.nameFa} (${era.periodDisplay}) — کانون‌های برجسته: ${activeSites.map(s => s.name).join('، ') || 'فلات ایران'}`;
+
   if (window.LAND?.features) {
     svg.append('g').selectAll('path').data(window.LAND.features).join('path')
       .attr('d', iranPath).attr('fill', 'var(--surface)').attr('stroke', 'var(--border)').attr('stroke-width', 1.1);
   }
-  svg.append('path').datum(safePolygon(IRAN_TERRITORIES.qajar_pahlavi_modern)).attr('d', iranPath)
-    .attr('fill', 'var(--iran)').attr('fill-opacity', 0.14).attr('stroke', 'var(--iran)').attr('stroke-width', 1.8).attr('stroke-dasharray', '5,3');
+
+  // Dynamic Historical Territory Polygon for the selected Era!
+  svg.append('path').datum(safePolygon(terrCoords)).attr('d', iranPath)
+    .attr('fill', 'var(--iran)').attr('fill-opacity', 0.22)
+    .attr('stroke', 'var(--iran)').attr('stroke-width', 2.2).attr('stroke-dasharray', '6,3');
+
+  // Era Banner right on the map so every slider move gives immediate visual feedback!
+  svg.append('rect').attr('x', 18).attr('y', 16).attr('width', 320).attr('height', 42).attr('rx', 9)
+    .attr('fill', 'var(--surface)').attr('fill-opacity', 0.9).attr('stroke', 'var(--iran)').attr('stroke-width', 1.2);
+  svg.append('text').attr('x', 178).attr('y', 35).attr('text-anchor', 'middle')
+    .attr('fill', 'var(--iran)').attr('font-size', 13).attr('font-weight', 800)
+    .text(`${era.nameFa}`);
+  svg.append('text').attr('x', 178).attr('y', 51).attr('text-anchor', 'middle')
+    .attr('fill', 'var(--muted)').attr('font-size', 10.5)
+    .text(`${era.periodDisplay}`);
 
   const g = svg.append('g');
   IRAN_LANDMARKS.forEach(site => {
     const [x, y] = iranProj([site.lon, site.lat]);
     const isSel = site.id === selectedIranSiteId;
+    const isEraActive = (site.eras || []).includes(era.id);
     const node = g.append('g').attr('class', 'map-node')
+      .attr('opacity', (isSel || isEraActive) ? 1 : 0.32)
       .on('click', () => { selectedIranSiteId = site.id; renderMap(); })
-      .on('mouseenter', evt => showTip(evt, `<strong style="color:var(--iran);">${site.name}</strong><br>${site.kind}`))
+      .on('mouseenter', evt => showTip(evt, `<strong style="color:var(--iran);">${site.name}</strong><br>${site.kind}${isEraActive ? '<br><span style="color:var(--origin);">● فعال در دوره ' + era.nameFa + '</span>' : ''}`))
       .on('mouseleave', hideTip);
-    if (isSel) node.append('circle').attr('cx', x).attr('cy', y).attr('class', 'pulse-ring').attr('fill', 'none').attr('stroke', 'var(--iran)').attr('stroke-width', 2);
-    node.append('circle').attr('cx', x).attr('cy', y).attr('r', isSel ? 9 : 6.8).attr('fill', isSel ? 'var(--iran)' : 'var(--primary)').attr('stroke', 'var(--bg)').attr('stroke-width', 2);
+    if (isSel || isEraActive) {
+      node.append('circle').attr('cx', x).attr('cy', y).attr('class', 'pulse-ring')
+        .attr('fill', 'none').attr('stroke', isSel ? 'var(--iran)' : 'var(--primary)').attr('stroke-width', 2);
+    }
+    node.append('circle').attr('cx', x).attr('cy', y).attr('r', isSel ? 9.5 : (isEraActive ? 7.5 : 5.5))
+      .attr('fill', isSel ? 'var(--iran)' : (isEraActive ? 'var(--origin)' : 'var(--primary)'))
+      .attr('stroke', 'var(--bg)').attr('stroke-width', 2);
     node.append('text').attr('x', x).attr('y', y - 12).attr('text-anchor', 'middle')
-      .attr('fill', isSel ? 'var(--iran)' : 'var(--text)').attr('font-size', isSel ? 12 : 10.5).attr('font-weight', isSel ? 800 : 600)
+      .attr('fill', isSel ? 'var(--iran)' : 'var(--text)').attr('font-size', isSel ? 12 : 10.5).attr('font-weight', (isSel || isEraActive) ? 800 : 500)
       .style('paint-order', 'stroke').style('stroke', 'var(--bg)').style('stroke-width', '3px').text(site.name);
   });
 
