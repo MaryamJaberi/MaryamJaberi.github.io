@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اطلس ایران‌زمین — تاریخ زمین، تبارشناسی و اسطوره‌های کهن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Persian Cultural Heritage Design System (Lapis Night + Warm Parchment) */
+    :root {
+      --bg: #070d1b;
+      --surface: #0f192e;
+      --surface-2: #0a1222;
+      --glass: rgba(15, 25, 46, 0.86);
+      --border: #203152;
+      --text: #f3f6fb;
+      --muted: #93a4c3;
+      --iran: #e0a938;           /* زرین تذهیب */
+      --iran-soft: rgba(224, 169, 56, 0.16);
+      --primary: #14b8a6;        /* فیروزه‌ای کهن */
+      --primary-fg: #042f2e;
+      --origin: #2dd4bf;         /* ریشه مشترک */
+      --diffusion: #f59e0b;      /* انتقال فرهنگی */
+      --independent: #a78bfa;    /* پیدایش مستقل */
+      --dna: #f43f5e;            /* لعل و یاقوت (aDNA) */
+      --radius: 14px;
+    }
+    body.light {
+      --bg: #faf8f3;             /* کاغذ دست‌ساز کهن */
+      --surface: #ffffff;
+      --surface-2: #f3efe6;
+      --glass: rgba(255, 255, 255, 0.90);
+      --border: #e2dac9;
+      --text: #1a202c;
+      --muted: #5a6578;
+      --iran: #b8860b;
+      --iran-soft: rgba(184, 134, 11, 0.12);
+      --primary: #0a6b60;
+      --primary-fg: #ffffff;
+      --origin: #059669;
+      --diffusion: #c2410c;
+      --independent: #6d28d9;
+      --dna: #be123c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+      font-size: 13.5px; line-height: 1.65;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+    }
+    .topbar-inner {
+      max-width: 1460px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: radial-gradient(circle at 30% 30%, var(--iran), #8a5a00);
+      display: grid; place-items: center; font-weight: 800; color: #1c1917; font-size: 16px;
+      box-shadow: 0 0 18px rgba(224, 169, 56, 0.35);
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .container { max-width: 1460px; margin: 0 auto; padding: 14px 18px 28px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+
+    button, a.btn-link {
+      font-family: inherit; cursor: pointer; text-decoration: none;
+      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+      transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 5px;
+    }
+    button:hover, a.btn-link:hover { border-color: var(--iran); transform: translateY(-1px); }
+    button.active { background: var(--iran); color: #1c1917; border-color: var(--iran); font-weight: 800; }
+    button.active-teal { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+
+    /* Guided Discovery Strip (The Pudding / Atlas Obscura) */
+    .story-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding: 9px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, var(--iran-soft), var(--surface) 45%);
+    }
+    .story-btn {
+      background: var(--surface-2); border-color: var(--border); font-size: 11.5px; padding: 5px 10px;
+    }
+    .story-btn:hover { background: var(--iran-soft); border-color: var(--iran); }
+
+    /* Main Hero Map Grid */
+    .grid-hero { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(330px, 1fr); gap: 14px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 1080px) { .grid-hero, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .map-stage {
+      position: relative; border-radius: 12px; border: 1px solid var(--border);
+      background: radial-gradient(ellipse at 50% 35%, #112240, var(--surface-2) 72%);
+      overflow: hidden;
+    }
+    body.light .map-stage { background: radial-gradient(ellipse at 50% 35%, #e6f0f5, #f5f2ea 75%); }
+
+    /* Floating Map Controls (Progressive Disclosure) */
+    .map-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 5px; margin: 0; cursor: pointer;
+      font-size: 11.5px; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border); padding: 4px 9px; border-radius: 99px;
+      transition: border-color 0.15s;
+    }
+    .toggle-chip:hover { border-color: var(--iran); }
+    input[type="checkbox"] { width: auto; accent-color: var(--iran); margin: 0; }
+    input[type="range"] { padding: 0; accent-color: var(--iran); width: 100%; }
+
+    /* Animated Streamline Flows (Earth Nullschool / Bird Migration inspiration) */
+    @keyframes flowDash {
+      from { stroke-dashoffset: 36; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .arc-flow { animation: flowDash 2.6s linear infinite; }
+    .road-flow { animation: flowDash 4.2s linear infinite; }
+    .dna-flow { animation: flowDash 2.0s linear infinite; }
+    @keyframes pulseRing {
+      0%   { r: 8; opacity: 0.75; }
+      100% { r: 22; opacity: 0; }
+    }
+    .pulse-ring { animation: pulseRing 2.1s ease-out infinite; }
+
+    /* Histography-Style Granular Timeline Dock */
+    .histography-dock {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .era-pills-row { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; margin-top: 6px; }
+    .era-pill { white-space: nowrap; font-size: 11.5px; padding: 4px 9px; border-radius: 99px; }
+
+    /* Rich Floating Contextual Tooltip */
+    .floating-tip {
+      position: fixed; pointer-events: none; z-index: 100;
+      max-width: 280px; padding: 9px 12px;
+      background: var(--glass); backdrop-filter: blur(10px);
+      border: 1px solid var(--iran); border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      font-size: 12px; line-height: 1.5;
+    }
+
+    .inspector { max-height: 760px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; border: 1px solid var(--border); background: var(--surface-2); }
+    .badge-iran { background: var(--iran); color: #1c1917; border-color: var(--iran); font-weight: 800; }
+    .ltr { direction: ltr; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    h2 { margin: 0 0 5px; font-size: 15.5px; font-weight: 800; }
+    h3 { margin: 0 0 5px; font-size: 14px; font-weight: 700; }
+    input, select, textarea { font-family: inherit; width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12.5px; }
+    label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--surface-2); color: var(--muted); }
+    .center { text-align: center; }
+    .embed-frame { width: 100%; height: 760px; border: 1px solid var(--border); border-radius: 10px; background: #070d1b; }
+    .toast { position: fixed; bottom: 20px; left: 20px; z-index: 120; background: var(--iran); color: #1c1917; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; }
+    .map-node { cursor: pointer; }
+    .hist-dot { cursor: pointer; transition: r 0.12s ease; }
+  </style>
+  <script src="../earth-through-time/tabar/vendor/d3.min.js"></script>
+  <script src="../earth-through-time/land.js"></script>
+  <script src="../earth-through-time/tabar/data/aadr.js"></script>
+</head>
+<body>
+  <!-- STICKY TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-dot">ا</div>
+        <div>
+          <h1>اطلس ایران‌زمین — تاریخ زمین، تبارشناسی و اسطوره‌ها</h1>
+          <div class="brand-sub">
+            <span id="top-stats">۱۲ دوره ایران · ۱۱ پرونده · ۶۲ روایت · ۴۶ پیوند تطبیقی</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="hub">اطلس و نقشه ایران‌محور</button>
+        <button class="tab-btn" data-tab="iranzoom">زوم ایران‌زمین</button>
+        <button class="tab-btn" data-tab="network">گراف شبکه‌ای (D3)</button>
+        <button class="tab-btn" data-tab="iran">دودمان‌ها و ابداعات</button>
+        <button class="tab-btn" data-tab="compare">مقایسه و موتیف‌ها</button>
+        <button class="tab-btn" data-tab="research">جستجو و فرضیه‌ها</button>
+        <button class="tab-btn" data-tab="earth">زمین در گذر زمان</button>
+        <button class="tab-btn" data-tab="tabar">ویکی تبار</button>
+        <button class="tab-btn" data-tab="genealogy">تبار و ژنتیک</button>
+        <button class="tab-btn" data-tab="add">+ ثبت</button>
+        <button id="theme-toggle" title="تغییر تم کاغذ کهن / شب لاجوردی">☀/☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- GUIDED DISCOVERY STRIP (The Pudding / Atlas Obscura) -->
+    <div class="story-strip">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="badge badge-iran">سفرهای هدایت‌شده</span>
+        <button class="story-btn" onclick="launchTour('dragon')">۱. مسیر اژدهاکشی از هند و ایران تا یونان</button>
+        <button class="story-btn" onclick="launchTour('flood')">۲. از کشتی نوح تا وَرجمکرد جمشید</button>
+        <button class="story-btn" onclick="launchTour('hero')">۳. راز رویین‌تنی اسفندیار، آشیل و زیگفرید</button>
+        <button class="story-btn" onclick="launchTour('dna')">۴. همپوشانی DNA استپ‌ها و زاگرس با اسطوره‌ها</button>
+        <button class="story-btn" onclick="launchTour('all')">نمای کلان جهان</button>
+      </div>
+      <div class="text-xs muted" id="tour-caption">یک سفر را انتخاب کنید یا آزادانه روی نقشه و خط زمانی کاوش کنید.</div>
+    </div>
+
+    <!-- TAB 1: HERO IRAN-CENTERED ATLAS + HISTOGRAPHY TIMELINE -->
+    <section id="view-hub" class="grid-hero">
+      <div class="card">
+        <!-- Compact Filter & Layer Bar -->
+        <div class="map-toolbar">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <select id="story-select" style="width:auto; min-width:210px; font-weight:700;"></select>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button class="mech-btn active-teal" data-mech="all">همه</button>
+              <button class="mech-btn" data-mech="common_origin" style="color:var(--origin);">ریشه مشترک</button>
+              <button class="mech-btn" data-mech="diffusion" style="color:var(--diffusion);">انتقال فرهنگی</button>
+              <button class="mech-btn" data-mech="independent" style="color:var(--independent);">پیدایش مستقل</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <label class="toggle-chip"><input type="checkbox" id="layer-borders" checked /> قلمرو ایران</label>
+            <label class="toggle-chip"><input type="checkbox" id="layer-roads" checked /> راه شاهی و ابریشم</label>
+            <label class="toggle-chip"><input type="checkbox" id="layer-dna" /> DNA باستانی (AADR)</label>
+            <label class="toggle-chip"><input type="checkbox" id="sync-era-filter" /> فقط هم‌عصرها</label>
+          </div>
+        </div>
+
+        <!-- Natural Earth Map centered on Iran (53°E) with animated flows -->
+        <div class="map-stage ltr">
+          <svg id="iran-world-map" viewBox="0 0 1000 470" style="width:100%; height:auto; display:block;">
+            <defs>
+              <marker id="arr-diff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--diffusion);"></path>
+              </marker>
+              <marker id="arr-orig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--origin);"></path>
+              </marker>
+              <marker id="arr-dna" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--dna);"></path>
+              </marker>
+            </defs>
+            <g id="map-graticule"></g>
+            <g id="map-land"></g>
+            <g id="map-iran-territory"></g>
+            <g id="map-roads"></g>
+            <g id="map-dna"></g>
+            <g id="map-arcs"></g>
+            <g id="map-nodes"></g>
+          </svg>
+        </div>
+
+        <!-- Histography-Style Granular Dot-Matrix Timeline + Iran Scrubber -->
+        <div class="histography-dock">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="color:var(--iran); font-size:12.5px;">نوار زمان ایران‌زمین و ماتریس نقطه‌ای اسطوره‌ها (Histography)</strong>
+              <span id="era-label-badge" class="badge"></span>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button id="era-prev" style="padding:3px 9px;">قبلی</button>
+              <button id="era-play" style="padding:3px 10px;">▶ پخش سفر زمانی</button>
+              <button id="era-next" style="padding:3px 9px;">بعدی</button>
+            </div>
+          </div>
+
+          <!-- Granular Interactive Event Dots SVG (Brushing & Linking with Map!) -->
+          <div class="ltr" style="width:100%; overflow:hidden;">
+            <svg id="histography-svg" viewBox="0 0 960 66" style="width:100%; height:66px; display:block;"></svg>
+          </div>
+
+          <input id="iran-slider" type="range" min="0" max="11" value="5" step="1" />
+          <div id="era-strip" class="era-pills-row"></div>
+          <div id="era-sync-bar" class="grid-2" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <!-- DETAILS-ON-DEMAND INSPECTOR (Pillar 6) -->
+      <aside class="card inspector" id="inspector"></aside>
+    </section>
+
+    <!-- TAB 2: IRAN-ZAMIN ZOOM MAP -->
+    <section id="view-iranzoom" class="hidden grid-hero">
+      <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <h2>جغرافیای اسطوره‌ای و باستان‌شناسی درون ایران‌زمین</h2>
+          <div class="text-xs muted">هم‌نشینی ۱۰ کانون کلیدی باستان‌شناسی و حماسی ایران (از گنج‌دره، شهر سوخته و جیرفت تا دماوند، تخت جمشید و توس)</div>
+        </div>
+        <div class="map-stage ltr">
+          <svg id="iran-zoom-svg" viewBox="0 0 820 550" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+      </div>
+      <aside class="card inspector" id="iran-site-inspector"></aside>
+    </section>
+
+    <!-- TAB 3: D3 FORCE-DIRECTED NETWORK GRAPH (Musicmap / Visual Complexity) -->
+    <section id="view-network" class="hidden card" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h2>گراف شبکه‌ای تعاملی اسطوره‌ها (با کانون ثابت ایران‌زمین)</h2>
+          <div class="text-xs muted">گره‌ها را بکشید؛ اندازه هر دایره متناسب با تعداد روایت‌های آن تمدن است (کلیک روی گره برای فیلتر)</div>
+        </div>
+        <button id="btn-reset-graph">بازچینی گراف</button>
+      </div>
+      <div class="map-stage ltr">
+        <svg id="d3-network-svg" viewBox="0 0 1100 560" style="width:100%; height:auto; display:block;"></svg>
+      </div>
+    </section>
+
+    <!-- TAB 4: IRAN DYNASTIES & THEMATIC PANELS -->
+    <section id="view-iran" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <h2>ابداعات، مهندسی، علم و فرهنگ ایران‌زمین</h2>
+        <div id="iran-panels" class="grid-3" style="margin-top:10px;"></div>
+      </div>
+      <div class="card">
+        <h2>جدول پیوسته دودمان‌ها و دوره‌های ایران‌زمین و هم‌زمانی با جهان</h2>
+        <div style="overflow-x:auto; margin-top:8px;">
+          <table>
+            <thead><tr><th>دوره / دودمان</th><th>بازه زمانی</th><th>پایتخت‌ها / کانون‌ها</th><th>دستاورد کلیدی ایران</th><th>هم‌زمان در جهان</th></tr></thead>
+            <tbody id="iran-dynasties-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COMPARE & MOTIF MATRIX -->
+    <section id="view-compare" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <h2>ماتریس تکرار موتیف‌ها (ردیف‌های طلایی: روایت‌های ایران‌زمین)</h2>
+        <div style="overflow-x:auto; margin-top:8px;"><table id="motif-matrix"></table></div>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h2>مقایسه روبه‌روی دو روایت</h2>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select id="cmp-a" style="width:auto;"></select>
+            <span class="muted text-xs">در برابر</span>
+            <select id="cmp-b" style="width:auto;"></select>
+          </div>
+        </div>
+        <div id="cmp-body" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SEARCH & HYPOTHESES -->
+    <section id="view-research" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <h2>جستجوی چندبعدی در کل بانک اطلاعاتی اسطوره‌ها</h2>
+        <div class="grid-3" style="margin:10px 0;">
+          <div><label>جستجوی متنی</label><input id="search-q" type="text" placeholder="فریدون، ورجمکرد، سیاوش، آرش، تیشتر، سیل..." /></div>
+          <div><label>فیلتر فرهنگ و تمدن</label><select id="search-culture"></select></div>
+          <div><label>فیلتر موتیف</label><select id="search-motif"></select></div>
+        </div>
+        <div id="search-count" class="text-xs muted" style="margin-bottom:8px;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>عنوان روایت</th><th>پرونده</th><th>تمدن</th><th>دوره</th><th>منبع اولیه</th><th>اطمینان</th></tr></thead>
+            <tbody id="search-results"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>فرضیه‌های ریشه‌شناسی و شواهد موافق/مخالف</h2>
+        <div id="hypotheses-grid" class="grid-2" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: EARTH THROUGH TIME -->
+    <section id="view-earth" class="hidden card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div><h2>زمین در گذر زمان (نسخه کامل)</h2><div class="text-xs muted">از پیدایش کیهان تا ۱۰۰۰ سال آینده</div></div>
+        <a class="btn-link" href="../earth-through-time/index.html" target="_blank">باز کردن تمام‌صفحه ↗</a>
+      </div>
+      <iframe class="embed-frame" src="../earth-through-time/index.html" title="زمین در گذر زمان"></iframe>
+    </section>
+
+    <!-- TAB 8: TABAR WIKI -->
+    <section id="view-tabar" class="hidden card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div><h2>ویکی تبار — انسان‌های نخستین، زاگرس و DNA باستانی</h2><div class="text-xs muted">۶۲ مقاله، محوطه‌های پارینه‌سنگی و رادیوکربن</div></div>
+        <a class="btn-link" href="../earth-through-time/tabar/index.html" target="_blank">باز کردن تمام‌صفحه ↗</a>
+      </div>
+      <iframe class="embed-frame" src="../earth-through-time/tabar/index.html" title="ویکی تبار"></iframe>
+    </section>
+
+    <!-- TAB 9: DANESHSARA TABAR & GENETICS -->
+    <section id="view-genealogy" class="hidden card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div><h2>ویکی تبار و ژنتیک (دانش‌سرا)</h2><div class="text-xs muted">تاریخ ژنومی جمعیت‌ها، آزمایشگاه تبار، خط زمانی استپ و واژه‌نامه تصویری</div></div>
+        <a id="genealogy-open-full" class="btn-link" href="../daneshsara/tabar/index.html" target="_blank">باز کردن تمام‌صفحه ↗</a>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+        <button class="gen-sub-btn active-teal" data-src="../daneshsara/tabar/index.html">صفحه اصلی</button>
+        <button class="gen-sub-btn" data-src="../daneshsara/tabar/tools/lab.html">آزمایشگاه تبار</button>
+        <button class="gen-sub-btn" data-src="../daneshsara/tabar/tools/timeline.html">خط زمانی ژنومی</button>
+        <button class="gen-sub-btn" data-src="../daneshsara/tabar/tools/explore.html">کاوشگر اعتبار</button>
+        <button class="gen-sub-btn" data-src="../daneshsara/tabar/tools/field-journal.html">دفتر میدانی فرگشت</button>
+        <button class="gen-sub-btn" data-src="../daneshsara/tabar/tools/glossary.html">واژه‌نامه تصویری</button>
+      </div>
+      <iframe id="iframe-genealogy" class="embed-frame" src="../daneshsara/tabar/index.html" title="ویکی تبار و ژنتیک دانش‌سرا"></iframe>
+    </section>
+
+    <!-- TAB 10: ADD VARIANT / CONNECTION -->
+    <section id="view-add" class="hidden grid-2">
+      <form id="form-variant" class="card" style="display:flex; flex-direction:column; gap:10px;">
+        <h2>ثبت روایت جدید (ذخیره در پایگاه داده محلی SQLite)</h2>
+        <div class="grid-2">
+          <div><label>پرونده موضوعی *</label><select name="story_id" id="f-story" required></select></div>
+          <div><label>عنوان فارسی روایت *</label><input name="translated_title" required /></div>
+          <div><label>فرهنگ و تمدن</label><select name="culture_id" id="f-culture"></select></div>
+          <div><label>موقعیت جغرافیایی</label><select name="location_id" id="f-location"></select></div>
+          <div><label>زبان اصلی</label><select name="language_id" id="f-language"></select></div>
+          <div><label>سال تقریبی (منفی = پ.م.)</label><input name="estimated_composition_year" type="number" placeholder="-800" /></div>
+          <div><label>برچسب دوره تاریخی</label><input name="estimated_composition_date" placeholder="حدود ۸۰۰ پ.م." /></div>
+          <div><label>درجه اطمینان</label>
+            <select name="confidence_level"><option value="A">A — مستند</option><option value="B" selected>B — قوی</option><option value="C">C — محتمل</option><option value="D">D — فرضی</option></select>
+          </div>
+        </div>
+        <div><label>منبع اولیه</label><input name="custom_source" /></div>
+        <div><label>سطح ۱: داده مستند *</label><textarea name="documented_level_1" rows="3" required></textarea></div>
+        <div><label>سطح ۲: تفسیر علمی</label><textarea name="interpretation_level_2" rows="2"></textarea></div>
+        <div><label>سطح ۳: فرضیه ریشه‌شناسی</label><textarea name="hypothesis_level_3" rows="2"></textarea></div>
+        <button type="submit" class="active" style="padding:10px;">ذخیره در پایگاه داده</button>
+      </form>
+
+      <form id="form-connection" class="card" style="display:flex; flex-direction:column; gap:10px; align-self:start;">
+        <h2>ثبت ارتباط تطبیقی جدید</h2>
+        <div><label>پرونده موضوعی *</label><select name="story_id" id="fc-story" required></select></div>
+        <div><label>روایت مبدأ *</label><select name="source_variant_id" id="fc-src" required></select></div>
+        <div><label>روایت مقصد *</label><select name="target_variant_id" id="fc-tgt" required></select></div>
+        <div class="grid-2">
+          <div><label>نوع ارتباط *</label>
+            <select name="relationship_type" required>
+              <option value="common_origin">ریشه مشترک (ارثی)</option>
+              <option value="diffusion">انتقال فرهنگی (تماس)</option>
+              <option value="independent">پیدایش مستقل / همگرایی</option>
+            </select>
+          </div>
+          <div><label>درجه اطمینان</label>
+            <select name="confidence_level"><option value="A">A</option><option value="B">B</option><option value="C" selected>C</option><option value="D">D</option></select>
+          </div>
+        </div>
+        <div><label>دلیل و توضیح علمی *</label><textarea name="connection_description" rows="3" required></textarea></div>
+        <button type="submit" class="active" style="padding:10px;">ثبت ارتباط روی نقشه</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="floating-tip" class="floating-tip hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
