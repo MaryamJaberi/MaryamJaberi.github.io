@@ -79,17 +79,18 @@ EN = dict(
                     ("built", "Live on Google Play & offline PWA; CEFR-levelled learning spin-off with Android closed beta"),
                     ("status", "Live on web & Google Play; playtests with real groups underway")]),
         dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
-             p="Two linked Persian knowledge systems: Ganjoor No puts 246 poets on a zoomable timeline, birthplace map and Shahnameh family tree; Daneshsara connects five science wikis (psychology, sociology, genetics, philosophy, linguistics) via 25 mapped bridges with graded sources.",
+             p="Two linked Persian knowledge systems: Ganjoor No puts 246 poets on a zoomable timeline, birthplace map and Shahnameh family tree; Daneshsara connects five science wikis (psychology, sociology, genetics, philosophy, linguistics) plus public Simorgh and Iran layers via 25 mapped bridges with graded sources.",
              facts=[("role", "Product & information architecture, shared JSON schema, automated validation"),
-                    ("built", "5 pan-and-zoom literary views on Ganjoor's API + 5 interlinked wikis with validate.py CI"),
+                    ("built", "5 pan-and-zoom literary views on Ganjoor's API + 5 interlinked wikis, public Simorgh & Iran layers, validate.py CI"),
                     ("decision", "Show the whole map first, grade every source, and keep cross-disciplinary links verifiable")]),
     ],
     spotlight=dict(
-        eyebrow="Spotlight · Deep-time atlas",
+        eyebrow="Spotlight · Deep-time & myth atlas",
         title="Once Upon a Planet",
-        aka="Chrono Atlas",
-        p="Drag one log-scale band from the Big Bang to 1,000 years ahead and watch tectonic plates, life, humans and science move together. A true-scale strip underneath reveals how thin the human story really is — paired with Tabar, a Persian human-origins wiki.",
+        aka="Chrono Atlas & Iran Myth Atlas",
+        p="Drag one log-scale band from the Big Bang to 1,000 years ahead and watch tectonic plates, life, humans and science move together. A true-scale strip underneath reveals how thin the human story really is — paired with Tabar (Persian human-origins wiki) and the unified Iran-Zamin & Earth Myth Atlas.",
         cta_open="Open Chrono Atlas",
+        cta_myth="Iran Myth Atlas",
         cta_case="Read the case study",
         layer_labels=["Earth & map", "Life", "Humans", "Science of the age"],
         eras=[
@@ -186,17 +187,18 @@ FA = dict(
                     ("built", "زنده در گوگل پلی و وب‌اپ آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
                     ("status", "منتشرشده در وب و گوگل پلی؛ بازی‌آزمایی با گروه‌های واقعی در جریان است")]),
         dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
-             p="دو سامانهٔ به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند؛ «دانش‌سرا» پنج ویکی علمی (روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه، زبان‌شناسی) را با ۲۵ پلِ میان‌رشته‌ای و منبع درجه‌بندی‌شده به هم وصل می‌کند.",
+             p="دو سامانهٔ به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند؛ «دانش‌سرا» پنج ویکی علمی (روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه، زبان‌شناسی) به همراه بخش‌های عمومی سیمرغ و ایران را با ۲۵ پلِ میان‌رشته‌ای و منبع درجه‌بندی‌شده به هم وصل می‌کند.",
              facts=[("role", "معماری اطلاعات و محصول، اسکیمای مشترک داده، اعتبارسنجی خودکار"),
-                    ("built", "۵ نمای گردش‌پذیر روی رابط باز گنجور + ۵ ویکی پیوسته با کنترل کیفیت validate.py"),
+                    ("built", "۵ نمای گردش‌پذیر روی رابط باز گنجور + ۵ ویکی پیوسته، لایه‌های عمومی سیمرغ و ایران، کنترل کیفیت validate.py"),
                     ("decision", "اول کل نقشه و بعد جزئیات؛ هر منبع درجه‌بندی می‌شود و پیوندهای میان‌رشته‌ای قابل راستی‌آزمایی‌اند")]),
     ],
     spotlight=dict(
-        eyebrow="بخش ویژه · اطلس زمان عمیق",
+        eyebrow="بخش ویژه · اطلس زمان عمیق و اسطوره",
         title="روزی روزگاری، زمین",
-        aka="Chrono Atlas",
-        p="یک نوار لگاریتمی را از مهبانگ تا ۱۰۰۰ سال بعد بکشید و هم‌زمان جابه‌جایی ورقه‌های تکتونیک، زیست، انسان و علم هر دوره را ببینید. نوار مقیاس واقعی زیر آن نشان می‌دهد داستان انسان چقدر باریک است — همراه با ویکی فارسی «تبار» دربارهٔ خاستگاه انسان.",
+        aka="Chrono Atlas و اطلس ایران‌زمین",
+        p="یک نوار لگاریتمی را از مهبانگ تا ۱۰۰۰ سال بعد بکشید و هم‌زمان جابه‌جایی ورقه‌های تکتونیک، زیست، انسان و علم هر دوره را ببینید. نوار مقیاس واقعی زیر آن نشان می‌دهد داستان انسان چقدر باریک است — همراه با ویکی فارسی «تبار» و اطلس یکپارچهٔ تاریخ و اسطوره‌های ایران‌زمین.",
         cta_open="باز کردن اطلس زمان",
+        cta_myth="اطلس اسطوره‌های ایران‌زمین",
         cta_case="خواندن کیس‌استادی",
         layer_labels=["زمین و نقشه", "زیست", "انسان", "علم آن عصر"],
         eras=[
@@ -543,6 +545,7 @@ def home_page(t):
 <p class="lede">{sp["p"]}</p>
 <div class="links">
 <a class="btn gold" href="{URL["planet"]}">{sp["cta_open"]}</a>
+<a class="btn ghost" href="{rel}iran-myth-atlas/">{sp["cta_myth"]}</a>
 <a class="btn ghost" href="case/chrono-atlas.html">{sp["cta_case"]}</a>
 <a class="btn ghost sm" href="{CODE["planet"]}" target="_blank" rel="noopener">{t["code"]}</a>
 </div>
@@ -955,7 +958,7 @@ MOVED = {
     "earth-through-time": "earth-through-time", "earth-through-time-new": "earth-through-time", "chrono-atlas": "earth-through-time",
     "ganjoor-no": "ganjoor-no", "ganjoor-no-new": "ganjoor-no",
     "wellbeing-check": "wellbeing-check", "daneshsara": "daneshsara", "psychology-wiki": "psychology-wiki",
-    "darang": "darang",
+    "darang": "darang", "iran-myth-atlas": "iran-myth-atlas", "simorgh": "daneshsara/simorgh",
 }
 
 

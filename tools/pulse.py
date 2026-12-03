@@ -20,7 +20,7 @@ BOTS = {"github-actions[bot]", "github-actions"}
 # product key -> list of (repo directory or None for this site, path filter or None)
 SOURCES = {
     "tw": [(None, "wellbeing-check")],
-    "planet": [("earth-through-time-new", None)],
+    "planet": [("earth-through-time-new", None), (None, "iran-myth-atlas")],
     "tik": [("Dour-new", None)],
     "poly": [("Language-Learning-Party-Game-new", None)],
     "bazaar": [(None, "daneshsara"), (None, "psychology-wiki")],
