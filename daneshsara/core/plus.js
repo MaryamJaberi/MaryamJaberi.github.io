@@ -13,15 +13,15 @@ const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace
   .replace(/[ً-ٰٟٔ]/g, "").replace(/[‌‍­]/g, " ").replace(/\s+/g, " ").trim();
 
 /* ---------- لایه‌ها ---------- */
-const LAYERS = [   /* شش حلقهٔ سیمرغ: ۱ علم، ۲ ایران، ۳ وضعیت کنونی، ۴ کارها، ۵ سیمرغ، ۶ کار من */
-  [/^(psy|soc|phil|tabar|tarikh|zaban)\//, "۱", "علم", "#2A6F7A"],
-  [/^miyan\//, "۱ و ۲", "پل علم و ایران", "#9F1239"],
-  [/^atlas\//, "۱", "علم: اطلس‌ها", "#1C39BB"],
-  [/^iran\//, "۲", "ایران", "#B45309"],
-  [/^naghshe\.html/, "۳", "وضعیت کنونی", "#8A3B12"],
-  [/^sakht\//, "۴", "کارها: ساخت ایران", "#2F6B4F"],
-  [/^simorgh\//, "۵", "سیمرغ", "#5B4B8A"],
-  [/^core\/(contribute|need)\.html/, "۶", "کار من", "#0A6B60"],
+const LAYERS = [   /* پنج لایهٔ واحد دانش‌سرا: ۱ علم، ۲ علم برای ایران، ۳ مشکل‌ها، ۴ راه‌حل و ساخت، ۵ سیمرغ */
+  [/^(psy|soc|phil|tabar|tarikh|zaban)\//, "۱", "علم", "#0A6B60"],
+  [/^miyan\//, "۳", "ریشه‌یابی و پیوند", "#2A6F7A"],
+  [/^atlas\//, "۱", "علم: اطلس‌ها", "#0A6B60"],
+  [/^iran\//, "۲", "علم دربارهٔ ایران", "#A8481A"],
+  [/^naghshe\.html/, "۳", "مشکل‌های امروز", "#2A6F7A"],
+  [/^sakht\//, "۴", "راه‌حل و ساخت فردا", "#2F6B4F"],
+  [/^simorgh\//, "۵", "سیمرغ و مافیا", "#5B4B8A"],
+  [/^core\/(contribute|need)\.html/, "۵", "شروعِ جمعی", "#5B4B8A"],
   [/^wellbeing\//, "محصول", "سنجش سلامت سازمان", "#0A6B60"],
   [/^(core\/|vault)/, "راهنما", "راهنمای سایت", "#5C574F"]
 ];
@@ -46,7 +46,10 @@ css.textContent = `
 #ds-search{position:fixed;inset:0;z-index:95;background:color-mix(in srgb,var(--ink,#000) 40%,transparent);display:grid;justify-items:center;align-items:start;padding:8vh 10px 10px}
 #ds-search[hidden]{display:none}
 #ds-search .in{width:min(100%,720px);background:var(--paper,#faf8f3);border:1px solid var(--line-strong,#cfc9bc);border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.3);direction:rtl;overflow:hidden}
-#ds-search input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:14px 18px;border:0;border-bottom:1px solid var(--line,#e5e1d8);background:var(--surface,#fff);color:var(--ink,#222);outline:none}
+#ds-search .sbar{display:flex;align-items:center;border-bottom:1px solid var(--line,#e5e1d8);background:var(--surface,#fff)}
+#ds-search input{flex:1;min-width:0;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:14px 18px;border:0;background:transparent;color:var(--ink,#222);outline:none}
+#ds-search .x{font:inherit;font-size:1rem;border:1px solid var(--line-strong,#cfc9bc);background:transparent;color:var(--ink-2,#5c574c);border-radius:999px;padding:3px 11px;margin-inline-end:12px;cursor:pointer;white-space:nowrap}
+#ds-search .x:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
 #ds-search .chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line,#e5e1d8)}
 #ds-search .chips button{font:inherit;font-size:.78rem;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);border-radius:999px;padding:0 10px;cursor:pointer}
 #ds-search .chips button[aria-pressed=true]{background:var(--primary,#0a6b60);border-color:var(--primary,#0a6b60);color:#fff}
@@ -90,27 +93,28 @@ document.head.appendChild(css);
 
 const TIERC = {t1:"#2F6B4F", t2:"#0A6B60", t3:"#B45309", t4:"#9F1239", t0:"#8A847A"};
 const TIERN = {t1:"فراتحلیل یا تکرار", t2:"مقاله یا آمار رسمی", t3:"کتاب یا سخنرانی", t4:"سرنخ", t0:"بی‌منبع"};
-const WIKIC = {psy:"#0A6B60", soc:"#2A6F7A", phil:"#5B4B8A", tabar:"#C45C26", tarikh:"#8A6D2E", core:"#5C574F", atlas:"#1C39BB", page:"#8A847A"};
-const WIKIN = {psy:"روان", soc:"جامعه", phil:"فلسفه", tabar:"تبار", tarikh:"تاریخ", core:"چهره", atlas:"اطلس", page:"صفحه"};
+const WIKIC = {psy:"#0A6B60", soc:"#2A6F7A", phil:"#5B4B8A", tabar:"#C45C26", tarikh:"#8A6D2E", zaban:"#5B4B8A", miyan:"#9F1239", iran:"#B45309", simorgh:"#5B4B8A", sakht:"#2F6B4F", core:"#5C574F", atlas:"#1C39BB", page:"#8A847A"};
+const WIKIN = {psy:"روان", soc:"جامعه", phil:"فلسفه", tabar:"تبار", tarikh:"تاریخ", zaban:"زبان", miyan:"پیوند", iran:"ایران", simorgh:"سیمرغ", sakht:"ساخت", core:"چهره", atlas:"اطلس", page:"صفحه"};
 
 /* ---------- داستان‌ها و صفحه‌های تازه ---------- */
 const STORIES = {"soc:preference-falsification": "soc/stories/preference-falsification.html"};
 
 function boot() {
-  const bar = document.querySelector(".ds-crumbs");
+  const bar = document.querySelector(".ds-crumbs") || document.getElementById("ds-home-actions");
+  const isCrumb = !!document.querySelector(".ds-crumbs");
   /* نوار پیشرفت خواندن */
   const prog = document.createElement("div"); prog.className = "ds-prog"; prog.innerHTML = "<i></i>"; document.body.appendChild(prog);
   const pi = prog.firstChild;
   /* برچسب لایه */
-  if (bar && layer && !bar.querySelector(".ds-layer")) {
+  if (isCrumb && layer && !bar.querySelector(".ds-layer")) {
     const c = document.createElement("span"); c.className = "ds-layer"; c.style.background = layer[3];
-    c.textContent = (/^\d|[۱-۶]/.test(layer[1]) ? "حلقهٔ " + layer[1] + ": " : layer[1] + ": ") + layer[2];
+    c.textContent = (/^\d|[۱-۵]/.test(layer[1]) ? "لایهٔ " + layer[1] + ": " : layer[1] + ": ") + layer[2];
     c.title = "لایه‌ای که این صفحه در آن است"; bar.insertBefore(c, bar.firstChild);
   }
   /* «اینجا»: بخش فعلی صفحه */
   const here = document.createElement("button"); here.type = "button"; here.className = "ds-here"; here.hidden = true; here.title = "فهرست بخش‌های این صفحه";
   const sb = document.createElement("button"); sb.type = "button"; sb.className = "ds-sb"; sb.innerHTML = "⌕ جست‌وجو<kbd>/</kbd>";
-  if (bar) { const mb = bar.querySelector(".ds-mapb"); bar.insertBefore(here, mb || null); bar.insertBefore(sb, mb || null); }
+  if (bar) { const mb = bar.querySelector(".ds-mapb"); if (isCrumb) bar.insertBefore(here, mb || null); bar.insertBefore(sb, mb || null); }
   else { sb.style.cssText = "position:fixed;inset-block-end:14px;inset-inline-start:110px;z-index:60;padding:7px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18)"; document.body.appendChild(sb); }
   sb.addEventListener("click", openSearch);
 
@@ -222,7 +226,7 @@ async function loadIdx() {
   IDX = [];
   for (const [id, e] of Object.entries(r.entries || {})) {
     const t = e.title || {}; const w = e.wiki || id.split(":")[0];
-    IDX.push({t: t.fa || t.en || id, s: [t.en, t.nl].filter(Boolean).join(" · "), u: e.url, w, k: e.type === "person" ? "person" : "entry", n: norm((t.fa || "") + " " + (t.en || "") + " " + (t.nl || ""))});
+    IDX.push({t: t.fa || t.en || id, s: t.en || "", u: e.url, w, k: e.type === "person" ? "person" : "entry", n: norm((t.fa || "") + " " + (t.en || "") + " " + (t.nl || ""))});
   }
   for (const [u, v] of Object.entries(p.p || {})) IDX.push({t: v[0], s: v[1] ? v[1].slice(0, 90) : "", u, w: "page", k: "page", n: norm(v[0] + " " + (v[1] || ""))});
   for (const [id, u] of Object.entries(STORIES)) IDX.push({t: "داستان‌ها: " + id.split(":")[1].replace(/-/g, " "), s: "داستان‌های واقعی و تصویرسازی داده", u, w: "page", k: "page", n: norm("داستان داستان‌ها " + id)});
@@ -234,15 +238,17 @@ async function loadIdx() {
 function openSearch() {
   if (!box) {
     box = document.createElement("div"); box.id = "ds-search"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "جست‌وجو در دانش‌سرا");
-    box.innerHTML = `<div class="in"><input type="search" placeholder="جست‌وجو در همهٔ مدخل‌ها، چهره‌ها و صفحه‌ها… (فارسی یا انگلیسی)" aria-label="جست‌وجو"><div class="chips">${[["all", "همه"], ["entry", "مدخل‌ها"], ["person", "چهره‌ها"], ["page", "صفحه‌ها و ابزارها"]].map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("")}</div><ol></ol><div class="ft">↑↓ برای جابه‌جایی · Enter برای باز کردن · Esc برای بستن</div></div>`;
+    box.innerHTML = `<div class="in"><div class="sbar"><input type="search" placeholder="جست‌وجو در همهٔ مدخل‌ها، چهره‌ها و صفحه‌ها… (فارسی یا انگلیسی)" aria-label="جست‌وجو"><button type="button" class="x" aria-label="بستن جست‌وجو">✕ بستن</button></div><div class="chips">${[["all", "همه"], ["entry", "مدخل‌ها"], ["person", "چهره‌ها"], ["page", "صفحه‌ها و ابزارها"]].map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("")}</div><ol></ol><div class="ft">↑↓ برای جابه‌جایی · Enter برای باز کردن · Esc برای بستن</div></div>`;
     document.body.appendChild(box);
     const inp = box.querySelector("input"), ol = box.querySelector("ol");
     let sel = 0, res = [];
+    const CRISIS_RX = /خودکش|بحران|اضطراب شدید|ناامید|کمک فوری|پانیک|حمله عصبی/;
     const draw = async () => {
       await loadIdx(); const q = norm(inp.value);
-      res = !q ? [] : IDX.filter(x => (filt === "all" || x.k === filt) && x.n.includes(q)).sort((a, b) => (norm(a.t).startsWith(q) ? 0 : 1) - (norm(b.t).startsWith(q) ? 0 : 1) || a.t.length - b.t.length).slice(0, 40);
+      res = !q ? (filt === "all" ? [] : IDX.filter(x => x.k === filt).slice(0, 20)) : IDX.filter(x => (filt === "all" || x.k === filt) && x.n.includes(q)).sort((a, b) => (norm(a.t).startsWith(q) ? 0 : 1) - (norm(b.t).startsWith(q) ? 0 : 1) || a.t.length - b.t.length).slice(0, 40);
       sel = 0;
-      ol.innerHTML = !q ? `<li style="padding:14px;color:var(--ink-3,#8a8578);font-size:.88rem">چیزی بنویسید: نام یک مفهوم، اندیشمند، کتاب یا ابزار. ${fa(IDX.length)} مورد در نمایه است.</li>` : res.length ? res.map((x, i) => `<li><a href="${ROOT + x.u}" class="${i === 0 ? "sel" : ""}"><span class="w" style="background:${WIKIC[x.w] || "#8A847A"}">${WIKIN[x.w] || x.w}</span><span>${esc(x.t)}</span><small>${esc(x.s)}</small></a></li>`).join("") : `<li style="padding:14px;color:var(--ink-3,#8a8578)">چیزی پیدا نشد.</li>`;
+      const pin = q && CRISIS_RX.test(q) ? `<li><a href="${ROOT}psy/topics/crisis.html" class="sel" style="background:color-mix(in srgb,#2F6B4F 15%,transparent)"><span class="w" style="background:#2F6B4F">کمک فوری</span><span><b>راهنمای فوری در بحران روانی (شماره‌های ۱۱۵ و ۱۲۳)</b></span><small>قدم‌های عملی و آرام برای لحظه‌های سخت</small></a></li>` : "";
+      ol.innerHTML = !q && filt === "all" ? `<li style="padding:14px;color:var(--ink-3,#8a8578);font-size:.88rem">چیزی بنویسید: نام یک مفهوم، اندیشمند، کتاب یا ابزار، یا یکی از صافی‌های بالا را بزنید. ${fa(IDX.length)} مورد در نمایه است.</li>` : (pin + (res.length ? res.map((x, i) => `<li><a href="${ROOT + x.u}" class="${!pin && i === 0 ? "sel" : ""}"><span class="w" style="background:${WIKIC[x.w] || "#8A847A"}">${WIKIN[x.w] || x.w}</span><span>${esc(x.t)}</span><small>${esc(x.s)}</small></a></li>`).join("") : (pin ? "" : `<li style="padding:14px;color:var(--ink-3,#8a8578)">چیزی پیدا نشد.</li>`)));
     };
     inp.addEventListener("input", draw);
     box.querySelector(".chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; filt = b.dataset.f; box.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); inp.focus(); };
@@ -252,7 +258,7 @@ function openSearch() {
       if (e.key === "Enter" && as[sel]) { location.href = as[sel].href; box.hidden = true; }
       if (e.key === "Escape") box.hidden = true;
     });
-    box.addEventListener("click", e => { if (e.target === box) box.hidden = true; if (e.target.closest("a")) box.hidden = true; });
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".x")) box.hidden = true; if (e.target.closest("a")) box.hidden = true; });
     draw();
   }
   box.hidden = false; const i = box.querySelector("input"); i.focus(); i.select();

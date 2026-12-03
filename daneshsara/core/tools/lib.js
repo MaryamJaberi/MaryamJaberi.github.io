@@ -8,7 +8,7 @@
   DS.norm = s => String(s || "").toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[‌‏‎]/g, " ").replace(/[ً-ٰٟ]/g, "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\s+/g, " ").trim();
   DS.TIER = { 1: "فراتحلیل/تکرار", 2: "مقالهٔ داوری‌شده/آمار رسمی", 3: "کتاب یا سخنرانی", 4: "سرنخ", 0: "بی‌منبع" };
   DS.FLAG = { unreplicated: "تکرارنشده", contested: "محل بحث", dated: "قدیمی", "editor-note": "یادداشت سردبیر" };
-  DS.WIKI = { psy: "روان", soc: "جامعه", phil: "فلسفه", tabar: "تبار", tarikh: "تاریخ" };
+  DS.WIKI = { psy: "روان", soc: "جامعه", phil: "فلسفه", tabar: "تبار", tarikh: "تاریخ", zaban: "زبان", iran: "ایران", simorgh: "سیمرغ", sakht: "ساخت ایران" };
   DS.REL = { "part-of": "بخشی از", explains: "توضیح می‌دهد", "evidence-for": "شاهدِ", "evidence-against": "شاهد علیه", contrasts: "در برابر", prerequisite: "پیش‌نیاز", "same-as": "همان", "applies-to": "کاربرد در", "measured-by": "سنجش با", critiques: "نقد", bridges: "پل به", "see-also": "ببینید" };
   let _p = null;
   /* بارگذاری داده؛ نتیجه را با نمایه‌ها برمی‌گرداند */
@@ -33,7 +33,7 @@
   /* برچسب اعتبار کل مدخل: A قوی، B خوب، C کتاب/سخنرانی، D ضعیف یا بی‌منبع */
   DS.grade = c => { const s = DS.stats(c); if (!s.n) return "D"; if (s.strong >= 0.6 && s.contested < 0.35) return "A"; if (s.strong >= 0.3) return "B"; if (s.tiers[0] + s.tiers[4] > s.n * 0.4) return "D"; return "C"; };
   DS.GRADE = { A: "پشتوانهٔ قوی", B: "پشتوانهٔ خوب", C: "عمدتاً کتاب/سخنرانی", D: "پشتوانهٔ ضعیف" };
-  DS.url = (d, c) => c && c.u ? d.root + c.u : "#";
+  DS.url = (d, c) => { if (!c) return d.root + "index.html"; if (c.u) return d.root + c.u; if (c.id && c.id.includes(":")) { const [w, slug] = c.id.split(":"); return d.root + (w === "psy" ? "psy/entries.html#" : w + "/#") + slug; } return d.root + (c.w ? c.w + "/" : "iran/"); };
   DS.chipTier = t => `<span class="ev t${t}">${DS.esc(DS.TIER[t])}</span>`;
   DS.chipFlag = f => `<span class="flag ${f}">${DS.esc(DS.FLAG[f] || f)}</span>`;
   DS.chipGrade = g => `<span class="gr g${g}">${DS.esc(DS.GRADE[g])}</span>`;

@@ -4,122 +4,206 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>شهر: بازی ده‌نوبته | ویکی سیمرغ | دانش‌سرا</title>
-<meta name="description" content="یک بازی ده‌نوبته: تیم شهروند هر نوبت یک کار می‌کند و حکومت پاسخ می‌دهد. برای دیدن اینکه اعتماد، سازمان، ترس و تضمین چطور روی هم اثر می‌گذارند.">
+<title>شهر: بازی ده‌نوبتهٔ ساختن سیمرغ | ویکی سیمرغ | دانش‌سرا</title>
+<meta name="description" content="بازی ده‌نوبتهٔ ساده و کاربردی: چرا اکثریت زیر مهِ تنهایی و ترس می‌بازد، و چطور با هم‌صدایی، پل میان اقشار و تصویر روشنِ فردا سیمرغ را می‌سازد.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>
-:root{--c:#b7791f}
+:root{--w:#5B4B8A;--gold:#B47A16;--ok:#2F6B4F;--err:#9F1239}
 main{padding-block:var(--s5) var(--s10)}
-h1{font-size:var(--h1);margin:var(--s4) 0 var(--s2);line-height:var(--lh-tight)}
+h1{font-size:clamp(1.7rem,4.5vw,var(--h1));margin:var(--s3) 0 var(--s2);line-height:var(--lh-tight)}
 h2{font-size:var(--h3);margin:var(--s6) 0 var(--s2)}
-.lead{color:var(--ink-2);max-width:62ch;line-height:1.9;margin:0 0 var(--s4)}
-.lay{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+.lead{color:var(--ink-2);max-width:64ch;line-height:1.9;margin:0 0 var(--s4)}
+.simorgh-top{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.simorgh-top svg{width:min(100%,320px);height:76px;display:block}
+.fstat{display:grid;gap:3px;text-align:start}
+.fstat b{font-size:1.5rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.fstat span{font-size:var(--chip);color:var(--ink-3)}
+.lay{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:860px){.lay{grid-template-columns:minmax(0,1fr)}}
-.panel{padding:16px;border-radius:18px;border:1px solid var(--line-strong);background:var(--surface);display:grid;gap:10px;position:sticky;top:12px}
+.panel{padding:16px;border-radius:18px;border:1px solid var(--line-strong);background:var(--surface);display:grid;gap:10px;position:sticky;top:56px}
 @media (max-width:860px){.panel{position:static}}
 .rd{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.dots{display:flex;gap:4px;direction:ltr}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}.dots i.on{background:var(--primary)}
-.m{display:grid;grid-template-columns:7.5em 1fr 3.6em;gap:8px;align-items:center;font-size:.86rem}
-.m .bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;direction:ltr}
-.m .bar i{display:block;height:100%;background:var(--k);transition:width .5s}
-.m b{font-weight:600;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
-.m .d{font-size:.7rem}
+.dots{display:flex;gap:4px;direction:ltr}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line-strong)}.dots i.on{background:var(--gold)}
+.grp{font-size:.76rem;font-weight:700;color:var(--ink-3);margin-top:4px}
+.m{display:grid;grid-template-columns:8.5em 1fr 5.8em;gap:8px;align-items:center;font-size:.82rem}
+.m .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;direction:ltr}
+.m .bar i{display:block;height:100%;background:var(--k);transition:width .4s}
+.m b{font-weight:600;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.78rem}
 .sep{height:1px;background:var(--line)}
-.ev{padding:10px 12px;border-radius:12px;background:var(--surface-subtle);font-size:.9rem;line-height:1.8;min-height:4.6em}
-.ev b{color:var(--err)}.ev .you{color:var(--primary);font-weight:600}
-.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.a{font:inherit;text-align:start;padding:12px 14px;border-radius:14px;border:1px solid var(--line-strong);border-inline-start:5px solid var(--primary);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.7;display:grid;gap:2px;min-height:96px}
-.a:hover{border-color:var(--primary)}
-.a b{font-size:.98rem}.a span{font-size:.8rem;color:var(--ink-2)}
-.a small{font-size:.74rem;color:var(--c)}
-.a.weak{border-inline-start-color:var(--warn)}
-.end{padding:18px;border-radius:18px;border:2px solid var(--k);background:var(--surface);line-height:1.9;display:grid;gap:8px}
+.ev{padding:10px 12px;border-radius:12px;background:var(--surface-subtle);font-size:.88rem;line-height:1.85;min-height:5em}
+.ev b{color:var(--err)}.ev .you{color:var(--primary);font-weight:700}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acts[hidden]{display:none}
+@media (max-width:560px){.acts{grid-template-columns:1fr}}
+.a{font:inherit;text-align:start;padding:13px 14px;border-radius:14px;border:1px solid var(--line-strong);border-inline-start:5px solid var(--c,var(--primary));background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.7;display:grid;gap:4px;min-height:104px;align-content:space-between}
+.a:hover:not([disabled]){border-color:var(--c,var(--primary))}
+.a[disabled]{opacity:.52;cursor:not-allowed}
+.a b{font-size:.96rem}.a span{font-size:.82rem;color:var(--ink-2)}
+.a small{font-size:.75rem;color:var(--c,var(--primary));font-weight:600}
+.a.locked small{color:var(--ink-3)}
+.end{padding:18px;border-radius:18px;border:2px solid var(--k);background:var(--surface);line-height:1.95;display:grid;gap:10px}
 .end h2{margin:0;color:var(--k)}
-.end a{color:var(--primary)}
-.btn{font:inherit;padding:10px 18px;border-radius:99px;border:0;background:var(--primary);color:#fff;cursor:pointer;justify-self:start;min-height:44px}
+.btn{font:inherit;font-weight:700;padding:10px 18px;border-radius:99px;border:0;background:var(--w);color:#fff;cursor:pointer;justify-self:start;min-height:42px}
 .red{padding:12px 16px;border-radius:14px;border:1.5px dashed var(--warn);font-size:.86rem;line-height:1.9;max-width:760px;margin-top:var(--s6)}
 .why{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .why a{padding:5px 12px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.84rem;background:var(--surface)}
 </style>
-<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
+</head>
 <body>
-<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#layers">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>شهر: بازی ده‌نوبته</b></nav><script src="../core/nav.js" defer></script>
+<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>شهر: بازی ده‌نوبتهٔ ساختن سیمرغ</b></nav><script src="../core/nav.js" defer></script>
 <main class="wrap" id="main">
-<h1>شهر: بازی ده‌نوبته</h1>
-<p class="lead">تو تیم شهروندی. ده نوبت داری. هر نوبت یک کار انتخاب کن؛ حکومت پاسخ می‌دهد. هدف: وفاداری نیروها پایین بیاید، در حالی که سازمان و تضمین کافی برای روز بعد ساخته‌ای.</p>
-<div class="intro-kit" style="border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent);border-radius:14px;padding:1rem 1.1rem;margin:1.2rem 0">
-<p style="margin:0 0 .6rem;font-weight:700">چه چیزی را تمرین می‌کنی</p>
-<p style="margin:0 0 .6rem">این یک بازیِ کوتاه است، نه پیش‌بینی. ده نوبت بازی می‌کنی و می‌بینی هر حرکتِ شهر چه پاسخی از حکومت می‌گیرد — و چرا بعضی حرکت‌ها که در لحظه درست به نظر می‌رسند، چند نوبت بعد وضع را بدتر می‌کنند.</p>
-<p style="margin:0">چند بار بازی کن و راه‌های مختلف را امتحان کن؛ بیشترِ فایده‌اش در مقایسهٔ نتیجه‌هاست، نه در یک دورِ بردن. چند دقیقه بیشتر طول نمی‌کشد.</p>
+<h1>شهر: بازی ده‌نوبتهٔ ساختن سیمرغ</h1>
+<p class="lead">تو در نقشِ مردم شهر هستی و ۱۰ نوبت وقت داری. مشکل فقط ترس نیست؛ <strong>مهِ تنهایی</strong> هم هست (کسی دقیق نمی‌داند چند نفر دیگر هم‌نظرند). اگر مه را کم کنی، میان قشرهای مختلف پل بزنی و تصویر روشنی از فردا بدهی، دو لایهٔ میانی قدرت جدا می‌شوند و هر ۳۰ پَرِ سیمرغ روشن می‌شود.</p>
+
+<div class="simorgh-top">
+ <svg id="simSvg" viewBox="0 0 340 84" role="img" aria-label="سی پر سیمرغ"></svg>
+ <div class="fstat">
+  <span>پرهای روشن‌شدهٔ سیمرغ</span>
+  <b id="fCount">۴ از ۳۰</b>
+  <span id="fogTxt">مهِ تنهایی: ۶۰٪ (عددهای زیر مه تقریبی‌اند)</span>
+ </div>
+ <a class="btn" style="text-decoration:none" href="meet.html">اجرای جمعی در گوگل میت ←</a>
 </div>
+
 <div class="lay">
-<aside class="panel" aria-live="polite">
-<div class="rd"><span id="rd"></span><span class="dots" id="dots"></span></div>
-<div id="meters"></div>
-<div class="sep"></div>
-<div class="ev" id="ev">هنوز کاری نکرده‌ای.</div>
-</aside>
-<div>
-<div class="acts" id="acts"></div>
-<div id="end"></div>
+ <aside class="panel" aria-live="polite">
+  <div class="rd"><span id="rd"></span><span class="dots" id="dots"></span></div>
+  <div class="grp">وضعیت شهر</div>
+  <div id="cMeters"></div>
+  <div class="sep"></div>
+  <div class="grp">سه لایهٔ قدرت (هدف: ریزش رانت‌خوار و بدنه به ≤ ۴۰٪)</div>
+  <div id="rMeters"></div>
+  <div class="sep"></div>
+  <div class="ev" id="ev">چراغ شهر خاموش است. اول یک حرکت کم‌خطر انتخاب کن تا مه تنهایی کمتر شود و شبکه شکل بگیرد.</div>
+ </aside>
+ <div>
+  <div class="acts" id="acts"></div>
+  <div id="end"></div>
+ </div>
 </div>
+
+<div class="red"><b>این یک مدل آموزشی ساده است، نه پیش‌بینی آینده.</b> هدفش نشان دادن چند قانون واقعی است: چرا حرکت هیجانیِ تنها سرکوب می‌شود، چرا مهِ تنهایی مهم است، و چرا تصویر روشن فردا (لایهٔ ۴) بدنهٔ ناچار را از هستهٔ سخت جدا می‌کند.</div>
+<h2>پشتوانهٔ علمی این بازی در دانش‌سرا</h2>
+<div class="why">
+ <a href="../soc/#preference-falsification">سکوت از سر تنهایی (تحریف ترجیحات) ←</a>
+ <a href="../soc/#threshold-models-of-collective-behaviour">قانون هم‌زمانی (مدل آستانه) ←</a>
+ <a href="../soc/#coordination-focal-points">نقطهٔ مشترک هماهنگی ←</a>
+ <a href="../soc/#security-defection-credible-commitment">چرا بدنه جدا می‌شود؟ (تعهد باورپذیر) ←</a>
+ <a href="../sakht/">لایهٔ ۴: ساخت ایران ←</a>
+ <a href="meet.html">اجرای این بازی با دوستان در گوگل میت ←</a>
 </div>
-<div class="red"><b>این یک مدل اسباب‌بازی است، نه پیش‌بینی و نه دستور کار.</b> عددها ساختگی‌اند و فقط برای دیدن سازوکارها: هماهنگی، آستانه، تعهد معتبر و تاب‌آوری شبکه. جامعهٔ واقعی بسیار پیچیده‌تر است.</div>
-<h2>علم پشت بازی</h2>
-<div class="why"><a href="../soc/#coordination-focal-points">نقطهٔ کانونی ←</a><a href="../soc/#threshold-models-of-collective-behaviour">مدل آستانه ←</a><a href="../soc/#repeated-games-cooperation">بازی تکراری و اعتماد ←</a><a href="../soc/#security-defection-credible-commitment">تعهد معتبر ←</a><a href="../soc/#network-structure-robustness">تاب‌آوری شبکه ←</a><a href="../soc/#civil-resistance-success-rates">مقاومت مدنی ←</a><a href="../soc/#pacted-transitions">گذار توافقی ←</a><a href="transitions.html">گذار در کشورهای دیگر ←</a><a href="plan.html#game">بازی به زبان علم ←</a></div>
 </main>
 <script>
+(() => {
 const $ = id => document.getElementById(id);
 const fa = n => String(n).replace(/\d/g, c => "۰۱۲۳۴۵۶۷۸۹"[c]);
-const M = [["K", "دانش مشترک", "--primary"], ["T", "اعتماد", "--ok"], ["O", "سازمان", "--fam-soc"], ["G", "تضمین برای بدنه", "--c"], ["F", "ترس", "--warn"], ["X", "دیده‌شدن", "--err"], ["L", "وفاداری نیروها", "--err"]];
-const A = [
- ["حلقه‌های کوچک اعتماد", "کار کوچک مشترک با آدم‌های آشنا", "اعتماد و سازمان بالا می‌رود", s => { s.T += 10; s.O += 5; s.X += 2; return "حلقه‌های کوچک محکم‌تر شدند."; }],
- ["نماد و روز مشترک", "چیزی که همه بدانند دیگران هم می‌دانند", "دانش مشترک بالا، دیده‌شدن هم", s => { s.K += 12; s.X += 6; return "آدم‌های بیشتری فهمیدند تنها نیستند."; }],
- ["ثبت و مستندسازی", "ثبت امن آنچه رخ می‌دهد", "دانش مشترک و کمی تضمین", s => { s.K += 6; s.G += 4; s.X += 3; return "آنچه ثبت شد فردا پایهٔ دادخواهی فردی است، نه انتقام گروهی."; }],
- ["صندوق پشتیبانی", "پشتوانه برای کسی که هزینه می‌دهد", "سازمان بالا، ترس کمی پایین", s => { s.O += 9; s.T += 3; s.F -= 4; s.X += 4; return "کسی که بداند تنها نمی‌ماند، آسان‌تر قدم برمی‌دارد."; }],
- ["پل میان گروه‌ها", "توافق بر سر قواعد، نه بر سر همه چیز", "سازمان و دانش مشترک", s => { s.O += 7; s.K += 4; s.T += 4; s.X += 3; return "گروه‌های جدا روی چند قاعدهٔ مشترک کنار آمدند."; }],
- ["پیام تضمین به بدنهٔ نیروها", "آیندهٔ روشن برای کسی که دستش به خون نیست", "تضمین بالا؛ بدون اعتماد کم‌اثر", s => { if (s.T >= 35 && s.O >= 25) { s.G += 14; s.L -= 4; return "پیام باورپذیر بود چون کسی پشتش ایستاده بود."; } s.G += 4; return "پیام شنیده شد اما باور نشد: هنوز کسی نیست که بتواند قول بدهد."; }, s => s.T < 35 || s.O < 25],
- ["اعتصاب", "نیاز به سازمان و صندوق دارد", "وفاداری و ترس پایین؛ بی‌سازمان می‌شکند", s => { if (s.O >= 35) { s.L -= 11; s.F -= 6; s.K += 5; s.X += 10; return "اعتصاب دوام آورد و هزینهٔ حکومت بالا رفت."; } s.F += 8; s.T -= 4; s.X += 10; return "اعتصاب زود شکست: پشتوانه نبود."; }, s => s.O < 35],
- ["گردهمایی بزرگ", "وقتی جواب می‌دهد که آستانه‌ها پایین آمده باشد", "اگر بگیرد ترس می‌ریزد؛ اگر نه بالا می‌رود", s => { if (s.K + s.T - s.F >= 15) { s.F -= 12; s.L -= 7; s.K += 6; s.X += 16; return "جمعیت از انتظار بیشتر بود و ترس ریخت."; } s.F += 10; s.T -= 5; s.X += 16; return "کم‌شمار ماند: هر کس منتظر دیگری بود."; }, s => s.K + s.T - s.F < 15],
- ["عقب‌نشینی و مراقبت", "استراحت، امنیت، رسیدگی به آسیب‌دیده‌ها", "دیده‌شدن و ترس پایین", s => { s.X -= 14; s.F -= 3; s.T += 2; return "شبکه نفس کشید."; }],
+const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, Math.round(v)));
+const fuzzy = (val, fog) => fog <= 15 ? fa(val) + "٪" : `${fa(clamp(val - Math.round(fog * .3)))} تا ${fa(clamp(val + Math.round(fog * .3)))}؟`;
+
+let s, round, over, retreatStreak;
+const ACTS = [
+  { t: "هم‌صدایی کم‌خطر و نبض‌سنجی", d: "کار ساده‌ای که همه ببینند تنها نیستند؛ مهِ تنهایی را به‌شدت کم می‌کند.", c: "#5B4B8A",
+    ok: () => true, req: () => "آماده — پاک‌کنندهٔ مه",
+    run: () => { s.fog = clamp(s.fog - 20, 5, 90); s.K += 16; s.T += 6; s.F -= 4; return "هم‌صدایی کم‌خطر مهِ اتاق تاریک را کنار زد و مردم دیدند تنها نیستند."; } },
+  { t: "حلقه‌های کوچک اعتماد", d: "دورهمی و کار کوچکِ ۳ تا ۵ نفره با آدم‌های آشنا؛ پایهٔ شبکه و اعتماد.", c: "#0A6B60",
+    ok: () => true, req: () => "آماده — پایهٔ شبکه",
+    run: () => { s.T += 12; s.O += 12; s.F -= 2; return "حلقه‌های کوچک بی‌سروصدا محکم شدند و سازمان جان گرفت."; } },
+  { t: "پل میان قشرها و صندوق پشتیبانی", d: "وصل کردن اصناف، زنان، دانشجویان و کارگران + کمک به کسی که هزینه می‌دهد.", c: "#2A6F7A",
+    ok: () => s.O >= 22, req: () => s.O >= 22 ? "آماده — چند پَر سیمرغ را روشن می‌کند" : `قفل: نیاز به سازمان ≥ ۲۲ (فعلی ${fa(s.O)})`,
+    run: () => { s.O += 14; s.T += 10; s.K += 8; s.R -= 5; return "قشرهای جدا به هم وصل شدند و تفرقه‌افکنی سخت‌تر شد."; } },
+  { t: "برنامهٔ روشن فردا و پیام تضمین", d: "نشان دادن نقشهٔ «ساخت ایران» و تضمین امنیت برای کارمند و مأمور بی‌جنایت.", c: "#2F6B4F",
+    ok: () => s.T >= 34, req: () => s.T >= 34 ? "آماده — اهرم ریزش بدنه و رانت" : `قفل: نیاز به اعتماد ≥ ۳۴`,
+    run: () => { s.G += 22; s.E -= 15; s.R -= 12; s.F -= 5; return "برنامهٔ روشن فردا ترسِ بدنهٔ اداری و ذی‌نفعان را کم کرد و شکاف جدی افتاد."; } },
+  { t: "اعتصاب هماهنگ اصناف و خدمات", d: "توقف هم‌زمان کار با پشتوانهٔ صندوق؛ هزینهٔ وضع موجود را بالا می‌برد.", c: "#A8481A",
+    ok: () => s.O >= 34 && s.K >= 40, req: () => (s.O >= 34 && s.K >= 40) ? "آماده — فشار واقعی روی رانت" : "قفل: نیاز به سازمان ≥ ۳۴ و هم‌صدایی ≥ ۴۰",
+    run: () => { s.R -= 22; s.E -= 14; s.H -= 6; s.F -= 8; s.O -= 4; return "اعتصاب هماهنگ دوام آورد و فشار اقتصادی روی لایهٔ رانت جهش کرد."; } },
+  { t: "موج بزرگ هماهنگ (طلوع سیمرغ)", d: "حضور هم‌زمان در روشنایی وقتی شبکه، تضمین و شفافیت کامل شده است.", c: "#B47A16",
+    ok: () => s.O >= 34 && s.fog <= 45 && s.G >= 26, req: () => (s.O >= 34 && s.fog <= 45 && s.G >= 26) ? "آماده — ضربهٔ نهایی سیمرغ" : "قفل: سازمان ≥ ۳۴، مه ≤ ۴۵٪ و تضمین ≥ ۲۶",
+    run: () => { s.F -= 24; s.E -= 26; s.R -= 18; s.K += 18; s.T += 8; s.O += 6; s.fog = clamp(s.fog - 25, 5, 90); return "موج بزرگ در روشنایی شکل گرفت؛ دستور سرکوب زمین‌گیر شد و سیمرغ پر گشود!"; } },
+  { t: "فراخوان هیجانی زودرس", d: "رفتن به خیابان پیش از شکستن مه و بدون شبکه — امتحان کن چه می‌شود!", c: "#9F1239",
+    ok: () => true, req: () => "خطر بالا — تست خطای رایج",
+    run: () => { s.F += 26; s.O -= 18; s.T -= 14; return "فراخوان پیش از آمادگی کم‌شمار ماند؛ پیشگامان تنها ماندند و شبکه ضربه خورد."; } },
+  { t: "تنفس و مراقبت از جمع", d: "یک نوبت استراحت برای کاهش فشار؛ اما تکرار پیاپی آن امید را فرسوده می‌کند.", c: "#5C574F",
+    ok: () => true, req: () => "آماده — فقط یک نوبت مفید است",
+    run: () => {
+      retreatStreak++;
+      if (retreatStreak === 1) { s.F -= 8; s.T += 4; return "شبکه نفَس کشید و از فرسودگی جلوگیری شد."; }
+      s.K -= 8; s.R += 6; s.fog = clamp(s.fog + 6, 5, 90);
+      return "تکرار پیاپی سکوت باعث عادی‌سازی فضا شد و لایهٔ رانت نفَس تازه کرد.";
+    } }
 ];
-let s, round, over, last;
-function clamp(){ for (const k of "KTOGFXL") s[k] = Math.max(0, Math.min(100, Math.round(s[k]))); }
-function regime(){
-  let t;
-  if (s.X >= 50) { const hit = s.T >= 50 ? 0.5 : 1; s.O -= 14 * hit; s.T -= 6 * hit; s.F += 10; s.X -= 22; t = "<b>سرکوب هدفمند.</b> " + (hit < 1 ? "شبکهٔ خوشه‌ای با اعتماد بالا نیمی از ضربه را گرفت." : "شبکه‌ای که دیده می‌شد و مرکز داشت ضربه خورد."); }
-  else if (s.K >= 55) { s.K -= 10; s.F += 3; t = "<b>قطع ارتباط و روایت رسمی.</b> دانش مشترک عقب رفت."; }
-  else if (s.O >= 45) { s.T -= 8; s.O -= 5; t = "<b>جذب با امتیاز و تفرقه.</b> چند نفر جدا شدند."; }
-  else { s.F += 2; t = "<b>فشار روزمره.</b> ترس کمی بالا رفت."; }
-  if (s.G >= 25 && s.F < 70) { s.L -= Math.round(s.G / 7); t += " بخشی از بدنه دودل شد."; }
-  return t;
+
+function feathers() {
+  if (s.won) return 30;
+  const sc = s.K * .25 + s.T * .20 + s.O * .25 + s.G * .20 + (100 - s.fog) * .10;
+  return clamp(Math.round(sc / 72 * 30), 2, 30);
 }
-function verdict(){
-  if (s.L <= 40) return s.O >= 40 && s.G >= 35 ? ["گذار با پشتوانه", "--ok", "وفاداری نیروها ریخت و کسی بود که کشور را تحویل بگیرد و تضمین بدهد. این همان چیزی است که لهستان و شیلی داشتند.", "pacted-transitions"]
-    : ["فروریختن بی‌پشتوانه", "--warn", "حکومت لرزید، اما سازمان و تضمین کافی نبود. در نمونه‌های واقعی، اینجا سازمان‌یافته‌ترین گروه مسلح یا بخش دوم همان حکومت برنده می‌شود.", "dissolving-army-and-purges-iraq-lesson"];
-  if (round >= 10) return s.F >= 75 && s.O < 20 ? ["سرکوب", "--err", "ترس بالا ماند و سازمانی نماند. دیده‌شدن زودتر از ساختن اعتماد آمد.", "network-structure-robustness"]
-    : ["هنوز در راه", "--primary", "ده نوبت تمام شد و چیزی فرونریخت، اما ببین چه ساخته‌ای: اعتماد " + fa(s.T) + "، سازمان " + fa(s.O) + "، تضمین " + fa(s.G) + ". بیشتر کارزارهای واقعی سال‌ها طول می‌کشند.", "civil-resistance-success-rates"];
-  return null;
+function drawSimorgh(lit) {
+  let out = `<circle cx="170" cy="72" r="13" fill="${lit >= 24 ? '#C59B27' : '#5B4B8A'}" opacity="${.28 + lit/30 * .72}"/>`;
+  for (let i = 0; i < 30; i++) {
+    const a = (-170 + i * (160 / 29)) * Math.PI / 180;
+    const r2 = 60 + (i % 2 === 0 ? 7 : 0);
+    const on = i < lit;
+    out += `<line x1="${(170 + Math.cos(a)*20).toFixed(1)}" y1="${(72 + Math.sin(a)*20).toFixed(1)}" x2="${(170 + Math.cos(a)*r2).toFixed(1)}" y2="${(72 + Math.sin(a)*r2).toFixed(1)}" stroke="${on ? '#C59B27' : '#5B4B8A'}" stroke-width="${on ? 4.2 : 2.8}" stroke-linecap="round" opacity="${on ? 1 : .28}"/>`;
+  }
+  $("simSvg").innerHTML = out;
 }
-function draw(){
-  $("rd").textContent = over ? "پایان" : `نوبت ${fa(round + 1)} از ۱۰`;
+function regime() {
+  if (s.fog < 30 && s.K > 45) { s.fog = clamp(s.fog + 12, 5, 90); return "<b>پاسخ حاکمیت: قطع اینترنت و سانسور.</b> مهِ تنهایی دوباره غلیظ‌تر شد (+۱۲٪)."; }
+  if (s.O >= 30 && s.G < 25) { s.T -= 6; s.F += 5; return "<b>پاسخ حاکمیت: تفرقه‌افکنی میان قشرها.</b> اعتماد کمی افت کرد و ترس بالا رفت."; }
+  if (s.O < 22 && s.F > 65) { s.F += 6; s.O -= 4; return "<b>پاسخ حاکمیت: برخورد هدفمند با پیشگامان تنها.</b>"; }
+  s.F += 3; return "<b>پاسخ حاکمیت: فشار روزمره و کنترل فضا.</b>";
+}
+function clampAll() { for (const k of ["K","T","O","G","F","H","R","E"]) s[k] = clamp(s[k]); }
+function draw() {
+  const lit = feathers();
+  drawSimorgh(lit);
+  $("fCount").textContent = `${fa(lit)} از ۳۰`;
+  $("fogTxt").textContent = `مهِ تنهایی: ${fa(s.fog)}٪ ${s.fog <= 15 ? "(فضا شفاف شده)" : "(برخی عددها تقریبی‌اند)"}`;
+  $("rd").textContent = over ? "پایان بازی" : `نوبت ${fa(round + 1)} از ۱۰`;
   $("dots").innerHTML = Array.from({length: 10}, (_, i) => `<i class="${i < round ? "on" : ""}"></i>`).join("");
-  $("meters").innerHTML = M.map(([k, n, c]) => { const d = last ? s[k] - last[k] : 0; return `<div class="m" style="--k:var(${c})"><span>${n}</span><div class="bar"><i style="width:${s[k]}%"></i></div><b>${fa(s[k])}<span class="d" style="color:var(--ink-3)">${d ? (d > 0 ? " ▲" : " ▼") : ""}</span></b></div>`; }).join("");
+  const cm = [["هم‌صدایی آشکار", s.K, fa(s.K)+"٪", "#5B4B8A"], ["اعتماد (زیر مه)", s.T, fuzzy(s.T, s.fog), "#0A6B60"], ["سازمان و پل‌ها", s.O, fa(s.O)+"٪", "#2A6F7A"], ["تضمین فردا", s.G, fa(s.G)+"٪", "#2F6B4F"], ["ترس عمومی", s.F, fa(s.F)+"٪", "#9F1239"]];
+  $("cMeters").innerHTML = cm.map(([l,v,t,c]) => `<div class="m" style="--k:${c}"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><b>${t}</b></div>`).join("");
+  const rm = [["هستهٔ سخت", s.H, fa(s.H)+"٪", "#9F1239"], ["ذی‌نفعان رانت", s.R, fuzzy(s.R, s.fog), "#A8481A"], ["بدنه و مأمور ناچار", s.E, fuzzy(s.E, s.fog), "#B45309"]];
+  $("rMeters").innerHTML = rm.map(([l,v,t,c]) => `<div class="m" style="--k:${c}"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><b>${t}</b></div>`).join("");
   $("acts").hidden = over;
-  if (!over) $("acts").innerHTML = A.map((a, i) => `<button type="button" class="a ${a[4] && a[4](s) ? "weak" : ""}" data-i="${i}"><b>${a[0]}</b><span>${a[1]}</span><small>${a[4] && a[4](s) ? "الان زود است: " : ""}${a[2]}</small></button>`).join("");
+  if (!over) $("acts").innerHTML = ACTS.map((a, i) => {
+    const ok = a.ok();
+    return `<button type="button" class="a ${ok ? "" : "locked"}" style="--c:${a.c}" data-i="${i}" ${ok ? "" : "disabled"}><b>${a.t}</b><span>${a.d}</span><small>${a.req()}</small></button>`;
+  }).join("");
 }
-function play(i){
-  if (over) return; last = {...s};
-  const you = A[i][3](s); clamp(); const r = regime(); clamp(); round++;
-  $("ev").innerHTML = `<span class="you">${A[i][0]}:</span> ${you}<br>${r}`;
-  const v = verdict();
-  if (v) { over = true; $("end").innerHTML = `<div class="end" style="--k:var(${v[1]})"><h2>${v[0]}</h2><div>${v[2]}</div><a href="../soc/#${v[3]}">چرا؟ مدخل مربوط را بخوان ←</a><button class="btn" type="button" id="again">دوباره بازی کن</button></div>`; }
-  draw(); if (over) $("end").scrollIntoView({behavior: "smooth", block: "nearest"});
+function play(i) {
+  if (over) return;
+  if (i !== 7) retreatStreak = 0;
+  const you = ACTS[i].run(); clampAll();
+  const won = s.R <= 40 && s.E <= 40 && feathers() >= 20;
+  if (won) s.won = true;
+  const reg = won ? "" : regime(); clampAll();
+  round++;
+  $("ev").innerHTML = `<span class="you">${ACTS[i].t}:</span> ${you}${reg ? "<br>" + reg : ""}`;
+  const collapsed = s.O <= 0 || s.F >= 95;
+  if (won || collapsed || round >= 10) {
+    over = true;
+    const box = won
+      ? ["--ok", "★ سیمرغ پر گشود! گذار هماهنگ و کم‌هزینه", "ابتدا مهِ تنهایی را شکستی، بعد میان قشرها پل زدی و با برنامهٔ روشن فردا (لایهٔ ۴) بدنهٔ ناچار و ذی‌نفعان رانت را از هستهٔ سخت جدا کردی. هستهٔ سخت هنوز هست، اما دیگر کسی فرمانش را اجرا نمی‌کند!", "meet.html", "حالا همین بازی را با دوستانت روی گوگل میت تجربه کن ←"]
+      : collapsed
+      ? ["--err", "فروپاشی زودرس شبکه", "حرکت پرخطر پیش از شکستن مه و ساختن شبکه باعث شد پیشگامان تنها بمانند و ترس به سقف برسد. به‌جای نوبت‌های مرده همین‌جا بازی تمام شد تا ترکیب بهتری امتحان کنی.", "../soc/#threshold-models-of-collective-behaviour", "بخوان چرا حرکت پیش از آستانه شکست می‌خورد ←"]
+      : ["--primary", `پایان ۱۰ نوبت — ${fa(feathers())} پَر از ۳۰ پَر روشن شد`, "بخشی از راه را رفتی، اما یکی از سه پایه (کاهش مه، پل میان قشرها، یا تضمین روشن فردا) کامل نشد. یک بار ترکیب «هم‌صدایی ← حلقه‌ها ← پل ← تضمین ← اعتصاب ← موج بزرگ» را امتحان کن!", "meet.html", "میز آنلاین گوگل میت را ببین ←"];
+    $("end").innerHTML = `<div class="end" style="--k:var(${box[0]})"><h2>${box[1]}</h2><div>${box[2]}</div><a href="${box[3]}">${box[4]}</a><button class="btn" type="button" id="again">دوباره بازی کن ↻</button></div>`;
+  }
+  draw();
 }
-function start(){ s = {K: 20, T: 25, O: 10, G: 0, F: 60, X: 10, L: 80}; round = 0; over = false; last = null; $("end").innerHTML = ""; $("ev").textContent = "هنوز کاری نکرده‌ای."; draw(); }
-$("acts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) play(+b.dataset.i); });
+function start() {
+  s = {K: 22, T: 28, O: 15, G: 8, F: 62, fog: 60, H: 92, R: 78, E: 74};
+  round = 0; over = false; retreatStreak = 0;
+  $("end").innerHTML = "";
+  $("ev").textContent = "چراغ شهر خاموش است. اول یک حرکت کم‌خطر انتخاب کن تا مه تنهایی کمتر شود و شبکه شکل بگیرد.";
+  draw();
+}
+$("acts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b && !b.disabled) play(+b.dataset.i); });
 $("end").addEventListener("click", e => { if (e.target.id === "again") start(); });
 start();
+})();
 </script>
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="transitions.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">گذار در کشورهای دیگر</a> <span style="opacity:.6">(بعدی در همین بخش)</span> <a href="why.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">چرا؟ علم پشت هر نقش</a> <span style="opacity:.6">(قبلی)</span><br><span style="opacity:.6;font-size:.85em">بخش: سیمرغ · بازی و سنجش · آخرین بررسی: 2026-11-24</span></nav></body>
+</body>
 </html>

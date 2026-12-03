@@ -49,8 +49,8 @@ const norm = s => String(s).toLowerCase().replace(/[يى]/g, "ی").replace(/ك/g
 const STOP = new Set("و در به از که را با این آن برای است هست بود شد می کند کنند چه چرا چطور چگونه آیا یا هم تا بر هر یک ها های ای اند ما من تو او شما آنها اینکه چیست کدام کجا کی چقدر چند باید شود دارد دارند نیست the a of and to in is are what why how".split(" "));
 const stem = w => w.length > 4 ? w.replace(/(هایی|های|ها|ترین|تر|ان|ات|ی)$/, "") || w : w;
 const toks = s => norm(s).split(/\s+/).filter(w => w.length > 1 && !STOP.has(w)).map(stem);
-const K = {psy: "--fam-psy", soc: "--fam-soc", phil: "--fam-hum", tabar: "--fam-bio", tarikh: "--fam-hist", iran: "--primary", page: "--ink-3"};
-const url = id => { const [w, s] = id.split(":"); return w === "psy" ? "../psy/tools/graph.html#" + s : "../" + w + "/#" + s; };
+const K = {psy: "--fam-psy", soc: "--fam-soc", phil: "--fam-hum", tabar: "--fam-bio", tarikh: "--fam-hist", zaban: "--fam-hum", miyan: "--accent", atlas: "--accent", iran: "--primary", simorgh: "--fam-hum", sakht: "--ok", page: "--ink-3"};
+const url = id => { const [w, s] = id.split(":"); if (w === "psy") return "../psy/entries.html#" + s; if (w === "atlas") return "../atlas/#" + s; return "../" + w + "/#" + s; };
 let DOCS = null, wiki = "all", last = [], DF = {}, NDOC = 1;
 // everyday words -> the terms the entries use for the same thing (half weight)
 const SYN = {"سکوت": ["تحریف", "ترجیح", "پنهان"], "ناراض": ["تحریف", "ترجیح", "اعتراض"], "ناراضی": ["تحریف", "ترجیح", "اعتراض"], "اعتراض": ["جنبش", "کنش", "آستانه"], "انقلاب": ["غافلگیری", "آستانه", "جنبش"],
@@ -96,9 +96,9 @@ async function go(){
 function draw(qs){
   const L = last.filter(x => wiki === "all" || x[1].w === wiki);
   const ws = [...new Set(last.map(x => x[1].w))];
-  const NAME = {all: "همه", psy: "روان", soc: "جامعه", phil: "فلسفه", tabar: "تبار", tarikh: "تاریخ", iran: "ایران", page: "صفحه‌ها و ابزارها"};
+  const NAME = {all: "همه", psy: "روان", soc: "جامعه", phil: "فلسفه", tabar: "تبار", tarikh: "تاریخ", zaban: "زبان و نشانه", miyan: "ارتباط رشته‌ها", atlas: "اطلس", iran: "ایران", simorgh: "سیمرغ", sakht: "ساخت ایران", page: "صفحه‌ها و ابزارها"};
   $("flt").hidden = ws.length < 2;
-  $("flt").innerHTML = ["all", ...ws].map(w => `<button type="button" data-w="${w}" aria-pressed="${w === wiki}">${NAME[w]}</button>`).join("");
+  $("flt").innerHTML = ["all", ...ws].map(w => `<button type="button" data-w="${w}" aria-pressed="${w === wiki}">${esc(NAME[w] || w)}</button>`).join("");
   $("n").textContent = L.length ? fa(L.length) + " نتیجهٔ مرتبط" + (last.length >= 60 ? " (شصت‌تای اول)" : "") : "چیزی پیدا نشد. واژهٔ دیگری امتحان کن.";
   const raw = norm($("q").value).split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
   $("res").innerHTML = L.slice(0, 30).map(([sc, d]) => `<a class="r" href="${d.u}" style="--k:var(${K[d.w]})"><small>${esc(d.tag)}</small><b>${hl(d.t, raw)}</b><span>${hl(d.s, raw)}</span></a>`).join("");

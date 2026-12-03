@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>آینهٔ رسانه‌ها: جهت، بودجه و نقطهٔ کور خبری | ویکی ایران | دانش‌سرا</title>
+<meta name="description" content="مقایسهٔ شفاف مالکیت، بودجه، نقطهٔ کور خبری و واژگان رسانه‌های فارسی‌زبان بر پایهٔ شاهدِ عینی و عقل جمعیِ ضدِ لشکرکشی؛ بدون برچسب‌زنی سلیقه‌ای.">
+<link rel="stylesheet" href="../../core/design/tokens.css">
+<link rel="stylesheet" href="../../core/tools/tools.css">
+<style>
+main{padding-block:var(--s5) var(--s12)}
+h1{font-size:clamp(1.65rem,4.5vw,var(--h1));margin:var(--s3) 0 var(--s2);line-height:var(--lh-tight)}
+h2{font-size:var(--h3);margin:var(--s8) 0 var(--s2)}
+.lead{color:var(--ink-2);max-width:66ch;line-height:1.95;margin:0 0 var(--s4)}
+.rule-box{padding:13px 16px;border-radius:14px;border:1px solid var(--line-strong);border-inline-start:5px solid var(--primary);background:var(--surface);font-size:.92rem;line-height:1.9;margin-bottom:var(--s5)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 var(--s4)}
+.chip-btn{font:inherit;font-size:.86rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.chip-btn[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--mc,var(--primary));border-radius:14px;padding:15px 16px;display:grid;gap:8px;align-content:start;line-height:1.85}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.mhead b{font-size:1.03rem}
+.mtag{font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.mrow{font-size:.86rem;color:var(--ink-2)}
+.mrow strong{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s3) 0 var(--s4)}
+.tabs button{font:inherit;font-size:.86rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected=true]{background:#A8481A;border-color:#A8481A;color:#fff;font-weight:700}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table.cmp{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.8}
+table.cmp th,table.cmp td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+table.cmp th{background:var(--paper);font-weight:700;white-space:nowrap}
+table.cmp tr:last-child td{border-bottom:0}
+.bridge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:var(--s3) 0 var(--s4)}
+.bstep{padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.85;font-size:.88rem}
+.bstep small{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line-strong);margin-bottom:6px}
+.bstep b{display:block;font-size:.98rem;margin-bottom:4px}
+.form-card{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:16px 18px;display:grid;gap:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+label.fl{display:grid;gap:4px;font-size:.86rem;font-weight:600}
+input[type=text],input[type=url],select,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:9px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.btn{font:inherit;font-size:.88rem;font-weight:700;padding:9px 16px;border-radius:999px;border:0;background:var(--primary);color:#fff;cursor:pointer}
+button.ghost{font:inherit;font-size:.84rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer}
+.err-msg{color:#9F1239;font-size:.84rem;font-weight:600;margin:0}
+.log-list{display:grid;gap:8px;margin-top:8px}
+.log-item{padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:.86rem;line-height:1.8}
+.safe-note{font-size:.82rem;color:var(--ink-2);padding:10px 12px;border-radius:10px;border-inline-start:4px solid #B45309;background:color-mix(in srgb,#B45309 8%,var(--paper))}
+</style>
+</head>
+<body>
+<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ ایران</a><i>›</i><a href="../../iran/">ویکی ایران</a><i>›</i><a href="../../iran/tools/">ابزارها</a><i>›</i><b>آینهٔ رسانه‌ها: جهت، بودجه و نقطهٔ کور خبری</b></nav><script src="../../core/nav.js" defer></script>
+<header class="top"><div class="wrap"><a class="muted" href="index.html">همهٔ ابزارهای ایران ←</a></div></header>
+<main class="wrap" id="main">
+  <h1>آینهٔ رسانه‌ها: جهت، بودجه و نقطهٔ کور خبری</h1>
+  <p class="lead">در فضای خبری فارسی، هر رسانه‌ای بخش‌هایی از واقعیت را پررنگ می‌کند و بخش‌هایی را در «نقطهٔ کور» می‌گذارد. اینجا به‌جای برچسب‌زنی یا نمرهٔ سلیقه‌ای، <strong>منبع بودجه، الگوی پوشش، واژگانِ واقعی و شاهدهای مستندِ عقل جمعی</strong> را کنار هم می‌گذاریم تا خودت با چشم باز مقایسه کنی.</p>
+
+  <div class="rule-box">
+    <b>اصل علمی این صفحه:</b> هیچ رسانه‌ای صرفاً با ادعا یا شعار قضاوت نمی‌شود. هر مشاهده دربارهٔ جهت‌گیری یا سانسور یک رسانه فقط وقتی در صف ممیزی دانش‌سرا پذیرفته می‌شود که <b>لینک مستقیم خبر یا آرشیو</b> + <b>شاهد متقاطع</b> داشته باشد.
+    <a href="../../core/contribute.html#audit" style="font-weight:700">مشاهدهٔ ممیزی ۶ مرحله‌ای منابع ←</a>
+  </div>
+
+  <h2 id="funding">۱ · مالکیت، منبع مالی و نقدهای ثبت‌شده (شفافیت ساختاری)</h2>
+  <p style="color:var(--ink-2);font-size:.9rem;margin:0 0 12px">فیلتر بر پایهٔ مدل تأمین مالی (هر کارت شامل واقعیت مالیِ علنی، نقدهای رایج منتقدان و پاسخ رسمی خود رسانه است):</p>
+  <div class="chips" id="fChips" role="group" aria-label="فیلتر مدل تأمین مالی">
+    <button type="button" class="chip-btn" data-f="all" aria-pressed="true">همهٔ الگوها (۹)</button>
+    <button type="button" class="chip-btn" data-f="ir-state" aria-pressed="false">دولتی / مجوزدار داخل ایران</button>
+    <button type="button" class="chip-btn" data-f="foreign-pub" aria-pressed="false">بودجهٔ عمومی کشور خارجی</button>
+    <button type="button" class="chip-btn" data-f="private" aria-pressed="false">سرمایهٔ خصوصی (خارج)</button>
+    <button type="button" class="chip-btn" data-f="research" aria-pressed="false">پژوهشی و داده‌محور مستقل</button>
+  </div>
+  <div class="mgrid" id="mGrid"></div>
+
+  <h2 id="blindspots">۲ · جدول «نقطهٔ کور خبری» و «آینهٔ واژگان»</h2>
+  <p style="color:var(--ink-2);font-size:.9rem;margin:0 0 10px">یک موضوع انتخاب کن تا ببینی رسانه‌های مختلف در برابر یک رویدادِ واحد، چه چیزی را برجسته می‌کنند، چه چیزی را در نقطهٔ کور می‌گذارند و از چه واژگانی استفاده می‌کنند:</p>
+  <div class="tabs" id="tTabs" role="tablist" aria-label="موضوع مقایسهٔ پوشش رسانه‌ای"></div>
+  <div id="tPanel"></div>
+
+  <h2 id="collective">۳ · عقل جمعیِ ضدِ لشکرکشی (چطور از دستکاری جلوگیری می‌کنیم؟)</h2>
+  <p style="color:var(--ink-2);font-size:.9rem;margin:0 0 8px">اگر جهتِ رسانه‌ها فقط با «لایک و رأی اکثریت» تعیین شود، ارتش‌های سایبری یا هواداران متعصب در چند ساعت نتیجه را تحریف می‌کنند. مدل عقل جمعیِ دانش‌سرا بر پایهٔ <b>شاهد عینی + هم‌گرایی (Bridging)</b> کار می‌کند:</p>
+  <div class="bridge-grid">
+    <div class="bstep"><small>فاز ۱ · اکنون</small><b>ممیزی مستقیم بنیان‌گذار</b>ثبت شاهدها و ممیزی منابع فعلاً فقط پس از بررسی مستقیم و مستند بنیان‌گذار وارد پایگاه می‌شود.</div>
+    <div class="bstep"><small>فاز ۲ · یاران حلقه</small><b>دو شاهد + تأیید دوگانه</b>یاران حلقه گزارش نقطهٔ کور یا قاب‌بندی می‌فرستند؛ هر مورد باید لینک مستقیم خبر داشته باشد و دو ممیز تأییدش کنند.</div>
+    <div class="bstep"><small>فاز ۳ · عقل جمعی عمومی</small><b>الگوریتم هم‌گرایی (Bridging)</b>یادداشت یک کاربر فقط وقتی منتشر می‌شود که داوران با دیدگاه‌های متفاوت روی «مستند بودن شاهد» به توافق برسند، نه صرفاً رأی یک طیف.</div>
+  </div>
+
+  <h2 id="submit">۴ · ثبت شاهدِ پوشش رسانه‌ای (کاملاً محلی، بی‌نام و آمادهٔ ارسال به صف ممیزی)</h2>
+  <div class="form-card">
+    <div class="safe-note"><b>ایمنی و دقت:</b> این صفحه هیچ اطلاعاتی به هیچ سروری نمی‌فرستد؛ فهرست شاهدهایت فقط روی مرورگر خودت ذخیره می‌شود تا پس از جمع‌آوری، متن تمیزش را کپی کنی و به صف ممیزی بفرستی. هرگز نام یا نشانی افراد داخل ایران را وارد نکن.</div>
+    <div class="fgrid">
+      <label class="fl">نام رویداد یا خبر
+        <input type="text" id="evName" placeholder="مثلاً: قطعی گستردهٔ اینترنت در … یا آمار تورم …">
+      </label>
+      <label class="fl">نام رسانه یا کانال
+        <input type="text" id="evMedia" placeholder="مثلاً: خبرگزاری X یا شبکهٔ Y">
+      </label>
+      <label class="fl">نوع مشاهدهٔ مستند
+        <select id="evType">
+          <option value="نقطهٔ کور (عدم پوشش یا حذف خبر)">نقطهٔ کور (عدم پوشش یا حذف خبر)</option>
+          <option value="کم‌رنگ‌سازی یا تأخیر معنادار">کم‌رنگ‌سازی یا تأخیر معنادار</option>
+          <option value="قاب‌بندی و انتخاب واژگان متفاوت">قاب‌بندی و انتخاب واژگان متفاوت</option>
+          <option value="نقل عدد بدون منبع یا ناهمخوان با آمار مستقل">نقل عدد بدون منبع یا ناهمخوان با آمار مستقل</option>
+        </select>
+      </label>
+      <label class="fl">لینک مستقیم خبر یا آرشیو (اجباری برای ممیزی)
+        <input type="url" id="evLink" dir="ltr" placeholder="https://...">
+      </label>
+    </div>
+    <label class="fl">توضیح کوتاهِ عینی (دقیقاً چه واژه‌ای به‌کار رفت یا چه بخشی حذف شد؟ بدون شعار)
+      <textarea id="evDesc" rows="3" placeholder="مقایسهٔ عینیِ تیتر یا متن منتشرشده با شاهد دوم…"></textarea>
+    </label>
+    <label class="fl">شاهد متقاطع دوم (لینک گزارش مستقل، پیمایش یا دادهٔ دوم — توصیه‌شده)
+      <input type="text" id="evCross" placeholder="مثلاً لینک فکت‌نامه، گمان، ایران‌اوپن‌دیتا یا آرشیو دوم">
+    </label>
+    <p class="err-msg" id="evErr" hidden></p>
+    <div class="row">
+      <button type="button" class="btn" id="addObs">افزودن به فهرست شاهدها +</button>
+      <button type="button" class="ghost" id="copyObs">کپی همهٔ شاهدها برای صف ممیزی 📋</button>
+      <button type="button" class="ghost" id="clearObs">پاک کردن فهرست محلی</button>
+    </div>
+    <div id="obsList" class="log-list"></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">دانش‌سرا · لایهٔ «علم برای ایران» · آینهٔ رسانه‌ها · <a href="../../core/contribute.html#audit">شیوه‌نامهٔ ممیزی منابع</a> · <a href="check.html">راستی‌آزمای ادعا</a></div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+  const MEDIA = [
+    {
+      name: "رسانه‌های رسمی و وابسته به حکومت (صداوسیما، فارس، تسنیم)",
+      grp: "ir-state", tag: "بودجهٔ دولت/نهادهای ایران", col: "#9F1239",
+      fund: "تأمین مالی مستقیم از بودجهٔ عمومی دولت یا نهادهای حاکمیتی در جمهوری اسلامی.",
+      blind: "پوشش محدود یا حذف روایت معترضان، آمارهای مستقل کشته‌شدگان/بازداشت‌شدگان و نقد ساختاری رأس قدرت.",
+      crit: "نهادهای حقوق بشری و منتقدان، آن‌ها را بازوی تبلیغاتی رسمی و بخشی از دستگاه سانسور می‌دانند.",
+      reply: "خود این رسانه‌ها خط خبری‌شان را در چارچوب «منافع ملی، امنیت و قوانین جمهوری اسلامی» تعریف می‌کنند."
+    },
+    {
+      name: "روزنامه‌ها و سایت‌های مجوزدار داخل (شرق، هم‌میهن، دنیای اقتصاد)",
+      grp: "ir-state", tag: "مجوزدار داخل ایران", col: "#B45309",
+      fund: "مالکیت خصوصی یا نیمه‌خصوصی تحت نظارت و مجوز وزارت ارشاد و خط‌قرمزهای قضایی داخل ایران.",
+      blind: "در گزارش‌های اقتصادی و اجتماعی میدانی فعال‌اند، اما در موضوعات امنیتی و رأس حاکمیت مشمول سانسور و محدودیت قانونی‌اند.",
+      crit: "منتقدان برانداز آن‌ها را محدود به سقف اصلاح‌طلبی و ناتوان از بیان اصل مسئله می‌دانند.",
+      reply: "تحریریه‌ها تأکید می‌کنند با وجود محدودیت‌های شدید، تلاش می‌کنند گزارش میدانی از تورم و زندگی مردم داخل ثبت کنند."
+    },
+    {
+      name: "بی‌بی‌سی فارسی (BBC Persian)",
+      grp: "foreign-pub", tag: "بودجهٔ عمومی بریتانیا", col: "#5B4B8A",
+      fund: "زیرمجموعهٔ سرویس جهانی بی‌بی‌سی؛ تأمین مالی از بودجهٔ وزارت خارجهٔ بریتانیا (FCDO) و حق اشتراک عمومی بریتانیا.",
+      blind: "در خط خبری از ادبیات رسمی و احتیاط‌آمیز پیروی می‌کند و دیدگاه‌های متنوعی (از جمله چهره‌های منتقد متفاوت) را دعوت می‌کند.",
+      crit: "بخشی از اپوزیسیون (به‌ویژه مشروطه‌خواهان و منتقدان اصلاح‌طلبی) آن را به نرم‌سازی روایت سرکوب یا هم‌راستایی با سیاست خارجی بریتانیا نقد می‌کنند؛ حکومت ایران نیز آن را ابزار جنگ نرم می‌خواند و خبرنگارانش را تحت فشار گذاشته است.",
+      reply: "بی‌بی‌سی بر استقلال تحریریه، دستورالعمل بی‌طرفی و شکایت رسمی خود به سازمان ملل بابت فشار بر خبرنگارانش تأکید می‌کند."
+    },
+    {
+      name: "رادیو فردا (RFE/RL)",
+      grp: "foreign-pub", tag: "بودجهٔ عمومی آمریکا", col: "#5B4B8A",
+      fund: "بخش فارسی «رادیو اروپای آزاد / رادیو آزادی» با تأمین مالی از بودجهٔ مصوب کنگرهٔ ایالات متحده.",
+      blind: "پوشش گستردهٔ خبرهای اجتماعی، اقتصادی و حقوق بشری؛ گاهی در اولویت‌بندی اخبار متأثر از دستورکار رسانه‌ای غرب است.",
+      crit: "منتقدان در هر دو سو به بودجهٔ دولتی آمریکا یا شیوهٔ انتخاب مهمانان و کارشناسانش نقد وارد می‌کنند.",
+      reply: "رادیو فردا تصریح می‌کند منشور آن استقلال تحریریه و رساندن اخبار آزاد به جوامع دارای سانسور است."
+    },
+    {
+      name: "ایران‌اینترنشنال (Iran International)",
+      grp: "private", tag: "سرمایهٔ خصوصی (لندن)", col: "#2A6F7A",
+      fund: "متعلق به شرکت خصوصی Volant Media مستقر در لندن؛ گزارش‌های رسانه‌های بین‌المللی دربارهٔ سرمایه‌گذاران آن بحث‌هایی مطرح کرده‌اند.",
+      blind: "پوشش زنده و ۲۴ ساعته از اعتراضات، ویدیوهای شهروندی و سیاست منطقه‌ای؛ به دلیل سرعت بالا نیازمند راستی‌آزمایی متقاطع در خبرهای فوری است.",
+      crit: "برخی منتقدان و جریان‌های رقیب دربارهٔ شفافیت مالی، وزن‌دهی به طیف‌های خاص اپوزیسیون یا شتاب خبررسانی نقد دارند؛ حکومت ایران آن را شبکهٔ متخاصم خوانده است.",
+      reply: "این شبکه اعلام می‌کند مستقل از دولت‌ها عمل می‌کند و هدفش پوشش آزاد اخبار ایران و صدای معترضان است."
+    },
+    {
+      name: "منوتو (Manoto)",
+      grp: "private", tag: "سرمایهٔ خصوصی (لندن)", col: "#2A6F7A",
+      fund: "شبکهٔ تلویزیونی خصوصی فارسی‌زبان مستقر در لندن (شبکهٔ مرجان).",
+      blind: "تمرکز بالا بر مستندهای تاریخ معاصر ایران، سرگرمی و پوشش خبرهای اعتراضی؛ کمتر بر تحلیل‌های تخصصی دانشگاهی متمرکز است.",
+      crit: "برخی منتقدان آن را دارای گرایش روشن به دوران پهلوی و جریان مشروطه‌خواه می‌دانند و خواهان تنوع دیدگاه بیشتری هستند.",
+      reply: "مدیران آن می‌گویند بازتاب‌دهندهٔ بخش بزرگی از مخاطبان داخل ایران و تاریخ سانسورشدهٔ معاصرند."
+    },
+    {
+      name: "مؤسسهٔ گمان (GAMAAN)",
+      grp: "research", tag: "پژوهشی غیرانتفاعی (هلند)", col: "#0A6B60",
+      fund: "مؤسسهٔ پژوهشی غیرانتفاعی مستقل ثبت‌شده در هلند (با تمرکز بر پیمایش نگرش ایرانیان).",
+      blind: "پیمایش‌های آنلاین با نمونهٔ بزرگ و وزن‌دهی آماری انجام می‌دهد؛ به‌دلیل نبود امکان نمونه‌گیری تصادفی میدانی زیر سانسور، محدودیت‌های روش آنلاین دارد که خودش آن‌ها را منتشر می‌کند.",
+      crit: "برخی پژوهشگران بر خطای خودگزینشی در پیمایش‌های آنلاین تأکید می‌کنند.",
+      reply: "گمان روش وزن‌دهی، حاشیهٔ خطا و فایل داده‌ها/گزارش کامل روش‌شناسی را برای داوری عمومی منتشر می‌کند."
+    },
+    {
+      name: "فکت‌نامه و ایران‌اوپن‌دیتا",
+      grp: "research", tag: "راستی‌آزمایی و دادهٔ باز", col: "#0A6B60",
+      fund: "پروژه‌های مستقل غیرانتفاعیِ راستی‌آزمایی و داده‌روزنامه‌نگاری (با انتشار سند و منبع).",
+      blind: "به‌جای خبر فوری، روی بررسی ادعاهای پرگردش و انتشار جداول آمارهای خام تمرکز دارند.",
+      crit: "گاهی منتقدان به انتخابِ اینکه «کدام ادعا راستی‌آزمایی شود و کدام نشود» نقد دارند.",
+      reply: "هر بررسی با لینک به اسناد اصلی و معیارهای علنی درستی‌سنجی منتشر می‌شود تا خواننده خودش چک کند."
+    },
+    {
+      name: "فیلتربان (Filterwatch)",
+      grp: "research", tag: "پژوهش فنی اینترنت", col: "#2F6B4F",
+      fund: "پروژهٔ پژوهشی گروه میان در حوزهٔ حقوق دیجیتال و پایش شبکه.",
+      blind: "تمرکز تخصصی روی اندازه‌گیری فنی اختلال، فیلترینگ و زیرساخت اینترنت ایران.",
+      crit: "حوزهٔ پوشش آن تخصصی و محدود به اینترنت و فناوری است، نه تحلیل کلان سیاسی.",
+      reply: "گزارش‌ها بر پایهٔ داده‌های فنی شبکه و اندازه‌گیری‌های قابل تکرار منتشر می‌شوند."
+    }
+  ];
+
+  function drawMedia(filter) {
+    const list = filter === "all" ? MEDIA : MEDIA.filter(m => m.grp === filter);
+    $("mGrid").innerHTML = list.map(m => `
+      <article class="mcard" style="--mc:${m.col}">
+        <div class="mhead"><b>${esc(m.name)}</b><span class="mtag">${esc(m.tag)}</span></div>
+        <div class="mrow"><strong>منبع مالی و ساختار:</strong> ${esc(m.fund)}</div>
+        <div class="mrow"><strong>نقطهٔ تمرکز و محدودیت:</strong> ${esc(m.blind)}</div>
+        <div class="mrow"><strong>نقد منتقدان:</strong> ${esc(m.crit)}</div>
+        <div class="mrow"><strong>پاسخ رسمی رسانه:</strong> ${esc(m.reply)}</div>
+      </article>`).join("");
+  }
+  $("fChips").addEventListener("click", e => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    $("fChips").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    drawMedia(b.dataset.f);
+  });
+  drawMedia("all");
+
+  const CASES = [
+    {
+      k: "اعتراضات و حقوق شهروندی",
+      intro: "در رویدادهای اعتراضی، بیشترین شکاف میان رسانه‌ها در «تعداد شرکت‌کنندگان، تلفات و واژگان تیتر» دیده می‌شود.",
+      rows: [
+        ["رسانه‌های رسمی داخل", "تیتر کوچک یا امنیتی‌سازی؛ حذف یا انکار آمار مستقل بازداشت و تلفات", "«ناآرامی»، «اغتشاش»، «عناصر معاند»", "فقط مقام‌های رسمی و کارشناسان همسو"],
+        ["رسانه‌های مجوزدار داخل", "پوشش محتاطانه پس از فروکش کردن موج؛ تمرکز بر «ریشه‌های اقتصادی» به‌جای سرکوب", "«اعتراضات معیشتی»، «رخدادهای اخیر»", "جامعه‌شناسان و چهره‌های مجاز داخل"],
+        ["رسانه‌های بودجه‌عمومی خارجی", "پوشش خبری با لحن محتاطانه و ذکر عبارت «به گفتهٔ منابع / ادعا می‌شود»", "«معترضان»، «درگیری نیروهای امنیتی و معترضان»", "ترکیبی از کنشگران، پژوهشگران و گاه تحلیلگران منتقد داخل"],
+        ["رسانه‌های خصوصی خارج از کشور", "پوشش فوری و ۲۴ ساعته از ویدیوهای مردمی و فراخوان‌ها؛ ریسک خطا در خبر فوری", "«خیزش»، «سرکوب خونین»، «انقلاب»", "اپوزیسیون خارج، شاهدان عینی و تحلیلگران منتقد حکومت"]
+      ],
+      verify: "برای بررسی متقاطع: گزارش هیئت حقیقت‌یاب سازمان ملل + پیمایش‌های گمان + راستی‌آزمایی ویدیوها در فکت‌نامه."
+    },
+    {
+      k: "اقتصاد، تورم و معیشت",
+      intro: "اینجا بازیِ اعداد رخ می‌دهد: یک عدد می‌تواند هم «تورم سالانه»، هم «نقطه‌به‌نقطه» و هم «خوراکی» باشد.",
+      rows: [
+        ["رسانه‌های رسمی داخل", "برجسته‌سازی نرخ‌های پایین‌تر یا وعده‌های دولتی؛ کم‌رنگ کردن افت قدرت خرید", "«تعدیل قیمت»، «رشد نقدینگی کنترل‌شده»", "مدیران دولتی و بانک مرکزی"],
+        ["رسانه‌های اقتصادی داخل", "گزارش دقیق‌تر از ناترازی بودجه، مسکن و ارز، اما بدون پیوند مستقیم به ساختار سیاسی", "«ناترازی»، «تورم مزمن»، «تنگنای مالی»", "اقتصاددانان دانشگاهی داخل"],
+        ["رسانه‌های خارج از کشور", "تمرکز بر قیمت لحظه‌ای دلار، فقر و تأثیر تحریم‌ها و فساد ساختاری", "«سقوط ریال»، «بحران معیشت»، «ورشکستگی اقتصادی»", "اقتصاددانان خارج از کشور و بازتاب صدای شهروندان"]
+      ],
+      verify: "برای بررسی متقاطع: مقایسهٔ جدول خام مرکز آمار/بانک مرکزی با گزارش‌های بانک جهانی و مجموعه‌داده‌های ایران‌اوپن‌دیتا و ابزار «اول حدس بزن» دانش‌سرا."
+    },
+    {
+      k: "فیلترینگ و قطعی اینترنت",
+      intro: "تفاوت اصلی میان «اختلال فنی» و «محدودیت عامدانه» فقط با داده‌های فنیِ ترافیک شبکه مشخص می‌شود.",
+      rows: [
+        ["رسانه‌های رسمی داخل", "سکوت در زمان قطعی یا نسبت‌دادن به «مشکل فنی / تصمیم امنیتی موقت»", "«محدودیت موقت»، «مدیریت پهنای باند»", "مقامات وزارت ارتباطات"],
+        ["رسانه‌های فناوری داخل", "انتشار گزارش‌های خسارت کسب‌وکارهای آنلاین و گلایهٔ کاربران در محدودهٔ مجاز", "«اختلال گسترده»، «افت کیفیت اینترنت»", "مدیران استارتاپ‌ها و کاربران"],
+        ["رسانه‌های خارج و نهادهای فنی", "رصد لحظه‌ای افت ترافیک و پیوند آن با سرکوب دیجیتال", "«قطع عامدانه اینترنت»، «سانسور دیجیتال»", "پژوهشگران حقوق دیجیتال (فیلتربان، نت‌بلاکس، کلودفلر)"]
+      ],
+      verify: "برای بررسی متقاطع: نمودارهای فنی فیلتربان (Filterwatch)، Cloudflare Radar و مدخل «سرکوب دیجیتال» در ویکی جامعهٔ دانش‌سرا."
+    },
+    {
+      k: "بحران آب و فرونشست",
+      intro: "در بحران آب، شکاف اصلی میان مقصر دانستن «طبیعت و خشکسالی» در برابر «سوءمدیریت و سدسازی/کشاورزی ناپایدار» است.",
+      rows: [
+        ["رسانه‌های رسمی داخل", "تمرکز سنگین بر کم‌بارشی و مصرف خانگی مردم؛ کم‌رنگ کردن سهم سیاست‌گذاری و پروژه‌های بی‌ضابطه", "«تنش آبی»، «خشکسالی اقلیمی»، «صرفه‌جویی مردم»", "مدیران وزارت نیرو"],
+        ["رسانه‌ها و کارشناسان مستقل", "تأکید بر «ورشکستگی آبی»، فرونشست دشت‌ها، هدررفت کشاورزی و اولویت‌های سیاسی", "«ورشکستگی آبی»، «بحران حکمرانی آب»", "پژوهشگران آب (مانند کاوه مدنی، نیک‌آهنگ کوثر و مطالعات هیدرولوژی)"]
+      ],
+      verify: "برای بررسی متقاطع: نقشهٔ شکنندگی ایران در همین بخش (shekanandegi.html) و مقالات داوری‌شدهٔ هیدرولوژی."
+    }
+  ];
+
+  let activeCase = 0;
+  function drawCases() {
+    $("tTabs").innerHTML = CASES.map((c, i) => `<button type="button" role="tab" aria-selected="${i === activeCase}" data-i="${i}">${esc(c.k)}</button>`).join("");
+    const c = CASES[activeCase];
+    $("tPanel").innerHTML = `
+      <p style="font-size:.9rem;color:var(--ink-2);margin:0 0 10px">${esc(c.intro)}</p>
+      <div class="tbl-wrap"><table class="cmp">
+        <thead><tr><th>دستهٔ رسانه</th><th>الگوی پوشش و نقطهٔ کور</th><th>آینهٔ واژگان (قاب‌بندی)</th><th>ترکیب مهمانان</th></tr></thead>
+        <tbody>${c.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p style="font-size:.86rem;color:var(--primary);margin:10px 0 0"><b>راه راستی‌آزمایی:</b> ${esc(c.verify)}</p>`;
+  }
+  $("tTabs").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; activeCase = +b.dataset.i; drawCases(); });
+  drawCases();
+
+  const KEY = "ds_media_mirror_obs_v1";
+  let obs = [];
+  try { obs = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(obs)) obs = []; } catch { obs = []; }
+  function saveObs() { try { localStorage.setItem(KEY, JSON.stringify(obs)); } catch {} }
+  function drawObs() {
+    if (!obs.length) { $("obsList").innerHTML = `<p style="font-size:.84rem;color:var(--ink-3);margin:0">هنوز شاهدی در مرورگر خودت ثبت نکرده‌ای. هر موردی که اضافه کنی اینجا جمع می‌شود تا یکجا برای صف ممیزی کپی کنی.</p>`; return; }
+    $("obsList").innerHTML = obs.map((o, i) => `
+      <div class="log-item">
+        <b>${fa(i + 1)}. ${esc(o.media)} — ${esc(o.type)}</b> <span style="color:var(--ink-3)">(${esc(o.ev)})</span><br>
+        ${esc(o.desc)}<br>
+        <span style="font-size:.8rem;color:var(--ink-2)">شاهد ۱: <span dir="ltr">${esc(o.link)}</span>${o.cross ? " · شاهد ۲: " + esc(o.cross) : ""}</span>
+      </div>`).join("");
+  }
+  $("addObs").onclick = () => {
+    const ev = $("evName").value.trim(), media = $("evMedia").value.trim(), type = $("evType").value,
+          link = $("evLink").value.trim(), desc = $("evDesc").value.trim(), cross = $("evCross").value.trim();
+    if (!ev || !media || !link || !desc) {
+      $("evErr").textContent = "برای رعایت اصل مستند بودن، پر کردن نام رویداد، نام رسانه، لینک مستقیم شاهد و توضیح عینی الزامی است.";
+      $("evErr").hidden = false; return;
+    }
+    if (!/^https?:\/\//i.test(link)) {
+      $("evErr").textContent = "لینک شاهد باید با https:// یا http:// شروع شود.";
+      $("evErr").hidden = false; return;
+    }
+    $("evErr").hidden = true;
+    obs.unshift({ ev, media, type, link, desc, cross, at: new Date().toISOString().slice(0, 10) });
+    saveObs(); drawObs();
+    $("evName").value = ""; $("evMedia").value = ""; $("evLink").value = ""; $("evDesc").value = ""; $("evCross").value = "";
+  };
+  $("copyObs").onclick = () => {
+    if (!obs.length) { $("evErr").textContent = "ابتدا دست‌کم یک شاهد ثبت کن."; $("evErr").hidden = false; return; }
+    $("evErr").hidden = true;
+    const txt = "پیشنهاد شاهد برای «آینهٔ رسانه‌ها» (صف ممیزی دانش‌سرا):\n\n" + obs.map((o, i) =>
+      `${fa(i + 1)}) رویداد: ${o.ev}\nرسانه: ${o.media}\nنوع مشاهده: ${o.type}\nتوضیح عینی: ${o.desc}\nلینک شاهد ۱: ${o.link}\nشاهد متقاطع ۲: ${o.cross || "—"}`
+    ).join("\n---\n");
+    navigator.clipboard?.writeText(txt);
+    const old = $("copyObs").textContent; $("copyObs").textContent = "کپی شد ✓"; setTimeout(() => $("copyObs").textContent = old, 1800);
+  };
+  $("clearObs").onclick = () => { obs = []; saveObs(); drawObs(); };
+  drawObs();
+})();
+</script>
+</body>
+</html>

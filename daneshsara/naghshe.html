@@ -69,8 +69,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 dialog{border:0;padding:0;background:transparent;max-width:none;width:100%;max-height:100%;margin:0 auto auto}
 dialog::backdrop{background:rgba(20,18,16,.5)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);
-  max-width:720px;margin:max(16px,env(safe-area-inset-top,0px)) auto 16px;padding:var(--s6);
-  max-height:88vh;overflow:auto}
+  max-width:720px;margin:max(58px,env(safe-area-inset-top,0px)) auto 16px;padding:var(--s6);
+  max-height:84vh;overflow:auto}
 .panel h2{margin-bottom:var(--s2)}
 .panel .x{position:sticky;top:0;float:left;font:inherit;border:0;background:var(--surface-subtle);
   border-radius:var(--r-full);width:34px;height:34px;cursor:pointer;color:var(--ink-2)}
@@ -129,13 +129,13 @@ footer{padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
   <div class="beats">
     <div class="beat"><div class="n">۱</div><b>اینجا جای امنی است</b>
       <p>اسم کسی را نمی‌پرسیم، ایمیل نمی‌گیریم، و هیچ چیزی که تو را قابل‌شناسایی کند ذخیره نمی‌شود.
-      می‌توانی بی‌نام بخوانی، بی‌نام بنویسی.</p></div>
+      می‌توانی کاملاً بی‌نام بخوانی و بررسی کنی.</p></div>
     <div class="beat"><div class="n">۲</div><b>هر حرفی منبع دارد</b>
       <p>پشت هر مطلب، کتاب یا مقاله‌ای هست که اسمش نوشته شده. جایی که مطمئن نیستیم،
       نوشته‌ایم مطمئن نیستیم. جایی که داده نداریم، نوشته‌ایم نداریم.</p></div>
     <div class="beat"><div class="n">۳</div><b>خودت وارسی کن</b>
       <p>ابزارهایی هست که با آن‌ها می‌توانی حدست را با عدد واقعی بسنجی — نه اینکه حرف ما را باور کنی.
-      اگر جایی اشتباه دیدی، همان‌جا بنویس.</p></div>
+      اگر جایی اشتباه دیدی، از بخش «از کجا کمک کنم» گزارش بده.</p></div>
     <div class="beat"><div class="n">۴</div><b>یک نفر هم اثر دارد</b>
       <p>هر نقطه‌ای از این نقشه یک پرسشِ باز دارد و فهرستی از چیزهایی که کم داریم.
       بیشترشان کارِ یک آدم است، نه یک سازمان.</p></div>
@@ -147,7 +147,7 @@ footer{padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 
 <section>
   <h2>نقشه</h2>
-  <p class="muted sm">رنگِ هر نقطه می‌گوید تا کجای پازل رفته‌ایم. روی هر کدام بزن تا مسئلهٔ بازش، آنچه لازم داریم، و جای نوشتن نظرت باز شود.</p>
+  <p class="muted sm">رنگِ هر نقطه می‌گوید تا کجای پازل رفته‌ایم. روی هر کدام بزن تا مسئلهٔ بازش، آنچه لازم داریم، و پیوند به مطالبش باز شود.</p>
   <div class="tools">
     <input type="search" id="q" placeholder="جست‌وجو در همهٔ موضوع‌ها…" aria-label="جست‌وجو">
     <div class="seg" id="filt" role="group" aria-label="صافی">
@@ -172,7 +172,7 @@ footer{padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 </section>
 
 <footer>
-  <p>اگر منبعی از این فهرست را داری، یا جایی اشتباه می‌بینی، روی همان نقطه بنویس. جواب را زیر نوشته‌ات می‌گذاریم.</p>
+  <p>اگر منبعی از این فهرست را داری، یا جایی اشتباه می‌بینی، از <a href="core/contribute.html#report">صفحهٔ «از کجا کمک کنم»</a> با قالب آماده و بی‌نام گزارش بده.</p>
   <p><a href="index.html">بازگشت به دانش‌سرا</a></p>
 </footer>
 
@@ -181,8 +181,6 @@ footer{padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 <dialog id="dlg"><div class="panel" id="pan"></div></dialog>
 
 <script>
-const SB='https://wohfdenjiyolfchhnozb.supabase.co';
-const AK='sb_publishable_0Orqe8Fw7SS_VCbAZz54ag_qxUZOZAt';
 const fn=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let G=null, BY={}, F='all';
@@ -211,10 +209,17 @@ function show(){
   }
   if(!map.children.length) map.innerHTML='<p class="muted">چیزی با این صافی پیدا نشد.</p>';
 }
+function cleanLabel(s){ return String(s||'').split(' | ')[0].trim(); }
+function cleanNote(s){
+  const t = String(s||'').trim();
+  if (!t || /[.!؟…)]$/.test(t) || t.length < 130) return t;
+  const cut = t.lastIndexOf(' ');
+  return (cut > 60 ? t.slice(0, cut) : t) + '…';
+}
 function chip(n){
   const b=document.createElement('button'); b.className='chip'; b.type='button';
   if(n.kind==='root') b.setAttribute('data-root','');
-  b.innerHTML='<span class="dot s'+stateOf(n)+'"></span>'+esc(n.label)+
+  b.innerHTML='<span class="dot s'+stateOf(n)+'"></span>'+esc(cleanLabel(n.label))+
     (n.n>1?'<span class="cnt">'+fn(n.n)+'</span>':'');
   b.onclick=()=>open_(n.id);
   return b;
@@ -229,8 +234,8 @@ function open_(id){
   const p=document.getElementById('pan');
   p.innerHTML=
    '<button class="x" onclick="document.getElementById(\'dlg\').close()" aria-label="بستن">✕</button>'+
-   '<h2>'+esc(n.label)+'</h2>'+
-   '<p class="muted sm">'+esc(n.note||'')+'</p>'+
+   '<h2>'+esc(cleanLabel(n.label))+'</h2>'+
+   '<p class="muted sm">'+esc(cleanNote(n.note||''))+'</p>'+
    '<div class="meter">'+[0,1,2,3,4].map(i=>'<i class="'+(i<=st?'on':'')+'"></i>').join('')+'</div>'+
    '<p class="cap">تا کجای پازل: '+['هنوز نرفته‌ایم','مطلب جمع شده، بازبینی نشده','بازبینی‌شده','به دادهٔ ایران وصل است','کار عملی از آن درآمده'][st]+
      (n.n?' · '+fn(n.n)+' مطلب'+(n.reviewed?'، '+fn(n.reviewed)+' بازبینی‌شده':''):'')+'</p>'+
@@ -240,56 +245,9 @@ function open_(id){
       n.need.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+
    (n.href?'<p><a class="go" href="'+esc(n.href)+'">رفتن به مطالب ←</a></p>':'')+
    (rel.length?'<p class="cap" style="margin-bottom:4px">به این‌ها وصل است:</p><div class="rel">'+
-      rel.map(x=>'<button type="button" onclick="open_(\''+x.id+'\')">'+esc(x.label)+'</button>').join('')+'</div>':'')+
-   '<div class="notes" id="notes"><p class="cap">در حال خواندن نظرها…</p></div>';
+      rel.map(x=>'<button type="button" onclick="open_(\''+x.id+'\')">'+esc(cleanLabel(x.label))+'</button>').join('')+'</div>':'')+
+   '<div class="notes" id="notes"><h3 style="font-size:var(--h4)">گزارش ایراد یا منبع</h3><p class="cap">برای حفظ امنیت و بی‌نامی کامل، این صفحه هیچ درخواستی به بیرون نمی‌فرستد. اگر دربارهٔ «'+esc(cleanLabel(n.label))+'» منبع یا اصلاحی داری، از قالب آماده در <a href="core/contribute.html#report">از کجا کمک کنم ←</a> بفرست.</p></div>';
   document.getElementById('dlg').showModal();
-  notes(id);
-}
-
-async function notes(id){
-  const box=document.getElementById('notes');
-  let rows=null;
-  try{
-    const r=await fetch(SB+'/rest/v1/notes?node=eq.'+encodeURIComponent(id)+
-      '&select=id,body,nick,kind,reply,created_at&order=created_at.desc&limit=50',
-      {headers:{apikey:AK}});
-    if(r.ok) rows=await r.json();
-  }catch(e){}
-  const KIND={say:'نظر',ask:'پرسش',fix:'اصلاح',source:'منبع دارم'};
-  let h='<h3 style="font-size:var(--h4)">نظرها</h3>';
-  if(rows===null) h+='<p class="cap">نظرها فعلاً در دسترس نیست. کمی بعد دوباره امتحان کن.</p>';
-  else if(!rows.length) h+='<p class="cap">هنوز کسی اینجا چیزی ننوشته. اولین نفر باش.</p>';
-  else h+=rows.map(n=>'<div class="note"><div class="who">'+
-      (n.nick?esc(n.nick):'بی‌نام')+' · '+KIND[n.kind]+' · '+fn(new Date(n.created_at).toLocaleDateString('fa-IR'))+
-      '</div><p>'+esc(n.body)+'</p>'+
-      (n.reply?'<div class="ans"><b>پاسخ</b><p>'+esc(n.reply)+'</p></div>':'')+'</div>').join('');
-  h+='<form class="f" onsubmit="return send(event,\''+id+'\')">'+
-     '<div class="row"><select name="kind" aria-label="نوع">'+
-       Object.entries(KIND).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+
-     '</select><input type="text" name="nick" maxlength="40" placeholder="اسم دلخواه (اختیاری)" aria-label="اسم دلخواه"></div>'+
-     '<textarea name="body" rows="3" maxlength="1500" required placeholder="اینجا بنویس… اشتباهی دیدی؟ منبعی داری؟ چیزی نفهمیدی؟" aria-label="نوشته"></textarea>'+
-     '<p class="cap" style="margin:0">ایمیل و شمارهٔ تماس ننویس — ذخیره نمی‌شود و فرستادن را رد می‌کند.</p>'+
-     '<button class="send" type="submit">بفرست</button><p class="msg" style="margin:0"></p></form>';
-  box.innerHTML=h;
-}
-
-async function send(ev,id){
-  ev.preventDefault();
-  const f=ev.target, msg=f.querySelector('.msg'), btn=f.querySelector('.send');
-  btn.disabled=true; msg.className='msg cap'; msg.textContent='می‌فرستم…';
-  try{
-    const r=await fetch(SB+'/rest/v1/notes',{method:'POST',
-      headers:{apikey:AK,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({node:id,kind:f.kind.value,nick:f.nick.value||null,body:f.body.value})});
-    if(!r.ok){ const t=await r.text();
-      msg.className='msg err';
-      msg.textContent=/ایمیل|شماره/.test(t)?JSON.parse(t).message:'نرفت. کمی بعد دوباره امتحان کن.';
-      btn.disabled=false; return false; }
-    msg.className='msg said'; msg.textContent='نوشته‌ات ثبت شد. جوابش را همین‌جا می‌گذاریم.';
-    f.body.value='';
-    setTimeout(()=>notes(id),900);
-  }catch(e){ msg.className='msg err'; msg.textContent='نرفت. اینترنت را بررسی کن.'; btn.disabled=false; }
-  return false;
 }
 
 function gaps(){

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""core/contribute.html — «از کجا کمک کنم» (حلقهٔ ۶: کار من). python3 build/contribute_page.py
-بر پایهٔ استوری‌های N2، N4، B4 در build/ux_data.py: سه راه کمک، متن آمادهٔ فرستادن، و قاعده‌های ایمنی."""
-import os, re, json, html
+"""core/contribute.html — «از کجا شروع کنم و کمک کنم» + شیوه‌نامهٔ ممیزی و پذیرش منابع.
+python3 build/contribute_page.py"""
+import os, re, html
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(HERE + '/..')
 fa = lambda n: str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 w = open(f'{R}/sakht/work.html', encoding='utf-8').read() if os.path.exists(f'{R}/sakht/work.html') else ''
@@ -9,72 +9,99 @@ t = html.unescape(re.sub('<[^>]+>', '\n', re.sub(r'<script.*?</script>|<style.*?
 m = re.search(r'(\d+)\s*\n\s*صندلی تخصصی\s*\n\s*(\d+)\s*\n\s*جای خالی', t.translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹', '0123456789')))
 seats = f'{fa(m.group(1))} صندلی تخصصی، {fa(m.group(2))} تا هنوز خالی' if m else 'صندلی‌های تخصصی'
 
-PAGE = '''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>از کجا کمک کنم | دانش‌سرا</title><meta name="description" content="سه راه کمک به دانش‌سرا و ساخت ایران، بی‌حساب کاربری: صندلی تخصصی، گزارش ایراد یا منبع، و پیشنهاد مدخل؛ با قاعده‌های ایمنی.">
+PAGE = '''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>از کجا شروع کنم و ممیزی منابع | دانش‌سرا</title>
+<meta name="description" content="چهار راه ساده، امن و بی‌نام برای همراهی با دانش‌سرا و سیمرغ، همراه با نردبان سه‌فازهٔ پذیرش و ممیزی ۶ مرحله‌ای منابع.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>
-main{padding-block:var(--s6) var(--s16)}h1{margin:0 0 var(--s2)}.lead{color:var(--ink-2);max-width:62ch;line-height:1.9}
-h2{margin:var(--s8) 0 var(--s2)}.card{padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-block:10px;line-height:1.9}
-.way{border-inline-start:5px solid var(--primary)}.way h2{margin:0 0 4px;font-size:1.15rem}.way .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-inline-end:8px}
-.go{display:inline-block;margin-top:6px;padding:7px 16px;border-radius:999px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600}
-.safe{border-inline-start:5px solid #B45309;background:#fff8ec}.safe ul{margin:4px 0;padding-inline-start:1.2em}
-textarea{width:100%;box-sizing:border-box;min-height:150px;font:inherit;font-size:var(--small);line-height:1.8;padding:10px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--paper);color:var(--ink)}
+main{padding-block:var(--s6) var(--s16)}h1{margin:0 0 var(--s2)}.lead{color:var(--ink-2);max-width:64ch;line-height:1.95}
+h2{margin:var(--s8) 0 var(--s2)}.card{padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-block:12px;line-height:1.9}
+.way{border-inline-start:5px solid var(--c,var(--primary))}.way h2{margin:0 0 6px;font-size:1.15rem}.way .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c,var(--primary));color:#fff;font-weight:700;margin-inline-end:8px}
+.go{display:inline-block;margin-top:8px;padding:8px 16px;border-radius:999px;background:var(--c,var(--primary));color:#fff;text-decoration:none;font-weight:700;font-size:var(--small)}
+.safe{border-inline-start:5px solid #B45309;background:color-mix(in srgb,#B45309 9%,var(--surface))}.safe ul{margin:4px 0;padding-inline-start:1.2em}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:10px}
+.ph{padding:12px 14px;border-radius:12px;border:1px solid var(--line-strong);background:var(--paper)}
+.ph b{display:block;margin-bottom:4px}.ph small{display:inline-block;font-size:var(--chip);padding:1px 9px;border-radius:999px;margin-bottom:6px;font-weight:700}
+.ph.now small{background:#dcefe6;color:#1d5a3f}.ph.next small{background:#fbeed2;color:#7a4b06}.ph.pub small{background:#ece9e3;color:#5c574f}
+.gates{display:grid;gap:8px;margin-top:10px;padding:0;list-style:none}
+.gates li{padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:var(--small);line-height:1.85}
+.gates b{color:var(--primary)}
+textarea{width:100%;box-sizing:border-box;min-height:140px;font:inherit;font-size:var(--small);line-height:1.8;padding:10px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:var(--paper);color:var(--ink)}
 button.cp{font:inherit;font-size:var(--small);padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;margin-top:6px}
 details{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-block:8px}details summary{padding:10px 14px;cursor:pointer;font-weight:600}details>div{padding:0 14px 12px;line-height:1.9;font-size:var(--small)}
-.where{font-size:var(--small);color:var(--ink-2)}
 </style></head><body>
 <main class="wrap">
-<h1>از کجا کمک کنم</h1>
-<p class="lead">حلقهٔ ششم، «کار من»: هر کس کاری پیدا می‌کند که از او برمی‌آید، اولویت دارد و بهترین کار اوست. کسی کار به تو نمی‌سپارد؛ خودت برمی‌داری. هیچ‌کدام حساب کاربری نمی‌خواهد، پولی ندارد و تعهد دائمی نیست.</p>
+<h1>از کجا شروع کنم و چطور منبع اضافه می‌شود؟</h1>
+<p class="lead">هیچ‌کس قرار نیست تنهایی بارِ کار بزرگی را به دوش بکشد. اینجا نه حساب کاربری می‌خواهد، نه پول، و نه تعهد بلندمدت. دانش‌سرا یک پایگاه دانش بزرگ و رو‌به‌رشد است، اما برای حفظ اعتبار، ورود هر منبع تازه از <strong>نردبان سه‌فازه و ممیزی ۶ مرحله‌ای</strong> می‌گذرد.</p>
 
-<div class="card safe" id="safe"><b>پیش از هر چیز: ایمنی</b><ul>
-<li>نام، عکس، نشانی، محل کار یا هر جزئیات آدم‌های داخل ایران را هرگز نفرست، حتی اگر به نظرت بی‌خطر است.</li>
-<li>اگر در ایران هستی، فقط کار کم‌خطر بردار (مثل پیدا کردن منبع یا گزارش ایراد) و حساب کاربری نساز.</li>
-<li>از گوشی یا رایانهٔ محل کارت نفرست. دربارهٔ خودت هم فقط آنچه برای کار لازم است بگو.</li>
-<li>هیچ‌کس، با هیچ نامی، از طرف دانش‌سرا از تو پول یا رمز نمی‌خواهد.</li></ul></div>
+<div class="card safe" id="safe"><b>پیش از هر چیز: ۴ قاعدهٔ ایمنی</b><ul>
+<li>نام، عکس، نشانی یا محل کار آدم‌های داخل ایران را هرگز نفرست.</li>
+<li>اگر داخل ایران هستی، فقط کارهای کم‌خطر بردار (مثل چک کردن منبع، گفت‌وگوی علمی یا بازی در جمعِ امنِ دوستان خودت).</li>
+<li>از گوشی یا رایانهٔ محل کار چیزی نفرست و دربارهٔ خودت فقط آنچه لازم است بگو.</li>
+<li>هیچ‌کس از طرف دانش‌سرا از تو پول، رمز یا اطلاعات شخصی نمی‌خواهد.</li></ul></div>
 
-<p class="where"><b>نتیجه را کجا بفرستم؟</b> برای کسی که تو را دعوت کرده. اگر کسی دعوتت نکرده، راه عمومی فرستادن هنوز باز نشده؛ وقتی باز شد همین‌جا نوشته می‌شود.</p>
+<div class="card" id="governance">
+  <h2 style="margin-top:0">نردبان سه‌فازهٔ ورود منبع به پایگاه دانش</h2>
+  <p style="margin:0;color:var(--ink-2);font-size:var(--small)">هر منبعی که به دانش‌سرا پیشنهاد می‌شود، بی‌واسطه منتشر نمی‌شود؛ ترتیب دسترسی و تأیید این‌گونه است:</p>
+  <div class="phases">
+    <div class="ph now"><small>فاز ۱ · وضعیت فعلی</small><b>فقط بنیان‌گذار</b><span style="font-size:var(--small);color:var(--ink-2)">در حال حاضر تنها مدیر و بنیان‌گذار پس از ممیزی، منبع جدید را به پایگاه منابع اضافه می‌کند.</span></div>
+    <div class="ph next"><small>فاز ۲ · پس از تشکیل حلقه</small><b>یاران حلقه + تأیید</b><span style="font-size:var(--small);color:var(--ink-2)">یاران حلقه منبع پیشنهاد می‌دهند؛ هر پیشنهاد اول وارد صف ممیزی می‌شود و فقط پس از بررسی و تأیید نهایی به سایت اضافه می‌شود.</span></div>
+    <div class="ph pub"><small>فاز ۳ · آینده</small><b>پیشنهاد عمومی با صف ممیزی</b><span style="font-size:var(--small);color:var(--ink-2)">عموم کاربران بدون حساب کاربری می‌توانند منبع یا شاهد پیشنهاد دهند که از همان چک‌لیست ۶ مرحله‌ای و تأیید دوگانه می‌گذرد.</span></div>
+  </div>
+</div>
 
-<div class="card way" id="expert"><h2><span class="n">۱</span>تخصص داری؟ صندلی‌ات را پیدا کن</h2>
-<p>در «میز کار» هر تخصص یک صندلی دارد (__SEATS__). هر صندلی می‌گوید مسئله دقیقاً چیست، از تو چه می‌خواهیم و نتیجه‌اش چه می‌شود. یک مسئله بردار، متن آمادهٔ همان صندلی را پر کن و بفرست. اگر صندلی‌ات نبود، همین را بگو تا ساخته شود.</p>
-<a class="go" href="../sakht/work.html">میز کار: صندلی‌ها ←</a></div>
+<div class="card way" style="--c:#5B4B8A" id="night"><h2><span class="n">۱</span>با دوستانت یک شبِ ۹۰ دقیقه‌ای بازی کن (آسان‌ترین شروع!)</h2>
+<p>قانع کردن آدم‌ها با سخنرانی جواب نمی‌دهد، اما یک دست بازی «مافیای وارونه» روی گوگل میت همه چیز را روشن می‌کند. در پایان بازی می‌توانید ۲ ساعت کارِ کوچکِ ۱۴ روزه (همیشه دوتایی، بدون تنهایی) بردارید — یا فقط از بازی لذت ببرید.</p>
+<a class="go" href="../simorgh/meet.html">باز کردن میز آنلاین گوگل میت ←</a></div>
 
-<div class="card way" id="report"><h2><span class="n">۲</span>ایراد دیدی یا منبعی داری؟</h2>
-<p>یک جملهٔ اشتباه، منبعی که چیز دیگری می‌گوید، عددی که منبع تازه‌تری دارد، یا کتابی که در <a href="need.html">فهرست چیزهایی که باید پیدا کنیم</a> هست و تو داری. این متن را پر کن و بفرست:</p>
-<textarea id="t1" aria-label="متن آمادهٔ گزارش ایراد">نشانی صفحه:
-جمله‌ای که درست نیست:
-چرا درست نیست (یک جمله):
-منبع درست (نام، سال، نشانی):
-</textarea><button class="cp" data-c="t1" type="button">کپی متن</button></div>
+<div class="card way" style="--c:#2F6B4F" id="expert"><h2><span class="n">۲</span>تخصص داری؟ یک صندلی در «ساخت ایران» ببین</h2>
+<p>در میز کار تخصصی (__SEATS__) برای هر رشته یک مسئلهٔ مشخص نوشته شده تا بدانی دقیقاً چه گره‌ای باز می‌شود. اگر وقتت کم است، حتی بررسیِ یک صفحه هم اثر دارد.</p>
+<a class="go" href="../sakht/work.html">دیدن صندلی‌های تخصصی ←</a></div>
 
-<div class="card way" id="suggest"><h2><span class="n">۳</span>مفهوم، داستان یا ابزار تازه پیشنهاد کن</h2>
-<p>اگر مفهومی کم است، داستان واقعی‌ای مفهومی را روشن می‌کند، یا ابزاری آموزشی سراغ داری، همین‌قدر کافی است؛ بقیه را ما به قالب سایت درمی‌آوریم:</p>
-<textarea id="t2" aria-label="متن آمادهٔ پیشنهاد">عنوان:
-در دو تا چهار جمله، برای خوانندهٔ عادی: چیست و چرا مهم است:
-یک تا پنج ادعای مشخص، هر کدام با منبع:
-محل بحث است؟ دیدگاه‌های دیگر با منبعشان:
-به کدام مدخل‌های موجود ربط دارد:
-اگر داستان واقعی است: منبع و زبان اصلی:
-</textarea><button class="cp" data-c="t2" type="button">کپی متن</button></div>
+<div class="card way" style="--c:#A8481A" id="media"><h2><span class="n">۳</span>شاهدِ پوشش رسانه‌ای بفرست (آینهٔ رسانه‌ها)</h2>
+<p>اگر دیدی رسانه‌ای یک رویداد مهم را سانسور یا کم‌رنگ کرد یا با واژگانی متفاوت قاب‌بندی کرد، می‌توانی با لینک مستقیم خبر و آرشیو در ابزار «آینهٔ رسانه‌ها» شاهد ثبت کنی تا در عقل جمعی بررسی شود.</p>
+<a class="go" href="../iran/tools/media-mirror.html">باز کردن آینهٔ رسانه‌ها ←</a></div>
 
-<h2>برای کارشناس‌ها</h2>
-<details><summary>پنج پرسش برای سنجیدن یک مدخل</summary><div><ol>
-<li><b>منبع درست است؟</b> یکی از منبع‌ها را باز کن و ببین واقعاً همان را می‌گوید (عدد، سال، نمونه).</li>
-<li><b>قطعیت درست است؟</b> یافتهٔ تکرارنشده یا محل بحث باید پرچم «تکرارنشده» یا «محل بحث» داشته باشد، نه لحن قطعی.</li>
-<li><b>زبان ساده و دقیق است؟</b> برای خوانندهٔ غیرمتخصص فهمیدنی، بی‌هیچ تشخیص یا توصیهٔ فردی.</li>
-<li><b>پیوندها معنادارند؟</b> هر پیوند یک نوع رابطه دارد (بخشی از، توضیح می‌دهد، در برابر، شاهدِ…).</li>
-<li><b>اگر دربارهٔ ایران است:</b> سال، روش و ردهٔ داده درست است؟</li></ol>
-<p>نتیجه را با یکی از این‌ها بفرست: «درست است»، «درست است با این اصلاح: …»، یا «نادرست، چون …»، و شناسهٔ مدخل را بنویس (آخر نشانی صفحه، بعد از #).</p></div></details>
+<div class="card way" style="--c:#0A6B60" id="report"><h2><span class="n">۴</span>اشتباه دیدی یا منبع تازه‌ای پیشنهاد می‌دهی؟</h2>
+<p>این قالب کوتاه را پر کن، کپی بزن و برای کسی که تو را به دانش‌سرا معرفی کرده بفرست تا وارد <strong>صف ممیزی منابع</strong> شود (و اگر با گیت‌هاب آشنایی، می‌توانی مستقیم در <a href="https://github.com/maryamjaberi/maryamjaberi.github.io/issues/new" target="_blank" rel="noopener">صفحهٔ گزارش‌های گیت‌هاب ↗</a> ثبت کنی):</p>
+<textarea id="t1" aria-label="متن آمادهٔ گزارش ایراد یا پیشنهاد منبع">نوع درخواست: (گزارش ایراد / پیشنهاد منبع علمی / پیشنهاد منبع رسانه‌ای)
+نشانی صفحه (اگر دربارهٔ صفحهٔ مشخصی است):
+نام منبع یا جمله‌ای که باید بررسی شود:
+لینک مستقیم، سال انتشار و نام نویسنده/ناشر:
+چرا مهم است یا چه خطایی دارد (۱ تا ۳ جمله):
+شاهدِ متقاطع دوم (در صورت وجود):
+</textarea><button class="cp" data-c="t1" type="button">کپی متن گزارش 📋</button></div>
+
+<h2 id="audit">ممیزی ۶ مرحله‌ای منابع (پیش از ورود به پایگاه دانش)</h2>
+<p style="color:var(--ink-2);font-size:var(--small);max-width:66ch;line-height:1.9">منابع علمی و داده‌ای با معیار روش‌شناسی و ردهٔ اعتبار (`۱ تا ۴` و `A تا D`) سنجیده می‌شوند؛ منابع رسانه‌ای، تحلیلی و شبکه‌های اجتماعی علاوه بر آن، از ۶ گیت زیر می‌گذرند:</p>
+<ul class="gates">
+  <li><b>گیت ۱ · استقلال از ساختار قدرت و تبلیغات رسمی:</b> هر رسانه یا منبعِ وابسته به ساختارهای تبلیغاتی، مالی یا امنیتی جمهوری اسلامی برای استناد تحلیلی رد می‌شود. (آمارهای رسمی دولتی فقط در صورت نبود دادهٔ جایگزین و آن هم با برچسب صریحِ «آمار رسمی نیازمند راستی‌آزمایی متقاطع» کنار داده‌های مستقل می‌آیند.)</li>
+  <li><b>گیت ۲ · شفافیت هویت، بودجه و خط‌قرمزهای سردبیری:</b> سابقهٔ علنی، منبع مالی و وابستگی تشکیلاتی/ایدئولوژیک منبع (از جمله جریان‌های خارج از خط سردبیری پروژه) بررسی می‌شود؛ با <strong>تفکیک دقیقِ شاهدِ مستند از شایعهٔ مجازی</strong> (در صورت نبود شاهد قطعی، منبع در وضعیت «در انتظار بررسی» می‌ماند و وارد سایت نمی‌شود).</li>
+  <li><b>گیت ۳ · تعهد به بی‌خشونتی و حقوق شهروندی:</b> هر منبعی که مروج خشونت، تهدید، انتقام کور یا نفرت‌پراکنی قومی و مذهبی باشد بلافاصله رد می‌شود.</li>
+  <li><b>گیت ۴ · داده و استدلال به‌جای شعار حزبی:</b> منبع باید شاهد، سند، پیمایش یا استدلال قابل بررسی ارائه دهد، نه صرفاً هیاهو و برچسب‌زنی روزمره.</li>
+  <li><b>گیت ۵ · قانون دو شاهد (تک‌منبعی نبودن):</b> هیچ ادعای مهمی در دانش‌سرا فقط به یک اکانت شبکهٔ اجتماعی یا یک رسانهٔ تنها وصل نمی‌شود.</li>
+  <li><b>گیت ۶ · بی‌برچسب بودن صفحهٔ عمومی:</b> دلیل ردشدن یا توقف یک منبع فقط در دفتر ممیزی داخلی ثبت می‌شود؛ دانش‌سرا هیچ برچسب یا پرونده‌ای علیه اشخاص حقیقی در صفحهٔ عمومی منتشر نمی‌کند.</li>
+</ul>
+
+<h2>برای کارشناسان و پژوهشگران</h2>
+<details><summary>پنج پرسش کوتاه برای سنجش یک صفحه</summary><div><ol>
+<li><b>منبع درست است؟</b> آیا کتاب یا مقاله واقعاً همان عدد و نتیجه را می‌گوید؟</li>
+<li><b>قطعیت درست است؟</b> جایی که اختلاف علمی هست، آیا برچسب «محل بحث» یا «تکرارنشده» خورده؟</li>
+<li><b>برای مردم عادی قابل‌فهم است؟</b> بدون اصطلاحات سنگین و بدون نسخهٔ درمانی فردی؟</li>
+<li><b>دادهٔ ایران به‌روز است؟</b> سال و روش پیمایش نوشته شده؟</li>
+<li><b>پیوندها سالم‌اند؟</b> آیا خواننده به لایهٔ بعدی هدایت می‌شود؟</li></ol></div></details>
 <details><summary>ردهٔ منبع‌ها و ردهٔ داده‌های ایران</summary><div>
-<p><b>ردهٔ منبع:</b> ۱ فراتحلیل یا یافتهٔ تکرارشده؛ ۲ مقالهٔ داوری‌شده یا آمار رسمی؛ ۳ کتاب، متن کهن یا سخنرانی کارشناس؛ ۴ فقط سرنخ.</p>
-<p><b>ردهٔ دادهٔ ایران:</b> A پیمایش ملی یا مطالعهٔ داوری‌شدهٔ قوی؛ B دادهٔ خوب با محدودیت نمونه یا زمان؛ C برآورد یا منبع ثانویه؛ D گمانه یا دادهٔ قدیمی. یک یادداشت ردهٔ C با نقد صادقانه بهتر از عددی قطعی بی‌منبع است.</p></div></details>
-<details><summary>اصول سردبیری و مجوز</summary><div><ul>
-<li>در موضوع‌های محل بحث، همهٔ دیدگاه‌ها کنار هم و هر کدام با منبع خودش؛ داوری با خواننده.</li>
-<li>هیچ توصیهٔ درمانی یا دوز دارو؛ دانش‌سرا آموزشی است، نه بالینی.</li>
-<li>هیچ برچسب، فهرست یا پرونده‌ای از آدم‌های واقعی.</li>
-<li>متن‌ها CC BY-SA 4.0 و کد MIT؛ با فرستادن، می‌پذیری که متن با همین مجوز منتشر شود.</li></ul></div></details>
+<p><b>ردهٔ منبع علمی:</b> ۱ فراتحلیل یا یافتهٔ تکرارشده؛ ۲ مقالهٔ داوری‌شده یا پیمایش معتبر؛ ۳ کتاب، متن کهن یا تحلیل کارشناس؛ ۴ فقط سرنخ.</p>
+<p><b>ردهٔ دادهٔ ایران:</b> A پیمایش ملی یا مطالعهٔ داوری‌شدهٔ قوی؛ B دادهٔ خوب با محدودیت نمونه یا زمان؛ C برآورد یا منبع ثانویه؛ D گمانه یا دادهٔ قدیمی.</p></div></details>
+<details><summary>اصول شفافیت و مجوز انتشار</summary><div><ul>
+<li>در موضوع‌های علمیِ محل بحث، دیدگاه‌های مستند با منبع کنار هم می‌آیند و داوری با خواننده است.</li>
+<li>دانش‌سرا آموزشی است، نه درمانی؛ در بحران روانی به <a href="../psy/topics/crisis.html">صفحهٔ کمک فوری (۱۱۵ و ۱۲۳)</a> مراجعه کن.</li>
+<li>هیچ برچسب، فهرست یا پرونده‌ای علیه آدم‌های واقعی در بخش عمومی منتشر نمی‌شود.</li>
+<li>متن‌ها با مجوز آزاد CC BY-SA 4.0 و کدها با MIT منتشر می‌شوند.</li></ul></div></details>
 </main>
-<script>document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const t = document.getElementById(b.dataset.c); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = "کپی شد"; }).catch(() => { document.execCommand && document.execCommand("copy"); b.textContent = "کپی شد"; }); });</script>
+<script>document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const t = document.getElementById(b.dataset.c); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = "کپی شد ✓"; }).catch(() => { document.execCommand && document.execCommand("copy"); b.textContent = "کپی شد ✓"; }); });</script>
 </body></html>'''
 open(f'{R}/core/contribute.html', 'w', encoding='utf-8').write(PAGE.replace('__SEATS__', seats))
 print('core/contribute.html:', seats)

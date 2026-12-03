@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>میز مافیای وارونه (گوگل میت) | ویکی سیمرغ | دانش‌سرا</title>
+<meta name="description" content="راهنمای ساده و آماده برای اجرای یک شب بازی ۹۰ دقیقه‌ای «مافیای وارونه» روی گوگل میت با ۸ تا ۱۰ نفر: متن دعوت آماده، پخش نقش با پیام خصوصی، راهنمای گام‌به‌گام گرداننده، اتفاق‌های غیرمنتظرهٔ روز و تابلوی شروع جمعی ۱۴ روزه.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+:root{--w:#5B4B8A;--gold:#B47A16;--ok:#2F6B4F;--err:#9F1239}
+main{padding-block:var(--s5) var(--s12)}
+h1{font-size:clamp(1.7rem,4.5vw,var(--h1));margin:var(--s3) 0 var(--s2);line-height:var(--lh-tight)}
+.lead{color:var(--ink-2);max-width:64ch;line-height:1.95;margin:0 0 var(--s4)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:var(--chip);padding:3px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);margin-inline-end:6px;margin-bottom:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;margin:var(--s4) 0;border-bottom:1px solid var(--line);padding-bottom:var(--s3)}
+.tabs button{font:inherit;font-size:.88rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--w);border-color:var(--w);color:#fff;font-weight:700}
+.pane[hidden]{display:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px;line-height:1.85}
+.card h2{font-size:var(--h3);margin:0 0 8px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:.94rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
+button.btn{font:inherit;font-size:.88rem;font-weight:700;padding:9px 16px;border-radius:999px;border:0;background:var(--w);color:#fff;cursor:pointer}
+button.btn.gold{background:var(--gold)} button.btn.ok{background:var(--ok)} button.btn.err{background:var(--err)}
+button.ghost{font:inherit;font-size:.84rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+button.ghost:hover{border-color:var(--w)}
+.badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
+.banner{padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface));font-size:.9rem;line-height:1.85;margin-block:12px}
+.role-card{padding:13px 15px;border-radius:14px;border:1px solid var(--line-strong);background:var(--paper);display:grid;gap:8px;align-content:space-between}
+.role-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tele-steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tele-steps button{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.tele-steps button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+.say{border-inline-start:4px solid var(--w);padding:10px 14px;background:var(--paper);border-radius:10px;margin:8px 0;font-size:.94rem}
+.night-step{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:8px}
+.night-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--w);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.timer{font-size:3.2rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--gold);text-align:center;margin:8px 0}
+.bar{display:flex;height:20px;border-radius:999px;overflow:hidden;background:var(--line);margin:10px 0}
+.bar i{display:block;height:100%;transition:width .3s}
+table.mx{width:100%;border-collapse:collapse;font-size:.86rem}
+table.mx th,table.mx td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top;line-height:1.7}
+table.mx th{background:var(--paper);font-weight:700}
+.small{font-size:.86rem;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details.sci{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.86rem}
+details.sci summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>میز مافیای وارونه (گوگل میت)</b></nav><script src="../core/nav.js" defer></script>
+<main class="wrap" id="main">
+  <div>
+    <span class="pill">کاملاً محلی روی مرورگر خودت</span>
+    <span class="pill">مخصوص دورهمی آنلاین (گوگل میت · ۸ تا ۱۰ نفر)</span>
+    <span class="pill">۹۰ دقیقه بازی + شروع جمعی</span>
+  </div>
+  <h1>میز آنلاین «مافیای وارونه» (دورهمی سیمرغ)</h1>
+  <p class="lead">برای اینکه آدم‌ها از تنهایی دربیایند و با هم شروع کنند، بهترین راه «جلسهٔ کار» نیست؛ یک <strong>شبِ بازی ۹۰ دقیقه‌ای بدون اجبار</strong> است. در این بازی، همه از ثانیهٔ اول می‌دانند مافیا کیست — اما چراغ شهر خاموش است! بعد از بازی، جمع خودش می‌بیند چرا هماهنگ شدن سخت است و چه کار کوچکی از دستش برمی‌آید.</p>
+
+  <div class="tabs" role="tablist" aria-label="بخش‌های میز گرداننده">
+    <button type="button" role="tab" aria-selected="true" data-tab="deal">۱ · دعوت و پخش نقش‌ها</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="tele">۲ · راهنمای گرداننده و نوبت شب</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="matrix">۳ · آینهٔ جمع و خواستهٔ هر گروه</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="friction">۴ · تایمر و اتفاقِ غیرمنتظرهٔ روز</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="share">۵ · صفحهٔ اشتراک (قوانین و شروع ۱۴ روزه)</button>
+  </div>
+
+  <!-- TAB 1: INVITE + ROLE DEALER -->
+  <section class="pane" id="pane-deal">
+    <div class="card">
+      <h2>گام اول: چطور ۸ تا ۱۰ نفر را دعوت کنیم؟ (متن‌های آمادهٔ کپی)</h2>
+      <p class="small">نکتهٔ کلیدی: هیچ‌وقت نگو «بیا یک پروژهٔ بزرگ شروع کنیم». فقط به یک شبِ ۹۰ دقیقه‌ای تست بازی و گپ دعوت کن!</p>
+      <div class="grid2">
+        <div class="role-card">
+          <b>متن دعوت برای دوستان و آشنایان</b>
+          <p class="small" style="margin:0" id="inv1">سلام [نام] جان، یک بازی ۹۰ دقیقه‌ای جدید ساختم به اسم «مافیای وارونه» (برعکس مافیای معمولی، همه می‌دونن مافیا کیه ولی چراغ شهر خاموشه و بازی روی اعتماد و هماهنگی می‌چرخه). می‌خوام [روز و ساعت] با ۸–۱۰ نفر روی گوگل میت برای اولین بار تستش کنیم ببینیم کجاش باحاله و کجاش می‌شکنه. هیچ کار و تعهدی هم نیست. هستی؟</p>
+          <button type="button" class="ghost cp-id" data-id="inv1">کپی متن دعوت دوستان 📋</button>
+        </div>
+        <div class="role-card">
+          <b>متن دعوت برای آدم‌های تیزبین و منتقد</b>
+          <p class="small" style="margin:0" id="inv2">سلام [نام] عزیز، یک بازی گروهی ۹۰ دقیقه‌ای طراحی کردم دربارهٔ اینکه چرا وقتی اکثریت هم‌نظرند باز هم هماهنگ شدن سخته. دنبال ۸ نفر آدمِ تیزبینم که [روز و ساعت] روی گوگل میت بازیش کنیم و ۲۰ دقیقه آخرش بی‌تعارف نقدش کنیم ببینیم کجاش واقعی نیست. دوست دارم حتماً باشی؛ وقتت آزاده؟</p>
+          <button type="button" class="ghost cp-id" data-id="inv2">کپی متن دعوت منتقدان 📋</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2>گام دوم: بر زدن و فرستادنِ نقش در پیام خصوصی</h2>
+          <p class="small" style="margin:0">این بخش را روی صفحهٔ میت به اشتراک نگذار! اسامی را بنویس، بر بزن و پیام خصوصی هر نفر را با یک کلیک کپی کن.</p>
+        </div>
+        <button type="button" class="btn" id="shuffleBtn">بر زدن نقش‌ها 🎲</button>
+      </div>
+      <div style="margin-top:12px">
+        <label for="names" class="small" style="display:block;margin-bottom:4px">اسامی شرکت‌کنندگان (۶ تا ۱۲ نفر — بهترین حالت ۸ تا ۱۰ نفر، جداشده با ویرگول یا خط جدید):</label>
+        <textarea id="names" rows="2">سارا، امید، نیما، مریم، آرش، لیلا، پرهام، نگار، کیان، هستی</textarea>
+      </div>
+      <div id="openBanner" class="banner" hidden></div>
+      <div id="dealt" class="grid2" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STEP-BY-STEP HOST GUIDE + NIGHT ORDER -->
+  <section class="pane" id="pane-tele" hidden>
+    <div class="card">
+      <h2>راهنمای گام‌به‌گامِ گرداننده (حتی اگر اولین بار است می‌گردانی!)</h2>
+      <p class="small">روی هر مرحله بزن تا دقیقاً ببینی چه جمله‌ای بگویی و چه کار کنی:</p>
+      <div class="tele-steps" id="teleSteps"></div>
+      <div id="teleBody"></div>
+    </div>
+
+    <div class="card">
+      <h2>ترتیب بیداری در شب (۱ ← ۲ ← ۳)</h2>
+      <p class="small">در گوگل میت همه میکروفون‌ها را می‌بندند و چشم‌ها بسته است؛ فقط نقش‌های زیر به ترتیب در پیام خصوصی به گرداننده پیام می‌دهند:</p>
+      <div class="night-step"><div class="night-num">۱</div><div><b>نوبت اول — هستهٔ سخت و سانسورچی (کارت‌های آشکار):</b> هستهٔ سخت می‌گوید کدام شهروندِ تنها را امشب حذف کند؛ سانسورچی هم یا یک نفر را برای فردا ساکت می‌کند یا در گزارش نبض‌سنج خطا می‌اندازد.</div></div>
+      <div class="night-step"><div class="night-num">۲</div><div><b>نوبت دوم — پل‌ساز و مأمور ناچار (نقش دوپهلو):</b> پل‌ساز یک نفر را در برابر حذف بیمه می‌کند. بعد گرداننده از مأمور ناچار می‌پرسد: «اگر برنامهٔ روشن فردا و تضمین را دیدی و حس کردی اکثریت بیدارند، آیا شلیک امشب را بی‌سروصدا خنثی می‌کنی؟»</div></div>
+      <div class="night-step"><div class="night-num">۳</div><div><b>نوبت سوم — نبض‌سنج (شکنندهٔ مه):</b> از گرداننده می‌پرسد در رأی مخفی روز قبل دقیقاً چند نفر آمادهٔ همراهی بودند تا به جمع بفهماند تنها نیستند.</div></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MIRROR + WHAT EACH GROUP WANTS -->
+  <section class="pane" id="pane-matrix" hidden>
+    <div class="card">
+      <h2>آینهٔ زندهٔ جمع: دعوای داخلی در برابر همبستگی</h2>
+      <p class="small">وسط بحثِ روز، هر بار کسی به شهروند دیگری تهمت زد یا برعکس راهِ همکاری و تضمین پیشنهاد داد یک کلیک بزن. دقیقهٔ ۵۵ این نوار را روی صفحه نشان بده تا جمع خودش را در آینه ببیند!</p>
+      <div class="row" style="margin:10px 0">
+        <button type="button" class="btn err" id="addAccuse">+۱ اتهام و دعوای داخلی میان شهروندان</button>
+        <button type="button" class="btn ok" id="addBridge">+۱ پل‌سازی، اعتماد و تضمین</button>
+        <button type="button" class="ghost" id="resetMeter">صفر کردن</button>
+      </div>
+      <div class="bar"><i id="barAccuse" style="width:50%;background:var(--err)"></i><i id="barBridge" style="width:50%;background:var(--ok)"></i></div>
+      <div class="row small" style="justify-content:space-between">
+        <span id="txtAccuse">اتهام و تفرقهٔ داخلی: ۰ مورد</span>
+        <span id="txtBridge">پل‌سازی و گفت‌وگوی سازنده: ۰ مورد</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>هر گروه در این بازی واقعاً دنبال چیست؟</h2>
+      <div style="overflow-x:auto">
+        <table class="mx">
+          <thead><tr><th>نقش</th><th>در ظاهر چه می‌گوید؟</th><th>در باطن دنبال چیست؟</th><th>چه چیزی رفتار او را عوض می‌کند؟</th></tr></thead>
+          <tbody>
+            <tr><td><b>هستهٔ سخت (آشکار)</b></td><td>نظم و امنیت</td><td>بقا فقط با حفظ قدرت مطلق</td><td>اهل معامله نیست؛ فقط وقتی تنها می‌ماند که دو نقش دوپهلو از او جدا شوند.</td></tr>
+            <tr><td><b>سانسورچی (آشکار)</b></td><td>جلوگیری از شایعه</td><td>خاموش نگه داشتن چراغِ شهر</td><td>نبض‌سنج + هم‌صدایی‌های ساده و کم‌خطر.</td></tr>
+            <tr><td><b>رانت‌خوار (دوپهلو)</b></td><td>وفادار به وضع موجود</td><td>حفظ جان، خانواده و دارایی</td><td>فشار اعتصاب + <b>قولِ روشنِ دادرسی عادلانه</b> (تهدید و فحش او را به هستهٔ سخت می‌چسباند!).</td></tr>
+            <tr><td><b>مأمور ناچار (دوپهلو)</b></td><td>اجرای دستور</td><td>نان شب و نترسیدن از انتقام فردا</td><td><b>تضمین امنیت برای کسی که دستش به خون نیست</b> + دیدنِ اکثریت واقعی.</td></tr>
+            <tr><td><b>پل‌ساز / متخصص</b></td><td>همکاری و ساختن</td><td>نخوابیدن آب، برق و زندگی مردم</td><td>مراقبت شبانه + اعلام «برنامهٔ روشن فردا» در لحظهٔ درست.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TIMER & SURPRISE EVENT CARDS -->
+  <section class="pane" id="pane-friction" hidden>
+    <div class="grid2">
+      <div class="card" style="text-align:center">
+        <h2>تایمر نوبت صحبت</h2>
+        <div class="timer" id="tVal">۰۰:۴۵</div>
+        <div class="row" style="justify-content:center;margin-bottom:10px">
+          <button type="button" class="ghost preset-t" data-s="45">۴۵ ثانیه (نوبت روز)</button>
+          <button type="button" class="ghost preset-t" data-s="30">۳۰ ثانیه (پاسخ کوتاه)</button>
+          <button type="button" class="ghost preset-t" data-s="120">۲ دقیقه (گفت‌وگوی پایان)</button>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button type="button" class="btn ok" id="tToggle">شروع / مکث</button>
+          <button type="button" class="ghost" id="tReset">از نو</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2>اتفاقِ غیرمنتظرهٔ امروز</h2>
+            <p class="small" style="margin:0">آغاز هر روز یک کارت بکش تا بازی شبیه دنیای واقعی پر از پیچیدگی شود.</p>
+          </div>
+          <button type="button" class="btn gold" id="drawF">کارت بکش 🃏</button>
+        </div>
+        <div id="fBox" class="say" style="margin-top:12px">برای کشیدن اولین اتفاقِ امروز روی دکمهٔ بالا بزن.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SCREEN SHARE SLIDE + 14-DAY GROUP START BOARD -->
+  <section class="pane" id="pane-share" hidden>
+    <div class="card">
+      <span class="badge" style="background:var(--gold)">این صفحه را ۲ دقیقه در آغازِ میت به اشتراک بگذار</span>
+      <h2 style="margin-top:8px">قوانین سادهٔ «مافیای وارونه»</h2>
+      <div class="grid3">
+        <div class="role-card"><b>۱ · مافیا از اول معلوم است</b><p class="small" style="margin:0">کارت «هستهٔ سخت» و «سانسورچی» رو است؛ قرار نیست دنبال مافیا بگردیم، قرار است بفهمیم چطور هم‌زمان شویم!</p></div>
+        <div class="role-card"><b>۲ · قانون هم‌زمانی (پایان هر روز)</b><p class="small" style="margin:0">هر کس مخفیانه برای گرداننده می‌نویسد «سکوت» یا «همراهی». اگر هم‌زمان به نصاب برسید شهر می‌برد؛ اگر تنها باشی شب حذف می‌شوی!</p></div>
+        <div class="role-card"><b>۳ · چرخش نقش‌های دوپهلو</b><p class="small" style="margin:0">تهدید کردن باعث می‌شود رانت‌خوار و مأمور ناچار کنار هستهٔ سخت بمانند؛ تضمینِ روشن فردا و دیدن اکثریت ورق را برمی‌گرداند.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <div>
+          <span class="badge" style="background:var(--ok)">دقیقهٔ ۷۵ تا ۹۰ · شروع دسته‌جمعی ۱۴ روزه</span>
+          <h2 style="margin-top:6px">اگر امشب چسبید: فقط ۲ ساعت در دو هفته، همیشه دوتایی!</h2>
+        </div>
+        <div style="min-width:220px"><input type="text" id="nextDate" placeholder="قرار دورهمی دوم (مثلاً ۱۴ روز بعد ساعت ۲۰)"></div>
+      </div>
+      <div class="grid2">
+        <div class="role-card"><b>جفت ۱ · بهتر کردن بازی و گردانندگی دور دوم (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">اصلاح ۳ نکته از بازی امشب + یکی از دو نفر گردانندهٔ دور بعدی می‌شود.</p><div class="grid2"><input type="text" data-q="q1a" placeholder="نفر اول"><input type="text" data-q="q1b" placeholder="نفر دوم"></div></div>
+        <div class="role-card"><b>جفت ۲ · خواندن و چک کردن ۵ صفحهٔ سایت (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">پیدا کردن ایراد، متن سخت یا منبع ضعیف در فقط ۵ صفحهٔ دانش‌سرا.</p><div class="grid2"><input type="text" data-q="q2a" placeholder="نفر اول"><input type="text" data-q="q2b" placeholder="نفر دوم"></div></div>
+        <div class="role-card"><b>جفت ۳ · دعوت جمع بعدی (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">دعوت ۳ مهمان تازه برای شب دوم تا حلقه بزرگ‌تر شود.</p><div class="grid2"><input type="text" data-q="q3a" placeholder="نفر اول"><input type="text" data-q="q3b" placeholder="نفر دوم"></div></div>
+        <div class="role-card"><b>گزینهٔ ۴ · فقط مهمان و بازیکن (کاملاً محترم!)</b><p class="small" style="margin:0">الان وقت کار ندارم ولی حتماً برای شب بازی بعدی خبرم کنید.</p><input type="text" data-q="q4" placeholder="اسامی دوستانِ میز…"></div>
+      </div>
+      <div style="margin-top:12px"><button type="button" class="btn ok" id="copyCohort">کپی خلاصهٔ قرارِ امشب برای گروه 📋</button></div>
+    </div>
+  </section>
+
+  <details class="sci">
+    <summary>برای پژوهشگران: نام علمی مفاهیم پشت این بازی در لایهٔ علم</summary>
+    <p class="small" style="margin:8px 0 0">«سکوت از سر تنهایی» ← <a href="../soc/#preference-falsification">تحریف ترجیحات (تیمور کوران)</a> · «قانون هم‌زمانی» ← <a href="../soc/#threshold-models-of-collective-behaviour">مدل آستانه (گرانووتر)</a> · «تضمین برای نقش‌های دوپهلو» ← <a href="../soc/#security-defection-credible-commitment">تعهد باورپذیر</a> و مذاکره مبتنی بر منافع · «اتفاق غیرمنتظرهٔ امروز» ← اصطکاک (کلاوزویتس).</p>
+  </details>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== 'pane-' + b.dataset.tab);
+  }));
+
+  document.querySelectorAll('.cp-id').forEach(b => b.addEventListener('click', () => {
+    const txt = $(b.dataset.id).textContent.trim();
+    navigator.clipboard?.writeText(txt);
+    const old = b.textContent; b.textContent = 'کپی شد ✓'; setTimeout(() => b.textContent = old, 1600);
+  }));
+
+  const ROLES = [
+    { open: true, col: '#9F1239', t: 'هستهٔ سخت (کارت آشکار)', dm: 'نقش تو در بازی امشب: «هستهٔ سخت (آشکار)». همه از اول می‌دانند تو هستهٔ سختی! هر شب در پیام خصوصی به گرداننده بگو کدام شهروند تنها را حذف کنی. اگر شهر تا پایان دور ۴ هم‌زمان نشود، تو برنده‌ای.' },
+    { open: true, col: '#9F1239', t: 'سانسورچی (کارت آشکار)', dm: 'نقش تو در بازی امشب: «سانسورچی (آشکار)». همه از اول تو را می‌شناسند! هر شب در پیام خصوصی به گرداننده بگو یا کدام نفر را فردا ساکت کنی، یا در گزارش نبض‌سنج خطا بیندازی تا شهر در تاریکی بماند.' },
+    { open: false, col: '#B45309', t: 'مأمور ناچار (نقش دوپهلو)', dm: 'نقش محرمانهٔ تو: «مأمور ناچار (دوپهلو)». اول بازی از سر نان شب و ترس کنار هستهٔ سختی. اگر شهروندها در روز فقط تهدید کنند کنار هستهٔ سخت می‌مانی؛ اما اگر تضمینِ امنیت دیدی و فهمیدی اکثریت بیدارند، شب به گرداننده بگو شلیک هستهٔ سخت را خنثی کنی و با شهر برنده شوی!' },
+    { open: false, col: '#5B4B8A', t: 'رانت‌خوار بقا (نقش دوپهلو)', dm: 'نقش محرمانهٔ تو: «رانت‌خوار بقا (دوپهلو)». تو دنبال ایدئولوژی نیستی؛ دنبال حفظ جان و دارایی‌ات هستی. با هر طرفی که بقایت را با قاعدهٔ روشن تضمین کند برنده‌ای! تهدید و فحش تو را کنار هستهٔ سخت قفل می‌کند.' },
+    { open: false, col: '#2A6F7A', t: 'نبض‌سنج (شکنندهٔ مه)', dm: 'نقش محرمانهٔ تو: «نبض‌سنج (شهروند)». هر شب در پیام خصوصی از گرداننده بپرس «چند نفر واقعاً آمادهٔ همراهی‌اند؟» تا بدون لو رفتن به جمع بفهمانی تنها نیستند.' },
+    { open: false, col: '#2F6B4F', t: 'پل‌ساز و متخصص (ضامن فردا)', dm: 'نقش محرمانهٔ تو: «پل‌ساز و متخصص (شهروند)». هر شب در پیام خصوصی بگو از کدام نفر مراقبت کنی؛ و یک بار در روز «برنامهٔ روشن فردا و تضمین» را اعلام کن تا نقش‌های دوپهلو جبهه عوض کنند!' },
+    { open: false, col: '#0A6B60', t: 'شهروند و اصناف', dm: 'نقش محرمانهٔ تو: «شهروند / اصناف». پایان هر روز در پیام خصوصی به گرداننده می‌نویسی «سکوت» یا «همراهی». اگر هم‌زمان به نصاب برسید شهر می‌برد؛ اگر تنها بنویسی «همراهی» شب در خطری!' }
+  ];
+  const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  $('shuffleBtn').onclick = () => {
+    const names = $('names').value.split(/[\n,،]+/).map(x => x.trim()).filter(Boolean);
+    if (names.length < 6) { alert('حداقل ۶ اسم وارد کن (بهترین حالت ۸ تا ۱۰ نفر است).'); return; }
+    const deck = ROLES.slice(0, 6);
+    while (deck.length < names.length) deck.push(ROLES[6]);
+    const dealt = shuffle(deck.slice(0, names.length)).map((r, i) => ({ name: names[i], r }));
+    const opens = dealt.filter(x => x.r.open);
+    const th = Math.ceil(names.length * 0.5);
+    $('openBanner').hidden = false;
+    $('openBanner').innerHTML = `<b>در دقیقهٔ ۱۰ این دو اسم را بلند در میت اعلام کن:</b><br>` +
+      opens.map(o => `• <b>${esc(o.name)}</b> ← ${esc(o.r.t)}`).join('<br>') +
+      `<br><span class="small">نصاب برد هم‌زمان برای ${fa(names.length)} نفر: <b>${fa(th)} پیام «همراهی» در یک روز</b></span>`;
+    $('dealt').innerHTML = dealt.map((x, i) => `
+      <div class="role-card">
+        <div class="role-head"><b>${fa(i + 1)}. ${esc(x.name)}</b><span class="badge" style="background:${x.r.col}">${esc(x.r.t)}</span></div>
+        <p class="small" style="margin:0">${esc(x.r.dm)}</p>
+        <button type="button" class="ghost cp" data-m="${encodeURIComponent(`سلام ${x.name} جان،\n${x.r.dm}`)}">کپی پیام خصوصی برای ${esc(x.name)} 📋</button>
+      </div>`).join('');
+  };
+  $('dealt').addEventListener('click', e => {
+    const b = e.target.closest('.cp'); if (!b) return;
+    navigator.clipboard?.writeText(decodeURIComponent(b.dataset.m));
+    const old = b.textContent; b.textContent = 'کپی شد ✓'; setTimeout(() => b.textContent = old, 1600);
+  });
+
+  const TELE = [
+    { k: '۱ · شروع (۱۰ دقیقه)', say: '«خوش اومدید! امشب ۴۵ دقیقه بازی مافیای وارونه رو تست می‌کنیم و بعدش ۲۰ دقیقه نقدش می‌کنیم. تنها فرقش با مافیای عادی اینه که دو نفر مافیا از اول معلوم‌اند — اما چراغ شهر خاموشه!»', ask: 'تب ۵ (قوانین ساده) را ۲ دقیقه روی صفحه به اشتراک بگذار، نام دو کارت آشکار را بگو و چک کن همه پیام خصوصی نقششان را گرفته باشند.' },
+    { k: '۲ · بحث روز', say: '«صبح بخیر شهر! اتفاقِ غیرمنتظرهٔ امروز رو می‌کشم… هر نفر ۴۵ ثانیه وقت داره. حواستون باشه دعوای داخلی وقت شهر رو می‌سوزونه!»', ask: 'تایمر ۴۵ ثانیه را بزن و در تب ۳ هر اتهام داخلی یا پل‌سازی را با یک کلیک ثبت کن.' },
+    { k: '۳ · رأی مخفی هم‌زمانی', say: '«پایان روز! الان همه فقط یک کلمه در پیام خصوصی برای من بفرستید: «سکوت» یا «همراهی». اگر هم‌زمان به نصاب برسید شهر می‌بره!»', ask: 'اگر تعداد «همراهی» به نصاب رسید: برد سیمرغ! اگر کمتر بود: بگو چند نفر نوشتند و وارد شب شو.' },
+    { k: '۴ · شب (نوبت ۱ تا ۳)', say: '«شب می‌شه؛ همه میکروفون‌ها بسته و چشم‌ها بسته. نوبت اول (هستهٔ سخت و سانسورچی)، بعد نوبت دوم (پل‌ساز و مأمور ناچار)، و آخر نبض‌سنج در پیام خصوصی پیام بدن.»', ask: 'ببین آیا پل‌ساز یا چرخش مأمور ناچار شلیک امشب را خنثی کرد یا نه.' },
+    { k: '۵ · آینهٔ جمعی (۲۰ دقیقه)', say: '«بازی تموم شد! قبل از هر چیز ببینیم آینهٔ امشب چی می‌گه… دور اول چرا نوشتید سکوت؟ کجا وقتمون سر دعوای با خودمون رفت؟»', ask: 'نوار تب ۳ را روی صفحه به اشتراک بگذار و بگذار مهمان‌ها ۱۵ دقیقه آزادانه حرف بزنند (خودت شنونده باش!).' },
+    { k: '۶ · شروع ۱۴ روزه (۱۵ دقیقه)', say: '«اگه انرژی امشب چسبید، هیچ کار سنگینی نمی‌خوام: فقط ۲ ساعت در کل دو هفته، همیشه دوتایی! گزینهٔ ۴ (فقط بازیکن) هم کاملاً محترمه.»', ask: 'تب ۵ را روی صفحه به اشتراک بگذار، اسامی جفت‌ها و تاریخ دقیق شب دوم را همان لحظه پر کن و خلاصه را در گروه بفرست.' }
+  ];
+  let tIdx = 0;
+  function renderTele() {
+    $('teleSteps').innerHTML = TELE.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === tIdx}">${x.k}</button>`).join('');
+    const c = TELE[tIdx];
+    $('teleBody').innerHTML = `<div class="say"><b>دقیقاً چه بگویی:</b><br>${c.say}</div><p class="small"><b>کار گرداننده در این مرحله:</b> ${c.ask}</p>`;
+  }
+  $('teleSteps').onclick = e => { const b = e.target.closest('button'); if (b) { tIdx = +b.dataset.i; renderTele(); } };
+  renderTele();
+
+  let acc = 0, brg = 0;
+  function renderMeter() {
+    const tot = acc + brg;
+    const pa = tot ? Math.round(acc / tot * 100) : 50, pb = tot ? 100 - pa : 50;
+    $('barAccuse').style.width = pa + '%'; $('barBridge').style.width = pb + '%';
+    $('txtAccuse').textContent = `اتهام و تفرقهٔ داخلی: ${fa(acc)} مورد (${fa(pa)}٪)`;
+    $('txtBridge').textContent = `پل‌سازی و گفت‌وگوی سازنده: ${fa(brg)} مورد (${fa(pb)}٪)`;
+  }
+  $('addAccuse').onclick = () => { acc++; renderMeter(); };
+  $('addBridge').onclick = () => { brg++; renderMeter(); };
+  $('resetMeter').onclick = () => { acc = 0; brg = 0; renderMeter(); };
+
+  let sec = 45, initS = 45, iv = null;
+  const showT = () => { $('tVal').textContent = fa(`${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`); };
+  document.querySelectorAll('.preset-t').forEach(b => b.onclick = () => { clearInterval(iv); iv = null; initS = +b.dataset.s; sec = initS; showT(); });
+  $('tToggle').onclick = () => { if (iv) { clearInterval(iv); iv = null; return; } iv = setInterval(() => { if (sec > 0) { sec--; showT(); } else { clearInterval(iv); iv = null; } }, 1000); };
+  $('tReset').onclick = () => { clearInterval(iv); iv = null; sec = initS; showT(); };
+
+  const FRIC = [
+    ['قطعی اینترنت و مه‌گرفتگی', 'امروز کسی حق ندارد عدد دقیق نبض شب گذشته را بگوید؛ فقط می‌توانید بگویید «کم / متوسط / نزدیک نصاب».'],
+    ['شایعهٔ تفرقه‌افکن', 'اگر در بحث امروز کسی مستقیم به یک شهروند دیگر اتهام بزند، زمان صحبت نفر بعدی ۱۵ ثانیه کمتر می‌شود!'],
+    ['تهدیدِ بدون راه‌حل', 'اگر امروز کسی تهدید به انتقام کور کند، چرخش دو نقش دوپهلو (رانت‌خوار و مأمور ناچار) یک پله سخت‌تر می‌شود.'],
+    ['روزنهٔ هم‌صدایی ساده', 'همه می‌توانند هم‌زمان در چت عمومی میت فقط یک پر 🪶 بفرستند یا نفرستند (بدون خطر حذف شبانه) تا فضا روشن‌تر شود.'],
+    ['فشار اقتصادی روی رانت', 'هزینهٔ ماندن بالا رفت! اگر امروز برنامهٔ روشن فردا روی میز باشد، رانت‌خوار می‌تواند فوراً به جمع شهر بپیوندد.']
+  ];
+  let fi = 0;
+  $('drawF').onclick = () => { const c = FRIC[fi % FRIC.length]; fi++; $('fBox').innerHTML = `<b>اتفاق #${fa(fi)} — ${c[0]}</b><br>${c[1]}`; };
+
+  $('copyCohort').onclick = () => {
+    const v = k => (document.querySelector(`[data-q="${k}"]`)?.value || '').trim() || '—';
+    const dt = $('nextDate').value.trim() || '(در گروه اعلام می‌شود)';
+    const out = [
+      '🪶 خلاصهٔ دورهمی امشب و قرار ۱۴ روزه (هر نفر ۲ ساعت · دوتایی):',
+      `• جفت ۱ (بازی و گردانندگی دور دوم): ${v('q1a')} و ${v('q1b')}`,
+      `• جفت ۲ (چک کردن ۵ صفحهٔ دانش‌سرا): ${v('q2a')} و ${v('q2b')}`,
+      `• جفت ۳ (دعوت ۳ مهمان تازه): ${v('q3a')} و ${v('q3b')}`,
+      `• دوستانِ میز برای شب دوم: ${v('q4')}`,
+      `📅 قرار شب دوم: ${dt}`
+    ].join('\n');
+    navigator.clipboard?.writeText(out);
+    $('copyCohort').textContent = 'خلاصه کپی شد ✓';
+    setTimeout(() => $('copyCohort').textContent = 'کپی خلاصهٔ قرارِ امشب برای گروه 📋', 1800);
+  };
+})();
+</script>
+</body>
+</html>

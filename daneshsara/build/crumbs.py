@@ -8,12 +8,12 @@ E = html.escape
 PSY_TOOLS = {'graph','land','body','emotions','timeline','heat','river','lineage','prism','path','effect','evidence',
              'debate','guess','lab','scales','learn','library','atlas2','explore','compare-theories'}
 WIKI = {'psy':'ویکی روان‌شناسی','soc':'ویکی جامعه','phil':'ویکی فلسفه','tabar':'ویکی تبار و ژنتیک',
-        'tarikh':'ویکی تاریخ و ایران‌شناسی','miyan':'ویکی ارتباط رشته‌ها','iran':'ویکی ایران','simorgh':'ویکی سیمرغ','sakht':'ساخت ایران'}
-LAYER = {'psy':('لایهٔ علم','index.html#layers'),'soc':('لایهٔ علم','index.html#layers'),
-         'phil':('لایهٔ علم','index.html#layers'),'tabar':('لایهٔ علم','index.html#layers'),
-         'tarikh':('لایهٔ علم','index.html#layers'),
-         'miyan':('لایهٔ علم','index.html#layers'),'atlas':('لایهٔ علم','index.html#layers'),
-         'iran':('لایهٔ ایران','index.html#layers'),'simorgh':('لایهٔ سیمرغ','index.html#layers'),'sakht':('لایهٔ ساخت','index.html#layers'),
+        'tarikh':'ویکی تاریخ و ایران‌شناسی','zaban':'ویکی زبان و نشانه','miyan':'ویکی ارتباط رشته‌ها','iran':'ویکی ایران','simorgh':'ویکی سیمرغ','sakht':'ساخت ایران'}
+LAYER = {'psy':('لایهٔ علم','index.html#rings'),'soc':('لایهٔ علم','index.html#rings'),
+         'phil':('لایهٔ علم','index.html#rings'),'tabar':('لایهٔ علم','index.html#rings'),
+         'tarikh':('لایهٔ علم','index.html#rings'),'zaban':('لایهٔ علم','index.html#rings'),
+         'miyan':('لایهٔ علم','index.html#rings'),'atlas':('لایهٔ علم','index.html#rings'),
+         'iran':('لایهٔ ایران','index.html#rings'),'simorgh':('لایهٔ سیمرغ','index.html#rings'),'sakht':('لایهٔ ساخت','index.html#rings'),
          'core':('هستهٔ مشترک','atlas/sitemap.html')}
 
 CSS = ('<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));'
@@ -24,10 +24,10 @@ CSS = ('<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding
 
 def title_of(s, fallback):
     m = re.search(r'<title[^>]*>(.*?)</title>', s, re.S)
-    t = re.sub(r'\s+', ' ', re.sub('<[^>]*>', '', m.group(1))).strip() if m else ''
+    t = html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]*>', '', m.group(1))).strip()) if m else ''
     if not t:
         m = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
-        t = re.sub(r'\s+', ' ', re.sub('<[^>]*>', '', m.group(1))).strip() if m else fallback
+        t = html.unescape(re.sub(r'\s+', ' ', re.sub('<[^>]*>', '', m.group(1))).strip()) if m else fallback
     t = re.split(r'\s*[|]\s*', t)[0].strip()
     t = re.sub(r'^ویکی\s[^—–|]{0,40}[—–]\s*', '', t).strip()
     t = re.sub(r'\s*[—–]\s*دانش‌سرا\s*$', '', t).strip()
@@ -76,7 +76,7 @@ for p in sorted(glob.glob(f'{R}/**/*.html', recursive=True)):
     if 'http-equiv="refresh"' in s: continue   # a redirect stub needs no breadcrumb
     s = re.sub(r'<nav class="ds-crumbs".*?</nav>\s*', '', s, flags=re.S)
     s = re.sub(r'<style id="ds-crumbs-css">.*?</style>\s*', '', s, flags=re.S)
-    s = re.sub(r'<script src="[^"]*core/nav\.js" defer></script>\s*', '', s)
+    s = re.sub(r'<script src="[^"]*(?:core/)?nav\.js" defer></script>\s*', '', s)
     # drop the older, inconsistent breadcrumb bars so there is only one
     s = re.sub(r'<div class="crumbs"[^>]*>.*?</div>\s*', '', s, count=1, flags=re.S)
     tr = trail(rel, s)

@@ -52,7 +52,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 const COL = {wiki: "#2a6f7a", iran: "#0a6b60", sim: "#b7791f", build: "#2f6b3a", atlas: "#5b4b8a", core: "#6b6b6b", ext: "#c45c26", product: "#b3261e"};
 const WCOL = {psy: "#0a6b60", soc: "#2a6f7a", phil: "#5b4b8a", tabar: "#c45c26", tarikh: "#8a6d2e"};
-const WNAME = {psy: "روان", soc: "جامعه", phil: "فلسفه", tabar: "تبار و ژنتیک", tarikh: "تاریخ و ایران‌شناسی"};
+const WNAME = {psy: "روان", soc: "جامعه", phil: "فلسفه", tabar: "تبار و ژنتیک", tarikh: "تاریخ و ایران‌شناسی", zaban: "زبان و نشانه", miyan: "ارتباط رشته‌ها", atlas: "اطلس", iran: "ایران", simorgh: "سیمرغ", sakht: "ساخت ایران"};
 const N = Object.fromEntries(D.nodes.map(n => [n.id, n]));
 const link = p => /^https?:/.test(p[0]) ? p[0] : "../" + p[0];
 // ----- tree -----
@@ -101,10 +101,10 @@ function drawGraph() {
 }
 function side2(id) {
   const weak = [], pagePair = (a, b) => (D.edges.find(e => e[0] === a && e[1] === b) || [0, 0, 0])[2] + (D.edges.find(e => e[0] === b && e[1] === a) || [0, 0, 0])[2];
-  D.wl.forEach(([a, b, n]) => { const pp = pagePair(wikiHome[a], wikiHome[b]); if (n >= 10 && pp < 2) weak.push(`${WNAME[a]} ↔ ${WNAME[b]}: ${fa(n)} پیوند مفهومی ولی ${fa(pp)} پیوند میان صفحه‌های ویکی‌ها`); });
+  D.wl.forEach(([a, b, n]) => { const pp = pagePair(wikiHome[a], wikiHome[b]); if (n >= 10 && pp < 2) weak.push(`${WNAME[a] || a} ↔ ${WNAME[b] || b}: ${fa(n)} پیوند مفهومی ولی ${fa(pp)} پیوند میان صفحه‌های ویکی‌ها`); });
   let h;
   if (id) { const n = GM[id]; const out = D.edges.filter(e => e[0] === id).sort((a, b) => b[2] - a[2]), inn = D.edges.filter(e => e[1] === id).sort((a, b) => b[2] - a[2]); h = `<h2>${esc(n.l)}</h2>${n.s ? `<span class="badge w">${esc(n.s)}</span>` : ""}<p>${esc(n.n)}</p><p>${fa(n.p.length)} صفحه.</p><h3>پیوند می‌دهد به</h3>${out.length ? out.map(e => `<p class="note">${esc(GM[e[1]] ? GM[e[1]].l : e[1])}: ${fa(e[2])}</p>`).join("") : "<p class='note'>هیچ گروه دیگری</p>"}<h3>پیوند می‌گیرد از</h3>${inn.length ? inn.map(e => `<p class="note">${esc(GM[e[0]] ? GM[e[0]].l : e[0])}: ${fa(e[2])}</p>`).join("") : "<p class='note'>هیچ گروه دیگری</p>"}${n.orph.length ? `<h3>صفحه‌های بی‌پیوند (${fa(n.orph.length)})</h3>${D.orphans.filter(o => n.orph.includes(o[0])).map(o => `<a href="../${esc(o[0])}">${esc(o[1])}</a>`).join("")}` : ""}`; }
-  else h = `<h2>نقاط ضعف ارتباط</h2><p class="note">روی یک گروه بزنید تا ورودی و خروجی‌اش را ببینید.</p><h3><span class="badge r">قرمز</span> صفحه‌های بی‌پیوند (${fa(D.orphans.length)})</h3><p class="note">این صفحه‌ها در سایت لینکی از هیچ صفحهٔ دیگر ندارند:</p>${D.orphans.map(o => `<a href="../${esc(o[0])}">${esc(o[1])}</a>`).join("")}${weak.length ? `<h3>ارتباط‌های ضعیف</h3>${weak.map(w => `<p class="note">${esc(w)}</p>`).join("")}` : ""}<h3>ویکی‌ها از نظر مفهومی چقدر به هم وصل‌اند؟</h3>${D.wl.sort((a, b) => b[2] - a[2]).map(e => `<p class="note">${WNAME[e[0]]} ↔ ${WNAME[e[1]]}: ${fa(e[2])} پیوند</p>`).join("")}`;
+  else h = `<h2>نقاط ضعف ارتباط</h2><p class="note">روی یک گروه بزنید تا ورودی و خروجی‌اش را ببینید.</p><h3><span class="badge r">قرمز</span> صفحه‌های بی‌پیوند (${fa(D.orphans.length)})</h3><p class="note">این صفحه‌ها در سایت لینکی از هیچ صفحهٔ دیگر ندارند:</p>${D.orphans.map(o => `<a href="../${esc(o[0])}">${esc(o[1])}</a>`).join("")}${weak.length ? `<h3>ارتباط‌های ضعیف</h3>${weak.map(w => `<p class="note">${esc(w)}</p>`).join("")}` : ""}<h3>ویکی‌ها از نظر مفهومی چقدر به هم وصل‌اند؟</h3>${D.wl.sort((a, b) => b[2] - a[2]).map(e => `<p class="note">${esc(WNAME[e[0]] || e[0])} ↔ ${esc(WNAME[e[1]] || e[1])}: ${fa(e[2])} پیوند</p>`).join("")}`;
   $("side2").innerHTML = h;
 }
 $("graph").addEventListener("click", e => { const g = e.target.closest("[data-g]"); side2(g ? g.dataset.g : null); });
