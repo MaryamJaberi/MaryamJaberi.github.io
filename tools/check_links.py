@@ -25,7 +25,7 @@ BLOCKED = {401, 403, 429, 999}          # the host answered, but not to a robot
 CLOSED_TEST = {                         # closed-test URLs return 404 until the visitor joins the tester group
     "https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour",
 }
-SKIP = ("mailto:", "tel:", "data:", "javascript:", "#")
+SKIP = ("mailto:", "tel:", "data:", "javascript:", "about:", "#")
 ATTR = re.compile(r'(?<![\w-])(?:href|src)="([^"]+)"')   # not data-src="…"
 
 

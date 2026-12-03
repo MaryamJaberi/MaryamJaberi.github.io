@@ -20,10 +20,13 @@ BETA_WEB = "https://play.google.com/apps/testing/io.github.maryamjaberi.dour"
 
 # Product links (same for both languages; the apps pick their own language).
 URL = {
-    "tw": "wellbeing-check/", "planet": SITE + "earth-through-time/", "tik": SITE + "Dour/",
+    "tw": "wellbeing-check/", "planet": "iran-myth-atlas/", "tik": SITE + "Dour/",
     "poly": SITE + "Language-Learning-Party-Game/", "bazaar": "daneshsara/", "night": "mafia/",
     "verse": SITE + "ganjoor-no/", "side": "https://index-alpha-one-81.vercel.app/", "darang": "darang/",
 }
+URL_CHRONO = SITE + "earth-through-time/"
+URL_TABAR = "daneshsara/tabar/"
+URL_SIMORGH = "daneshsara/simorgh/"
 CODE = {
     "planet": GH + "/earth-through-time-new", "tik": GH + "/Dour-new", "poly": GH + "/Language-Learning-Party-Game-new",
     "night": GH + "/Mafia-new", "verse": GH + "/ganjoor-no-new",
@@ -36,7 +39,7 @@ EN = dict(
     desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; ten products of her own.",
     skip="Skip to selected work",
     nav=dict(work="Work", how="How I work", xp="Experience", cv="CV", contact="Contact"),
-    names=dict(tw="Teamweather", planet="Once Upon a Planet", tik="Tik-Tak", poly="Polyglot Party",
+    names=dict(tw="Teamweather", planet="Myth & Time Atlas", tik="Tik-Tak", poly="Polyglot Party",
                bazaar="Knowledge Bazaar", night="Night Shift", verse="Slow Verse", side="Side by Side",
                darang="Pause", park="ParkShare"),
     kicker="Product Manager & Product Designer · Rotterdam",
@@ -79,33 +82,34 @@ EN = dict(
                     ("built", "Live on Google Play & offline PWA; CEFR-levelled learning spin-off with Android closed beta"),
                     ("status", "Live on web & Google Play; playtests with real groups underway")]),
         dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
-             p="Two linked Persian knowledge systems: Ganjoor No puts 246 poets on a zoomable timeline, birthplace map and Shahnameh family tree; Daneshsara connects five science wikis (psychology, sociology, genetics, philosophy, linguistics) plus public Simorgh and Iran layers via 25 mapped bridges with graded sources.",
+             p="Two linked Persian knowledge ecosystems: Ganjoor No maps 246 poets across timelines, birthplaces and Shahnameh trees (linked directly into Daneshsara's myth patterns); Daneshsara unifies interlinked wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers.",
              facts=[("role", "Product & information architecture, shared JSON schema, automated validation"),
-                    ("built", "5 pan-and-zoom literary views on Ganjoor's API + 5 interlinked wikis, public Simorgh & Iran layers, validate.py CI"),
-                    ("decision", "Show the whole map first, grade every source, and keep cross-disciplinary links verifiable")]),
+                    ("built", "5 pan-and-zoom literary views on Ganjoor's API + interlinked wikis (including Tabar & genetics), public Simorgh & Iran layers, validate.py CI"),
+                    ("decision", "Show the whole map first, grade every source, and keep cross-disciplinary bridges verifiable")]),
     ],
     spotlight=dict(
-        eyebrow="Spotlight · Deep-time & myth atlas",
-        title="Once Upon a Planet",
-        aka="Chrono Atlas & Iran Myth Atlas",
-        p="Drag one log-scale band from the Big Bang to 1,000 years ahead and watch tectonic plates, life, humans and science move together. A true-scale strip underneath reveals how thin the human story really is — paired with Tabar (Persian human-origins wiki) and the unified Iran-Zamin & Earth Myth Atlas.",
-        cta_open="Open Chrono Atlas",
-        cta_myth="Iran Myth Atlas",
+        eyebrow="Spotlight · Unified Deep-Time, Myths & Genetics",
+        title="Iran-Zamin & Deep-Time Atlas",
+        aka="Iran Myth Atlas · Chrono Atlas · Tabar & Genetics",
+        p="Chrono Atlas (Earth Through Time) evolved into two connected destinations: the unified Iran-Zamin & Earth Myth Atlas — merging tectonic deep time with illustrated comparative myth journeys (Cyrus/Oedipus, Haft-Khan/Odyssey/Gilgamesh, Siavash, Rostam, Iskandar) — while its human-origins and genetics branch became Tabar inside Daneshsara.",
+        cta_open="Open Myth & Time Atlas",
+        cta_tabar="Tabar & Genetics",
+        cta_chrono="Deep-time slider",
         cta_case="Read the case study",
-        layer_labels=["Earth & map", "Life", "Humans", "Science of the age"],
+        layer_labels=["Earth & map", "Life & genetics", "Myths & humans", "Science & sources"],
         eras=[
-            ("13.8B years ago", "Big Bang & early Earth", "Universe expands; billions of years later Earth cools into crust and oceans.", "Pre-biotic chemistry; no living organisms yet.", "Not yet on the timeline — 99.997% of history precedes us.", "Cosmology, stellar nucleosynthesis and planetary formation."),
-            ("250M years ago", "Pangaea supercontinent", "Plate model (Merdith et al. 2021) shows today's Tehran on the Cimmerian margin.", "Permian recovery gives way to early dinosaurs and conifers.", "Still 250 million years away.", "Paleogeography, plate tectonics and deep-time stratigraphy."),
-            ("300K years ago", "Dawn of Homo sapiens", "Modern continents in place; ice-age corridors open and close across Africa and Eurasia.", "Megafauna coexists with spreading hominins.", "Homo sapiens emerges in Africa; linked to the Persian Tabar origins wiki.", "Paleoanthropology, ancient DNA and archaeological dating."),
-            ("+1,000 years", "Projected futures", "Explicitly labelled as projections, never forecasts; sea-level and climate bands.", "Managed ecosystems, restoration and synthetic biology.", "Multi-generational stewardship and planetary-scale societies.", "Climate modelling, foresight scenarios and uncertainty bounds."),
+            ("13.8B years ago", "Big Bang & early Earth", "Universe expands; billions of years later Earth cools into crust and oceans.", "Pre-biotic chemistry; no living organisms yet.", "99.997% of deep time precedes human stories.", "Cosmology, planetary formation and deep-time stratigraphy."),
+            ("250M years ago", "Pangaea & Iran-Zamin", "Plate model (Merdith et al. 2021) anchors today's Iran on the Cimmerian margin.", "Permian recovery gives way to early dinosaurs and conifers.", "Geological stage set long before human settlement.", "Paleogeography, plate tectonics and published plate models."),
+            ("300K years ago", "Tabar: Human origins", "Ice-age corridors open and close across Africa, the Iranian plateau and Eurasia.", "Ancient DNA & population genetics tracked inside Daneshsara's Tabar wiki.", "Homo sapiens migrations and early peoples' traits.", "Paleoanthropology, ancient DNA and archaeological dating."),
+            ("Ancient eras", "Comparative Myth Atlas", "Three calm map views uniting Iran-Zamin with Mesopotamia, Greece and India.", "Cultural evolution alongside genetic and geographic lineages.", "Illustrated step-by-step dossiers: Oedipus/Cyrus/Fereydun, Odyssey/Gilgamesh/Haft-Khan, Siavash, Iskandar.", "Comparative mythology linked directly to Ganjoor No and Daneshsara."),
         ],
     ),
     lenses=[
         ("all", "All work", "Showing all flagship products across PM strategy, B2B service design, games and knowledge systems."),
         ("pm", "PM hiring lens", "Highlighting enterprise-ready B2B framing, Dutch compliance, Google Play release and QA discipline."),
-        ("design", "Design & data lens", "Highlighting information architecture, zoomable literary/scientific visualisations and game UX."),
+        ("design", "Design & data lens", "Highlighting information architecture, unified myth/time/genetics atlases, literary visualisations and game UX."),
     ],
-    open_ganjoor="Open Ganjoor No", open_danesh="Open Daneshsara",
+    open_ganjoor="Open Ganjoor No", open_danesh="Open Daneshsara", open_simorgh="Simorgh",
     more_h="Product lab",
     more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and federated matching.",
     more=[
@@ -144,7 +148,7 @@ FA = dict(
     desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و ده محصول از خودش.",
     skip="رفتن به نمونه‌کارها",
     nav=dict(work="کارها", how="روش کار", xp="سابقه", cv="رزومه", contact="تماس"),
-    names=dict(tw="هوای تیم", planet="روزی روزگاری، زمین", tik="تیک‌تاک", poly="مهمانی زبان‌ها",
+    names=dict(tw="هوای تیم", planet="اطلس ایران‌زمین و زمان", tik="تیک‌تاک", poly="مهمانی زبان‌ها",
                bazaar="بازارچهٔ دانش", night="شب‌گردان", verse="شعرِ آهسته", side="شانه‌به‌شانه",
                darang="درنگ", park="پارک‌شر"),
     kicker="مدیر محصول و طراح محصول · روتردام",
@@ -187,33 +191,34 @@ FA = dict(
                     ("built", "زنده در گوگل پلی و وب‌اپ آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
                     ("status", "منتشرشده در وب و گوگل پلی؛ بازی‌آزمایی با گروه‌های واقعی در جریان است")]),
         dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
-             p="دو سامانهٔ به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند؛ «دانش‌سرا» پنج ویکی علمی (روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه، زبان‌شناسی) به همراه بخش‌های عمومی سیمرغ و ایران را با ۲۵ پلِ میان‌رشته‌ای و منبع درجه‌بندی‌شده به هم وصل می‌کند.",
+             p="دو زیست‌بوم به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند و به الگوهای اسطوره‌ای دانش‌سرا وصل می‌شود؛ «دانش‌سرا» ویکی‌های روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ را به همراه بخش‌های عمومی سیمرغ، ایران و ساخت ایران به هم پیوند می‌دهد.",
              facts=[("role", "معماری اطلاعات و محصول، اسکیمای مشترک داده، اعتبارسنجی خودکار"),
-                    ("built", "۵ نمای گردش‌پذیر روی رابط باز گنجور + ۵ ویکی پیوسته، لایه‌های عمومی سیمرغ و ایران، کنترل کیفیت validate.py"),
-                    ("decision", "اول کل نقشه و بعد جزئیات؛ هر منبع درجه‌بندی می‌شود و پیوندهای میان‌رشته‌ای قابل راستی‌آزمایی‌اند")]),
+                    ("built", "۵ نمای گردش‌پذیر روی رابط باز گنجور + ویکی‌های پیوسته (از جمله تبار و ژنتیک)، لایه‌های عمومی سیمرغ و ایران، validate.py"),
+                    ("decision", "اول کل نقشه و بعد جزئیات؛ هر منبع درجه‌بندی می‌شود و پل‌های میان‌رشته‌ای قابل راستی‌آزمایی‌اند")]),
     ],
     spotlight=dict(
-        eyebrow="بخش ویژه · اطلس زمان عمیق و اسطوره",
-        title="روزی روزگاری، زمین",
-        aka="Chrono Atlas و اطلس ایران‌زمین",
-        p="یک نوار لگاریتمی را از مهبانگ تا ۱۰۰۰ سال بعد بکشید و هم‌زمان جابه‌جایی ورقه‌های تکتونیک، زیست، انسان و علم هر دوره را ببینید. نوار مقیاس واقعی زیر آن نشان می‌دهد داستان انسان چقدر باریک است — همراه با ویکی فارسی «تبار» و اطلس یکپارچهٔ تاریخ و اسطوره‌های ایران‌زمین.",
-        cta_open="باز کردن اطلس زمان",
-        cta_myth="اطلس اسطوره‌های ایران‌زمین",
+        eyebrow="بخش ویژه · ادغام زمان عمیق، اسطوره و ژنتیک",
+        title="اطلس ایران‌زمین و زمان",
+        aka="اطلس اسطوره‌ها · کرونو اطلس · تبار و ژنتیک",
+        p="پروژهٔ کرونو اطلس (زمین در گذر زمان) در دو مسیر زنده ادغام و کامل شد: یک سو به «اطلس تاریخ و اسطوره‌های ایران‌زمین» پیوست (نقشهٔ زمان عمیق کنار پرونده‌های تطبیقی کوروش/ادیپ، هفت‌خوان/ادیسه/گیلگمش، سیاوش، رستم و اسکندر) و سوی دیگرش دربارهٔ خاستگاه انسان به ویکی «تبار و ژنتیک» در دانش‌سرا منتقل شد.",
+        cta_open="باز کردن اطلس ایران‌زمین",
+        cta_tabar="تبار و ژنتیک در دانش‌سرا",
+        cta_chrono="خط زمان زمین",
         cta_case="خواندن کیس‌استادی",
-        layer_labels=["زمین و نقشه", "زیست", "انسان", "علم آن عصر"],
+        layer_labels=["زمین و نقشه", "زیست و ژنتیک", "اسطوره و انسان", "علم و منابع"],
         eras=[
-            ("۱۳٫۸ میلیارد سال پیش", "مهبانگ تا زمین آغازین", "جهان منبسط می‌شود؛ میلیاردها سال بعد زمین با پوسته و اقیانوس سرد می‌شود.", "شیمی پیشازیستی؛ هنوز موجود زنده‌ای شکل نگرفته است.", "هنوز روی خط زمان نیستیم — ۹۹٫۹۹۷٪ تاریخ پیش از ماست.", "کیهان‌شناسی، سنتز هسته‌ای ستاره‌ای و شکل‌گیری سیاره‌ها."),
-            ("۲۵۰ میلیون سال پیش", "ابرقارهٔ پانگه‌آ", "مدل ورقه‌های تکتونیک (Merdith و همکاران ۲۰۲۱) جای تهرانِ امروز را در حاشیهٔ سیمری نشان می‌دهد.", "بازگشت زیست پس از پرمین و آغاز عصر دایناسورها و مخروطیان.", "هنوز ۲۵۰ میلیون سال تا ظهور انسان فاصله است.", "جغرافیای دیرینه، زمین‌ساخت ورقه‌ای و چینه‌شناسی."),
-            ("۳۰۰ هزار سال پیش", "طلوع انسان خردمند", "قاره‌های امروزی شکل گرفته‌اند؛ گذرگاه‌های عصر یخبندان در آفریقا و اوراسیا باز و بسته می‌شوند.", "جانوران غول‌پیکر هم‌زمان با گسترش انسان‌تباران.", "ظهور هوموساپینس در آفریقا؛ متصل به ویکی فارسی «تبار».", "دیرین‌انسان‌شناسی، DNA باستانی و تاریخ‌گذاری باستان‌شناختی."),
-            ("۱۰۰۰ سال آینده", "سناریوهای پیش‌بینی‌شده", "به‌صراحت با برچسب «برآورد» (نه پیش‌گویی قطعی)؛ نوارهای اقلیم و سطح دریا.", "بوم‌سازگان‌های مدیریت‌شده، بازسازی طبیعت و زیست‌شناسی مصنوعی.", "مسئولیت بین‌نسلی و جامعه‌های در مقیاس سیاره‌ای.", "مدل‌سازی اقلیم، آینده‌پژوهی و کران‌های عدم‌قطعیت."),
+            ("۱۳٫۸ میلیارد سال پیش", "مهبانگ تا زمین آغازین", "جهان منبسط می‌شود؛ میلیاردها سال بعد زمین با پوسته و اقیانوس سرد می‌شود.", "شیمی پیشازیستی؛ هنوز موجود زنده‌ای شکل نگرفته است.", "۹۹٫۹۹۷٪ تاریخ زمین پیش از داستان‌های انسان گذشته است.", "کیهان‌شناسی، شکل‌گیری سیاره‌ها و چینه‌شناسی."),
+            ("۲۵۰ میلیون سال پیش", "پانگه‌آ و ایران‌زمین", "مدل ورقه‌های تکتونیک (Merdith 2021) جای ایرانِ امروز را در حاشیهٔ سیمری نشان می‌دهد.", "بازگشت زیست پس از پرمین و آغاز عصر دایناسورها و مخروطیان.", "صحنهٔ جغرافیایی میلیون‌ها سال پیش از استقرار انسان.", "جغرافیای دیرینه، زمین‌ساخت ورقه‌ای و مدل‌های علمی."),
+            ("۳۰۰ هزار سال پیش", "تبار: خاستگاه و ژنتیک", "گذرگاه‌های عصر یخبندان در آفریقا، فلات ایران و اوراسیا باز و بسته می‌شوند.", "DNA باستانی و ژنتیک جمعیت‌ها در ویکی «تبار و ژنتیک» دانش‌سرا.", "مهاجرت‌های هوموساپینس و ویژگی‌های مردمان کهن.", "دیرین‌انسان‌شناسی، ژنتیک باستانی و باستان‌شناسی."),
+            ("دوران کهن", "اطلس تطبیقی اسطوره‌ها", "سه نمای آرام نقشه که ایران‌زمین را به میان‌رودان، یونان و هند وصل می‌کند.", "تکامل فرهنگی هم‌پای تبار ژنتیکی و جغرافیایی.", "پرونده‌های مصور گام‌به‌گام: ادیپ/کوروش/فریدون، ادیسه/گیلگمش/هفت‌خوان، سیاوش، رستم و اسکندر.", "اسطوره‌شناسی تطبیقی با پیوند مستقیم به گنجور نو و دانش‌سرا."),
         ],
     ),
     lenses=[
         ("all", "همهٔ کارها", "نمایش همهٔ پرچمدارها در مدیریت محصول، طراحی خدمت B2B، بازی و معماری دانش."),
         ("pm", "لنز مدیریت محصول (PM)", "برجسته‌کردن تعریف مسئلهٔ B2B، انطباق با قوانین هلند، انتشار گوگل پلی و انضباط QA."),
-        ("design", "لنز طراحی و داده (UX)", "برجسته‌کردن معماری اطلاعات، مصورسازی ادبی/علمی و طراحی تجربهٔ بازی."),
+        ("design", "لنز طراحی و داده (UX)", "برجسته‌کردن معماری اطلاعات، اطلس یکپارچهٔ زمان/اسطوره/ژنتیک، مصورسازی ادبی و تجربهٔ بازی."),
     ],
-    open_ganjoor="باز کردن گنجور نو", open_danesh="باز کردن دانش‌سرا",
+    open_ganjoor="باز کردن گنجور نو", open_danesh="باز کردن دانش‌سرا", open_simorgh="ویکی سیمرغ",
     more_h="آزمایشگاه محصول",
     more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و شبکهٔ فدرال.",
     more=[
@@ -544,10 +549,10 @@ def home_page(t):
 <p class="aka">{t["aka"]}: <span class="ltr">{sp["aka"]}</span></p>{pulse_line(t, "planet")}
 <p class="lede">{sp["p"]}</p>
 <div class="links">
-<a class="btn gold" href="{URL["planet"]}">{sp["cta_open"]}</a>
-<a class="btn ghost" href="{rel}iran-myth-atlas/">{sp["cta_myth"]}</a>
-<a class="btn ghost" href="case/chrono-atlas.html">{sp["cta_case"]}</a>
-<a class="btn ghost sm" href="{CODE["planet"]}" target="_blank" rel="noopener">{t["code"]}</a>
+<a class="btn gold" href="{rel + URL["planet"]}">{sp["cta_open"]}</a>
+<a class="btn ghost" href="{rel + URL_TABAR}">{sp["cta_tabar"]}</a>
+<a class="btn ghost" href="{URL_CHRONO}">{sp["cta_chrono"]}</a>
+<a class="btn ghost sm" href="case/chrono-atlas.html">{sp["cta_case"]}</a>
 </div>
 </div>
 <div class="spotlight-shot"><img src="{img}atlas.webp" alt="{sp["title"]}" loading="lazy" width="1200" height="750"></div>
@@ -594,8 +599,9 @@ def home_page(t):
                 u = rel + URL[k] if not URL[k].startswith("http") else URL[k]
                 links = f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a><a class="textlink" href="{u}">{t["open_product"]}</a>'
         elif f.get("dual_knowledge"):
-            links = (f'<a class="btn sm solid" href="{URL["verse"]}">{t["open_ganjoor"]}</a>'
-                     f'<a class="btn sm" href="{rel + URL["bazaar"]}">{t["open_danesh"]}</a>'
+            links = (f'<a class="btn sm solid" href="{rel + URL["bazaar"]}">{t["open_danesh"]}</a>'
+                     f'<a class="btn sm" href="{URL["verse"]}">{t["open_ganjoor"]}</a>'
+                     f'<a class="textlink" href="{rel + URL_SIMORGH}">{t["open_simorgh"]}</a>'
                      f'<a class="textlink" href="{CODE["verse"]}" target="_blank" rel="noopener">{t["code"]}</a>')
         else:
             links = f'<a class="btn sm" href="{URL[k]}">{t["open"]}</a><a class="textlink" href="{CODE[k]}" target="_blank" rel="noopener">{t["code"]}</a>'
@@ -850,50 +856,50 @@ CASES = {
     "chrono-atlas": dict(
         icon="planet",
         en=dict(
-            title="Once Upon a Planet — case study — Maryam Jaberi",
-            desc="Case study: how I designed Chrono Atlas (Earth Through Time), a deep-time educational map from the Big Bang to 1,000 years ahead with tectonic plates, sourced layers and Tabar.",
-            h1="From the Big Bang to 1,000 years ahead",
-            lede="How I designed Chrono Atlas (Earth Through Time): one log-scale timeline linking tectonic plates, life, human origins and science — plus a true-scale strip that shows how thin human history really is.",
-            aka="Live as Chrono Atlas (Earth Through Time)",
-            overview=[("My role", "Product vision, release roadmap, data principles, information design"), ("Data", "Merdith et al. 2021 plate model, scholarly databases, Tabar wiki"),
-                      ("Layers", "Earth & map, Life, Humans, Science of the age"), ("Status", "Live interactive teaching atlas")],
-            cover=("atlas", "Chrono Atlas interactive deep-time map and logarithmic timeline"),
-            primary=("Open Chrono Atlas", "https://maryamjaberi.github.io/earth-through-time/"), secondary=("View source on GitHub", "https://github.com/MaryamJaberi/earth-through-time-new"),
+            title="Iran-Zamin & Deep-Time Atlas — case study — Maryam Jaberi",
+            desc="Case study: how Chrono Atlas (Earth Through Time) evolved and merged into the unified Iran-Zamin & Earth Myth Atlas and Daneshsara's Tabar & Genetics wiki.",
+            h1="From deep time to comparative myths and genetics",
+            lede="How Chrono Atlas (Earth Through Time) grew from a log-scale geological timeline into two unified destinations: the Iran-Zamin & Earth Myth Atlas on the map/narrative side, and Daneshsara's Tabar & Genetics wiki on the human-origins side.",
+            aka="Live as Iran Myth Atlas · Chrono Atlas · Tabar & Genetics",
+            overview=[("My role", "Product vision, information architecture, data principles, synthesis"), ("Merged into", "Iran Myth Atlas (iran-myth-atlas/) & Tabar & Genetics (daneshsara/tabar/)"),
+                      ("Layers", "Earth & map, Life & genetics, Comparative myths, Sources"), ("Status", "Live unified ecosystem")],
+            cover=("atlas", "Iran-Zamin & Deep-Time Atlas interactive map and logarithmic timeline"),
+            primary=("Open Myth & Time Atlas", "https://maryamjaberi.github.io/iran-myth-atlas/"), secondary=("Open Tabar & Genetics", "https://maryamjaberi.github.io/daneshsara/tabar/"),
             chapters=[
-                ("The problem", '''<p>Human intuition breaks completely at geological scales. Textbooks split the universe, plate tectonics, biological evolution and human history into separate chapters with incompatible timelines — so learners never feel how 13.8 billion years actually stack up.</p>
-<p class="quote">How might one interactive band let someone drag from the Big Bang to 1,000 years ahead and feel both the continuity and the true scale of time?</p>'''),
-                ("Information architecture", '''<p>To prevent cognitive overload across 14 billion years, every era is structured into four synchronised layers that move together as you scrub:</p>
-<ul><li><b>Earth &amp; map:</b> continental positions generated from the published plate model (Merdith et al. 2021), with today's Tehran marked so Persian learners can anchor deep time to a place they know.</li><li><b>Life:</b> major evolutionary transitions from pre-biotic chemistry to modern ecosystems.</li><li><b>Humans:</b> hominin emergence and societies, connected directly to <b>Tabar</b>, a Persian human-origins wiki built from academic podcasts, books and papers.</li><li><b>Science of the age:</b> how we know what we claim for each era.</li></ul>'''),
-                ("Decisions", '''<div class="decision"><div><b>Log-scale band + true-scale strip</b>The interactive slider uses a logarithmic scale so recent centuries are browsable; a linear strip underneath shows that Homo sapiens occupies a hairline at the far edge.</div><div class="no"><b>Instead of</b>One distorted timeline that quietly exaggerates the human era.</div></div>
-<div class="decision"><div><b>Show missing data as missing</b>When paleogeographic or historical records are uncertain or absent, the interface marks them explicitly.</div><div class="no"><b>Instead of</b>Rendering blank land that looks like "nothing happened there".</div></div>
-<div class="decision"><div><b>Projections, never forecasts</b>Future eras (+10, +100, +1,000 years) are clearly labelled as scientific projections with uncertainty bounds.</div><div class="no"><b>Instead of</b>Presenting speculative futures with the same visual certainty as measured fossils.</div></div>
-<div class="decision"><div><b>Every claim carries its source</b>A built-in catalogue of scholarly databases and Persian/English references backs the narrative.</div><div class="no"><b>Instead of</b>Unsourced AI-generated trivia that teachers cannot trust.</div></div>'''),
-                ("Result and next", '''<p>Chrono Atlas is live at <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">earth-through-time</a> with keyboard/play controls, four synchronised layers per era, paleogeographic maps and the Persian Tabar human-origins wiki.</p>
-<h3>What I'd do next</h3><ul><li>Classroom and self-learner usability tests to see where learners pause or get lost on the log-scale transition.</li><li>Side-by-side comparison mode to compare two eras directly on one screen.</li></ul>'''),
+                ("The problem", '''<p>Human intuition breaks across geological and cultural scales. Textbooks split plate tectonics, ancient genetics, and world mythology into separate silos — so learners never see how deep time, human migrations and comparative myths connect.</p>
+<p class="quote">How might one coherent architecture connect 13.8 billion years of Earth history, human genetics, and comparative Iranian and world myths without losing scientific honesty?</p>'''),
+                ("How the architecture evolved", '''<p>What started as a standalone deep-time slider (<a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">earth-through-time</a>) naturally split along two real user journeys and merged into stronger homes:</p>
+<ul><li><b>Iran-Zamin &amp; Earth Myth Atlas (<a class="textlink" href="https://maryamjaberi.github.io/iran-myth-atlas/">iran-myth-atlas/</a>):</b> combines deep-time tectonic geography (Merdith et al. 2021) with three calm map views, illustrated step-by-step myth journeys, character evolution, and comparative dossiers (Oedipus/Cyrus/Fereydun/Krishna, Odyssey/Gilgamesh/Haft-Khan/Sinbad, Siavash, Rostam/Sohrab, Iskandar).</li><li><b>Tabar &amp; Genetics (<a class="textlink" href="https://maryamjaberi.github.io/daneshsara/tabar/">daneshsara/tabar/</a>):</b> the human-origins, ancient DNA and population-genetics branch moved directly into Daneshsara so it could link across psychology, sociology, philosophy and history with graded sources.</li></ul>'''),
+                ("Decisions", '''<div class="decision"><div><b>Merge instead of duplicating</b>Rather than maintaining disconnected copies of human origins and myths, each branch merged into the ecosystem where readers actually explore it.</div><div class="no"><b>Instead of</b>Three overlapping standalone sites with diverging facts.</div></div>
+<div class="decision"><div><b>Log-scale band + true-scale strip</b>The deep-time slider stays browsable while a linear strip underneath reveals how thin the human era really is.</div><div class="no"><b>Instead of</b>A distorted timeline that quietly exaggerates recent centuries.</div></div>
+<div class="decision"><div><b>Show missing data as missing</b>Uncertain paleogeographic or historical records are marked explicitly, and future eras are labelled as projections, never forecasts.</div><div class="no"><b>Instead of</b>Rendering blank land or speculative futures with false certainty.</div></div>
+<div class="decision"><div><b>Cross-ecosystem links</b>Myth dossiers link into Ganjoor No's poetry archive and Daneshsara's wikis so every story is verifiable.</div><div class="no"><b>Instead of</b>Unsourced trivia trapped in one page.</div></div>'''),
+                ("Result and next", '''<p>The unified <a class="textlink" href="https://maryamjaberi.github.io/iran-myth-atlas/">Iran Myth Atlas</a>, <a class="textlink" href="https://maryamjaberi.github.io/daneshsara/tabar/">Tabar &amp; Genetics</a>, and the original <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">deep-time slider</a> are all live and interlinked.</p>
+<h3>What I'd do next</h3><ul><li>Usability sessions with learners moving between the myth map, Tabar genetics entries and Ganjoor No's verses.</li><li>Expanding comparative myth dossiers with museum artwork references and source grades.</li></ul>'''),
             ],
             next=("wellbeing-check.html", "A weather report for a team's inner climate"),
         ),
         fa=dict(
-            title="روزی روزگاری، زمین — کیس‌استادی — مریم جابری",
-            desc="کیس‌استادی: طراحی اطلس زمان (Chrono Atlas)، نقشهٔ آموزشی تعاملی از مهبانگ تا ۱۰۰۰ سال بعد با مدل ورقه‌های تکتونیک، لایه‌های منبع‌محور و ویکی تبار.",
-            h1="از مهبانگ تا هزار سال بعد روی یک نوار",
-            lede="چطور اطلس زمان (Chrono Atlas) را طراحی کردم: یک خط زمان لگاریتمی که ورقه‌های تکتونیک، زیست، خاستگاه انسان و علم هر عصر را به هم وصل می‌کند — با نوار مقیاس واقعی که نشان می‌دهد داستان انسان چقدر باریک است.",
-            aka="نام محصول: Chrono Atlas (Earth Through Time)",
-            overview=[("نقش من", "چشم‌انداز محصول، نقشهٔ راه، اصول داده، طراحی اطلاعات"), ("داده‌ها", "مدل ورقه‌های Merdith 2021، پایگاه‌های علمی، ویکی تبار"),
-                      ("لایه‌ها", "زمین و نقشه، زیست، انسان، علم آن عصر"), ("وضعیت", "منتشرشده و زنده به شکل اطلس آموزشی")],
-            cover=("atlas", "اطلس زمان تعاملی با نقشهٔ زمین و خط زمان لگاریتمی"),
-            primary=("باز کردن اطلس زمان", "https://maryamjaberi.github.io/earth-through-time/"), secondary=("دیدن کد در گیت‌هاب", "https://github.com/MaryamJaberi/earth-through-time-new"),
+            title="اطلس ایران‌زمین و زمان — کیس‌استادی — مریم جابری",
+            desc="کیس‌استادی: چطور کرونو اطلس (زمین در گذر زمان) با اطلس اسطوره‌های ایران‌زمین ادغام شد و شاخهٔ خاستگاه انسان آن به ویکی تبار و ژنتیک دانش‌سرا رفت.",
+            h1="از زمان عمیق تا اسطوره‌های تطبیقی و تبار و ژنتیک",
+            lede="چطور پروژهٔ کرونو اطلس (زمین در گذر زمان) از یک خط زمان زمین‌شناسی به دو مقصد یکپارچه تبدیل شد: «اطلس تاریخ و اسطوره‌های ایران‌زمین» در سوی نقشه و روایت، و ویکی «تبار و ژنتیک» در دانش‌سرا در سوی خاستگاه انسان.",
+            aka="نام محصول: اطلس ایران‌زمین · کرونو اطلس · تبار و ژنتیک",
+            overview=[("نقش من", "چشم‌انداز محصول، معماری اطلاعات، اصول داده، همگرایی"), ("ادغام‌شده در", "اطلس ایران‌زمین (iran-myth-atlas/) و تبار و ژنتیک (daneshsara/tabar/)"),
+                      ("لایه‌ها", "زمین و نقشه، زیست و ژنتیک، اسطوره‌های تطبیقی، منابع"), ("وضعیت", "زیست‌بوم زنده و یکپارچه")],
+            cover=("atlas", "اطلس ایران‌زمین و زمان با نقشهٔ تعاملی و خط زمان لگاریتمی"),
+            primary=("باز کردن اطلس ایران‌زمین", "https://maryamjaberi.github.io/iran-myth-atlas/"), secondary=("تبار و ژنتیک در دانش‌سرا", "https://maryamjaberi.github.io/daneshsara/tabar/"),
             chapters=[
-                ("مسئله", '''<p>شهود انسان در مقیاس‌های زمین‌شناسی کاملاً می‌شکند. کتاب‌های درسی کیهان‌شناسی، تکتونیک، فرگشت و تاریخ انسان را در فصل‌های جدا با مقیاس‌های ناسازگار می‌آورند؛ در نتیجه خواننده هیچ‌وقت حس نمی‌کند ۱۴ میلیارد سال واقعاً چطور روی هم چیده شده است.</p>
-<p class="quote">چطور می‌شود با یک نوار تعاملی از مهبانگ تا ۱۰۰۰ سال آینده حرکت کرد و هم پیوستگی و هم مقیاس واقعی زمان را یک‌جا حس کرد؟</p>'''),
-                ("معماری اطلاعات", '''<p>برای جلوگیری از شلوغی ذهنی در طول ۱۴ میلیارد سال، هر دوره در چهار لایهٔ هم‌زمان چیده شده که با حرکت نوار با هم عوض می‌شوند:</p>
-<ul><li><b>زمین و نقشه:</b> جای قاره‌ها از مدل علمی منتشرشده (Merdith و همکاران ۲۰۲۱) تولید شده و جای تهرانِ امروز روی آن مشخص است تا مخاطب فارسی‌زبان زمان عمیق را به مکانی آشنا گره بزند.</li><li><b>زیست:</b> گذارهای بزرگ فرگشتی از شیمی پیشازیستی تا زیست‌بوم‌های امروزی.</li><li><b>انسان:</b> پیدایش انسان‌تباران و جامعه‌ها، متصل به <b>ویکی فارسی تبار</b> (ساخته‌شده از منابع دانشگاهی، کتاب‌ها و گفت‌وگوهای علمی).</li><li><b>علم آن عصر:</b> اینکه اصلاً از کجا می‌دانیم در آن دوره چه گذشته است.</li></ul>'''),
-                ("تصمیم‌ها", '''<div class="decision"><div><b>نوار لگاریتمی + نوار مقیاس واقعی</b>نوار اصلی لگاریتمی است تا سده‌های اخیر قابل گشت‌وگذار باشند؛ نوار خطی زیر آن نشان می‌دهد کل تاریخ انسان فقط یک خط باریک در لبهٔ انتهایی است.</div><div class="no"><b>به‌جای</b>یک خط زمان تحریف‌شده که بی‌صدا دوران انسان را بزرگ‌نمایی می‌کند.</div></div>
-<div class="decision"><div><b>نمایش جای خالی داده به شکل شفاف</b>هرجا شواهد دیرینه‌جغرافیایی یا تاریخی ناقص است، نبود داده صریح نشان داده می‌شود.</div><div class="no"><b>به‌جای</b>کشیدن سرزمین خالی که انگار «هیچ اتفاقی آنجا نیفتاده».</div></div>
-<div class="decision"><div><b>برآورد، نه پیش‌گویی</b>دوره‌های آینده (+۱۰، +۱۰۰ و +۱۰۰۰ سال) با برچسب روشن «برآورد علمی» و کران عدم‌قطعیت نمایش داده می‌شوند.</div><div class="no"><b>به‌جای</b>نمایش آینده با همان قطعیت بصریِ فسیل‌های ثبت‌شده.</div></div>
-<div class="decision"><div><b>هر ادعا منبع دارد</b>فهرست پایگاه‌های علمی و منابع فارسی و انگلیسی پشت تک‌تک لایه‌ها قرار دارد.</div><div class="no"><b>به‌جای</b>متن‌های بی‌منبع که معلم یا پژوهشگر نمی‌تواند به آن‌ها تکیه کند.</div></div>'''),
-                ("نتیجه و قدم بعد", '''<p>اطلس زمان در <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">earth-through-time</a> با کنترل صفحه‌کلید و پخش خودکار، چهار لایهٔ هم‌زمان، نقشه‌های دیرینه‌جغرافیایی و ویکی فارسی «تبار» زنده است.</p>
-<h3>قدم بعدی</h3><ul><li>تست کاربردپذیری با دانش‌آموزان و علاقه‌مندان برای دیدن نقاط مکث در گذار لگاریتمی.</li><li>حالت مقایسهٔ دوتایی برای دیدن دو دوره کنار هم در یک صفحه.</li></ul>'''),
+                ("مسئله", '''<p>شهود انسان در مقیاس‌های زمین‌شناسی و فرهنگی می‌شکند. کتاب‌های درسی تکتونیک ورقه‌ای، ژنتیک باستانی و اسطوره‌شناسی را در جزیره‌های جداگانه می‌آورند؛ در نتیجه خواننده هیچ‌وقت نمی‌بیند زمان عمیق، مهاجرت انسان‌ها و اسطوره‌های مشترک جهان چطور به هم گره می‌خورند.</p>
+<p class="quote">چطور یک معماری منسجم می‌تواند ۱۴ میلیارد سال تاریخ زمین، ژنتیک انسانی و اسطوره‌های تطبیقی ایران و جهان را بدون از دست دادن دقت علمی به هم وصل کند؟</p>'''),
+                ("چطور معماری پروژه تکامل یافت", '''<p>آنچه با یک نوار زمان مستقل (<a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">earth-through-time</a>) شروع شد، به‌طور طبیعی در دو مسیر واقعی کاربر به خانه‌های قوی‌تری پیوست:</p>
+<ul><li><b>اطلس تاریخ و اسطوره‌های ایران‌زمین (<a class="textlink" href="https://maryamjaberi.github.io/iran-myth-atlas/">iran-myth-atlas/</a>):</b> جغرافیای دیرینه (مدل Merdith 2021) را با سه نمای آرام نقشه، مسیرهای مصور گام‌به‌گام اسطوره‌ها، تحول شخصیت‌ها و پرونده‌های تطبیقی (ادیپ/کوروش/فریدون/کریشنا، ادیسه/گیلگمش/هفت‌خوان/سندباد، سیاوش، رستم و سهراب، اسکندر) ترکیب می‌کند.</li><li><b>ویکی تبار و ژنتیک (<a class="textlink" href="https://maryamjaberi.github.io/daneshsara/tabar/">daneshsara/tabar/</a>):</b> شاخهٔ خاستگاه انسان، DNA باستانی و ژنتیک جمعیت‌ها مستقیم به دانش‌سرا منتقل شد تا با روان‌شناسی، جامعه‌شناسی، فلسفه و تاریخ و منابع درجه‌بندی‌شده پیوند بخورد.</li></ul>'''),
+                ("تصمیم‌ها", '''<div class="decision"><div><b>ادغام به‌جای تکرار</b>به‌جای نگه‌داری نسخه‌های جدا از خاستگاه انسان و اسطوره، هر شاخه در زیست‌بومی ادغام شد که خواننده واقعاً دنبالش می‌گردد.</div><div class="no"><b>به‌جای</b>سه سایت جزیره‌ای با داده‌های واگرا.</div></div>
+<div class="decision"><div><b>نوار لگاریتمی + نوار مقیاس واقعی</b>نوار اصلی قابل گشت‌وگذار می‌ماند و نوار خطی زیر آن نشان می‌دهد کل دوران انسان فقط یک خط باریک در لبهٔ انتهایی است.</div><div class="no"><b>به‌جای</b>یک خط زمان تحریف‌شده که بی‌صدا سده‌های اخیر را بزرگ‌نمایی می‌کند.</div></div>
+<div class="decision"><div><b>شفافیت دربارهٔ نبود داده</b>هرجا شواهد تاریخی یا دیرینه‌جغرافیایی ناقص است صریح مشخص می‌شود، و آینده فقط با برچسب «برآورد» می‌آید نه پیش‌گویی.</div><div class="no"><b>به‌جای</b>کشیدن سرزمین خالی یا نمایش آینده با قطعیت جعلی.</div></div>
+<div class="decision"><div><b>پیوند در سراسر زیست‌بوم</b>پرونده‌های اسطوره به گنجینهٔ شعر در گنجور نو و ویکی‌های دانش‌سرا لینک می‌شوند تا هر روایت قابل راستی‌آزمایی باشد.</div><div class="no"><b>به‌جای</b>متن‌های بی‌منبعِ محبوس در یک صفحه.</div></div>'''),
+                ("نتیجه و قدم بعد", '''<p>نسخهٔ یکپارچهٔ <a class="textlink" href="https://maryamjaberi.github.io/iran-myth-atlas/">اطلس ایران‌زمین</a>، ویکی <a class="textlink" href="https://maryamjaberi.github.io/daneshsara/tabar/">تبار و ژنتیک</a> و <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">نوار زمان زمین</a> هر سه زنده و به‌هم‌پیوسته‌اند.</p>
+<h3>قدم بعدی</h3><ul><li>تست کاربردپذیری هنگام جابه‌جایی خواننده میان نقشهٔ اسطوره‌ها، مدخل‌های ژنتیک تبار و ابیات گنجور نو.</li><li>گسترش پرونده‌های تطبیقی با نگاره‌های موزه‌ها و درجه‌بندی دقیق‌تر منابع.</li></ul>'''),
             ],
             next=("wellbeing-check.html", "پیش‌بینی هوای درونی یک تیم"),
         ),
@@ -973,8 +979,8 @@ def projects():
     en_p["poly"], fa_p["poly"] = ("Dour: Language", en_p["tik"][1]), ("دور: زبان", fa_p["tik"][1])
     en_p["tik"], fa_p["tik"] = ("Dour", en_p["tik"][1]), ("دور", fa_p["tik"][1])
     en_p["verse"], fa_p["verse"] = ("Ganjoor No", en_p["verse"][1]), ("گنجور نو", fa_p["verse"][1])
-    en_p["bazaar"] = ("Daneshsara", "Five Persian wikis that talk to each other: psychology, sociology, genetics, philosophy and linguistics, joined by 25 mapped bridges. Every source graded.")
-    fa_p["bazaar"] = ("دانش‌سرا", "پنج ویکی فارسی که با هم حرف می‌زنند: روان‌شناسی، جامعه‌شناسی، ژنتیک، فلسفه و زبان‌شناسی، با ۲۵ پلِ مشخص میانشان. هر منبع درجه‌بندی شده.")
+    en_p["bazaar"] = ("Daneshsara", "Interlinked Persian knowledge wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers, with graded sources.")
+    fa_p["bazaar"] = ("دانش‌سرا", "ویکی‌های به‌هم‌پیوستهٔ فارسی در روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ، به همراه لایه‌های عمومی سیمرغ، ایران و ساخت ایران با منابع درجه‌بندی‌شده.")
     out = []
     for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "darang", "park"]:
         u = URL.get(k)
