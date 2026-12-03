@@ -19,3 +19,15 @@ Live: https://maryamjaberi.github.io/
 - `tools/check_links.py` + `.github/workflows/links.yml` — every Monday the workflow opens every link on the portfolio and on the first page of each hosted project. A broken link opens one issue ("Broken links on the portfolio"); it closes itself when the links answer again. Run by hand: `python3 tools/check_links.py --local`
 - The loom ("Every change is a knot"), the live Rotterdam sky and the "last change" lines come from `assets/pulse.json` and `assets/live.js`; the thinking behind them is in `tools/DESIGN.md`
 - The source-guard script (`daneshsara/core/guard.js`) is kept off the portfolio pages and the CV on purpose; it stays on Daneshsara, Mafia and the wellbeing check
+
+---
+
+## دربارهٔ این پروژه (فارسی)
+
+<div dir="rtl" align="right">
+
+پورتفولیو مریم جابری، و میزبان بخش عمومی دانش‌سرا و سرویس سنجش سلامت سازمان (Teamweather).
+
+معرفی، ساختار و اصول: [`docs/project-brief.fa.md`](docs/project-brief.fa.md)
+
+</div>
