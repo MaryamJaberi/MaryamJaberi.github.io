@@ -8,6 +8,29 @@ let selectedVariantId = 'VAR-0102'; // Fereydun & Zahhak (Iran)
 let selectedIranSiteId = 'SITE-DAMAVAND';
 let activeJourneyStep = 0; // Step index in window.STORY_JOURNEYS[activeStoryId]
 let playTimer = null;
+let currentZoomBehavior = null;
+let currentZoomTransform = d3.zoomIdentity;
+
+// Familiar story labels: "قصه آشنا (← قبلاً چی بوده؟)"
+const FAMILIAR_STORY_LABELS = {
+  'MYTH-0001': 'فریدون و ضحاک (← قبلاً: ایندرا، تارحونت، مردوک، زئوس)',
+  'MYTH-0002': 'طوفان نوح و کشتی (← قبلاً: زیوسودرا، گیلگمش، وَرجمکرد جمشید)',
+  'MYTH-0012': 'سیاوش و سودابه (← همتا: یوسف، ابراهیم در آتش، هیپولیتوس، سیتا)',
+  'MYTH-0013': 'موسی در سبد روی نیل (← قبلاً: سارگون اکدی، داراب شاهنامه، کارنا)',
+  'MYTH-0014': 'رستم و سهراب (← همتا: هیلدبراند ژرمن، کوخولین ایرلندی)',
+  'MYTH-0006': 'اسفندیار رویین‌تن (← همتا: آشیل، زیگفرید، بالدر)',
+  'MYTH-0016': 'ادیپ شهریار (← همتا: خواب آستیاگ/کوروش، خواب ضحاک، کریشنا)',
+  'MYTH-0017': 'ادیسه هومر (← قبلاً: گیلگمش؛ بعدتر: سندباد و هفت‌خوان رستم)',
+  'MYTH-0008': 'هابیل و قابیل (← همتا: اوزیریس و ست، ایرج و سلم و تور، رموس)',
+  'MYTH-0015': 'سد اسکندر و یأجوج و مأجوج (← همتا: بند ضحاک، گرگ فنریر)',
+  'MYTH-0004': 'سفر به جهان مردگان و سووشون (← قبلاً: اینانا؛ همتا: اورفئوس و ایزاناگی)',
+  'MYTH-0005': 'درخت زندگی و باغ عدن (← قبلاً: درخت آشوری، گئوکرنه، ایگدراسیل)',
+  'MYTH-0007': 'پرومتئوس و دزدیدن آتش (← همتا: ماتاریشوان، مائویی، کایوت)',
+  'MYTH-0003': 'آفرینش جهان از آب و آشوب (← مصر، بابل، خائوس، مائوری)',
+  'MYTH-0009': 'آفرینش انسان نخستین (← گِل سومر و مصر، ریواس ایران، ذرت مایا)',
+  'MYTH-0010': 'آفرینش جهان از پیکر غول نخستین (← پوروشا، یمیر، تیامت، پانگو)',
+  'MYTH-0011': 'آرش کمانگیر و کاوه آهنگر (مرزآفرینی و دادخواهی ایران)'
+};
 
 const MECH_META = {
   common_origin: { label: 'ریشه مشترک (ارثی)', color: 'var(--origin)', dash: 'none', marker: 'url(#arr-orig)' },
@@ -87,7 +110,9 @@ async function loadData() {
   slider.max = String(DATA.iran.timeline.length - 1);
   slider.value = String(activeEraIndex);
 
-  const storyOpts = DATA.myth.stories.map(s => `<option value="${s.story_id}">${s.canonical_title}</option>`).join('');
+  const storyOpts = DATA.myth.stories.map(s =>
+    `<option value="${s.story_id}">${FAMILIAR_STORY_LABELS[s.story_id] || s.canonical_title}</option>`
+  ).join('');
   document.getElementById('story-select').innerHTML = storyOpts + `<option value="ALL">همه ۱۱ پرونده (نمای کلان)</option>`;
   document.getElementById('story-select').value = activeStoryId;
   document.getElementById('cmp-story').innerHTML = storyOpts;
@@ -112,16 +137,26 @@ function renderTimeline() {
 }
 
 function renderMap() {
-  const svg = d3.select('#main-map-svg');
-  svg.selectAll('*').remove();
+  const rootSvg = d3.select('#main-map-svg');
+  rootSvg.selectAll('*').remove();
 
   // Shared SVG arrow markers
-  const defs = svg.append('defs');
+  const defs = rootSvg.append('defs');
   [['arr-orig', 'var(--origin)'], ['arr-diff', 'var(--diffusion)'], ['arr-dna', 'var(--dna)']].forEach(([id, col]) => {
     defs.append('marker').attr('id', id).attr('viewBox', '0 0 10 10').attr('refX', 8).attr('refY', 5)
       .attr('markerWidth', 5.5).attr('markerHeight', 5.5).attr('orient', 'auto-start-reverse')
       .append('path').attr('d', 'M 0 1 L 10 5 L 0 9 z').attr('fill', col);
   });
+
+  // Zoomable viewport group!
+  const svg = rootSvg.append('g').attr('id', 'zoom-viewport');
+  currentZoomBehavior = d3.zoom()
+    .scaleExtent([1, 8])
+    .on('zoom', (event) => {
+      currentZoomTransform = event.transform;
+      svg.attr('transform', event.transform);
+    });
+  rootSvg.call(currentZoomBehavior).call(currentZoomBehavior.transform, currentZoomTransform);
 
   document.getElementById('world-layers').classList.toggle('hidden', mapMode !== 'world');
   document.getElementById('story-select').classList.toggle('hidden', mapMode !== 'world');
@@ -454,10 +489,20 @@ function renderCompareView() {
   const selA = document.getElementById('cmp-a'), selB = document.getElementById('cmp-b');
   const opts = list.map(v => `<option value="${v.variant_id}">${v.translated_title} (${v.culture_name})</option>`).join('');
   selA.innerHTML = opts; selB.innerHTML = opts;
+
+  // Smart default: Iran variant vs most famous counterpart (e.g. Noah for Flood, Achilles for Hero, Joseph/Abraham for Siavash!)
+  const famousIds = ['VAR-0203', 'VAR-1202', 'VAR-1203', 'VAR-1302', 'VAR-0101', 'VAR-0601', 'VAR-1601', 'VAR-1702'];
   const iranV = list.find(v => v.is_iran) || list[0];
-  const otherV = list.find(v => v.variant_id !== iranV?.variant_id) || list[1];
+  const famousV = list.find(v => famousIds.includes(v.variant_id) && v.variant_id !== iranV?.variant_id);
+  const otherV = famousV || list.find(v => v.variant_id !== iranV?.variant_id) || list[1];
   if (iranV) selA.value = iranV.variant_id;
   if (otherV) selB.value = otherV.variant_id;
+
+  // Quick-pick pills for ALL variants in this story (so Noah, Gilgamesh, Ziusudra, etc. are always visible at a glance!)
+  document.getElementById('cmp-pills').innerHTML =
+    `<span class="text-xs muted" style="align-self:center; margin-left:4px;">همه نسخه‌های این داستان:</span>` +
+    list.map(v => `<button type="button" class="cmp-pill" style="${v.is_iran ? 'border-color:var(--iran); color:var(--iran);' : ''}" onclick="pickCompareB('${v.variant_id}')">${v.translated_title.split('(')[0].trim()} (${v.culture_name})</button>`).join('');
+
   renderSideBySide();
 
   const hyps = DATA.myth.hypotheses;
@@ -473,6 +518,13 @@ function renderCompareView() {
   }).join('');
 
   renderSearch();
+}
+
+function pickCompareB(vid) {
+  const selA = document.getElementById('cmp-a'), selB = document.getElementById('cmp-b');
+  if (selA.value === vid) return;
+  selB.value = vid;
+  renderSideBySide();
 }
 
 function renderSideBySide() {
@@ -557,15 +609,27 @@ function renderAll() {
 document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 document.getElementById('mode-world').addEventListener('click', () => {
   mapMode = 'world';
+  currentZoomTransform = d3.zoomIdentity;
   document.getElementById('mode-world').classList.add('active');
   document.getElementById('mode-iran').classList.remove('active');
   renderMap();
 });
 document.getElementById('mode-iran').addEventListener('click', () => {
   mapMode = 'iran';
+  currentZoomTransform = d3.zoomIdentity;
   document.getElementById('mode-iran').classList.add('active');
   document.getElementById('mode-world').classList.remove('active');
   renderMap();
+});
+document.getElementById('zoom-in').addEventListener('click', () => {
+  if (currentZoomBehavior) d3.select('#main-map-svg').transition().duration(220).call(currentZoomBehavior.scaleBy, 1.5);
+});
+document.getElementById('zoom-out').addEventListener('click', () => {
+  if (currentZoomBehavior) d3.select('#main-map-svg').transition().duration(220).call(currentZoomBehavior.scaleBy, 0.67);
+});
+document.getElementById('zoom-reset').addEventListener('click', () => {
+  currentZoomTransform = d3.zoomIdentity;
+  if (currentZoomBehavior) d3.select('#main-map-svg').transition().duration(240).call(currentZoomBehavior.transform, d3.zoomIdentity);
 });
 document.getElementById('story-select').addEventListener('change', e => { activeStoryId = e.target.value; activeJourneyStep = 0; selectedVariantId = null; renderMap(); });
 ['layer-borders', 'layer-roads', 'layer-dna'].forEach(id => document.getElementById(id).addEventListener('change', renderMap));
