@@ -21,8 +21,8 @@ Live: https://maryamjaberi.github.io/
 ## Project docs
 
 - [STATUS.md](STATUS.md) — what is hosted here, what works, known bugs (verified state)
-- [GOALS.md](GOALS.md) — goals (**draft**, not approved yet)
-- [ROADMAP.md](ROADMAP.md) — roadmap (placeholder until goals are approved)
+- [GOALS.md](GOALS.md) — goals (approved 2026-12-04)
+- [ROADMAP.md](ROADMAP.md) — milestones and issues with effort estimates
 - [docs/project-brief.fa.md](docs/project-brief.fa.md) — project brief (Persian)
 - [docs/claude-code-prompt.md](docs/claude-code-prompt.md) — starter prompt and rules for Claude Code sessions (Persian)
 - [tools/DESIGN.md](tools/DESIGN.md) — thinking behind the loom, live sky and pulse
