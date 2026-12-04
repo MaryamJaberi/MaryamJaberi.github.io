@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اطلس ایران‌زمین — تاریخ و اسطوره‌های کهن</title>
+  <title>اطلس قصه‌های کهن جهان — با محوریت ایران‌زمین</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080f1e;
-      --surface: #111c33;
-      --surface-2: #0b1324;
-      --border: #223254;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #070d19;
+      --surface: #101a2f;
+      --surface-2: #0a1222;
+      --surface-hover: #162440;
+      --border: #203152;
+      --text: #f3f6fb;
+      --muted: #93a4c3;
       --iran: #e5aa36;
       --iran-soft: rgba(229, 170, 54, 0.14);
       --primary: #14b8a6;
@@ -23,17 +24,18 @@
       --diffusion: #f59e0b;
       --independent: #a78bfa;
       --dna: #f43f5e;
-      --radius: 14px;
+      --radius: 16px;
     }
     body.light {
-      --bg: #faf8f3;
+      --bg: #faf7f0;
       --surface: #ffffff;
-      --surface-2: #f3efe6;
-      --border: #e2dac9;
-      --text: #1a202c;
+      --surface-2: #f2ede2;
+      --surface-hover: #f7f4ec;
+      --border: #e2d9c6;
+      --text: #18202c;
       --muted: #5a6578;
-      --iran: #b8860b;
-      --iran-soft: rgba(184, 134, 11, 0.11);
+      --iran: #b47b08;
+      --iran-soft: rgba(180, 123, 8, 0.11);
       --primary: #0a6b60;
       --primary-fg: #ffffff;
       --origin: #059669;
@@ -46,113 +48,228 @@
       margin: 0; padding: 0;
       background: var(--bg); color: var(--text);
       font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-      font-size: 13.5px; line-height: 1.7;
+      font-size: 14px; line-height: 1.7;
     }
 
-    /* Clean Single-Row Top Bar */
+    /* Sticky Minimal Top Nav */
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 20px;
     }
     .topbar-inner {
-      max-width: 1380px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit;
+    }
     .brand-mark {
-      width: 32px; height: 32px; border-radius: 9px;
-      background: var(--iran); color: #1c1917;
-      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--iran), #a16207);
+      color: #1c1917; display: grid; place-items: center; font-weight: 900; font-size: 16px;
     }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 800; }
-    .nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .brand-title { font-size: 15.5px; font-weight: 800; }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .container { max-width: 1380px; margin: 0 auto; padding: 16px 20px 32px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
-
-    button, a.btn-link {
+    button, a.btn {
       font-family: inherit; cursor: pointer; text-decoration: none;
       color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 9px; padding: 6px 13px; font-size: 12.5px; font-weight: 600;
-      transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 600;
+      transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
     }
-    button:hover, a.btn-link:hover { border-color: var(--iran); }
+    button:hover, a.btn:hover { border-color: var(--iran); background: var(--surface-hover); }
     button.active { background: var(--iran); color: #1c1917; border-color: var(--iran); font-weight: 800; }
     button.active-teal { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
 
-    /* Clean 2-Column Main Stage */
-    .stage-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(320px, 1fr); gap: 16px; align-items: start; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 1024px) { .stage-grid, .grid-3 { grid-template-columns: 1fr; } }
-    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .segmented {
-      display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 3px; gap: 3px;
-    }
-    .segmented button { border: none; background: transparent; padding: 5px 12px; border-radius: 7px; }
-    .segmented button.active { background: var(--iran); color: #1c1917; }
-
-    .map-stage {
-      position: relative;
-      border-radius: 12px; border: 1px solid var(--border);
-      background: radial-gradient(ellipse at 50% 35%, #112240, var(--surface-2) 75%);
-      overflow: hidden;
-    }
-    .zoom-controls {
-      position: absolute; top: 10px; right: 10px; z-index: 10;
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .zoom-controls button {
-      width: 30px; height: 30px; padding: 0; justify-content: center;
-      font-size: 14px; font-weight: 800; background: var(--surface); opacity: 0.92;
-    }
-    .cmp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .cmp-pill { font-size: 11.5px; padding: 4px 10px; border-radius: 99px; }
-    body.light .map-stage { background: radial-gradient(ellipse at 50% 35%, #e6f0f5, #f5f2ea 75%); }
-
-    /* Timeline Bar — Simple & Quiet */
-    .timeline-box {
-      margin-top: 12px; padding: 12px 14px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-    }
-    input[type="range"] { width: 100%; accent-color: var(--iran); margin: 8px 0; }
-    select, input[type="text"] {
-      font-family: inherit; padding: 7px 11px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12.5px;
-    }
-
-    /* Animated subtle flow for active links only */
-    @keyframes flowDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
-    .arc-flow { animation: flowDash 2.6s linear infinite; }
-    @keyframes pulseRing { 0% { r: 8; opacity: 0.75; } 100% { r: 21; opacity: 0; } }
-    .pulse-ring { animation: pulseRing 2s ease-out infinite; }
-
-    .inspector { max-height: 740px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
-    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px; font-size: 11.5px; border: 1px solid var(--border); background: var(--surface-2); }
-    .badge-iran { background: var(--iran); color: #1c1917; border-color: var(--iran); font-weight: 800; }
-    .floating-tip {
-      position: fixed; pointer-events: none; z-index: 100; max-width: 260px;
-      padding: 8px 11px; background: var(--surface); border: 1px solid var(--iran);
-      border-radius: 9px; box-shadow: 0 10px 26px rgba(0,0,0,0.4); font-size: 12px;
-    }
-    .ltr { direction: ltr; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px 20px 56px; }
     .hidden { display: none !important; }
     .muted { color: var(--muted); }
     .text-xs { font-size: 12px; }
-    h2 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
-    h3 { margin: 0 0 5px; font-size: 14px; font-weight: 700; }
-    .layers-menu { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .chk { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; }
-    .chk input { accent-color: var(--iran); margin: 0; }
-    .embed-frame { width: 100%; height: 740px; border: 1px solid var(--border); border-radius: 10px; background: #080f1e; margin-top: 12px; }
+    .ltr { direction: ltr; }
+
+    /* ============================================================== */
+    /* HOMEPAGE: EDITORIAL HERO + BENTO WIDGET GALLERY                */
+    /* ============================================================== */
+    .home-hero {
+      padding: 18px 0 22px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .home-hero h1 {
+      margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 900; line-height: 1.3;
+    }
+    .home-hero p {
+      margin: 0; color: var(--muted); max-width: 720px; font-size: 14.5px;
+    }
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 6px;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-pill { border-radius: 99px; padding: 6px 13px; font-size: 12.5px; }
+    .search-input {
+      font-family: inherit; width: 290px; max-width: 100%;
+      padding: 8px 14px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 13px;
+    }
+    .search-input:focus { outline: none; border-color: var(--iran); }
+
+    /* Bento Grid: Large Featured Widgets (2-col) + Compact Story Widgets (1-col) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .widget {
+      grid-column: span 4;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .widget:hover {
+      transform: translateY(-3px);
+      border-color: var(--iran);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+    .widget.widget-large {
+      grid-column: span 6;
+      border-color: color-mix(in srgb, var(--iran) 45%, var(--border));
+    }
+    .widget.widget-wide {
+      grid-column: span 4;
+    }
+    @media (max-width: 1060px) {
+      .widget, .widget.widget-large { grid-column: span 6; }
+    }
+    @media (max-width: 680px) {
+      .widget, .widget.widget-large { grid-column: span 12; }
+    }
+
+    .widget-img-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 8.5; overflow: hidden;
+      background: var(--surface-2);
+    }
+    .widget-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .widget:hover .widget-img-wrap img { transform: scale(1.04); }
+    .widget-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,13,25,0.92) 0%, rgba(7,13,25,0.2) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px;
+    }
+    .widget-img-overlay h2 { margin: 4px 0 0; font-size: 18px; font-weight: 900; color: #fff; }
+
+    .widget-body {
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1;
+    }
+    .widget-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .widget-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 17px; shrink: 0;
+    }
+    .widget-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.4; }
+    .widget-origin {
+      font-size: 12.5px; color: var(--iran); font-weight: 600;
+    }
+    .widget-desc {
+      font-size: 12.5px; color: var(--muted); margin: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .widget-cultures {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px;
+    }
+    .chip {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .chip-iran {
+      background: var(--iran-soft); border-color: var(--iran); color: var(--iran); font-weight: 700;
+    }
+    .widget-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted);
+    }
+
+    /* ============================================================== */
+    /* DEDICATED STORY DETAIL PAGE (CLEAN VERTICAL READING FLOW)      */
+    /* ============================================================== */
+    .story-page { display: flex; flex-direction: column; gap: 20px; }
+    .back-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .story-hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr;
+    }
+    .story-hero.no-img { grid-template-columns: 1fr; }
+    @media (max-width: 860px) { .story-hero { grid-template-columns: 1fr; } }
+    .story-hero-text { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .story-hero-text h1 { margin: 0; font-size: clamp(20px, 2.5vw, 27px); font-weight: 900; line-height: 1.35; }
+    .story-hero-img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+    }
+    .section-title {
+      margin: 0 0 12px; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .map-and-journey {
+      display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 16px; align-items: start;
+    }
+    .map-and-journey.full { grid-template-columns: 1fr; }
+    @media (max-width: 980px) { .map-and-journey { grid-template-columns: 1fr; } }
+
+    .map-stage {
+      position: relative; border-radius: 12px; border: 1px solid var(--border);
+      background: radial-gradient(ellipse at 50% 35%, #112240, var(--surface-2) 75%);
+      overflow: hidden;
+    }
+    body.light .map-stage { background: radial-gradient(ellipse at 50% 35%, #e6f0f5, #f5f2ea 75%); }
+    .zoom-controls {
+      position: absolute; top: 10px; right: 10px; z-index: 10; display: flex; flex-direction: column; gap: 4px;
+    }
+    .zoom-controls button { width: 30px; height: 30px; padding: 0; justify-content: center; font-weight: 800; }
+
+    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .variant-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .variant-card.is-iran { border-color: var(--iran); background: linear-gradient(160deg, var(--iran-soft), var(--surface-2) 60%); }
+
+    select {
+      font-family: inherit; padding: 7px 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12.5px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--iran); margin: 8px 0; }
+    .embed-frame { width: 100%; height: 740px; border: 1px solid var(--border); border-radius: 12px; background: #070d19; margin-top: 12px; }
+
+    @keyframes flowDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+    .arc-flow { animation: flowDash 2.5s linear infinite; }
+    @keyframes pulseRing { 0% { r: 8; opacity: 0.75; } 100% { r: 21; opacity: 0; } }
+    .pulse-ring { animation: pulseRing 2s ease-out infinite; }
+
+    .floating-tip {
+      position: fixed; pointer-events: none; z-index: 100; max-width: 270px;
+      padding: 8px 11px; background: var(--surface); border: 1px solid var(--iran);
+      border-radius: 9px; box-shadow: 0 10px 26px rgba(0,0,0,0.4); font-size: 12px;
+    }
     .map-node { cursor: pointer; }
   </style>
   <script src="../earth-through-time/tabar/vendor/d3.min.js"></script>
@@ -161,17 +278,17 @@
   <script src="journeys.js"></script>
 </head>
 <body>
-  <!-- CLEAN 3-TAB TOP BAR -->
+  <!-- MINIMAL TOP NAVIGATION -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <a class="brand" href="#home" onclick="goHome(); return false;">
         <div class="brand-mark">ا</div>
-        <h1>اطلس ایران‌زمین و اسطوره‌های کهن</h1>
-      </div>
-      <nav class="nav" role="tablist">
-        <button class="tab-btn active" data-tab="map">۱. نقشه و زمان</button>
-        <button class="tab-btn" data-tab="compare">۲. مقایسه و شواهد</button>
-        <button class="tab-btn" data-tab="archives">۳. آرشیوها و ویکی‌ها</button>
+        <span class="brand-title">اطلس قصه‌های کهن جهان</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-btn active" data-page="home">قصه‌ها (<span id="nav-count">۴۳</span>)</button>
+        <button class="nav-btn" data-page="iran">نقشه ایران‌زمین</button>
+        <button class="nav-btn" data-page="archives">زمین و تبارشناسی</button>
         <button id="theme-toggle" title="تغییر تم روشن / تیره">☀/☾</button>
       </nav>
     </div>
@@ -179,160 +296,108 @@
 
   <main class="container">
     <!-- ================================================================ -->
-    <!-- VIEW 1: THE ONE UNIFIED MAP + TIMELINE + DETAILS DRAWER          -->
+    <!-- PAGE 1: HOMEPAGE — BENTO WIDGET GALLERY OF ALL 43 STORIES        -->
     <!-- ================================================================ -->
-    <section id="view-map" class="stage-grid">
-      <div class="card">
-        <!-- Single Clean Toolbar -->
-        <div class="toolbar">
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <div class="segmented">
-              <button id="mode-world" class="active">جهان (محور ایران)</button>
-              <button id="mode-iran">زوم ایران‌زمین</button>
-            </div>
-            <select id="story-select" style="min-width:210px; font-weight:700;"></select>
-          </div>
-
-          <div class="layers-menu" id="world-layers">
-            <label class="chk"><input type="checkbox" id="layer-borders" checked /> قلمرو ایران</label>
-            <label class="chk"><input type="checkbox" id="layer-roads" /> راه شاهی و ابریشم</label>
-            <label class="chk"><input type="checkbox" id="layer-dna" /> DNA باستانی</label>
-          </div>
-        </div>
-
-        <!-- Single Unified SVG Map with D3 Zoom & Pan -->
-        <div class="map-stage ltr">
-          <div class="zoom-controls" title="زوم و جابه‌جایی نقشه">
-            <button id="zoom-in" type="button">+</button>
-            <button id="zoom-out" type="button">−</button>
-            <button id="zoom-reset" type="button" style="font-size:11px;">⟲</button>
-          </div>
-          <svg id="main-map-svg" viewBox="0 0 1000 480" style="width:100%; height:auto; display:block; cursor:grab;"></svg>
-        </div>
-
-        <!-- Legend (Quiet 1-Line) -->
-        <div id="map-legend" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px;" class="text-xs muted">
-          <div style="display:flex; gap:14px; flex-wrap:wrap;">
-            <span><strong style="color:var(--iran);">●</strong> ایران‌زمین</span>
-            <span><strong style="color:var(--origin);">━━</strong> ریشه مشترک</span>
-            <span><strong style="color:var(--diffusion);">┅┅</strong> انتقال فرهنگی</span>
-            <span><strong style="color:var(--independent);">···</strong> پیدایش مستقل</span>
-          </div>
-          <span id="story-one-liner"></span>
-        </div>
-
-        <!-- ONE Simple Iran-Zamin Timeline Scrubber -->
-        <div class="timeline-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div>
-              <strong id="era-title" style="color:var(--iran); font-size:14px;"></strong>
-              <span id="era-period" class="badge" style="margin-right:6px;"></span>
-            </div>
-            <div style="display:flex; gap:5px;">
-              <button id="era-prev" style="padding:3px 9px;">قبلی</button>
-              <button id="era-play" style="padding:3px 10px;">▶ پخش</button>
-              <button id="era-next" style="padding:3px 9px;">بعدی</button>
-            </div>
-          </div>
-          <input id="iran-slider" type="range" min="0" max="11" value="5" step="1" />
-          <div class="grid-2 text-xs" style="margin-top:4px;">
-            <div><strong style="color:var(--iran);">ایران‌زمین:</strong> <span id="era-iran-text" class="muted"></span></div>
-            <div><strong style="color:var(--primary);">هم‌زمان در جهان:</strong> <span id="era-world-text" class="muted"></span></div>
-          </div>
+    <section id="page-home">
+      <div class="home-hero">
+        <h1>قصه‌های کهن از کجا آمدند و کجاها تکرار شدند؟</h1>
+        <p>
+          روی هر ویجت کلیک کن تا ببینی قصه‌ای که می‌شناسی <strong>قبلاً در چه تمدن‌هایی بوده</strong>، روی نقشه جهان چه مسیری را طی کرده، اقوام سازنده‌اش چه خصوصیاتی داشته‌اند و چه پیوندی با <strong>ایران‌زمین</strong> دارد.
+        </p>
+        <div class="filter-bar">
+          <div class="cat-pills" id="cat-pills"></div>
+          <input id="home-search" class="search-input" type="text" placeholder="جستجوی قصه: نوح، سیاوش، ادیپ، موسی، فریدون..." />
         </div>
       </div>
 
-      <!-- Clean Details-on-Demand Side Drawer -->
-      <aside class="card inspector" id="inspector"></aside>
+      <div id="bento-grid" class="bento-grid"></div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- VIEW 2: COMPARE, SEARCH & SCIENTIFIC HYPOTHESES                  -->
+    <!-- PAGE 2: DEDICATED STORY DETAIL PAGE (ON CLICKING ANY WIDGET)     -->
     <!-- ================================================================ -->
-    <section id="view-compare" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-      <!-- Side-by-Side Comparison -->
-      <div class="card">
-        <div class="toolbar">
+    <section id="page-story" class="story-page hidden"></section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: IRAN-ZAMIN TIMELINE & ZOOM MAP                           -->
+    <!-- ================================================================ -->
+    <section id="page-iran" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="section-card">
+        <div class="section-title">
+          <span>نقشه تاریخ و جغرافیای اسطوره‌ای ایران‌زمین (از اقیانوس تتیس تا امروز)</span>
+          <div style="display:flex; gap:6px;">
+            <button id="iran-prev">قبلی</button>
+            <button id="iran-play">▶ پخش سفر زمانی</button>
+            <button id="iran-next">بعدی</button>
+          </div>
+        </div>
+        <div class="map-and-journey">
           <div>
-            <h2>مقایسه مستقیم دو روایت</h2>
-            <div class="text-xs muted">روایت ایران را با هر تمدن دیگر در همین پرونده مقایسه کنید</div>
+            <div class="map-stage ltr">
+              <svg id="iran-map-svg" viewBox="0 0 860 500" style="width:100%; height:auto; display:block;"></svg>
+            </div>
+            <div class="subcard" style="margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <strong id="iran-era-name" style="color:var(--iran); font-size:15px;"></strong>
+                <span id="iran-era-period" class="chip chip-iran"></span>
+              </div>
+              <input id="iran-slider" type="range" min="0" max="11" value="5" step="1" />
+              <div class="grid-2 text-xs">
+                <div><strong style="color:var(--iran);">در ایران‌زمین:</strong> <span id="iran-era-desc" class="muted"></span></div>
+                <div><strong style="color:var(--primary);">هم‌زمان در جهان:</strong> <span id="iran-world-desc" class="muted"></span></div>
+              </div>
+            </div>
           </div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <select id="cmp-story"></select>
-            <select id="cmp-a"></select>
-            <span class="muted text-xs">در برابر</span>
-            <select id="cmp-b"></select>
-          </div>
+          <aside id="iran-site-panel" class="subcard" style="display:flex; flex-direction:column; gap:10px;"></aside>
         </div>
-        <div id="cmp-pills" class="cmp-pills"></div>
-        <div id="cmp-body" class="grid-2"></div>
       </div>
 
-      <!-- Scientific Hypotheses (Supporting vs Opposing) -->
-      <div class="card">
-        <h2>فرضیه‌های علمی، شواهد موافق و شواهد مخالف</h2>
-        <div id="hypotheses-grid" class="grid-2" style="margin-top:10px;"></div>
-      </div>
-
-      <!-- Clean Search -->
-      <div class="card">
-        <div class="toolbar">
-          <h2>جستجو در همه ۶۲ روایت</h2>
-          <input id="search-q" type="text" placeholder="جستجو: فریدون، ورجمکرد، سیاوش، آرش، سیل، اژدها..." style="width:280px;" />
-        </div>
-        <div id="search-results" class="grid-3"></div>
+      <div class="section-card">
+        <h2 class="section-title">ابداعات و دستاوردهای شاخص ایران‌زمین</h2>
+        <div id="iran-inventions" class="grid-3"></div>
       </div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- VIEW 3: CONNECTED ARCHIVES (EARTH, TABAR, DANESHSARA, NETWORK)   -->
+    <!-- PAGE 4: CONNECTED ARCHIVES (EARTH, TABAR, DANESHSARA)            -->
     <!-- ================================================================ -->
-    <section id="view-archives" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+    <section id="page-archives" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
       <div class="grid-3">
-        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
-          <span class="badge" style="align-self:start;">تاریخ سیاره و قاره‌ها</span>
-          <h2>زمین در گذر زمان</h2>
-          <p class="text-xs muted" style="margin:0;">نقشه قاره‌ها و زندگی روی زمین از ۴.۵ میلیارد سال پیش تا ۱۰۰۰ سال آینده.</p>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="chip" style="align-self:start;">تاریخ سیاره و قاره‌ها</span>
+          <h2 style="margin:0;">زمین در گذر زمان</h2>
+          <p class="text-xs muted" style="margin:0;">نقشه قاره‌ها و حیات روی زمین از ۴.۵ میلیارد سال پیش تا ۱۰۰۰ سال آینده.</p>
           <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('../earth-through-time/index.html', 'زمین در گذر زمان')">نمایش همین‌جا</button>
-            <a class="btn-link" href="../earth-through-time/index.html" target="_blank">تب جدید ↗</a>
+            <button class="active-teal" onclick="openArchive('../earth-through-time/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
+            <a class="btn" href="../earth-through-time/index.html" target="_blank">تب جدید ↗</a>
           </div>
         </div>
-
-        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
-          <span class="badge" style="align-self:start;">باستان‌شناسی و DNA باستانی</span>
-          <h2>ویکی تبار (پارینه‌سنگی)</h2>
-          <p class="text-xs muted" style="margin:0;">۶۲ مقاله درباره خروج از آفریقا، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی.</p>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="chip" style="align-self:start;">باستان‌شناسی و DNA باستانی</span>
+          <h2 style="margin:0;">ویکی تبار (پارینه‌سنگی)</h2>
+          <p class="text-xs muted" style="margin:0;">۶۲ مقاله، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی (AADR).</p>
           <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('../earth-through-time/tabar/index.html', 'ویکی تبار پارینه‌سنگی')">نمایش همین‌جا</button>
-            <a class="btn-link" href="../earth-through-time/tabar/index.html" target="_blank">تب جدید ↗</a>
+            <button class="active-teal" onclick="openArchive('../earth-through-time/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
+            <a class="btn" href="../earth-through-time/tabar/index.html" target="_blank">تب جدید ↗</a>
           </div>
         </div>
-
-        <div class="card" style="display:flex; flex-direction:column; gap:8px;">
-          <span class="badge" style="align-self:start;">ژنتیک جمعیت و تبارشناسی</span>
-          <h2>ویکی تبار و ژنتیک (دانش‌سرا)</h2>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:10px;">
+          <span class="chip" style="align-self:start;">ژنتیک جمعیت و تبارشناسی</span>
+          <h2 style="margin:0;">ویکی تبار و ژنتیک (دانش‌سرا)</h2>
           <p class="text-xs muted" style="margin:0;">مدخل‌های تبارشناسی، ۵ آزمایشگاه تعاملی، خط زمانی استپ و واژه‌نامه تصویری.</p>
           <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('../daneshsara/tabar/index.html', 'ویکی تبار و ژنتیک دانش‌سرا')">نمایش همین‌جا</button>
-            <a class="btn-link" href="../daneshsara/tabar/index.html" target="_blank">تب جدید ↗</a>
+            <button class="active-teal" onclick="openArchive('../daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
+            <a class="btn" href="../daneshsara/tabar/index.html" target="_blank">تب جدید ↗</a>
           </div>
         </div>
       </div>
 
-      <!-- Inline Reader for Selected Archive -->
-      <div id="archive-reader" class="card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <h2 id="archive-reader-title" style="margin:0;"></h2>
-          <button onclick="document.getElementById('archive-reader').classList.add('hidden')">بستن ✕</button>
+      <div id="archive-box" class="section-card hidden">
+        <div class="section-title">
+          <span id="archive-title"></span>
+          <button onclick="document.getElementById('archive-box').classList.add('hidden')">بستن ✕</button>
         </div>
         <iframe id="archive-iframe" class="embed-frame" src="about:blank"></iframe>
-      </div>
-
-      <!-- Iran Inventions & Achievements (Compact, No Repetition) -->
-      <div class="card">
-        <h2>ابداعات و دستاوردهای شاخص ایران‌زمین</h2>
-        <div id="iran-panels" class="grid-3" style="margin-top:10px;"></div>
       </div>
     </section>
   </main>
