@@ -51,3 +51,15 @@ This is not an archive of every national history or science book. It is a classi
 ## Tests
 
 No automated tests live in this repo; it is tested from outside (crawler and user-path scripts in the main site repo, `tests/`). Last run, 18 Nov 2026: time jump, humans layer and playback work; slider now labelled; archive contrast fixed. Open: era buttons are hard to reach at 390px width; dates not yet checked against the International Chronostratigraphic Chart.
+
+---
+
+## دربارهٔ این پروژه (فارسی)
+
+<div dir="rtl" align="right">
+
+اطلس زمان — نقشهٔ جهان با نوار زمان از مهبانگ تا هزار سال بعد، و «ویکی تبار» داخل آن.
+
+هدف، وضعیت امروز، تصمیم‌های قطعی، قدم بعدی و کارهای منتظر: [`docs/project-brief.fa.md`](docs/project-brief.fa.md)
+
+</div>
