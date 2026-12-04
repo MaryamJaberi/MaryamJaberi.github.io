@@ -1,4 +1,4 @@
-import{r as u,j as e}from"./vendor-react-BrgJxFZf.js";import{t as m,s as p}from"./index-By7ktdrC.js";import{a as w,D as S,X as N,aX as C,aY as A,q as k,u as F}from"./vendor-icons-CaPrmAfY.js";import"./vendor-utils-xvhoVIS_.js";const E=({isOpen:x,onClose:f,language:o})=>{const i=m[o]||m.fa,a=o==="en",[s,b]=u.useState("pubspec.yaml"),[l,d]=u.useState(!1);if(!x)return null;const r={"pubspec.yaml":`name: mafia_host_os
+import{r as u,j as e}from"./vendor-react-BrgJxFZf.js";import{t as m,s as p}from"./index-DLH-AqrI.js";import{a as w,D as S,X as N,aX as C,aY as A,q as k,u as F}from"./vendor-icons-CaPrmAfY.js";import"./vendor-utils-xvhoVIS_.js";const E=({isOpen:x,onClose:f,language:o})=>{const i=m[o]||m.fa,a=o==="en",[s,b]=u.useState("pubspec.yaml"),[l,d]=u.useState(!1);if(!x)return null;const r={"pubspec.yaml":`name: mafia_host_os
 description: "Professional Mafia Host OS & Real-Time Multiplayer Companion App for Flutter"
 publish_to: 'none'
 version: 1.0.0+1
