@@ -81,6 +81,22 @@ function safePolygon(coords) {
   return feat;
 }
 
+// Great-circle Haversine distance in km between two (lat, lon) points
+function haversineKm(lat1, lon1, lat2, lon2) {
+  if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
+  const R = 6371, toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+function formatYearGap(y1, y2) {
+  if (y1 == null || y2 == null) return 'فاصله زمانی نامشخص';
+  const diff = Math.abs(y2 - y1);
+  if (diff < 30) return 'تقریباً هم‌زمان';
+  return `${diff.toLocaleString('fa-IR')} سال بعد`;
+}
+
 const IRAN_TERRITORIES = {
   elam_pilot: [[[46,34],[54,33],[56,28],[50,29],[47,31],[46,34]]],
   medes: [[[35,40],[49,40],[62,38],[60,30],[48,30],[41,35],[35,40]]],
@@ -289,7 +305,8 @@ function renderStoryPage() {
   const story = DATA.myth.stories.find(s => s.story_id === activeStoryId);
   if (!story) return;
   const meta = STORY_META[activeStoryId] || { title: story.canonical_title, hook: '', icon: '📖' };
-  const vars = DATA.myth.variants.filter(v => v.story_id === activeStoryId);
+  const vars = [...DATA.myth.variants.filter(v => v.story_id === activeStoryId)]
+    .sort((a, b) => (a.estimated_composition_year ?? 9999) - (b.estimated_composition_year ?? 9999));
   const conns = DATA.myth.connections.filter(c => c.story_id === activeStoryId);
   const hyps = DATA.myth.hypotheses.filter(h => h.story_id === activeStoryId);
   const journey = window.STORY_JOURNEYS?.[activeStoryId];
@@ -345,23 +362,51 @@ function renderStoryPage() {
       </div>
     </div>
 
-    <!-- SECTION 2: CHRONOLOGICAL CARDS OF ALL VARIANTS -->
+    <!-- SECTION 2: CHRONOLOGICAL TIMELINE WITH EXACT TIME & DISTANCE GAPS -->
     <div class="section-card">
-      <h2 class="section-title">۲. همه نسخه‌های این قصه (از کهن‌ترین تا جدیدترین)</h2>
-      <div class="grid-2">
-        ${vars.map((v, i) => `
-          <article class="variant-card ${v.is_iran ? 'is-iran' : ''}">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span class="chip ${v.is_iran ? 'chip-iran' : ''}">${(i + 1).toLocaleString('fa-IR')}. ${v.culture_name}</span>
-              <span class="chip">${v.estimated_composition_date || 'نامشخص'} · اطمینان ${v.confidence_level}</span>
-            </div>
-            <h3 style="margin:2px 0; font-size:15px;">${v.translated_title}</h3>
-            <div class="text-xs muted"><strong>منبع اولیه:</strong> ${v.source_title || '—'}</div>
-            <div class="text-xs"><strong>داده مستند:</strong> ${v.documented_level_1}</div>
-            ${v.interpretation_level_2 ? `<div class="text-xs muted" style="border-top:1px solid var(--border); padding-top:6px;"><strong style="color:var(--primary);">تفسیر علمی:</strong> ${v.interpretation_level_2}</div>` : ''}
-            ${v.hypothesis_level_3 ? `<div class="text-xs muted"><strong style="color:var(--diffusion);">فرضیه ریشه:</strong> ${v.hypothesis_level_3}</div>` : ''}
-          </article>
-        `).join('')}
+      <div class="section-title">
+        <span>۲. سیر تاریخی و جغرافیایی همه نسخه‌ها (از کهن‌ترین تا جدیدترین)</span>
+        <span class="text-xs muted" style="font-weight:400;">فاصله زمانی و کیلومتری میان هر نسخه روی نقشه محاسبه شده است</span>
+      </div>
+      <div class="chrono-list">
+        ${vars.map((v, i) => {
+          let connectorHtml = '';
+          if (i > 0) {
+            const prev = vars[i - 1];
+            const timeGap = formatYearGap(prev.estimated_composition_year, v.estimated_composition_year);
+            const km = haversineKm(prev.latitude, prev.longitude, v.latitude, v.longitude);
+            const distText = km != null
+              ? (km < 80 ? 'در همان ناحیه جغرافیایی' : `حدود ${km.toLocaleString('fa-IR')} کیلومتر فاصله تا ${v.culture_name}`)
+              : '';
+            connectorHtml = `
+              <div class="chrono-connector">
+                <div class="chrono-line"></div>
+                <div class="gap-pill">
+                  <span>⏱ <strong>${timeGap}</strong></span>
+                  ${distText ? `<span class="muted">·</span><span>📍 ${distText}</span>` : ''}
+                </div>
+              </div>
+            `;
+          }
+          return connectorHtml + `
+            <article class="variant-card ${v.is_iran ? 'is-iran' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="chip ${v.is_iran ? 'chip-iran' : ''}">${(i + 1).toLocaleString('fa-IR')}. ${v.culture_name}</span>
+                  ${v.place_name ? `<span class="chip">${v.place_name}</span>` : ''}
+                </div>
+                <span class="chip" style="font-weight:700;">${v.estimated_composition_date || 'نامشخص'}</span>
+              </div>
+              <h3 style="margin:2px 0; font-size:15.5px;">${v.translated_title}</h3>
+              <div class="text-xs"><strong>خلاصه روایت:</strong> ${v.documented_level_1}</div>
+              ${v.interpretation_level_2 ? `<div class="text-xs muted" style="border-top:1px solid var(--border); padding-top:7px;"><strong style="color:var(--primary);">پیوند با سایر نسخه‌ها:</strong> ${v.interpretation_level_2}</div>` : ''}
+              <div class="text-xs muted" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:4px;">
+                <span><strong>منبع کهن:</strong> ${v.source_title || '—'}</span>
+                ${v.hypothesis_level_3 ? `<span style="color:var(--iran);">${v.hypothesis_level_3}</span>` : ''}
+              </div>
+            </article>
+          `;
+        }).join('')}
       </div>
     </div>
 
@@ -426,15 +471,31 @@ function renderStoryMap(vars, conns, journey) {
   });
 
   const svg = rootSvg.append('g');
-  storyZoomBehavior = d3.zoom().scaleExtent([1, 8]).on('zoom', e => svg.attr('transform', e.transform));
+
+  // Semantic Zoom: map scales up, while pins, badges, and text counter-scale so they stay crisp & separated!
+  storyZoomBehavior = d3.zoom().scaleExtent([1, 10]).on('zoom', e => {
+    const k = e.transform.k;
+    svg.attr('transform', e.transform);
+    svg.selectAll('.land-path').attr('stroke-width', 0.7 / k);
+    svg.selectAll('.story-arc').attr('stroke-width', 2.2 / Math.pow(k, 0.7));
+    svg.selectAll('.pin-group').attr('transform', function () {
+      const x = this.dataset.x, y = this.dataset.y;
+      return `translate(${x},${y}) scale(${1 / Math.pow(k, 0.82)})`;
+    });
+    svg.selectAll('.step-badge').attr('transform', function () {
+      const x = this.dataset.x, y = this.dataset.y;
+      return `translate(${x},${y}) scale(${1 / Math.pow(k, 0.82)})`;
+    });
+  });
   rootSvg.call(storyZoomBehavior);
 
-  document.getElementById('s-zoom-in').onclick = () => rootSvg.transition().duration(200).call(storyZoomBehavior.scaleBy, 1.5);
-  document.getElementById('s-zoom-out').onclick = () => rootSvg.transition().duration(200).call(storyZoomBehavior.scaleBy, 0.67);
+  document.getElementById('s-zoom-in').onclick = () => rootSvg.transition().duration(200).call(storyZoomBehavior.scaleBy, 1.6);
+  document.getElementById('s-zoom-out').onclick = () => rootSvg.transition().duration(200).call(storyZoomBehavior.scaleBy, 0.625);
   document.getElementById('s-zoom-reset').onclick = () => rootSvg.transition().duration(220).call(storyZoomBehavior.transform, d3.zoomIdentity);
 
   if (window.LAND?.features) {
     svg.append('g').selectAll('path').data(window.LAND.features).join('path')
+      .attr('class', 'land-path')
       .attr('d', worldPath).attr('fill','var(--surface)').attr('stroke','var(--border)').attr('stroke-width',0.7);
   }
 
@@ -450,7 +511,7 @@ function renderStoryMap(vars, conns, journey) {
     const meta = MECH_META[c.relationship_type];
     svg.append('path')
       .attr('d', `M ${p1[0]} ${p1[1]} Q ${mx} ${Math.max(12, my)} ${p2[0]} ${p2[1]}`)
-      .attr('class', 'arc-flow')
+      .attr('class', 'story-arc arc-flow')
       .attr('fill','none').attr('stroke', meta.color).attr('stroke-width', 2.2)
       .attr('stroke-dasharray', meta.dash === 'none' ? '10,4' : meta.dash)
       .attr('opacity', 0.85).attr('marker-end', meta.marker)
@@ -459,7 +520,7 @@ function renderStoryMap(vars, conns, journey) {
       .on('mouseleave', hideTip);
   });
 
-  // Draw variant dots
+  // Draw variant pins using local (0,0) inside translated .pin-group so semantic zoom keeps labels super crisp!
   const seen = {};
   vars.forEach(v => {
     if (v.latitude == null || v.longitude == null) return;
@@ -467,34 +528,41 @@ function renderStoryMap(vars, conns, journey) {
     if (!p) return;
     const key = `${v.latitude.toFixed(1)},${v.longitude.toFixed(1)}`;
     const idx = seen[key] || 0; seen[key] = idx + 1;
-    const x = p[0] + (idx ? Math.cos(idx * 1.4) * 8 : 0);
-    const y = p[1] + (idx ? Math.sin(idx * 1.4) * 8 : 0);
+    const x = p[0] + (idx ? Math.cos(idx * 1.6) * 9 : 0);
+    const y = p[1] + (idx ? Math.sin(idx * 1.6) * 9 : 0);
     const fill = v.is_iran ? 'var(--iran)' : 'var(--origin)';
-    const g = svg.append('g').attr('class','map-node')
+    const g = svg.append('g')
+      .attr('class','map-node pin-group')
+      .attr('data-x', x).attr('data-y', y)
+      .attr('transform', `translate(${x},${y})`)
       .on('mouseenter', evt => showTip(evt, `<strong>${v.translated_title}</strong><br><span style="color:var(--iran);">${v.culture_name}</span> · ${v.estimated_composition_date || ''}`))
       .on('mouseleave', hideTip);
-    if (v.is_iran) g.append('circle').attr('cx', x).attr('cy', y).attr('class','pulse-ring').attr('fill','none').attr('stroke','var(--iran)').attr('stroke-width',2);
-    g.append('circle').attr('cx', x).attr('cy', y).attr('r', v.is_iran ? 7.5 : 6).attr('fill', fill).attr('stroke','var(--bg)').attr('stroke-width',1.8);
-    g.append('text').attr('x', x).attr('y', y - 10).attr('text-anchor','middle')
-      .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--text)').attr('font-size', v.is_iran ? 11.5 : 10).attr('font-weight', v.is_iran ? 800 : 600)
+    if (v.is_iran) g.append('circle').attr('cx', 0).attr('cy', 0).attr('class','pulse-ring').attr('fill','none').attr('stroke','var(--iran)').attr('stroke-width',2);
+    g.append('circle').attr('cx', 0).attr('cy', 0).attr('r', v.is_iran ? 7 : 5.5).attr('fill', fill).attr('stroke','var(--bg)').attr('stroke-width',1.6);
+    g.append('text').attr('x', 0).attr('y', -10).attr('text-anchor','middle')
+      .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--text)').attr('font-size', v.is_iran ? 11 : 9.8).attr('font-weight', v.is_iran ? 800 : 600)
       .style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width','3px')
       .text(v.culture_name);
   });
 
-  // Draw numbered Journey Stops if available
+  // Draw numbered Journey Stops with semantic zoom counter-scaling
   if (journey?.stops?.length) {
     journey.stops.forEach((st, idx) => {
       const p = worldProj([st.lon, st.lat]);
       if (!p) return;
       const isCur = idx === activeJourneyStep;
-      const b = svg.append('g').attr('class','map-node')
+      const bx = p[0], by = p[1] + 15;
+      const b = svg.append('g')
+        .attr('class','map-node step-badge')
+        .attr('data-x', bx).attr('data-y', by)
+        .attr('transform', `translate(${bx},${by})`)
         .on('click', () => { activeJourneyStep = idx; renderStoryMap(vars, conns, journey); renderStoryJourneyPanel(journey); })
         .on('mouseenter', evt => showTip(evt, `<strong style="color:var(--iran);">ایستگاه ${st.step.toLocaleString('fa-IR')}: ${st.label}</strong><br>${st.people}`))
         .on('mouseleave', hideTip);
-      b.append('circle').attr('cx', p[0]).attr('cy', p[1] + 15).attr('r', isCur ? 10.5 : 8.5)
+      b.append('circle').attr('cx', 0).attr('cy', 0).attr('r', isCur ? 10 : 8)
         .attr('fill', isCur ? 'var(--iran)' : 'var(--surface)').attr('stroke','var(--iran)').attr('stroke-width',1.8);
-      b.append('text').attr('x', p[0]).attr('y', p[1] + 19).attr('text-anchor','middle')
-        .attr('fill', isCur ? '#1c1917' : 'var(--iran)').attr('font-size', 10.5).attr('font-weight', 800)
+      b.append('text').attr('x', 0).attr('y', 4).attr('text-anchor','middle')
+        .attr('fill', isCur ? '#1c1917' : 'var(--iran)').attr('font-size', 10).attr('font-weight', 800)
         .text(st.step.toLocaleString('fa-IR'));
     });
   }
@@ -504,7 +572,8 @@ function renderStoryJourneyPanel(journey) {
   const box = document.getElementById('story-journey-box');
   if (!box) return;
   const st = journey.stops[activeJourneyStep] || journey.stops[0];
-  const vars = DATA.myth.variants.filter(v => v.story_id === activeStoryId);
+  const vars = [...DATA.myth.variants.filter(v => v.story_id === activeStoryId)]
+    .sort((a, b) => (a.estimated_composition_year ?? 9999) - (b.estimated_composition_year ?? 9999));
   const conns = DATA.myth.connections.filter(c => c.story_id === activeStoryId);
 
   box.innerHTML = `
