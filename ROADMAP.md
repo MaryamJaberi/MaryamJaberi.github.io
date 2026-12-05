@@ -156,8 +156,8 @@ _Sociology starts from the unchanged template: its core entries are sourced and 
 
 | Milestone | Effort | Done | Progress |
 |---|---:|---:|---|
-| M1 — Senior Product Designer positioning | 12 h | 0 h | ░░░░░░░░░░ 0% (0/3) |
 | M2 — Case studies for hamrah and ParkShare | 25 h | 0 h | ░░░░░░░░░░ 0% (0/5) |
+| M1 — Senior Product Designer positioning | 12 h | 0 h | ░░░░░░░░░░ 0% (0/3) |
 | M3 — Dutch summary and Dutch CV | 17 h | 0 h | ░░░░░░░░░░ 0% (0/3) |
 | M4 — Quality: links and Lighthouse | 12 h | 0 h | ░░░░░░░░░░ 0% (0/3) |
 
@@ -167,16 +167,16 @@ gantt
     dateFormat X
     axisFormat %s h
     todayMarker off
-    section M1 Senior Product Designer positioning
-    Rewrite headline and positioning copy in build.… (7h) :portfolioM11, 0, 7
-    Update CV headline and regenerate cv.pdf (3h) :portfolioM12, 7, 10
-    Review the new positioning copy (EN  FA  CV) (2h) :crit, portfolioM13, 10, 12
     section M2 Case studies for hamrah and ParkShare
-    Decide what is public about hamrah and ParkShare (2h) :crit, portfolioM21, 12, 14
-    Add hamrah and ParkShare case studies to build.… (10h) :portfolioM22, 14, 24
-    Relink hamrah and ParkShare "Code" links to the… (5h) :portfolioM23, 24, 29
-    Align existing case studies to the five-part st… (6h) :portfolioM24, 29, 35
-    Review case pages  then make the two repos priv… (2h) :crit, portfolioM25, 35, 37
+    Decide what is public about hamrah and ParkShare (2h) :crit, portfolioM21, 0, 2
+    Add hamrah and ParkShare case studies to build.… (10h) :portfolioM22, 2, 12
+    Relink hamrah and ParkShare "Code" links to the… (5h) :portfolioM23, 12, 17
+    Review case pages  then make the two repos priv… (2h) :crit, portfolioM25, 17, 19
+    Align existing case studies to the five-part st… (6h) :portfolioM24, 19, 25
+    section M1 Senior Product Designer positioning
+    Rewrite headline and positioning copy in build.… (7h) :portfolioM11, 25, 32
+    Update CV headline and regenerate cv.pdf (3h) :portfolioM12, 32, 35
+    Review the new positioning copy (EN  FA  CV) (2h) :crit, portfolioM13, 35, 37
     section M3 Dutch summary and Dutch CV
     Generate a Dutch summary page from build.py (10h) :portfolioM31, 37, 47
     Create the Dutch CV (cv-nl.html + PDF) (5h) :portfolioM32, 47, 52
@@ -197,18 +197,31 @@ gantt
 
 ### Next (unblocked)
 
-- `M1.1` [Rewrite headline and positioning copy in build.py (EN + FA)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/49) — 7 h, claude
 - `M2.1` [Decide what is public about hamrah and ParkShare](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/52) — 2 h, maryam
+- `M2.4` [Align existing case studies to the five-part structure](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/55) — 6 h, claude
+- `M1.1` [Rewrite headline and positioning copy in build.py (EN + FA)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/49) — 7 h, claude
 
 ### Blockers / waiting on Maryam
 
 - Maryam: decide what may be shown publicly about hamrah and ParkShare before their case pages are written
 - Maryam: review Dutch summary and Dutch CV text
 - hamrah and ParkShare repos must only go private after their case pages are live (otherwise the Code links 404)
-- `M1.3` [Review the new positioning copy (EN, FA, CV)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/51)
 - `M2.1` [Decide what is public about hamrah and ParkShare](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/52)
 - `M2.5` [Review case pages, then make the two repos private](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/56)
+- `M1.3` [Review the new positioning copy (EN, FA, CV)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/51)
 - `M3.3` [Review the Dutch summary and Dutch CV](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/59)
+
+### M2 — Case studies for hamrah and ParkShare
+
+_hamrah and ParkShare link to their own case-study pages instead of GitHub repos, and every page in case/ follows problem -> role -> process -> decision -> outcome, with no private business information. Done first (Maryam, 2026-12-05), so the two repos can go private early._ · effort 25 h
+
+| Task | Effort | Size | Owner | Depends on | State |
+|---|---:|:-:|:-:|---|:-:|
+| `M2.1` [Decide what is public about hamrah and ParkShare](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/52) | 2 h | S | maryam | — | ⬜ |
+| `M2.2` [Add hamrah and ParkShare case studies to build.py (EN + FA)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/53) | 10 h | M | claude | [MaryamJaberi.github.io#52](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/52) | ⬜ |
+| `M2.3` [Relink hamrah and ParkShare "Code" links to their case pages](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/54) | 5 h | M | claude | [MaryamJaberi.github.io#53](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/53) | ⬜ |
+| `M2.5` [Review case pages, then make the two repos private](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/56) | 2 h | S | maryam | [MaryamJaberi.github.io#54](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/54) | ⬜ |
+| `M2.4` [Align existing case studies to the five-part structure](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/55) | 6 h | M | claude | — | ⬜ |
 
 ### M1 — Senior Product Designer positioning
 
@@ -219,18 +232,6 @@ _Home pages (EN/FA), page titles, structured data and the CV lead with "Senior P
 | `M1.1` [Rewrite headline and positioning copy in build.py (EN + FA)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/49) | 7 h | M | claude | — | ⬜ |
 | `M1.2` [Update CV headline and regenerate cv.pdf](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/50) | 3 h | S | claude | [MaryamJaberi.github.io#49](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/49) | ⬜ |
 | `M1.3` [Review the new positioning copy (EN, FA, CV)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/51) | 2 h | S | maryam | [MaryamJaberi.github.io#49](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/49), [MaryamJaberi.github.io#50](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/50) | ⬜ |
-
-### M2 — Case studies for hamrah and ParkShare
-
-_hamrah and ParkShare link to their own case-study pages instead of GitHub repos, and every page in case/ follows problem -> role -> process -> decision -> outcome, with no private business information._ · effort 25 h
-
-| Task | Effort | Size | Owner | Depends on | State |
-|---|---:|:-:|:-:|---|:-:|
-| `M2.1` [Decide what is public about hamrah and ParkShare](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/52) | 2 h | S | maryam | — | ⬜ |
-| `M2.2` [Add hamrah and ParkShare case studies to build.py (EN + FA)](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/53) | 10 h | M | claude | [MaryamJaberi.github.io#52](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/52) | ⬜ |
-| `M2.3` [Relink hamrah and ParkShare "Code" links to their case pages](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/54) | 5 h | M | claude | [MaryamJaberi.github.io#53](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/53) | ⬜ |
-| `M2.4` [Align existing case studies to the five-part structure](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/55) | 6 h | M | claude | [MaryamJaberi.github.io#49](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/49) | ⬜ |
-| `M2.5` [Review case pages, then make the two repos private](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/56) | 2 h | S | maryam | [MaryamJaberi.github.io#54](https://github.com/MaryamJaberi/MaryamJaberi.github.io/issues/54) | ⬜ |
 
 ### M3 — Dutch summary and Dutch CV
 
