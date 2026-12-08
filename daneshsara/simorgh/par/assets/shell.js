@@ -57,6 +57,7 @@
     { h: "../game.html", t: "The Full Game",     d: "12 chapters, unabridged", f: ["ravayat","konesh","tarikh"], fa: 1 },
     { h: "../map.html", t: "The Venn Map",       d: "The diagram reads without Persian", f: ["konesh"], fa: 1 },
     { h: "../roles.html", t: "47 Social Roles",  d: "The expanded role book", f: ["konesh"], fa: 1 },
+    { h: "../evolution.html", t: "Table Evolution (1925–2026+)", d: "13 historical eras, 2 layers & 5 future tables", f: ["tarikh","konesh","shavahed"], fa: 1 },
     { h: "../europe.html", t: "The Europe Talk", d: "Slide mode and speaker notes", f: ["ravayat","shavahed"] },
     { h: "../downloads.html", t: "Downloads",    d: "Slides, QA documents, tools", f: ["shavahed"], fa: 1 }
   ] : [
@@ -76,6 +77,7 @@
     { h: "gam.html",    t: "قدمِ تو",              d: "۲۳ کارت — کوچک‌ترین قدمِ ممکن", f: ["konesh"] },
     { h: "map.html",    t: "نقشهٔ میز",            d: "نمودارِ ون — سه دایره، هفت ناحیه", f: ["konesh"] },
     { h: "roles.html",  t: "۴۷ نقشِ اجتماعی",      d: "نسخهٔ گسترده‌ترِ نقش‌ها", f: ["konesh"] },
+    { h: "evolution.html", t: "تحول میز (۱۳۰۴–۱۴۰۵)", d: "۱۳ نقطهٔ عطف تاریخی، دو لایه و ۵ میز آینده", f: ["tarikh","konesh","shavahed"] },
     { h: "game.html",   t: "متنِ کاملِ بازی",       d: "۱۲ دفتر، بی‌خلاصه", f: ["ravayat","konesh","tarikh"] },
     { h: "europe.html", t: "ارائهٔ اروپا",          d: "دوزبانه، با حالتِ اسلاید", f: ["ravayat","shavahed"] },
     { h: "downloads.html", t: "دانلود و منابع",    d: "پاورپوینت، سندهای QA، ابزارها", f: ["shavahed"] }
