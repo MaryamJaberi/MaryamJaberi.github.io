@@ -286,6 +286,18 @@
       border-radius: 9px; box-shadow: 0 10px 26px rgba(0,0,0,0.4); font-size: 12px;
     }
     .map-node { cursor: pointer; }
+    .story-narrative-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--iran) 8%, var(--surface)), var(--surface));
+      border: 1px solid color-mix(in srgb, var(--iran) 38%, var(--border));
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      line-height: 2;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+    .variant-text { font-size: 13.5px; line-height: 1.9; color: var(--text); }
+    .variant-link-text { font-size: 13px; line-height: 1.85; color: var(--muted); border-top: 1px solid var(--border); padding-top: 9px; margin-top: 2px; }
+    .variant-meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   </style>
   <script src="../earth-through-time/tabar/vendor/d3.min.js"></script>
   <script src="../earth-through-time/land.js"></script>
@@ -301,7 +313,7 @@
         <span class="brand-title">اطلس قصه‌های کهن جهان</span>
       </a>
       <nav class="nav">
-        <button class="nav-btn active" data-page="home">قصه‌ها (<span id="nav-count">۴۳</span>)</button>
+        <button class="nav-btn active" data-page="home">قصه‌ها (<span id="nav-count">۶۰</span>)</button>
         <button class="nav-btn" data-page="iran">نقشه ایران‌زمین</button>
         <button class="nav-btn" data-page="archives">زمین و تبارشناسی</button>
         <button id="theme-toggle" title="تغییر تم روشن / تیره">☀/☾</button>
@@ -321,7 +333,7 @@
         </p>
         <div class="filter-bar">
           <div class="cat-pills" id="cat-pills"></div>
-          <input id="home-search" class="search-input" type="text" placeholder="جستجوی قصه: نوح، سیاوش، ادیپ، موسی، فریدون..." />
+          <input id="home-search" class="search-input" type="text" placeholder="جستجوی قصه: سیمرغ، سیندرلا، نوح، سیاوش، آتلانتیس، کلیله..." />
         </div>
       </div>
 
@@ -383,7 +395,7 @@
           <h2 style="margin:0;">زمین در گذر زمان</h2>
           <p class="text-xs muted" style="margin:0;">نقشه قاره‌ها و حیات روی زمین از ۴.۵ میلیارد سال پیش تا ۱۰۰۰ سال آینده.</p>
           <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('../earth-through-time/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
+            <button class="active-teal" onclick="openArchive('earth/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
             <a class="btn" href="../earth-through-time/index.html" target="_blank">تب جدید ↗</a>
           </div>
         </div>
@@ -392,7 +404,7 @@
           <h2 style="margin:0;">ویکی تبار (پارینه‌سنگی)</h2>
           <p class="text-xs muted" style="margin:0;">۶۲ مقاله، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی (AADR).</p>
           <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('../earth-through-time/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
+            <button class="active-teal" onclick="openArchive('earth/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
             <a class="btn" href="../earth-through-time/tabar/index.html" target="_blank">تب جدید ↗</a>
           </div>
         </div>
@@ -401,7 +413,7 @@
           <h2 style="margin:0;">ویکی تبار و ژنتیک (دانش‌سرا)</h2>
           <p class="text-xs muted" style="margin:0;">مدخل‌های تبارشناسی، ۵ آزمایشگاه تعاملی، خط زمانی استپ و واژه‌نامه تصویری.</p>
           <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('../daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
+            <button class="active-teal" onclick="openArchive('daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
             <a class="btn" href="../daneshsara/tabar/index.html" target="_blank">تب جدید ↗</a>
           </div>
         </div>

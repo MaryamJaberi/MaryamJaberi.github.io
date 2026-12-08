@@ -53,13 +53,31 @@ const STORY_META = {
   'MYTH-0003': { title: 'آفرینش جهان از آب و آشوب', hook: 'مصر (۲۴۰۰ پ.م.)، بابل، یونان، یوروبا و مائوری', icon: '🌌', cat: 'creation', featured: false },
   'MYTH-0009': { title: 'آفرینش انسان نخستین', hook: 'گِل سومر و مصر، گیاه ریواس ایران (مشی)، درخت نورس و ذرت مایا', icon: '🏺', cat: 'creation', featured: false },
   'MYTH-0010': { title: 'آفرینش از پیکر غول نخستین', hook: 'هم‌ریشگی پوروشای هند و یمیر نورس + تیامت و پانگو', icon: '🗿', cat: 'creation', featured: false },
-  'MYTH-0011': { title: 'آرش کمانگیر و کاوه آهنگر', hook: 'مرزآفرینی از دماوند تا جیحون و قیام درفش کاویانی', icon: '🏹', cat: 'iran', featured: false }
+  'MYTH-0011': { title: 'آرش کمانگیر و کاوه آهنگر', hook: 'مرزآفرینی از دماوند تا جیحون و قیام درفش کاویانی', icon: '🏹', cat: 'iran', featured: false },
+  'MYTH-0044': { title: 'سیمرغ، ققنوس و پرنده بنو', hook: 'پرنده جاودانگی: بنو (مصر ۲۳۰۰ پ.م.)، سئنه/سیمرغ ایران، ققنوس، گارودا و فنگ‌هوانگ', icon: '🦅', cat: 'iran', featured: false },
+  'MYTH-0045': { title: 'ویس و رامین ↔ تریستان و ایزولد', hook: 'عاشقانه اشکانی ایران و شباهت حیرت‌انگیزش با رمانس اروپایی تریستان', icon: '💌', cat: 'folktales', featured: false },
+  'MYTH-0046': { title: 'لیلی و مجنون ↔ رومئو و ژولیت', hook: 'قبلاً: پیراموس و تیسبه در بابل باستان تا نظامی گنجوی و شکسپیر', icon: '🌹', cat: 'folktales', featured: false },
+  'MYTH-0047': { title: 'سیندرلا، ماه‌پیشانی و کفش گمشده', hook: 'قبلاً: رودوپیس (مصر)، یه‌شیان (چین ۸۵۰ م.)، ماه‌پیشانی ایران و گریم', icon: '👠', cat: 'folktales', featured: false },
+  'MYTH-0048': { title: 'دیو و دلبر و کوپید و پسوخه', hook: 'همسر افسون‌شده: از ریگ‌ودا و روم باستان تا قصه‌های عامیانه ایران و فرانسه', icon: '🥀', cat: 'folktales', featured: false },
+  'MYTH-0049': { title: 'آتلانتیس و شهرهای غرق‌شده', hook: 'آتلانتیس افلاطون، دوارکای هند و حافظه زیرآب‌رفتن واحه خلیج فارس', icon: '🌊', cat: 'creation', featured: false },
+  'MYTH-0050': { title: 'پرواز به آسمان: کیکاووس و ایکاروس', hook: 'قبلاً: حماسه اتانا و عقاب در بابل (۲۰۰۰ پ.م.) ← تخت عقاب کیکاووس ← ایکاروس', icon: '🪶', cat: 'iran', featured: false },
+  'MYTH-0051': { title: 'جعبه پاندورا و صندوق ممنوعه', hook: 'کوزه پاندورا در یونان و صندوقچه پیری اوراشیما تارو در ژاپن', icon: '📦', cat: 'creation', featured: false },
+  'MYTH-0052': { title: 'نارسیسوس، لاله و پرِ سیاوشان', hook: 'رویش گل از خون و جان: پر سیاوشان ایران، شقایق آدونیس و نرگس یونان', icon: '🌷', cat: 'iran', featured: false },
+  'MYTH-0053': { title: 'آمازون‌ها و گردآفرید شاهنامه', hook: 'کشف باستان‌شناسی زنان کماندار سکایی-ایرانی در پسِ اسطوره آمازون‌های یونان!', icon: '🏹', cat: 'iran', featured: false },
+  'MYTH-0054': { title: 'اسب‌های بالدار: رخش، پگاسوس و براق', hook: 'رخش و شبرنگ ایران، پگاسوس یونان، اسلیپنیر هشت‌پا و براق معراج', icon: '🐎', cat: 'heroes', featured: false },
+  'MYTH-0055': { title: 'هزارتو، مینوتور و رویین‌دژ', hook: 'تسئوس و نخ آریادنه در کرت در برابر هفت‌خوان و فتح رویین‌دژ اسفندیار', icon: '🏰', cat: 'heroes', featured: false },
+  'MYTH-0056': { title: 'پادشاه میداس و راز شاخ اسکندر', hook: 'از لمس طلایی و گوش‌های میداس (آناتولی) تا چاه و نیستان اسکندر در ایران', icon: '👑', cat: 'folktales', featured: false },
+  'MYTH-0057': { title: 'کلیله و دمنه و پنچه‌تنترا', hook: 'بزرگراه مستند قصه‌ها: هند ← برزویه ساسانی (ایران) ← ابن مقفع ← لافونتن اروپا', icon: '🦊', cat: 'folktales', featured: false },
+  'MYTH-0058': { title: 'بیژن و منیژه و چاه زندان', hook: 'عشق در مرز توران، وفاداری منیژه، جام جهان‌نما و رهایی از چاه با کمند رستم', icon: '💍', cat: 'iran', featured: false },
+  'MYTH-0059': { title: 'عروس آسمانی و پریِ بالدار', hook: 'جامه پر پنهان‌شده: هاگوروموی ژاپن، حسن بصری و پری‌دخت ایران و والکیری‌ها', icon: '🦢', cat: 'folktales', featured: false },
+  'MYTH-0060': { title: 'شهر گمشده: کنگ‌دژ، شامبالا و آوالون', hook: 'آرمان‌شهر جاودانگان: کنگ‌دژ سیاوش (ایران)، شامبالای تبت و جزیره آوالون', icon: '🏔️', cat: 'iran', featured: false }
 };
 
 const CATEGORIES = [
   { id: 'all', label: 'همه قصه‌ها' },
   { id: 'iran', label: 'محور ایران‌زمین' },
   { id: 'abrahamic', label: 'ادیان ابراهیمی' },
+  { id: 'folktales', label: 'افسانه‌ها و عاشقانه‌ها' },
   { id: 'heroes', label: 'قهرمانان و حماسه‌ها' },
   { id: 'creation', label: 'آفرینش، مرگ و کیهان' }
 ];
@@ -315,7 +333,7 @@ function renderStoryPage() {
   const container = document.getElementById('page-story');
   container.innerHTML = `
     <div class="back-bar">
-      <button onclick="goHome()">→ بازگشت به همه ۴۳ قصه</button>
+      <button onclick="goHome()">→ بازگشت به همه ${DATA.myth.stories.length.toLocaleString('fa-IR')} قصه</button>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <span class="chip chip-iran">کهن‌ترین گواه: ${story.earliest_known_attestation || '—'}</span>
         <span class="chip">${vars.length.toLocaleString('fa-IR')} نسخه در تمدن‌ها</span>
@@ -331,10 +349,17 @@ function renderStoryPage() {
         </div>
         <h1>${meta.title}</h1>
         <div style="color:var(--iran); font-weight:700; font-size:14px;">${meta.hook}</div>
-        <p class="muted" style="margin:0;">${story.short_description}</p>
+        <p class="muted" style="margin:0; font-size:14px; line-height:1.85;">${story.short_description}</p>
       </div>
       ${heroImg ? `<img class="story-hero-img" src="${heroImg}" alt="${meta.title}" />` : ''}
     </div>
+
+    <!-- FULL NARRATIVE ESSAY -->
+    ${story.long_summary ? `
+      <div class="story-narrative-box">
+        <div style="font-weight:800; color:var(--iran); margin-bottom:8px; font-size:15px;">📖 داستان از چه قرار است؟ (نمای کامل و ریشه‌یابی)</div>
+        <div>${story.long_summary}</div>
+      </div>` : ''}
 
     <!-- SECTION 1: INTERACTIVE ZOOMABLE MAP + STEP-BY-STEP JOURNEY -->
     <div class="section-card">
@@ -397,9 +422,14 @@ function renderStoryPage() {
                 </div>
                 <span class="chip" style="font-weight:700;">${v.estimated_composition_date || 'نامشخص'}</span>
               </div>
-              <h3 style="margin:2px 0; font-size:15.5px;">${v.translated_title}</h3>
-              <div class="text-xs"><strong>خلاصه روایت:</strong> ${v.documented_level_1}</div>
-              ${v.interpretation_level_2 ? `<div class="text-xs muted" style="border-top:1px solid var(--border); padding-top:7px;"><strong style="color:var(--primary);">پیوند با سایر نسخه‌ها:</strong> ${v.interpretation_level_2}</div>` : ''}
+              <h3 style="margin:2px 0; font-size:16px;">${v.translated_title}</h3>
+              ${(v.hero_role || v.antagonist_role) ? `
+                <div class="variant-meta-pills">
+                  ${v.hero_role ? `<span class="chip">قهرمان: ${v.hero_role}</span>` : ''}
+                  ${v.antagonist_role ? `<span class="chip">چالش/رقیب: ${v.antagonist_role}</span>` : ''}
+                </div>` : ''}
+              <div class="variant-text"><strong>خلاصه روایت:</strong> ${v.documented_level_1}</div>
+              ${v.interpretation_level_2 ? `<div class="variant-link-text"><strong style="color:var(--primary);">پیوند با سایر نسخه‌ها:</strong> ${v.interpretation_level_2}</div>` : ''}
               <div class="text-xs muted" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:4px;">
                 <span><strong>منبع کهن:</strong> ${v.source_title || '—'}</span>
                 ${v.hypothesis_level_3 ? `<span style="color:var(--iran);">${v.hypothesis_level_3}</span>` : ''}
