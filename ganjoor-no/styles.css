@@ -887,3 +887,2445 @@ a.card:hover, a.hit:hover { box-shadow: 0 6px 16px rgba(20, 30, 40, 0.08); trans
 .net-kinds .chip .dot { background: var(--c); }
 .net-kinds .chip:not(.on) { opacity: 0.45; text-decoration: line-through; }
 .atlas-stage .net-nodes .pin { transform: none; }
+
+/* ==========================================================================
+   v36: لندینگ پیج اختصاصی و سیستم طراحی (UI Kit) گنجور نو
+   ========================================================================== */
+
+/* متغیرها و توکن‌های اختصاصی لندینگ پیج */
+:root {
+  --gk-primary: #0a6b60;
+  --gk-primary-dark: #075249;
+  --gk-primary-light: #0e8578;
+  --gk-primary-soft: #eaf5f3;
+  --gk-primary-glow: rgba(10, 107, 96, 0.22);
+  --gk-gold: #9a7433;
+  --gk-gold-light: #c59b27;
+  --gk-gold-soft: #fbf5ea;
+  --gk-lapis: #1c39bb;
+  --gk-lapis-soft: #eef2fe;
+  --gk-ruby: #a62639;
+  --gk-ruby-soft: #fdebed;
+  --gk-navy: #151e33;
+  --gk-charcoal: #1c1915;
+  --gk-card-bg: #ffffff;
+  --gk-border: #e8ddcc;
+  --gk-border-subtle: rgba(154, 116, 51, 0.2);
+  --gk-shadow-sm: 0 2px 8px rgba(28, 25, 21, 0.05);
+  --gk-shadow-md: 0 8px 24px -4px rgba(10, 107, 96, 0.08), 0 3px 8px -2px rgba(28, 25, 21, 0.04);
+  --gk-shadow-lg: 0 16px 36px -6px rgba(10, 107, 96, 0.12), 0 6px 14px -4px rgba(28, 25, 21, 0.05);
+  --gk-radius-sm: 8px;
+  --gk-radius-md: 14px;
+  --gk-radius-lg: 20px;
+  --gk-radius-full: 9999px;
+}
+
+/* ظرف اصلی لندینگ پیج */
+.g-landing {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  margin-inline: auto;
+  color: var(--gk-charcoal);
+  width: 100%;
+}
+
+/* ----------------------------------------------------
+   ۱. بخش هیرو (Hero Section)
+   ---------------------------------------------------- */
+.g-hero {
+  position: relative;
+  background: radial-gradient(circle at 80% 20%, rgba(10, 107, 96, 0.08) 0%, transparent 60%),
+              radial-gradient(circle at 15% 85%, rgba(197, 155, 39, 0.09) 0%, transparent 55%),
+              var(--gk-card-bg);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-lg);
+  padding: clamp(28px, 5vw, 52px) clamp(18px, 4vw, 44px);
+  box-shadow: var(--gk-shadow-md);
+  overflow: hidden;
+}
+
+.g-hero::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gk-gold), var(--gk-primary) 50%, var(--gk-gold));
+}
+
+.g-hero-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .g-hero-wrap {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.g-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border: 1px solid rgba(10, 107, 96, 0.25);
+  border-radius: var(--gk-radius-full);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.g-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gk-primary);
+  box-shadow: 0 0 0 3px rgba(10, 107, 96, 0.25);
+  animation: gkPulse 2s infinite ease-in-out;
+}
+
+@keyframes gkPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+.g-hero-title {
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--gk-navy);
+  margin: 0 0 14px;
+}
+
+.g-hero-title span {
+  color: var(--gk-primary);
+  position: relative;
+  display: inline-block;
+}
+
+.g-hero-title span::after {
+  content: "";
+  position: absolute;
+  bottom: 4px; right: 0; left: 0;
+  height: 6px;
+  background: rgba(10, 107, 96, 0.15);
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.g-hero-lead {
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.85;
+  color: var(--muted);
+  margin: 0 0 24px;
+  max-width: 48ch;
+}
+
+/* فرم جستجوی هیرو */
+.g-hero-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--gk-primary);
+  border-radius: var(--gk-radius-full);
+  padding: 4px 6px 4px 16px;
+  box-shadow: 0 4px 16px var(--gk-primary-glow);
+  margin-bottom: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.g-hero-search:focus-within {
+  border-color: var(--gk-primary-dark);
+  box-shadow: 0 6px 22px rgba(10, 107, 96, 0.3);
+}
+
+.g-hero-search-icon {
+  font-size: 1.25rem;
+  color: var(--gk-primary);
+  margin-inline-end: 10px;
+  flex: none;
+}
+
+.g-hero-search input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--gk-charcoal);
+  padding: 8px 0;
+  min-height: 40px;
+}
+
+.g-search-kbd {
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border: 1px solid rgba(10, 107, 96, 0.2);
+  margin-inline: 8px;
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .g-search-kbd { display: inline-block; }
+}
+
+.g-hero-search button {
+  background: var(--gk-primary);
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--gk-radius-full);
+  padding: 8px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+
+.g-hero-search button:hover {
+  background: var(--gk-primary-dark);
+  transform: translateY(-1px);
+}
+
+/* تگ‌های پیشنهادی */
+.g-hero-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.85rem;
+  margin-bottom: 24px;
+}
+
+.g-hero-suggestions span {
+  color: var(--muted);
+}
+
+.g-sugg-pill {
+  background: var(--gk-gold-soft);
+  color: var(--gk-gold);
+  border: 1px solid var(--gk-border-subtle);
+  border-radius: var(--gk-radius-full);
+  padding: 3px 10px;
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.g-sugg-pill:hover {
+  background: var(--gk-primary);
+  color: #fff;
+  border-color: var(--gk-primary);
+  text-decoration: none;
+}
+
+/* دکمه‌های فراخوان اصلی هیرو */
+.g-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.g-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--gk-radius-full);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s;
+  min-height: 46px;
+}
+
+.g-btn-primary {
+  background: var(--gk-primary);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px var(--gk-primary-glow);
+  border: 1px solid transparent;
+}
+
+.g-btn-primary:hover {
+  background: var(--gk-primary-dark);
+  box-shadow: 0 6px 18px rgba(10, 107, 96, 0.35);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.g-btn-secondary {
+  background: var(--gk-gold-soft);
+  color: var(--gk-gold) !important;
+  border: 1px solid var(--gk-gold);
+}
+
+.g-btn-secondary:hover {
+  background: var(--gk-gold);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.g-btn-ghost {
+  background: transparent;
+  color: var(--gk-navy) !important;
+  border: 1px solid var(--gk-border);
+}
+
+.g-btn-ghost:hover {
+  background: var(--gk-primary-soft);
+  border-color: var(--gk-primary);
+  color: var(--gk-primary) !important;
+  text-decoration: none;
+}
+
+/* شمسه و ویژوال کنار هیرو */
+.g-hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.g-rosette-box {
+  position: relative;
+  width: min(17rem, 65vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.g-rosette-box svg {
+  width: 100%;
+  height: 100%;
+  animation: ro-turn 100s linear infinite;
+}
+
+.g-hero-poem-preview {
+  margin-top: -30px;
+  width: 100%;
+  max-width: 310px;
+  background: rgba(255, 253, 248, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gk-gold);
+  border-radius: var(--gk-radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--gk-shadow-md);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.g-preview-kicker {
+  font-size: 0.78rem;
+  color: var(--gk-primary);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.g-preview-verse {
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--gk-navy);
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.g-preview-author {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ----------------------------------------------------
+   ۳. سربرگ‌های بخش‌ها (Section Headers)
+   ---------------------------------------------------- */
+.g-sec-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 24px;
+}
+
+.g-sec-kicker {
+  display: inline-block;
+  color: var(--gk-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.g-sec-title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: var(--gk-navy);
+  margin: 0 0 10px;
+}
+
+.g-sec-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ----------------------------------------------------
+   ۴. ویترین تعاملی ابزارها (Live Interactive Playground)
+   ---------------------------------------------------- */
+.g-playground {
+  background: var(--gk-card-bg);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-lg);
+  box-shadow: var(--gk-shadow-md);
+  overflow: hidden;
+}
+
+/* تب‌بار ویترین */
+.g-pg-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--paper) 60%, white);
+  border-bottom: 1px solid var(--gk-border);
+  scrollbar-width: thin;
+}
+
+.g-pg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--gk-radius-full);
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.g-pg-tab:hover {
+  background: rgba(10, 107, 96, 0.08);
+  color: var(--gk-primary);
+}
+
+.g-pg-tab.active {
+  background: var(--gk-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px var(--gk-primary-glow);
+}
+
+.g-pg-tab-icon {
+  font-size: 1.05rem;
+}
+
+/* بدنه پنل فعال */
+.g-pg-content {
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.g-pg-pane {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  animation: gkFadeIn .3s ease;
+}
+
+.g-pg-pane.active {
+  display: grid;
+}
+
+@media (min-width: 860px) {
+  .g-pg-pane {
+    grid-template-columns: 1fr 1.35fr;
+  }
+}
+
+@keyframes gkFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.g-pg-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.g-pg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 3px 10px;
+  border-radius: var(--gk-radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  margin-bottom: 12px;
+}
+
+.g-pg-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gk-navy);
+  margin: 0 0 10px;
+}
+
+.g-pg-lead {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.g-pg-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 8px;
+}
+
+.g-pg-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--gk-charcoal);
+}
+
+.g-pg-features li::before {
+  content: "✓";
+  color: var(--gk-primary);
+  font-weight: 800;
+}
+
+/* محیط پیش‌نمایش گرافیکی درون ویترین */
+.g-pg-preview {
+  background: var(--paper);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 20px;
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ۱. استایل پیش‌نمایش هم‌عصران */
+.g-demo-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.g-timeline-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.g-tl-btn {
+  padding: 5px 12px;
+  border-radius: var(--gk-radius-full);
+  border: 1px solid var(--gk-border);
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all .15s;
+}
+
+.g-tl-btn.active, .g-tl-btn:hover {
+  background: var(--gk-primary);
+  color: #fff;
+  border-color: var(--gk-primary);
+}
+
+.g-contemp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.g-c-card {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  border-top: 3px solid var(--gk-primary);
+}
+
+.g-c-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--gk-navy);
+}
+
+.g-c-card small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ۲. استایل پیش‌نمایش تضمین */
+.g-demo-bridge {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-bridge-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (min-width: 550px) {
+  .g-bridge-pair {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+.g-verse-box {
+  background: #fff;
+  border: 1px solid var(--gk-gold);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.g-verse-author {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gk-primary);
+  margin-bottom: 4px;
+}
+
+.g-verse-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.g-bridge-arrow {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--gk-gold);
+  font-weight: 700;
+}
+
+/* ۳. استایل پیش‌نمایش تبارنامه شاهنامه */
+.g-demo-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-tree-level {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+}
+
+.g-tree-node {
+  background: #fff;
+  border: 1.5px solid var(--gk-primary);
+  border-radius: var(--gk-radius-full);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gk-navy);
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.g-tree-node.active, .g-tree-node:hover {
+  background: var(--gk-primary);
+  color: #fff;
+}
+
+.g-tree-node-rel {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: block;
+}
+
+.g-tree-info {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+/* ۴. استایل پیش‌نمایش آرایه‌ها */
+.g-demo-device {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-device-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.g-dev-chip {
+  padding: 4px 12px;
+  border-radius: var(--gk-radius-full);
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.g-dev-chip.active {
+  background: var(--gk-primary);
+  color: #fff;
+  border-color: var(--gk-primary);
+}
+
+.g-metaphor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.g-meta-tag {
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ۵. استایل پیش‌نمایش واژه‌سنج */
+.g-demo-words {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-word-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.g-w-bar-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 50px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.g-w-bar-track {
+  height: 10px;
+  background: rgba(10, 107, 96, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.g-w-bar-fill {
+  height: 100%;
+  background: var(--gk-primary);
+  border-radius: 99px;
+  transition: width .5s ease;
+}
+
+/* ۶. استایل پیش‌نمایش جغرافیای شعر */
+.g-demo-places {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-journey-stops {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.g-j-stop {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.g-j-stop.active {
+  background: var(--gk-gold);
+  color: #fff;
+  border-color: var(--gk-gold);
+}
+
+/* ۷. استایل پیش‌نمایش وزن‌ها */
+.g-demo-vazn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.g-beats-display {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.g-beat {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1.5px solid var(--gk-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--gk-navy);
+}
+
+.g-beat.active {
+  background: var(--gk-primary);
+  color: #fff;
+  animation: gkPulse 1.2s infinite;
+}
+
+/* ----------------------------------------------------
+   ۵. راهنمای نیازمحور و کارت‌های ابزارها (Tools Directory)
+   ---------------------------------------------------- */
+.g-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.g-filter-btn {
+  padding: 8px 18px;
+  border-radius: var(--gk-radius-full);
+  border: 1px solid var(--gk-border);
+  background: var(--gk-card-bg);
+  color: var(--gk-charcoal);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.g-filter-btn:hover {
+  border-color: var(--gk-primary);
+  color: var(--gk-primary);
+}
+
+.g-filter-btn.active {
+  background: var(--gk-navy);
+  color: #ffffff;
+  border-color: var(--gk-navy);
+  box-shadow: var(--gk-shadow-sm);
+}
+
+.g-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.g-tool-card {
+  position: relative;
+  background: var(--gk-card-bg);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: all .25s ease;
+  box-shadow: var(--gk-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  border-top: 4px solid var(--gk-primary);
+}
+
+.g-tool-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--gk-shadow-lg);
+  border-color: var(--gk-primary);
+  text-decoration: none;
+}
+
+.g-tc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.g-tc-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  transition: transform .2s;
+}
+
+.g-tool-card:hover .g-tc-icon {
+  transform: scale(1.1);
+}
+
+.g-tc-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--gk-radius-full);
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--gk-border);
+}
+
+.g-tc-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gk-navy);
+  margin: 0 0 8px;
+}
+
+.g-tc-desc {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.g-tc-meta {
+  padding-top: 14px;
+  border-top: 1px solid var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gk-primary);
+}
+
+.g-tc-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap .15s;
+}
+
+.g-tool-card:hover .g-tc-meta span {
+  gap: 8px;
+}
+
+/* تم رنگی اختصاصی کارت‌ها */
+.g-tool-card.c-time { border-top-color: #0a6b60; }
+.g-tool-card.c-time .g-tc-icon { background: #eaf5f3; color: #0a6b60; }
+
+.g-tool-card.c-links { border-top-color: #9a7433; }
+.g-tool-card.c-links .g-tc-icon { background: #fbf5ea; color: #9a7433; }
+
+.g-tool-card.c-lang { border-top-color: #1c39bb; }
+.g-tool-card.c-lang .g-tc-icon { background: #eef2fe; color: #1c39bb; }
+
+.g-tool-card.c-read { border-top-color: #a62639; }
+.g-tool-card.c-read .g-tc-icon { background: #fdebed; color: #a62639; }
+
+/* ----------------------------------------------------
+   ۶. شاه‌بیت و طراوت روز (Featured Verse Card)
+   ---------------------------------------------------- */
+.g-verse-section {
+  background: radial-gradient(circle at center, rgba(197, 155, 39, 0.08) 0%, transparent 70%), var(--gk-card-bg);
+  border: 1px solid var(--gk-gold);
+  border-radius: var(--gk-radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--gk-shadow-md);
+  text-align: center;
+  position: relative;
+}
+
+.g-verse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gk-gold);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
+.g-verse-lines {
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 2.2;
+  color: var(--gk-navy);
+  font-weight: 600;
+  margin: 10px auto 16px;
+  max-width: 650px;
+}
+
+.g-verse-author {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.g-verse-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ----------------------------------------------------
+   ۷. تالار شاعران نامدار (Poets Hall)
+   ---------------------------------------------------- */
+.g-poets-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.g-poet-search {
+  max-width: 400px;
+  margin: 0 auto 12px;
+  width: 100%;
+}
+
+.g-poet-search input {
+  width: 100%;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-full);
+  padding: 10px 18px;
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--gk-card-bg);
+}
+
+.g-poet-search input:focus {
+  border-color: var(--gk-primary);
+  outline: none;
+}
+
+/* ----------------------------------------------------
+   ۸. پرسش‌های متداول و تعهد باز (FAQ & Manifesto)
+   ---------------------------------------------------- */
+.g-faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .g-faq-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.g-faq-card {
+  background: var(--gk-card-bg);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 18px 20px;
+}
+
+.g-faq-q {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gk-navy);
+  margin: 0 0 6px;
+}
+
+.g-faq-a {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+
+.g-manifesto {
+  background: color-mix(in srgb, var(--gk-primary-soft) 50%, white);
+  border: 1px solid rgba(10, 107, 96, 0.2);
+  border-radius: var(--gk-radius-md);
+  padding: 20px;
+  text-align: center;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--gk-charcoal);
+}
+
+/* ==========================================================================
+   v37: بازطراحی کامل ویجت‌ها و رفع فواصل لندینگ پیج
+   ========================================================================== */
+
+/* بهینه‌سازی کادر هیرو: جمع‌وجور، متمرکز، بدون فضای خالی زائد */
+.g-hero {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 36px) clamp(16px, 3vw, 32px);
+  background: radial-gradient(circle at 50% 0%, rgba(10, 107, 96, 0.07) 0%, transparent 75%), var(--gk-card-bg);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-lg);
+  box-shadow: var(--gk-shadow-sm);
+}
+
+.g-hero-wrap {
+  display: block;
+}
+
+.g-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border: 1px solid rgba(10, 107, 96, 0.22);
+  border-radius: var(--gk-radius-full);
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.g-hero-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--gk-navy);
+  margin: 0 0 10px;
+}
+
+.g-hero-lead {
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 auto 20px;
+  max-width: 620px;
+}
+
+.g-hero-search {
+  max-width: 580px;
+  margin: 0 auto 12px;
+}
+
+.g-hero-suggestions {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------
+   طراحی پیشرفته ویجت‌های تعاملی ۸‌گانه
+   ---------------------------------------------------- */
+
+/* ویجت ۱: خط زمان بصری هم‌عصران */
+.g-vis-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.g-tl-scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--gk-border);
+  padding-bottom: 4px;
+}
+
+.g-tl-poet-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.g-poet-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-sm);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+}
+
+.g-poet-track:hover, .g-poet-track.active {
+  border-color: var(--gk-primary);
+  background: var(--gk-primary-soft);
+  transform: translateX(-4px);
+}
+
+.g-poet-track-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gk-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.g-poet-track-info {
+  flex: 1;
+  text-align: right;
+}
+
+.g-poet-track-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--gk-navy);
+}
+
+.g-poet-track-dates {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.g-poet-track-bar {
+  width: 120px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(10, 107, 96, 0.15);
+  overflow: hidden;
+  position: relative;
+}
+
+.g-poet-track-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--gk-primary);
+}
+
+.g-tl-overlap-box {
+  background: var(--gk-gold-soft);
+  border: 1px solid var(--gk-gold);
+  border-radius: var(--gk-radius-sm);
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: var(--gk-gold);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ویجت ۲: پل‌های تضمین با کارت‌های تذهیب */
+.g-vis-bridge {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.g-bridge-cards-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (min-width: 600px) {
+  .g-bridge-cards-row {
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+.g-ms-card {
+  background: #fff;
+  border-radius: var(--gk-radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--gk-shadow-sm);
+  text-align: center;
+  position: relative;
+}
+
+.g-ms-card.origin {
+  border: 1.5px solid var(--gk-gold);
+  border-top: 4px solid var(--gk-gold);
+}
+
+.g-ms-card.answer {
+  border: 1.5px solid var(--gk-primary);
+  border-top: 4px solid var(--gk-primary);
+}
+
+.g-ms-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--gk-radius-full);
+  margin-bottom: 6px;
+}
+
+.origin .g-ms-badge { background: var(--gk-gold-soft); color: var(--gk-gold); }
+.answer .g-ms-badge { background: var(--gk-primary-soft); color: var(--gk-primary); }
+
+.g-ms-poet {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--gk-navy);
+  margin-bottom: 6px;
+}
+
+.g-ms-text {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--gk-charcoal);
+  margin: 0;
+}
+
+.g-ms-text strong {
+  color: var(--gk-primary);
+  background: rgba(10, 107, 96, 0.1);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.g-bridge-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.g-bridge-pill {
+  background: var(--gk-navy);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--gk-radius-full);
+  white-space: nowrap;
+}
+
+/* ویجت ۳: شجره‌نامه اساطیری شاهنامه */
+.g-vis-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-tree-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.g-tree-connector-line {
+  width: 2px;
+  height: 12px;
+  background: var(--gk-border);
+}
+
+.g-tree-person-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid var(--gk-border);
+  border-radius: var(--gk-radius-full);
+  padding: 6px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--gk-navy);
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.g-tree-person-btn:hover, .g-tree-person-btn.active {
+  border-color: var(--gk-primary);
+  background: var(--gk-primary);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.g-tree-person-btn:hover .g-person-icon,
+.g-tree-person-btn.active .g-person-icon {
+  background: rgba(255,255,255,0.25);
+}
+
+.g-person-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gk-primary-soft);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+}
+
+.g-tree-detail-card {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 12px 16px;
+  text-align: center;
+  border-right: 4px solid var(--gk-primary);
+}
+
+.g-tree-detail-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gk-primary);
+  margin-bottom: 4px;
+}
+
+.g-tree-detail-quote {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--gk-navy);
+  margin: 0;
+}
+
+/* ویجت ۴: ابر مفهومی آرایه‌ها */
+.g-vis-metaphor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.g-meta-cloud-box {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.g-meta-center-concept {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--gk-primary);
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: var(--gk-radius-full);
+  box-shadow: 0 3px 10px var(--gk-primary-glow);
+}
+
+.g-meta-satellite-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.g-meta-tag-bubble {
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border: 1px solid rgba(10, 107, 96, 0.2);
+  border-radius: var(--gk-radius-full);
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform .15s;
+}
+
+.g-meta-tag-bubble:hover {
+  transform: scale(1.08);
+}
+
+/* ویجت ۵: واژه‌سنج تحلیلی */
+.g-vis-words {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-word-stat-card {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 14px 16px;
+}
+
+/* ویجت ۶: مسیر کاروان ناصرخسرو */
+.g-vis-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g-stepper-track {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.g-step-node {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-full);
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gk-charcoal);
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.g-step-node:hover, .g-step-node.active {
+  background: var(--gk-gold);
+  border-color: var(--gk-gold);
+  color: #fff;
+}
+
+.g-step-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.08);
+  font-size: 0.72rem;
+  display: grid;
+  place-items: center;
+}
+
+/* ویجت ۷: مترونوم و ضرب‌آهنگ عروضی */
+.g-vis-vazn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.g-metronome-box {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 16px;
+  text-align: center;
+}
+
+.g-syllable-beats {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.g-syl-beat {
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border: 1.5px solid var(--gk-primary);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  transition: all .2s;
+}
+
+.g-syl-beat.pulse {
+  background: var(--gk-primary);
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* ویجت ۸: صوت و کتابخانه */
+.g-vis-audio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@keyframes gAudioWave {
+  0%, 100% { height: 8px; }
+  50% { height: 26px; }
+}
+
+/* ==========================================================================
+   v39: پنهان‌سازی هوشمند نوار جستجوی هدر در بالای صفحه اول (حل مشکل دو نوار جستجو)
+   ========================================================================== */
+/* مخفی‌سازی کامل نوار بالای صفحه در خانه تا زمان اسکرول به پایین */
+body.is-home .bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .28s cubic-bezier(0.16, 1, 0.3, 1), opacity .2s ease;
+}
+
+body.is-home.scrolled .bar {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ====================================================
+   CREATIVE DATA VISUALIZATION & DASHBOARD UI KIT
+   (Inspired by The Pudding, Histography, Earth Nullschool,
+    Musicmap, NASA Exoplanets, Gapminder & Data Sketches)
+   ==================================================== */
+
+/* ۱. اسکرابر تاریخی Histography */
+.g-tl-scrubber-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: color-mix(in srgb, var(--paper) 70%, white);
+  padding: 8px 14px;
+  border-radius: var(--gk-radius-full);
+  border: 1px solid var(--gk-border);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.g-tl-scrubber-bar input[type="range"] {
+  flex: 1;
+  accent-color: var(--gk-primary);
+  cursor: pointer;
+  height: 6px;
+}
+
+.g-tl-era-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gk-primary);
+  background: var(--gk-primary-soft);
+  border: 1px solid rgba(10, 107, 96, 0.2);
+  padding: 3px 10px;
+  border-radius: var(--gk-radius-full);
+  white-space: nowrap;
+}
+
+.g-poet-track-style {
+  font-size: 0.72rem;
+  color: var(--gk-gold);
+  background: var(--gk-gold-soft);
+  border: 1px solid rgba(197, 155, 39, 0.3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+/* ۲. جریان و پل‌های تضمین (Earth Nullschool & Musicmap) */
+.g-bridge-flow-wrap {
+  width: 100%;
+  margin: 4px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.g-bridge-svg-flow {
+  width: 100%;
+  max-width: 420px;
+  height: 38px;
+  overflow: visible;
+}
+
+@keyframes flowDash {
+  from { stroke-dashoffset: 48; }
+  to { stroke-dashoffset: 0; }
+}
+
+.g-flow-stream {
+  stroke: var(--gk-gold);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.g-bridge-meta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--gk-primary-soft);
+  color: var(--gk-primary);
+  border: 1px solid rgba(10, 107, 96, 0.25);
+  border-radius: var(--gk-radius-full);
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ۳. مدار منظومه‌ای واژگان (NASA Exoplanets & Information Is Beautiful) */
+.g-orbit-system {
+  position: relative;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle, rgba(10, 107, 96, 0.05) 0%, transparent 70%), #fff;
+  border-radius: var(--gk-radius-md);
+  border: 1px solid var(--gk-border);
+  box-shadow: var(--gk-shadow-sm);
+}
+
+.g-orbit-core-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.g-orbit-core {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gk-primary), #0e8f80);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 0 20px var(--gk-primary-glow);
+  z-index: 2;
+}
+
+.g-orbit-pulse {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(10, 107, 96, 0.35);
+  animation: rotateOrbit 16s linear infinite;
+}
+
+@keyframes rotateOrbit {
+  to { transform: rotate(360deg); }
+}
+
+.g-orbit-satellites {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.g-sat-bubble {
+  background: #fff;
+  color: var(--gk-navy);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-full);
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--gk-shadow-sm);
+  transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.g-sat-bubble:hover, .g-sat-bubble.active {
+  background: var(--gk-primary);
+  color: #fff;
+  border-color: var(--gk-primary);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 12px var(--gk-primary-glow);
+}
+
+.g-sat-bubble-freq {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  background: rgba(0,0,0,0.08);
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+.g-sat-bubble.active .g-sat-bubble-freq {
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+}
+
+/* ۴. مسیر کاروان با نوار پیشرفت (Bird Migration Explorer) */
+.g-journey-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(197, 155, 39, 0.15);
+  border-radius: 99px;
+  margin: 6px 0 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.g-journey-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gk-gold), var(--gk-primary));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* ۵. مترونوم نوری و ضرب‌آهنگ عروض (The Pudding) */
+.g-metro-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gk-primary);
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: var(--gk-radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 3px 10px var(--gk-primary-glow);
+  margin-top: 10px;
+}
+
+.g-metro-play-btn:hover {
+  background: var(--gk-primary-light);
+  transform: translateY(-1px);
+}
+
+/* نوار روایت‌گری و داستان‌های داده‌محور */
+.g-story-bar {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--paper) 75%, white);
+  border-bottom: 1px solid var(--gk-border);
+  scrollbar-width: thin;
+}
+
+.g-story-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gk-gold);
+  white-space: nowrap;
+}
+
+.g-story-chip {
+  flex: none;
+  background: #fff;
+  color: var(--gk-navy);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-full);
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+
+.g-story-chip:hover, .g-story-chip.active {
+  background: var(--gk-primary-soft);
+  border-color: var(--gk-primary);
+  color: var(--gk-primary);
+  transform: translateY(-1px);
+}
+
+/* میکرو-ویژوالیزیشن درون کارت‌های کاتالوگ */
+.g-tc-micro-viz {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--paper) 60%, white);
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-sm);
+  padding: 6px 10px;
+  margin: 10px 0 12px;
+  font-size: 0.74rem;
+  color: var(--muted);
+  overflow: hidden;
+}
+
+.g-mv-label {
+  font-weight: 700;
+  color: var(--gk-charcoal);
+  white-space: nowrap;
+}
+
+.g-mv-bar {
+  height: 6px;
+  border-radius: 99px;
+  display: inline-block;
+}
+
+.g-mv-route, .g-mv-tree-seq, .g-mv-orbit-txt, .g-mv-rhythm {
+  font-family: var(--font-mono, monospace);
+  color: var(--gk-primary);
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+
+.g-mv-chip {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.g-mv-spark {
+  width: 5px;
+  background: var(--gk-primary);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.g-mv-safe {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gk-primary);
+}
+
+/* ====================================================
+   FULL-WIDTH STUDIO SHOWCASE (Unified, spacious & responsive)
+   ==================================================== */
+.g-pg-pane {
+  display: none !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  animation: gkFadeIn .3s ease;
+  width: 100% !important;
+}
+
+.g-pg-pane.active {
+  display: flex !important;
+}
+
+.g-pane-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--gk-border);
+}
+
+.g-pane-title-group {
+  flex: 1;
+  min-width: 280px;
+  text-align: right;
+}
+
+.g-pane-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.g-pane-meta .g-pg-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gk-primary);
+  background: var(--gk-primary-soft);
+  border: 1px solid rgba(10, 107, 96, 0.2);
+  padding: 2px 10px;
+  border-radius: var(--gk-radius-full);
+}
+
+.g-pane-meta .g-pg-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--gk-navy);
+  margin: 0;
+}
+
+.g-pane-head .g-pg-lead {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 4px 0 0;
+  max-width: 70ch;
+}
+
+.g-pane-cta {
+  flex: none;
+  white-space: nowrap;
+}
+
+.g-pane-body {
+  width: 100%;
+}
+
+.g-landing-footer {
+  margin-top: 36px;
+  padding: 24px 0;
+  border-top: 1px solid var(--gk-border);
+  text-align: center;
+}
+
+/* رفع کامل کارت‌های قدیمی کاتالوگ و فاصله‌ها */
+.g-landing {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ====================================================
+   FUNCTIONAL GANTT TIMELINE (واقعی، کاربردی و دقیق)
+   ==================================================== */
+.g-gantt-chart-wrap {
+  background: #fff;
+  border: 1px solid var(--gk-border);
+  border-radius: var(--gk-radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--gk-shadow-sm);
+  overflow-x: auto;
+}
+
+.g-gantt-header-scale {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid var(--gk-border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.g-gantt-label-col {
+  width: 170px;
+  flex: none;
+  text-align: right;
+  color: var(--gk-charcoal);
+}
+
+.g-gantt-axis-col {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.g-gantt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-gantt-row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--gk-radius-sm);
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: all .2s;
+  background: color-mix(in srgb, var(--paper) 40%, white);
+}
+
+.g-gantt-row:hover, .g-gantt-row.active {
+  background: var(--gk-primary-soft);
+  box-shadow: 0 2px 8px rgba(10, 107, 96, 0.1);
+}
+
+.g-gantt-poet-label {
+  width: 170px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: right;
+}
+
+.g-gantt-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex: none;
+}
+
+.g-gantt-name-wrap strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--gk-navy);
+  line-height: 1.3;
+}
+
+.g-gantt-name-wrap small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.g-gantt-track-area {
+  flex: 1;
+  height: 28px;
+  position: relative;
+  background: rgba(0,0,0,0.02);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.g-gantt-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.g-gantt-row:hover .g-gantt-bar, .g-gantt-row.active .g-gantt-bar {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.g-gantt-bar-years {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* کارت جزئیات و هم‌پوشانی شاعر انتخابی */
+.g-gantt-poet-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--gk-primary);
+  border-right: 4px solid var(--gk-primary);
+  border-radius: var(--gk-radius-md);
+  padding: 12px 18px;
+  box-shadow: var(--gk-shadow-sm);
+  margin-top: 14px;
+}
+
+.g-gpd-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.g-gpd-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--gk-primary);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  flex: none;
+}
+
+.g-gpd-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gk-navy);
+  margin: 0;
+}
+
+.g-gpd-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+.g-gpd-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.g-gpd-contemps {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gk-primary);
+  background: var(--gk-primary-soft);
+  padding: 4px 10px;
+  border-radius: var(--gk-radius-full);
+}
+
+/* ====================================================
+   FLAT, UNIFIED & COMPACT UI OVERHAUL (حذف لایه‌بندی و فضای پرت)
+   ==================================================== */
+
+/* ۱. یکپارچه‌سازی بدنه اصلی و حذف فاصله زیاد */
+.g-landing {
+  gap: 24px !important;
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  padding: 8px 12px 32px !important;
+}
+
+/* ۲. هیرو تخت و خالص (بدون کادر، بدون سایه سنگین، بدون فضای پرت) */
+.g-hero {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 16px 8px 8px !important;
+  margin: 0 auto !important;
+  max-width: 720px !important;
+}
+
+.g-hero::before {
+  display: none !important;
+}
+
+.g-hero-title {
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem) !important;
+  margin: 0 0 12px !important;
+  font-weight: 800 !important;
+}
+
+.g-hero-search {
+  max-width: 540px !important;
+  margin: 0 auto 10px !important;
+  padding: 3px 6px 3px 14px !important;
+  background: #fff !important;
+  border: 1.5px solid var(--gk-primary) !important;
+  box-shadow: 0 2px 10px rgba(10, 107, 96, 0.12) !important;
+}
+
+.g-hero-suggestions {
+  margin: 0 auto !important;
+  gap: 6px !important;
+  justify-content: center !important;
+}
+
+.g-sugg-pill {
+  padding: 4px 10px !important;
+  font-size: 0.8rem !important;
+  background: #fff !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-full) !important;
+}
+
+/* ۳. استودیوی تعاملی ابزارها: کادر یکپارچه بدون تودرتویی */
+.g-playground {
+  background: #fff !important;
+  border: 1px solid var(--gk-border) !important;
+  border-radius: var(--gk-radius-md) !important;
+  box-shadow: var(--gk-shadow-sm) !important;
+  overflow: hidden !important;
+}
+
+.g-pg-nav {
+  padding: 6px 8px !important;
+  gap: 4px !important;
+  background: color-mix(in srgb, var(--paper) 40%, white) !important;
+  border-bottom: 1px solid var(--gk-border) !important;
+}
+
+.g-pg-tab {
+  padding: 7px 12px !important;
+  font-size: 0.85rem !important;
+  border-radius: 6px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--gk-charcoal) !important;
+  transition: all .15s !important;
+}
+
+.g-pg-tab:hover {
+  background: rgba(0,0,0,0.04) !important;
+}
+
+.g-pg-tab.active {
+  background: var(--gk-primary) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+.g-pg-tab.active .g-pg-tab-icon {
+  color: #fff !important;
+}
+
+/* نوار روایت‌گری جمع‌وجور */
+.g-story-bar {
+  padding: 6px 12px !important;
+  gap: 6px !important;
+}
+
+.g-story-chip {
+  padding: 3px 10px !important;
+  font-size: 0.75rem !important;
+}
+
+/* ۴. محتوای درون ابزارها: تمام‌عرض و بدون فضای هرز */
+.g-pg-content {
+  padding: 16px 18px !important;
+}
+
+.g-pane-head {
+  padding-bottom: 12px !important;
+  margin-bottom: 4px !important;
+  gap: 12px !important;
+}
+
+.g-pane-meta .g-pg-title {
+  font-size: 1.12rem !important;
+}
+
+.g-pane-head .g-pg-lead {
+  font-size: 0.86rem !important;
+  line-height: 1.6 !important;
+}
+
+.g-pane-cta {
+  padding: 6px 16px !important;
+  font-size: 0.84rem !important;
+}
+
+/* ۵. گانت‌چارت خط زمان: تخت و یکپارچه */
+.g-gantt-chart-wrap {
+  border: 1px solid var(--gk-border) !important;
+  box-shadow: none !important;
+  padding: 12px 14px !important;
+  background: transparent !important;
+}
+
+.g-gantt-header-scale {
+  margin-bottom: 8px !important;
+  padding-bottom: 6px !important;
+}
+
+.g-gantt-row {
+  padding: 4px 6px !important;
+}
+
+.g-gantt-track-area {
+  height: 24px !important;
+}
+
+.g-gantt-poet-detail {
+  padding: 10px 14px !important;
+  margin-top: 10px !important;
+}
+
+/* ۶. تالار شاعران و آمار: فشرده و چشم‌نواز */
+.g-poets-wrap {
+  padding: 16px 8px !important;
+  margin: 0 !important;
+}
+
+.g-sec-head {
+  margin-bottom: 14px !important;
+}
+
+.g-sec-title {
+  font-size: 1.25rem !important;
+  margin: 0 0 4px !important;
+}
+
+.g-sec-desc {
+  font-size: 0.86rem !important;
+  margin: 0 !important;
+}
+
+.g-landing-footer {
+  margin-top: 16px !important;
+  padding: 16px 0 !important;
+}
+
+/* موبایل: هیچ بخشی از خانه از عرض صفحه بیرون نزند.
+   فرزندان ستون .g-landing حداقل‌عرض محتوایشان را تحمیل می‌کردند و کادر جست‌وجو
+   دکمه را بیرون می‌راند (خانه در ۳۹۰ پیکسل ۲۴ پیکسل پهن‌تر از صفحه بود). */
+.g-landing > * {
+  min-width: 0;
+  max-width: 100% !important;
+}
+
+.g-hero-search input {
+  min-width: 0;
+  width: auto;
+  flex: 1 1 auto;
+}
+
+.g-hero-search button {
+  flex: 0 0 auto;
+}
+
+.g-pg-pane,
+.g-pane-head,
+.g-pane-body,
+.g-pane-title-group,
+.g-pane-meta {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.g-pane-head {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .g-pane-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

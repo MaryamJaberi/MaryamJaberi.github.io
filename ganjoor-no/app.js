@@ -308,10 +308,12 @@ const FAMOUS = ["فردوسی", "رودکی", "خیام", "مولانا", "سع�
 
 async function home() {
   loading("خانه");
-  const [{ data: poets }, bit] = await Promise.all([
-    api("/poets"),
-    fetch(`${API}/poem/random?poetId=2`).then((response) => (response.ok ? response.json() : null)).catch(() => null),
-  ]);
+  let poets = [];
+  try {
+    const poetsRes = await api("/poets").catch(() => ({ data: [] }));
+    poets = poetsRes.data || [];
+  } catch (e) {}
+
   const pinned = [...poets].filter((poet) => poet.pinOrder).sort((a, b) => a.pinOrder - b.pinOrder);
   const pinnedIds = new Set(pinned.map((poet) => poet.id));
   const everyone = pinned.concat(
@@ -319,54 +321,1036 @@ async function home() {
       .filter((poet) => !pinnedIds.has(poet.id))
       .sort((a, b) => (a.birthYearInLHijri || 9999) - (b.birthYearInLHijri || 9999) || (a.nickname || "").localeCompare(b.nickname || "", "fa")),
   );
-  paint(
-    "خانه",
-    `<section class="welcome">
-       <div>
-         <p class="kicker">خواندن شعر فارسی</p>
-         <h1>به جهان شعر پارسی خوش آمدید</h1>
-         <p class="lead">همه شاعران و شعرهای منتشرشده گنجور اینجاست. متن را بخوان، صوت را بشنو، و نشان را برای خودت نگه دار.</p>
-         <form class="big-search" id="home-search">
-           <input name="q" placeholder="بیت، واژه یا نام شاعر…" aria-label="جستجو" />
-           <button class="btn primary" type="submit">جستجو</button>
-         </form>
-         <p class="chips">
-           <button class="chip on" id="random" type="button">یک شعر تصادفی</button>
-           <a class="chip" href="#/poets">همه شاعران</a>
-           <a class="chip" href="#/discover">همه ابزارها</a>
-         </p>
-       </div>
-       <div class="rosette" aria-hidden="true">${ROSETTE}</div>
-     </section>
-     ${opening(bit)}
-     <h2 class="section">ابزارها</h2>
-     <div class="toolbelt">${HOME_TOOLS.map(([href, title, text, icon]) => `<a class="tool" href="${href}"><span class="tool-icon" aria-hidden="true">${icon}</span><strong>${title}</strong><small>${text}</small></a>`).join("")}</div>
-     <p><a href="#/discover">همه ابزارها، دسته به دسته</a></p>
-     <h2 class="section">شاعران نامدار</h2>
-     <div class="faces">${FAMOUS.map((name) => poets.find((poet) => poet.nickname === name) || poets.find((poet) => (poet.nickname || poet.name || "").startsWith(name)))
-       .filter(Boolean)
-       .slice(0, 12)
-       .map(poetFace)
-       .join("")}</div>
-     <p class="more"><a class="btn" href="#/poets">همه ${fa(everyone.length)} شاعر</a></p>
-     <p class="note">متن و صوت از <a href="https://ganjoor.net" rel="noreferrer">گنجور</a> می‌آید. این سایت رسمی گنجور نیست؛ طراحی و ساختش با مریم جابری است.</p>`,
-  );
-  document.querySelector("#home-search").onsubmit = (event) => {
-    event.preventDefault();
-    const q = new FormData(event.currentTarget).get("q") || "";
-    location.hash = `#/search?q=${encodeURIComponent(String(q).trim())}`;
-  };
-  document.querySelector("#random").onclick = async () => {
-    document.querySelector("#random").textContent = "می‌آورم…";
-    try {
-    const response = await fetch(`${API}/poem/random`);
-    if (!response.ok) throw new Error(String(response.status));
-    const data = await response.json();
-    location.hash = `#/poem/${data.id}`;
-    } catch (error) {
-      failed(error);
+
+  const html = `
+  <div class="g-landing">
+    <!-- ۱. بخش هیرو: متمرکز، بدون دکمه‌های زائد و بدون کارت شعر -->
+    <section class="g-hero">
+      <div class="g-hero-wrap">
+
+        <h1 class="g-hero-title">
+          اقلیم شعر پارسی با <span>ابزارهای نو</span>
+        </h1>
+
+
+        <form class="g-hero-search" id="g-search-form">
+          <span class="g-hero-search-icon" aria-hidden="true">⌕</span>
+          <input id="g-search-q" name="q" placeholder="جستجوی بیت، واژه، نام شاعر یا آرایه…" autocomplete="off" />
+          
+          <button type="submit">جستجو</button>
+        </form>
+
+        <div class="g-hero-suggestions" id="g-hero-interactive-pills">
+          <span style="font-weight:700;">کاوش زنده در ابزارها:</span>
+          <button type="button" class="g-sugg-pill" data-pg="pg-words" data-arg="eshgh">≋ واژه‌سنج «عشق»</button>
+          <button type="button" class="g-sugg-pill" data-pg="pg-places" data-arg="balkh">⌖ سفر ناصرخسرو</button>
+          <button type="button" class="g-sugg-pill" data-pg="pg-people" data-arg="rostam">♙ تبارنامه رستم</button>
+          <button type="button" class="g-sugg-pill" data-pg="pg-devices" data-arg="zolf">✦ تشبیه زلف و کمند</button>
+          <button type="button" class="g-sugg-pill" data-pg="pg-vazn" data-arg="hazaj">♪ وزن مفاعیلن</button>
+        </div>
+      </div>
+    </section>
+
+        <!-- ۲. استودیوی تعاملی ابزارها (مرکز اصلی و ویترین زنده تمام ابزارها با عرض کامل) -->
+    <section class="g-playground" id="g-tools-playground">
+      <nav class="g-pg-nav" role="tablist" aria-label="ابزارهای گنجور نو">
+        <button class="g-pg-tab active" role="tab" aria-selected="true" data-target="pg-tree">
+          <span class="g-pg-tab-icon" aria-hidden="true">❦</span>
+          <span>هم‌عصران</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-bridges">
+          <span class="g-pg-tab-icon" aria-hidden="true">⇄</span>
+          <span>پل‌های تضمین</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-people">
+          <span class="g-pg-tab-icon" aria-hidden="true">♙</span>
+          <span>مردمان شعر</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-devices">
+          <span class="g-pg-tab-icon" aria-hidden="true">✦</span>
+          <span>آرایه‌ها</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-words">
+          <span class="g-pg-tab-icon" aria-hidden="true">≋</span>
+          <span>واژه‌سنج</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-places">
+          <span class="g-pg-tab-icon" aria-hidden="true">⌖</span>
+          <span>جای‌ها در شعر</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-vazn">
+          <span class="g-pg-tab-icon" aria-hidden="true">♪</span>
+          <span>وزن‌ها</span>
+        </button>
+        <button class="g-pg-tab" role="tab" aria-selected="false" data-target="pg-library">
+          <span class="g-pg-tab-icon" aria-hidden="true">🎧</span>
+          <span>صوت و کتابخانه</span>
+        </button>
+      </nav>
+
+      <div class="g-pg-content">
+        <!-- ۱. هم‌عصران -->
+        <div class="g-pg-pane active" id="pg-tree" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">هم‌عصران و خط زمان شاعران</h3>
+              </div>
+              <p class="g-pg-lead">کدام شاعران در یک دوره تاریخی زیسته‌اند و چه دادوستدی با هم داشتند؟ معاصران هر قرن را روی خط زمان بیابید.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/tree">مشاهده خط زمان ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-timeline">
+              <!-- دکمه‌های قرون تاریخی -->
+              <div class="g-timeline-pills" id="g-timeline-pills">
+                <button class="g-tl-btn" data-c="4">قرن ۴ (سامانیان)</button>
+                <button class="g-tl-btn" data-c="6">قرن ۶ (سلجوقیان)</button>
+                <button class="g-tl-btn active" data-c="7">قرن ۷ (سعدی و مولوی)</button>
+                <button class="g-tl-btn" data-c="8">قرن ۸ (عصر حافظ)</button>
+              </div>
+
+              <!-- گانت‌چارت خط زمان واقعی هم‌عصران -->
+              <div class="g-gantt-chart-wrap">
+                <div class="g-gantt-header-scale">
+                  <div class="g-gantt-label-col">شاعر و شهر</div>
+                  <div class="g-gantt-axis-col" id="g-tl-scale">
+                    <span>۶۰۰ هـ</span>
+                    <span>۶۳۰ هـ</span>
+                    <span>۶۶۰ هـ</span>
+                    <span>۶۹۰ هـ</span>
+                    <span>۷۲۰ هـ</span>
+                  </div>
+                </div>
+
+                <div class="g-gantt-rows" id="g-contemp-tracks">
+                  <!-- با JS پر می‌شود -->
+                </div>
+              </div>
+
+              <!-- کارت جزئیات و هم‌پوشانی شاعر انتخابی -->
+              <div class="g-gantt-poet-detail" id="g-gantt-active-detail">
+                <div class="g-gpd-right">
+                  <span class="g-gpd-avatar" id="g-gpd-avatar">س</span>
+                  <div>
+                    <h4 class="g-gpd-name" id="g-gpd-name">سعدی شیرازی</h4>
+                    <p class="g-gpd-sub" id="g-gpd-sub">۶۰۶ تا ۶۹۰ هـ (۸۴ سال حیات) · شیراز · افصح‌المتکلمین</p>
+                  </div>
+                </div>
+                <div class="g-gpd-left">
+                  <span class="g-gpd-contemps" id="g-gpd-contemps">هم‌عصر با: مولانا، فخرالدین عراقی، همام تبریزی</span>
+                  <a class="g-btn g-btn-sm" id="g-gpd-link" href="#/poet/7">دیوان سعدی ➜</a>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+
+        <!-- ۲. پل‌های تضمین -->
+        <div class="g-pg-pane" id="pg-bridges" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">پل‌های تضمین و شبکه استقبال</h3>
+              </div>
+              <p class="g-pg-lead">کدام شاعر بیتی از دیگری را عینا وام گرفته و در چه وزنی پاسخ داده است؟ ردیابی پیوندهای نامرئی میان شاهکارهای ادب پارسی.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/bridges/2">مشاهده پل‌های تضمین ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-bridge">
+              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;" id="g-bridge-switchers">
+                <button class="g-dev-chip active" data-b="saadi-hafez">سعدی ➜ حافظ</button>
+                <button class="g-dev-chip" data-b="kamal-hafez">کمال خجندی ➜ حافظ</button>
+                <button class="g-dev-chip" data-b="attar-mowlavi">عطار ➜ مولانا</button>
+              </div>
+
+              <div class="g-bridge-flow-wrap">
+                <svg class="g-bridge-svg-flow" viewBox="0 0 400 44" preserveAspectRatio="none">
+                  <path d="M 60 22 C 160 2, 240 42, 340 22" fill="none" class="g-flow-stream" />
+                  <circle cx="200" cy="22" r="14" fill="#ffffff" stroke="var(--gk-gold)" stroke-width="2" />
+                  <text x="200" y="26" text-anchor="middle" font-size="12" fill="var(--gk-primary)" font-weight="bold">⇄</text>
+                </svg>
+              </div>
+
+              <div class="g-bridge-cards-row" id="g-bridge-display-row">
+                <div class="g-ms-card origin">
+                  <span class="g-ms-badge">شاعر متقدم (پیشین)</span>
+                  <div class="g-ms-poet">سعدی شیرازی</div>
+                  <p class="g-ms-text">
+                    «به چهره مهرِ رخشان، به بالا سروِ بستان»<br>
+                    «به لب <strong>لعلی درخشان</strong>، به تن سیمین‌بری تو»
+                  </p>
+                </div>
+                <div class="g-bridge-connector">
+                  <span class="g-bridge-pill">تضمین مصراع</span>
+                  <span class="g-bridge-meta-tag" id="g-bridge-meter-tag">بحر رمل مثمن</span>
+                </div>
+                <div class="g-ms-card answer">
+                  <span class="g-ms-badge">شاعر متأخر (پاسخ‌دهنده)</span>
+                  <div class="g-ms-poet">حافظ شیرازی</div>
+                  <p class="g-ms-text">
+                    «دل می‌رود ز دستم صاحب‌دلان خدا را»<br>
+                    «دردا که <strong>راز پنهان</strong> خواهد شد آشکارا»
+                  </p>
+                </div>
+              </div>
+              <div style="font-size:0.85rem; color:var(--gk-primary); text-align:center; font-weight:700; margin-top:6px;" id="g-bridge-fact">
+                حافظ در مقطع این غزل مشهور، با ذکر نام شیخ سعدی بیت او را عینا تضمین کرده است.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۳. مردمان شعر و شاهنامه -->
+        <div class="g-pg-pane" id="pg-people" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">مردمان شعر و تبارنامه شاهنامه</h3>
+              </div>
+              <p class="g-pg-lead">تبارشناسی شخصیت‌های اساطیری و تاریخی، پیوندهای خویشاوندی، خون‌خواهی‌ها و نبردهای بزرگ شاهنامه فردوسی با ابیات گواه.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/people">مشاهده تبارنامه ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-tree">
+              <div class="g-tree-grid">
+                <div>
+                  <button class="g-tree-person-btn" data-person="sam">
+                    <span class="g-person-icon">👑</span>
+                    <span class="g-person-name">سام نریمان</span>
+                    <small>نیا و سپهبد</small>
+                  </button>
+                </div>
+                <div class="g-tree-connector-line">│</div>
+                <div>
+                  <button class="g-tree-person-btn" data-person="zal">
+                    <span class="g-person-icon">🦅</span>
+                    <span class="g-person-name">زال زر</span>
+                    <small>فرزند سام</small>
+                  </button>
+                </div>
+                <div class="g-tree-connector-line">│</div>
+                <div>
+                  <button class="g-tree-person-btn active" data-person="rostam">
+                    <span class="g-person-icon">🦁</span>
+                    <span class="g-person-name">رستم دستان</span>
+                    <small>جهان‌پهلوان</small>
+                  </button>
+                </div>
+                <div class="g-tree-connector-line">│</div>
+                <div>
+                  <button class="g-tree-person-btn" data-person="sohrab">
+                    <span class="g-person-icon">⚔️</span>
+                    <span class="g-person-name">سهراب یل</span>
+                    <small>فرزند رستم</small>
+                  </button>
+                </div>
+              </div>
+              <div class="g-tree-detail-card" id="g-tree-info">
+                <div class="g-tree-detail-title">رستم دستان · تهمتن، پاسدار تاج و تخت هفت پادشاه</div>
+                <p class="g-tree-detail-quote">«پدر من زال و جدم سام گرد / که از بیم او شیر شد روی‌زرد»</p>
+                <small style="color:var(--muted);">شاهنامه فردوسی · نبرد رستم با تورانیان</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۴. آرایه‌ها -->
+        <div class="g-pg-pane" id="pg-devices" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">اطلس آرایه‌ها و منظومه استعارات</h3>
+              </div>
+              <p class="g-pg-lead">کدام واژگان بیشترین آرایه‌ها را در شعر پدید آورده‌اند؟ در این منظومه واژگانی ببینید شاعران بزرگ واژگان را به چه پدیده‌هایی مانند کرده‌اند.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/devices">مشاهده آرایه‌ها ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-metaphor">
+              <div style="display:flex; justify-content:center; gap:8px;" id="g-device-chips">
+                <button class="g-dev-chip active" data-concept="zolf">زلف و گیسو</button>
+                <button class="g-dev-chip" data-concept="lab">لب و دهان</button>
+                <button class="g-dev-chip" data-concept="cheshm">چشم و نگاه</button>
+                <button class="g-dev-chip" data-concept="rokh">رخسار و چهره</button>
+              </div>
+
+              <div class="g-orbit-system">
+                <div class="g-orbit-core-wrap">
+                  <div class="g-orbit-pulse"></div>
+                  <div class="g-orbit-core" id="g-orbit-core-label">زلف</div>
+                </div>
+                <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">اقمار استعاری و تشبیه‌ها (روی هر قمر بزنید):</div>
+                <div class="g-orbit-satellites" id="g-metaphor-tags">
+                  <button class="g-sat-bubble active" data-idx="0">کمند صیاد</button>
+                  <button class="g-sat-bubble" data-idx="1">شب تار و یلدا</button>
+                  <button class="g-sat-bubble" data-idx="2">مشک تاتار</button>
+                  <button class="g-sat-bubble" data-idx="3">دام بلا</button>
+                  <button class="g-sat-bubble" data-idx="4">سنبل خوشبو</button>
+                </div>
+              </div>
+
+              <div class="g-ms-card answer" id="g-device-sample">
+                <span class="g-ms-badge">بیت شاهد · حافظ شیرازی</span>
+                <p class="g-ms-text">
+                  «تاب بنفشه می‌دهد طرّهٔ <strong>مشک‌سای</strong> تو»<br>
+                  «پردهٔ غنچه می‌درد خندهٔ <strong>دلگشای</strong> تو»
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۵. واژه‌سنج -->
+        <div class="g-pg-pane" id="pg-words" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">واژه‌سنج و جستجوی تحلیلی</h3>
+              </div>
+              <p class="g-pg-lead">کدام شاعر مفهوم دلخواه شما را بیشتر در شعرش تکرار کرده است؟ مقایسه بسامد کاربرد کلمات، جهان فکری شاعران را آشکار می‌کند.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/search?q=%D8%B9%D8%B4%D9%82">کاوش در واژه‌سنج ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-words">
+              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;" id="g-word-pills">
+                <button class="g-dev-chip active" data-w="eshgh">واژه «عشق»</button>
+                <button class="g-dev-chip" data-w="kherad">واژه «خرد»</button>
+                <button class="g-dev-chip" data-w="mey">واژه «می / باده»</button>
+                <button class="g-dev-chip" data-w="gham">واژه «غم»</button>
+              </div>
+              <p style="text-align:center; font-size:0.85rem; color:var(--muted); margin:0;">
+                یک واژه را انتخاب کنید تا جست‌وجوی آن در همهٔ شعرهای گنجور باز شود.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۶. جای‌ها در شعر -->
+        <div class="g-pg-pane" id="pg-places" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">جای‌ها در شعر و سفرنامه ناصرخسرو</h3>
+              </div>
+              <p class="g-pg-lead">مسیر سفر هفت‌ساله ناصرخسرو قبادیانی را منزل‌به‌منزل دنبال کنید؛ شهرهایی که شاعران دیگر از آن‌ها نام برده‌اند با مختصات تاریخی.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/places">مشاهده نقشه جای‌ها ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-journey">
+              <div class="g-stepper-track" id="g-journey-stops">
+                <button class="g-step-node active" data-place="balkh" data-progress="16"><span class="g-step-num">۱</span><span>بلخ (۴۳۷ هـ)</span></button>
+                <button class="g-step-node" data-place="rey" data-progress="33"><span class="g-step-num">۲</span><span>ری و قزوین</span></button>
+                <button class="g-step-node" data-place="tabriz" data-progress="50"><span class="g-step-num">۳</span><span>تبریز (دیدار قطران)</span></button>
+                <button class="g-step-node" data-place="cairo" data-progress="68"><span class="g-step-num">۴</span><span>قاهره (اقامت ۳ ساله)</span></button>
+                <button class="g-step-node" data-place="mecca" data-progress="84"><span class="g-step-num">۵</span><span>مکه مکرمه</span></button>
+                <button class="g-step-node" data-place="yumgan" data-progress="100"><span class="g-step-num">۶</span><span>یمگان بدخشان</span></button>
+              </div>
+
+              <div class="g-journey-progress-track">
+                <div class="g-journey-progress-fill" id="g-journey-bar" style="width: 16%;"></div>
+              </div>
+
+              <div class="g-ms-card origin" id="g-place-card">
+                <span class="g-ms-badge">ایستگاه نخست · بلخ بامی</span>
+                <div class="g-ms-poet">ناصرخسرو قبادیانی</div>
+                <p class="g-ms-text">
+                  «به بلخ اندر ندانستیم شکر نعمت ایزد»<br>
+                  «ز سر تا پای چون شکر به نعمت در نهان بودم»
+                </p>
+                <small style="color:var(--muted); display:block; margin-top:6px;">آغاز هجرت بزرگ در سال ۴۳۷ هجری قمری</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۷. وزن‌ها -->
+        <div class="g-pg-pane" id="pg-vazn" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">وزن‌ها و مترونوم ضرب‌آهنگ شعر</h3>
+              </div>
+              <p class="g-pg-lead">گوش خود را با ضرب‌آهنگ‌های عروضی آشنا کنید. کشف کنید حافظ، سعدی و فردوسی احساسات حماسی و عاشقانه را در کدام اوزان جاری ساخته‌اند.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/vazn">کاوش در اوزان ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-vazn">
+              <div style="display:flex; justify-content:center; gap:8px;" id="g-vazn-switchers">
+                <button class="g-dev-chip active" data-v="modare">بحر مضارع</button>
+                <button class="g-dev-chip" data-v="ramal">بحر رمل</button>
+                <button class="g-dev-chip" data-v="hazaj">بحر هزج</button>
+              </div>
+              <div class="g-metronome-box">
+                <div style="font-size:0.85rem; color:var(--muted);" id="g-vazn-label">بحر مضارع مثمن اخرب مکفوف محذوف</div>
+                <div class="g-syllable-beats" id="g-syllable-beats">
+                  <span class="g-syl-beat pulse">مَفْعُولُ</span>
+                  <span class="g-syl-beat">فَاعِلاتُ</span>
+                  <span class="g-syl-beat">مَفَاعِیلُ</span>
+                  <span class="g-syl-beat">فَاعِلُن</span>
+                </div>
+                <div style="font-size:0.8rem; color:var(--gk-gold); font-weight:700;" id="g-vazn-pattern">ضرب هجاها: — — U / — U — U / U — — U / — U —</div>
+                <button class="g-metro-play-btn" id="g-metro-play-trigger">▶ اجرای ضرب‌آهنگ نوری</button>
+              </div>
+              <div class="g-ms-card answer" id="g-vazn-sample">
+                <span class="g-ms-badge">نمونه شاهکار این وزن · حافظ شیرازی</span>
+                <p class="g-ms-text">
+                  «یوسف گم‌گشته باز آید به کنعان غم مخور»<br>
+                  «کلبهٔ احزان شود روزی گلستان غم مخور»
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۸. صوت و کتابخانه -->
+        <div class="g-pg-pane" id="pg-library" role="tabpanel">
+          <header class="g-pane-head">
+            <div class="g-pane-title-group">
+              <div class="g-pane-meta">
+                <h3 class="g-pg-title">صوت هم‌گام، اتاق خلوت و کتابخانه</h3>
+              </div>
+              <p class="g-pg-lead">شعر را با صدای اساتید بشنوید؛ بیت جاری با نوای گوینده زرین و روشن می‌شود. یادداشت‌هایتان کاملاً روی دستگاه خودتان ذخیره می‌شود.</p>
+            </div>
+            <a class="g-btn g-btn-primary g-pane-cta" href="#/library">ورود به کتابخانه ➜</a>
+          </header>
+
+          <div class="g-pane-body">
+            <div class="g-vis-audio">
+              <div style="text-align:center; font-size:0.82rem; color:var(--gk-primary); font-weight:700;">
+                🛡️ ۱۰۰٪ محلی و خصوصی · بدون ذخیره روی سرور و بدون ردیابی
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۴. تالار شاعران نامدار -->
+    <section class="g-poets-wrap">
+      <div class="g-sec-head">
+        <span class="g-sec-kicker">✦ تالار بزرگان</span>
+        <h2 class="g-sec-title">شاعران نامدار پارسی‌گوی</h2>
+        <p class="g-sec-desc">دسترسی مستقیم به دیوان و آثار ماندگارترین سرایندگان زبان پارسی.</p>
+      </div>
+
+      <div class="g-poet-search">
+        <input id="g-poet-filter-input" placeholder="پالایش نام شاعر (مثلاً: سعدی، حافظ، خیام…)" />
+      </div>
+
+      <div class="faces" id="g-famous-faces">
+        ${FAMOUS.map((name) => poets.find((p) => p.nickname === name) || poets.find((p) => (p.nickname || p.name || "").startsWith(name)))
+          .filter(Boolean)
+          .slice(0, 16)
+          .map(poetFace)
+          .join("")}
+      </div>
+
+      <p class="more" style="text-align:center; margin-top:20px;">
+        <a class="g-btn g-btn-primary" href="#/poets">مشاهده همه ${everyone.length ? fa(everyone.length) + " " : ""}شاعر ➜</a>
+      </p>
+    </section>
+
+    <!-- پاورقی بی‌آلایش و پیوند داده‌ها -->
+    <footer class="g-landing-footer">
+      <div class="g-manifesto">
+        داده‌های متنی و صوتی از پایگاه باز <a href="https://ganjoor.net" rel="noreferrer" target="_blank">گنجور</a> تأمین می‌شود. این سایت رسمی گنجور نیست؛ طراحی و ساختش با مریم جابری است.
+      </div>
+    </footer>
+  </div>
+  `;
+
+  paint("خانه", html);
+
+  // --------------------------------------------------------------------------
+  // ثبت کنترل‌ها و تعامل‌های زنده
+  // --------------------------------------------------------------------------
+
+  // ۱. فرم جستجوی هیرو
+  const searchForm = document.querySelector("#g-search-form");
+  if (searchForm) {
+    searchForm.onsubmit = (e) => {
+      e.preventDefault();
+      const q = document.querySelector("#g-search-q").value.trim();
+      if (q) location.hash = `#/search?q=${encodeURIComponent(q)}`;
+    };
+  }
+
+  // میانبر صفحه‌کلید Ctrl+K یا Slash برای جستجو
+  window.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey && e.key === "k") || (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA")) {
+      const qInput = document.querySelector("#g-search-q");
+      if (qInput) {
+        e.preventDefault();
+        qInput.focus();
+        qInput.select();
+      }
     }
+  }, { once: true });
+
+  // ۲. تب‌های ویترین تعاملی ابزارها (Playground Tabs)
+  const pgTabs = document.querySelectorAll(".g-pg-tab");
+  const pgPanes = document.querySelectorAll(".g-pg-pane");
+  pgTabs.forEach((tab) => {
+    tab.onclick = () => {
+      pgTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      pgPanes.forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      const targetId = tab.getAttribute("data-target");
+      const targetPane = document.getElementById(targetId);
+      if (targetPane) targetPane.classList.add("active");
+    };
+  });
+
+  // ۳. خط زمان واقعی و کاربردی هم‌عصران (Gantt Synchrony Chart)
+  const timelineData = {
+    4: {
+      minYear: 240,
+      maxYear: 420,
+      scale: ["۲۴۰ هـ", "۲۸۰ هـ", "۳۲۰ هـ", "۳۶۰ هـ", "۴۰۰ هـ", "۴۲۰ هـ"],
+      poets: [
+        { id: 24, name: "رودکی سمرقندی", b: 244, d: 329, city: "سمرقند و بخارا", style: "پدر شعر فارسی", c: "var(--gk-primary)", contemps: "شهید بلخی، دقیقی طوسی" },
+        { id: 48, name: "شهید بلخی", b: 260, d: 325, city: "بلخ بامی", style: "حکمت کهن", c: "var(--gk-lapis)", contemps: "رودکی سمرقندی" },
+        { id: 50, name: "دقیقی طوسی", b: 320, d: 368, city: "طوس", style: "حماسه کهن", c: "var(--gk-gold)", contemps: "رودکی، فردوسی طوسی" },
+        { id: 1, name: "فردوسی طوسی", b: 329, d: 416, city: "طوس", style: "شاهنامه جاودان", c: "var(--gk-ruby)", contemps: "دقیقی، عنصری بلخی" },
+      ]
+    },
+    6: {
+      minYear: 430,
+      maxYear: 620,
+      scale: ["۴۳۰ هـ", "۴۷۰ هـ", "۵۱۰ هـ", "۵۵۰ هـ", "۵۹۰ هـ", "۶۲۰ هـ"],
+      poets: [
+        { id: 4, name: "خیام نیشابوری", b: 439, d: 517, city: "نیشابور", style: "رباعیات فلسفی", c: "var(--gk-primary)", contemps: "سنایی غزنوی، خواجه عبدالله انصاری" },
+        { id: 28, name: "سنایی غزنوی", b: 473, d: 535, city: "غزنین", style: "حدیقةالحقیقه", c: "var(--gk-lapis)", contemps: "خیام، مسعود سعد سلمان" },
+        { id: 25, name: "خاقانی شروانی", b: 520, d: 595, city: "شروان و تبریز", style: "قصاید فخیم", c: "var(--gk-ruby)", contemps: "نظامی گنجوی، انوری ابیوردی" },
+        { id: 3, name: "نظامی گنجوی", b: 535, d: 607, city: "گنجه", style: "خمسه تمثیلی", c: "var(--gk-gold)", contemps: "خاقانی شروانی، عطار نیشابوری" },
+      ]
+    },
+    7: {
+      minYear: 600,
+      maxYear: 720,
+      scale: ["۶۰۰ هـ", "۶۳۰ هـ", "۶۶۰ هـ", "۶۹۰ هـ", "۷۲۰ هـ"],
+      poets: [
+        { id: 7, name: "سعدی شیرازی", b: 606, d: 690, city: "شیراز", style: "افصح‌المتکلمین", c: "var(--gk-primary)", contemps: "مولانا، فخرالدین عراقی، همام تبریزی" },
+        { id: 5, name: "مولانا جلال‌الدین", b: 604, d: 672, city: "بلخ و قونیه", style: "مثنوی و دیوان شمس", c: "var(--gk-lapis)", contemps: "سعدی، عطار (دیدار کودکی)، شمس تبریزی" },
+        { id: 26, name: "فخرالدین عراقی", b: 610, d: 688, city: "همدان و دمشق", style: "لمعات عرفانی", c: "var(--gk-gold)", contemps: "سعدی شیرازی، قونیوی، مولانا" },
+        { id: 47, name: "همام تبریزی", b: 636, d: 714, city: "تبریز", style: "غزل فصیح", c: "var(--gk-ruby)", contemps: "سعدی (دیدار در تبریز)، خواجوی کرمانی" },
+      ]
+    },
+    8: {
+      minYear: 680,
+      maxYear: 820,
+      scale: ["۶۸۰ هـ", "۷۱۰ هـ", "۷۴۰ هـ", "۷۷۰ هـ", "۸۰۰ هـ", "۸۲۰ هـ"],
+      poets: [
+        { id: 20, name: "خواجوی کرمانی", b: 689, d: 753, city: "کرمان و شیراز", style: "نخلبند شعرا", c: "var(--gk-primary)", contemps: "حافظ، عبید زاکانی، سلمان ساوجی" },
+        { id: 37, name: "عبید زاکانی", b: 700, d: 772, city: "قزوین و شیراز", style: "طنز رندانه", c: "var(--gk-lapis)", contemps: "حافظ شیرازی، خواجوی کرمانی" },
+        { id: 23, name: "سلمان ساوجی", b: 709, d: 778, city: "ساوه و بغداد", style: "قصیده و ترجیع", c: "var(--gk-ruby)", contemps: "حافظ شیرازی، خواجو" },
+        { id: 2, name: "حافظ شیرازی", b: 727, d: 792, city: "شیراز", style: "لسان‌الغیب", c: "var(--gk-gold)", contemps: "خواجوی کرمانی، عبید زاکانی، کمال خجندی" },
+      ]
+    },
   };
+
+  function updateGanttTimeline(c) {
+    const d = timelineData[c];
+    if (!d) return;
+
+    // محور افقی زمان
+    const scale = document.querySelector("#g-tl-scale");
+    if (scale) scale.innerHTML = d.scale.map((s) => `<span>${s}</span>`).join("");
+
+    const totalYears = d.maxYear - d.minYear;
+    const tracksContainer = document.querySelector("#g-contemp-tracks");
+    if (tracksContainer) {
+      tracksContainer.innerHTML = d.poets
+        .map((p, idx) => {
+          // محاسبه موقعیت گانت در راستای افقی (در RTL: right offset)
+          const offsetPct = Math.max(0, Math.min(100, ((p.b - d.minYear) / totalYears) * 100));
+          const widthPct = Math.max(8, Math.min(100 - offsetPct, ((p.d - p.b) / totalYears) * 100));
+          const age = p.d - p.b;
+
+          return `
+          <div class="g-gantt-row ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+            <div class="g-gantt-poet-label">
+              <span class="g-gantt-avatar" style="background:${p.c};">${esc(p.name.slice(0, 1))}</span>
+              <div class="g-gantt-name-wrap">
+                <strong>${esc(p.name)}</strong>
+                <small>${esc(p.city)}</small>
+              </div>
+            </div>
+            <div class="g-gantt-track-area">
+              <div class="g-gantt-bar" style="right:${offsetPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%; background:${p.c};">
+                <span class="g-gantt-bar-years">${p.b} تا ${p.d} هـ (${age} سال)</span>
+              </div>
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      // اتصال کلیک به هر سطر گانت
+      const rows = tracksContainer.querySelectorAll(".g-gantt-row");
+      rows.forEach((row) => {
+        row.onclick = () => {
+          rows.forEach((r) => r.classList.remove("active"));
+          row.classList.add("active");
+          const idx = parseInt(row.getAttribute("data-idx"), 10);
+          const poet = d.poets[idx];
+          if (poet) {
+            const avatar = document.querySelector("#g-gpd-avatar");
+            if (avatar) {
+              avatar.textContent = poet.name.slice(0, 1);
+              avatar.style.background = poet.c;
+            }
+            const nameEl = document.querySelector("#g-gpd-name");
+            if (nameEl) nameEl.textContent = poet.name;
+            const subEl = document.querySelector("#g-gpd-sub");
+            if (subEl) subEl.textContent = `${poet.b} تا ${poet.d} هـ (${poet.d - poet.b} سال حیات) · ${poet.city} · ${poet.style}`;
+            const contempsEl = document.querySelector("#g-gpd-contemps");
+            if (contempsEl) contempsEl.textContent = `هم‌عصر با: ${poet.contemps}`;
+            const linkEl = document.querySelector("#g-gpd-link");
+            if (linkEl) {
+              linkEl.href = `#/poet/${poet.id}`;
+              linkEl.textContent = `دیوان ${poet.name} ➜`;
+            }
+          }
+        };
+      });
+
+      // تنظیم کارت اول پیش‌فرض
+      if (d.poets[0]) {
+        const p0 = d.poets[0];
+        const avatar = document.querySelector("#g-gpd-avatar");
+        if (avatar) {
+          avatar.textContent = p0.name.slice(0, 1);
+          avatar.style.background = p0.c;
+        }
+        const nameEl = document.querySelector("#g-gpd-name");
+        if (nameEl) nameEl.textContent = p0.name;
+        const subEl = document.querySelector("#g-gpd-sub");
+        if (subEl) subEl.textContent = `${p0.b} تا ${p0.d} هـ (${p0.d - p0.b} سال حیات) · ${p0.city} · ${p0.style}`;
+        const contempsEl = document.querySelector("#g-gpd-contemps");
+        if (contempsEl) contempsEl.textContent = `هم‌عصر با: ${p0.contemps}`;
+        const linkEl = document.querySelector("#g-gpd-link");
+        if (linkEl) {
+          linkEl.href = `#/poet/${p0.id}`;
+          linkEl.textContent = `دیوان ${p0.name} ➜`;
+        }
+      }
+    }
+
+    // هماهنگی دکمه‌ها
+    document.querySelectorAll(".g-tl-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-c") === String(c));
+    });
+  }
+
+  document.querySelectorAll(".g-tl-btn").forEach((btn) => {
+    btn.onclick = () => {
+      const c = btn.getAttribute("data-c");
+      updateGanttTimeline(c);
+    };
+  });
+
+  // مقداردهی اولیه قرن ۷
+  updateGanttTimeline(7);
+
+
+  // ۴. ویجت پل‌های تضمین (Pair Switcher با جریان متحرک)
+  const bridgeData = {
+    "saadi-hafez": {
+      p1: "سعدی شیرازی",
+      t1: "«به چهره مهرِ رخشان، به بالا سروِ بستان»<br>«به لب <strong>لعلی درخشان</strong>، به تن سیمین‌بری تو»",
+      p2: "حافظ شیرازی",
+      t2: "«دل می‌رود ز دستم صاحب‌دلان خدا را»<br>«دردا که <strong>راز پنهان</strong> خواهد شد آشکارا»",
+      meter: "بحر رمل مثمن",
+      fact: "حافظ در مقطع این غزل مشهور، با ذکر نام شیخ سعدی بیت او را عینا تضمین کرده است.",
+    },
+    "kamal-hafez": {
+      p1: "کمال خجندی",
+      t1: "«ساقیا مِی ده که <strong>رندان پای‌کوبان</strong> رفته‌اند»<br>«عاشقان از خود گذشته، بی‌دل و جان رفته‌اند»",
+      p2: "حافظ شیرازی",
+      t2: "«ساقیا مِی ده که <strong>رندی‌های حافظ</strong> فاش شد»<br>«تا نپنداری که ما را عیب‌پوشان رفته‌اند»",
+      meter: "بحر مضارع مثمن",
+      fact: "استقبال حافظ از غزل کمال خجندی در همان وزن عروضی و قافیه مشترک «رفته‌اند».",
+    },
+    "attar-mowlavi": {
+      p1: "عطار نیشابوری",
+      t1: "«گم شدم در خود چنان کز <strong>خویش ناپیدا</strong> شدم»<br>«شبنمم در بحر ناپیدای ناپیدا شدم»",
+      p2: "مولانا جلال‌الدین",
+      t2: "«هفت شهر عشق را <strong>عطار گشت</strong>»<br>«ما هنوز اندر خم یک کوچه‌ایم»",
+      meter: "بحر هزج مسدس",
+      fact: "مولانا بارها عطار را روح شعر دانسته و مفاهیم و وزن‌های منطق‌الطیر را در مثنوی استقبال نموده است.",
+    },
+  };
+
+  document.querySelectorAll("#g-bridge-switchers .g-dev-chip").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#g-bridge-switchers .g-dev-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.getAttribute("data-b");
+      const d = bridgeData[key];
+      if (d) {
+        const row = document.querySelector("#g-bridge-display-row");
+        if (row) {
+          row.innerHTML = `
+            <div class="g-ms-card origin">
+              <span class="g-ms-badge">شاعر متقدم (پیشین)</span>
+              <div class="g-ms-poet">${esc(d.p1)}</div>
+              <p class="g-ms-text">${d.t1}</p>
+            </div>
+            <div class="g-bridge-connector">
+              <span class="g-bridge-pill">تضمین مصراع</span>
+              <span class="g-bridge-meta-tag" id="g-bridge-meter-tag">${esc(d.meter)}</span>
+            </div>
+            <div class="g-ms-card answer">
+              <span class="g-ms-badge">شاعر متأخر (پاسخ‌دهنده)</span>
+              <div class="g-ms-poet">${esc(d.p2)}</div>
+              <p class="g-ms-text">${d.t2}</p>
+            </div>`;
+        }
+        const fact = document.querySelector("#g-bridge-fact");
+        if (fact) fact.textContent = d.fact;
+      }
+    };
+  });
+
+  // ۵. ویجت تبارنامه شاهنامه
+  const genealogyData = {
+    sam: {
+      title: "سام نریمان · جهان‌پهلوان ایران در عهد منوچهر شاه",
+      quote: "«سپهبد که سام نریمان بدست / سرش برتر از ابر و پیلان پست»",
+      src: "شاهنامه فردوسی · زایش زال در سیستان",
+    },
+    zal: {
+      title: "زال زر (دستان) · پرورده سیمرغ در ستیغ کوه البرز",
+      quote: "«پدر سر به سر موی چون برف بود / تنش همچو سیم و رخش ژرف بود»",
+      src: "شاهنامه فردوسی · بازگشت زال نزد سام",
+    },
+    rostam: {
+      title: "رستم دستان · تهمتن، پاسدار تاج و تخت هفت پادشاه",
+      quote: "«پدر من زال و جدم سام گرد / که از بیم او شیر شد روی‌زرد»",
+      src: "شاهنامه فردوسی · نبرد رستم با تورانیان",
+    },
+    sohrab: {
+      title: "سهراب یل · فرزند رستم و تهمینه، پهلوان جوان توران‌سپاه",
+      quote: "«کنون گر تو رستم بدستی به راز / سر من به خنجر مکن بی‌فراز»",
+      src: "شاهنامه فردوسی · رزم رستم و سهراب",
+    },
+  };
+
+  document.querySelectorAll(".g-tree-person-btn").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll(".g-tree-person-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.getAttribute("data-person");
+      const d = genealogyData[key];
+      if (d) {
+        const card = document.querySelector("#g-tree-info");
+        if (card) {
+          card.innerHTML = `
+            <div class="g-tree-detail-title">${esc(d.title)}</div>
+            <p class="g-tree-detail-quote">${d.quote}</p>
+            <small style="color:var(--muted);">${esc(d.src)}</small>`;
+        }
+      }
+    };
+  });
+
+  // ۶. ویجت آرایه‌ها و مدار منظومه‌ای واژگان (Word Solar System)
+  const conceptData = {
+    zolf: {
+      name: "زلف و گیسو",
+      core: "زلف",
+      satellites: [
+        { label: "کمند صیاد", quote: "«تاب بنفشه می‌دهد طرّهٔ <strong>مشک‌سای</strong> تو»<br>«پردهٔ غنچه می‌درد خندهٔ <strong>دلگشای</strong> تو»", poet: "حافظ شیرازی" },
+        { label: "شب تار و یلدا", quote: "«شبی گیسو فروهشته به دامن / پلاسین معجر و قیرینه گرزن»", poet: "منوچهری دامغانی" },
+        { label: "مشک تاتار", quote: "«دوش سودای رخش گفتم به زلفش بازگو / بوی مشک از طره‌اش بر جان سودازده ریخت»", poet: "عطار نیشابوری" },
+        { label: "دام بلا", quote: "«مرا عهدیست با جانان که تا جان در بدن دارم / هواداران کویش را چو جان خویشتن دارم»", poet: "حافظ شیرازی" },
+        { label: "سنبل خوشبو", quote: "«سنبل زلفین او بوی گلاب آورد / نرگس فتان او راه خواب آورد»", poet: "سعدی شیرازی" },
+      ]
+    },
+    lab: {
+      name: "لب و دهان",
+      core: "لب",
+      satellites: [
+        { label: "لعل بدخشان", quote: "«<strong>لب لعل</strong> و خط مشکین چو آنش هست و اینش هست / بنازم دلبر خود را که حسنش آن و این دارد»", poet: "حافظ شیرازی" },
+        { label: "پسته خندان", quote: "«لب خندان تو پسته شکسته‌ست / به لب شکر طوطیان بسته‌ست»", poet: "نظامی گنجوی" },
+        { label: "آب حیات خضر", quote: "«لب لعلت که نقد جان در او هست / عجب سرچشمه حیوان در او هست»", poet: "سعدی شیرازی" },
+        { label: "یاقوت مذاب", quote: "«می‌نوش ز دست مهوشان دلخواه / کز لعل لبش روان شود آب حیات»", poet: "خیام نیشابوری" },
+      ]
+    },
+    cheshm: {
+      name: "چشم و نگاه",
+      core: "چشم",
+      satellites: [
+        { label: "نرگس مست", quote: "«چشم <strong>نرگس</strong> به شقایق نگران خواهد شد / تا دگر باره صبا با گل خندان چه کند»", poet: "سعدی شیرازی" },
+        { label: "آهوی ختن", quote: "«آن چشم سیه که صید دل‌ها کرد / آهوی ختن به عشوه رسوا کرد»", poet: "خاقانی شروانی" },
+        { label: "افسونگر و جادو", quote: "«سامری در چشم جادوی تو پنهان گشته است / هر که بیند چشم تو هاروت و ماروتش کند»", poet: "مولانا جلال‌الدین" },
+        { label: "بادام شیرین", quote: "«دو بادام پر از آب حیاتش / شکر می‌ریزد از لعل نباتش»", poet: "نظامی گنجوی" },
+      ]
+    },
+    rokh: {
+      name: "رخسار و چهره",
+      core: "رخ",
+      satellites: [
+        { label: "ماه چهارده", quote: "«ای یوسف خوش‌نام ما خوش می‌روی بر <strong>بام ما</strong> / ای درشکسته جام ما، ای بردریده دام ما»", poet: "مولانا جلال‌الدین" },
+        { label: "آفتاب تابان", quote: "«رویت آفتاب و مویت شب تار / ای رخ تو بهار و روی تو گلزار»", poet: "فرخی سیستانی" },
+        { label: "گل سوری", quote: "«گل سوری ز شرم رخسارت / جامه بر تن دریده در گلزار»", poet: "سعدی شیرازی" },
+      ]
+    },
+  };
+
+  document.querySelectorAll("#g-device-chips .g-dev-chip").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#g-device-chips .g-dev-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.getAttribute("data-concept");
+      const d = conceptData[key];
+      if (d) {
+        const coreLabel = document.querySelector("#g-orbit-core-label");
+        if (coreLabel) coreLabel.textContent = d.core;
+
+        const satellitesBox = document.querySelector("#g-metaphor-tags");
+        if (satellitesBox) {
+          satellitesBox.innerHTML = d.satellites
+            .map(
+              (s, idx) => `
+              <button class="g-sat-bubble ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+                ${esc(s.label)}
+              </button>`,
+            )
+            .join("");
+
+          // اتصال تعامل اقمار
+          satellitesBox.querySelectorAll(".g-sat-bubble").forEach((bubble) => {
+            bubble.onclick = () => {
+              satellitesBox.querySelectorAll(".g-sat-bubble").forEach((b) => b.classList.remove("active"));
+              bubble.classList.add("active");
+              const idx = parseInt(bubble.getAttribute("data-idx"), 10);
+              const sat = d.satellites[idx];
+              if (sat) {
+                const sample = document.querySelector("#g-device-sample");
+                if (sample) {
+                  sample.innerHTML = `
+                    <span class="g-ms-badge">بیت شاهد · ${esc(sat.poet)}</span>
+                    <p class="g-ms-text">${sat.quote}</p>`;
+                }
+              }
+            };
+          });
+        }
+
+        // بروزرسانی کارت پیش‌فرض
+        const sample = document.querySelector("#g-device-sample");
+        if (sample && d.satellites[0]) {
+          sample.innerHTML = `
+            <span class="g-ms-badge">بیت شاهد · ${esc(d.satellites[0].poet)}</span>
+            <p class="g-ms-text">${d.satellites[0].quote}</p>`;
+        }
+      }
+    };
+  });
+
+  // ۷. ویجت واژه‌سنج: هر دکمه جست‌وجوی واقعی همان واژه را باز می‌کند
+  const wordQueries = { eshgh: "عشق", kherad: "خرد", mey: "می", gham: "غم" };
+  document.querySelectorAll("#g-word-pills .g-dev-chip").forEach((btn) => {
+    btn.onclick = () => {
+      const q = wordQueries[btn.getAttribute("data-w")];
+      if (q) location.hash = "#/search?q=" + encodeURIComponent(q);
+    };
+  });
+
+  // ۸. ویجت مسیر کاروان ناصرخسرو (نوار = شمارهٔ ایستگاه، نه مسافت)
+  const placesData = {
+    balkh: {
+      title: "ایستگاه نخست · بلخ بامی",
+      text: "«به بلخ اندر ندانستیم شکر نعمت ایزد»<br>«ز سر تا پای چون شکر به نعمت در نهان بودم»",
+      sub: "آغاز هجرت بزرگ در سال ۴۳۷ هجری قمری",
+    },
+    rey: {
+      title: "ایستگاه دوم · ری و قزوین",
+      text: "«دیدار ری و باروی کهن آن؛ گذار از قزوین و بیل و رسیدن به سرحد آذربایجان»",
+      sub: "شاهراه کاروان‌رو خراسان به باختر ایران",
+    },
+    tabriz: {
+      title: "ایستگاه سوم · تبریز (دیدار با قطران)",
+      text: "«در تبریز قطران نام شاعری دیدم؛ شعر نیک می‌گفت، اما دیوان منجیک و دقیقی پیش من آورد تا شرح کنم»",
+      sub: "سفرنامه ناصرخسرو · دیدار ماندگار دو ادیب بزرگ",
+    },
+    cairo: {
+      title: "ایستگاه چهارم · قاهره مصر (مرکز فاطمیان)",
+      text: "«سه سال اقامت در مصر؛ قاهره شهری عظیم و آبادان با دکان‌ها و کاروان‌سراهای شگفت»",
+      sub: "ناصرخسرو در مصر به مرتبه «حجت خراسان» دست یافت",
+    },
+    mecca: {
+      title: "ایستگاه پنجم · مکه مکرمه (چهار نوبت حج)",
+      text: "«حاجیان آمدند با تعظیم / شاکر از رحمت خدای رحیم»",
+      sub: "قصیده مشهور حج ناصرخسرو و شرح مناسک کعبه",
+    },
+    yumgan: {
+      title: "ایستگاه پایانی · یمگان دره بدخشان",
+      text: "«گذشت آن که در بلخ بودم خطیب / کنون اندرین کوهسارم غریب»",
+      sub: "سال‌های غربت و تألیف زادالمسافرین و جامع‌الحکمتین",
+    },
+  };
+
+  document.querySelectorAll(".g-step-node").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll(".g-step-node").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.getAttribute("data-place");
+      const prog = btn.getAttribute("data-progress") || "16";
+      const pBar = document.querySelector("#g-journey-bar");
+      if (pBar) pBar.style.width = prog + "%";
+
+      const d = placesData[key];
+      if (d) {
+        const card = document.querySelector("#g-place-card");
+        if (card) {
+          card.innerHTML = `
+            <span class="g-ms-badge">${esc(d.title)}</span>
+            <div class="g-ms-poet">ناصرخسرو قبادیانی</div>
+            <p class="g-ms-text">${d.text}</p>
+            <small style="color:var(--muted); display:block; margin-top:6px;">${esc(d.sub)}</small>`;
+        }
+      }
+    };
+  });
+
+  // ۹. ویجت وزن‌ها و مترونوم ریتمیک (The Pudding)
+  const vaznData = {
+    modare: {
+      lbl: "بحر مضارع مثمن اخرب مکفوف محذوف (پرکاربردترین وزن غزل)",
+      beats: ["مَفْعُولُ", "فَاعِلاتُ", "مَفَاعِیلُ", "فَاعِلُن"],
+      sub: "ضرب هجاها: — — U / — U — U / U — — U / — U —",
+      poet: "حافظ شیرازی",
+      verse: "«یوسف گم‌گشته باز آید به کنعان غم مخور»<br>«کلبهٔ احزان شود روزی گلستان غم مخور»",
+    },
+    ramal: {
+      lbl: "بحر رمل مثمن محذوف (وزن مثنوی معنوی و غزلیات سعدی)",
+      beats: ["فَاعِلاتُن", "فَاعِلاتُن", "فَاعِلاتُن", "فَاعِلُن"],
+      sub: "ضرب هجاها: — U — — / — U — — / — U — — / — U —",
+      poet: "سعدی شیرازی",
+      verse: "«ای صبا گر بگذری بر کوی مهر‌افشان دوست»<br>«یار ما را گو سلامی کاین دل ما زان اوست»",
+    },
+    hazaj: {
+      lbl: "بحر هزج مثمن سالم (شورانگیز و ترانه‌ای)",
+      beats: ["مَفَاعِیلُن", "مَفَاعِیلُن", "مَفَاعِیلُن", "مَفَاعِیلُن"],
+      sub: "ضرب هجاها: U — — — / U — — — / U — — — / U — — —",
+      poet: "حافظ شیرازی",
+      verse: "«مرا عهدیست با جانان که تا جان در بدن دارم»<br>«هواداران کویش را چو جان خویشتن دارم»",
+    },
+  };
+
+  document.querySelectorAll("#g-vazn-switchers .g-dev-chip").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#g-vazn-switchers .g-dev-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.getAttribute("data-v");
+      const d = vaznData[key];
+      if (d) {
+        const lbl = document.querySelector("#g-vazn-label");
+        if (lbl) lbl.textContent = d.lbl;
+        const beats = document.querySelector("#g-syllable-beats");
+        if (beats) {
+          beats.innerHTML = d.beats.map((b, i) => `<span class="g-syl-beat ${i === 0 ? "pulse" : ""}">${esc(b)}</span>`).join("");
+        }
+        const pat = document.querySelector("#g-vazn-pattern");
+        if (pat) pat.textContent = d.sub;
+        const sample = document.querySelector("#g-vazn-sample");
+        if (sample) {
+          sample.innerHTML = `
+            <span class="g-ms-badge">نمونه شاهکار این وزن · ${esc(d.poet)}</span>
+            <p class="g-ms-text">${d.verse}</p>`;
+        }
+      }
+    };
+  });
+
+  // اجرای ضرب‌آهنگ نوری مترونوم
+  let metroInterval = null;
+  const metroBtn = document.querySelector("#g-metro-play-trigger");
+  if (metroBtn) {
+    metroBtn.onclick = () => {
+      const beats = document.querySelectorAll("#g-syllable-beats .g-syl-beat");
+      if (!beats.length) return;
+      if (metroInterval) {
+        clearInterval(metroInterval);
+        metroInterval = null;
+        metroBtn.textContent = "▶ اجرای ضرب‌آهنگ نوری";
+        beats.forEach((b) => b.classList.remove("pulse"));
+        return;
+      }
+      metroBtn.textContent = "⏹ توقف مترونوم";
+      let cur = 0;
+      metroInterval = setInterval(() => {
+        beats.forEach((b) => b.classList.remove("pulse"));
+        beats[cur].classList.add("pulse");
+        cur = (cur + 1) % beats.length;
+      }, 550);
+    };
+  }
+
+// فیلتر کاتالوگ با حذف کارت‌های تکراری پالایش شد
+
+  // ۱۱. فیلتر درجا روی تالار شاعران نامدار
+  const poetFilterInput = document.querySelector("#g-poet-filter-input");
+  if (poetFilterInput) {
+    poetFilterInput.oninput = () => {
+      const term = poetFilterInput.value.trim().toLowerCase();
+      document.querySelectorAll("#g-famous-faces .face").forEach((face) => {
+        const title = face.textContent.toLowerCase();
+        face.style.display = title.includes(term) ? "" : "none";
+      });
+    };
+  }
+
+  // ۱۲. تعامل هیرو پیلز و هدایت نرم به ابزار مربوطه در آزمایشگاه
+  document.querySelectorAll("#g-hero-interactive-pills .g-sugg-pill").forEach((pill) => {
+    pill.onclick = () => {
+      const pgId = pill.getAttribute("data-pg");
+      const arg = pill.getAttribute("data-arg");
+      const tab = document.querySelector(`.g-pg-tab[data-target="${pgId}"]`);
+      if (tab) tab.click();
+
+      // هدایت زیرگزینه‌ها
+      if (pgId === "pg-words" && arg) {
+        document.querySelector(`#g-word-pills [data-w="${arg}"]`)?.click();
+      } else if (pgId === "pg-places" && arg) {
+        document.querySelector(`#g-journey-stops [data-place="${arg}"]`)?.click();
+      } else if (pgId === "pg-people" && arg) {
+        document.querySelector(`.g-tree-person-btn[data-person="${arg}"]`)?.click();
+      } else if (pgId === "pg-devices" && arg) {
+        document.querySelector(`#g-device-chips [data-concept="${arg}"]`)?.click();
+      } else if (pgId === "pg-vazn" && arg) {
+        document.querySelector(`#g-vazn-switchers [data-v="${arg}"]`)?.click();
+      }
+
+      const playground = document.getElementById("g-tools-playground");
+      if (playground) {
+        playground.scrollIntoView({ behavior: "smooth", block: "start" });
+        playground.style.boxShadow = "0 0 0 3px var(--gk-gold), var(--gk-shadow-lg)";
+        setTimeout(() => {
+          playground.style.boxShadow = "";
+        }, 1200);
+      }
+    };
+  });
 }
 
 async function poetsPage(query) {
@@ -425,8 +1409,8 @@ async function poetPage(id) {
      <p class="chips">
        ${children[0] ? `<a class="btn primary" href="#/cat/${children[0].id}">شروع از ${esc(children[0].title)}</a>` : ""}
        <a class="chip" href="https://ganjoor.net${esc(poet.fullUrl)}" rel="noreferrer">در گنجور</a>
-       ${poet.birthYearInLHijri ? `<a class="chip" href="#/map?y=${Math.round(((poet.birthYearInLHijri || 0) + (poet.deathYearInLHijri || poet.birthYearInLHijri)) / 2)}">هم‌عصران این سال‌ها</a>` : ""}
-       <a class="chip" href="#/bridges/${poet.id}">پل‌های ثبت‌شده</a><a class="chip" href="#/tree?poet=${poet.id}">جای او در درخت</a>
+       ${poet.birthYearInLHijri ? `<a class="chip" href="#/tree?poet=${poet.id}">هم‌عصران این سال‌ها</a><a class="chip" href="#/map?y=${Math.round(((poet.birthYearInLHijri || 0) + (poet.deathYearInLHijri || poet.birthYearInLHijri)) / 2)}">زادگاه‌ها روی نقشه</a>` : ""}
+        <a class="chip" href="#/bridges/${poet.id}">پل‌های ثبت‌شده</a>
      </p>
      ${books ? `<h2 class="section">آثار</h2><div class="covers">${books}</div>` : ""}
      ${loose ? `<h2 class="section">شعرها</h2><div class="grid">${loose}</div>` : ""}`,
@@ -3071,6 +4055,9 @@ async function render() {
   const query = new URLSearchParams(queryPart || "");
   const parts = pathPart.replace(/^#\/?/, "").split("/").filter(Boolean);
   const path = `#/${parts.join("/")}`;
+  const isHome = !parts.length || path === "#/";
+  document.body.classList.toggle("is-home", isHome);
+  if (!isHome) document.body.classList.remove("scrolled");
   mobile.hidden = true;
   menuBtn.setAttribute("aria-expanded", "false");
   if (input && parts[0] !== "search" && document.activeElement !== input) input.value = "";
@@ -3123,5 +4110,17 @@ form.addEventListener("submit", (event) => {
   mobile.hidden = true;
   location.hash = `#/search?q=${encodeURIComponent(input.value.trim())}`;
 });
+window.addEventListener("scroll", () => {
+  if (document.body.classList.contains("is-home")) {
+    const heroSearch = document.querySelector("#g-search-form");
+    if (heroSearch) {
+      const rect = heroSearch.getBoundingClientRect();
+      document.body.classList.toggle("scrolled", rect.bottom < 60);
+    } else {
+      document.body.classList.toggle("scrolled", window.scrollY > 180);
+    }
+  }
+}, { passive: true });
+
 window.addEventListener("hashchange", render);
 render();
