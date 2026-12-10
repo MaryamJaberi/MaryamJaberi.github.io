@@ -19,14 +19,13 @@ https://maryamjaberi.github.io/ganjoor-no/
 
 تست خودکار در این مخزن نیست؛ از بیرون تست می‌شود (خزنده و مسیر کاربر در مخزن سایت اصلی، پوشهٔ `tests/`). آخرین اجرا، ۱۸ نوامبر ۲۰۲۶: شعر تصادفی از سرور گنجور می‌آید؛ صفحهٔ شعر روی گوشی دیگر از عرض بیرون نمی‌زند. مانده: پیام روشن وقتی سرور گنجور جواب نمی‌دهد.
 
----
+## Project docs
 
-## دربارهٔ این پروژه (فارسی)
-
-<div dir="rtl" align="right">
-
-گنجور نو — سایت خواندن شعر فارسی روی API گنجور، با ابزارهای تصویری.
-
-هدف، وضعیت امروز، تصمیم‌های قطعی، قدم بعدی و کارهای منتظر: [`docs/project-brief.fa.md`](docs/project-brief.fa.md)
-
-</div>
+- [STATUS.md](STATUS.md) — what works, what is half-done, known bugs (English)
+- [GOALS.md](GOALS.md) — goals (approved 2026-12-04)
+- [ROADMAP.md](ROADMAP.md) — milestones and issues with effort estimates
+- [DATA.md](DATA.md) — data sources and which tool reads which data (Persian)
+- [docs/project-brief.fa.md](docs/project-brief.fa.md) — goal, final decisions (Persian)
+- [docs/viz-rules.fa.md](docs/viz-rules.fa.md) — visualization rules, the single source (Persian)
+- [docs/claude-code-prompt.md](docs/claude-code-prompt.md) — starter prompt for Claude Code in this repo (Persian)
+- [SECURITY.md](SECURITY.md) — reporting a vulnerability, no-secrets rule (Persian)

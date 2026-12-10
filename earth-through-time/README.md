@@ -5,7 +5,7 @@ Interactive teaching site: a world map and timeline from the origin of the unive
 ## Live site
 
 - **GitHub Pages:** https://maryamjaberi.github.io/earth-through-time/
-- **Repository:** https://github.com/MaryamJaberi/earth-through-time
+- **Repository:** https://github.com/MaryamJaberi/earth-through-time-new
 
 If Pages is still building, open `index.html` on the `main` branch.
 
@@ -20,9 +20,8 @@ If Pages is still building, open `index.html` on the `main` branch.
 **ویکی تبار** is a Persian wiki of human origins built from podcast transcripts (Khodahafez Africa with Dr. Hamed Vahdati Nasab, Rokh podcast, asiatv) and Persian books and papers.
 
 - Live: https://maryamjaberi.github.io/earth-through-time/tabar/
-- 62 topic articles in six domains, 22 people, a library of books, papers, data, and 64 transcribed videos (`tabar/archive.html`)
-- Tools: knowledge network and radial tree, coexistence of human species, migration map, Paleolithic sites (ROAD), radiocarbon map (p3k14c), ancient-DNA map (AADR v66.p1), domestication map, Earth clock, myth-or-fact quiz, and a gaps page listing what is still missing
-- The atlas timeline now has seven human-story stops (7 mya to 10 kya) that link into the wiki, and supports deep links such as `index.html#era-neanderthal-world`
+- Articles in six domains, people, a library, transcribed videos (`tabar/archive.html`), interactive maps and tools, and a gaps page listing what is still missing — current counts in [STATUS.md](STATUS.md)
+- The atlas timeline has human-story stops that link into the wiki, and supports deep links such as `index.html#era-neanderthal-world`
 
 Data: p3k14c (Bird et al. 2022), AADR v66.p1 (Mallick et al. 2024, via the Poseidon archive), ROAD (ROCEEH, via roadDB), Natural Earth. Cite the original datasets when reusing them.
 
@@ -33,16 +32,7 @@ This repository is the single home of a project that used to live in two places:
 - **`earth-through-time`** — the working, published site. It is what you see at the root of this repo.
 - **`chrono-atlas`** — a React + Vite prototype of the same idea that was never built or published. Its source is kept under `prototype/` as a design reference, and its datasets were converted to JSON under `data/atlas/`.
 
-Nothing from the live site was replaced. See `prototype/README.md` for what the prototype contributed and two caveats about it.
-
-### `data/atlas/`
-
-| file | contents |
-|---|---|
-| `atlasData.json` | paleogeography epochs, clades of life, mass extinctions, civilizations catalog, Iranian-plateau dynasties, Iran thematic panels, scholarly sources catalog |
-| `thematicMapData.json` | historical boundary epochs, thematic entities, theme configs |
-
-These are not yet wired into the live site; they are staged for it.
+Nothing from the live site was replaced. See [prototype/README.md](prototype/README.md) for what the prototype contributed and two caveats about it. What is in `data/atlas/` (staged, not yet wired into the live site): [STATUS.md → Where Data / Images Live](STATUS.md#where-data--images-live).
 
 ## Honest limits
 
@@ -50,7 +40,20 @@ This is not an archive of every national history or science book. It is a classi
 
 ## Tests
 
-No automated tests live in this repo; it is tested from outside (crawler and user-path scripts in the main site repo, `tests/`). Last run, 18 Nov 2026: time jump, humans layer and playback work; slider now labelled; archive contrast fixed. Open: era buttons are hard to reach at 390px width; dates not yet checked against the International Chronostratigraphic Chart.
+No automated tests live in this repo; it is tested from outside (crawler and user-path scripts in the portfolio repo, `tests/`). Last run, 18 Nov 2026: time jump, humans layer and playback work; slider now labelled; archive contrast fixed. Open issues are tracked in [STATUS.md → Known Bugs](STATUS.md#known-bugs--security-notes).
+
+## Project docs
+
+| Doc | What it is |
+|---|---|
+| [STATUS.md](STATUS.md) | What works, what is half-done, known bugs, data locations, counts (last verified 2026-12-04) |
+| [GOALS.md](GOALS.md) | Goals (approved 2026-12-04) |
+| [ROADMAP.md](ROADMAP.md) | Milestones and issues with effort estimates |
+| [docs/project-brief.fa.md](docs/project-brief.fa.md) | Maryam's brief (Persian): goal, firm decisions, sources, next step |
+| [docs/claude-code-prompt.md](docs/claude-code-prompt.md) | Copy-paste starting prompt for Claude Code sessions (Persian) |
+| [prototype/README.md](prototype/README.md) | The React prototype: what it contributed, two caveats (Persian) |
+| [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) | Rules for every AI tool working on this repo |
+| [SECURITY.md](SECURITY.md) | Security and privacy rules |
 
 ---
 
