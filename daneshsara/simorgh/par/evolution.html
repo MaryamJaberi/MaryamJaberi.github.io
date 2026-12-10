@@ -32,6 +32,13 @@
   --mafia:#B5301F;
   --city:#177E82;
   --indie:#B8862B;
+  --paper:#F7F8FA;
+  --ink:#141A24;
+  --ink-2:#394357;
+  --ink-3:#5A657A;
+  --surface-subtle:#E3E6EC;
+  --line-strong:#B8C0CE;
+  --primary:#177E82;
   --shadow:0 1px 2px rgba(20,26,36,.06),0 8px 24px rgba(20,26,36,.07);
 }
 @media (prefers-color-scheme:dark){
@@ -49,6 +56,13 @@
     --mafia:#E8705C;
     --city:#4CC5C9;
     --indie:#E0B457;
+    --paper:#151B24;
+    --ink:#E7EBF2;
+    --ink-2:#C6D0DF;
+    --ink-3:#94A0B4;
+    --surface-subtle:#1D2532;
+    --line-strong:#3B475C;
+    --primary:#4CC5C9;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
   }
 }
@@ -66,6 +80,13 @@
   --mafia:#E8705C;
   --city:#4CC5C9;
   --indie:#E0B457;
+  --paper:#151B24;
+  --ink:#E7EBF2;
+  --ink-2:#C6D0DF;
+  --ink-3:#94A0B4;
+  --surface-subtle:#1D2532;
+  --line-strong:#3B475C;
+  --primary:#4CC5C9;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
 }
 html{direction:rtl;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -138,7 +159,10 @@ h1,h2,h3,h4{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-he
 
 /* Cards & Panels (evo-* prefix prevents collisions with assets/tools.css) */
 .ds-crumbs{position:static!important}
+.hero,main{overflow-x:clip}
 main{padding:20px 0 56px}
+.evo-panel,.board-card,.gt-card,.sub-card,.viz-box,.delta-col,.abm-canvas-wrap,
+.era-head-grid>*,.two-col>*,.abm-grid>*,.boards-dual>*,.boards-single>*{min-width:0}
 .evo-panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:18px}
 .evo-panel-tight{padding:14px 16px}
 .sec-h{font-size:clamp(1.4rem,3vw,1.95rem);margin-bottom:4px}
@@ -362,9 +386,10 @@ select.sel-box{
 .asym-meter{height:8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden;margin-top:4px}
 .asym-fill{height:100%;background:linear-gradient(90deg,var(--city),var(--zar),var(--mafia));border-radius:999px}
 
-/* Causal Loop Diagram & Game Tree SVGs */
+/* Causal Loop Diagram & Game Tree SVGs (direction:ltr prevents RTL text-anchor mirroring) */
 .viz-box{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
-.viz-svg{display:block;width:100%;height:auto;min-width:680px}
+.viz-svg,#abmCurveSvg,#popChartSvg,#shapleyChartSvg{display:block;width:100%;height:auto;direction:ltr}
+.viz-svg{min-width:680px}
 .cld-node rect{transition:.18s}
 .cld-edge{transition:opacity .18s,stroke-width .18s}
 .cld-dim{opacity:.14}
@@ -403,8 +428,11 @@ footer.site{padding:36px 0 84px;color:var(--muted);font-size:.85rem;border-top:1
 footer.site p{margin:0 0 8px}
 
 @media(max-width:640px){
-  .hero .wrap{padding:30px 14px 24px}
+  .hero .wrap{padding:28px 14px 22px}
   .evo-panel{padding:14px}
+  .search-in{min-width:0;width:100%}
+  .tab-btn{font-size:.78rem;padding:.44em .76em}
+  svg.venn{min-width:460px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -702,7 +730,13 @@ footer.site p{margin:0 0 8px}
 
           <div class="abm-canvas-wrap" style="margin-top:12px">
             <strong style="font-size:.88rem;display:block;margin-bottom:6px">پویایی تکاملی (Replicator Dynamics) در طول زمان</strong>
-            <svg id="abmCurveSvg" viewBox="0 0 760 205" style="width:100%;height:auto;display:block" role="img" aria-label="نمودار پویایی تکاملی عامل‌ها"></svg>
+            <svg id="abmCurveSvg" viewBox="0 0 760 190" style="width:100%;height:auto;display:block" role="img" aria-label="نمودار پویایی تکاملی عامل‌ها"></svg>
+            <div class="legend-inline" style="margin-top:6px">
+              <span><i class="dot" style="background:var(--city)"></i>کنش مدنی آشکار (C)</span>
+              <span><i class="dot" style="background:#16a34a"></i>ریزش خاموش لولا (MC)</span>
+              <span><i class="dot" style="background:var(--mafia)"></i>ظرفیت سرکوب مؤثر</span>
+              <span><i class="dot" style="background:var(--zar)"></i>آستانهٔ چرخش (۴۵٪)</span>
+            </div>
           </div>
 
           <div class="abm-canvas-wrap" style="margin-top:12px">
@@ -781,7 +815,11 @@ footer.site p{margin:0 0 8px}
         </div>
         <div class="viz-box">
           <strong style="font-size:.82rem;display:block;margin-bottom:4px">۲ · شاخص قدرت وتوی شپلی (Shapley — 🔵 مدل): حاکم در برابر شهر</strong>
-          <svg id="shapleyChartSvg" viewBox="0 0 680 265" style="width:100%;height:auto;min-width:420px;display:block" role="img" aria-label="نمودار تحول شاخص قدرت وتوی شپلی در صد سال"></svg>
+          <svg id="shapleyChartSvg" viewBox="0 0 680 250" style="width:100%;height:auto;min-width:420px;display:block" role="img" aria-label="نمودار تحول شاخص قدرت وتوی شپلی در صد سال"></svg>
+          <div class="legend-inline" style="margin-top:6px">
+            <span><i class="dot" style="background:var(--mafia)"></i>قدرت وتوی هستهٔ حاکم (شپلی)</span>
+            <span><i class="dot" style="background:var(--city)"></i>قدرت وتوی شهروند (شپلی)</span>
+          </div>
         </div>
       </div>
 
@@ -2653,7 +2691,7 @@ function renderEraHeader() {
       </div>
       <div class="gt-card">
         <h4><span>ماتریس بازدهٔ ۲×۲ و تعادل نش (🔵 مدل)</span><span class="badge b-i">${rowP} ، ${colP}</span></h4>
-        <table class="payoff-tbl">
+        <div style="overflow-x:auto"><table class="payoff-tbl">
           <thead>
             <tr>
               <th></th>
@@ -2671,7 +2709,7 @@ function renderEraHeader() {
               ${[2, 3].map(ci => { const c = mx.cells[ci], isN = nashFlags[ci]; return `<td class="payoff-cell ${isN ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${isN ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`; }).join("")}
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="muted" style="font-size:.75rem;margin-top:6px;line-height:1.65"><strong>تحلیل تعادل:</strong> ${mx.eqNote}</div>
       </div>
     </div>
@@ -3530,18 +3568,18 @@ function drawABMCurve() {
   const svg = document.getElementById("abmCurveSvg");
   if (!svg || !abmState) return;
   svg.innerHTML = "";
-  const W=760, H=205, pL=42, pR=16, pT=18, pB=32, pw=W-pL-pR, ph=H-pT-pB;
+  const W=760, H=190, pL=46, pR=18, pT=18, pB=26, pw=W-pL-pR, ph=H-pT-pB;
   [0,25,50,75,100].forEach(v => {
     const y = pT + ph - (v/100)*ph;
     svg.appendChild(mk("line", { x1:pL, y1:y, x2:W-pR, y2:y, stroke:"var(--line)", "stroke-dasharray":"3 3" }));
-    const t = mk("text", { x:pL-6, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
+    const t = mk("text", { x:pL-8, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
     t.textContent = faN(v) + "٪"; svg.appendChild(t);
   });
   // Tipping threshold reference at 45%
   const yTip = pT + ph - 0.45*ph;
   svg.appendChild(mk("line", { x1:pL, y1:yTip, x2:W-pR, y2:yTip, stroke:"var(--zar)", "stroke-dasharray":"6 4", "stroke-width":"1.5" }));
-  const tl = mk("text", { x:W-pR-4, y:yTip-5, fill:"var(--zar)", "text-anchor":"end", "font-size":"12", "font-weight":"700" });
-  tl.textContent = "آستانهٔ چرخش (Tipping Point)"; svg.appendChild(tl);
+  const tl = mk("text", { x:W-pR-6, y:yTip-6, fill:"var(--zar)", "text-anchor":"end", "font-size":"12", "font-weight":"700" });
+  tl.textContent = "آستانهٔ چرخش (۴۵٪)"; svg.appendChild(tl);
 
   const hist = abmState.history;
   if (hist.length > 1) {
@@ -3554,11 +3592,10 @@ function drawABMCurve() {
     plotSeries(h => Math.min(1, h.repCap), "var(--mafia)", "5 3");
     if (hist.some(h => h.armedShare > 0.02)) plotSeries(h => Math.min(1, h.armedShare*2.5), "#9333ea");
   }
-  // Legend inside bottom
-  [[pL+10,"کنش مدنی آشکار (C)","var(--city)"],[pL+185,"ریزش خاموش لولا (MC)","#16a34a"],[pL+375,"ظرفیت سرکوب مؤثر","var(--mafia)"]].forEach(([x,txt,c]) => {
-    svg.appendChild(mk("rect", { x, y:H-18, width:12, height:8, rx:2, fill:c }));
-    const lt = mk("text", { x:x+18, y:H-10, fill:"var(--muted)", "font-size":"12" });
-    lt.textContent = txt; svg.appendChild(lt);
+  [0,10,20,30,40].forEach(tick => {
+    const x = pL + (tick/40)*pw;
+    const xt = mk("text", { x, y:H-6, fill:"var(--muted)", "text-anchor":"middle", "font-size":"12" });
+    xt.textContent = "t=" + faN(tick); svg.appendChild(xt);
   });
 }
 
@@ -3787,7 +3824,7 @@ function renderShapleyChart() {
   const svg = document.getElementById("shapleyChartSvg");
   if (!svg) return;
   svg.innerHTML = "";
-  const W=680, H=265, pL=44, pR=16, pT=22, pB=46, pw=W-pL-pR, ph=H-pT-pB, step = pw / (hist.length - 1);
+  const W=680, H=250, pL=46, pR=16, pT=22, pB=34, pw=W-pL-pR, ph=H-pT-pB, step = pw / (hist.length - 1);
 
   [0,25,50,75,100].forEach(v => {
     const y = pT + ph - (v/100)*ph;
@@ -3808,17 +3845,10 @@ function renderShapleyChart() {
     if (i === demoEraIdx) svg.appendChild(mk("line", { x1:x, y1:pT, x2:x, y2:pT+ph, stroke:"var(--lajvard)", "stroke-width":"1.5", "stroke-dasharray":"3 3" }));
     g.appendChild(mk("circle", { cx:x, cy:ym, r: i===demoEraIdx?6:4.2, fill:"var(--mafia)", stroke:"var(--surface)", "stroke-width":"1.5" }));
     g.appendChild(mk("circle", { cx:x, cy:yc, r: i===demoEraIdx?6:4.2, fill:"var(--city)", stroke:"var(--surface)", "stroke-width":"1.5" }));
-    const yt = mk("text", { x, y:pT+ph+17, fill:i===demoEraIdx?"var(--lajvard)":"var(--muted)", "text-anchor":"middle", "font-size":"12", "font-weight":i===demoEraIdx?"800":"500" });
+    const yt = mk("text", { x, y:pT+ph+18, fill:i===demoEraIdx?"var(--lajvard)":"var(--muted)", "text-anchor":"middle", "font-size":"12", "font-weight":i===demoEraIdx?"800":"500" });
     yt.textContent = ERA_YEARS[i] || faN(i); g.appendChild(yt);
     g.addEventListener("click", () => { demoEraIdx = i; document.getElementById("demoEraSelect").value = i; renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); });
     svg.appendChild(g);
-  });
-
-  // Legend
-  [[pL+8,"قدرت وتوی هستهٔ حاکم (شپلی)","var(--mafia)"],[pL+230,"قدرت وتوی شهروند (شپلی)","var(--city)"]].forEach(([x,t,c]) => {
-    svg.appendChild(mk("rect", { x, y:H-16, width:12, height:8, rx:2, fill:c }));
-    const tx = mk("text", { x:x+18, y:H-8, fill:"var(--muted)", "font-size":"12" });
-    tx.textContent = t; svg.appendChild(tx);
   });
 }
 
@@ -4174,6 +4204,6 @@ setEra(12); // Launch directly on Today (Azar 1405 — 47 social + 27 dramatic +
 </script>
 
 <link rel="stylesheet" href="assets/frag.css">
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="map.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">کجای میز ایستاده‌ای؟</a> <span style="opacity:.6">(نمودار دوگانهٔ امروز)</span> · <a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران (۴۷ نقش)</a> · <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کاملِ بازی</a><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · نسخهٔ ۲: نظریهٔ بازی، مکانیزم و ABM · آخرین بررسی: 2026-12-09</span></nav>
+<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="map.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">کجای میز ایستاده‌ای؟</a> <span style="opacity:.6">(نمودار دوگانهٔ امروز)</span> · <a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران (۴۷ نقش)</a> · <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کاملِ بازی</a><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · نسخهٔ ۲.۱: نظریهٔ بازی، مکانیزم و ABM · آخرین بررسی: 2026-12-10</span></nav>
 </body>
 </html>
