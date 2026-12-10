@@ -310,6 +310,83 @@ select.sel-box{
   padding:15px 17px;margin-top:10px;
 }
 
+/* ---------- v2: Guided Waypoints, Game Theory, CLD, Tree, ABM, Gapminder ---------- */
+.waypoints{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px;margin-bottom:14px;
+}
+.wp-btn{
+  text-align:right;font-family:inherit;cursor:pointer;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--text);transition:.16s;
+  display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow);
+}
+.wp-btn:hover{border-color:var(--firuze);transform:translateY(-1px)}
+.wp-btn small{font-size:.72rem;color:var(--firuze);font-weight:700}
+.wp-btn b{font-size:.86rem;line-height:1.45}
+.wp-btn span{font-size:.74rem;color:var(--muted)}
+
+.gt-strip{
+  display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+}
+@media(min-width:960px){.gt-strip{grid-template-columns:1.15fr 1fr}}
+.gt-card{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.8rem}
+.gt-card h4{font-size:1.08rem;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mda-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+@media(max-width:640px){.mda-grid{grid-template-columns:1fr}}
+.mda-cell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:.75rem}
+.mda-cell b{display:block;color:var(--lajvard);margin-bottom:2px;font-size:.73rem}
+
+/* 2x2 Normal-Form Payoff Matrix */
+.payoff-tbl{width:100%;border-collapse:separate;border-spacing:5px;font-size:.77rem;margin-top:6px}
+.payoff-tbl th{background:transparent;border:none;padding:4px 6px;color:var(--muted);font-weight:700;text-align:center}
+.payoff-tbl th.row-h{text-align:right;white-space:normal;min-width:96px}
+.payoff-cell{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:8px 9px;text-align:center;vertical-align:top;transition:.16s;
+}
+.payoff-cell.nash{
+  border:2px solid var(--zar);
+  background:color-mix(in srgb,var(--zar) 12%,var(--surface));
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--zar) 22%,transparent);
+}
+.payoff-vals{font-size:1rem;font-weight:800;letter-spacing:.02em;margin-bottom:2px}
+.payoff-vals .pc{color:var(--city)}
+.payoff-vals .pm{color:var(--mafia)}
+.nash-tag{
+  display:inline-block;font-size:.69rem;font-weight:800;padding:1px 7px;border-radius:999px;
+  background:var(--zar);color:#141820;margin-top:3px;
+}
+
+/* Info asymmetry gauge */
+.asym-meter{height:8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.asym-fill{height:100%;background:linear-gradient(90deg,var(--city),var(--zar),var(--mafia));border-radius:999px}
+
+/* Causal Loop Diagram & Game Tree SVGs */
+.viz-box{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.viz-svg{display:block;width:100%;height:auto;min-width:680px}
+.cld-node rect{transition:.18s}
+.cld-edge{transition:opacity .18s,stroke-width .18s}
+.cld-dim{opacity:.14}
+
+/* ABM Simulator Layout */
+.abm-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:1040px){.abm-grid{grid-template-columns:340px minmax(0,1fr)}}
+.slider-row{margin-bottom:10px}
+.slider-head{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:2px;gap:6px}
+.slider-row input[type="range"]{width:100%;accent-color:var(--firuze);cursor:pointer}
+.abm-canvas-wrap{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
+#abmCanvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.basin-bar{display:grid;grid-template-columns:170px 1fr 56px;align-items:center;gap:8px;margin-bottom:7px;font-size:.79rem}
+@media(max-width:560px){.basin-bar{grid-template-columns:125px 1fr 48px}}
+.basin-track{height:14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.basin-fill{height:100%;border-radius:999px;transition:width .3s}
+
+/* Scorecard & Calibration */
+.score-row{display:grid;grid-template-columns:175px 1fr 68px;gap:10px;align-items:center;margin-bottom:9px;font-size:.8rem}
+@media(max-width:600px){.score-row{grid-template-columns:130px 1fr 58px}}
+.score-track{position:relative;height:14px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.score-cur{position:absolute;top:0;right:0;bottom:0;background:var(--lajvard);border-radius:999px}
+.score-req{position:absolute;top:0;bottom:0;width:3px;background:var(--zar);z-index:2}
+
 /* Modal */
 .modal-bg{
   position:fixed;inset:0;z-index:9500;background:rgba(10,14,22,.66);
@@ -340,15 +417,14 @@ footer.site p{margin:0 0 8px}
     <div class="hero-top">
       <div>
         <div class="kicker-row">
-          <span class="kicker">۱۳ نقطهٔ عطف تاریخی (۱۳۰۴–۱۴۰۵)</span>
+          <span class="kicker">۱۳ نقطهٔ عطف تاریخی (۱۳۰۴–۱۴۰۵) + ۵ میز آینده</span>
           <span class="kicker">دو لایه: ۴۷ نقش اجتماعی ⇄ ۲۷ شخصیت نمایشی + ۱۰ نساخته</span>
-          <span class="kicker gold">۵ میز احتمالی آینده · به‌روزرسانی پس از ممیزی f-2</span>
+          <span class="kicker gold">نظریهٔ بازی رسمی · مهندسی مکانیزم · شبیه‌ساز ABM و مونت‌کارلو</span>
         </div>
         <h1>تحول میز مافیای ایران</h1>
         <p class="dek">
           در <a href="map.html">کجای میز ایستاده‌ای؟</a> و <a href="roles.html">۴۷ نقشِ اجتماعی</a>، عکسِ ایستای امروز را دیدیم.
-          این صفحه همان هندسهٔ سه‌دایره‌ای <strong>پَرِ سیمرغ</strong> را روی خط زمانِ صدساله می‌نشاند: از <strong>رضاشاه (۱۳۰۴)</strong> تا <strong>آذر ۱۴۰۵ (دسامبر ۲۰۲۶)</strong>،
-          در هر پادشاهی، رهبری، ریاست‌جمهوری، اعتراض و جنگ کدام نقش‌ها متولد شدند، کدام‌ها از بین رفتند، تعداد تقریبی هر نقش چقدر بود، شخصیت‌های نمایشی چه چهره‌ای داشتند، و تحت چه شرایط ساختاری به کدام‌یک از <strong>۵ میز احتمالی آینده</strong> می‌رسیم.
+          این اطلس همان هندسهٔ سه‌دایره‌ای <strong>پَرِ سیمرغ</strong> را با ابزارهای <strong>نظریهٔ بازی، مهندسی مکانیزم، تفکر سیستمی، فرماندهی راهبردی و شبیه‌سازی چندعاملی (ABM)</strong> روی خط زمانِ صدساله می‌نشاند: از <strong>رضاشاه (۱۳۰۴)</strong> تا <strong>آذر ۱۴۰۵</strong> و <strong>۵ میز احتمالی آینده</strong>.
         </p>
       </div>
       <div class="hero-actions">
@@ -366,10 +442,11 @@ footer.site p{margin:0 0 8px}
     </div>
 
     <nav class="tabs" role="tablist" aria-label="نماهای اطلس">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">۱ · میزِ هر نقطهٔ عطف (دو لایهٔ ون)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">۲ · تولد، انقراض و مهاجرت نقش‌ها</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="demographics">۳ · تعداد افراد و شاخص‌های هر دوره</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">۴ · مقایسهٔ دو میز + شبیه‌ساز آینده‌ها</button>
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">۱ · میزِ هر دوره (ون دوگانه + نظریهٔ بازی)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">۲ · حلقه‌های علّی، مکانیزم و راهبرد</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">۳ · شبیه‌ساز چندعاملی (ABM) و مونت‌کارلو</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">۴ · نقشهٔ فاز صدساله و عمر نقش‌ها</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">۵ · جمعیت، قدرت وتو و مقایسهٔ دو میز</button>
     </nav>
   </div>
 </header>
@@ -378,6 +455,30 @@ footer.site p{margin:0 0 8px}
 
   <!-- ==================== TAB 1: INTERACTIVE VENN TABLE ==================== -->
   <section id="panel-venn">
+
+    <!-- Guided Story Waypoints (The Pudding progressive entry) -->
+    <div class="waypoints" aria-label="مسیرهای روایی پیشنهادی">
+      <button type="button" class="wp-btn" data-wp="today-lock">
+        <small>مسیر ۱ · تشخیص امروز</small>
+        <b>چرا میز ۱۴۰۵ با اکثریت ۸۰٪ قفل است؟</b>
+        <span>شکار گوزن بیزی، زیان‌گریزی و شکاف جمعیت با شپلی</span>
+      </button>
+      <button type="button" class="wp-btn" data-wp="irgc-rise">
+        <small>مسیر ۲ · صعود نهادها</small>
+        <b>صعود سپاه از ۱۳۵۸ تا شریک اصلی ۱۴۰۵</b>
+        <span>مقایسهٔ ساختاری میز انقلاب ۵۷ با میز امروز</span>
+      </button>
+      <button type="button" class="wp-btn" data-wp="mech-design">
+        <small>مسیر ۳ · مهندسی مکانیزم</small>
+        <b>۱۰ نقشِ نساخته چطور بازی را می‌شکنند؟</b>
+        <span>حلقه‌های علّی، درخت استقرای معکوس و آیندهٔ ج</span>
+      </button>
+      <button type="button" class="wp-btn" data-wp="run-abm">
+        <small>مسیر ۴ · آزمایشگاه محاسباتی</small>
+        <b>آزمون زندهٔ ۲۰۰ عامل و مونت‌کارلو</b>
+        <span>تست حساسیتِ شرط‌های گذار در برابر خشونت</span>
+      </button>
+    </div>
 
     <!-- Era Filter & Timeline Scrubber -->
     <div class="panel panel-tight">
@@ -457,8 +558,182 @@ footer.site p{margin:0 0 8px}
 
   </section>
 
-  <!-- ==================== TAB 2: LIFECYCLE MATRIX ==================== -->
+  <!-- ==================== TAB 2: MECHANISM DESIGN, CLD & STRATEGIC COMMAND ==================== -->
+  <section id="panel-systems" class="hidden">
+
+    <!-- 2A. Interactive Causal Loop Diagram -->
+    <div class="panel">
+      <div class="row-bar" style="margin-bottom:10px">
+        <div>
+          <span class="kicker">تفکر سیستمی و پیچیدگی · Senge / Meadows / Kuran</span>
+          <h2 class="sec-h" style="margin-top:6px">نمودار حلقه‌های علّی (CLD): چرا وضع موجود قفل می‌ماند و کجا می‌شکند؟</h2>
+          <p class="sec-sub" style="margin-bottom:0">روی هر حلقه بزنید تا مسیر بازخورد تقویتی (R) یا تعدیل‌کننده (B) و نقطه‌ضعف ساختاری آن برجسته شود.</p>
+        </div>
+        <div class="chips" id="cldFilters">
+          <button type="button" class="chip" aria-pressed="true" data-loop="all">همهٔ حلقه‌ها (۵)</button>
+          <button type="button" class="chip" aria-pressed="false" data-loop="R1">R1: تلهٔ سکوت کوران</button>
+          <button type="button" class="chip" aria-pressed="false" data-loop="R2">R2: رانت و تحریم</button>
+          <button type="button" class="chip" aria-pressed="false" data-loop="B1">B1: فرسایش بدنهٔ MC</button>
+          <button type="button" class="chip" aria-pressed="false" data-loop="R3">R3: آبشار مکانیزم سیمرغ</button>
+          <button type="button" class="chip" aria-pressed="false" data-loop="B2">B2: ترمز خشونت و زیان‌گریزی</button>
+        </div>
+      </div>
+      <div class="viz-box">
+        <svg id="cldSvg" class="viz-svg" viewBox="0 0 1060 470" role="img" aria-label="نمودار حلقه‌های علّی میز مافیای ایران"></svg>
+      </div>
+      <div id="cldExplain" class="kv-box" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 2B. Sequential Game Tree & Backward Induction -->
+    <div class="panel">
+      <div class="row-bar" style="margin-bottom:10px">
+        <div>
+          <span class="kicker">نظریهٔ بازی ترتیبی و استقرای معکوس · Dixit / Tadelis / Acemoglu-Robinson</span>
+          <h2 class="sec-h" style="margin-top:6px">درخت بازی ترتیبی (Extensive-Form): چگونه «مهندسی مکانیزم» تعادلِ زیربازی را برمی‌گرداند؟</h2>
+          <p class="sec-sub" style="margin-bottom:0">قواعد بازی را میان «وضعیت امروز (بدون ۱۰ نقش نساخته)» و «بازطراحی با مهندسی مکانیزم سیمرغ» جابه‌جا کنید تا ببینید استقرای معکوس (Backward Induction) چطور مسیر تعادل نش کامل زیربازی (SPE) را تغییر می‌دهد.</p>
+        </div>
+        <div class="chips" id="treeModeSwitch">
+          <button type="button" class="chip" aria-pressed="true" data-tmode="today">قواعد امروز (آذر ۱۴۰۵ — قفل)</button>
+          <button type="button" class="chip gold-dash" aria-pressed="false" data-tmode="designed">قواعد بازطراحی‌شده (با مکانیزم سیمرغ)</button>
+        </div>
+      </div>
+      <div class="viz-box">
+        <svg id="gameTreeSvg" class="viz-svg" viewBox="0 0 1040 420" role="img" aria-label="درخت بازی ترتیبی و تعادل کامل زیربازی"></svg>
+      </div>
+      <div id="treeExplain" class="kv-box" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 2C. Mechanism Design Architecture (10 Unbuilt Roles) -->
+    <div class="panel">
+      <span class="kicker gold">مهندسی مکانیزم (Mechanism Design) · طراحی قواعد بازی</span>
+      <h2 class="sec-h" style="margin-top:6px">۱۰ نقشِ نساختهٔ شاهنامه‌ای به‌مثابهٔ «مهندسی قواعد بازی»</h2>
+      <p class="sec-sub">هر نقش نساخته در دفتر چهارم «پَرِ سیمرغ» یک شعار نیست؛ دقیقاً یک «شکست مشخص در نظریهٔ بازی یا اقتصاد رفتاری» را حل می‌کند تا همکاری برای بازیگرِ عقلایی/محدود به‌صرفه (Incentive-Compatible) شود.</p>
+      <div class="tbl-wrap"><table id="mechanismTable"></table></div>
+    </div>
+
+    <!-- 2D. Strategic Leadership Command Audit (Rumelt, Fisher/Ury BATNA, 7-Axis Scorecard, Historical Calibration) -->
+    <div class="panel">
+      <span class="kicker">ممیزی فرماندهی راهبردی · Rumelt · Machiavelli · Fisher/Ury · Tetlock · Mandela</span>
+      <h2 class="sec-h" style="margin-top:6px">تشخیص «راهبرد بد»، نقشهٔ BATNA، کارت امتیاز ۷محوره و کالیبراسیون تاریخی</h2>
+      <p class="sec-sub">تلفیق نظریهٔ بازی با ۶ مرحلهٔ فرماندهی راهبردی: تفکیک کانون واقعی (The Crux) از تله‌های راهبرد بد، منافع و BATNA هر بلوک، و سنجش عینی با نمونه‌های تاریخی.</p>
+
+      <div class="two-col" id="badStrategyBox" style="margin-bottom:16px"></div>
+
+      <h3 style="font-size:1.25rem;margin:16px 0 8px">نقشهٔ قدرت وتو، منافع پنهان و BATNA شش بلوک تعیین‌کننده</h3>
+      <div class="tbl-wrap" style="margin-bottom:16px"><table id="batnaTable"></table></div>
+
+      <div class="two-col">
+        <div class="sub-card">
+          <h3 style="font-size:1.2rem;margin-bottom:8px">کارت امتیاز آمادگی راهبردی ۷محوره (امروز در برابر آستانهٔ آیندهٔ ج)</h3>
+          <p class="muted" style="font-size:.78rem;margin:0 0 10px">ستون آبی: برآورد وضعیت امروز (آذر ۱۴۰۵) · خط طلایی: حداقل آستانهٔ لازم برای بسته شدن حلقهٔ سیمرغ (🔵 مدل تحلیلی)</p>
+          <div id="scorecardWrap"></div>
+        </div>
+        <div class="sub-card">
+          <h3 style="font-size:1.2rem;margin-bottom:8px">کالیبراسیون تاریخی (تفکیک موفقیت، هزینهٔ انسانی و الگوی شکست)</h3>
+          <div id="histCalibWrap"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== TAB 3: LIVE ABM & MONTE CARLO LAB ==================== -->
+  <section id="panel-abm" class="hidden">
+    <div class="panel">
+      <div class="row-bar" style="margin-bottom:10px">
+        <div>
+          <span class="kicker gold">نظریهٔ بازی محاسباتی · شبیه‌سازی چندعاملی (ABM) + پویایی تکاملی + مونت‌کارلو</span>
+          <h2 class="sec-h" style="margin-top:6px">آزمایشگاه زندهٔ ۲۰۰ عامل ناهمگن و تحلیل حساسیت (🔵 مدل محاسباتی)</h2>
+          <p class="sec-sub" style="margin-bottom:0">
+            این شبیه‌ساز ۲۰۰ عامل ناهمگن را روی یک شبکهٔ اجتماعی واقعی مدل می‌کند (۲۴ هستهٔ سخت M، ۳۲ لولای امنیتی-اداری MC، ۱۴ ذی‌نفع رانت MI و ۱۳۰ شهروند C/CI با آستانهٔ ترس کوران و ضریب زیان‌گریزی کانمن-تورسکی). پارامترها را عوض کنید تا ببینید سیستم به‌طور <strong>پدیدار (Emergent)</strong> به کدام جاذب آینده هم‌گرا می‌شود.
+          </p>
+        </div>
+      </div>
+
+      <div class="chips" id="abmPresets" style="margin-bottom:14px">
+        <button type="button" class="chip" aria-pressed="true" data-preset="today">پیش‌تنظیم: آذر ۱۴۰۵ (امروز)</button>
+        <button type="button" class="chip gold-dash" aria-pressed="false" data-preset="simorgh">فعال‌سازی ۱۰ نقش نساخته (آیندهٔ ج)</button>
+        <button type="button" class="chip" aria-pressed="false" data-preset="garrison">جنگ و انسجام پادگانی (آیندهٔ الف)</button>
+        <button type="button" class="chip" aria-pressed="false" data-preset="rupture">شوک معیشتی بی‌نقشه (آیندهٔ د)</button>
+        <button type="button" class="chip" aria-pressed="false" data-preset="violence">تقابل مسلحانه (آیندهٔ هـ)</button>
+        <button type="button" class="chip" aria-pressed="false" data-preset="rev57">بازسازی موج ۱۳۵۷</button>
+      </div>
+
+      <div class="abm-grid">
+        <!-- Left controls -->
+        <div class="sub-card">
+          <h3 style="font-size:1.15rem;margin-bottom:10px">پارامترهای مکانیزم و محیط</h3>
+          <div id="abmSliders"></div>
+          <div class="chips" style="margin-top:12px">
+            <button type="button" id="btnAbmRun" class="btn primary">▶ اجرای زنده (۴۰ گام)</button>
+            <button type="button" id="btnAbmStep" class="btn">گام بعدی +۱</button>
+            <button type="button" id="btnAbmReset" class="btn">↺ ریست</button>
+          </div>
+          <div class="chips" style="margin-top:8px">
+            <button type="button" id="btnAbmMC" class="btn gold" style="width:100%;justify-content:center">🎲 آزمون حساسیت ۱۰۰ بار مونت‌کارلو</button>
+            <button type="button" id="btnAbmAB" class="btn" style="width:100%;justify-content:center">⚖️ آزمایش A/B: اثر افزودن مکانیزم‌های سیمرغ</button>
+          </div>
+          <div class="kv-box" style="margin-top:10px;font-size:.75rem">
+            <strong>معادلهٔ تصمیم هر عامل (🔵 مدل شفاف):</strong>
+            شهروند <code>i</code> وقتی وارد کنش می‌شود که <code>فشار معیشتی + اثر آگاهی مشترک همسایگان × (۱ + شفافیت) &gt; آستانهٔ ترس × زیان‌گریزی λ × (۱ − پوشش صندوق)</code> باشد. لولای میانی <code>MC</code> وقتی به ریزش خاموش می‌پیوندد که <code>مشارکت آشکار × انضباط کم‌خشونتی × اعتبار عدالت انتقالی &gt; هزینهٔ سرپیچی × انسجام هسته</code> شود.
+          </div>
+        </div>
+
+        <!-- Right live canvas + replicator chart + MC results -->
+        <div>
+          <div class="abm-canvas-wrap">
+            <div class="row-bar" style="margin-bottom:8px">
+              <strong style="font-size:.9rem">شبکهٔ ۲۰۰ عامل در لحظهٔ <span id="abmTickLabel" class="num">t = ۰</span></strong>
+              <span id="abmRegimeBadge" class="badge b-p">در حال آماده‌سازی…</span>
+            </div>
+            <canvas id="abmCanvas" width="760" height="310" aria-label="بوم شبیه‌سازی ۲۰۰ عامل"></canvas>
+            <div class="legend-inline" style="margin-top:8px">
+              <span><i class="dot" style="background:var(--mafia)"></i>هستهٔ سخت (M)</span>
+              <span><i class="dot" style="background:#d97706"></i>لولای مطیع (MC)</span>
+              <span><i class="dot" style="background:var(--zar)"></i>ذی‌نفع رانت (MI)</span>
+              <span><i class="dot" style="background:#64748b"></i>شهروند خاموش</span>
+              <span><i class="dot" style="background:var(--city)"></i>شهروند کنشگر/اعتصاب‌گر</span>
+              <span><i class="dot" style="background:#16a34a"></i>لولای ریزش‌کرده به شهر</span>
+              <span><i class="dot" style="background:#9333ea"></i>درگیری مسلحانه</span>
+            </div>
+          </div>
+
+          <div class="abm-canvas-wrap" style="margin-top:12px">
+            <strong style="font-size:.88rem;display:block;margin-bottom:6px">پویایی تکاملی (Replicator Dynamics) در طول زمان</strong>
+            <svg id="abmCurveSvg" viewBox="0 0 760 205" style="width:100%;height:auto;display:block" role="img" aria-label="نمودار پویایی تکاملی عامل‌ها"></svg>
+          </div>
+
+          <div class="abm-canvas-wrap" style="margin-top:12px">
+            <div class="row-bar" style="margin-bottom:8px">
+              <strong style="font-size:.9rem">توزیع حوضهٔ جاذب‌ها در ۱۰۰ اجرای مونت‌کارلو (Sensitivity Analysis)</strong>
+              <span class="badge b-i">🔵 مدل حساسیت — نه پیش‌بینی</span>
+            </div>
+            <div id="abmMonteCarloOut"></div>
+            <div id="abmABOut" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: GAPMINDER PHASE-SPACE + LIFECYCLE MATRIX ==================== -->
   <section id="panel-lifecycle" class="hidden">
+    <div class="panel">
+      <div class="row-bar" style="margin-bottom:10px">
+        <div>
+          <span class="kicker">نقشهٔ حرکت صدساله · الگوی Gapminder / Rosling</span>
+          <h2 class="sec-h" style="margin-top:6px">مسیر ایران در فضای فاز (۱۳۰۴ تا ۱۴۰۵ و انشعاب به ۵ جاذب آینده)</h2>
+          <p class="sec-sub" style="margin-bottom:0">محور افقی: تمرکز قدرت وتو/شپلی هستهٔ حاکم (۰–۱۰۰٪) · محور عمودی: آگاهی مشترک و ظرفیت سازمان‌یافتگی مدنی (۰–۱۰۰٪) · اندازهٔ حباب متناسب با جمعیت ایران. روی هر حباب بزنید تا به میز همان دوره بروید.</p>
+        </div>
+      </div>
+      <div class="viz-box">
+        <svg id="phaseSpaceSvg" class="viz-svg" viewBox="0 0 1040 460" role="img" aria-label="نقشه فاز تحول صدساله میز مافیای ایران"></svg>
+      </div>
+      <div id="phaseNote" class="kv-box" style="margin-top:10px">
+        <strong>خوانش نقشهٔ فاز:</strong> طی یک قرن، ایران روی محور عمودی (شهرنشینی، سواد، دانشگاه و آگاهی مشترک) جهشی پیوسته داشته، اما هر بار پس از اوج‌های ۱۳۳۲ و ۱۳۵۷ تمرکز قدرت وتو در محور افقی دوباره به راست بازگشته است. تفاوت ۱۴۰۵ این است که جامعه در بالاترین نقطهٔ تاریخ خود قرار دارد در حالی که پنجرهٔ انشعاب به ۵ جاذب آینده هم‌زمان باز شده است.
+      </div>
+    </div>
+
     <div class="panel">
       <div class="row-bar" style="margin-bottom:12px">
         <div>
@@ -481,19 +756,27 @@ footer.site p{margin:0 0 8px}
     </div>
   </section>
 
-  <!-- ==================== TAB 3: DEMOGRAPHICS & HEADCOUNTS ==================== -->
-  <section id="panel-demographics" class="hidden">
+  <!-- ==================== TAB 5: POPULATION vs SHAPLEY POWER + COMPARE & CONDITIONS ==================== -->
+  <section id="panel-compare" class="hidden">
     <div class="panel">
       <div class="row-bar" style="margin-bottom:12px">
         <div>
-          <h2 class="sec-h">تعداد افراد هر نقش و شاخص‌های جمعیتی-اقتصادی در ۱۳ دوره</h2>
-          <p class="sec-sub" style="margin-bottom:0">روی هر ستونِ نمودار زیر بزنید یا دوره را انتخاب کنید تا مقیاس عددی هر نقش و شاخص‌های کلان همان مقطع را با منبع ببینید.</p>
+          <span class="kicker">جمعیت در برابر قدرت وتو (Shapley Power Index)</span>
+          <h2 class="sec-h" style="margin-top:6px">تعداد افراد هر نقش و شکاف «سهم جمعیتی» با «قدرت ائتلافی» در ۱۳ دوره</h2>
+          <p class="sec-sub" style="margin-bottom:0">بالا: رشد جمعیت و ترکیب بلوک‌ها (ستونی) در کنار منحنی قدرت وتو/شپلی هستهٔ سخت در برابر شهر (🔵 مدل). روی هر ستون بزنید تا جدول جزئیات همان دوره باز شود.</p>
         </div>
         <select id="demoEraSelect" class="sel-box" style="width:auto;min-width:250px"></select>
       </div>
 
-      <div style="overflow-x:auto;margin:10px 0 14px">
-        <svg id="popChartSvg" viewBox="0 0 980 280" style="width:100%;height:auto;min-width:680px;display:block" role="img" aria-label="نمودار رشد جمعیت ایران از ۱۳۰۴ تا ۱۴۰۵"></svg>
+      <div class="two-col" style="margin:10px 0 14px">
+        <div class="viz-box">
+          <strong style="font-size:.82rem;display:block;margin-bottom:4px">۱ · جمعیت و سهم عددی بلوک‌ها (۱۳۰۴–۱۴۰۵)</strong>
+          <svg id="popChartSvg" viewBox="0 0 680 265" style="width:100%;height:auto;min-width:420px;display:block" role="img" aria-label="نمودار رشد جمعیت ایران از ۱۳۰۴ تا ۱۴۰۵"></svg>
+        </div>
+        <div class="viz-box">
+          <strong style="font-size:.82rem;display:block;margin-bottom:4px">۲ · شاخص قدرت وتوی شپلی (Shapley — 🔵 مدل): حاکم در برابر شهر</strong>
+          <svg id="shapleyChartSvg" viewBox="0 0 680 265" style="width:100%;height:auto;min-width:420px;display:block" role="img" aria-label="نمودار تحول شاخص قدرت وتوی شپلی در صد سال"></svg>
+        </div>
       </div>
 
       <div id="demoEraMetrics" class="era-metrics" style="margin-top:0;margin-bottom:14px;border-top:none;padding-top:0"></div>
@@ -505,15 +788,12 @@ footer.site p{margin:0 0 8px}
 
       <div class="tbl-wrap"><table id="demoRoleTable"></table></div>
     </div>
-  </section>
 
-  <!-- ==================== TAB 4: COMPARE & FUTURE LAB ==================== -->
-  <section id="panel-compare" class="hidden">
     <div class="panel">
       <div class="row-bar" style="margin-bottom:10px">
         <div>
-          <h2 class="sec-h">مقایسهٔ مستقیم دو میز مافیا</h2>
-          <p class="sec-sub" style="margin-bottom:0">دو نقطهٔ عطف (یا میز امروز و یک میز آینده) را کنار هم بگذارید تا دقیقاً ببینید چه نقش‌هایی متولد، حذف یا جابه‌جا شده‌اند.</p>
+          <h2 class="sec-h">مقایسهٔ مستقیم دو میز مافیا (تغییر نقش‌ها + تغییر نوع بازی و شپلی)</h2>
+          <p class="sec-sub" style="margin-bottom:0">دو نقطهٔ عطف (یا میز امروز و یک میز آینده) را کنار هم بگذارید تا ببینید هم ترکیب نقش‌ها و هم ساختار نظریهٔ بازی چه تغییری کرده است.</p>
         </div>
         <div class="chips">
           <button type="button" class="chip preset-cmp" data-a="0" data-b="12">رضاشاه ← امروز</button>
@@ -533,11 +813,11 @@ footer.site p{margin:0 0 8px}
 
     <div class="panel">
       <div class="kicker-row" style="margin-bottom:6px">
-        <span class="kicker gold">آزمایشگاه شرایط آینده · مدل ساختاری (نه پیش‌بینی)</span>
+        <span class="kicker gold">آزمایشگاه شرط‌های کیفی آینده · مدل ساختاری + سیگنال‌های هشدار زودهنگام</span>
         <span class="muted" style="font-size:.78rem">تلفیق پَرِ سیمرغ (پس از ممیزی f-2) + تحلیل‌های چتم هاوس، گروه بحران، شورای آتلانتیک و کارنگی (۲۰۲۶)</span>
       </div>
       <h2 class="sec-h">تحت چه شرایطی به کدام‌یک از ۵ میز آینده می‌رسیم؟</h2>
-      <p class="sec-sub">شش متغیر ساختاری را تغییر دهید تا ببینید کدام میز احتمالی آینده با آن ترکیب هم‌راستا می‌شود، چه نقش‌هایی زاده یا حذف می‌شوند و نقد متقابل آن چیست.</p>
+      <p class="sec-sub">شش متغیر ساختاری را تغییر دهید تا ببینید کدام میز احتمالی آینده با آن ترکیب هم‌راستا می‌شود، سیگنال‌های هشدار زودهنگام آن چیست و نقد متقابلش کدام است.</p>
       <div id="condControls" class="cond-grid"></div>
       <div id="futureMatchOutput"></div>
     </div>
@@ -558,8 +838,9 @@ footer.site p{margin:0 0 8px}
     </p>
     <div class="kv-grid">
       <div class="kv-item"><strong>🟢 مستند / آماری:</strong> مرکز آمار ایران (سرشماری‌های ۱۳۳۵ تا ۱۳۹۵ و برآورد ۱۴۰۴–۰۵)، بانک جهانی، UN WPP / UN DESA، IISS Military Balance 2026، پیمایش ملی ارزش‌ها (۱۴۰۲)، گَمان، HRANA/عفو بین‌الملل و گزارش‌های خبری متعدد (رویترز، بی‌بی‌سی، ویکی‌پدیا).</div>
-      <div class="kv-item"><strong>🟡 برآورد تاریخی / پژوهشی:</strong> یرواند آبراهامیان، نیکی کدی، سعید امیرارجمند، شاهرخ اخوی، چارلز کرزمن، محمدعلی کدیور، گیرمو اودانل و فیلیپ اشمیتر، اریکا چنووث، تیمور کوران، و گزارش‌های ۲۰۲۶ چتم هاوس، گروه بین‌المللی بحران، شورای آتلانتیک و بنیاد کارنگی.</div>
-      <div class="kv-item"><strong>🔵 مدل بازی‌وار:</strong> جای‌گذاری نقش‌ها در ۷ ناحیه و ۵ میز احتمالی آینده یک <em>مدل برای اندیشیدن</em> است، نه پیش‌بینی قطعی. بدون اختصاص درصدِ احتمال ساختگی یا داوری حزبی، در کنار هر میز آینده نقدهای متقابل نیز آورده شده است.</div>
+      <div class="kv-item"><strong>🟡 برآورد تاریخی / پژوهشی:</strong> یرواند آبراهامیان، نیکی کدی، سعید امیرارجمند، شاهرخ اخوی، چارلز کرزمن، محمدعلی کدیور، گیرمو اودانل و فیلیپ اشمیتر، اریکا چنووث، تیمور کوران، میلان اسوولیک، و گزارش‌های ۲۰۲۶ چتم هاوس، گروه بین‌المللی بحران، شورای آتلانتیک و بنیاد کارنگی.</div>
+      <div class="kv-item"><strong>🔵 مدل نظریهٔ بازی، شپلی و ABM:</strong> ماتریس‌های بازدهٔ ۲×۲، شاخص قدرت وتوی شپلی (Shapley)، نمودار حلقه‌های علّی (CLD)، درخت استقرای معکوس، کارت امتیاز ۷محوره و آزمایشگاه ۲۰۰ عامل و مونت‌کارلو همگی <em>مدل‌های تحلیلی برای سنجش حساسیت و فهم سازوکارها</em> هستند — نه پیش‌بینی قطعی و نه اختصاص درصد احتمال واقعی به آیندهٔ سیاسی ایران.</div>
+      <div class="kv-item"><strong>چارچوب سه‌گانهٔ نسخهٔ ۲:</strong> (۱) <em>نظریهٔ بازی و سیستم‌های راهبردی</em> (دیکسیت، تادلیس، کمرر، شلینگ، کانمن، میدوز، مهندسی مکانیزم و ABM)، (۲) <em>فرماندهی راهبردی</em> (کانون روملت، BATNA فیشر/یوری، تلهٔ راهبرد بد، کالیبراسیون تاریخی)، و (۳) <em>بصری‌سازی داده‌محور</em> (مسیرهای روایی، نقشهٔ فاز Gapminder، و افشای تدریجی).</div>
     </div>
   </div>
 </div>
@@ -1735,6 +2016,471 @@ function getEraDramaticList(era) {
   return DRAMATIC_CHARS.filter(c => !c.nw);
 }
 
+/* ==================== FORMAL GAME THEORY, SHAPLEY, MDA & STRATEGIC KERNEL (ALL 18 ERAS) ==================== */
+const GAME_MODELS = {
+  e1: {
+    gameType: "بازی نامتقارن تثبیت دولت (انحصار زور در برابر ایلات و اصناف)",
+    shapley: { m: 78, c: 12, i: 10 }, coord: 14, asym: 84,
+    crux: "خلع سلاح کانون‌های قدرت محلی و ساخت ارتش و دیوان‌سالاری متمرکز در کشوری ۸۰٪ روستایی و کم‌سواد.",
+    badTrap: "تک‌مرکزی‌سازی شتاب‌زده بدون نهادهای میانجیِ نمایندگی — که در بحران شهریور ۱۳۲۰ کل نظام را شکننده کرد.",
+    mda: { m: "ارتش نوین، نظام وظیفه، دادگستری دولتی و حذف مصونیت مجلس", d: "تمرکز سریع اقتدار و ادغام بوروکراتیک نخبگان شهری", a: "نظم‌خواهی و نوسازی از بالا همراه با ترس از استبداد فردی" },
+    matrix: {
+      rowLabels: ["مقاومت محلی/صنفی", "تمکین و ادغام"],
+      colLabels: ["سرکوب متمرکز", "توزیع قدرت"],
+      cells: [
+        { pc: -6, pm: 2, desc: "سرکوب ایلات و بازداشت منتقدان" },
+        { pc: 4, pm: -4, desc: "تضعیف دولت مرکزی" },
+        { pc: 1, pm: 7, desc: "تثبیت دولت مدرنِ آمرانه", nash: true },
+        { pc: 5, pm: 1, desc: "مشروطیت نهادی (نامحقق)" }
+      ],
+      eqNote: "تعادل نش یگانه: (تمکین ← سرکوب/تثبیت)؛ پراکندگی روستایی و انحصار ارتش نوین هزینهٔ هماهنگی جامعه را بسیار بالا نگه داشت."
+    }
+  },
+  e2: {
+    gameType: "بازی ائتلافی چندقطبی + مداخلهٔ بازیگر خارجی (۳ نفرهٔ ناپایدار)",
+    shapley: { m: 36, c: 34, i: 30 }, coord: 46, asym: 48,
+    crux: "ائتلاف شکنندهٔ ملی‌گرایان، روحانیت، بازار و چپ در برابر دربار و تحریم نفتی بریتانیا — با شکنندگی درونی ائتلاف.",
+    badTrap: "اتکا به هیجان ملی‌گرایی بدون سازوکار پایدار مدیریت شکاف درون‌ائتلافی (مصدق / کاشانی / توده) و بی‌توجهی به اهرم ارتش و تحریم.",
+    mda: { m: "مجلس واقعی، مطبوعات آزاد، احزاب رقیب و اهرم نفت", d: "چانه‌زنی علنی، ریزش شرکای ائتلاف و قطبی‌شدن خیابان", a: "امید پرشور به حاکمیت ملی در کنار هراس از بحران اقتصادی و کودتا" },
+    matrix: {
+      rowLabels: ["حفظ ائتلاف مدنی", "انشعاب جناحی"],
+      colLabels: ["کودتا و مداخله", "تمکین به مجلس"],
+      cells: [
+        { pc: 3, pm: -3, desc: "ناکامی کودتا (۲۵ مرداد)" },
+        { pc: 7, pm: 2, desc: "تثبیت مشروطهٔ پارلمانی" },
+        { pc: -7, pm: 8, desc: "کودتای ۲۸ مرداد و حذف احزاب", nash: true },
+        { pc: 1, pm: 3, desc: "بن‌بست پارلمانی مزمن" }
+      ],
+      eqNote: "به محض شکاف در ائتلاف ملی (انشعاب جناحی)، استراتژی «کودتا + حمایت خارجی» برای دربار غالب شد و تعادل به اقتدارگرایی بازگشت."
+    }
+  },
+  e3: {
+    gameType: "بازی رانت نفتی و انحصار سیاسی (توسعهٔ اقتصادی بدون نمایندگی)",
+    shapley: { m: 82, c: 11, i: 7 }, coord: 32, asym: 86,
+    crux: "درآمد جهشی نفت دولت را از مالیات جامعه بی‌نیاز کرد، هم‌زمان طبقهٔ متوسط و دانشگاهی ساخت که هیچ صندلی در میز قدرت نداشتند.",
+    badTrap: "تک‌حزبی‌سازی اجباری (حزب رستاخیز) و تکیه بر ساواک به‌جای بازکردن سوپاپ نهادی — که اپوزیسیون سکولار را حذف و شبکه‌های مساجد را بی‌رقیب کرد.",
+    mda: { m: "رانت نفتی، ساواک، اصلاحات ارضی و حزب واحد رستاخیز", d: "رشد سریع شهری/آموزشی در کنار خفگی حزبی و انتقال مخالفت به شبکهٔ غیررسمی", a: "رفاه مادی و مدرن‌سازی در برابر بیگانگی سیاسی و خشم نهفته" },
+    matrix: {
+      rowLabels: ["اعتراض آشکار", "تمرکز بر معیشت/سکوت"],
+      colLabels: ["پلیس امنیتی + رانت", "گشایش سیاسی"],
+      cells: [
+        { pc: -7, pm: 1, desc: "برخورد امنیتی (۱۵ خرداد و چریک‌ها)" },
+        { pc: 6, pm: 2, desc: "اصلاح تدریجی از بالا" },
+        { pc: 2, pm: 8, desc: "قرارداد نانوشتهٔ رانت در برابر سکوت", nash: true },
+        { pc: 4, pm: 3, desc: "رقابت محدود حزبی" }
+      ],
+      eqNote: "تا پیش از شوک تورمی ۱۳۵۵–۵۶، رانت نفتی + نظارت ساواک تعادل (سکوت ← اقتدار امنیتی) را قفل نگه داشت."
+    }
+  },
+  e4: {
+    gameType: "آبشار اطلاعاتی (Informational Cascade) و بازی آستانهٔ گرانووتر/کوران",
+    shapley: { m: 18, c: 72, i: 10 }, coord: 88, asym: 22,
+    crux: "هم‌زمانی اعتصابِ گلوگاه نفت و بازار با چرخش/بی‌طرفی ارتش و وجود یک نقطهٔ کانونی فراگیر — بدون میثاق روشن برای «فردای پس از پیروزی».",
+    badTrap: "ائتلاف سلبیِ «فقط علیه شاه» بدون مکتوب‌کردن قواعد تأسیس و تقسیم قدرت؛ در خلأ فردا، سازمان‌یافته‌ترین جریان کل میز را برد.",
+    mda: { m: "شبکهٔ مساجد، اعتصاب نفت، تظاهرات میلیونی و نوار کاست", d: "فروپاشی ناگهانی پنهان‌سازی ترجیح و ریزش بی‌سابقهٔ بدنهٔ اداری و ارتش", a: "شور رهایی جمعی و همبستگی خیابانیِ لحظه‌ای" },
+    matrix: {
+      rowLabels: ["اعتصاب نفت + خیابان", "عقب‌نشینی"],
+      colLabels: ["کشتار گسترده", "بی‌طرفی/عقب‌نشینی"],
+      cells: [
+        { pc: -3, pm: -7, desc: "انشعاب ارتش و جنگ داخلی" },
+        { pc: 9, pm: -5, desc: "پیروزی انقلاب و بی‌طرفی ارتش (۲۲ بهمن)", nash: true },
+        { pc: -4, pm: 5, desc: "بازگشت حکومت نظامی" },
+        { pc: 2, pm: 3, desc: "دولت بختیار / سازش دیرهنگام" }
+      ],
+      eqNote: "پس از شکستن دیوار ترس و اعتصاب نفت، استراتژی «اعتصاب + خیابان» غالب شد و ارتش برای پرهیز از فروپاشی درونی به بی‌طرفی رفت."
+    }
+  },
+  e5: {
+    gameType: "بازی تسخیر خلأ پس از انقلاب (حذف مرحله‌ای شرکای ائتلاف)",
+    shapley: { m: 68, c: 24, i: 8 }, coord: 58, asym: 64,
+    crux: "رقابت شدید میان نهادهای موازی انقلابی (سپاه، کمیته، حزب جمهوری) و دولت موقت/بنی‌صدر بر سر نوشتن قانون اساسی و انحصار زور.",
+    badTrap: "تشتت نیروهای میانه‌رو و ورود بخشی از اپوزیسیون (مجاهدین) به فاز مسلحانه — که بهانهٔ حذف کامل پلورالیسم را به هستهٔ سخت داد.",
+    mda: { m: "نهادهای موازی مسلح، قانون اساسی ولایت فقیه، اشغال سفارت", d: "حذف پله‌به‌پلهٔ لیبرال‌ها، چپ و رئیس‌جمهور اول در دو سال", a: "التهاب انقلابی، قطبی‌سازی تند و هراس از تصفیه" },
+    matrix: {
+      rowLabels: ["تکثرگرایی / مقاومت مدنی یا مسلح", "انفعال / خروج"],
+      colLabels: ["حذف شرکا و تثبیت ولایت", "تقسیم قدرت ائتلافی"],
+      cells: [
+        { pc: -8, pm: 6, desc: "عزل بنی‌صدر و سرکوب خرداد ۶۰", nash: true },
+        { pc: 6, pm: -2, desc: "جمهوری متکثر (نامحقق)" },
+        { pc: -2, pm: 7, desc: "یکدست‌سازی آرام‌تر" },
+        { pc: 3, pm: 1, desc: "مشارکت مشروط" }
+      ],
+      eqNote: "سازمان‌یافتگی نهادهای موازی و فضای جنگ/بحران سفارت باعث شد استراتژی «یکدست‌سازی» برای هستهٔ حاکم غالب شود."
+    }
+  },
+  e6: {
+    gameType: "بازی بسیج جنگی و انجماد سیاسی (Rally-'Round-the-Flag)",
+    shapley: { m: 86, c: 9, i: 5 }, coord: 20, asym: 88,
+    crux: "جنگ خارجی هشت‌ساله امنیت ملی را با بقای حاکمیت گره زد، سپاه را به ارتش دوم بدل کرد و مخالفت داخلی را به حاشیه راند.",
+    badTrap: "تبدیل ساختار اضطراری جنگ (بنیادها، کوپن، انحصار رسانه) به شاکلهٔ دائمی اقتصاد و سیاست پس از جنگ.",
+    mda: { m: "بسیج جنگی، اقتصاد کوپنی، نظارت کامل و نهادهای انقلابی", d: "ادغام دفاع میهنی با تثبیت ایدئولوژیک و حذف مطلق رقیب", a: "ایثار جنگی و همبستگی در جبهه در برابر فضای بسته و امنیتی در شهر" },
+    matrix: {
+      rowLabels: ["اعتراض سیاسی", "تمرکز بر بقا/دفاع"],
+      colLabels: ["برخورد جنگی-امنیتی", "بازگشایی سیاسی"],
+      cells: [
+        { pc: -9, pm: 3, desc: "برخورد شدید امنیتی (دههٔ ۶۰)" },
+        { pc: 4, pm: -4, desc: "ریسک گشایش در زمان جنگ" },
+        { pc: 0, pm: 8, desc: "تثبیت مطلق تحت سایهٔ جنگ", nash: true },
+        { pc: 3, pm: 2, desc: "شراکت مدنی در ادارهٔ جنگ" }
+      ],
+      eqNote: "تهدید خارجی هزینهٔ هر کنش اعتراضی را به اوج رساند و تعادل (بقا/دفاع ← تثبیت مطلق) را هشت سال قفل کرد."
+    }
+  },
+  e7: {
+    gameType: "بازی دوگانهٔ بازسازی اقتصادی و انتقال رهبری (معاملهٔ نخبگان)",
+    shapley: { m: 80, c: 13, i: 7 }, coord: 30, asym: 78,
+    crux: "بازنگری قانون اساسی ۱۳۶۸ (تمرکز قدرت در رهبری) هم‌زمان با ورود سپاه و بنیادها به اقتصاد بازسازی و ظهور شکاف اجتماعی نخست (اسلامشهر/مشهد).",
+    badTrap: "فرض اینکه توسعهٔ اقتصادیِ از بالا بدون اصلاح ساختار رانت و پاسخگویی، ثبات پایدار می‌آورد — در حالی که شبکهٔ رانتی جدیدی ساخت.",
+    mda: { m: "رهبری متمرکز، تکنوکراسی سازندگی، ورود قرارگاه‌ها به پروژه", d: "رقابت پنهان میان تکنوکرات‌ها و هستهٔ امنیتی-نظامی", a: "بازگشت نسبی به زندگی عادی همراه با تورم ۴۹٪ و شکاف طبقاتی" },
+    matrix: {
+      rowLabels: ["شورش معیشتی پراکنده", "مشارکت اقتصادی/انتظار"],
+      colLabels: ["مهار + امتیاز اقتصادی", "اصلاح ساختاری قدرت"],
+      cells: [
+        { pc: -5, pm: 2, desc: "مهار سریع شورش‌های حاشیه‌ای" },
+        { pc: 5, pm: -2, desc: "گشایش سیاسی زودهنگام" },
+        { pc: 2, pm: 7, desc: "همزیستی توسعهٔ کنترل‌شده و اقتدار", nash: true },
+        { pc: 5, pm: 3, desc: "توسعهٔ هم‌زمان اقتصادی و سیاسی" }
+      ],
+      eqNote: "جامعهٔ خسته از جنگ، تعادلِ بازسازی را پذیرفت؛ اما رشد سریع دانشگاه و طبقهٔ متوسط بذر شکاف دورهٔ بعد را کاشت."
+    }
+  },
+  e8: {
+    gameType: "بازی تکراریِ کارگزار-کارفرما (Principal-Agent) میان دولت انتخابی و هستهٔ سخت",
+    shapley: { m: 70, c: 24, i: 6 }, coord: 55, asym: 56,
+    crux: "تلاش برای اصلاح درون‌سیستمی از طریق رأی و مطبوعات در حالی که نهادهای انتصابی (وتوهای ساختاری) کل اهرم‌های قضا، امنیت و نظارت استصوابی را در دست داشتند.",
+    badTrap: "«دریچهٔ انتخاباتی بدون اهرم اجرایی»: بالا بردن انتظار جامعه بدون تغییر واقعی قواعد بازی و قدرت وتو.",
+    mda: { m: "مطبوعات نیمه‌آزاد، شوراها، نظارت استصوابی و قوهٔ قضاییهٔ همسو با هسته", d: "چانه‌زنی تکراری: گام روبه‌جلو در جامعه ← وتو و توقیف فله‌ای ← عقب‌نشینی", a: "امید مدنی و تنفس فرهنگی در کنار فرسایش تدریجی باور به صندوق رأی" },
+    matrix: {
+      rowLabels: ["فشار مدنی/دانشجویی", "صندوق رأی و چانه‌زنی"],
+      colLabels: ["وتو، توقیف و مهار (۱۸ تیر)", "پذیرش اصلاح قانون"],
+      cells: [
+        { pc: -4, pm: 3, desc: "سرکوب ۱۸ تیر و عقب‌نشینی" },
+        { pc: 7, pm: -3, desc: "انتقال تدریجی قدرت به نهاد انتخابی" },
+        { pc: 2, pm: 6, desc: "همزیستیِ «مشارکت با سقفِ وتو»", nash: true },
+        { pc: 5, pm: 2, desc: "اصلاح پایدار درون‌نظامی" }
+      ],
+      eqNote: "قدرت وتوی هستهٔ سخت (۷۰٪ شپلی) باعث شد «اصلاح بدون تغییر قواعد» در تعادل (چانه‌زنی سقفی ← وتو) متوقف بماند."
+    }
+  },
+  e9: {
+    gameType: "بازی سیگنال‌دهی و شکست ائتلاف درون‌حاکمیتی (۸۸ — شوکِ اعتماد)",
+    shapley: { m: 76, c: 19, i: 5 }, coord: 64, asym: 62,
+    crux: "بزرگ‌ترین شکاف درون‌حاکمیتی پس از ۶۰ و بزرگ‌ترین بسیج مسالمت‌آمیز شهری (جنبش سبز)، اما محدود به طبقهٔ متوسط کلان‌شهرها و بدون پیوند با گلوگاه‌های اقتصادی و فرودستان.",
+    badTrap: "اتکای صرف به تظاهرات شهریِ فصلی و نبود سازمان‌دهی افقی یا اعتصاب اقتصادی؛ پس از حصر رهبران، حرکت فاقد ساختار جایگزین ماند.",
+    mda: { m: "درآمد بی‌سابقهٔ نفت، بسیج سازمان‌یافته، سانسور و شبکه‌های اجتماعی اولیه", d: "ورود مستقیم سپاه به قلب سیاست و ریزش تاریخی بخش بزرگی از لایهٔ میانی نظام", a: "امید «رأی من کو» که با سرکوب و حصر به شکاف عمیق مشروعیت بدل شد" },
+    matrix: {
+      rowLabels: ["راهپیمایی میلیونی بدون اعتصاب", "خروج از بازی انتخاباتی"],
+      colLabels: ["سرکوب کامل و حصر", "ابطال/مصالحه"],
+      cells: [
+        { pc: -6, pm: 5, desc: "سرکوب ۸۸ و حفظ هسته با هزینهٔ مشروعیت", nash: true },
+        { pc: 7, pm: -5, desc: "بازگشت رقابت واقعی جناحی" },
+        { pc: -2, pm: 6, desc: "قهر خاموش و انباشت نارضایتی" },
+        { pc: 3, pm: 2, desc: "آشتی ملی نخبگان" }
+      ],
+      eqNote: "انسجام هستهٔ امنیتی + درآمد بالای نفت هزینهٔ سرکوب را پایین نگه داشت و نبود اعتصاب گلوگاه‌ها اجازه نداد هزینهٔ حاکمیت به نقطهٔ چرخش برسد."
+    }
+  },
+  e10: {
+    gameType: "بازیِ چرخش طبقاتی (از طبقهٔ متوسط به خیزش فرودستان — ۹۶ و ۹۸)",
+    shapley: { m: 77, c: 17, i: 6 }, coord: 58, asym: 70,
+    crux: "عبور اعتراض از مطالبهٔ انتخاباتی به رد کلیت دو جناح (دی ۹۶) و سپس شوک بنزین آبان ۹۸ با اولین قطع سراسری اینترنت — اما هنوز گسسته میان طبقات.",
+    badTrap: "واکنش انفجاریِ بی‌سازمان در آبان ۹۸ بدون سپر حقوقی، پوشش رسانه‌ای مستمر و همراهی طبقهٔ متوسط و گلوگاه‌های رسمی.",
+    mda: { m: "برجام و خروج آمریکا، تحریم حداکثری، کلید قطع اینترنت", d: "سقوط طبقهٔ متوسط، تولد «کاسب تحریم» و جابه‌جایی کانون اعتراض به حاشیه و شهرهای کوچک", a: "شوک اقتصادی، احساس بن‌بست و خشم ناگهانی" },
+    matrix: {
+      rowLabels: ["اعتراض انفجاریِ معیشتی", "صبر و فرسایش"],
+      colLabels: ["قطع اینترنت + سرکوب سریع", "عقب‌نشینی اقتصادی"],
+      cells: [
+        { pc: -7, pm: 4, desc: "آبان ۹۸: سرکوب پرهزینه زیر تاریکی دیجیتال" },
+        { pc: 5, pm: -3, desc: "لغو سیاست و بازگشایی" },
+        { pc: -2, pm: 6, desc: "تداوم قفل و فرسایش معیشتی", nash: true },
+        { pc: 3, pm: 1, desc: "توافق جامع داخلی و خارجی" }
+      ],
+      eqNote: "قطع اینترنت نامتقارنی اطلاعاتی را ناگهان جهش داد و هزینهٔ هماهنگی میان شهرها را بالا برد."
+    }
+  },
+  e11: {
+    gameType: "بازیِ هنجار و سیگنال فرهنگی (زن، زندگی، آزادی — ۱۴۰۱)",
+    shapley: { m: 73, c: 22, i: 5 }, coord: 72, asym: 60,
+    crux: "هم‌گرایی بی‌سابقهٔ زنان، نسل زد، اقوام و دیاسپورا و شکستن هنجار حجاب اجباری در زندگی روزمره — اما نبودِ «فرایند تأسیسِ مشترک» و «اعتصاب پایدار گلوگاه‌های رسمی».",
+    badTrap: "تلهٔ «همهٔ تخم‌مرغ‌ها در سبد خیابان و منشور کوتاه‌عمر بدون نهاد» + منازعهٔ رسانه‌ای اپوزیسیون بر سر فرم حکومت به‌جای فرایند.",
+    mda: { m: "نافرمانی مدنی روزمره، شبکهٔ دیجیتال، سرکوب نقطه‌ای و جنگ روایت", d: "پیروزی فرهنگی-هنجاریِ برگشت‌ناپذیر در کنار بن‌بست نهادی و بازگشت به صبر", a: "همدلی کم‌نظیر، شجاعت فردی و سپس فرسودگی از نبود افق سازمانی" },
+    matrix: {
+      rowLabels: ["خیزش خیابانی بدون اعتصاب گلوگاه", "نافرمانی روزمره + انتظار"],
+      colLabels: ["سرکوب فرسایشی + صبر", "عقب‌نشینی حقوقی"],
+      cells: [
+        { pc: -5, pm: 3, desc: "بازداشت و فرسایش خیابانی" },
+        { pc: 8, pm: -4, desc: "عقب‌نشینی ساختاری" },
+        { pc: 1, pm: 5, desc: "تثبیت پیروزی سبک‌زندگی بدون تغییر ساختار", nash: true },
+        { pc: 5, pm: 2, desc: "گشایش قانونی تدریجی" }
+      ],
+      eqNote: "تعادل میانی: حاکمیت خیابان را مهار کرد اما نتوانست هنجار پیشین را برگرداند؛ جامعه به نافرمانی روزمره و انتظار برای هماهنگی بزرگ‌تر رفت."
+    }
+  },
+  e12: {
+    gameType: "بازیِ بحران ناترازی و دوگانهٔ بازدارندگی-معیشت (۱۴۰۳–بهمن ۱۴۰۴)",
+    shapley: { m: 74, c: 20, i: 6 }, coord: 70, asym: 64,
+    crux: "ناترازی برق/گاز و سقوط ارز همراه با «معمار ماندن» (نرمش فرهنگی تاکتیکی)، تا آنکه موج سراسری دی ۱۴۰۴ نشان داد شکاف دیگر فقط فرهنگی نیست بلکه معیشتی-وجودی است.",
+    badTrap: "امید به حل بحران‌های ساختاری از طریق تغییر لحنِ قوهٔ مجریه بدون اختیار بر سیاست خارجی، انرژی و نهادهای موازی.",
+    mda: { m: "دولت پزشکیان با اختیار محدود، بحران انرژی، نرمش تاکتیکی، خیزش دی ۰۴", d: "چندپارگی در مدیریت بحران و تشدید فشار هم‌زمان از پایین و بیرون", a: "فرسودگی مزمن، خشم معیشتی و نمایش کم‌خشونتی در «رقص بر مزار»" },
+    matrix: {
+      rowLabels: ["اعتراض سراسری دی ۰۴", "مدارا و بقا"],
+      colLabels: ["سرکوب سخت ۱۸–۱۹ دی", "اصلاحات بنیادی"],
+      cells: [
+        { pc: -7, pm: 2, desc: "برخورد خونین دی ۰۴ و شوک جهانی" },
+        { pc: 7, pm: -4, desc: "گشایش نهادی واقعی" },
+        { pc: -3, pm: 4, desc: "فرسایش پرشتاب تا شوک اسفند ۰۴", nash: true },
+        { pc: 3, pm: 1, desc: "توافق کاهش تنش" }
+      ],
+      eqNote: "بحران دی ۰۴ و ناترازی شدید عملاً نشان داد تعادل فرسایشی دیگر بدون شوک بیرونی یا داخلی دوام نمی‌آورد."
+    }
+  },
+  e13: {
+    gameType: "شکار گوزن بیزی (اطلاعات ناقص) + بازی جانشینی و جنگ (آذر ۱۴۰۵)",
+    shapley: { m: 72, c: 16, i: 12 }, coord: 66, asym: 74,
+    crux: "بزرگ‌ترین پارادوکس میز امروز: اکثریت ≈۷۳–۸۰٪ خواهان تغییر و جدایی دین از حکومت‌اند، رأس در جنگ اسفند ۰۴ دچار شوک و جانشینی (مجتبی خامنه‌ای) شده، اما به‌دلیل «نبود گزینه و فرایند مشترک (❌)»، «زیان‌گریزی λ≈۲٫۲۵» و «اتحاد امنیتی سپاه»، جامعه همچنان در خانهٔ (صبر ← قفل) گیر کرده است.",
+    badTrap: "فرضِ «رأس ضعیف شده پس خودبه‌خود می‌افتد» یا بسنده‌کردن به هیاهوی رسانه‌ای بدون ساختن ۱۰ نقشِ نساخته (داده، صندوق اعتصاب، میثاق و عدالت انتقالی).",
+    mda: { m: "ائتلاف رهبر جدید + سپاه، آتش‌بس شکنندهٔ هرمز، اینترنت محدود، خلأ تشکل", d: "قفلِ شکار گوزن: همه منتظر علامت بقیه‌اند؛ لولای MC مردد اما بی‌تضمین", a: "اضطراب جنگی، فرسودگی معیشتی، هوشیاری بالا و ترس از خلأ بی‌نقشه" },
+    matrix: {
+      rowLabels: ["کنش جمعی هماهنگ (شکار گوزن)", "صبر فردی و بقا (شکار خرگوش)"],
+      colLabels: ["اتحاد امنیتی و مهار", "عقب‌نشینی / مصالحه"],
+      cells: [
+        { pc: -7, pm: 3, desc: "اگر بدون صندوق/ریزش باشد: سرکوب سنگین" },
+        { pc: 9, pm: -5, desc: "با ریزش MC و ۱۰ نقش: گذار میثاقی (آیندهٔ ج)", nash: true },
+        { pc: -2, pm: 6, desc: "تعادلِ قفل فعلی: همه صبر می‌کنند چون بقیه صبر می‌کنند", nash: true },
+        { pc: 2, pm: 1, desc: "آتش‌بس و نرمش تاکتیکی محدود" }
+      ],
+      eqNote: "دو تعادل نش هم‌زمان (شکار گوزن): امروز جامعه در تعادلِ پایین (صبر ← مهار) گیر کرده است. بدون «مهندسی مکانیزم»، حرکت فردی به‌تنهایی زیان‌بار (۷−) است."
+    }
+  },
+  f1: {
+    gameType: "بازی پادگانیِ مجموع-منفی (حکمرانی مستقیم امنیتی-سپاهی)",
+    shapley: { m: 85, c: 8, i: 7 }, coord: 44, asym: 90,
+    crux: "جایگزینی کامل نمای انتخاباتی و مشروعیت دینی با ائتلاف امنیتی-سپاهی و اقتصاد سهمیه‌بندی زیر فشار محاصره.",
+    badTrap: "توهم ثبات پادگانی در جامعه‌ای ۸۸ میلیونی با ۷۷٪ شهرنشینی و ناترازی انرژی — که هزینهٔ حفظ آن به‌شکل تصاعدی بالا می‌رود.",
+    mda: { m: "شورای پادگانی، اینترنت طبقاتی، کوپن و سرکوب پیش‌دستانه", d: "خروج شتابان متخصصان، ریزش طبقهٔ متوسط و انحصار کاسبان تحریم", a: "انزوا، خشم فروخورده و مهاجرتِ هرکس که می‌تواند" },
+    matrix: {
+      rowLabels: ["اعتراض پراکنده", "انزوا / مهاجرت"],
+      colLabels: ["دولت پادگانی سخت", "بازگشت به مذاکره"],
+      cells: [
+        { pc: -8, pm: 2, desc: "سرکوب نظامی-اضطراری" },
+        { pc: 4, pm: -2, desc: "عقب‌نشینی به راه ب" },
+        { pc: -4, pm: 5, desc: "تثبیت پادگانی با فرسایش شدید اقتصادی", nash: true },
+        { pc: 1, pm: 2, desc: "آتش‌بس محدود" }
+      ],
+      eqNote: "تا زمانی که فرماندهی سپاه منسجم بماند و جنگ/محاصره توجیه امنیتی بدهد، تعادل پادگانی با هزینهٔ فرصت ۴۰۰–۶۰۰+ میلیارد دلاری برقرار می‌ماند."
+    },
+    signals: [
+      "انحلال یا تعلیق عملی دولت غیرنظامی و واگذاری مدیریت انرژی/بودجه به شورای اضطراری امنیتی",
+      "تثبیت اینترنت ملی/طبقاتی دائمی و حذف آخرین رسانه‌های میانه‌رو",
+      "سقوط شتابان نرخ ارز همراه با جیره‌بندی رسمی کالاهای اساسی و سوخت"
+    ]
+  },
+  f2: {
+    gameType: "بازی فرسایش بلند (War of Attrition — راه صفر پَرِ سیمرغ)",
+    shapley: { m: 70, c: 18, i: 12 }, coord: 60, asym: 72,
+    crux: "آتش‌بس شکننده با میانجی‌های منطقه‌ای فشار حاد را موقتاً می‌خواباند، اما هیچ‌یک از بحران‌های ساختاری (آب، برق، صندوق‌ها، مشروعیت) را حل نمی‌کند.",
+    badTrap: "رضایت به «نه جنگ، نه تغییر» در حالی که پنجرهٔ جمعیتی بسته می‌شود و سالانه ده‌ها میلیارد دلار سرمایهٔ انسانی و مالی از دست می‌رود.",
+    mda: { m: "میانجی آتش‌بس، نرمش تاکتیکی فرهنگی، نیمه‌تحریم مزمن", d: "موج‌های اعتراضی کوتاهِ تکراری، خستگی متقابل و سالمندی سریع", a: "بی‌افقی، فرسودگی آرام و انتظار بی‌پایان" },
+    matrix: {
+      rowLabels: ["تلاش مدنی پراکنده", "ادامهٔ صبر و تطبیق"],
+      colLabels: ["مهار هوشمند + نرمش", "مصالحهٔ ساختاری"],
+      cells: [
+        { pc: -4, pm: 3, desc: "مهار مقطعی بدون حل ریشه" },
+        { pc: 6, pm: -3, desc: "گشایش عمیق" },
+        { pc: -3, pm: 5, desc: "فرسایش ده‌ساله (۴۰۰–۶۰۰ میلیارد دلار هزینهٔ فرصت)", nash: true },
+        { pc: 2, pm: 2, desc: "توافق‌های کوچکِ بی‌دوام" }
+      ],
+      eqNote: "تعادل فرسایشیِ «هیچ‌کس نمی‌برد»: به‌ظاهر کم‌هزینه‌ترین گزینه در کوتاه‌مدت، اما پرهزینه‌ترین در افق ده‌ساله."
+    },
+    signals: [
+      "تثبیت آتش‌بس غیررسمی در هرمز با میانجی‌گری قطر/پاکستان بدون رفع کامل تحریم‌های بانکی",
+      "ادامهٔ همزیستی شکنندهٔ دولت اجرایی با بیت جدید و نرمش تاکتیکی در سبک زندگی",
+      "ادامهٔ نرخ مهاجرت بالا، افت باروری به زیر ۱٫۴ و اعتراضات صنفیِ پراکنده و غیرهم‌زمان"
+    ]
+  },
+  f3: {
+    gameType: "بازی هماهنگی بازطراحی‌شده با «مهندسی مکانیزم» (گذار میثاقی سیمرغ)",
+    shapley: { m: 8, c: 78, i: 14 }, coord: 92, asym: 20,
+    crux: "تغییر «قواعد بازی» پیش از لحظهٔ بحران: ساخت هم‌زمان نهاد داده (آینهٔ جمشید)، صندوق گلوگاه‌ها، میثاق ۶بندی و عدالت انتقالی معتبر (سیاوش) تا ریزش خاموش MC و اعتصاب کم‌خشونت به تعادل غالب بدل شود.",
+    badTrap: "تکرار خطای ۵۷ (سقوط بدون میثاق)، فردمحوری دوباره، یا انحلال یک‌بارهٔ بوروکراسی و ارتش به‌سبک عراق ۲۰۰۳.",
+    mda: { m: "۱۰ نقش نساخته، اعتصاب گلوگاه‌های رسمی، تضمین حقوقی مجریان، تاریخ قطعی همه‌پرسی", d: "شکست پنهان‌سازی ترجیح، چرخش لولای MC و توافق مذاکره‌شده با حداقل خشونت", a: "عاملیت جمعی، اعتماد نهادی، عدالت بدون انتقام و بازگشت امید" },
+    matrix: {
+      rowLabels: ["اعتصاب گلوگاه + میثاق ۶بندی", "پراکندگی"],
+      colLabels: ["تلاش برای سرکوب", "پیمان گذار و تحویل"],
+      cells: [
+        { pc: 2, pm: -7, desc: "ریزش خاموش MC سرکوب را ناکام می‌گذارد" },
+        { pc: 9, pm: 1, desc: "گذار میثاقی و عدالت بدون انتقام (بسته شدن حلقه)", nash: true },
+        { pc: -3, pm: 5, desc: "بازگشت به فرسایش" },
+        { pc: 4, pm: 2, desc: "اصلاح ناکامل" }
+      ],
+      eqNote: "با تغییر قواعد بازی (مهندسی مکانیزم)، سرکوب دیگر استراتژی غالب نیست؛ «پیمان گذار» (بر پایهٔ تعهد معتبر سیاوش) تعادل نش پایدار می‌شود."
+    },
+    signals: [
+      "شکل‌گیری نهاد مستقل راستی‌آزمایی و پیمایش منظم با اعتبار فراجناحی (آینهٔ جمشید)",
+      "امضای میثاق حداقلیِ فرایند (نه فرم حکومت) میان جریان‌های متعارض با تعهد متقابل عدم فردمحوری",
+      "ایجاد صندوق پشتیبانی صنفی گلوگاه‌های رسمی و بروز نشانه‌های ریزش خاموش در بدنهٔ اداری/انتظامی"
+    ]
+  },
+  f4: {
+    gameType: "بازیِ خلأ قدرت بی‌میثاق (گسست سریع — راه دوم پَرِ سیمرغ)",
+    shapley: { m: 14, c: 42, i: 44 }, coord: 68, asym: 42,
+    crux: "فروپاشی شتابان مرکز بر اثر شوک تجمعی انرژی/اقتصاد/ریزش، در حالی که هنوز نه میثاق مشترک نوشته شده و نه نهادهای گذار آماده‌اند.",
+    badTrap: "رقابتِ «برنده همه‌چیز را می‌برد» در روز اول پس از سقوط، که متحدان دیروز را به رقبای حاد فردا و سرمایه‌گذاران را به انقباض کامل می‌کشاند.",
+    mda: { m: "دولت موقت شتاب‌زده، تصرف تریبون‌ها، خلأ قانونی ۲ تا ۵ ساله", d: "مزیت نامتوازنِ سازمان‌یافته‌ترین جریان و ریسک بازتولید فردمحوری", a: "هیجان ناگهانی سقوط در کنار اضطراب شدید معیشتی و بی‌ثباتی" },
+    matrix: {
+      rowLabels: ["توافق شتاب‌زده بر مجلس مؤسسان", "رقابت حذفی جریان‌ها"],
+      colLabels: ["همکاری بوروکراسی/تکنوکرات", "انشعاب و کارشکنی"],
+      cells: [
+        { pc: 6, pm: 2, desc: "مهار تدریجی خلأ طی ۲–۳ سال" },
+        { pc: -2, pm: -3, desc: "بحران خدمات و انرژی" },
+        { pc: -4, pm: 1, desc: "منازعهٔ سیاسی شدید و ریسک بازتولید استبداد", nash: true },
+        { pc: -7, pm: -6, desc: "لغزش به سمت راه سوم (خشونت)" }
+      ],
+      eqNote: "در غیاب میثاق پیشینی، نبودِ تعهد معتبر جریان‌ها را به سمت رقابت حذفی (معضل زندانی میان اپوزیسیون) می‌کشاند."
+    },
+    signals: [
+      "هم‌زمانی خاموشی‌های گسترده، اعتصاب‌های خودجوش و ناتوانی محلی در کنترل شهرها پیش از هرگونه ائتلاف مکتوب",
+      "اعلام دولت‌های موقت رقیب یا کشمکش رسانه‌ای شدید بر سر مشروعیت نمایندگی",
+      "خروج ناگهانی سرمایه و انقباض ۲–۳ سالهٔ بازار در فضای ابهام حقوقی"
+    ]
+  },
+  f5: {
+    gameType: "معضل امنیتیِ هابزی (Security Dilemma — چرخهٔ خشونت و راه سوم)",
+    shapley: { m: 24, c: 16, i: 60 }, coord: 18, asym: 55,
+    crux: "جنگ تمام‌عیار خارجی همراه با مسلح‌شدن تقابل داخلی و انحلال بی‌برنامهٔ ساختار دولت (الگوی عراق ۲۰۰۳/لیبی) — که در آن هر طرف از ترس نابودی، اول شلیک می‌کند.",
+    badTrap: "تکرار خطای انحلال یک‌بارهٔ بوروکراسی و ارتش، و شکستن «قانون طلایی کم‌خشونتی» که لولای MC را ناچار به جنگ تا پای جان می‌کند.",
+    mda: { m: "سلاح، جنگ نیابتی، فروپاشی شبکهٔ برق/بانک و حذف حاکمیت مرکزی", d: "چندپارگی سرزمینی، حکمرانی کاسبان جنگ و آوارگی میلیون‌ها نفر", a: "وحشت بقا، ویرانی زیرساخت و ازدست‌رفتن یک نسل" },
+    matrix: {
+      rowLabels: ["تلاش برای آتش‌بس مدنی", "مسلح‌شدن تدافعی"],
+      colLabels: ["خویشتن‌داری", "حملهٔ پیش‌دستانه"],
+      cells: [
+        { pc: 5, pm: 4, desc: "بازگشت به میز مذاکره (نیازمند ضامن ثالث)" },
+        { pc: -9, pm: 5, desc: "نابودی طرفِ بی‌سلاح" },
+        { pc: 3, pm: -8, desc: "تصرف منطقه‌ای" },
+        { pc: -8, pm: -8, desc: "چرخهٔ خونین و فرسایش ۱۰–۲۰ ساله (تلهٔ معضل امنیتی)", nash: true }
+      ],
+      eqNote: "معضل امنیتی کلاسیک: در نبودِ ضامن معتبر و پس از آغاز خشونت، «مسلح‌شدن ← حملهٔ پیش‌دستانه» تعادل نش فاجعه‌بار (۸−، ۸−) می‌سازد."
+    },
+    signals: [
+      "ورود جنگ خارجی به فاز تخریب زیرساخت‌های غیرنظامی (برق، آب، پالایشگاه) و گسست فرماندهی مرکزی",
+      "شکل‌گیری یگان‌های مسلح محلی/قومی خارج از کنترل دولت مرکزی و آغاز انتقام‌جویی‌های خیابانی",
+      "موج مهاجرت اضطراری به مرزها و مداخلهٔ مستقیم نظامی همسایگان"
+    ]
+  }
+};
+
+/* ==================== ROLE-LEVEL GAME THEORY & NEGOTIATION PROFILES (BATNA + INTEREST + BIAS) ==================== */
+const ROLE_GT = {
+  "پدرخوانده": { interest: "حفظ انحصار تصمیم‌گیری نهایی و بقا بدون تسلیم در برابر رقیب بیرونی یا درونی", batna: "اتکا به ائتلاف امنیتی-سپاهی و سرکوب؛ در بدترین حالت، دولت پادگانی", bias: "تلهٔ اطلاعات فیلترشده (دیکتاتور اسوولیک) و هزینهٔ غرق‌شدهٔ ایدئولوژیک" },
+  "سپاه": { interest: "حفظ امنیت سازمانی، دارایی‌های اقتصادی، فرماندهی یکپارچه و مصونیت قضایی بدنه", batna: "قبضهٔ کامل قدرت (آیندهٔ الف) یا معاملهٔ سهم‌خواهی در خلأ؛ بدون تضمین، مقاومت تا آخر", bias: "همبستگی سازمانیِ ناشی از تهدید بیرونی (جنگ) و هراس از الگوی عراق ۲۰۰۳" },
+  "ضابط خُرد": { interest: "امنیت جانی و شغلی خانواده، رهایی از نفرت اجتماعی و اطمینان از عدم انتقام فردا", batna: "در نبود عدالت انتقالی شفاف: اطاعت اجباری از دستور؛ با تضمین معتبر (سیاوش): ریزش خاموش و بی‌عملی", bias: "ترس از مجازات جمعی و «اثر هم‌سن‌وسال در کوچه» (تعارض شناختی سهراب)" },
+  "کارمند ناگزیر": { interest: "تأمین معیشت ماهانه، امنیت بازنشستگی و پرهیز از هرج‌ومرج اداری", batna: "ماندن در صندلی و کم‌کاری پنهان (عدم همکاری اداری کم‌ریسک)", bias: "زیان‌گریزی شدید (λ≈۲٫۲۵): ترس از ازدست‌دادن حقوق ثابت حتی با ارزش کم" },
+  "تکنوکرات": { interest: "حفظ کارکرد شبکه‌های حیاتی (برق، آب، بانک، نفت) و اعتبار حرفه‌ای", batna: "ادامهٔ مدیریت بحرانِ روزمره تا زمانی که طرح گذار معتبر برای استمرار نهادی ببیند", bias: "احتیاط مهندسی در برابر شعارهای بی‌برنامه و ترس از فروپاشی زیرساخت" },
+  "اصلاح‌طلب": { interest: "کاهش خشونت، حفظ نقش میانجی سیاسی و پرهیز از حذف کامل در فردای گذار", batna: "کارکرد فنی/دیپلماتیک در آتش‌بس (آیندهٔ ب) یا پل مذاکره در آیندهٔ ج", bias: "سوگیریِ تداوم وضع موجود (Status-Quo Bias) و بی‌اعتمادی متقابل با خیابان" },
+  "کاسب تحریم": { interest: "تداوم تحریم، چندنرخی‌بودن ارز و انحصار شبکه‌های مالی دورزننده", batna: "بزرگ‌ترین ذی‌نفع آیندهٔ الف و ب؛ با رفع تحریم، مدل کسب‌وکارش نابود می‌شود", bias: "دامپینگ رانتی و لابی پنهان علیه هرگونه توافق شفاف" },
+  "رانت‌خوار": { interest: "حفظ و امن‌کردن سرمایه در هر نظام سیاسی (بی‌تفاوت به ایدئولوژی)", batna: "خروج سرمایه در بحران یا خریدن جایگاه در نظم تازه (معامله‌پذیرترین جزء MI)", bias: "افق زمانی کوتاه‌مدت و گریز از شفافیت" },
+  "طبقهٔ متوسط": { interest: "بازگشت ثبات اقتصادی، آزادی سبک زندگی، چشم‌انداز شغلی و امنیت بدون جنگ داخلی", batna: "مهاجرت، نافرمانی روزمره و انزوای تدریجی (تا زمانی که گزینهٔ کم‌خطرتر نبیند)", bias: "زیان‌گریزی کانمن-تورسکی و تلهٔ «صبر می‌کنم تا بقیه شروع کنند» (شکار گوزن)" },
+  "ناظر خاموش": { interest: "امنیت خانواده و بهبود معیشت با کمترین ریسک جانی", batna: "تماشاگری تا عبور مشارکت از آستانهٔ اطمینان (نقطهٔ عطف کوران)", bias: "پنهان‌سازی ترجیح و جهل جمعی (فکر می‌کند اکثریت ساکت همراه نیستند)" },
+  "معلم و پرستار": { interest: "شأن حرفه‌ای، معیشت شرافتمندانه و عدالت در آموزش و درمان", batna: "تداوم تشکل‌های صنفی موجود و مستندسازی حرفه‌ای؛ ستون کلیدی اعتصاب کم‌خشونت", bias: "فرسایش شغلی (Burnout) در برابر سرکوب پرونده‌ای" },
+  "اصناف": { interest: "ثبات بازار، پیش‌بینی‌پذیری نرخ ارز و مصونیت از اخاذی مالیاتی/رانتی", batna: "بستن هماهنگِ کم‌هزینه در لحظهٔ اطمینان (تجربهٔ مشروطه و ۵۷) یا تطبیق روزمره", bias: "مسئلهٔ سواری مجانی (اولسون): ترس از اینکه همسایه مغازه را باز نگه دارد" },
+  "زن تحصیل‌کرده": { interest: "برابری کامل حقوقی، آزادی پوشش و مشارکت در ساختار قدرت فردا", batna: "تثبیت نافرمانی مدنی روزمره که برگشت‌ناپذیر شده است", bias: "حساسیت بالا نسبت به مصادرهٔ حقوق زنان در فردای گذار (درس ۵۷)" },
+  "نسل زد": { interest: "زندگی عادی جهانی، آزادی دیجیتال، فرصت اقتصادی و سهم واقعی در تصمیم‌گیری", batna: "مهاجرت، زندگی موازی دیجیتال یا موج‌های پرانرژی خیابانی", bias: "بی‌حوصلگی در برابر افق‌های خیلی طولانی و بی‌اعتمادی به چهره‌های سنتی" },
+  "دیاسپورا": { interest: "پایان انزوای ایران، حفظ پیوند با داخل و مشارکت در بازسازی بدون جنگ", batna: "حمایت رسانه‌ای، مالی (صندوق‌ها) و زیرساخت فیلترشکن از بیرون", bias: "شکاف ادراکی با ریسک زیستهٔ داخل و گرایش به دوقطبی‌سازی آنلاین" },
+  "الیت بی‌اجماع": { interest: "تثبیت روایت و فرم حکومت مطلوب خود در نظم آینده", batna: "ادامهٔ رقابت رسانه‌ایِ پرمخاطب در غیاب هزینهٔ شکست ائتلاف", bias: "معضل زندانی میان رقبا: ترجیحِ «رهبریِ قطعهٔ کوچک» بر «شراکت در میز بزرگ»" },
+  "بازیگر خارجی": { interest: "منافع ژئوپلیتیک و امنیتی خود (نفت/هرمز، مهار هسته‌ای، ثبات منطقه‌ای) — نه لزوماً دموکراسی ایران", batna: "مهار از راه دور، آتش‌بس تاکتیکی یا فشار نظامی محدود", bias: "کوچک‌شمردن پیچیدگی اجتماعی داخل ایران و اولویت منافع کوتاه‌مدت خود" }
+};
+function getRoleGT(name, zone) {
+  if (ROLE_GT[name]) return ROLE_GT[name];
+  if (zone === "M") return { interest: "حفظ انسجام هستهٔ سخت، رانت و بقای نهادی", batna: "تکیه بر ساختار امنیتی و وفاداری سازمانی تا زمان عدم شکاف در رأس", bias: "هزینهٔ غرق‌شده و فیلترشدن اطلاعات واقعی جامعه" };
+  if (zone === "MC") return { interest: "تعادل میان حفظ معیشت/امنیت شخصی و پرهیز از هزینهٔ اخلاقی یا انتقام فردا", batna: "کم‌کاری پنهان و تبعیت ظاهری؛ آمادهٔ چرخش در صورت وجود تضمین معتبر", bias: "زیان‌گریزی دوگانه (ترس از تنبیه امروز و ترس از تصفیهٔ فردا)" };
+  if (zone === "MI") return { interest: "بیشینه‌سازی منفعت اقتصادی در شرایط رانت یا انحصار", batna: "سازگاری سریع با هر برندهٔ محتمل در میز قدرت", bias: "کوتاه‌نگری و ترجیح سود مطمئن امروز بر بازار رقابتی فردا" };
+  if (zone === "CI" || zone === "I") return { interest: "اثرگذاری بر قواعد بازی با کمترین هزینهٔ مستقیم", batna: "انتظار، خروج سرمایه یا چانه‌زنی رسانه‌ای/دیپلماتیک از حاشیه", bias: "دست‌کم‌گرفتن اصطکاک میدانی و واگرایی در غیاب میثاق" };
+  return { interest: "امنیت، معیشت پایدار، کرامت و افق قابل پیش‌بینی برای خانواده", batna: "بقا و مقاومت خاموش روزمره تا شکل‌گیری نقطهٔ کانونی کم‌هزینه", bias: "پنهان‌سازی ترجیح (کوران) و زیان‌گریزی در برابر آیندهٔ مبهم" };
+}
+
+/* ==================== TAB 2 DATA: CAUSAL LOOP DIAGRAM, MECHANISM DESIGN & STRATEGIC COMMAND ==================== */
+const CLD_NODES = [
+  { id:"fear", x:140, y:100, w:170, h:50, label:"ترس و هزینهٔ کنش", sub:"سرکوب + ریسک فردی", col:"var(--mafia)" },
+  { id:"silence", x:420, y:70, w:175, h:50, label:"سکوت و جهل جمعی", sub:"پنهان‌سازی ترجیح (کوران)", col:"var(--mafia)" },
+  { id:"power", x:710, y:100, w:175, h:50, label:"قدرت ادراکی حاکمیت", sub:"ظاهرِ یکپارچه و شکست‌ناپذیر", col:"var(--mafia)" },
+  { id:"sanctions", x:935, y:235, w:170, h:50, label:"تنش، جنگ و تحریم", sub:"محاصره + انزوا", col:"var(--indie)" },
+  { id:"rent", x:720, y:255, w:175, h:50, label:"رانت و اقتصاد پادگانی", sub:"کاسبان تحریم + بودجهٔ کنترل", col:"var(--indie)" },
+  { id:"erosion", x:455, y:235, w:180, h:50, label:"فرسایش معیشتی و انرژی", sub:"تورم + خستگی بدنهٔ MC", col:"var(--zar)" },
+  { id:"mech", x:155, y:375, w:205, h:54, label:"مهندسی مکانیزم (۱۰ نقش)", sub:"داده + صندوق + سیاوش + میثاق", col:"var(--city)" },
+  { id:"cascade", x:480, y:395, w:195, h:54, label:"آگاهی مشترک و اعتصاب", sub:"عبور از آستانهٔ شکار گوزن", col:"var(--city)" },
+  { id:"defection", x:810, y:395, w:195, h:54, label:"ریزش خاموش لولای MC", sub:"ضابط خُرد + کارمند + تکنوکرات", col:"var(--city)" }
+];
+const CLD_EDGES = [
+  { from:"fear", to:"silence", sign:"+", loops:["R1"], curve:-28 },
+  { from:"silence", to:"power", sign:"+", loops:["R1"], curve:-28 },
+  { from:"power", to:"fear", sign:"+", loops:["R1"], curve:-72 },
+  { from:"sanctions", to:"rent", sign:"+", loops:["R2"], curve:20 },
+  { from:"rent", to:"power", sign:"+", loops:["R2"], curve:-22 },
+  { from:"power", to:"sanctions", sign:"+", loops:["R2"], curve:26 },
+  { from:"rent", to:"erosion", sign:"+", loops:["B1"], curve:18 },
+  { from:"erosion", to:"defection", sign:"+", loops:["B1"], curve:24 },
+  { from:"defection", to:"power", sign:"−", loops:["B1","R3"], curve:36 },
+  { from:"mech", to:"fear", sign:"−", loops:["R3"], curve:-25 },
+  { from:"mech", to:"cascade", sign:"+", loops:["R3"], curve:22 },
+  { from:"cascade", to:"defection", sign:"+", loops:["R3"], curve:18 },
+  { from:"cascade", to:"silence", sign:"−", loops:["R3"], curve:-18 },
+  { from:"sanctions", to:"fear", sign:"+", loops:["B2"], curve:58 },
+  { from:"defection", to:"mech", sign:"+", loops:["B2"], curve:52, dashed:true, customSign:"تلهٔ خشونت −" }
+];
+const CLD_INFO = {
+  all: "<strong>نمای کل سیستم (۵ حلقه هم‌زمان):</strong> دو حلقهٔ تقویتی <b>R1</b> (تلهٔ سکوت کوران) و <b>R2</b> (رانت و تحریم) وضع موجود را قفل می‌کنند. حلقهٔ <b>B1</b> (فرسایش اقتصادی) به‌آرامی ظرفیت سرکوب را می‌خورد، اما تا زمانی که <b>R3</b> (مهندسی مکانیزم ۱۰ نقش نساخته) فعال نشود یا اگر خشونت حلقهٔ <b>B2</b> (زیان‌گریزی λ≈۲٫۲۵) را تحریک کند، سیستم دوباره به قفل بازمی‌گردد.",
+  R1: "<strong>حلقهٔ تقویتی R1 — تلهٔ سکوت و پنهان‌سازی ترجیح (تیمور کوران):</strong> ترس از هزینهٔ فردی باعث سکوت عمومی می‌شود ← هرکس سکوت دیگران را می‌بیند و گمان می‌کند در اقلیت است (جهل جمعی) ← حاکمیت بسیار قوی‌تر از واقعیت به چشم می‌آید ← ترس دوباره افزایش می‌یابد. پادزهر مستقیم: <b>آینهٔ جمشید (آمار مستقل)</b> و <b>زال/کاوه</b>.",
+  R2: "<strong>حلقهٔ تقویتی R2 — چرخهٔ تحریم، رانت و انزوا:</strong> تنش خارجی و تحریم ← شکل‌گیری انحصار و ثروتِ «کاسبان تحریم» ← تأمین مالی دستگاه کنترل و مقاومت در برابر توافق شفاف ← تداوم تنش و محاصره.",
+  B1: "<strong>حلقهٔ تعدیل‌کنندهٔ B1 — فرسایش اقتصادی و خستگی بدنهٔ میانی (MC):</strong> اقتصاد رانتی و ناترازی انرژی فشار سنگینی بر معیشت کارمندان و نیروهای رده‌پایین (ضابط خُرد) وارد می‌کند ← انگیزهٔ اجرای دستورات سخت کاهش می‌یابد ← قدرت واقعی هستهٔ سخت فرسوده می‌شود.",
+  R3: "<strong>حلقهٔ تقویتی R3 — آبشارِ مهندسی مکانیزمِ سیمرغ (نقطهٔ اهرمی):</strong> ساخت هم‌زمان ۱۰ نقش نساخته (دادهٔ معتبر + صندوق اعتصاب + تضمین عدالت انتقالی سیاوش) هم هزینه/ترس فردی را کم می‌کند و هم آگاهی مشترک را می‌شکند ← اعتصاب کم‌خشونت گلوگاه‌ها ← ریزش خاموش لولای MC ← افت شدید قدرت ادراکی هسته و بسته شدن حلقه.",
+  B2: "<strong>حلقهٔ تعدیل‌کنندهٔ B2 — ترمز خشونت و زیان‌گریزی (λ≈۲٫۲۵ · کانمن/چنووث):</strong> هرگونه تشدید جنگ خارجی یا خشونت مسلحانه و شعار انتقام، ترسِ اکثریتِ زیان‌گریز از تکرار عراق/لیبی را بالا می‌برد و بدنهٔ امنیتی MC را دوباره پشت هستهٔ سخت متحد می‌کند."
+};
+
+const MECHANISMS_10 = [
+  { role:"آینهٔ جمشید (نهاد شفافیت)", fail:"نامتقارنی اطلاعات و پنهان‌سازی ترجیح (Bayesian / Kuran)", bias:"جهل جمعی (Pluralistic Ignorance)", ic:"با پیمایش منظم و حسابرسی هر دو سو، «دانستنِ اینکه بقیه هم می‌دانند» (آگاهی مشترک) را می‌سازد." },
+  { role:"صندوق پشتیبانی اعتصاب", fail:"معضل سواری مجانی و هزینهٔ کنش جمعی (Olson)", bias:"زیان‌گریزی معیشتی (λ≈۲٫۲۵)", ic:"زیان مادی اعتصاب در گلوگاه‌های رسمی (نفت، حمل‌ونقل، آموزش، بازار) را پوشش می‌دهد تا همکاری فردی عقلایی شود." },
+  { role:"سیاوش (کمیتهٔ حقیقت و آشتی)", fail:"مسئلهٔ تعهد معتبر (Acemoglu-Robinson Credible Commitment)", bias:"ترس از انتقام و مجازات جمعی در بدنهٔ MC", ic:"با تفکیک مکتوب آمر از مجری، BATNA «ضابط خُرد» و «کارمند» را از «جنگ تا پای جان» به «ریزش خاموش» تغییر می‌دهد." },
+  { role:"کاوه (نمادساز)", fail:"فقدان نقطهٔ کانونی ساده (Schelling Focal Point)", bias:"پراکندگی توجه و نُوفهٔ رسانه‌ای", ic:"یک نشانهٔ کم‌هزینه و تکرارپذیر از زندگی روزمره می‌سازد که بدون فرماندهٔ مرکزی همه می‌شناسند." },
+  { role:"زال (فراخوان‌دهنده)", fail:"ناهماهنگی زمانی در شکار گوزن (Stag Hunt Timing)", bias:"تأخیر بی‌پایان («وقتی بقیه رفتند من هم می‌روم»)", ic:"تبدیل آرزوی کلی به تقویم عمل دقیق و قابل راستی‌آزمایی با تأیید چندمنبعی." },
+  { role:"آرش (امضاکنندهٔ خط قرمز)", fail:"جنگ فرسایشی میان نخبگان (War of Attrition)", bias:"معضل زندانی میان جریان‌های اپوزیسیون", ic:"خط قرمزهای مشترکِ غیرقابل‌عبور (تمامیت ارضی، کم‌خشونتی، همه‌پرسی آزاد) را پیش از قدرت قفل می‌کند." },
+  { role:"بزرگمهر (نویسندهٔ قانون)", fail:"تلهٔ خلأ بی‌میثاق (راه دوم / الگوی ۵۷)", bias:"ابهام‌گریزی (Ambiguity Aversion) در طبقهٔ متوسط", ic:"پیش‌نویس قواعد گذار و تاریخ قطعی مجلس مؤسسان را از پیش شفاف می‌کند تا ترس از «فردای مجهول» بریزد." },
+  { role:"گُردآفرید (سازمان‌دهندهٔ میدانی)", fail:"آسیب‌پذیری شبکهٔ متمرکز در برابر حذف گرهٔ مرکزی", bias:"وابستگی به قهرمان و فرسودگی شبکه‌های افقی ناپایدار", ic:"ساختار سلولیِ کوچک و مقاوم در برابر نفوذ (الگوی Team of Teams مک‌کریستال)." },
+  { role:"رستم (چهرهٔ بی‌ادعای قدرت)", fail:"مسئلهٔ کارگزار-کارفرما و مصادرهٔ گذار (Principal-Agent)", bias:"بی‌اعتمادی تاریخی به رهبرانِ همه‌چیزخواه", ic:"تعهد معتبر و قابل راستی‌آزمایی برای «عدم نامزدی در قدرت بعدی» — کاهش ریسک بازتولید پدرخوانده." },
+  { role:"هدهد (دبیرخانهٔ بی‌چهره)", fail:"هزینهٔ هماهنگی بین‌گروهی (Transaction Cost)", bias:"انزوای جزیره‌ای قشرها (دانشجو، کارگر، معلم، بازار)", ic:"وصل‌کردن افقی قشرهای گسسته با چهرهٔ نهادی به‌جای چهرهٔ فردی، تا با حذف یک فرد کار متوقف نشود." }
+];
+
+const STRATEGIC_AUDIT = {
+  badTraps: [
+    { t:"۱ · اشتباه‌گرفتن آرزو با راهبرد (Wish-List Trap)", bad:"فهرست‌کردن ۱۵ هدف زیبا (آزادی، رفاه، برابری، حذف رانت) بدون مشخص‌کردنِ یک «مکانیزم اجرایی» که تعادل امروز را بشکند.", fix:"کانون راهبردی (The Crux): تمرکز منابع محدود فقط بر ۳ گلوگاهِ شکنندهٔ قفل — (الف) آگاهی مشترک، (ب) صندوق اعتصاب گلوگاه‌ها، (ج) تضمین معتبر ریزش MC." },
+    { t:"۲ · غفلت از اصطکاک کلاوزویتسی و هزینهٔ انسانی", bad:"طراحی سناریو روی کاغذ بدون محاسبهٔ خستگی، قطع اینترنت، سانسور، ترس واقعی خانواده‌ها و ریسک جنگ.", fix:"طراحی اقدام‌های کم‌ریسک، پیوسته و مقاوم در برابر قطعی (کدیور: جنبش‌های سازمان‌یافته و پیوسته بادوام‌تر از موج‌های انفجاری‌اند)." },
+    { t:"۳ · تلهٔ «مرکزگرایی و حذف رقیب» (خطای ناپلئون و ۵۷)", bad:"تلاش هر جریان برای تصاحب انحصاری رهبری و حذف دیگران پیش از رسیدن به صندوق آزاد.", fix:"اصل «تیمِ تیم‌ها» (مک‌کریستال) و «تیم رقبا» (لینکلن): میثاق بر سرِ فرایند و قواعد داوری، نه تحمیل یک فرم یا چهرهٔ واحد." },
+    { t:"۴ · تلهٔ نتیجه‌گرایی و نبودِ معیار ابطال (Resulting)", bad:"ارزیابی تصمیم‌ها با شعار یا پیش‌بینی تاریخ قطعی سقوط، بدون تعریف سیگنالِ اصلاح خطا.", fix:"دفترچهٔ تصمیمِ تتلاک/دوک: پایش سیگنال‌های هشدار زودهنگام، تعیین شرط ابطال برای هر فرضیه و پرهیز از قمار روی خشونت." }
+  ],
+  batnaRows: [
+    { bloc:"هستهٔ سخت (M: بیت + فرماندهی ارشد سپاه)", power:"۷۲٪ شپلی (امروز)", pos:"«مقاومت و حفظ کامل ساختار»", interest:"بقای حاکمیت، امنیت شخصی و مصونیت از پیگرد", batna:"تشدید حالت پادگانی (آیندهٔ الف) یا آتش‌بس فرسایشی (ب)", lever:"شکاف در رأس + بالا رفتن هزینهٔ سرکوب هم‌زمان با کاهش ترس از حذف فیزیکی" },
+    { bloc:"لولای امنیتی-اداری (MC: ضابط خُرد، کارمند، تکنوکرات)", power:"کلیدِ چرخش تعادل (Veto Pivot)", pos:"«اجرای دستور و حفظ نظم»", interest:"نان خانواده، امنیت شغلی، پرهیز از خون‌ریزی و عدم انتقام فردا", batna:"امروز: اطاعت اجباری · با سیاوش: ریزش خاموش و حفظ استمرار اداری", lever:"تضمین حقوقی مکتوبِ تفکیک آمر از مجری + حفظ ساختار اداری (نه الگوی عراق ۲۰۰۳)" },
+    { bloc:"ذی‌نفعان رانت (MI: کاسب تحریم + رانت‌خوار)", power:"۱۲٪ شپلی مالی", pos:"«دفاع از اقتصاد مقاومتی»", interest:"حفاظت از ثروت و سودآوری", batna:"تداوم تحریم (کاسب تحریم) یا انتقال سرمایه و معامله (رانت‌خوار)", lever:"جداسازی بخش معامله‌گر از کاسبان تحریم از طریق قواعد شفاف مالکیت مشروع" },
+    { bloc:"گلوگاه‌های رسمی اقتصاد (C: انرژی، حمل‌ونقل، معلم، بازار)", power:"بالقوه ۵۵٪+ در صورت هماهنگی", pos:"«مطالبات صنفی و معیشتی»", interest:"معیشت باثبات، حق تشکل و امنیت جانی", batna:"اعتراض‌های صنفی پراکنده (قابل مهار)", lever:"صندوق پشتیبانی اعتصاب + اتصال افقی میان کارگاه، بازار، مدرسه و جاده" },
+    { bloc:"اکثریت خاموش و طبقهٔ متوسط (C)", power:"۷۵٪ جمعیت · ۱۶٪ شپلی امروز", pos:"«صبر و بقا»", interest:"آیندهٔ قابل پیش‌بینی، آزادی روزمره و پرهیز از ویرانی سوریه/لیبی", batna:"نافرمانی خاموش روزمره یا مهاجرت", lever:"آینهٔ جمشید (اثبات اکثریت) + پیش‌نویس روشن فردا (کاهش زیان‌گریزی λ)" },
+    { bloc:"نخبگان اپوزیسیون و دیاسپورا (CI)", power:"قدرت سیگنال‌دهی رسانه‌ای", pos:"«رقابت بر سر فرم حکومت (پادشاهی/جمهوری)»", interest:"نمایندگی، اعتبار تاریخی و امنیت کشور", batna:"تداوم جدال رسانه‌ای بی‌هزینه اما بی‌نتیجه", lever:"تعهد متقابل میثاق ۶بندی + واگذاری فرم حکومت به همه‌پرسی آزاد" }
+  ],
+  scorecard: [
+    { axis:"۱ · تشخیص کانون راهبردی (The Crux)", cur:3.6, req:4.2, note:"مسئلهٔ نبود گزینهٔ بعدی و قفل هماهنگی به‌خوبی تشخیص داده شده" },
+    { axis:"۲ · مهندسی مکانیزم و ۱۰ نقش نساخته", cur:1.4, req:4.2, note:"بزرگ‌ترین شکاف امروز: نهاد داده، صندوق گلوگاه و میثاق هنوز شکل نگرفته‌اند" },
+    { axis:"۳ · مذاکره، BATNA و جذب لولای MC", cur:1.6, req:4.0, note:"پیام روشن و معتبرِ «تفکیک آمر از مجری» برای بدنهٔ اداری-انتظامی هنوز نهادینه نیست" },
+    { axis:"۴ · رهبری غیرمتمرکز (تیمِ تیم‌ها)", cur:1.8, req:4.0, note:"شکاف میان جریان‌های سیاسی و غلبهٔ دوقطبی‌سازی رسانه‌ای بر دبیرخانهٔ بی‌چهره" },
+    { axis:"۵ · آگاهی مشترک و امنیت روانی نقد", cur:2.8, req:4.2, note:"آگاهی فرهنگی بالاست، اما فضای نقدِ سالم میان جریان‌های مختلف هنوز شکننده است" },
+    { axis:"۶ · انضباط کم‌خشونتی و مدیریت ریسک", cur:4.0, req:4.5, note:"نقطهٔ قوت برجستهٔ جامعهٔ ایران (الگوی ۱۴۰۱ و دی ۰۴)، حساس به شوک جنگ" },
+    { axis:"۷ · برنامهٔ بحران و «روز بعد» (استمرار دولت)", cur:1.5, req:4.2, note:"طرح فنیِ آماده برای برق، آب، بانک و امنیتِ ۴۸ ساعت اول هنوز تکمیل نشده" }
+  ],
+  histCases: [
+    { name:"آفریقای جنوبی (۱۹۹۰–۹۴ · ماندلا)", ok:"پیمان مذاکره‌شده + کمیسیون حقیقت و آشتی + تعهد معتبر برای اقلیت مسلح", cost:"≈۱۴٬۰۰۰ کشته در سال‌های گذار (بخشاً درگیری محلی)", fail:"تداوم نابرابری شدید اقتصادی پس از گذار — درس برای گنجاندن شاخص عدالت اجتماعی" },
+    { name:"لهستان (۱۹۸۹ · همبستگی)", ok:"۱۰ سال سازمان‌دهی صنفی (صندوق، شبکه، میز گرد) پیش از لحظهٔ چرخش", cost:"تلفات نزدیک به صفر در گذار ۸۹", fail:"نیازمند صبر نهادی بلندمدت و پنجرهٔ مساعد بیرونی (شوروی)" },
+    { name:"اسپانیا (۱۹۷۵–۷۸ · پیمان مونکلوا)", ok:"پیمان نخبگان بر سرِ قانون اساسی و همه‌پرسی + ادغام ارتش بدون انحلال", cost:"کمتر از ۵۰۰ کشته در کل دورهٔ گذار", fail:"تأخیر ده‌ساله در پروندهٔ عدالت تاریخی — نیازمند تعادل میان آشتی و حقیقت" },
+    { name:"عراق (۲۰۰۳) و لیبی (۲۰۱۱)", ok:"سقوط سریع رأس با مداخلهٔ نظامی خارجی", cost:"صدها هزار کشته، میلیون‌ها آواره و فروپاشی دولت", fail:"انحلال یک‌بارهٔ ارتش و بوروکراسی بدون جانشین نهادی — هشدار مستقیم راه سوم" }
+  ]
+};
+
 /* ==================== APP STATE ==================== */
 let currentEraIdx = 12; // Today (Azar 1405 — all 47 social + 27 dramatic)
 let activeEraFilter = "all";
@@ -1800,16 +2546,20 @@ function renderEraStrip() {
 
 function renderEraHeader() {
   const e = ERAS[currentEraIdx];
+  const gm = GAME_MODELS[e.id];
   const dList = getEraDramaticList(e);
   const mCount = e.roles.filter(r => r.f === "mafia").length;
   const cCount = e.roles.filter(r => r.f === "city").length;
   const iCount = e.roles.filter(r => r.f === "indie").length;
+  const mx = gm.matrix;
+  const fmtSigned = v => (v > 0 ? "+" : (v < 0 ? "−" : "")) + faN(Math.abs(v));
 
   document.getElementById("eraHeaderCard").innerHTML = `
     <div class="era-head-grid">
       <div>
         <div class="tag-list">
           <span class="etag ${e.isFuture ? "fut" : (e.isCurrent ? "hot" : "")}">${e.years}</span>
+          <span class="etag hot">${gm.gameType}</span>
           ${e.tags.map(t => `<span class="etag">${t}</span>`).join("")}
         </div>
         <h2 style="font-size:clamp(1.45rem,3vw,2.05rem)">${e.title}</h2>
@@ -1817,8 +2567,10 @@ function renderEraHeader() {
       </div>
       <div class="share-box">
         <div class="share-row"><span class="muted">جمعیت ایران:</span><strong class="num">${e.popLabel}</strong></div>
-        <div class="share-row"><span class="muted">لایهٔ اجتماعی / نمایشی:</span><strong class="num">${faN(e.roles.length)} + ${faN(dList.length)} نقش</strong></div>
-        <div class="share-row" style="margin-bottom:2px;font-size:.75rem">
+        <div class="share-row"><span class="muted">نقش‌های فعال (اجتماعی+نمایشی):</span><strong class="num">${faN(e.roles.length)} + ${faN(dList.length)}</strong></div>
+
+        <div class="share-row" style="margin:6px 0 2px;font-size:.73rem">
+          <strong>سهم جمعیتی:</strong>
           <span style="color:var(--mafia)">حاکم ${faN(e.shares.m)}٪ (${faN(mCount)})</span>
           <span style="color:var(--city)">شهر ${faN(e.shares.c)}٪ (${faN(cCount)})</span>
           <span style="color:var(--indie)">مستقل ${faN(e.shares.i)}٪ (${faN(iCount)})</span>
@@ -1828,11 +2580,65 @@ function renderEraHeader() {
           <div style="width:${e.shares.c}%;background:var(--city)"></div>
           <div style="width:${e.shares.i}%;background:var(--indie)"></div>
         </div>
+
+        <div class="share-row" style="margin:8px 0 2px;font-size:.73rem">
+          <strong>قدرت وتو (شپلی 🔵):</strong>
+          <span style="color:var(--mafia)">حاکم ${faN(gm.shapley.m)}٪</span>
+          <span style="color:var(--city)">شهر ${faN(gm.shapley.c)}٪</span>
+          <span style="color:var(--indie)">مستقل ${faN(gm.shapley.i)}٪</span>
+        </div>
+        <div class="share-bar">
+          <div style="width:${gm.shapley.m}%;background:var(--mafia)"></div>
+          <div style="width:${gm.shapley.c}%;background:var(--city)"></div>
+          <div style="width:${gm.shapley.i}%;background:var(--indie)"></div>
+        </div>
+
+        <div class="share-row" style="margin:8px 0 0;font-size:.73rem">
+          <span class="muted">نامتقارنی اطلاعاتی (شب/روز):</span>
+          <strong class="num">${faN(gm.asym)} / ۱۰۰</strong>
+        </div>
+        <div class="asym-meter"><div class="asym-fill" style="width:${gm.asym}%"></div></div>
       </div>
     </div>
 
     <div class="era-metrics">
       ${(e.metrics || []).map(m => `<div class="em-card"><div class="mk">${m.k}</div><div class="mv num">${m.v}</div></div>`).join("")}
+    </div>
+
+    <div class="gt-strip">
+      <div class="gt-card">
+        <h4><span>کانون راهبردی (The Crux) و معماری MDA</span><span class="badge b-p">Rumelt + MDA</span></h4>
+        <div style="margin-bottom:6px"><strong style="color:var(--city)">کانون اصلی (Crux):</strong> ${gm.crux}</div>
+        <div><strong style="color:var(--mafia)">تلهٔ «راهبرد بد» در این دوره:</strong> ${gm.badTrap}</div>
+        <div class="mda-grid">
+          <div class="mda-cell"><b>مکانیک (قواعد بازی)</b>${gm.mda.m}</div>
+          <div class="mda-cell"><b>پویایی (رفتار پدیدار)</b>${gm.mda.d}</div>
+          <div class="mda-cell"><b>زیبایی‌شناسی (تجربهٔ زیسته)</b>${gm.mda.a}</div>
+        </div>
+      </div>
+      <div class="gt-card">
+        <h4><span>ماتریس بازدهٔ ۲×۲ و تعادل نش (🔵 مدل)</span><span class="badge b-i">شهر ، حاکم</span></h4>
+        <table class="payoff-tbl">
+          <thead>
+            <tr>
+              <th></th>
+              <th>حاکم: ${mx.colLabels[0]}</th>
+              <th>حاکم: ${mx.colLabels[1]}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="row-h">شهر: ${mx.rowLabels[0]}</th>
+              ${[mx.cells[0], mx.cells[1]].map(c => `<td class="payoff-cell ${c.nash ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${c.nash ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`).join("")}
+            </tr>
+            <tr>
+              <th class="row-h">شهر: ${mx.rowLabels[1]}</th>
+              ${[mx.cells[2], mx.cells[3]].map(c => `<td class="payoff-cell ${c.nash ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${c.nash ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`).join("")}
+            </tr>
+          </tbody>
+        </table>
+        <div class="muted" style="font-size:.75rem;margin-top:6px;line-height:1.65"><strong>تحلیل تعادل:</strong> ${mx.eqNote}</div>
+      </div>
     </div>
 
     <div class="era-foot">
@@ -1997,13 +2803,14 @@ function renderDossierHtml() {
   const name = selectedKey.name;
   const r = era.roles.find(x => x.n === name);
   const meta = ROLE_META[name] || { desc:"نقش اجتماعی-تاریخی روی میز.", power:"—", weak:"—", src: era.sources };
+  const gt = getRoleGT(name, r ? r.z : "C");
   const activeDramatic = getEraDramaticList(era).filter(c => (c.links || []).includes(name));
   const life = ERAS.map(e => ({ era: e, found: e.roles.find(x => x.n === name), ext: (e.extinct||[]).find(x => x.n.includes(name)) }));
 
   return `
     <div class="dossier">
       <div class="dossier-head">
-        <span class="muted" style="font-size:.76rem;font-weight:700">لایهٔ اجتماعی · پروندهٔ نقش</span>
+        <span class="muted" style="font-size:.76rem;font-weight:700">لایهٔ اجتماعی · پروندهٔ نقش و نظریهٔ بازی</span>
         <div class="chips">${r ? `<span class="badge ${fBadgeClass(r.f)}">${fLabel(r.f)} · ${ZONES[r.z].short}</span>` : `<span class="badge b-p">غایب/حذف در این دوره</span>`}<button type="button" class="chip" data-clear-sel="1">نمایش همه ✕</button></div>
       </div>
       <h3>${name}</h3>
@@ -2018,8 +2825,14 @@ function renderDossierHtml() {
       <div class="kv-grid">
         <div class="kv-item"><strong style="color:var(--city)">توان و اهرم:</strong> ${meta.power}</div>
         <div class="kv-item"><strong style="color:var(--mafia)">آسیب‌پذیری:</strong> ${meta.weak}</div>
-        <div class="muted" style="font-size:.76rem"><strong>منبع:</strong> ${meta.src}</div>
       </div>
+      <div class="kv-box myth" style="margin-top:10px">
+        <div style="font-weight:700;margin-bottom:4px;color:var(--zar)">پروفایل نظریهٔ بازی و مذاکره (Fisher/Ury + Camerer)</div>
+        <div><strong>منفعت واقعی:</strong> ${gt.interest}</div>
+        <div style="margin-top:3px"><strong>BATNA (بهترین جایگزین بدون توافق):</strong> ${gt.batna}</div>
+        <div style="margin-top:3px"><strong>سوگیری رفتاری / اصطکاک:</strong> ${gt.bias}</div>
+      </div>
+      <div class="muted" style="font-size:.76rem"><strong>منبع:</strong> ${meta.src}</div>
       ${activeDramatic.length ? `
         <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">
           <div class="muted" style="font-size:.75rem;font-weight:700">شخصیت‌های نمایشیِ متناظر در این دوره:</div>
@@ -2113,6 +2926,7 @@ function renderDeltasAndFuture() {
   const e = ERAS[currentEraIdx];
   const fbox = document.getElementById("futureDetailBox");
   if (e.isFuture) {
+    const gm = GAME_MODELS[e.id];
     fbox.classList.remove("hidden");
     fbox.innerHTML = `
       <div class="row-bar">
@@ -2121,8 +2935,9 @@ function renderDeltasAndFuture() {
       </div>
       <div class="two-col">
         <div class="sub-card"><strong>شرایط و محرک‌های کلیدی:</strong><ul>${(e.conditions||[]).map(c=>`<li>${c}</li>`).join("")}</ul></div>
-        <div class="sub-card"><strong>نقدهای متقابل و عدم‌قطعیت‌ها (آزمون جانشینی):</strong><p class="muted" style="margin:6px 0 0">${e.counterArgs||""}</p></div>
+        <div class="sub-card"><strong>سیگنال‌های هشدار زودهنگام (Tetlock / Pre-Mortem):</strong><ul>${(gm.signals||[]).map(s=>`<li>${s}</li>`).join("")}</ul></div>
       </div>
+      <div class="sub-card" style="margin-top:10px"><strong>نقدهای متقابل و عدم‌قطعیت‌ها (آزمون جانشینی):</strong><p class="muted" style="margin:4px 0 0">${e.counterArgs||""}</p></div>
     `;
   } else {
     fbox.classList.add("hidden");
@@ -2251,19 +3066,622 @@ function renderLifecycleMatrix() {
   }));
 }
 
-/* ==================== TAB 3: DEMOGRAPHICS & HEADCOUNTS ==================== */
+/* ==================== TAB 2: CLD, SEQUENTIAL GAME TREE, MECHANISM DESIGN & STRATEGIC COMMAND ==================== */
+let activeCldLoop = "all";
+function renderCLD() {
+  const svg = document.getElementById("cldSvg");
+  if (!svg) return;
+  svg.innerHTML = "";
+  const defs = mk("defs");
+  [["arrC","var(--city)"],["arrM","var(--mafia)"],["arrI","var(--indie)"],["arrZ","var(--zar)"]].forEach(([id,col]) => {
+    const m = mk("marker", { id, viewBox:"0 0 10 10", refX:"8", refY:"5", markerWidth:"6", markerHeight:"6", orient:"auto-start-reverse" });
+    m.appendChild(mk("path", { d:"M 0 1 L 10 5 L 0 9 z", fill:col }));
+    defs.appendChild(m);
+  });
+  svg.appendChild(defs);
+
+  const byId = Object.fromEntries(CLD_NODES.map(n => [n.id, n]));
+  const loopCol = l => l==="R1" ? "var(--mafia)" : (l==="R2" ? "var(--indie)" : (l==="B1" ? "var(--zar)" : (l==="R3" ? "var(--city)" : "var(--mafia)")));
+  const loopArr = l => l==="R1" ? "url(#arrM)" : (l==="R2" ? "url(#arrI)" : (l==="B1" ? "url(#arrZ)" : (l==="R3" ? "url(#arrC)" : "url(#arrM)")));
+
+  const activeNodeIds = new Set();
+  if (activeCldLoop === "all") CLD_NODES.forEach(n => activeNodeIds.add(n.id));
+  else CLD_EDGES.forEach(ed => { if (ed.loops.includes(activeCldLoop)) { activeNodeIds.add(ed.from); activeNodeIds.add(ed.to); } });
+
+  // Draw edges
+  CLD_EDGES.forEach(ed => {
+    const a = byId[ed.from], b = byId[ed.to];
+    const lit = activeCldLoop === "all" || ed.loops.includes(activeCldLoop);
+    const primLoop = activeCldLoop === "all" ? ed.loops[0] : activeCldLoop;
+    const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 1;
+    const sx = a.x + (dx/dist)*(a.w*0.44), sy = a.y + (dy/dist)*(a.h*0.52);
+    const ex = b.x - (dx/dist)*(b.w*0.46), ey = b.y - (dy/dist)*(b.h*0.54);
+    const mx = (sx+ex)/2 - (dy/dist)*ed.curve, my = (sy+ey)/2 + (dx/dist)*ed.curve;
+    const g = mk("g", { class: `cld-edge ${lit ? "" : "cld-dim"}` });
+    g.appendChild(mk("path", {
+      d: `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
+      fill:"none", stroke: loopCol(primLoop), "stroke-width": lit ? "2.6" : "1.8",
+      "stroke-dasharray": ed.dashed ? "6 4" : "none",
+      "marker-end": loopArr(primLoop)
+    }));
+    const lx = 0.25*sx + 0.5*mx + 0.25*ex, ly = 0.25*sy + 0.5*my + 0.25*ey;
+    const txt = ed.customSign || ed.sign;
+    const pw = txt.length > 2 ? 96 : 24;
+    g.appendChild(mk("rect", { x: lx - pw/2, y: ly - 11, width: pw, height: 22, rx: 11, fill:"var(--surface)", stroke: loopCol(primLoop), "stroke-width":"1.4" }));
+    const t = mk("text", { x: lx, y: ly + 1, fill: loopCol(primLoop), "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12", "font-weight":"800" });
+    t.textContent = txt;
+    g.appendChild(t);
+    svg.appendChild(g);
+  });
+
+  // Loop center badges
+  [
+    { id:"R1", x:420, y:146, t:"R1 · قفل سکوت", c:"var(--mafia)" },
+    { id:"R2", x:840, y:175, t:"R2 · رانت", c:"var(--indie)" },
+    { id:"B1", x:635, y:322, t:"B1 · فرسایش", c:"var(--zar)" },
+    { id:"R3", x:318, y:320, t:"R3 · آبشار سیمرغ", c:"var(--city)" }
+  ].forEach(lb => {
+    const lit = activeCldLoop === "all" || activeCldLoop === lb.id;
+    const g = mk("g", { style:"cursor:pointer", class: lit ? "" : "cld-dim" });
+    g.appendChild(mk("rect", { x:lb.x-58, y:lb.y-13, width:116, height:26, rx:13, fill:"var(--surface)", stroke:lb.c, "stroke-width":"1.6", "stroke-dasharray":"4 3" }));
+    const t = mk("text", { x:lb.x, y:lb.y+1, fill:lb.c, "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12", "font-weight":"700" });
+    t.textContent = lb.t; g.appendChild(t);
+    g.addEventListener("click", () => {
+      activeCldLoop = (activeCldLoop === lb.id) ? "all" : lb.id;
+      document.querySelectorAll("#cldFilters .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.loop===activeCldLoop ? "true" : "false"));
+      renderCLD();
+    });
+    svg.appendChild(g);
+  });
+
+  // Draw nodes
+  CLD_NODES.forEach(n => {
+    const lit = activeNodeIds.has(n.id);
+    const g = mk("g", { class: `cld-node ${lit ? "" : "cld-dim"}` });
+    g.appendChild(mk("rect", { x:n.x-n.w/2, y:n.y-n.h/2, width:n.w, height:n.h, rx:12, fill:"var(--surface)", stroke:n.col, "stroke-width": lit ? "2.4" : "1.4" }));
+    const t1 = mk("text", { x:n.x, y:n.y-7, fill:"var(--text)", "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"13", "font-weight":"700" });
+    t1.textContent = n.label; g.appendChild(t1);
+    const t2 = mk("text", { x:n.x, y:n.y+12, fill:"var(--muted)", "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12" });
+    t2.textContent = n.sub; g.appendChild(t2);
+    svg.appendChild(g);
+  });
+
+  document.getElementById("cldExplain").innerHTML = CLD_INFO[activeCldLoop] || CLD_INFO.all;
+}
+
+let treeMode = "today";
+function renderGameTree() {
+  const svg = document.getElementById("gameTreeSvg");
+  if (!svg) return;
+  svg.innerHTML = "";
+  const isDes = treeMode === "designed";
+
+  const nodes = [
+    { id:"n0", x:125, y:210, who:"۱. شهر / جامعه", col:"var(--city)" },
+    { id:"n1", x:420, y:115, who:"۲. هستهٔ سخت (M)", col:"var(--mafia)" },
+    { id:"tWait", x:455, y:325, leaf:true, title:"وضعیت قفل و فرسایش (ب)", pay: isDes ? "(−۳ ، +۳ ، −۲)" : "(−۲ ، +۶ ، +۱)", spe: !isDes },
+    { id:"n2", x:705, y:75, who:"۳. لولای میانی (MC)", col:"var(--zar)" },
+    { id:"tDeal", x:735, y:205, leaf:true, title:"پیمان گذار میثاقی (آیندهٔ ج)", pay: isDes ? "(+۹ ، +۲ ، +۶)" : "(+۷ ، −۴ ، +۳)", spe: isDes },
+    { id:"tCrush", x:955, y:45, leaf:true, title:"سرکوب و تداوم قفل (الف)", pay: isDes ? "(−۲ ، −۳ ، −۴)" : "(−۷ ، +۴ ، +۲)", spe: false },
+    { id:"tDefect", x:955, y:135, leaf:true, title:"ریزش خاموش MC ← شکست سرکوب", pay: isDes ? "(+۸ ، −۷ ، +۵)" : "(+۵ ، −۸ ، −۵)", spe: false }
+  ];
+  const edges = [
+    { a:"n0", b:"n1", lbl:"هماهنگی و اعتصاب گلوگاه", spe: isDes },
+    { a:"n0", b:"tWait", lbl:"صبر و سکوت فردی", spe: !isDes },
+    { a:"n1", b:"n2", lbl:"دستور سرکوب سخت", spe: false },
+    { a:"n1", b:"tDeal", lbl:"پذیرش پیمان و مذاکره", spe: isDes },
+    { a:"n2", b:"tCrush", lbl:"اطاعت و اجرای سرکوب", spe: false, subOptimal: isDes, mcBest: !isDes },
+    { a:"n2", b:"tDefect", lbl:"ریزش خاموش / عدم اجرا", spe: false, mcBest: isDes }
+  ];
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+
+  // Stage headers
+  [[125,"گام اول: انتخاب جامعه"],[420,"گام دوم: واکنش هستهٔ سخت"],[705,"گام سوم: تصمیم لولای MC"],[945,"پیامد (شهر، حاکم، MC)"]].forEach(([x,t]) => {
+    const tx = mk("text", { x, y:20, fill:"var(--muted)", "text-anchor":"middle", "font-size":"12", "font-weight":"700" });
+    tx.textContent = t; svg.appendChild(tx);
+  });
+
+  edges.forEach(e => {
+    const a = byId[e.a], b = byId[e.b];
+    const col = e.spe ? "var(--city)" : (e.mcBest ? "var(--zar)" : "var(--line)");
+    const sw = e.spe ? "4" : (e.mcBest ? "3" : "2");
+    svg.appendChild(mk("line", { x1:a.x, y1:a.y, x2:b.x, y2:b.y, stroke:col, "stroke-width":sw, "stroke-dasharray": e.mcBest && !e.spe ? "6 4" : "none" }));
+    const mx = (a.x+b.x)/2, my = (a.y+b.y)/2 - 12;
+    const tw = Math.max(120, e.lbl.length * 6.5);
+    svg.appendChild(mk("rect", { x:mx-tw/2, y:my-11, width:tw, height:22, rx:7, fill:"var(--surface)", stroke:col, "stroke-width":"1.2" }));
+    const tl = mk("text", { x:mx, y:my+1, fill: e.spe ? "var(--city)" : "var(--text)", "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12", "font-weight": e.spe ? "800" : "600" });
+    tl.textContent = e.lbl; svg.appendChild(tl);
+  });
+
+  nodes.forEach(n => {
+    if (n.leaf) {
+      const w = 215, h = 58, x = Math.min(n.x - w/2, 1030 - w);
+      svg.appendChild(mk("rect", {
+        x, y:n.y-h/2, width:w, height:h, rx:12,
+        fill: n.spe ? "color-mix(in srgb,var(--city) 14%,var(--surface))" : "var(--surface)",
+        stroke: n.spe ? "var(--city)" : "var(--line)", "stroke-width": n.spe ? "2.8" : "1.4"
+      }));
+      const t1 = mk("text", { x:x+w/2, y:n.y-10, fill:"var(--text)", "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12.5", "font-weight":"700" });
+      t1.textContent = (n.spe ? "★ SPE: " : "") + n.title; svg.appendChild(t1);
+      const t2 = mk("text", { x:x+w/2, y:n.y+12, fill: n.spe ? "var(--city)" : "var(--muted)", "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12.5", "font-weight":"800" });
+      t2.textContent = n.pay; svg.appendChild(t2);
+    } else {
+      const w = 156, h = 44;
+      svg.appendChild(mk("rect", { x:n.x-w/2, y:n.y-h/2, width:w, height:h, rx:22, fill:n.col, "fill-opacity":".92" }));
+      const t = mk("text", { x:n.x, y:n.y+1, fill:"#ffffff", "text-anchor":"middle", "dominant-baseline":"middle", "font-size":"12.5", "font-weight":"700" });
+      t.textContent = n.who; svg.appendChild(t);
+    }
+  });
+
+  document.getElementById("treeExplain").innerHTML = isDes
+    ? `<strong>استقرای معکوس (Backward Induction) در قواعد بازطراحی‌شده:</strong> (گام ۳) چون <b>سیاوش</b> تضمین معتبر داده و کنش کم‌خشونت است، لولای MC بین اطاعت (۴−) و ریزش خاموش (۵+)، <b>ریزش خاموش</b> را انتخاب می‌کند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با دانستن اینکه سرکوب شکست می‌خورد (۷−)، <b>پیمان گذار (+۲)</b> را بر سرکوب ترجیح می‌دهد. ← (گام ۱) جامعه با پشتوانهٔ <b>صندوق اعتصاب و آینهٔ جمشید</b> می‌داند هماهنگی به پیمان می‌رسد (+۹ در برابر ۳−)؛ پس <b>تعادل کامل زیربازی (SPE) از قفل به «گذار میثاقی» جابه‌جا می‌شود.</b>`
+    : `<strong>استقرای معکوس (Backward Induction) در قواعد امروز (آذر ۱۴۰۵):</strong> (گام ۳) در نبود عدالت انتقالی معتبر و به‌دلیل ترس از انتقام، لولای MC بین اطاعت (+۲) و ریزش (۵−)، <b>اطاعت</b> را برمی‌گزیند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با اتکا به اطاعت MC، <b>سرکوب (+۴)</b> را بر مصالحه (۴−) ترجیح می‌دهد. ← (گام ۱) جامعه با پیش‌بینی سرکوب (۷− در برابر ۲−)، <b>صبر و سکوت</b> را انتخاب می‌کند؛ در نتیجه <b>تعادل کامل زیربازی (SPE) در «قفل و فرسایش» تثبیت می‌شود.</b>`;
+}
+
+function renderSystemsTab() {
+  renderCLD();
+  renderGameTree();
+
+  document.getElementById("mechanismTable").innerHTML = `
+    <thead><tr><th>نقش نساخته (شاهنامه)</th><th>شکست نظریهٔ بازی که حل می‌کند</th><th>سوگیری رفتاری هدف</th><th>اثر مهندسی مکانیزم (IC / IR)</th></tr></thead>
+    <tbody>${MECHANISMS_10.map(m => `<tr><td><strong>${m.role}</strong></td><td><span class="badge b-p">${m.fail}</span></td><td class="muted">${m.bias}</td><td>${m.ic}</td></tr>`).join("")}</tbody>
+  `;
+
+  document.getElementById("badStrategyBox").innerHTML = STRATEGIC_AUDIT.badTraps.map(x => `
+    <div class="sub-card">
+      <strong style="color:var(--mafia)">${x.t}</strong>
+      <div class="muted" style="margin:5px 0;font-size:.8rem"><strong>تله:</strong> ${x.bad}</div>
+      <div style="font-size:.8rem;padding-top:5px;border-top:1px solid var(--line)"><strong style="color:var(--city)">پادزهر راهبردی:</strong> ${x.fix}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("batnaTable").innerHTML = `
+    <thead><tr><th>بلوک قدرت</th><th>وزن وتو / شپلی</th><th>موضع علنی</th><th>منفعت واقعی</th><th>BATNA (جایگزین بدون توافق)</th><th>اهرم جابه‌جایی</th></tr></thead>
+    <tbody>${STRATEGIC_AUDIT.batnaRows.map(r => `<tr><td><strong>${r.bloc}</strong></td><td><span class="badge b-i">${r.power}</span></td><td class="muted">${r.pos}</td><td>${r.interest}</td><td>${r.batna}</td><td style="color:var(--city);font-weight:600">${r.lever}</td></tr>`).join("")}</tbody>
+  `;
+
+  document.getElementById("scorecardWrap").innerHTML = STRATEGIC_AUDIT.scorecard.map(s => `
+    <div class="score-row" title="${s.note}">
+      <div><strong>${s.axis}</strong><div class="muted" style="font-size:.7rem">${s.note}</div></div>
+      <div class="score-track">
+        <div class="score-cur" style="width:${(s.cur/5)*100}%"></div>
+        <div class="score-req" style="right:${(s.req/5)*100}%" title="آستانه لازم: ${s.req} از ۵"></div>
+      </div>
+      <div class="num" style="text-align:left;font-weight:700">${faN(s.cur)} <span class="muted">/ ${faN(s.req)}</span></div>
+    </div>
+  `).join("");
+
+  document.getElementById("histCalibWrap").innerHTML = STRATEGIC_AUDIT.histCases.map(h => `
+    <div class="d-item" style="margin-bottom:8px">
+      <strong>${h.name}</strong>
+      <div style="font-size:.77rem;margin-top:3px"><span style="color:var(--city);font-weight:700">عامل کلیدی:</span> ${h.ok}</div>
+      <div style="font-size:.77rem"><span style="color:var(--zar);font-weight:700">هزینهٔ انسانی:</span> ${h.cost}</div>
+      <div class="muted" style="font-size:.76rem"><strong style="color:var(--mafia)">الگوی شکست/هشدار:</strong> ${h.fail}</div>
+    </div>
+  `).join("");
+}
+
+/* ==================== TAB 3: LIVE 200-AGENT ABM + REPLICATOR DYNAMICS + 100-RUN MONTE CARLO ==================== */
+const ABM_PARAMS_DEF = [
+  { id:"transparency", label:"۱ · شفافیت و آگاهی مشترک (آینهٔ جمشید)", min:0, max:100, val:35, desc:"کاهش پنهان‌سازی ترجیح کوران" },
+  { id:"strikeFund", label:"۲ · صندوق اعتصاب و کاهش هزینهٔ کنش (اولسون)", min:0, max:100, val:20, desc:"پوشش ریسک مالی گلوگاه‌های رسمی" },
+  { id:"amnesty", label:"۳ · اعتبار عدالت انتقالی و تفکیک مجری (سیاوش)", min:0, max:100, val:22, desc:"تغییر BATNA بدنهٔ میانی MC" },
+  { id:"pain", label:"۴ · فشار معیشتی، ناترازی انرژی و شوک بیرونی", min:0, max:100, val:76, desc:"شکاف میان وضع موجود و آستانهٔ تحمل" },
+  { id:"nonviolence", label:"۵ · انضباط کم‌خشونتی در برابر تقابل مسلحانه (NAVCO)", min:0, max:100, val:86, desc:"مقدار پایین = خطر تقابل مسلحانه و چرخهٔ انتقام" },
+  { id:"cohesion", label:"۶ · انسجام فرماندهی هستهٔ سخت و سپاه (اسوولیک)", min:0, max:100, val:72, desc:"قدرت کنترل درونی و تنبیه سرپیچی" }
+];
+const ABM_PRESETS = {
+  today:    { transparency:35, strikeFund:20, amnesty:22, pain:76, nonviolence:86, cohesion:72 },
+  simorgh:  { transparency:84, strikeFund:82, amnesty:86, pain:76, nonviolence:92, cohesion:52 },
+  garrison: { transparency:15, strikeFund:10, amnesty:12, pain:82, nonviolence:70, cohesion:92 },
+  rupture:  { transparency:60, strikeFund:26, amnesty:15, pain:96, nonviolence:74, cohesion:24 },
+  violence: { transparency:25, strikeFund:15, amnesty:10, pain:92, nonviolence:18, cohesion:42 },
+  rev57:    { transparency:76, strikeFund:74, amnesty:55, pain:78, nonviolence:88, cohesion:38 }
+};
+const abmParams = { ...ABM_PRESETS.today };
+let abmState = null, abmTimer = null;
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function createABMWorld(rng) {
+  // 20 cols x 10 rows = 200 heterogeneous agents
+  const W = 20, H = 10, agents = [];
+  const roles = [];
+  for (let i=0;i<24;i++) roles.push("M");
+  for (let i=0;i<32;i++) roles.push("MC");
+  for (let i=0;i<14;i++) roles.push("MI");
+  for (let i=0;i<130;i++) roles.push("C");
+  // Shuffle deterministically
+  for (let i=roles.length-1;i>0;i--) { const j = Math.floor(rng()*(i+1)); [roles[i], roles[j]] = [roles[j], roles[i]]; }
+
+  for (let idx=0; idx<200; idx++) {
+    const role = roles[idx];
+    agents.push({
+      idx, x: idx % W, y: Math.floor(idx / W), role,
+      // states: 'M_loyal', 'MC_loyal', 'MC_defect', 'MI_hold', 'MI_switch', 'C_quiet', 'C_active', 'armed'
+      state: role==="M" ? "M_loyal" : (role==="MC" ? "MC_loyal" : (role==="MI" ? "MI_hold" : "C_quiet")),
+      dissent: role==="C" ? 0.50 + rng()*0.45 : (role==="MC" ? 0.30 + rng()*0.45 : 0.15 + rng()*0.30),
+      thresh: 0.28 + rng()*0.56,
+      tie: Math.floor(rng()*200) // weak-tie network bridge
+    });
+  }
+  return { W, H, tick:0, agents, history:[] };
+}
+
+function measureABM(world) {
+  let cTot=0, cAct=0, mcTot=0, mcDef=0, mLoy=0, armed=0;
+  for (const a of world.agents) {
+    if (a.state === "armed") armed++;
+    if (a.role === "C") { cTot++; if (a.state === "C_active") cAct++; }
+    if (a.role === "MC") { mcTot++; if (a.state === "MC_defect") mcDef++; }
+    if (a.role === "M" && a.state === "M_loyal") mLoy++;
+  }
+  const activeShare = cAct / (cTot || 1);
+  const mcDefShare = mcDef / (mcTot || 1);
+  const armedShare = armed / 200;
+  const repCap = ((mLoy + (mcTot - mcDef)) / 56);
+  return { activeShare, mcDefShare, armedShare, repCap };
+}
+
+function stepABM(world, p, rng, macroJitter=0) {
+  const m = measureABM(world);
+  const T = p.transparency / 100;
+  const F = p.strikeFund / 100;
+  const A = p.amnesty / 100;
+  const P = Math.max(0, Math.min(1, p.pain / 100 + macroJitter));
+  const NV = p.nonviolence / 100;
+  const C = Math.max(0, Math.min(1, p.cohesion / 100 - macroJitter * 0.7));
+
+  // Perceived global mobilization (Kuran preference falsification noise shrinks as transparency rises)
+  const perceivedGlobal = m.activeShare * (0.25 + 0.85 * T) + (rng() - 0.5) * 0.08 * (1 - T);
+  // Prospect Theory loss aversion (lambda ~ 2.25 when uncertainty high, softens when pain extreme & roadmap clear)
+  const lambda = 1.45 + 1.05 * (1 - 0.52 * P) * (1 - 0.30 * A);
+  const repressionForce = m.repCap * (0.45 + 0.75 * C) * (1 - 0.45 * m.mcDefShare);
+  const violenceRisk = (1 - NV) * (0.48 + 0.62 * P) * (1 - 0.25 * C);
+
+  const nextStates = world.agents.map(ag => {
+    // Local neighbor activation (Moore neighborhood + weak tie)
+    let nAct = 0, nArm = 0, nCnt = 0;
+    for (let dy=-1; dy<=1; dy++) for (let dx=-1; dx<=1; dx++) {
+      if (!dx && !dy) continue;
+      const nx = (ag.x + dx + world.W) % world.W, ny = (ag.y + dy + world.H) % world.H;
+      const nb = world.agents[ny * world.W + nx];
+      nCnt++;
+      if (nb.state === "C_active" || nb.state === "MC_defect") nAct++;
+      if (nb.state === "armed") nArm++;
+    }
+    const wt = world.agents[ag.tie];
+    if (wt.state === "C_active" || wt.state === "MC_defect") nAct += 1.2;
+    if (wt.state === "armed") nArm += 1.2;
+    const localSignal = nAct / (nCnt + 1.2);
+    const localArmed = nArm / (nCnt + 1.2);
+
+    if (ag.role === "C") {
+      if (violenceRisk > 0.30 && (localArmed > 0.05 || rng() < violenceRisk * 0.14)) return "armed";
+      const drive = ag.dissent * (0.30 + 0.58 * P) + 0.45 * localSignal + 0.52 * perceivedGlobal + (rng() - 0.5) * 0.08;
+      const barrier = ag.thresh * lambda * (0.58 + 0.62 * repressionForce) * (1 - 0.56 * F) + 0.36 * m.armedShare;
+      if (drive > barrier) return "C_active";
+      if (ag.state === "C_active" && drive > barrier * 0.86) return "C_active";
+      return "C_quiet";
+    }
+    if (ag.role === "MC") {
+      if (violenceRisk > 0.34 && localArmed > 0.08 && rng() < 0.22) return "armed";
+      // Two pathways to MC defection: (1) Nonviolence + Credible Amnesty (Siavash), or (2) Command Cohesion Collapse under extreme shock
+      const pactDrive = (0.52 * m.activeShare + 0.30 * localSignal + 0.18 * P) * (0.25 + 0.90 * NV) * (0.22 + 0.88 * A);
+      const collapseDrive = Math.max(0, (0.50 - C)) * 1.45 * (0.40 + 0.60 * m.activeShare) * (0.50 + 0.50 * P);
+      const defDrive = pactDrive + collapseDrive + (rng() - 0.5) * 0.10;
+      const loyalBarrier = (0.26 + 0.62 * C) * (0.55 + 0.60 * ag.thresh) + 0.48 * (1 - NV) * (1 - A);
+      if (defDrive > loyalBarrier) return "MC_defect";
+      if (ag.state === "MC_defect" && defDrive > loyalBarrier * 0.85) return "MC_defect";
+      return "MC_loyal";
+    }
+    if (ag.role === "MI") {
+      return (m.mcDefShare > 0.40 && m.activeShare > 0.38) ? "MI_switch" : "MI_hold";
+    }
+    if (violenceRisk > 0.40 && (m.mcDefShare > 0.40 || m.armedShare > 0.15) && rng() < 0.12) return "armed";
+    return "M_loyal";
+  });
+
+  world.agents.forEach((ag, i) => { ag.state = nextStates[i]; });
+  world.tick++;
+  world.history.push(measureABM(world));
+}
+
+function classifyABMOutcome(world, p, macroJitter=0) {
+  const m = measureABM(world);
+  const mechScore = (p.transparency + p.strikeFund + p.amnesty) / 3;
+  if (m.armedShare >= 0.12 || (p.nonviolence < 35 && m.activeShare + m.armedShare > 0.22)) return "f5";
+  if (m.mcDefShare >= 0.42 && m.activeShare >= 0.42) {
+    return (mechScore >= 62 && p.amnesty >= 60 && p.nonviolence >= 72) ? "f3" : "f4";
+  }
+  const effCoh = p.cohesion - macroJitter * 70;
+  if (effCoh >= 76 && p.pain >= 65 && m.mcDefShare < 0.22) return "f1";
+  return "f2";
+}
+
+const ATTRACTOR_META = {
+  f1: { name:"الف · پادگان محاصره‌شده", col:"var(--mafia)", idx:13 },
+  f2: { name:"ب · فرسایش و آتش‌بس شکننده", col:"var(--indie)", idx:14 },
+  f3: { name:"ج · گذار میثاقی (سیمرغ)", col:"var(--city)", idx:15 },
+  f4: { name:"د · گسست سریعِ بی‌نقشه", col:"var(--zar)", idx:16 },
+  f5: { name:"هـ · چرخهٔ خشونت و چندپارگی", col:"#9333ea", idx:17 }
+};
+
+function drawABMCanvas() {
+  const canvas = document.getElementById("abmCanvas");
+  if (!canvas || !canvas.getContext || !abmState) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const cs = (typeof getComputedStyle === "function" && document.documentElement) ? getComputedStyle(document.documentElement) : null;
+  const gVar = (k, fb) => (cs && cs.getPropertyValue(k).trim()) || fb;
+  const bg = gVar("--surface", "#151B24"), line = gVar("--line", "#2C3646");
+  const cM = gVar("--mafia", "#E8705C"), cC = gVar("--city", "#4CC5C9"), cI = gVar("--indie", "#E0B457");
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const cellW = canvas.width / abmState.W, cellH = canvas.height / abmState.H;
+  // Subtle grid + sample weak-tie links
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 0.7;
+  ctx.globalAlpha = 0.28;
+  for (let i=0; i<abmState.agents.length; i+=5) {
+    const a = abmState.agents[i], b = abmState.agents[a.tie];
+    ctx.beginPath();
+    ctx.moveTo((a.x+0.5)*cellW, (a.y+0.5)*cellH);
+    ctx.lineTo((b.x+0.5)*cellW, (b.y+0.5)*cellH);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  const colMap = {
+    M_loyal: cM,
+    MC_loyal: "#d97706",
+    MC_defect: "#16a34a",
+    MI_hold: cI,
+    MI_switch: "#16a34a",
+    C_quiet: "#64748b",
+    C_active: cC,
+    armed: "#9333ea"
+  };
+
+  for (const ag of abmState.agents) {
+    const cx = (ag.x + 0.5) * cellW, cy = (ag.y + 0.5) * cellH;
+    const rad = ag.role === "M" ? 9.5 : (ag.role === "MC" ? 8.5 : 7.5);
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fillStyle = colMap[ag.state] || "#64748b";
+    ctx.fill();
+    if (ag.state === "C_active" || ag.state === "MC_defect") {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+  }
+
+  document.getElementById("abmTickLabel").textContent = `t = ${faN(abmState.tick)} / ۴۰`;
+  const out = classifyABMOutcome(abmState, abmParams);
+  const am = ATTRACTOR_META[out];
+  const badge = document.getElementById("abmRegimeBadge");
+  badge.textContent = `جاذب فعلی: ${am.name}`;
+  badge.className = `badge ${out==="f3" ? "b-c" : (out==="f1"||out==="f5" ? "b-m" : "b-i")}`;
+}
+
+function drawABMCurve() {
+  const svg = document.getElementById("abmCurveSvg");
+  if (!svg || !abmState) return;
+  svg.innerHTML = "";
+  const W=760, H=205, pL=42, pR=16, pT=18, pB=32, pw=W-pL-pR, ph=H-pT-pB;
+  [0,25,50,75,100].forEach(v => {
+    const y = pT + ph - (v/100)*ph;
+    svg.appendChild(mk("line", { x1:pL, y1:y, x2:W-pR, y2:y, stroke:"var(--line)", "stroke-dasharray":"3 3" }));
+    const t = mk("text", { x:pL-6, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
+    t.textContent = faN(v) + "٪"; svg.appendChild(t);
+  });
+  // Tipping threshold reference at 45%
+  const yTip = pT + ph - 0.45*ph;
+  svg.appendChild(mk("line", { x1:pL, y1:yTip, x2:W-pR, y2:yTip, stroke:"var(--zar)", "stroke-dasharray":"6 4", "stroke-width":"1.5" }));
+  const tl = mk("text", { x:W-pR-4, y:yTip-5, fill:"var(--zar)", "text-anchor":"end", "font-size":"12", "font-weight":"700" });
+  tl.textContent = "آستانهٔ چرخش (Tipping Point)"; svg.appendChild(tl);
+
+  const hist = abmState.history;
+  if (hist.length > 1) {
+    const plotSeries = (fn, col, dash) => {
+      const pts = hist.map((h, i) => `${(pL + (i/40)*pw).toFixed(1)},${(pT + ph - fn(h)*ph).toFixed(1)}`).join(" ");
+      svg.appendChild(mk("polyline", { points:pts, fill:"none", stroke:col, "stroke-width":"2.6", "stroke-dasharray": dash || "none" }));
+    };
+    plotSeries(h => h.activeShare, "var(--city)");
+    plotSeries(h => h.mcDefShare, "#16a34a");
+    plotSeries(h => Math.min(1, h.repCap), "var(--mafia)", "5 3");
+    if (hist.some(h => h.armedShare > 0.02)) plotSeries(h => Math.min(1, h.armedShare*2.5), "#9333ea");
+  }
+  // Legend inside bottom
+  [[pL+10,"کنش مدنی آشکار (C)","var(--city)"],[pL+185,"ریزش خاموش لولا (MC)","#16a34a"],[pL+375,"ظرفیت سرکوب مؤثر","var(--mafia)"]].forEach(([x,txt,c]) => {
+    svg.appendChild(mk("rect", { x, y:H-18, width:12, height:8, rx:2, fill:c }));
+    const lt = mk("text", { x:x+18, y:H-10, fill:"var(--muted)", "font-size":"12" });
+    lt.textContent = txt; svg.appendChild(lt);
+  });
+}
+
+function runMonteCarlo(params, runs=100, baseSeed=2026) {
+  const counts = { f1:0, f2:0, f3:0, f4:0, f5:0 };
+  let sumAct=0, sumDef=0;
+  for (let r=0; r<runs; r++) {
+    const rng = mulberry32(baseSeed + r * 7919);
+    // Exogenous Clausewitzian friction / macro shock per Monte Carlo trajectory
+    const macroJitter = ((rng() + rng() + rng()) / 3 - 0.5) * 0.36;
+    const w = createABMWorld(rng);
+    for (let t=0; t<40; t++) stepABM(w, params, rng, macroJitter);
+    const k = classifyABMOutcome(w, params, macroJitter);
+    counts[k]++;
+    const last = w.history[w.history.length - 1];
+    sumAct += last.activeShare;
+    sumDef += last.mcDefShare;
+  }
+  return { counts, runs, avgAct: Math.round((sumAct/runs)*100), avgDef: Math.round((sumDef/runs)*100) };
+}
+
+function renderMonteCarlo(res) {
+  const host = document.getElementById("abmMonteCarloOut");
+  if (!host) return;
+  host.innerHTML = `
+    <div style="font-size:.78rem;margin-bottom:8px" class="muted">
+      میانگین مشارکت مدنی آشکار در پایان ۴۰ گام: <strong style="color:var(--city)" class="num">${faN(res.avgAct)}٪</strong> ·
+      میانگین ریزش خاموش لولای MC: <strong style="color:#16a34a" class="num">${faN(res.avgDef)}٪</strong>
+    </div>
+    ${Object.keys(ATTRACTOR_META).map(k => {
+      const m = ATTRACTOR_META[k], pct = Math.round((res.counts[k]/res.runs)*100);
+      return `<div class="basin-bar">
+        <button type="button" class="ltag" style="text-align:right;border-color:${m.col};color:var(--text)" data-open-attractor="${m.idx}">${m.name}</button>
+        <div class="basin-track"><div class="basin-fill" style="width:${pct}%;background:${m.col}"></div></div>
+        <strong class="num" style="text-align:left">${faN(pct)}٪</strong>
+      </div>`;
+    }).join("")}
+  `;
+  host.querySelectorAll("[data-open-attractor]").forEach(b => b.addEventListener("click", () => {
+    setEra(Number(b.dataset.openAttractor));
+    switchTab("venn");
+  }));
+}
+
+function resetABM(seed=1405) {
+  if (abmTimer) { clearInterval(abmTimer); abmTimer = null; document.getElementById("btnAbmRun").textContent = "▶ اجرای زنده (۴۰ گام)"; }
+  const rng = mulberry32(seed);
+  abmState = createABMWorld(rng);
+  abmState.rng = rng;
+  abmState.history.push(measureABM(abmState));
+  drawABMCanvas();
+  drawABMCurve();
+}
+
+function renderABMSliders() {
+  const host = document.getElementById("abmSliders");
+  if (!host) return;
+  host.innerHTML = ABM_PARAMS_DEF.map(d => `
+    <div class="slider-row">
+      <div class="slider-head"><span><strong>${d.label}</strong></span><strong class="num" id="abmVal_${d.id}">${faN(abmParams[d.id])}</strong></div>
+      <input type="range" min="${d.min}" max="${d.max}" value="${abmParams[d.id]}" data-abm-p="${d.id}" aria-label="${d.label}">
+      <div class="muted" style="font-size:.71rem">${d.desc}</div>
+    </div>
+  `).join("");
+  host.querySelectorAll("input[data-abm-p]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const k = inp.dataset.abmP;
+      abmParams[k] = Number(inp.value);
+      document.getElementById("abmVal_"+k).textContent = faN(abmParams[k]);
+      resetABM(1405);
+    });
+  });
+}
+
+function initABMLab() {
+  renderABMSliders();
+  resetABM(1405);
+  renderMonteCarlo(runMonteCarlo(abmParams, 100, 2026));
+}
+
+/* ==================== TAB 4: GAPMINDER 2D PHASE-SPACE + LIFECYCLE MATRIX ==================== */
+function renderPhaseSpace() {
+  const svg = document.getElementById("phaseSpaceSvg");
+  if (!svg) return;
+  svg.innerHTML = "";
+  const W=1040, H=460, pL=68, pR=36, pT=30, pB=54, pw=W-pL-pR, ph=H-pT-pB;
+  const xOf = shM => pL + (shM/100)*pw;
+  const yOf = coord => pT + ph - (coord/100)*ph;
+
+  // Quadrant shading
+  svg.appendChild(mk("rect", { x:pL, y:pT, width:pw*0.5, height:ph*0.5, fill:"var(--city)", "fill-opacity":".06" }));
+  svg.appendChild(mk("rect", { x:pL+pw*0.5, y:pT+ph*0.5, width:pw*0.5, height:ph*0.5, fill:"var(--mafia)", "fill-opacity":".05" }));
+  svg.appendChild(mk("rect", { x:pL+pw*0.5, y:pT, width:pw*0.5, height:ph*0.5, fill:"var(--zar)", "fill-opacity":".05" }));
+
+  // Quadrant titles
+  [[pL+14,pT+22,"ناحیهٔ گذار میثاقی (وتوی پخش‌شده + هماهنگی بالا)","var(--city)","start"],
+   [W-pR-14,pT+22,"ناحیهٔ تنش بالا (جامعهٔ بیدار در برابر تمرکز وتو — ۱۴۰۵)","var(--zar)","end"],
+   [W-pR-14,H-pB-12,"ناحیهٔ اقتدار سنتی / پادگانی (تمرکز بالا + هماهنگی پایین)","var(--mafia)","end"]
+  ].forEach(([x,y,t,c,anc]) => {
+    const q = mk("text", { x, y, fill:c, "text-anchor":anc, "font-size":"12", "font-weight":"700" });
+    q.textContent = t; svg.appendChild(q);
+  });
+
+  // Grid & Axes
+  [0,25,50,75,100].forEach(v => {
+    const x = xOf(v), y = yOf(v);
+    svg.appendChild(mk("line", { x1:x, y1:pT, x2:x, y2:H-pB, stroke:"var(--line)", "stroke-dasharray":"4 4" }));
+    svg.appendChild(mk("line", { x1:pL, y1:y, x2:W-pR, y2:y, stroke:"var(--line)", "stroke-dasharray":"4 4" }));
+    const tx = mk("text", { x, y:H-pB+18, fill:"var(--muted)", "text-anchor":"middle", "font-size":"12" });
+    tx.textContent = faN(v) + "٪"; svg.appendChild(tx);
+    const ty = mk("text", { x:pL-10, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
+    ty.textContent = faN(v) + "٪"; svg.appendChild(ty);
+  });
+  const axX = mk("text", { x:pL+pw/2, y:H-10, fill:"var(--text)", "text-anchor":"middle", "font-size":"13", "font-weight":"700" });
+  axX.textContent = "تمرکز قدرت وتوی هستهٔ حاکم (شاخص شپلی 🔵 مدل · ۰ تا ۱۰۰٪)"; svg.appendChild(axX);
+  const axY = mk("text", { x:20, y:pT+ph/2, fill:"var(--text)", "text-anchor":"middle", "font-size":"13", "font-weight":"700", transform:`rotate(-90 20 ${pT+ph/2})` });
+  axY.textContent = "آگاهی مشترک و ظرفیت مدنی جامعه (۰ تا ۱۰۰٪)"; svg.appendChild(axY);
+
+  // Historical trajectory path (e1 -> e13)
+  const histPts = ERAS.slice(0,13).map(e => {
+    const g = GAME_MODELS[e.id];
+    return `${xOf(g.shapley.m).toFixed(1)},${yOf(g.coord).toFixed(1)}`;
+  }).join(" ");
+  svg.appendChild(mk("polyline", { points:histPts, fill:"none", stroke:"var(--lajvard)", "stroke-width":"2.6", "stroke-opacity":".7" }));
+
+  // Dashed branches from Today (e13) to 5 Future Attractors
+  const g13 = GAME_MODELS.e13;
+  const x13 = xOf(g13.shapley.m), y13 = yOf(g13.coord);
+  ERAS.slice(13).forEach(f => {
+    const gf = GAME_MODELS[f.id], col = ATTRACTOR_META[f.id].col;
+    svg.appendChild(mk("line", { x1:x13, y1:y13, x2:xOf(gf.shapley.m), y2:yOf(gf.coord), stroke:col, "stroke-width":"2.2", "stroke-dasharray":"6 4", "stroke-opacity":".85" }));
+  });
+
+  // Bubbles
+  ERAS.forEach(e => {
+    const g = GAME_MODELS[e.id];
+    const cx = xOf(g.shapley.m), cy = yOf(g.coord);
+    const r = Math.max(9, Math.sqrt(e.popM) * 2.15);
+    const col = e.isFuture ? ATTRACTOR_META[e.id].col : (e.isCurrent ? "var(--lajvard)" : (e.idx<=3 ? "var(--zar)" : "var(--city)"));
+    const grp = mk("g", { style:"cursor:pointer", tabindex:"0", role:"button" });
+    grp.appendChild(mk("circle", {
+      cx, cy, r, fill:col, "fill-opacity": e.isCurrent ? ".95" : ".76",
+      stroke: e.isCurrent ? "var(--text)" : (e.isFuture ? col : "var(--surface)"),
+      "stroke-width": e.isCurrent ? "3" : "2", "stroke-dasharray": e.isFuture ? "4 3" : "none"
+    }));
+    const shortLbl = e.isFuture ? e.short.split(":")[0].replace("آیندهٔ ","آینده ") : e.short.replace("★ ","").split(" ")[0];
+    const lbl = mk("text", { x:cx, y:cy - r - 6, fill:"var(--text)", "text-anchor":"middle", "font-size":"12", "font-weight": (e.isCurrent||e.isFuture) ? "800" : "600" });
+    lbl.textContent = shortLbl; grp.appendChild(lbl);
+    const ti = mk("title");
+    ti.textContent = `${e.short} — جمعیت: ${faN(e.popM)}م · شپلی حاکم: ${faN(g.shapley.m)}٪ · هماهنگی مدنی: ${faN(g.coord)}٪`;
+    grp.appendChild(ti);
+    const pick = () => {
+      document.getElementById("phaseNote").innerHTML = `<strong>${e.title}</strong> — قدرت وتوی هسته: <strong class="num">${faN(g.shapley.m)}٪</strong> · هماهنگی مدنی: <strong class="num">${faN(g.coord)}٪</strong> · نوع بازی: ${g.gameType}. <button type="button" class="btn primary" style="margin-inline-start:10px;padding:.25em .75em" id="btnJumpFromPhase">باز کردن این میز روی نمودار ون ←</button>`;
+      document.getElementById("btnJumpFromPhase").addEventListener("click", () => { setEra(e.idx); switchTab("venn"); });
+    };
+    grp.addEventListener("click", pick);
+    grp.addEventListener("keydown", ev => { if (ev.key==="Enter"||ev.key===" ") { ev.preventDefault(); pick(); } });
+    svg.appendChild(grp);
+  });
+}
+
+/* ==================== TAB 5: POPULATION vs SHAPLEY POWER + COMPARE & CONDITIONS ==================== */
 let demoEraIdx = 12;
 function renderPopChart() {
   const hist = ERAS.slice(0, 13);
   const svg = document.getElementById("popChartSvg");
   svg.innerHTML = "";
-  const maxPop = 95, padL = 48, padR = 20, padT = 26, padB = 60, W = 980, H = 280;
-  const plotW = W - padL - padR, plotH = H - padT - padB, step = plotW / hist.length, barW = Math.min(44, step * 0.62);
+  const maxPop = 95, padL = 44, padR = 14, padT = 22, padB = 46, W = 680, H = 265;
+  const plotW = W - padL - padR, plotH = H - padT - padB, step = plotW / hist.length, barW = Math.min(34, step * 0.64);
 
   [0,25,50,75,90].forEach(val => {
     const y = padT + plotH - (val/maxPop)*plotH;
     svg.appendChild(mk("line", { x1:padL, y1:y, x2:W-padR, y2:y, stroke:"var(--line)", "stroke-dasharray":"4 4" }));
-    const lbl = mk("text", { x:padL-8, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
+    const lbl = mk("text", { x:padL-6, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
     lbl.textContent = faN(val) + "م"; svg.appendChild(lbl);
   });
 
@@ -2272,21 +3690,61 @@ function renderPopChart() {
     const mH = totalH*(e.shares.m/100), cH = totalH*(e.shares.c/100), iH = totalH*(e.shares.i/100), baseY = padT + plotH;
     const g = mk("g", { style:"cursor:pointer", tabindex:"0", role:"button" });
     if (i === demoEraIdx) {
-      g.appendChild(mk("rect", { x:cx-barW/2-4, y:padT-4, width:barW+8, height:plotH+8, rx:8, fill:"color-mix(in srgb,var(--lajvard) 12%,transparent)", stroke:"var(--lajvard)", "stroke-width":"1.5" }));
+      g.appendChild(mk("rect", { x:cx-barW/2-3, y:padT-4, width:barW+6, height:plotH+8, rx:7, fill:"color-mix(in srgb,var(--lajvard) 12%,transparent)", stroke:"var(--lajvard)", "stroke-width":"1.5" }));
     }
     g.appendChild(mk("rect", { x:cx-barW/2, y:baseY-cH, width:barW, height:cH, fill:"var(--city)", "fill-opacity":".84", rx:2 }));
     g.appendChild(mk("rect", { x:cx-barW/2, y:baseY-cH-iH, width:barW, height:iH, fill:"var(--indie)", "fill-opacity":".86" }));
     g.appendChild(mk("rect", { x:cx-barW/2, y:baseY-cH-iH-mH, width:barW, height:mH, fill:"var(--mafia)", "fill-opacity":".88", rx:2 }));
 
-    const vt = mk("text", { x:cx, y:baseY-totalH-7, fill:"var(--text)", "text-anchor":"middle", "font-size":"12", "font-weight":"700" });
+    const vt = mk("text", { x:cx, y:baseY-totalH-6, fill:"var(--text)", "text-anchor":"middle", "font-size":"12", "font-weight":"700" });
     vt.textContent = faN(e.popM); g.appendChild(vt);
-    const yt = mk("text", { x:cx, y:baseY+18, fill:i===demoEraIdx?"var(--lajvard)":"var(--muted)", "text-anchor":"middle", "font-size":"12", "font-weight":i===demoEraIdx?"800":"500" });
-    yt.textContent = e.short.replace("★ ","").split(" ")[0]; g.appendChild(yt);
+    const yt = mk("text", { x:cx, y:baseY+17, fill:i===demoEraIdx?"var(--lajvard)":"var(--muted)", "text-anchor":"middle", "font-size":"12", "font-weight":i===demoEraIdx?"800":"500" });
+    yt.textContent = e.short.replace("★ ","").split(" ")[0].slice(0,4); g.appendChild(yt);
 
-    const pick = () => { demoEraIdx = i; document.getElementById("demoEraSelect").value = i; renderPopChart(); renderDemoRoleTable(); };
+    const pick = () => { demoEraIdx = i; document.getElementById("demoEraSelect").value = i; renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); };
     g.addEventListener("click", pick);
     g.addEventListener("keydown", ev => { if (ev.key==="Enter"||ev.key===" ") { ev.preventDefault(); pick(); } });
     svg.appendChild(g);
+  });
+}
+
+function renderShapleyChart() {
+  const hist = ERAS.slice(0, 13);
+  const svg = document.getElementById("shapleyChartSvg");
+  if (!svg) return;
+  svg.innerHTML = "";
+  const W=680, H=265, pL=44, pR=16, pT=22, pB=46, pw=W-pL-pR, ph=H-pT-pB, step = pw / (hist.length - 1);
+
+  [0,25,50,75,100].forEach(v => {
+    const y = pT + ph - (v/100)*ph;
+    svg.appendChild(mk("line", { x1:pL, y1:y, x2:W-pR, y2:y, stroke:"var(--line)", "stroke-dasharray":"4 4" }));
+    const lbl = mk("text", { x:pL-6, y:y+4, fill:"var(--muted)", "text-anchor":"end", "font-size":"12" });
+    lbl.textContent = faN(v) + "٪"; svg.appendChild(lbl);
+  });
+
+  const ptsM = hist.map((e,i) => `${(pL+i*step).toFixed(1)},${(pT+ph-(GAME_MODELS[e.id].shapley.m/100)*ph).toFixed(1)}`).join(" ");
+  const ptsC = hist.map((e,i) => `${(pL+i*step).toFixed(1)},${(pT+ph-(GAME_MODELS[e.id].shapley.c/100)*ph).toFixed(1)}`).join(" ");
+  svg.appendChild(mk("polyline", { points:ptsM, fill:"none", stroke:"var(--mafia)", "stroke-width":"3" }));
+  svg.appendChild(mk("polyline", { points:ptsC, fill:"none", stroke:"var(--city)", "stroke-width":"3" }));
+
+  hist.forEach((e, i) => {
+    const x = pL + i*step, gm = GAME_MODELS[e.id];
+    const ym = pT + ph - (gm.shapley.m/100)*ph, yc = pT + ph - (gm.shapley.c/100)*ph;
+    const g = mk("g", { style:"cursor:pointer" });
+    if (i === demoEraIdx) svg.appendChild(mk("line", { x1:x, y1:pT, x2:x, y2:pT+ph, stroke:"var(--lajvard)", "stroke-width":"1.5", "stroke-dasharray":"3 3" }));
+    g.appendChild(mk("circle", { cx:x, cy:ym, r: i===demoEraIdx?6:4.2, fill:"var(--mafia)", stroke:"var(--surface)", "stroke-width":"1.5" }));
+    g.appendChild(mk("circle", { cx:x, cy:yc, r: i===demoEraIdx?6:4.2, fill:"var(--city)", stroke:"var(--surface)", "stroke-width":"1.5" }));
+    const yt = mk("text", { x, y:pT+ph+17, fill:i===demoEraIdx?"var(--lajvard)":"var(--muted)", "text-anchor":"middle", "font-size":"12", "font-weight":i===demoEraIdx?"800":"500" });
+    yt.textContent = e.short.replace("★ ","").split(" ")[0].slice(0,4); g.appendChild(yt);
+    g.addEventListener("click", () => { demoEraIdx = i; document.getElementById("demoEraSelect").value = i; renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); });
+    svg.appendChild(g);
+  });
+
+  // Legend
+  [[pL+8,"قدرت وتوی هستهٔ حاکم (شپلی)","var(--mafia)"],[pL+230,"قدرت وتوی شهروند (شپلی)","var(--city)"]].forEach(([x,t,c]) => {
+    svg.appendChild(mk("rect", { x, y:H-16, width:12, height:8, rx:2, fill:c }));
+    const tx = mk("text", { x:x+18, y:H-8, fill:"var(--muted)", "font-size":"12" });
+    tx.textContent = t; svg.appendChild(tx);
   });
 }
 
@@ -2313,10 +3771,10 @@ function renderDemoRoleTable() {
   `;
 }
 
-/* ==================== TAB 4: COMPARE & FUTURE LAB ==================== */
 function renderCompare() {
   const A = ERAS[Number(document.getElementById("cmpSelectA").value)];
   const B = ERAS[Number(document.getElementById("cmpSelectB").value)];
+  const gmA = GAME_MODELS[A.id], gmB = GAME_MODELS[B.id];
   const mapA = Object.fromEntries(A.roles.map(r => [r.n, r]));
   const mapB = Object.fromEntries(B.roles.map(r => [r.n, r]));
   const added = B.roles.filter(r => !mapA[r.n]);
@@ -2325,23 +3783,27 @@ function renderCompare() {
   const stayed = B.roles.filter(r => mapA[r.n] && mapA[r.n].z === r.z && mapA[r.n].f === r.f);
 
   document.getElementById("cmpResults").innerHTML = `
-    <div class="kpi-strip" style="margin:0 0 14px">
+    <div class="kpi-strip" style="margin:0 0 12px">
       <div class="kpi-cell"><div class="k">تغییر جمعیت</div><div class="v num">${faN(A.popM)}م ← ${faN(B.popM)}م</div></div>
-      <div class="kpi-cell"><div class="k">نقش‌های تازه متولد/اضافه‌شده</div><div class="v num" style="color:var(--city)">+${faN(added.length)}</div></div>
-      <div class="kpi-cell"><div class="k">نقش‌های حذف/منقرض‌شده</div><div class="v num" style="color:var(--mafia)">−${faN(removed.length)}</div></div>
-      <div class="kpi-cell"><div class="k">جابه‌جاشده میان نواحی</div><div class="v num" style="color:var(--zar)">⇄ ${faN(moved.length)} <small class="muted" style="font-size:.8rem">(${faN(stayed.length)} ثابت)</small></div></div>
+      <div class="kpi-cell"><div class="k">قدرت وتوی حاکم (شپلی)</div><div class="v num" style="color:var(--mafia)">${faN(gmA.shapley.m)}٪ ← ${faN(gmB.shapley.m)}٪</div></div>
+      <div class="kpi-cell"><div class="k">قدرت وتوی شهر (شپلی)</div><div class="v num" style="color:var(--city)">${faN(gmA.shapley.c)}٪ ← ${faN(gmB.shapley.c)}٪</div></div>
+      <div class="kpi-cell"><div class="k">نامتقارنی اطلاعاتی</div><div class="v num" style="color:var(--zar)">${faN(gmA.asym)} ← ${faN(gmB.asym)}</div></div>
+    </div>
+    <div class="two-col" style="margin-bottom:12px">
+      <div class="sub-card"><strong>نوع بازی و تعادل در «${A.short}»:</strong><div style="margin-top:4px">${gmA.gameType}</div><div class="muted" style="font-size:.78rem;margin-top:4px">${gmA.matrix.eqNote}</div></div>
+      <div class="sub-card"><strong>نوع بازی و تعادل در «${B.short}»:</strong><div style="margin-top:4px;color:var(--lajvard);font-weight:700">${gmB.gameType}</div><div class="muted" style="font-size:.78rem;margin-top:4px">${gmB.matrix.eqNote}</div></div>
     </div>
     <div class="delta-grid" style="margin-top:0">
       <div class="delta-col">
-        <h3 style="color:var(--city)">+ نقش‌های جدید در «${B.short}»</h3>
+        <h3 style="color:var(--city)">+ نقش‌های جدید در «${B.short}» (${faN(added.length)})</h3>
         <div class="link-tags">${added.length ? added.map(r=>`<span class="badge b-c">${r.n} (${ZONES[r.z].short})</span>`).join("") : `<span class="muted">موردی نیست</span>`}</div>
       </div>
       <div class="delta-col">
-        <h3 style="color:var(--mafia)">− نقش‌های ازبین‌رفته نسبت به «${A.short}»</h3>
+        <h3 style="color:var(--mafia)">− نقش‌های ازبین‌رفته نسبت به «${A.short}» (${faN(removed.length)})</h3>
         <div class="link-tags">${removed.length ? removed.map(r=>`<span class="badge b-m">${r.n}</span>`).join("") : `<span class="muted">موردی نیست</span>`}</div>
       </div>
       <div class="delta-col">
-        <h3 style="color:var(--zar)">⇄ تغییر ناحیه / جناح</h3>
+        <h3 style="color:var(--zar)">⇄ تغییر ناحیه / جناح (${faN(moved.length)} · ${faN(stayed.length)} ثابت)</h3>
         <div>${moved.length ? moved.map(r=>`<div class="d-item"><strong>${r.n}:</strong> ${ZONES[mapA[r.n].z].short} ← <strong style="color:var(--lajvard)">${ZONES[r.z].short}</strong></div>`).join("") : `<span class="muted">جابه‌جایی ساختاری ثبت نشد</span>`}</div>
       </div>
     </div>
@@ -2422,7 +3884,7 @@ function renderFutureLab() {
 
   const matches = evaluateFutureMatch();
   document.getElementById("futureMatchOutput").innerHTML = matches.map(m => {
-    const era = ERAS[m.idx];
+    const era = ERAS[m.idx], gm = GAME_MODELS[era.id];
     return `
       <div class="match-card">
         <div class="row-bar">
@@ -2431,8 +3893,8 @@ function renderFutureLab() {
         </div>
         <p style="font-size:.88rem;margin:8px 0">${m.reason}</p>
         <div class="two-col" style="margin-top:6px">
-          <div style="font-size:.8rem"><strong>نقش‌های کلیدی متولدشده:</strong> ${(era.born||[]).join("، ")}</div>
-          <div style="font-size:.8rem"><strong>نقش‌های حذف‌شده:</strong> ${(era.extinct||[]).map(x=>x.n).join("، ")}</div>
+          <div style="font-size:.8rem"><strong>سیگنال‌های هشدار زودهنگام:</strong><ul style="margin:4px 0 0;padding-inline-start:18px" class="muted">${(gm.signals||[]).map(s=>`<li>${s}</li>`).join("")}</ul></div>
+          <div style="font-size:.8rem"><strong>نقش‌های تازه / حذف‌شده:</strong><div style="margin-top:4px"><span style="color:var(--city)">+ ${(era.born||[]).join("، ")}</span></div><div style="margin-top:3px"><span style="color:var(--mafia)">− ${(era.extinct||[]).map(x=>x.n).join("، ")}</span></div></div>
         </div>
         <div class="muted" style="font-size:.78rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><strong>نقد متقابل و عدم‌قطعیت:</strong> ${era.counterArgs}</div>
       </div>
@@ -2441,13 +3903,17 @@ function renderFutureLab() {
   document.querySelectorAll("[data-open-future]").forEach(b => b.addEventListener("click", () => { setEra(Number(b.dataset.openFuture)); switchTab("venn"); }));
 }
 
-/* ==================== NAVIGATION, TOUR & INIT ==================== */
+/* ==================== NAVIGATION, WAYPOINTS, TOUR & INIT ==================== */
 function switchTab(tabId) {
   document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===tabId ? "true" : "false"));
-  ["venn","lifecycle","demographics","compare"].forEach(id => document.getElementById("panel-"+id).classList.toggle("hidden", id!==tabId));
-  if (tabId === "lifecycle") renderLifecycleMatrix();
-  if (tabId === "demographics") { renderPopChart(); renderDemoRoleTable(); }
-  if (tabId === "compare") { renderCompare(); renderFutureLab(); }
+  ["venn","systems","abm","lifecycle","compare"].forEach(id => {
+    const p = document.getElementById("panel-"+id);
+    if (p) p.classList.toggle("hidden", id!==tabId);
+  });
+  if (tabId === "systems") renderSystemsTab();
+  if (tabId === "abm") { if (!abmState) initABMLab(); else { drawABMCanvas(); drawABMCurve(); } }
+  if (tabId === "lifecycle") { renderPhaseSpace(); renderLifecycleMatrix(); }
+  if (tabId === "compare") { renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); renderCompare(); renderFutureLab(); }
 }
 
 function stopTour() {
@@ -2455,6 +3921,97 @@ function stopTour() {
 }
 
 document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+// Guided Story Waypoints
+document.querySelectorAll("[data-wp]").forEach(b => b.addEventListener("click", () => {
+  const wp = b.dataset.wp;
+  if (wp === "today-lock") { setEra(12); switchTab("venn"); }
+  else if (wp === "irgc-rise") {
+    document.getElementById("cmpSelectA").value = "3";
+    document.getElementById("cmpSelectB").value = "12";
+    switchTab("compare");
+  } else if (wp === "mech-design") {
+    treeMode = "designed";
+    document.querySelectorAll("#treeModeSwitch .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.tmode==="designed" ? "true" : "false"));
+    activeCldLoop = "R3";
+    document.querySelectorAll("#cldFilters .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.loop==="R3" ? "true" : "false"));
+    switchTab("systems");
+  } else if (wp === "run-abm") {
+    switchTab("abm");
+    Object.assign(abmParams, ABM_PRESETS.simorgh);
+    document.querySelectorAll("#abmPresets .chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.preset==="simorgh" ? "true" : "false"));
+    renderABMSliders(); resetABM(1405);
+    renderMonteCarlo(runMonteCarlo(abmParams, 100, 2026));
+  }
+}));
+
+// Tab 2 Controls
+document.getElementById("cldFilters").addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  activeCldLoop = b.dataset.loop;
+  document.querySelectorAll("#cldFilters .chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  renderCLD();
+});
+document.getElementById("treeModeSwitch").addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  treeMode = b.dataset.tmode;
+  document.querySelectorAll("#treeModeSwitch .chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  renderGameTree();
+});
+
+// Tab 3 ABM Controls
+document.getElementById("abmPresets").addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  const pr = ABM_PRESETS[b.dataset.preset]; if (!pr) return;
+  Object.assign(abmParams, pr);
+  document.querySelectorAll("#abmPresets .chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  renderABMSliders();
+  resetABM(1405);
+  renderMonteCarlo(runMonteCarlo(abmParams, 100, 2026));
+  document.getElementById("abmABOut").innerHTML = "";
+});
+document.getElementById("btnAbmRun").addEventListener("click", () => {
+  if (!abmState) initABMLab();
+  if (abmTimer) { clearInterval(abmTimer); abmTimer = null; document.getElementById("btnAbmRun").textContent = "▶ اجرای زنده (۴۰ گام)"; return; }
+  if (abmState.tick >= 40) resetABM(1405 + Math.floor(Math.random()*999));
+  document.getElementById("btnAbmRun").textContent = "⏸ توقف";
+  abmTimer = setInterval(() => {
+    if (abmState.tick >= 40) { clearInterval(abmTimer); abmTimer = null; document.getElementById("btnAbmRun").textContent = "▶ اجرای مجدد (۴۰ گام)"; return; }
+    stepABM(abmState, abmParams, abmState.rng);
+    drawABMCanvas();
+    drawABMCurve();
+  }, 110);
+});
+document.getElementById("btnAbmStep").addEventListener("click", () => {
+  if (!abmState) initABMLab();
+  if (abmState.tick < 40) { stepABM(abmState, abmParams, abmState.rng); drawABMCanvas(); drawABMCurve(); }
+});
+document.getElementById("btnAbmReset").addEventListener("click", () => resetABM(1405 + Math.floor(Math.random()*999)));
+document.getElementById("btnAbmMC").addEventListener("click", () => {
+  renderMonteCarlo(runMonteCarlo(abmParams, 100, 2026 + Math.floor(Math.random()*1000)));
+});
+document.getElementById("btnAbmAB").addEventListener("click", () => {
+  const baseRes = runMonteCarlo(abmParams, 60, 4100);
+  const treatedParams = {
+    ...abmParams,
+    transparency: Math.max(abmParams.transparency, 82),
+    strikeFund: Math.max(abmParams.strikeFund, 80),
+    amnesty: Math.max(abmParams.amnesty, 84),
+    nonviolence: Math.max(abmParams.nonviolence, 90)
+  };
+  const treatRes = runMonteCarlo(treatedParams, 60, 4100);
+  const pBase = Math.round((baseRes.counts.f3/baseRes.runs)*100);
+  const pTreat = Math.round((treatRes.counts.f3/treatRes.runs)*100);
+  const vBase = Math.round((baseRes.counts.f5/baseRes.runs)*100);
+  const vTreat = Math.round((treatRes.counts.f5/treatRes.runs)*100);
+  document.getElementById("abmABOut").innerHTML = `
+    <div class="kv-box persona">
+      <strong>نتیجهٔ آزمایش A/B (۶۰ بار مونت‌کارلو با دانهٔ تصادفی یکسان):</strong>
+      در شرایط فعلی اسلایدرها، هم‌گرایی به «آیندهٔ ج (گذار میثاقی)» <strong class="num">${faN(pBase)}٪</strong> و ریسک «آیندهٔ هـ (خشونت)» <strong class="num">${faN(vBase)}٪</strong> است.
+      پس از فعال‌کردن مکانیزم‌های سیمرغ (شفافیت ≥۸۲، صندوق ≥۸۰، سیاوش ≥۸۴، کم‌خشونتی ≥۹۰)، هم‌گرایی به «گذار میثاقی» به <strong class="num" style="color:var(--city)">${faN(pTreat)}٪</strong> رسید و ریسک خشونت به <strong class="num" style="color:var(--mafia)">${faN(vTreat)}٪</strong> تغییر یافت (🔵 مدل آزمایش حساسیت).
+    </div>
+  `;
+});
 
 document.getElementById("eraFilters").addEventListener("click", ev => {
   const b = ev.target.closest(".chip"); if (!b) return;
@@ -2505,7 +4062,7 @@ function initSelects() {
   const demoSel = document.getElementById("demoEraSelect");
   demoSel.innerHTML = ERAS.slice(0, 13).map(e => `<option value="${e.idx}">${e.short} — ${e.years}</option>`).join("");
   demoSel.value = "12";
-  demoSel.addEventListener("change", () => { demoEraIdx = Number(demoSel.value); renderPopChart(); renderDemoRoleTable(); });
+  demoSel.addEventListener("change", () => { demoEraIdx = Number(demoSel.value); renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); });
 
   const opts = ERAS.map(e => `<option value="${e.idx}">${e.short} (${e.years})</option>`).join("");
   const selA = document.getElementById("cmpSelectA"), selB = document.getElementById("cmpSelectB");
@@ -2523,10 +4080,10 @@ modal.addEventListener("click", ev => { if (ev.target === modal) modal.classList
 
 initSelects();
 renderLifecycleMatrix();
-setEra(12); // Launch directly on Today (Azar 1405 — 47 social + 27 dramatic)
+setEra(12); // Launch directly on Today (Azar 1405 — 47 social + 27 dramatic + full Game Theory)
 </script>
 
 <link rel="stylesheet" href="assets/frag.css">
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="map.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">کجای میز ایستاده‌ای؟</a> <span style="opacity:.6">(نمودار دوگانهٔ امروز)</span> · <a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران (۴۷ نقش)</a> · <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کاملِ بازی</a><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · تحول تاریخی و آینده‌ها · آخرین بررسی: 2026-12-08</span></nav>
+<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="map.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">کجای میز ایستاده‌ای؟</a> <span style="opacity:.6">(نمودار دوگانهٔ امروز)</span> · <a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران (۴۷ نقش)</a> · <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کاملِ بازی</a><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · نسخهٔ ۲: نظریهٔ بازی، مکانیزم و ABM · آخرین بررسی: 2026-12-09</span></nav>
 </body>
 </html>
