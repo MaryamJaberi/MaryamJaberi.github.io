@@ -43,8 +43,11 @@ h1,h2,h3,h4{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-he
 .ds-crumbs .ds-here[hidden]+.ds-sb{margin-inline-start:auto}
 .ds-crumbs .ds-mapb{margin-inline-start:0!important}
 @media(max-width:720px){
-  .ds-crumbs .ds-here:not([hidden]),.ds-crumbs .ds-here[hidden]+.ds-sb{margin-inline-start:0}
-  .ds-crumbs .ds-mapb{margin-inline-start:auto!important}
+  .ds-crumbs{gap:4px 6px!important;padding-block:5px!important}
+  .ds-crumbs .ds-layer,.ds-crumbs .ds-here,
+  .ds-crumbs>a:not(:last-of-type),.ds-crumbs>i:not(:last-of-type){display:none!important}
+  .ds-crumbs .ds-sb{margin-inline-start:auto!important}
+  .ds-crumbs .ds-mapb{margin-inline-start:0!important}
 }
 
 /* ---------- Cinematic Hero ("داستانِ ما") ---------- */

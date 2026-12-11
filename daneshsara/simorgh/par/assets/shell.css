@@ -37,18 +37,34 @@ body.has-ds-bar .copybar{z-index:35!important}
 .ds-crumbs .par-tools{display:inline-flex;align-items:center;gap:5px;flex:none;margin-inline-start:auto}
 .ds-crumbs .ds-mapb{margin-inline-start:0!important}
 .ds-crumbs .ds-here{max-width:190px}
-.ds-crumbs .par-btn{
-  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
-  font:600 .78rem/1.4 var(--s-fa,"Vazirmatn",system-ui,Tahoma,sans-serif);
-  padding:3px 10px;border-radius:999px;border:1px solid var(--s-line);
+.ds-crumbs .par-btn,
+.ds-crumbs #tb-menu,
+.ds-crumbs #tb-share,
+.ds-crumbs #tb-lang{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;min-height:0;
+  font:600 .78rem/1.45 var(--s-fa,"Vazirmatn",system-ui,Tahoma,sans-serif);
+  padding:2px 10px;border-radius:999px;border:1px solid var(--s-line);
   background:var(--s-surface);color:var(--s-text);text-decoration:none;transition:.15s;white-space:nowrap;
 }
-.ds-crumbs .par-btn:hover{border-color:var(--s-zar);color:var(--s-zar)}
-.ds-crumbs .par-btn.par-pri{border-color:color-mix(in srgb,var(--s-zar) 50%,var(--s-line));color:var(--s-zar)}
-.ds-crumbs .par-btn svg{width:13px;height:13px;flex:none}
+.ds-crumbs .par-btn:hover,
+.ds-crumbs #tb-menu:hover,
+.ds-crumbs #tb-share:hover,
+.ds-crumbs #tb-lang:hover{border-color:var(--s-zar);color:var(--s-zar)}
+.ds-crumbs .par-btn.par-pri,
+.ds-crumbs #tb-menu.par-pri{border-color:color-mix(in srgb,var(--s-zar) 50%,var(--s-line));color:var(--s-zar)}
+.ds-crumbs .par-btn svg,
+.ds-crumbs #tb-menu svg,
+.ds-crumbs #tb-share svg{width:13px;height:13px;flex:none}
 @media(max-width:720px){
+  .ds-crumbs{gap:4px 6px!important;padding-block:5px!important}
+  .ds-crumbs .ds-layer,.ds-crumbs .ds-here,
+  .ds-crumbs>a:not(:last-of-type),.ds-crumbs>i:not(:last-of-type){display:none!important}
   .ds-crumbs .par-tools{margin-inline-start:0}
   .ds-crumbs .ds-mapb{margin-inline-start:auto!important}
+  .ds-crumbs #tb-menu{padding:2px 9px}
+  .ds-crumbs #tb-menu span{display:inline}
+  .ds-crumbs #tb-share{padding:2px 8px}
+  .ds-crumbs #tb-share .lbl,.ds-crumbs #tb-share span{display:none}
 }
 @media(max-width:640px){.ds-crumbs .par-btn .lbl{display:none}}
 :root:lang(en){ --s-fa:"Inter","Segoe UI",system-ui,sans-serif; }
