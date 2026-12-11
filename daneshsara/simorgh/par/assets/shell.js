@@ -41,7 +41,16 @@
     shavahed: "شواهد", tarikh: "تاریخ", konesh: "کنش", ravayat: "روایت"
   };
   var NAV = EN ? [
-    { h: "index.html",  t: "Index",              d: "Everything, flat", f: [] },
+    { h: "../../index.html", t: "Simorgh 2.0 (Home)", d: "From knowing Iran to building its future", f: ["ravayat","konesh"], fa: 1 },
+    { h: "index.html",  t: "Research Lab Index", d: "Par-e Simorgh dataset & analytical tools", f: ["shavahed"] },
+    { h: "../evolution.html", t: "Table Evolution (1925–2026+)", d: "13 historical eras, Game Theory, CLD & ABM simulator", f: ["tarikh","konesh","shavahed"], fa: 1 },
+    { h: "../map.html", t: "The Venn Map",       d: "3 circles, 7 zones — where do you stand?", f: ["konesh"], fa: 1 },
+    { h: "../roles.html", t: "47 Social Roles",  d: "The expanded role book", f: ["konesh"], fa: 1 },
+    { h: "../game.html", t: "The Full Game",     d: "12 chapters, unabridged", f: ["ravayat","konesh","tarikh"], fa: 1 },
+    { h: "gam.html",    t: "Your Card",          d: "23 cards — the smallest possible step", f: ["konesh"] },
+    { h: "../two-irans.html", t: "Two Irans",    d: "500 years of clerical ascent", f: ["tarikh","ravayat"], fa: 1 },
+    { h: "shared.html", t: "Iranians & Israelis", d: "47 years of enmity, 2,600 years of contact", f: ["tarikh","shavahed"] },
+    { h: "../timeline.html", t: "Timeline",         d: "The same claims, placed on time", f: ["shavahed","tarikh"], fa: 1 },
     { h: "../data.html",   t: "The Data Table",     d: "84 claims, each with source and tier", f: ["shavahed"], fa: 1 },
     { h: "../problems.html", t: "Problem Map",  d: "Prevalence against lived severity", f: ["shavahed","konesh"], fa: 1 },
     { h: "../audit.html",  t: "The Audit Log",      d: "What is weak here, in our own words", f: ["shavahed"], fa: 1 },
@@ -49,20 +58,20 @@
     { h: "../inspect.html", t: "Inspect a Claim",   d: "Check one row yourself and report it", f: ["shavahed"], fa: 1 },
     { h: "../health.html", t: "Dataset Health",     d: "Live counts and consistency checks", f: ["shavahed"], fa: 1 },
     { h: "../status.html", t: "Document Status",    d: "Last review and what is not covered", f: ["shavahed"], fa: 1 },
-    { h: "../timeline.html", t: "Timeline",         d: "The same claims, placed on time", f: ["shavahed","tarikh"], fa: 1 },
     { h: "library.html", t: "Library",           d: "50 sources, including those that contradict us", f: ["shavahed"] },
-    { h: "shared.html", t: "Iranians & Israelis", d: "47 years of enmity, 2,600 years of contact", f: ["tarikh","shavahed"] },
-    { h: "gam.html",    t: "Your Card",          d: "23 cards — the smallest possible step", f: ["konesh"] },
-    { h: "../two-irans.html", t: "Two Irans",    d: "500 years of clerical ascent", f: ["tarikh","ravayat"], fa: 1 },
-    { h: "../game.html", t: "The Full Game",     d: "12 chapters, unabridged", f: ["ravayat","konesh","tarikh"], fa: 1 },
-    { h: "../map.html", t: "The Venn Map",       d: "The diagram reads without Persian", f: ["konesh"], fa: 1 },
-    { h: "../roles.html", t: "47 Social Roles",  d: "The expanded role book", f: ["konesh"], fa: 1 },
-    { h: "../evolution.html", t: "Table Evolution (1925–2026+)", d: "13 historical eras, 2 layers & 5 future tables", f: ["tarikh","konesh","shavahed"], fa: 1 },
     { h: "../europe.html", t: "The Europe Talk", d: "Slide mode and speaker notes", f: ["ravayat","shavahed"] },
     { h: "../downloads.html", t: "Downloads",    d: "Slides, QA documents, tools", f: ["shavahed"], fa: 1 }
   ] : [
-    { h: "parvande.html", t: "پروندهٔ سیمرغ", d: "از این‌جا شروع کن — هجده پرسش، جواب کوتاه", f: ["ravayat","shavahed","konesh"] },
-    { h: "index.html",  t: "نمایه",               d: "همه‌چیز، تخت و بی‌سلسله‌مراتب", f: [] },
+    { h: "../index.html", t: "سیمرغ ۲.۰ (خانه)", d: "از شناختن ایران تا ساختن آیندهٔ آن — ۷ پرده و پروژه‌ها", f: ["ravayat","konesh"] },
+    { h: "evolution.html", t: "تحول میز (۱۳۰۴–۱۴۰۵)", d: "۱۳ نقطهٔ عطف، نظریهٔ بازی، حلقه‌های علّی و شبیه‌ساز ABM", f: ["tarikh","konesh","shavahed"] },
+    { h: "map.html",    t: "نقشهٔ میز",            d: "نمودارِ ون — سه دایره، هفت ناحیه", f: ["konesh"] },
+    { h: "roles.html",  t: "۴۷ نقشِ اجتماعی",      d: "نسخهٔ گسترده‌ترِ نقش‌ها", f: ["konesh"] },
+    { h: "gam.html",    t: "قدمِ تو",              d: "۲۳ کارت — کوچک‌ترین قدمِ ممکن برای هر قشر", f: ["konesh"] },
+    { h: "game.html",   t: "متنِ کاملِ بازی",       d: "۱۲ دفتر، بی‌خلاصه", f: ["ravayat","konesh","tarikh"] },
+    { h: "parvande.html", t: "پروندهٔ سیمرغ", d: "هجده پرسش کلیدی با جواب کوتاه و منبع", f: ["ravayat","shavahed","konesh"] },
+    { h: "two-irans.html", t: "دو ایران",          d: "پانصد سال بالا رفتنِ روحانیت", f: ["tarikh","ravayat"] },
+    { h: "shared.html", t: "ایرانیان و اسرائیلی‌ها", d: "۴۷ سال دشمنی، ۲۶۰۰ سال رابطه", f: ["tarikh","shavahed"] },
+    { h: "timeline.html", t: "خطِ زمان",           d: "همان ادعاها، این بار روی زمان", f: ["shavahed","tarikh"] },
     { h: "data.html",   t: "میزِ داده",            d: "۸۴ ادعا، هر کدام با منبع و ردهٔ اعتبار", f: ["shavahed"] },
     { h: "problems.html", t: "نقشهٔ مشکل‌ها",       d: "دو محور: فراوانی و شدتِ زیسته", f: ["shavahed","konesh"] },
     { h: "audit.html",  t: "دفترِ ممیزی",          d: "چه چیزی این‌جا سست است — به قلمِ خودمان", f: ["shavahed"] },
@@ -70,17 +79,10 @@
     { h: "inspect.html", t: "بازرسیِ ادعا",        d: "یک سطر را خودتان بررسی و گزارش کنید", f: ["shavahed"] },
     { h: "health.html", t: "سلامتِ دیتاست",        d: "شمارنده‌های زنده و سازگاریِ عددهای سایت", f: ["shavahed"] },
     { h: "status.html", t: "وضعیتِ سند",           d: "تاریخِ بازبینی و آنچه پوشش داده نشده", f: ["shavahed"] },
-    { h: "timeline.html", t: "خطِ زمان",           d: "همان ادعاها، این بار روی زمان", f: ["shavahed","tarikh"] },
     { h: "library.html", t: "کتابخانه",           d: "۵۰ منبع، از جمله آن‌ها که ما را رد می‌کنند", f: ["shavahed"] },
-    { h: "shared.html", t: "ایرانیان و اسرائیلی‌ها", d: "۴۷ سال دشمنی، ۲۶۰۰ سال رابطه", f: ["tarikh","shavahed"] },
-    { h: "two-irans.html", t: "دو ایران",          d: "پانصد سال بالا رفتنِ روحانیت", f: ["tarikh","ravayat"] },
-    { h: "gam.html",    t: "قدمِ تو",              d: "۲۳ کارت — کوچک‌ترین قدمِ ممکن", f: ["konesh"] },
-    { h: "map.html",    t: "نقشهٔ میز",            d: "نمودارِ ون — سه دایره، هفت ناحیه", f: ["konesh"] },
-    { h: "roles.html",  t: "۴۷ نقشِ اجتماعی",      d: "نسخهٔ گسترده‌ترِ نقش‌ها", f: ["konesh"] },
-    { h: "evolution.html", t: "تحول میز (۱۳۰۴–۱۴۰۵)", d: "۱۳ نقطهٔ عطف تاریخی، دو لایه و ۵ میز آینده", f: ["tarikh","konesh","shavahed"] },
-    { h: "game.html",   t: "متنِ کاملِ بازی",       d: "۱۲ دفتر، بی‌خلاصه", f: ["ravayat","konesh","tarikh"] },
     { h: "europe.html", t: "ارائهٔ اروپا",          d: "دوزبانه، با حالتِ اسلاید", f: ["ravayat","shavahed"] },
-    { h: "downloads.html", t: "دانلود و منابع",    d: "پاورپوینت، سندهای QA، ابزارها", f: ["shavahed"] }
+    { h: "downloads.html", t: "دانلود و منابع",    d: "پاورپوینت، سندهای QA، ابزارها", f: ["shavahed"] },
+    { h: "index.html",  t: "نمایهٔ آزمایشگاه پَرِ سیمرغ", d: "فهرست پژوهشیِ همهٔ بخش‌های پَرِ سیمرغ", f: ["shavahed"] }
   ];
 
   function el(tag, attrs, html) {
@@ -96,12 +98,10 @@
   }
 
 
-  /* ══════════ نوارِ بالا ══════════ */
-  var bar = el("header", { id: "topbar" });
-  /* عنوانِ صفحه، و — اگر با لنگر آمده‌ایم — نامِ همان بخش به‌عنوان پلهٔ سوم.
-     بدونِ این، کلیک روی «میزِ نقد» آدم را وسطِ یک سندِ ۳۳۶ کیلوبایتی رها می‌کرد
-     بی‌آنکه بگوید کجاست. */
-  var PAGE_T = document.title.split("\u2014")[0].trim();
+  /* ══════════ نوارِ بالا — یکپارچه بدون تکرار بردکرامب ══════════ */
+  var dsBar = document.querySelector(".ds-crumbs");
+  var HAS_DS = !!dsBar;
+  var PAGE_T = document.title.split("\u2014")[0].split("|")[0].trim();
   function sectionName(id) {
     if (!id) return null;
     var el = document.getElementById(id);
@@ -116,30 +116,58 @@
     }
     return t && t.length < 60 ? t : null;
   }
-  var crumbs =
-    '<a class="crumb" href="' + BASE + 'index.html">' + (EN ? "Index" : "نمایه") + '</a>' +
-    '<span class="sep" aria-hidden="true">\u203a</span>' +
-    '<span class="crumb now" aria-current="page">' + esc(PAGE_T) + '</span>' +
-    '<span class="sep sec" aria-hidden="true" hidden>\u203a</span>' +
-    '<span class="crumb sec" id="tb-sec" hidden></span>';
 
-  bar.innerHTML =
-    '<button id="tb-menu" type="button" aria-label="' + esc(T.map) + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
-      '<path d="M4 7h16M4 12h16M4 17h10"/></svg><span>' + esc(T.all) + '</span></button>' +
-    '<nav id="tb-crumbs" aria-label="' + esc(T.youAre) + '">' + crumbs + '</nav>' +
-    '<div id="tb-act">' +
-      '<button id="tb-share" type="button" title="' + esc(T.share) + '">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-        'stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/>' +
-        '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
-        '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>' +
-        '<span>' + esc(T.share) + '</span></button>' +
-      (OTHER ? '<a id="tb-lang" href="' + OTHER + '" title="' + esc(T.langTitle) + '" ' +
-               'lang="' + (EN ? "fa" : "en") + '">' + esc(T.lang) + '</a>' : '') +
-    '</div>';
-  document.body.insertBefore(bar, document.body.firstChild);
-  document.body.classList.add("has-topbar");
+  if (HAS_DS) {
+    /* داخل دانش‌سرا: نوارِ .ds-crumbs خودِ بردکرامب یکتاست؛ دیگر نوارِ دومی ساخته نمی‌شود */
+    document.body.classList.add("has-ds-bar");
+    var mini = el("span", { "class": "par-tools" });
+    mini.innerHTML =
+      '<button id="tb-menu" class="par-btn par-pri" type="button" title="' + esc(T.map) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>' +
+        '<span>' + (EN ? "Simorgh" : "فهرست سیمرغ") + '</span></button>' +
+      '<button id="tb-theme" class="par-btn" type="button" title="' + esc(T.theme) + '">◐</button>' +
+      '<button id="tb-share" class="par-btn" type="button" title="' + esc(T.share) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>' +
+        '<span class="lbl">' + esc(T.share) + '</span></button>' +
+      (OTHER ? '<a id="tb-lang" class="par-btn" href="' + OTHER + '" title="' + esc(T.langTitle) + '" lang="' + (EN ? "fa" : "en") + '">' + esc(T.lang) + '</a>' : '');
+    var anchorBefore = dsBar.querySelector(".ds-here, .ds-sb, .ds-mapb");
+    if (anchorBefore) dsBar.insertBefore(mini, anchorBefore);
+    else dsBar.appendChild(mini);
+    function syncBarH() {
+      var h = dsBar.getBoundingClientRect().height;
+      if (h > 20) document.body.style.setProperty("--s-bar", Math.round(h) + "px");
+    }
+    syncBarH();
+    window.addEventListener("load", syncBarH);
+    window.addEventListener("resize", syncBarH);
+    setTimeout(syncBarH, 450);
+  } else {
+    var bar = el("header", { id: "topbar" });
+    var crumbs =
+      '<a class="crumb" href="' + BASE + 'index.html">' + (EN ? "Index" : "نمایه") + '</a>' +
+      '<span class="sep" aria-hidden="true">\u203a</span>' +
+      '<span class="crumb now" aria-current="page">' + esc(PAGE_T) + '</span>' +
+      '<span class="sep sec" aria-hidden="true" hidden>\u203a</span>' +
+      '<span class="crumb sec" id="tb-sec" hidden></span>';
+
+    bar.innerHTML =
+      '<button id="tb-menu" type="button" aria-label="' + esc(T.map) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+        '<path d="M4 7h16M4 12h16M4 17h10"/></svg><span>' + esc(T.all) + '</span></button>' +
+      '<nav id="tb-crumbs" aria-label="' + esc(T.youAre) + '">' + crumbs + '</nav>' +
+      '<div id="tb-act">' +
+        '<button id="tb-share" type="button" title="' + esc(T.share) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+          'stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/>' +
+          '<circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>' +
+          '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>' +
+          '<span>' + esc(T.share) + '</span></button>' +
+        (OTHER ? '<a id="tb-lang" href="' + OTHER + '" title="' + esc(T.langTitle) + '" ' +
+                 'lang="' + (EN ? "fa" : "en") + '">' + esc(T.lang) + '</a>' : '') +
+      '</div>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.body.classList.add("has-topbar");
+  }
 
   /* ══════════ کشو — یک فهرستِ تخت، با غربالِ وجه ══════════ */
   var groups =
@@ -367,17 +395,20 @@
   document.getElementById("shellclose").addEventListener("click", close);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.body.classList.contains("shell-open")) close();
-    else if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey)))
+    else if (!HAS_DS && (e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey)))
              && !e.target.closest("input,textarea,select")) { e.preventDefault(); open(); }
   });
 
-  document.getElementById("shelltheme").addEventListener("click", function () {
+  function toggleTheme() {
     var c = document.documentElement.getAttribute("data-theme");
     var dark = c ? c === "dark"
       : (window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches);
     document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
     try { localStorage.setItem("simorgh_theme", dark ? "light" : "dark"); } catch (e) {}
-  });
+  }
+  document.getElementById("shelltheme").addEventListener("click", toggleTheme);
+  var tbTheme = document.getElementById("tb-theme");
+  if (tbTheme) tbTheme.addEventListener("click", toggleTheme);
   try {
     var saved = localStorage.getItem("simorgh_theme");
     if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
@@ -638,22 +669,18 @@
     document.head.appendChild(lk);
   }
 
-  /* ── ۲) نشانِ شناور ── */
+  /* ── ۲) وضعیتِ سند — داخلِ فوترِ کشو (بدون پوشاندن محتوای صفحه با pill شناور) ── */
   if (here !== "status.html") {
-    var KEY = "simorgh-docstat-min", min = false;
-    try { min = localStorage.getItem(KEY) === "1"; } catch (e) {}
-    var b = document.createElement("div");
-    b.id = "docstat"; if (min) b.className = "min";
-    b.innerHTML = '<a href="' + ROOT + 'status.html" title="' + (EN ? "Document status" : "وضعیتِ سند") + '">' +
-      '<span class="dot" aria-hidden="true"></span><span class="l">' + (EN ? "Document status" : "وضعیتِ سند") + '</span>' +
-      '<span class="m">' + (EN ? "reviewed " + S.reviewedFa() + " · main text predates 2025–26"
-                               : "بازبینی " + S.reviewedFa() + " · متنِ اصلی از " + S.lag + " عقب است") + '</span></a>' +
-      '<button type="button" aria-label="' + (EN ? "Collapse" : "جمع‌کردن") + '">' + (min ? "‹" : "›") + '</button>';
-    document.body.appendChild(b);
-    b.querySelector("button").addEventListener("click", function () {
-      min = !min; b.classList.toggle("min", min); this.textContent = min ? "‹" : "›";
-      try { localStorage.setItem(KEY, min ? "1" : "0"); } catch (e) {}
-    });
+    var sFoot = document.querySelector("#shell .foot");
+    if (sFoot) {
+      var stNote = document.createElement("p");
+      stNote.style.marginTop = "10px";
+      stNote.innerHTML = '<a href="' + ROOT + 'status.html" style="color:var(--s-zar);font-weight:700">' +
+        (EN ? "Document status" : "وضعیتِ سند و ممیزی") + '</a> — ' +
+        (EN ? "reviewed " + S.reviewedFa() + " · main text predates 2025–26"
+            : "بازبینی " + S.reviewedFa() + " · جزئیات به‌روزرسانی‌ها در وضعیت سند");
+      sFoot.appendChild(stNote);
+    }
   }
 
   /* ── ۳) پرچمِ فرضِ کهنه ── */

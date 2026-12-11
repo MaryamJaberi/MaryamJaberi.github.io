@@ -14,13 +14,43 @@
   --s-text:#e9eaee; --s-muted:#98a1ae; --s-zar:#d9a441; --s-shangarf:#e0705c;
   --s-firuze:#4cc7b4; --s-lajvard:#7ba3e8;
   --s-shadow:0 4px 28px rgba(0,0,0,.55);
+  --paper:#161a21; --ink:#e9eaee; --ink-2:#c7cdd8; --ink-3:#98a1ae;
+  --surface-subtle:#1c212a; --line-strong:#384252; --primary:#4cc7b4;
 }}
 :root[data-theme="dark"]{
   --s-bg:#0e1116; --s-surface:#161a21; --s-surface2:#1c212a; --s-line:#2b323e;
   --s-text:#e9eaee; --s-muted:#98a1ae; --s-zar:#d9a441; --s-shangarf:#e0705c;
   --s-firuze:#4cc7b4; --s-lajvard:#7ba3e8;
   --s-shadow:0 4px 28px rgba(0,0,0,.55);
+  --paper:#161a21; --ink:#e9eaee; --ink-2:#c7cdd8; --ink-3:#98a1ae;
+  --surface-subtle:#1c212a; --line-strong:#384252; --primary:#4cc7b4;
 }
+:root[data-theme="light"]{
+  --paper:#f6f5f2; --ink:#16181d; --ink-2:#454c59; --ink-3:#666d7c;
+  --surface-subtle:#eceae5; --line-strong:#c9c4ba; --primary:#1e7d70;
+}
+body.has-ds-bar{--s-bar:46px}
+body.has-ds-bar .toc,body.has-ds-bar #bar{z-index:40!important}
+body.has-ds-bar #progbar{z-index:39!important}
+body.has-ds-bar .copybar{z-index:35!important}
+.ds-crumbs{align-items:center!important}
+.ds-crumbs .par-tools{display:inline-flex;align-items:center;gap:5px;flex:none;margin-inline-start:auto}
+.ds-crumbs .ds-mapb{margin-inline-start:0!important}
+.ds-crumbs .ds-here{max-width:190px}
+.ds-crumbs .par-btn{
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
+  font:600 .78rem/1.4 var(--s-fa,"Vazirmatn",system-ui,Tahoma,sans-serif);
+  padding:3px 10px;border-radius:999px;border:1px solid var(--s-line);
+  background:var(--s-surface);color:var(--s-text);text-decoration:none;transition:.15s;white-space:nowrap;
+}
+.ds-crumbs .par-btn:hover{border-color:var(--s-zar);color:var(--s-zar)}
+.ds-crumbs .par-btn.par-pri{border-color:color-mix(in srgb,var(--s-zar) 50%,var(--s-line));color:var(--s-zar)}
+.ds-crumbs .par-btn svg{width:13px;height:13px;flex:none}
+@media(max-width:720px){
+  .ds-crumbs .par-tools{margin-inline-start:0}
+  .ds-crumbs .ds-mapb{margin-inline-start:auto!important}
+}
+@media(max-width:640px){.ds-crumbs .par-btn .lbl{display:none}}
 :root:lang(en){ --s-fa:"Inter","Segoe UI",system-ui,sans-serif; }
 
 /* ══ نوارِ بالا ══ */
