@@ -52,14 +52,14 @@ h1{font-size:2rem;margin:.2em 0 .1em}
 <script>
 const fa = n => Number(n).toLocaleString("fa-IR");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const NEW = new Set(["simorgh/meet.html","core/library.html","core/insights.html","core/map.html","miyan/aces-columns.html","soc/stories/preference-falsification.html"]);
-const EXTRA = {"simorgh/meet.html":["میز آنلاین گوگل میت","ابزار اجرای شبِ صفر سیمرغ و بازی مافیای وارونه"],"core/library.html":["کتابخانهٔ یکپارچه","همهٔ کتاب‌ها و منابع روی قفسه"],"core/insights.html":["بینش‌ها","دانش‌سرا در عدد"],"core/map.html":["نقشهٔ پنج لایه",""],"miyan/aces-columns.html":["درون هر ستون (ACE)","گراف و حلقه‌های هر ستون"],"soc/stories/preference-falsification.html":["داستان‌ها: سکوت از سر تنهایی","داستان‌های واقعی و تصویرسازی داده"]};
+const NEW = new Set(["simorgh/par/evolution.html","core/library.html","core/insights.html","core/map.html","miyan/aces-columns.html","soc/stories/preference-falsification.html"]);
+const EXTRA = {"simorgh/par/evolution.html":["اطلس تحول میز مافیا و جنگ‌ها","از صفویه و مشروطه تا آبان ۹۸، ۱۴۰۵ و ۵ میز آینده"],"core/library.html":["کتابخانهٔ یکپارچه","همهٔ کتاب‌ها و منابع روی قفسه"],"core/insights.html":["بینش‌ها","دانش‌سرا در عدد"],"core/map.html":["نقشهٔ پنج لایه",""],"miyan/aces-columns.html":["درون هر ستون (ACE)","گراف و حلقه‌های هر ستون"],"soc/stories/preference-falsification.html":["داستان‌ها: سکوت از سر تنهایی","داستان‌های واقعی و تصویرسازی داده"]};
 const L = [
  {k:"1", t:"لایهٔ ۱ · علم به زبان ساده", d:"انسان، ذهن، جامعه و تاریخ چطور کار می‌کنند؟ مرجع بی‌طرف با منبع و رتبهٔ اعتبار.", c:"#0A6B60", rooms:[["psy","روان‌شناسی"],["soc","جامعه"],["phil","فلسفه"],["tabar","تبار و ژنتیک"],["tarikh","تاریخ و ایران‌شناسی"],["zaban","زبان و نشانه"],["miyan","ارتباط رشته‌ها"],["atlas","اطلس‌های میان‌رشته‌ای"]]},
  {k:"2", t:"لایهٔ ۲ · علم دربارهٔ ایران", d:"عددها و آمار واقعی ایران، اول حدس بزن و راستی‌آزمایی ادعاها.", c:"#A8481A", rooms:[["iran","عددها و ابزارهای ایران"]]},
  {k:"3", t:"لایهٔ ۳ · مشکل‌های امروز ما", d:"گره‌ها، ریشه‌یابی آسیب‌ها و ۲۴ مشکل اصلی ایران روی نقشه.", c:"#2A6F7A", rooms:[["link:naghshe.html","نقشهٔ مسئله"],["link:simorgh/par/problems.html","۲۴ مشکل اصلی"],["link:miyan/roots.html","ریشه‌یابی آسیب‌ها"]]},
  {k:"4", t:"لایهٔ ۴ · راه‌حل و ساختِ فردا", d:"نهادهای ضروری برای سر پا ماندن کشور + کمک فوری در بحران روانی.", c:"#2F6B4F", rooms:[["sakht","ساخت ایران و روز بعد"],["link:psy/topics/crisis.html","کمک فوری در بحران (۱۱۵ و ۱۲۳)"]]},
- {k:"5", t:"لایهٔ ۵ · سیمرغ و بازی مافیای وارونه", d:"شکستن تنهایی، بازی آنلاین با دوستان در گوگل میت، نقش‌ها و شروعِ جمعی.", c:"#5B4B8A", rooms:[["simorgh","ویکی سیمرغ، بازی شهر و میز گوگل میت"]]}
+ {k:"5", t:"لایهٔ ۵ · سیمرغ و بازی مافیای وارونه", d:"تبارشناسی مافیای پیوسته، اطلس جنگ‌ها و آبان ۹۸، بازی سه‌حالتهٔ شهر، سی مرغ و شروعِ جمعی.", c:"#5B4B8A", rooms:[["simorgh","ویکی سیمرغ، اطلس تحول میز مافیا و بازی شهر"]]}
 ];
 fetch("preview.json").then(r => r.json()).then(P => {
   const pages = Object.assign({}, Object.fromEntries(Object.entries(P.p).map(([k, v]) => [k, v])), EXTRA);

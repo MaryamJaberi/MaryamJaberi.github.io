@@ -58,14 +58,43 @@ p.sub{color:var(--ink-3);font-size:var(--small);margin:0 0 var(--s4);max-width:4
 footer.f{border-top:1px solid var(--line);padding-block:var(--s5);font-size:var(--small);color:var(--ink-3)}
 footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
 @media (max-width:640px){.stats{gap:var(--s4)}.stats b{font-size:1.35rem}.idx{columns:2 130px}}
+
+.hero-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:var(--s4)}
+.hero-srch{position:relative;flex:1 1 280px;max-width:460px}
+.hero-srch input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:10px 16px;border-radius:var(--r-full);border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.hero-srch input:focus{outline:2px solid var(--w);outline-offset:2px}
+.hero-hits{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.15);z-index:30;max-height:55vh;overflow:auto}
+.hero-hits a{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);font-size:var(--small)}
+.hero-hits a:hover{background:var(--surface)}
+.hero-hits small{color:var(--ink-3);white-space:nowrap}
+.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--r-full);background:var(--w);color:#fff;text-decoration:none;font-weight:700;font-size:var(--small);white-space:nowrap}
+.hero-cta:hover{opacity:.92}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+.hub-card{display:grid;gap:7px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-inline-start:3px solid var(--w);border-radius:var(--r-lg);background:var(--surface)}
+.hub-card.rich{border-inline-start-width:4px;background:color-mix(in srgb,var(--w) 5%,var(--surface))}
+.hub-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hub-head a{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;line-height:1.5}
+.hub-head a:hover{color:var(--w);text-decoration:underline}
+.hub-badges{display:flex;flex-wrap:wrap;gap:5px;flex:none}
+.hbadge{font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.hbadge.star{background:color-mix(in srgb,var(--w) 14%,var(--paper));border-color:color-mix(in srgb,var(--w) 45%,var(--line));color:var(--w);font-weight:700}
+.hub-sum{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hub-refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;align-items:center}
+.hub-refs span.rlbl{font-size:.72rem;color:var(--ink-3)}
+.hub-refs a{font-size:.74rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);text-decoration:none}
+.hub-refs a:hover{border-color:var(--w);color:var(--w)}
+.hub-refs a.xwiki{border-style:dashed;color:var(--w)}
+details.more-fld{margin-top:10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);padding:8px 14px}
+details.more-fld summary{cursor:pointer;font-size:var(--small);font-weight:600;color:var(--ink-2);padding:4px 0}
+details.more-fld .more-lst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+details.more-fld .more-lst a{font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);text-decoration:none;background:var(--surface)}
+details.more-fld .more-lst a:hover{border-color:var(--w);color:var(--ink)}
+details.more-fld .more-lst small{color:var(--ink-3);font-size:.7rem;margin-inline-start:4px}
+
 </style>
 <style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
 <body>
 <style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ ایران</a><i>›</i><b>ویکی ایران</b></nav><script src="../core/nav.js" defer></script>
-<header class="top"><div class="wrap">
- <a class="brand" href="../"><i></i>دانش‌سرا</a>
- <nav class="main"><a href="entries.html">همهٔ یادداشت‌ها</a><a href="#tools">ابزارها</a><a href="#subs">زیرمجموعه‌ها</a><a href="#bridges">پل به رشته‌ها</a><a href="#contents">فهرست مطالب</a><a href="#index">نمایهٔ واژه‌ها</a><a href="#roadmap">در راه</a></nav>
-</div></header>
 <main class="wrap">
  <section class="hero">
   <h1>ویکی ایران</h1>
@@ -76,8 +105,11 @@ footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
 <p style="margin:0 0 .6rem">کنار هر عدد یک <b>ردهٔ داده</b> می‌بینی: A یعنی پیمایش ملی یا مطالعهٔ داوری‌شدهٔ قوی، و D یعنی گمانه یا دادهٔ قدیمی. این رده دربارهٔ <b>کیفیتِ شواهد</b> است، نه دربارهٔ اهمیتِ موضوع.</p>
 <p style="margin:0;opacity:.75">جایی که پژوهشگران با هم اختلاف دارند، هر دو طرف آمده و «محل بحث» علامت خورده — نه اینکه یک طرف انتخاب شود.</p>
 </div>
-  <p class="sib">کنار این ویکی: <a href="../psy/">روان</a><a href="../soc/">جامعه</a><a href="../tabar/">تبار و ژنتیک</a><a href="../phil/">فلسفه</a><a href="../tarikh/">تاریخ و ایران‌شناسی</a><a href="../miyan/">ارتباط رشته‌ها</a><a href="../simorgh/">سیمرغ</a><a href="../sakht/">ساخت ایران</a></p>
-  <div class="stats"><div><b>۴۰</b><span>یادداشت</span></div><div><b>۳</b><span>حوزه</span></div><div><b>۲۷</b><span>نمودار</span></div><div><b>۵۱</b><span>منبع</span></div><div><b>۱۵</b><span>یافتهٔ مورد مناقشه</span></div></div>
+  
+  <div class="hero-bar">
+    
+    <a class="hero-cta" href="entries.html">مرور همهٔ یادداشت‌ها ←</a>
+  </div>
  </section>
 
  <section class="sec" id="subs">
@@ -105,17 +137,12 @@ footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
  </section>
 
  <section class="sec" id="contents">
-  <h2 class="sh" id="ds-s5">فهرست همهٔ مطالب</h2>
+  <h2 class="sh">مطالب به تفکیک حوزه و پیوند</h2>
   <p class="sub">یادداشت‌ها به تفکیک حوزهٔ دانشی که به آن می‌پردازند.</p>
   <section class="fld" id="f-0"><h3>روان <small>۶</small></h3><div class="lst"><a href="entries.html#child-sexual-abuse">آزار جنسی کودکان در ایران چقدر شایع است و قانون چه می‌گوید؟</a><a href="entries.html#drug-use-disorders">اختلال مصرف مواد غیرقانونی در ایران چقدر شایع است؟</a><a href="entries.html#happiness-rank">ایرانیان در سنجش جهانی شادکامی کجا ایستاده‌اند؟</a><a href="entries.html#suicide-rate">نرخ خودکشی در ایران در مقایسه با جهان چقدر است؟</a><a href="entries.html#mental-disorder-prevalence">چند درصد ایرانیان در یک سال اختلال روانی دارند؟</a><a href="entries.html#aces-prevalence">کودکان ایرانی چقدر تجربهٔ ناگوار کودکی دارند؟</a></div></section><section class="fld" id="f-1"><h3>جامعه <small>۲۸</small></h3><div class="lst"><a href="entries.html#press-freedom">آزادی رسانه در ایران در چه رتبه‌ای است؟</a><a href="entries.html#air-pollution-deaths">آلودگی هوا در ایران سالی چند نفر را می‌کشد؟</a><a href="entries.html#values-shift">ارزش‌های ایرانیان در دو دههٔ اخیر چگونه تغییر کرده؟</a><a href="entries.html#child-marriage">ازدواج کودکان در ایران چقدر رایج است؟</a><a href="entries.html#social-trust">اعتماد تعمیم‌یافتهٔ ایرانیان چقدر است؟</a><a href="entries.html#corruption-perceptions">ایران در شاخص ادراک فساد کجاست؟</a><a href="entries.html#groundwater-depletion">ایران چقدر از آب زیرزمینی‌اش را برداشته است؟</a><a href="entries.html#electricity-deficit">ایران چقدر برق کم دارد؟</a><a href="entries.html#world-heritage">ایران چند اثر در فهرست میراث جهانی دارد؟</a><a href="entries.html#political-attitudes-2026">ایرانیان پس از اعتراض‌های دی ۱۴۰۴ و جنگ ۱۴۰۴–۱۴۰۵ دربارهٔ تغییر چه می‌گویند؟</a><a href="entries.html#fertility">باروری در ایران چقدر و چگونه افت کرد؟</a><a href="entries.html#tehran-water-2025">بحران آب تهران در ۱۴۰۴–۱۴۰۵ چقدر جدی بود؟</a><a href="entries.html#inflation">تورم ایران در پانزده سال گذشته چقدر بوده است؟</a><a href="entries.html#road-deaths">جاده‌های ایران سالی چند نفر را می‌کشند؟</a><a href="entries.html#zagros-oak-decline">جنگل‌های بلوط زاگرس در چه حالی‌اند؟</a><a href="entries.html#violence-against-women">خشونت علیه زنان در خانه در ایران چقدر شایع است؟</a><a href="entries.html#executions-2025">در سال ۲۰۲۵ چند نفر در ایران اعدام شدند؟</a><a href="entries.html#lake-urmia">دریاچهٔ ارومیه چقدر از دست رفته است؟</a><a href="entries.html#religiosity">دین‌داری در ایران چقدر تغییر کرده است؟</a><a href="entries.html#land-subsidence">زمین ایران چقدر و کجا فرو می‌نشیند؟</a><a href="entries.html#urbanization">شهرنشینی در ایران چقدر و چقدر سریع بوده است؟</a><a href="entries.html#internet-shutdown-2026">قطع اینترنت ۱۴۰۵ چقدر طول کشید و چقدر هزینه داشت؟</a><a href="entries.html#gini">نابرابری درآمد در ایران چقدر است؟</a><a href="entries.html#poverty-rate">چند درصد ایرانیان زیر خط فقر زندگی می‌کنند؟</a><a href="entries.html#deserted-villages">چند روستای ایران خالی از سکنه شده است؟</a><a href="entries.html#emigration">چند پزشک و پرستار از ایران می‌روند؟</a><a href="entries.html#out-of-school-children">چند کودک در ایران بیرون از مدرسه‌اند؟</a><a href="entries.html#child-labour">چند کودک در ایران کار می‌کنند؟</a></div></section><section class="fld" id="f-2"><h3>تبار و ژنتیک <small>۶</small></h3><div class="lst"><a href="entries.html#thalassemia-screening">آیا غربالگری ملی تالاسمی در ایران کار کرد؟</a><a href="entries.html#steppe-ancestry">آیا ژنتیک «ورود آریایی‌ها» را تأیید می‌کند؟</a><a href="entries.html#consanguinity">ازدواج خویشاوندی در ایران چقدر رایج است؟</a><a href="entries.html#genetic-heterogeneity">ساختار ژنتیکی گروه‌های قومی ایران چگونه است؟</a><a href="entries.html#iranome">چرا تفسیر آزمایش ژنتیک در ایران به مرجع بومی نیاز دارد؟</a><a href="entries.html#zagros-neolithic">کشاورزان نخستین زاگرس از نظر ژنتیکی که بودند؟</a></div></section>
  </section>
 
- <section class="sec" id="index">
-  <h2 class="sh" id="ds-s6">نمایهٔ واژه‌ها</h2>
-  <p class="sub">۴۰ عنوان و نام دیگر، به ترتیب الفبا.</p>
-  <div class="idx"><div class="ig"><b>آ</b><div><a href="entries.html#press-freedom">آزادی رسانه در ایران در چه رتبه‌ای است؟</a><a href="entries.html#child-sexual-abuse">آزار جنسی کودکان در ایران چقدر شایع است و قانون چه می‌گوید؟</a><a href="entries.html#air-pollution-deaths">آلودگی هوا در ایران سالی چند نفر را می‌کشد؟</a><a href="entries.html#thalassemia-screening">آیا غربالگری ملی تالاسمی در ایران کار کرد؟</a><a href="entries.html#steppe-ancestry">آیا ژنتیک «ورود آریایی‌ها» را تأیید می‌کند؟</a></div></div><div class="ig"><b>ا</b><div><a href="entries.html#drug-use-disorders">اختلال مصرف مواد غیرقانونی در ایران چقدر شایع است؟</a><a href="entries.html#values-shift">ارزش‌های ایرانیان در دو دههٔ اخیر چگونه تغییر کرده؟</a><a href="entries.html#consanguinity">ازدواج خویشاوندی در ایران چقدر رایج است؟</a><a href="entries.html#child-marriage">ازدواج کودکان در ایران چقدر رایج است؟</a><a href="entries.html#social-trust">اعتماد تعمیم‌یافتهٔ ایرانیان چقدر است؟</a><a href="entries.html#corruption-perceptions">ایران در شاخص ادراک فساد کجاست؟</a><a href="entries.html#groundwater-depletion">ایران چقدر از آب زیرزمینی‌اش را برداشته است؟</a><a href="entries.html#electricity-deficit">ایران چقدر برق کم دارد؟</a><a href="entries.html#world-heritage">ایران چند اثر در فهرست میراث جهانی دارد؟</a><a href="entries.html#happiness-rank">ایرانیان در سنجش جهانی شادکامی کجا ایستاده‌اند؟</a><a href="entries.html#political-attitudes-2026">ایرانیان پس از اعتراض‌های دی ۱۴۰۴ و جنگ ۱۴۰۴–۱۴۰۵ دربارهٔ تغییر چه می‌گویند؟</a></div></div><div class="ig"><b>ب</b><div><a href="entries.html#fertility">باروری در ایران چقدر و چگونه افت کرد؟</a><a href="entries.html#tehran-water-2025">بحران آب تهران در ۱۴۰۴–۱۴۰۵ چقدر جدی بود؟</a></div></div><div class="ig"><b>ت</b><div><a href="entries.html#inflation">تورم ایران در پانزده سال گذشته چقدر بوده است؟</a></div></div><div class="ig"><b>ج</b><div><a href="entries.html#road-deaths">جاده‌های ایران سالی چند نفر را می‌کشند؟</a><a href="entries.html#zagros-oak-decline">جنگل‌های بلوط زاگرس در چه حالی‌اند؟</a></div></div><div class="ig"><b>خ</b><div><a href="entries.html#violence-against-women">خشونت علیه زنان در خانه در ایران چقدر شایع است؟</a></div></div><div class="ig"><b>د</b><div><a href="entries.html#executions-2025">در سال ۲۰۲۵ چند نفر در ایران اعدام شدند؟</a><a href="entries.html#lake-urmia">دریاچهٔ ارومیه چقدر از دست رفته است؟</a><a href="entries.html#religiosity">دین‌داری در ایران چقدر تغییر کرده است؟</a></div></div><div class="ig"><b>ز</b><div><a href="entries.html#land-subsidence">زمین ایران چقدر و کجا فرو می‌نشیند؟</a></div></div><div class="ig"><b>س</b><div><a href="entries.html#genetic-heterogeneity">ساختار ژنتیکی گروه‌های قومی ایران چگونه است؟</a></div></div><div class="ig"><b>ش</b><div><a href="entries.html#urbanization">شهرنشینی در ایران چقدر و چقدر سریع بوده است؟</a></div></div><div class="ig"><b>ق</b><div><a href="entries.html#internet-shutdown-2026">قطع اینترنت ۱۴۰۵ چقدر طول کشید و چقدر هزینه داشت؟</a></div></div><div class="ig"><b>ن</b><div><a href="entries.html#gini">نابرابری درآمد در ایران چقدر است؟</a><a href="entries.html#suicide-rate">نرخ خودکشی در ایران در مقایسه با جهان چقدر است؟</a></div></div><div class="ig"><b>چ</b><div><a href="entries.html#iranome">چرا تفسیر آزمایش ژنتیک در ایران به مرجع بومی نیاز دارد؟</a><a href="entries.html#mental-disorder-prevalence">چند درصد ایرانیان در یک سال اختلال روانی دارند؟</a><a href="entries.html#poverty-rate">چند درصد ایرانیان زیر خط فقر زندگی می‌کنند؟</a><a href="entries.html#deserted-villages">چند روستای ایران خالی از سکنه شده است؟</a><a href="entries.html#emigration">چند پزشک و پرستار از ایران می‌روند؟</a><a href="entries.html#out-of-school-children">چند کودک در ایران بیرون از مدرسه‌اند؟</a><a href="entries.html#child-labour">چند کودک در ایران کار می‌کنند؟</a></div></div><div class="ig"><b>ک</b><div><a href="entries.html#zagros-neolithic">کشاورزان نخستین زاگرس از نظر ژنتیکی که بودند؟</a><a href="entries.html#aces-prevalence">کودکان ایرانی چقدر تجربهٔ ناگوار کودکی دارند؟</a></div></div></div>
- </section>
-<section class="sec" id="roadmap"><h2 class="sh" id="ds-s7">در راه</h2><p class="sub">کارهایی که برای این ویکی مانده.</p><ul class="road"><li>ریشه‌یابی و شرح وضع موجود برای هر یادداشت، به‌صورت بخش جدا</li><li>یادداشت تازه برای حوزه‌هایی که هنوز دادهٔ ایرانی ندارند (فلسفه هیچ یادداشتی ندارد)</li><li>سری زمانی برای یادداشت‌هایی که فعلاً فقط یک عدد دارند</li></ul></section>
+ <section class="sec" id="roadmap"><h2 class="sh" id="ds-s7">در راه</h2><p class="sub">کارهایی که برای این ویکی مانده.</p><ul class="road"><li>ریشه‌یابی و شرح وضع موجود برای هر یادداشت، به‌صورت بخش جدا</li><li>یادداشت تازه برای حوزه‌هایی که هنوز دادهٔ ایرانی ندارند (فلسفه هیچ یادداشتی ندارد)</li><li>سری زمانی برای یادداشت‌هایی که فعلاً فقط یک عدد دارند</li></ul></section>
 </main>
 <footer class="f"><div class="wrap"><a href="../">دانش‌سرا</a><a href="entries.html">همهٔ یادداشت‌ها</a><a href="../atlas/sitemap.html">نقشهٔ سایت</a><a href="../core/contribute.html">مشارکت</a><a href="../core/sources.html">منابع</a></div></footer>
 <script>

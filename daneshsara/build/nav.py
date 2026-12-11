@@ -33,7 +33,7 @@ NAV = [   # پنج لایهٔ یکپارچهٔ دانش‌سرا: علم، عل�
  ['۲ · علم برای ایران', [['iran/', 'عددهای ایران با منبع'], ['iran/tools/guess.html', 'اول حدس بزن: ایران در عدد'], ['iran/tools/check.html', 'راستی‌آزمای ادعا'], ['iran/tools/media-mirror.html', 'آینهٔ رسانه‌ها'], ['core/seen.html', 'دیده‌ها در شبکه‌ها'], ['iran/tools/', 'همهٔ ابزارهای ایران']]],
  ['۳ · مشکل‌های امروز', [['naghshe.html', 'نقشهٔ مسئله'], ['miyan/roots.html', 'ریشه‌یابی آسیب‌ها'], ['simorgh/par/problems.html', '۲۴ مشکل اصلی']]],
  ['۴ · راه‌حل و ساخت', [['sakht/', 'ساخت ایران'], ['sakht/day.html', 'روز بعد'], ['sakht/work.html', 'صندلی‌های تخصصی'], ['psy/topics/crisis.html', 'کمک فوری در بحران (۱۱۵/۱۲۳)']]],
- ['۵ · سیمرغ و مافیا', [['simorgh/', 'ویکی سیمرغ'], ['simorgh/meet.html', 'میز آنلاین گوگل میت'], ['simorgh/sim.html', 'بازی ده‌نوبتهٔ شهر'], ['simorgh/birds.html', 'کارت‌های سی مرغ'], ['simorgh/par/roles.html', 'میز مافیای ایران'], ['core/contribute.html', 'از کجا شروع کنم و ممیزی منابع']]],
+ ['۵ · سیمرغ و مافیا', [['simorgh/', 'ویکی سیمرغ'], ['simorgh/par/evolution.html', 'اطلس تحول میز مافیا و جنگ‌ها'], ['simorgh/sim.html', 'بازی سه‌حالتهٔ شهر'], ['simorgh/birds.html', 'سی مرغ و هستهٔ ۵ نفره'], ['simorgh/transitions.html', 'گذارها و آزمون فریدون'], ['simorgh/par/roles.html', 'میز مافیای ایران (۴۷ نقش)'], ['core/contribute.html', 'از کجا شروع کنم و ممیزی منابع']]],
  ['آزمایشگاه‌ها', [['soc/tools/games.html', 'آزمایشگاه بازی'], ['soc/tools/compass.html', 'قطب‌نمای سیاسی'], ['phil/tools/thinking-lab.html', 'آزمایشگاه اندیشه'], ['psy/tools/', 'ابزارهای روان'], ['atlas/tools/', 'ابزارهای میان‌رشته‌ای']]],
  ['منابع و راهنما', [['core/sources.html', 'منابع'], ['core/people.html', 'چهره‌ها'], ['core/insights.html', 'دانش‌سرا در عدد'], ['atlas/sitemap.html', 'فهرست کامل سایت']]],
 ]

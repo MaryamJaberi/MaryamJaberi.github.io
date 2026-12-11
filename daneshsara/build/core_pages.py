@@ -19,13 +19,10 @@ S.sort(key=lambda x: (-(x['year'] or 0), x['cite']))
 HEAD = '''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>__T__ | هستهٔ مشترک | دانش‌سرا</title><meta name="description" content="__D__"><link rel="stylesheet" href="../core/design/tokens.css">
 <style>
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:var(--header-h)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)} .brand svg{width:26px;height:26px;color:var(--primary)}
-.crumbs{font-size:var(--small);color:var(--ink-2)} .crumbs a{color:var(--ink-2)}
-.lang{display:flex;gap:2px;border:1px solid var(--line-strong);border-radius:var(--r-full);padding:2px}
-.lang button{font:inherit;font-size:var(--chip);padding:4px 10px;border:0;border-radius:var(--r-full);background:transparent;color:var(--ink-2);cursor:pointer}
+.lang{display:inline-flex;gap:2px;border:1px solid var(--line-strong);border-radius:var(--r-full);padding:2px}
+.lang button{font:inherit;font-size:var(--chip);padding:3px 9px;border:0;border-radius:var(--r-full);background:transparent;color:var(--ink-2);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+footer.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4)}
 main{padding-block:var(--s6) var(--s16)} h1{margin:0 0 var(--s2)} .lead{color:var(--ink-2);max-width:70ch;margin:0 0 var(--s4)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--s5)}
 .bar input{font:inherit;flex:1;min-width:220px;padding:10px 14px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
@@ -43,11 +40,8 @@ main{padding-block:var(--s6) var(--s16)} h1{margin:0 0 var(--s2)} .lead{color:va
 .more{text-align:center;margin-top:var(--s5)} .more button{font:inherit;padding:8px 18px;border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
 footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 </style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>دانش‌سرا</span></a>
-<div class="crumbs"><a href="../" data-i="home">خانه</a> › <span data-i="h1">__T__</span></div>
-<div class="lang" role="group"><button data-l="fa" aria-pressed="true">فا</button><button data-l="en">EN</button><button data-l="nl">NL</button></div></div></header>
 <main class="wrap"><h1 data-i="h1">__T__</h1><p class="lead" data-i="lead"></p><div class="bar" id="bar"></div><div class="list" id="list"></div><div class="more" id="more"></div></main>
-<footer class="foot"><div class="wrap" data-i="foot"></div></footer>
+<footer class="foot"><div class="wrap"><div data-i="foot"></div><div class="lang" role="group" aria-label="زبان"><button data-l="fa" aria-pressed="true">فا</button><button data-l="en">EN</button><button data-l="nl">NL</button></div></div></footer>
 <script>
 const D = __DATA__;
 const WN = {fa:{psy:"روان",soc:"جامعه",tabar:"تبار",phil:"فلسفه",tarikh:"تاریخ"},en:{psy:"Mind",soc:"Society",tabar:"Lineage",phil:"Philosophy",tarikh:"History"},nl:{psy:"Geest",soc:"Samenleving",tabar:"Afstamming",phil:"Filosofie",tarikh:"Geschiedenis"}};
@@ -60,7 +54,7 @@ let q = "", w = "", shown = 60;
 '''
 TAIL = '''
 function i18n(){ document.documentElement.lang = L; document.documentElement.dir = L === "fa" ? "rtl" : "ltr"; document.querySelectorAll("[data-i]").forEach(el => el.textContent = T(el.dataset.i)); document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L)); document.title = T("h1") + (L === "fa" ? " | هستهٔ مشترک | دانش‌سرا" : " | Daneshsara"); render(); }
-document.querySelector(".lang").addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });
+const _langEl = document.querySelector(".lang"); if (_langEl) _langEl.addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });
 document.addEventListener("input", ev => { if (ev.target.id === "q") { q = ev.target.value.toLowerCase(); shown = 60; render(); const i = document.getElementById("q"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
 document.addEventListener("click", ev => { const b = ev.target.closest("[data-w]"); if (b) { w = b.dataset.w; shown = 60; render(); } if (ev.target.closest("[data-more]")) { shown += 100; render(); } });
 i18n();

@@ -15,7 +15,32 @@
 <link rel="stylesheet" href="assets/shell.css">
 <script defer src="assets/art.js"></script>
 <script defer src="assets/shell.js"></script>
-<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style>
+<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}
+/* Tab 6: Wars of Iran & the World */
+.wars-callout{border:1px solid color-mix(in srgb,var(--mafia) 45%,var(--line));border-inline-start:5px solid var(--mafia);border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--mafia) 6%,var(--surface));margin-bottom:16px}
+.wars-tolls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px;margin:12px 0}
+.toll-box{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface)}
+.toll-box .tn{font-size:1.25rem;font-weight:800;color:var(--mafia);line-height:1.2}
+.toll-box .ts{font-size:.76rem;font-weight:700;color:var(--ink);margin-top:4px}
+.toll-box .td{font-size:.74rem;color:var(--muted);line-height:1.65;margin-top:3px}
+.wars-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:860px){.wars-dual{grid-template-columns:1fr}}
+.war-col-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-radius:12px;margin-bottom:10px;font-weight:800;font-size:.95rem}
+.war-col-head.ir{background:color-mix(in srgb,var(--mafia) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--mafia) 35%,var(--line));color:var(--mafia)}
+.war-col-head.wd{background:color-mix(in srgb,var(--lajvard) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--lajvard) 35%,var(--line));color:var(--lajvard)}
+.war-card{border:1px solid var(--line);border-inline-start:4px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--surface);margin-bottom:11px;display:grid;gap:7px}
+.war-card.ir{border-inline-start-color:var(--mafia)}
+.war-card.wd{border-inline-start-color:var(--lajvard)}
+.war-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px}
+.war-card h4{margin:0;font-size:1rem;line-height:1.45}
+.war-yr{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface-2,var(--bg));border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.war-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;color:var(--muted)}
+.war-meta b{color:var(--ink)}
+.war-impact{font-size:.82rem;line-height:1.8;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--zar) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--zar) 25%,var(--line))}
+.war-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;color:var(--muted);padding-top:4px}
+.era-war-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--lajvard) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--lajvard) 25%,var(--line));font-size:.8rem;line-height:1.7}
+
+</style>
 <style>
 :root{
   direction:rtl;
@@ -510,6 +535,7 @@ footer.site p{margin:0 0 8px}
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">۳ · شبیه‌ساز ۲۰۰ عامل و مونت‌کارلو</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">۴ · نقشهٔ فاز و عمر نقش‌ها</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">۵ · جمعیت، شپلی و مقایسهٔ دو میز</button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">۶ · جنگ‌های ایران و جهان + آبان ۹۸</button>
     </nav>
   </div>
 </header>
@@ -547,7 +573,7 @@ footer.site p{margin:0 0 8px}
     <div class="evo-panel evo-panel-tight">
       <div class="row-bar">
         <div class="chips" id="eraFilters">
-          <button class="chip" aria-pressed="true" data-ef="all">همه (۱۹)</button>
+          <button class="chip" aria-pressed="true" data-ef="all">همه (۲۰)</button>
           <button class="chip" aria-pressed="false" data-ef="shadow">مافیای در سایه (پیش از ۵۷)</button>
           <button class="chip" aria-pressed="false" data-ef="king">عصر پهلوی و مشروطه</button>
           <button class="chip" aria-pressed="false" data-ef="leader">رهبران ج.ا</button>
@@ -566,7 +592,7 @@ footer.site p{margin:0 0 8px}
 
       <div class="scrubber">
         <span>تبارشناسی (صفویه و مشروطه)</span>
-        <input id="eraSlider" type="range" min="0" max="18" value="13" aria-label="اسلایدر نقاط عطف">
+        <input id="eraSlider" type="range" min="0" max="19" value="14" aria-label="اسلایدر نقاط عطف">
         <span>۵ میز احتمالی آینده</span>
       </div>
     </div>
@@ -882,11 +908,11 @@ footer.site p{margin:0 0 8px}
           <p class="sec-sub" style="margin-bottom:0">دو نقطهٔ عطف (یا میز امروز و یک میز آینده) را کنار هم بگذارید تا ببینید هم ترکیب نقش‌ها و هم ساختار نظریهٔ بازی چه تغییری کرده است.</p>
         </div>
         <div class="chips">
-          <button type="button" class="chip preset-cmp" data-a="0" data-b="13">تبار مشروطه ← امروز</button>
-          <button type="button" class="chip preset-cmp" data-a="2" data-b="4">مصدق (مافیای سه‌باله) ← تسخیر ۵۷</button>
-          <button type="button" class="chip preset-cmp" data-a="4" data-b="13">تسخیر ۵۷ ← امروز</button>
-          <button type="button" class="chip preset-cmp" data-a="13" data-b="16">امروز ← گذار میثاقی (آزمون فریدون)</button>
-          <button type="button" class="chip preset-cmp" data-a="13" data-b="14">امروز ← پادگان محاصره‌شده</button>
+          <button type="button" class="chip preset-cmp" data-a="e0" data-b="e13">تبار مشروطه ← امروز</button>
+          <button type="button" class="chip preset-cmp" data-a="e2" data-b="e4">مصدق (مافیای سه‌باله) ← تسخیر ۵۷</button>
+          <button type="button" class="chip preset-cmp" data-a="e10b" data-b="e13">آبان ۱۳۹۸ ← امروز</button>
+          <button type="button" class="chip preset-cmp" data-a="e13" data-b="f3">امروز ← گذار میثاقی (آزمون فریدون)</button>
+          <button type="button" class="chip preset-cmp" data-a="e13" data-b="f1">امروز ← پادگان محاصره‌شده</button>
         </div>
       </div>
 
@@ -906,6 +932,87 @@ footer.site p{margin:0 0 8px}
       <p class="sec-sub">شش متغیر ساختاری را تغییر دهید تا ببینید کدام میز احتمالی آینده با آن ترکیب هم‌راستا می‌شود، سیگنال‌های هشدار زودهنگام آن چیست و نقد متقابلش کدام است.</p>
       <div id="condControls" class="cond-grid"></div>
       <div id="futureMatchOutput"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 6: WARS OF IRAN & THE WORLD + ABAN 98 ==================== -->
+  <section id="panel-wars" class="hidden">
+    <div class="evo-panel">
+      <div class="wars-callout">
+        <div class="row-bar">
+          <div>
+            <span class="kicker" style="color:var(--mafia)">نقطهٔ عطفِ خونین داخلی · آبان ۱۳۹۸ (نوامبر ۲۰۱۹)</span>
+            <h2 class="sec-h" style="margin-top:6px">آبان ۱۳۹۸: خیزش بنزین، قطع یک‌هفته‌ای اینترنت و کشتار خیابانی</h2>
+          </div>
+          <div class="chips">
+            <button type="button" class="btn primary" id="btnJumpAban98">باز کردن میز مافیای آبان ۹۸ روی نمودار ون ←</button>
+            <a class="btn" href="../../tarikh/entries.html#aban-1398-november-2019">مدخل کامل در ویکی تاریخ ↗</a>
+          </div>
+        </div>
+        <p style="font-size:.88rem;line-height:1.9;margin:8px 0 4px">
+          بامداد جمعه ۲۴ آبان ۱۳۹۸ قیمت بنزین بدون اعلام قبلی سه‌برابر شد و اعتراض‌ها ظرف ۲۴ ساعت بیش از ۱۰۰ شهر — عمدتاً حاشیهٔ کلان‌شهرها و محله‌های کارگری (کرج، شهریار، اسلامشهر، ماهشهر، شیراز، کرمانشاه، اصفهان) — را دربرگرفت. برای نخستین بار اینترنت کل کشور حدود یک هفته به ۴ تا ۵ درصد افت کرد (NetBlocks). چون آمار تفکیکی رسمی منتشر نشد و خانواده‌ها زیر فشار بودند، برآورد منابع اصلی را با ذکر دقیق نام منبع کنار هم می‌آوریم:
+        </p>
+        <div class="wars-tolls">
+          <div class="toll-box">
+            <div class="tn num">≈ ۱٬۵۰۰ کشته</div>
+            <div class="ts">گزارش تحقیقی رویترز (دسامبر ۲۰۱۹)</div>
+            <div class="td">به نقل از سه مقام وزارت کشور ایران، طی کمتر از دو هفته (شامل دست‌کم ۱۷ نوجوان و حدود ۴۰۰ زن).</div>
+          </div>
+          <div class="toll-box">
+            <div class="tn num">&gt; ۱٬۰۰۰ کشته</div>
+            <div class="ts">برآورد وزارت خارجهٔ آمریکا (دسامبر ۲۰۱۹)</div>
+            <div class="td">اعلام برایان هوک (نمایندهٔ ویژهٔ وقت) دربارهٔ احتمال عبور تلفات از هزار نفر در سرکوب سراسری.</div>
+          </div>
+          <div class="toll-box">
+            <div class="tn num">۳۰۴ تا ۳۲۴+ نام مستند</div>
+            <div class="ts">عفو بین‌الملل (۲۰۲۰–۲۰۲۱)</div>
+            <div class="td">ثبت و احراز هویت فردبه‌فرد با نام و جزئیات؛ با تأکید صریح بر اینکه رقم واقعی به‌مراتب بالاتر است.</div>
+          </div>
+          <div class="toll-box">
+            <div class="tn num">۲۰۰ تا ۲۲۵ کشته</div>
+            <div class="ts">اعلام رسمی وزیر کشور ایران (خرداد ۱۳۹۹)</div>
+            <div class="td">اظهارات تلویزیونی عبدالرضا رحمانی فضلی بدون انتشار فهرست تفکیکی نام کشته‌شدگان؛ شامل شماری از نیروهای امنیتی.</div>
+          </div>
+        </div>
+        <div style="font-size:.8rem;color:var(--muted);line-height:1.8">
+          <strong>اثر ساختاری آبان ۹۸ بر میز مافیا:</strong> پایان قطعی امید به رقابت دو جناح (اصلاح‌طلب/اصولگرا)، پیوستن کارگران غیررسمی و حاشیه‌نشینان به جبههٔ عبور، واقعهٔ نیزار ماهشهر (نیویورک‌تایمز/عفو بین‌الملل در برابر تکذیب رسمی)، و تثبیت دکترین «خاموشی کامل اینترنت + شلیک مرگبار» که بعدها در ۱۴۰۱ و دی ۱۴۰۴ تکرار شد.
+        </div>
+      </div>
+
+      <div class="row-bar" style="margin-bottom:10px">
+        <div>
+          <span class="kicker">اطلس تطبیقی جنگ‌ها · UCDP / Correlates of War / Encyclopaedia Iranica / IISS</span>
+          <h2 class="sec-h" style="margin-top:6px">همهٔ جنگ‌های تاریخ ایران در کنار جنگ‌های بزرگ جهان</h2>
+          <p class="sec-sub" style="margin-bottom:0">
+            چگونه جنگ‌های ایران و زلزله‌های نظامی جهان (از دو جنگ جهانی و جنگ سرد تا جنگ هشت‌ساله، سوریه، اوکراین، غزه و جنگ مستقیم ۱۴۰۴–۱۴۰۵) مرزها، جمعیت و میز مافیای ایران را دگرگون کردند؟ همهٔ بازه‌های تلفات با نام منبع و بدون عددسازی قطعی آمده‌اند.
+          </p>
+        </div>
+        <div class="chips">
+          <a class="btn" href="../../tarikh/entries.html#iran-wars-overview">مدخل همهٔ جنگ‌های ایران ↗</a>
+          <a class="btn" href="../../tarikh/entries.html#major-world-wars-and-iran">مدخل جنگ‌های جهان و ایران ↗</a>
+        </div>
+      </div>
+
+      <div class="viz-box" style="margin-bottom:16px">
+        <div class="row-bar" style="margin-bottom:6px">
+          <strong style="font-size:.86rem">مقایسهٔ مقیاس انسانیِ جنگ‌های کلیدی ایران و جهان (مقیاس لگاریتمی بر پایهٔ بازهٔ منابع دانشگاهی UCDP / COW / اتابکی / رزو / UN)</strong>
+          <span class="badge b-i">🟢 مستند و 🟡 برآورد با بازهٔ عدم‌قطعیت</span>
+        </div>
+        <svg id="warsScaleSvg" viewBox="0 0 1040 360" style="width:100%;height:auto;min-width:560px;display:block" role="img" aria-label="نمودار مقیاس تلفات جنگ‌های ایران و جهان"></svg>
+      </div>
+
+      <div class="row-bar" style="margin-bottom:14px">
+        <div class="chips" id="warsFilters">
+          <button type="button" class="chip" aria-pressed="true" data-wf="all">همه (۲۸ جنگ و بحران)</button>
+          <button type="button" class="chip" aria-pressed="false" data-wf="iran">فقط جنگ‌های ایران (۱۴)</button>
+          <button type="button" class="chip" aria-pressed="false" data-wf="world">فقط جنگ‌های بزرگ جهان (۱۴)</button>
+          <button type="button" class="chip" aria-pressed="false" data-wf="modern">سدهٔ ۲۰ و ۲۱ (از ۱۹۱۴ تا ۱۴۰۵)</button>
+          <button type="button" class="chip" aria-pressed="false" data-wf="c21">سدهٔ ۲۱ (۲۰۰۱ تا ۱۴۰۵)</button>
+        </div>
+        <input id="warsSearch" type="search" class="search-in" placeholder="جست‌وجوی نام جنگ، سال یا اثر بر مافیا…">
+      </div>
+
+      <div id="warsDualGrid" class="wars-dual"></div>
     </div>
   </section>
 
@@ -1081,7 +1188,9 @@ const ROLE_META = {
   "میانجی آتش‌بس": { cat:"future", desc:"دولت‌های ثالث (قطر، پاکستان، عمان) و واسطه‌های فنی مدیریت وضعیت «نه جنگ، نه صلح».", power:"کاهش مقطعی تنش نظامی و گشایش محدود ارزی.", weak:"تثبیت قفل داخلی بدون حل بحران مشروعیت.", src:"رویترز/گروه بحران ۲۰۲۶" },
   "دولت موقتِ بی‌میثاق": { cat:"future", desc:"نهاد انتقالی پس از گسست ناگهانی بدون توافق پیشینی؛ میدان رقابت شدید جریان‌های سازمان‌یافته.", power:"سرعت در پرکردن خلأ اجرایی.", weak:"خطر تکرار انحصار پس از ۱۳۵۷ یا تشدید بی‌ثباتی.", src:"game.html (راه دوم)" },
   "بازیگر مسلح محلی": { cat:"future", desc:"گروه‌های مسلح منطقه‌ای یا شبه‌نظامی در صورت فروپاشی اقتدار مرکزی.", power:"کنترل میدانی بخش‌هایی از قلمرو.", weak:"تخریب زیرساخت و گره‌خوردن به مداخلهٔ خارجی.", src:"game.html (راه سوم)؛ گروه بحران" },
-  "آواره و مهاجر اجباری": { cat:"future", desc:"موج میلیونی جابه‌جایی اجباری در سناریوی جنگ تمام‌عیار یا درگیری داخلی.", power:"فشار انسانی و بحران منطقه‌ای.", weak:"تلفات سنگین انسانی و فروپاشی سرمایهٔ اجتماعی.", src:"game.html (دفتر هفتم)" }
+  "آواره و مهاجر اجباری": { cat:"future", desc:"موج میلیونی جابه‌جایی اجباری در سناریوی جنگ تمام‌عیار یا درگیری داخلی.", power:"فشار انسانی و بحران منطقه‌ای.", weak:"تلفات سنگین انسانی و فروپاشی سرمایهٔ اجتماعی.", src:"game.html (دفتر هفتم)" },
+  "دکترین قطع کامل اینترنت": { cat:"cur", desc:"خاموشی سراسری اینترنت جهانی تا ۴–۵٪ (نخستین بار در آبان ۱۳۹۸ به مدت یک هفته، تکرار در ۱۴۰۱ و دی ۱۴۰۴).", power:"تخریب آگاهی مشترک و پنهان‌کردن مقیاس سرکوب خیابانی.", weak:"هزینهٔ اقتصادی کلان و نفوذ ابزارهای ماهواره‌ای/آفلاین.", src:"NetBlocks (2019) · tarikh/entries.html#aban-1398-november-2019" },
+  "دادخواهان آبان": { cat:"cur", desc:"خانواده‌های کشته‌شدگان آبان ۱۳۹۸ (رویترز ~۱٬۵۰۰ / عفو ۳۲۴+ / وزیر کشور ۲۰۰–۲۲۵) که نخستین شبکهٔ افقی دادخواهی معاصر را ساختند.", power:"مشروعیت اخلاقی بی‌خدشه و پیوند دادن طبقات فرودست و متوسط.", weak:"تحت فشار شدید امنیتی و بازداشت برای تحمیل سکوت.", src:"رویترز ۲۰۱۹ · عفو بین‌الملل · tarikh/entries.html#aban-1398-november-2019" }
 };
 
 /* ==================== 14 HISTORICAL ERAS (CONTINUOUS MAFIA: SAFAVID/MASHRUTEH → 1405) + 5 FUTURES ==================== */
@@ -1556,9 +1665,9 @@ const ERAS = [
 
   {
     id:"e10", idx:9, type:["president","protest"], isFuture:false,
-    short:"۱۳۹۲–۱۴۰۰ روحانی، ۹۶ و ۹۸", years:"۱۳۹۲–۱۴۰۰ (۲۰۱۳–۲۰۲۱)",
-    title:"شبِ پنجم (روحانی، برجام، دی ۹۶ و آبان ۹۸): شکستِ نان و عبور از دو جناح",
-    tags:["رهبر: علی خامنه‌ای","رئیس‌جمهور: حسن روحانی","اعتراضات: دی ۱۳۹۶، کامیون‌داران ۹۷، آبان ۱۳۹۸"],
+    short:"۱۳۹۲–۹۷ روحانی، برجام و دی ۹۶", years:"۱۳۹۲–۱۳۹۷ (۲۰۱۳–۲۰۱۸)",
+    title:"شبِ پنجم الف (برجام، شوک ۱۳۹۷ و خیزش دی ۹۶): شکستِ نان و عبور از دو جناح",
+    tags:["رهبر: علی خامنه‌ای","رئیس‌جمهور: حسن روحانی","اعتراضات: دی ۱۳۹۶ (۱۰۰+ شهر) و اعتصاب کامیون‌داران ۹۷"],
     popM:83.0, popLabel:"۷۹٫۹ (سرشماری ۹۵) ← ۸۴ میلیون", shares:{m:14,c:74,i:12},
     metrics:[
       {k:"نرخ شهرنشینی",v:"۷۴٪ (سرشماری ۱۳۹۵)"},
@@ -1609,7 +1718,59 @@ const ERAS = [
   },
 
   {
-    id:"e11", idx:10, type:["president","protest"], isFuture:false,
+    id:"e10b", idx:10, type:["president","protest"], isFuture:false,
+    short:"آبان ۱۳۹۸ (۱۵۰۰+ و قطعی نت)", years:"آبان ۱۳۹۸ – ۱۳۹۹ (Nov 2019 – 2020)",
+    title:"شبِ پنجم ب (آبان خونین ۱۳۹۸): خیزش بنزین، خاموشی کامل اینترنت و سرکوب مرگبار",
+    tags:["رهبر: علی خامنه‌ای","رئیس‌جمهور: حسن روحانی","نقطهٔ عطف: بنزین ۳×، قطعی ۷روزهٔ اینترنت و کشتار آبان ۹۸"],
+    popM:83.5, popLabel:"≈۸۳٫۵ میلیون نفر", shares:{m:13,c:76,i:11},
+    metrics:[
+      {k:"برآورد رویترز (۳ مقام وز. کشور)",v:"≈۱٬۵۰۰ کشته (شامل ~۴۰۰ زن و ۱۷+ نوجوان)"},
+      {k:"عفو بین‌الملل / وز. کشور ایران",v:"۳۰۴–۳۲۴+ نام مستند / ۲۰۰–۲۲۵ اعلام رسمی"},
+      {k:"قطعی سراسری اینترنت (NetBlocks)",v:"≈۴–۵٪ اتصال به مدت یک هفته (نخستین بار)"},
+      {k:"گستره و کانون طبقاتی",v:"۱۰۰+ شهر · حاشیه‌نشین و کارگر غیررسمی"},
+      {k:"شوک جرقه (۲۴ آبان ۹۸)",v:"افزایش ناگهانی ۳۰۰٪ بنزین آزاد"},
+      {k:"پیامد انتخاباتی (اسفند ۹۸)",v:"سقوط تاریخی مشارکت و پایان کارت اصلاح"}
+    ],
+    simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: شکاف برگشت‌ناپذیر با طبقات فرودست + دکترین «خاموشی اینترنت و شلیک مستقیم»",
+    summary:"بامداد ۲۴ آبان ۱۳۹۸ قیمت بنزین ناگهان سه‌برابر شد و ظرف ۲۴ ساعت بیش از ۱۰۰ شهر — به‌ویژه حاشیهٔ کلان‌شهرها و محله‌های کارگری (کرج، شهریار، اسلامشهر، ماهشهر، شیراز، کرمانشاه، اصفهان) — شعله‌ور شدند. حکومت برای نخستین بار اینترنت کشور را حدود یک هفته به ۴–۵٪ رساند (NetBlocks) و با شلیک مستقیم پاسخ داد. برآورد تلفات در منابع متفاوت است: گزارش رویترز به نقل از سه مقام وزارت کشور حدود ۱٬۵۰۰ کشته (وزارت خارجهٔ آمریکا: بیش از ۱٬۰۰۰)، مستندسازی فردی عفو بین‌الملل ۳۰۴ تا ۳۲۴+ نام تأییدشده با تأکید بر بسیار بالاتر بودن رقم واقعی، و وزیر کشور وقت ایران حدود ۲۰۰ تا ۲۲۵ کشته. آبان ۹۸ (و واقعهٔ نیزار ماهشهر) هم پیوند نظام با پایگاه سنتی کم‌درآمد را شکست و هم امید به اصلاح انتخاباتی را تمام کرد.",
+    sources:"رویترز (۲۳ دسامبر ۲۰۱۹) · عفو بین‌الملل (۲۰۲۰–۲۱) · نیویورک‌تایمز (نیزار ماهشهر) · NetBlocks · مصاحبهٔ رحمانی فضلی (خرداد ۹۹) · tarikh/entries.html#aban-1398-november-2019",
+    dramaticFilter:["روایت‌ساز رسمی","مأمور گزینش و مجوز","جذب‌کننده با امتیاز","بازجو و پرونده‌ساز","خبرچین و شنود","همراه ناآگاه","منتقد مجاز","مأمور ناچار","مردد درون نظام","رانت‌خوار (نمایشی)","صاحب زیرساخت","شهروند عادی","آمارگر مستقل","صدای پرمخاطب","رابط داخل و خارج","ثبت‌کنندهٔ وقایع","شاهد","سنجندهٔ اعتبار","رصدگر اقتصاد","حامی و پوشش‌دهنده","ضامن","مترجم","ناظر مستقل","حساب پرسروصدا","قدرت خارجی"],
+    roles:[
+      {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله علی خامنه‌ای (حمایت صریح ۲۶ آبان)",tier:"🟢",note:"بستن راه عقب‌نشینی از گرانی بنزین و فرمان مهار سریع"},
+      {n:"سپاه",z:"M",f:"mafia",cnt:"≈۱۹۰ هزار (اعزام یگان‌های مسلح از جمله ماهشهر)",tier:"🟢",note:"نقش محوری در سرکوب سریع در ۷۲ ساعت اول"},
+      {n:"بسیج",z:"M",f:"mafia",cnt:"≈۴۰۰–۶۰۰ هزار فعال در مهار محلات و حاشیه",tier:"🟡",note:"تشدید شکاف با همسایگان و هم‌طبقه‌ای‌ها"},
+      {n:"امنیتی",z:"M",f:"mafia",cnt:"خاموشی کامل اینترنت (۴–۵٪) + پرونده‌سازی گسترده",tier:"🟢",note:"تولد دکترین دائمی «قطع سراسری نت در لحظهٔ سرکوب»"},
+      {n:"صداوسیما",z:"M",f:"mafia",cnt:"روایت «اغتشاشگر مسلح» و پخش اعترافات",tier:"🟢",note:"انکار رقم‌های کشته‌شدگان در تاریکی اینترنت"},
+      {n:"قاضی و زندانبان",z:"M",f:"mafia",cnt:"هزاران بازداشتی و صدور احکام سنگین/اعدام",tier:"🟢",note:"فشار امنیتی بر خانواده‌های داغدار برای سکوت"},
+      {n:"روحانیت",z:"M",f:"mafia",cnt:"≈۲۰۰ هزار (افزایش شدید فاصله با نسل جوان)",tier:"🟢",note:"کاهش سریع مرجعیت در پی سکوت در برابر سرکوب"},
+      {n:"مؤمن عمیق",z:"M",f:"mafia",cnt:"≈۱۳٪ جامعه",tier:"🟡",note:"انقباض بیشتر پایگاه وفادار"},
+      {n:"اصلاح‌طلب",z:"MC",f:"city",cnt:"دولت روحانی («صبح جمعه فهمیدم»)",tier:"🟢",note:"پایان عملی اعتبار انتخاباتی و میانجی‌گری اصلاح‌طلبی"},
+      {n:"ضابط خُرد",z:"MC",f:"mafia",cnt:"نیروی انتظامی و سربازان در ۱۰۰+ شهر",tier:"🟡",note:"مواجههٔ مستقیم با هم‌طبقه‌ای‌های حاشیه‌نشین"},
+      {n:"کارمند ناگزیر",z:"MC",f:"mafia",cnt:"≈۲٫۳۸ میلیون کارمند",tier:"🟢",note:"شوک هم‌زمان تورم و بی‌اعتمادی"},
+      {n:"رانت‌خوار",z:"MI",f:"mafia",cnt:"هلدینگ‌ها و منتفعان ارز ۴۲۰۰",tier:"🟢",note:"تشدید خشم عمومی از فساد هم‌زمان با گرانی بنزین"},
+      {n:"کاسب تحریم",z:"MI",f:"indie",cnt:"شبکهٔ دورزدن فشار حداکثری",tier:"🟡",note:"سود از تحریم هم‌زمان با فشار بر معیشت عمومی"},
+      {n:"حاشیه‌نشین",z:"C",f:"city",cnt:"≈۱۵–۲۰ میلیون (موتور اصلی آبان ۹۸)",tier:"🟢",note:"کانون خیزش در کرج، شهریار، اسلامشهر، ماهشهر، شیراز"},
+      {n:"کارگر غیررسمی",z:"C",f:"city",cnt:"≈۶۰٪ اشتغال (پیک، راننده، روزمزد)",tier:"🟢",note:"آسیب مستقیم از بنزین ۳× بدون هیچ صندوق حمایتی"},
+      {n:"شهر کوچک",z:"C",f:"city",cnt:"بیش از ۱۰۰ شهر در سراسر کشور",tier:"🟢",note:"تبدیل شدن شهرستان‌ها به کانون اصلی اعتراض"},
+      {n:"خانوادهٔ داغدار",z:"C",f:"city",cnt:"صدها تا حدود ۱٬۵۰۰ خانواده (برآوردهای متفاوت)",tier:"🟢",note:"تولد شبکهٔ «مادران و دادخواهان آبان»"},
+      {n:"طبقهٔ متوسط",z:"C",f:"city",cnt:"۵۶٪ واقعیت (در شوکِ خاموشی اینترنت)",tier:"🟢",note:"غافلگیری از سرعت سرکوب و نبود پیوند سازمانی با حاشیه"},
+      {n:"معلم و پرستار",z:"C",f:"city",cnt:"کادر درمانِ شاهد مجروحان در بیمارستان‌ها",tier:"🟢",note:"منبع اصلی ثبت غیررسمی تلفات در تاریکی اینترنت"},
+      {n:"بازنشسته",z:"C",f:"city",cnt:"تداوم اعتراضات معیشتی",tier:"🟢",note:"ثبات مطالبهٔ صنفی"},
+      {n:"پساادینی",z:"C",f:"city",cnt:"جهش سکولاریزاسیون (پیمایش گَمان ۱۳۹۹)",tier:"🟢",note:"گسست عمیق ارزشی پس از آبان و هواپیمای PS752"},
+      {n:"دیاسپورا",z:"CI",f:"city",cnt:"≈۲–۳٫۵ میلیون (تلاش برای رساندن صدای خاموش‌شده)",tier:"🟢",note:"مواجهه با سد تاریکی کامل ارتباطات"},
+      {n:"رسانهٔ خارج",z:"CI",f:"indie",cnt:"ثبت تدریجی ویدیوها و نام‌ها پس از وصل اینترنت",tier:"🟢",note:"انتشار گزارش‌های تحقیقی رویترز و عفو بین‌الملل"},
+      {n:"بازیگر خارجی",z:"I",f:"indie",cnt:"فشار حداکثری آمریکا + ترور سلیمانی (دی ۹۸) و PS752",tier:"🟢",note:"انباشت بحران خارجی درست دو ماه پس از آبان ۹۸"}
+    ],
+    born:["دکترین قطع کامل اینترنت","دادخواهان آبان"],
+    extinct:[{n:"افسانهٔ وفاداری پایدارِ حاشیه و کم‌درآمدها به نظام",why:"آبان ۱۳۹۸ دقیقاً در محله‌های کارگری و حاشیه‌ای منفجر شد و با شلیک مستقیم سرکوب گردید."}],
+    shifted:[
+      {n:"حاشیه‌نشین",from:"پایگاه سنتاً خاموش یا یارانه‌بگیر",to:"موتور خط مقدم اعتراض در ۱۰۰+ شهر (C)"},
+      {n:"امنیتی",from:"فیلترینگ شبکه‌ها",to:"خاموشی کامل سراسری اینترنت به مدت یک هفته (M)"}
+    ]
+  },
+
+  {
+    id:"e11", idx:11, type:["president","protest"], isFuture:false,
     short:"۱۴۰۰–۰۳ رئیسی و مهسا ۱۴۰۱", years:"۱۴۰۰–۱۴۰۳ (۲۰۲۱–۲۰۲۴)",
     title:"شبِ ششم (رئیسی و جنبش مهسا ۱۴۰۱): زن و نسل زد در مرکز میز، پیوند چهارگوش ایران",
     tags:["رهبر: علی خامنه‌ای","رئیس‌جمهور: ابراهیم رئیسی (درگذشت اردیبهشت ۱۴۰۳)","اعتراض: جنبش «زن، زندگی، آزادی» ۱۴۰۱"],
@@ -2131,6 +2292,9 @@ const ERAS = [
   }
 ];
 ERAS.forEach((e, i) => { e.idx = i; });
+const idxOf = id => ERAS.findIndex(e => e.id === id);
+const HIST_COUNT = ERAS.filter(e => !e.isFuture).length;
+const TODAY_IDX = idxOf("e13");
 
 /* ==================== 1,014-TRANSCRIPT LINEAGE, VIDEO CITATIONS & MULTI-VOICE MAP (ALL 19 ERAS) ==================== */
 const ERA_CORPUS = {
@@ -2145,6 +2309,7 @@ const ERA_CORPUS = {
   e8:  { lineage:"اصلاحات در برابر «حاکم موازی» (۱۳۷۶–۱۳۸۴): عبور طبقهٔ متوسط شهری از ۵۰٪ و واکنش به قتل‌های زنجیره‌ای، اصلاحات را بالا آورد؛ اما «فرمالیسم گفت‌وگو» (آرمان امیری) در تیر ۷۸ و وتوی نهادهای انتصابی به دیوار مافیای اصلی خورد.", srcIds:["am-reform","im-war","gn-mod"] },
   e9:  { lineage:"جهش بزرگ به «سرمایه‌داری مافیایی و خصولتی» (۱۳۸۴–۱۳۹۲): بزرگ‌ترین واگذاری تاریخ ایران زیر نظر احمدی‌نژاد رخ داد (۲٬۸۰۰ میلیارد تومان در ۱٫۵ سال، ۳۶٪ «رد دیون» به نهادهای نظامی)؛ معوقات بانکی از ۱۲ به ۲۶۰ همت جهش کرد و «نئولیبرالیسم با مهر و تسبیح» در سپاه، قم و کیهان ریشه دواند.", srcIds:["ef-neolib","aa-oligar","gn-jeb","gn-mafia"], debateId:"economy-mafia" },
   e10: { lineage:"قفل خصولتی در برابر تحریم و فاز براندازی (۱۳۹۲–۱۴۰۰): حتی رئیس‌جمهورِ درون‌ساختاری (روحانی) در شهریور ۹۷ اعتراف کرد صادرکنندگان خصولتی ارز را برای بالا بردن دلار نگه می‌دارند؛ ناامیدی از صندوق در دی ۹۶ و آبان ۹۸ جامعه را وارد فاز گذار کرد.", srcIds:["gn-jeb","im-war","gn-mafia"], debateId:"economy-mafia" },
+  e10b:{ lineage:"آبان خونین ۱۳۹۸ (نقطهٔ بی‌بازگشت): سه‌برابر شدن ناگهانی بنزین پس از شوک ارزی ۹۷ و رانت ارز ۴۲۰۰، کارگران غیررسمی و حاشیه‌نشینان بیش از ۱۰۰ شهر را به خیابان آورد. حکومت برای نخستین بار با خاموشی کامل یک‌هفته‌ای اینترنت (۴–۵٪، NetBlocks) و شلیک مرگبار پاسخ داد (برآورد رویترز از ۳ مقام وزارت کشور: ~۱٬۵۰۰ کشته؛ وزارت خارجهٔ آمریکا: >۱٬۰۰۰؛ عفو بین‌الملل: ۳۰۴–۳۲۴+ نام مستند؛ وزیر کشور ایران: ۲۰۰–۲۲۵). پس از آبان ۹۸ و سقوط پرواز PS752، گسست جامعه از کل ساختار سیاسی دائمی شد.", srcIds:["gn-jeb","im-war","gn-mafia"], debateId:"economy-mafia" },
   e11: { lineage:"شوک معیشتی، مداخلهٔ امنیتی و خیزش ۱۴۰۱ (۱۴۰۰–۱۴۰۳): حضور مستقیم رئیس اطلاعات سپاه در جلسهٔ غیرعلنی مجلس (زمستان ۱۴۰۰) برای حذف ارز ۴۲۰۰ تورم ۵۱٫۵٪ غذا را در خرداد ۱۴۰۱ رقم زد و همراه با «مولدسازی» و بحران مشروعیت به خیزش «زن، زندگی، آزادی» گره خورد.", srcIds:["ef-neolib","im-war","ds-extractive"] },
   e12: { lineage:"جمع‌بندی ۱۴۰۵ — ۵ خوانش از مافیای حاکم در دی ۱۴۰۴ و پس از جنگ: (۱) سرمایه‌داری مافیاییِ غنی‌نژاد (تانک روی باند فرودگاه، مزارع بیت‌کوین)، (۲) الیگارشی همبستهٔ علیزاده/فرزانه، (۳) دولت‌سوزی خصولتیِ جبرائیلی (۲۰ میلیارد دلار ارز بازنگشته)، (۴) نهادهای استخراجی و دشمن‌تراشیِ صبوری، و (۵) ~۲۰ کارتل نظامی–اقتصادیِ موازی (وکیلی) در کنار تهی‌شدن نهادهای رسمی از ۹ اسفند و گسل خلافت‌گرایی.", srcIds:["gn-mafia","gn-jeb","aa-oligar","ds-extractive","vk-cartels","im-war","gn-mod"], debateId:"economy-mafia" },
   e13: { lineage:"میزِ امروز (آذر ۱۴۰۵ — پیوند ۱۰۱۴ ترنسکریپت و ۴۷ نقش): تقاطع بن‌بست پس از دی خونین ۱۴۰۴ و جنگ ۱۴۰۴–۱۴۰۵ با کارتل‌های موازی، گسل خلافت‌گرایی و شکافِ میان اکثریت ناراضی و قفل‌های هماهنگی (مهِ کوران، ترس/خشم انقباضی وکیلی، سم‌پاشی «این از ماستِ» صبوری).", srcIds:["im-war","im-5scen","vk-cartels","gn-mafia","gn-jeb","mk-nonviol","ds-civic","vk-mehr","sg-gametheory"], debateId:"transition-path" },
@@ -2378,6 +2543,25 @@ const GAME_MODELS = {
         { pc: 3, pm: 1, desc: "توافق جامع داخلی و خارجی" }
       ],
       eqNote: "قطع اینترنت نامتقارنی اطلاعاتی را ناگهان جهش داد و هزینهٔ هماهنگی میان شهرها را بالا برد."
+    }
+  },
+  e10b: {
+    gameType: "بازی خاموشی اطلاعاتی (Blackout) و سرکوب برق‌آسا در برابر خیزش بی‌سازمان (آبان ۱۳۹۸)",
+    shapley: { m: 80, c: 13, i: 7 }, coord: 58, asym: 84,
+    crux: "گرانی ناگهانی ۳۰۰٪ بنزین آستانهٔ کوران را در بیش از ۱۰۰ شهر و محله‌های کارگری شکاند، اما حکومت با قطع کامل اینترنت (تخریب آگاهی مشترک) و شلیک مستقیم ظرف ۷۲ ساعت خیابان را بست — چون میان حاشیه، طبقهٔ متوسط و گلوگاه‌های رسمی هیچ سازماندهی و صندوق حمایتی وجود نداشت.",
+    badTrap: "خیزش ناگهانی و پراکنده بدون نقطهٔ کانونی، بدون شبکهٔ آفلاین و بدون سپر حمایتی در برابر حاکمی که هزینهٔ کشتار را زیر تاریکی اینترنت پنهان می‌کند.",
+    mda: { m: "خاموشی سراسری اینترنت (NetBlocks ۴–۵٪)، اعزام یگان مسلح، شلیک مستقیم (نیزار ماهشهر) و انکار آماری", d: "انفجار ناگهانی حاشیه ← قطع ارتباط میان شهرها ← سرکوب تک‌تک کانون‌ها پیش از پیوستن طبقهٔ متوسط و اعتصاب", a: "شوکِ عمیقِ جمعی، پایان همیشگی کارت اصلاح‌طلبی و تولد شبکهٔ دادخواهان آبان" },
+    matrix: {
+      rowPlayer: "حاشیه و شهروندان بی‌سازمان", colPlayer: "مافیای حاکم (در تاریکی اینترنت)",
+      rowLabels: ["فوران ناگهانی خیابانی بی‌سپر", "سکوت و تحمل گرانی ۳×"],
+      colLabels: ["قطع کامل اینترنت + شلیک مرگبار", "عقب‌نشینی از قیمت بنزین"],
+      cells: [
+        { pc: -8, pm: 4, desc: "سرکوب خونین آبان ۹۸ (۲۰۰–۲۲۵ رسمی تا ~۱۵۰۰ رویترز) + سقوط مشروعیت", nash: true },
+        { pc: 7, pm: -6, desc: "عقب‌نشینی حاکم و جسورشدن موج بعدی" },
+        { pc: -3, pm: 7, desc: "تحمیل گرانی بی‌هزینه برای حاکم" },
+        { pc: 4, pm: 2, desc: "اصلاح شفاف یارانه با توافق (خارج از تعادل)" }
+      ],
+      eqNote: "از نگاه هستهٔ سخت، عقب‌نشینی پس از شروع اعتراض (+۶−) پرهزینه‌تر از سرکوب در تاریکی (+۴) ارزیابی شد؛ این تعادلِ خونین نشان داد بدون سازماندهی، سپر اعتصاب و شکستن انحصار ارتباطی، فورانِ صرفاً ناگهانی بیشترین هزینهٔ انسانی را بر شهر تحمیل می‌کند."
     }
   },
   e11: {
@@ -2667,7 +2851,7 @@ const STRATEGIC_AUDIT = {
 };
 
 /* ==================== APP STATE ==================== */
-let currentEraIdx = 13; // Today (Azar 1405 — 14th historical era, index 13)
+let currentEraIdx = TODAY_IDX;
 let activeEraFilter = "all";
 let layerMode = "dual"; // 'dual' | 'social' | 'dramatic'
 let selectedKey = null; // { layer: 'social'|'dramatic', name: string }
@@ -2787,7 +2971,7 @@ function renderEraHeader() {
           ${e.tags.map(t => `<span class="etag">${t}</span>`).join("")}
         </div>
         <h2 style="font-size:clamp(1.45rem,3vw,2.05rem)">${e.title}</h2>
-        <p class="era-summary">${e.summary}</p>
+        <p class="era-summary">${e.summary}</p>${ERA_WAR_CONTEXT[e.id] ? `<div class="era-war-strip"><strong>🌍 زمینهٔ جنگی ایران و جهان در این دوره:</strong> <span>${ERA_WAR_CONTEXT[e.id]}</span> <button type="button" class="chip" style="margin-inline-start:auto;padding:2px 10px;font-size:.74rem" data-open-wars>مقایسه در تب جنگ‌ها ←</button></div>` : ""}
       </div>
       <div class="share-box">
         <div class="share-row"><span class="muted">جمعیت ایران:</span><strong class="num">${e.popLabel}</strong></div>
@@ -2923,7 +3107,7 @@ function drawVennInto(svgEl, items, layerType, era, peers) {
     n.textContent = t; svgEl.appendChild(n);
   });
 
-  const prevEra = (!era.isFuture && currentEraIdx > 0) ? ERAS[currentEraIdx - 1] : (era.isFuture ? ERAS[13] : null);
+  const prevEra = (!era.isFuture && currentEraIdx > 0) ? ERAS[currentEraIdx - 1] : (era.isFuture ? ERAS[TODAY_IDX] : null);
   const prevMap = {};
   if (prevEra) prevEra.roles.forEach(r => { prevMap[r.n] = r; });
   const prevDramSet = new Set(prevEra ? getEraDramaticList(prevEra).map(c => c.n) : []);
@@ -3243,7 +3427,7 @@ function getAllSocialNames() { const s = new Set(); ERAS.forEach(e => e.roles.fo
 function renderLifecycleMatrix() {
   const allRoles = getAllSocialNames();
   document.getElementById("kpiTotalRoles").textContent = faN(allRoles.length) + " + " + faN(DRAMATIC_CHARS.length);
-  const histEras = ERAS.slice(0, 14);
+  const histEras = ERAS.slice(0, HIST_COUNT);
   const curSet = new Set(ERAS[13].roles.map(r => r.n));
   const stats = { extinct:0, persistent:0, post88:0, futureOnly:0 };
 
@@ -3682,11 +3866,11 @@ function classifyABMOutcome(world, p, macroJitter=0) {
 }
 
 const ATTRACTOR_META = {
-  f1: { name:"الف · پادگان محاصره‌شده", col:"var(--mafia)", idx:14 },
-  f2: { name:"ب · فرسایش و آتش‌بس شکننده", col:"var(--indie)", idx:15 },
-  f3: { name:"ج · گذار میثاقی (سیمرغ)", col:"var(--city)", idx:16 },
-  f4: { name:"د · گسست سریعِ بی‌نقشه", col:"var(--zar)", idx:17 },
-  f5: { name:"هـ · چرخهٔ خشونت و چندپارگی", col:"#9333ea", idx:18 }
+  f1: { name:"الف · پادگان محاصره‌شده", col:"var(--mafia)", idx:idxOf("f1") },
+  f2: { name:"ب · فرسایش و آتش‌بس شکننده", col:"var(--indie)", idx:idxOf("f2") },
+  f3: { name:"ج · گذار میثاقی (سیمرغ)", col:"var(--city)", idx:idxOf("f3") },
+  f4: { name:"د · گسست سریعِ بی‌نقشه", col:"var(--zar)", idx:idxOf("f4") },
+  f5: { name:"هـ · چرخهٔ خشونت و چندپارگی", col:"#9333ea", idx:idxOf("f5") }
 };
 
 function drawABMCanvas() {
@@ -3865,7 +4049,7 @@ function initABMLab() {
 let phaseZoom = "all"; // 'all' | 'modern'
 const PHASE_LABEL_OFF = {
   e0:[0,-18], e1:[0,24], e2:[0,-18], e3:[28,16], e4:[0,-18], e5:[-34,4], e6:[0,-16], e7:[-28,22],
-  e8:[-34,20], e9:[34,6], e10:[32,20], e11:[-36,-16], e12:[36,-12], e13:[-40,-2],
+  e8:[-34,20], e9:[34,6], e10:[32,20], e10b:[40,-4], e11:[-36,-16], e12:[36,-12], e13:[-40,-2],
   f1:[0,26], f2:[-38,24], f3:[16,-22], f4:[0,-22], f5:[0,-22]
 };
 function renderPhaseSpace() {
@@ -3966,9 +4150,9 @@ function renderPhaseSpace() {
 
 /* ==================== TAB 5: POPULATION vs SHAPLEY POWER + COMPARE & CONDITIONS ==================== */
 const ERA_YEARS = ["مشروطه","۱۳۰۴","۱۳۲۰","۱۳۳۲","۱۳۵۷","۱۳۵۸","۱۳۶۰","۱۳۶۸","۱۳۷۶","۱۳۸۴","۱۳۹۲","۱۴۰۰","۱۴۰۳","۱۴۰۵"];
-let demoEraIdx = 13;
+let demoEraIdx = TODAY_IDX;
 function renderPopChart() {
-  const hist = ERAS.slice(0, 14);
+  const hist = ERAS.slice(0, HIST_COUNT);
   const svg = document.getElementById("popChartSvg");
   svg.innerHTML = "";
   const maxPop = 95, padL = 44, padR = 14, padT = 22, padB = 46, W = 680, H = 265;
@@ -4005,7 +4189,7 @@ function renderPopChart() {
 }
 
 function renderShapleyChart() {
-  const hist = ERAS.slice(0, 14);
+  const hist = ERAS.slice(0, HIST_COUNT);
   const svg = document.getElementById("shapleyChartSvg");
   if (!svg) return;
   svg.innerHTML = "";
@@ -4132,28 +4316,28 @@ const condState = { war:"standoff", elite:"cohesive", inst:"absent", violence:"l
 function evaluateFutureMatch() {
   const s = condState, matches = [];
   if (s.violence === "armed" || (s.war === "escalation" && s.elite === "collapse")) {
-    matches.push({ idx:18, level:"هم‌راستایی مستقیم", reason:"تلاقی تشدید جنگ خارجی یا خشونت مسلحانه با نبود چارچوب عدالت انتقالی، دقیقاً مسیر «چرخهٔ خشونت و چندپارگی» (راه سوم پَرِ سیمرغ) را فعال می‌کند." });
+    matches.push({ idx:idxOf("f5"), level:"هم‌راستایی مستقیم", reason:"تلاقی تشدید جنگ خارجی یا خشونت مسلحانه با نبود چارچوب عدالت انتقالی، دقیقاً مسیر «چرخهٔ خشونت و چندپارگی» (راه سوم پَرِ سیمرغ) را فعال می‌کند." });
   }
   if (s.inst === "built" && s.violence === "low" && s.justice === "clear" && (s.elite === "split" || s.strike === "coordinated")) {
-    matches.push({ idx:16, level:"هم‌راستایی مستقیم", reason:"ساخته‌شدن ۱۰ نقش نساخته، خشونت پایین، اعتصاب در گلوگاه‌ها و تضمین عدالت انتقالی هر سه شرط «گذار میثاقی و بسته شدن حلقهٔ سیمرغ» را هم‌زمان کامل می‌کند." });
+    matches.push({ idx:idxOf("f3"), level:"هم‌راستایی مستقیم", reason:"ساخته‌شدن ۱۰ نقش نساخته، خشونت پایین، اعتصاب در گلوگاه‌ها و تضمین عدالت انتقالی هر سه شرط «گذار میثاقی و بسته شدن حلقهٔ سیمرغ» را هم‌زمان کامل می‌کند." });
   }
   if ((s.elite === "collapse" || (s.elite === "split" && s.strike === "coordinated")) && s.inst === "absent" && s.violence === "low") {
-    matches.push({ idx:17, level:"هم‌راستایی مستقیم", reason:"وقتی شکاف/فروپاشی امنیتی یا شوک اعتصاب پیش از ساخته شدن میثاق و نهادهای گذار رخ دهد، میز وارد «گسستِ سریعِ بی‌نقشه» (راه دوم) می‌شود." });
+    matches.push({ idx:idxOf("f4"), level:"هم‌راستایی مستقیم", reason:"وقتی شکاف/فروپاشی امنیتی یا شوک اعتصاب پیش از ساخته شدن میثاق و نهادهای گذار رخ دهد، میز وارد «گسستِ سریعِ بی‌نقشه» (راه دوم) می‌شود." });
   }
   if (s.elite === "cohesive" && s.war === "escalation" && s.inst === "absent") {
-    matches.push({ idx:14, level:"هم‌راستایی مستقیم", reason:"تشدید محاصره/جنگ در کنار انسجام فرماندهی سپاه و نبود فرایند تأسیس، ساختار را به سوی «پادگان محاصره‌شده» و حذف کامل نمای انتخاباتی سوق می‌دهد." });
+    matches.push({ idx:idxOf("f1"), level:"هم‌راستایی مستقیم", reason:"تشدید محاصره/جنگ در کنار انسجام فرماندهی سپاه و نبود فرایند تأسیس، ساختار را به سوی «پادگان محاصره‌شده» و حذف کامل نمای انتخاباتی سوق می‌دهد." });
   }
   if (s.elite === "cohesive" && (s.war === "standoff" || s.war === "truce") && s.strike === "none") {
-    matches.push({ idx:15, level:"هم‌راستایی مستقیم", reason:"حفظ انسجام هستهٔ حاکم همراه با کاهش مقطعی تنش (آتش‌بس شکننده) و مهار اعتصاب‌ها، تعادل «فرسایش بلند و معاملهٔ تاکتیکی» (راه صفر) را بازتولید می‌کند." });
+    matches.push({ idx:idxOf("f2"), level:"هم‌راستایی مستقیم", reason:"حفظ انسجام هستهٔ حاکم همراه با کاهش مقطعی تنش (آتش‌بس شکننده) و مهار اعتصاب‌ها، تعادل «فرسایش بلند و معاملهٔ تاکتیکی» (راه صفر) را بازتولید می‌کند." });
   }
   if (!matches.length) {
     if (s.inst === "built" && s.violence === "low") {
-      matches.push({ idx:16, level:"حرکت به‌سوی آستانه", reason:"نهادهای هماهنگی و کم‌خشونتی آماده شده‌اند، اما برای جابه‌جایی میز همچنان به شکاف در لایه‌های میانی (MC) یا اعتصاب گلوگاه‌های رسمی نیاز است." });
-      matches.push({ idx:15, level:"وضعیت میانی فعلی", reason:"تا پیش از بروز شکاف نخبگانی یا اهرم اقتصادی، ائتلاف حاکم می‌تواند وضعیت فرسایشی را ادامه دهد." });
+      matches.push({ idx:idxOf("f3"), level:"حرکت به‌سوی آستانه", reason:"نهادهای هماهنگی و کم‌خشونتی آماده شده‌اند، اما برای جابه‌جایی میز همچنان به شکاف در لایه‌های میانی (MC) یا اعتصاب گلوگاه‌های رسمی نیاز است." });
+      matches.push({ idx:idxOf("f2"), level:"وضعیت میانی فعلی", reason:"تا پیش از بروز شکاف نخبگانی یا اهرم اقتصادی، ائتلاف حاکم می‌تواند وضعیت فرسایشی را ادامه دهد." });
     } else if (s.war === "escalation") {
-      matches.push({ idx:14, level:"هم‌راستایی ساختاری", reason:"فشار شدید جنگی بدون اجماع گذار، گرایش به حکمرانی امنیتی-پادگانی را تقویت می‌کند." });
+      matches.push({ idx:idxOf("f1"), level:"هم‌راستایی ساختاری", reason:"فشار شدید جنگی بدون اجماع گذار، گرایش به حکمرانی امنیتی-پادگانی را تقویت می‌کند." });
     } else {
-      matches.push({ idx:15, level:"هم‌راستایی ساختاری", reason:"ترکیب انتخاب‌شده هنوز تعادل شکار گوزن را نمی‌شکند و بیشتر با «فرسایش بلند» هم‌خوان است." });
+      matches.push({ idx:idxOf("f2"), level:"هم‌راستایی ساختاری", reason:"ترکیب انتخاب‌شده هنوز تعادل شکار گوزن را نمی‌شکند و بیشتر با «فرسایش بلند» هم‌خوان است." });
     }
   }
   return matches;
@@ -4195,7 +4379,7 @@ function renderFutureLab() {
 /* ==================== NAVIGATION, WAYPOINTS, TOUR & INIT ==================== */
 function switchTab(tabId) {
   document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===tabId ? "true" : "false"));
-  ["venn","systems","abm","lifecycle","compare"].forEach(id => {
+  ["venn","systems","abm","lifecycle","compare","wars"].forEach(id => {
     const p = document.getElementById("panel-"+id);
     if (p) p.classList.toggle("hidden", id!==tabId);
   });
@@ -4203,6 +4387,7 @@ function switchTab(tabId) {
   if (tabId === "abm") { if (!abmState) initABMLab(); else { drawABMCanvas(); drawABMCurve(); } }
   if (tabId === "lifecycle") { renderPhaseSpace(); renderLifecycleMatrix(); }
   if (tabId === "compare") { renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); renderCompare(); renderFutureLab(); }
+  if (tabId === "wars") { renderWarsTab(); }
 }
 
 function stopTour() {
@@ -4210,6 +4395,7 @@ function stopTour() {
 }
 
 document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+document.addEventListener("click", ev => { if (ev.target.closest("[data-open-wars]")) switchTab("wars"); });
 
 function launchAbmPreset(presetKey) {
   const pr = ABM_PRESETS[presetKey];
@@ -4234,11 +4420,13 @@ document.getElementById("phaseZoomSwitch").addEventListener("click", ev => {
 // Guided Story Waypoints
 document.querySelectorAll("[data-wp]").forEach(b => b.addEventListener("click", () => {
   const wp = b.dataset.wp;
-  if (wp === "shadow-roots") { setEra(0); switchTab("venn"); }
-  else if (wp === "today-lock") { setEra(13); switchTab("venn"); }
+  if (wp === "shadow-roots") { setEra(idxOf("e0")); switchTab("venn"); }
+  else if (wp === "today-lock") { setEra(TODAY_IDX); switchTab("venn"); }
+  else if (wp === "aban98") { setEra(idxOf("e10b")); switchTab("venn"); }
+  else if (wp === "wars-tab") { switchTab("wars"); }
   else if (wp === "irgc-rise") {
-    document.getElementById("cmpSelectA").value = "4";
-    document.getElementById("cmpSelectB").value = "13";
+    document.getElementById("cmpSelectA").value = String(idxOf("e4"));
+    document.getElementById("cmpSelectB").value = String(TODAY_IDX);
     switchTab("compare");
   } else if (wp === "mech-design") {
     treeMode = "designed";
@@ -4341,10 +4529,10 @@ document.getElementById("btnNextEra").addEventListener("click", () => { stopTour
 
 document.getElementById("btnPlayTour").addEventListener("click", () => {
   if (tourTimer) { stopTour(); return; }
-  if (currentEraIdx >= 13) setEra(0);
+  if (currentEraIdx >= TODAY_IDX) setEra(0);
   document.getElementById("btnPlayTour").textContent = "⏸ توقف مرور";
   tourTimer = setInterval(() => {
-    if (currentEraIdx >= 13) { stopTour(); return; }
+    if (currentEraIdx >= TODAY_IDX) { stopTour(); return; }
     setEra(currentEraIdx + 1);
   }, 2500);
 });
@@ -4366,18 +4554,203 @@ document.getElementById("lcFilters").addEventListener("click", ev => {
 
 function initSelects() {
   const demoSel = document.getElementById("demoEraSelect");
-  demoSel.innerHTML = ERAS.slice(0, 14).map(e => `<option value="${e.idx}">${e.short} — ${e.years}</option>`).join("");
-  demoSel.value = "13";
+  demoSel.innerHTML = ERAS.slice(0, HIST_COUNT).map(e => `<option value="${e.idx}">${e.short} — ${e.years}</option>`).join("");
+  demoSel.value = String(TODAY_IDX);
   demoSel.addEventListener("change", () => { demoEraIdx = Number(demoSel.value); renderPopChart(); renderShapleyChart(); renderDemoRoleTable(); });
 
   const opts = ERAS.map(e => `<option value="${e.idx}">${e.short} (${e.years})</option>`).join("");
   const selA = document.getElementById("cmpSelectA"), selB = document.getElementById("cmpSelectB");
-  selA.innerHTML = opts; selB.innerHTML = opts; selA.value = "0"; selB.value = "13";
+  selA.innerHTML = opts; selB.innerHTML = opts; selA.value = String(idxOf("e0")); selB.value = String(TODAY_IDX);
   selA.addEventListener("change", renderCompare); selB.addEventListener("change", renderCompare);
   document.querySelectorAll(".preset-cmp").forEach(btn => btn.addEventListener("click", () => {
-    selA.value = btn.dataset.a; selB.value = btn.dataset.b; renderCompare();
+    const ia = idxOf(btn.dataset.a), ib = idxOf(btn.dataset.b);
+    if (ia >= 0) selA.value = String(ia);
+    if (ib >= 0) selB.value = String(ib);
+    renderCompare();
   }));
 }
+
+
+/* ==================== TAB 6 DATA & RENDERER: WARS OF IRAN & THE WORLD ==================== */
+const ERA_WAR_CONTEXT = {
+  e0: "ایران: جنگ‌های صفوی–عثمانی (چالدران ۱۵۱۴–قصرشیرین ۱۶۳۹)، سقوط اصفهان (۱۷۲۲)، دو جنگ ایران و روس (گلستان و ترکمانچای ۱۸۰۴–۱۸۲۸)، هرات (۱۸۵۶–۵۷)، و قحطی و اشغال جنگ جهانی اول (۱۹۱۴–۱۹۱۹) · جهان: جنگ‌های ناپلئونی و جنگ جهانی اول (۱۵–۲۲ میلیون کشته).",
+  e1: "ایران: پایان هرج‌ومرج پسا-جنگ جهانی اول و در نهایت اشغال ناگهانی ایران توسط بریتانیا و شوروی (شهریور ۱۳۲۰ / ۱۹۴۱) · جهان: بحران بزرگ ۱۹۲۹ و آغاز جنگ جهانی دوم (۱۹۳۹–۱۹۴۵؛ ۷۰–۸۵ میلیون کشته).",
+  e2: "ایران: اشغال متفقین («پل پیروزی» ۱۳۲۰–۲۵) و بحران آذربایجان ۱۳۲۴–۲۵ (اولین بحران جنگ سرد) · جهان: پایان جنگ جهانی دوم، آغاز جنگ سرد، جنگ کره (۱۹۵۰–۵۳) و جنگ اول اعراب و اسرائیل (۱۹۴۸).",
+  e3: "ایران: جنگ ظفار عمان (۱۳۵۲–۵۴) و بهره‌مندی عظیم از شوک نفتی جنگ ۱۹۷۳ · جهان: جنگ ویتنام (۱۹۵۵–۷۵)، جنگ شش‌روزه (۱۹۶۷) و جنگ یوم کیپور ۱۹۷۳ (چهاربرابر شدن قیمت نفت).",
+  e4: "ایران: سقوط دولت پهلوی در اوج تنش جنگ سرد و آستانهٔ حملهٔ عراق · جهان: تهاجم شوروی به افغانستان (دسامبر ۱۹۷۹) که میلیون‌ها مهاجر افغان را به ایران آورد.",
+  e5: "ایران: حملهٔ ارتش عراق در ۳۱ شهریور ۱۳۵۹ و آغاز جنگ هشت‌ساله · جهان: تشدید جنگ سرد دوم و اشغال افغانستان توسط شوروی.",
+  e6: "ایران: جنگ هشت‌سالهٔ ایران و عراق (۱۳۵۹–۱۳۶۷؛ ۱۹۰–۲۲۰ هزار کشتهٔ رسمی ایران، ۴۵۰–۶۰۰ هزار مجموع دو کشور — رزو)، حملات شیمیایی و جنگ نفت‌کش‌ها · جهان: جنگ افغانستان (۱۹۷۹–۸۹) و آخرین دههٔ جنگ سرد.",
+  e7: "ایران: بازسازی پساجنگ در سایهٔ جنگ اول خلیج فارس (۱۹۹۰–۹۱) و فروپاشی شوروی (۱۹۹۱) · جهان: جنگ خلیج فارس، جنگ‌های یوگسلاوی (۱۹۹۱–۲۰۰۱) و نسل‌کشی رواندا (۱۹۹۴).",
+  e8: "ایران: حذف دو دشمن هم‌مرز ایران (طالبان در ۲۰۰۱ و صدام در ۲۰۰۳) توسط ارتش آمریکا · جهان: حملات ۱۱ سپتامبر، جنگ آمریکا در افغانستان (۲۰۰۱–۲۱) و عراق (۲۰۰۳–۱۱).",
+  e9: "ایران: گسترش نفوذ منطقه‌ای سپاه قدس پس از جنگ عراق ۲۰۰۳ و آغاز جنگ سوریه (۱۳۹۰/۲۰۱۱) · جهان: بهار عربی، جنگ داخلی سوریه (۵۰۰–۶۰۰ هزار کشته) و لیبی (۲۰۱۱).",
+  e10: "ایران: درگیری مستقیم سپاه قدس در سوریه و نبرد با داعش (۲۰۱۴–۱۷) و جنگ یمن · جهان: ظهور و شکست داعش، جنگ داخلی یمن و الحاق کریمه (۲۰۱۴).",
+  e10b: "ایران: سرکوب داخلی آبان ۱۳۹۸ (رویترز ~۱٬۵۰۰ کشته / عفو بین‌الملل ۳۲۴+ / وزیر کشور ۲۰۰–۲۲۵)، سپس ترور قاسم سلیمانی (دی ۹۸)، حمله به عین‌الاسد و سرنگونی پرواز PS752 · جهان: اوج تنش ایران–آمریکا پیش از همه‌گیری کووید-۱۹.",
+  e11: "ایران: ارسال پهپاد به روسیه در جنگ اوکراین (۲۰۲۲) و آغاز جنگ غزه و لبنان (مهر ۱۴۰۲) · جهان: جنگ روسیه و اوکراین (۲۰۲۲+)، جنگ داخلی سودان (۲۰۲۳+) و جنگ غزه–لبنان (۲۰۲۳+).",
+  e12: "ایران: دو تبادل موشکی مستقیم ۱۴۰۳ با اسرائیل، سقوط اسد (آذر ۰۳)، جنگ ۱۲روزهٔ خرداد ۱۴۰۴ (ژوئن ۲۰۲۵) و خیزش دی ۱۴۰۴ · جهان: تشدید چندبحرانیِ اوکراین، غزه–لبنان و خاورمیانه.",
+  e13: "ایران: حملات مستقیم آمریکا و اسرائیل در اسفند ۱۴۰۴ (فوریه ۲۰۲۶)، کشته شدن رهبر دوم، محاصرهٔ دریایی و مذاکرات آتش‌بس · جهان: بالاترین سطح تنش جنگی جهان پس از جنگ سرد (UCDP / IISS 2026)."
+};
+
+const WARS_DATA = [
+  // ---- 14 MAJOR WARS OF IRAN ----
+  { id:"ir-greco", track:"iran", period:"ancient", title:"جنگ‌های ایران و یونان و یورش اسکندر", years:"۴۹۹–۴۴۹ و ۳۳۴–۳۳۰ پ.م", parties:"هخامنشیان ↔ دولت‌شهرهای یونان / مقدونیه", toll:"ده‌ها تا صدها هزار نفر (برآورد مورخان باستان؛ نامطمئن)", src:"هرودوت · آریان · ایرانیکا", impact:"پایان شاهنشاهی هخامنشی و آغاز دورهٔ سلوکی؛ اما پیوستگی اداری و فرهنگی ایران در اشکانیان و ساسانیان بازتولید شد.", eraId:"e0" },
+  { id:"ir-rome", track:"iran", period:"ancient", title:"هفت سده جنگ ایران و روم/بیزانس (آخرین جنگ ۶۰۲–۶۲۸ م)", years:"۵۳ پ.م – ۶۲۸ م", parties:"اشکانیان و ساسانیان ↔ امپراتوری روم و بیزانس", toll:"صدها هزار کشته در ۲۶ سال پایانی + ویرانی بین‌النهرین و شام", src:"ایرانیکا · تورج دریایی · کاوه فرخ", impact:"فرسایش کامل خزانه و ارتش هر دو امپراتوری ساسانی و بیزانس درست پیش از برآمدن اسلام.", eraId:"e0" },
+  { id:"ir-arab", track:"iran", period:"ancient", title:"فتح عربی ایران (قادسیه، جلولا و نهاوند)", years:"۶۳۳–۶۵۱ میلادی (۱۲–۳۰ ه.ق)", parties:"شاهنشاهی ساسانی ↔ خلافت راشدین", toll:"ده‌ها هزار کشته در نبردهای بزرگ (آمار دقیق ناموجود)", src:"زرین‌کوب · دریایی · ایرانیکا", impact:"فروپاشی دولت ساسانی، ورود اسلام و سپس شکل‌گیری نهضت‌های ایرانی (طاهریان، صفاریان، سامانیان) و بازآفرینی زبان فارسی.", eraId:"e0" },
+  { id:"ir-mongol", track:"iran", period:"ancient", title:"یورش مغول (چنگیز و هلاکو) و لشکرکشی‌های تیمور", years:"۱۲۱۹–۱۲۵۸ و ۱۳۸۱–۱۴۰۵ م", parties:"خوارزمشاهیان و شهرهای ایران ↔ امپراتوری مغول و تیموریان", toll:"میلیون‌ها کشته (بزرگ‌ترین سقوط جمعیتی تاریخ ایران — برآوردهای مورخان)", src:"کمبریج ایران · پطروشفسکی · ایرانیکا", impact:"نابودی قنات‌ها و شهرهای خراسان و ری؛ عقب‌افتادگی ساختاریِ اقتصادی و جمعیت‌شناختی برای سده‌ها.", eraId:"e0" },
+  { id:"ir-ottoman", track:"iran", period:"early", title:"جنگ‌های صفوی و عثمانی (چالدران ۱۵۱۴ تا قصرشیرین ۱۶۳۹) و سقوط اصفهان ۱۷۲۲", years:"۱۵۱۴–۱۷۲۲ میلادی", parties:"ایران صفوی ↔ امپراتوری عثمانی (و هوتکیان در ۱۷۲۲)", toll:"صدها هزار کشته در سده‌های ۱۶–۱۷ + محاصرهٔ خونین اصفهان", src:"کاوه فرخ (Iran at War) · ایرانیکا", impact:"تثبیت مرز غربی ایران، رسمی‌شدن تشیع و سپس در آشوب پس از ۱۷۲۲ مهاجرت فقها به عتبات و استقلال مالی «مافیای در سایه» (خمس و وقف).", eraId:"e0" },
+  { id:"ir-russia", track:"iran", period:"early", title:"دو جنگ ایران و روسیه (گلستان و ترکمانچای)", years:"۱۸۰۴–۱۸۱۳ و ۱۸۲۶–۱۸۲۸ (۱۱۸۳–۱۲۰۷ ش)", parties:"ایران قاجار ↔ امپراتوری روسیه", toll:"چند ده هزار کشته نظامی و غیرنظامی", src:"آبراهامیان · کاوه فرخ · ایرانیکا", impact:"جدایی ۱۷ شهر قفقاز و تحمیل کاپیتولاسیون؛ شوک بنیادینی که دارالفنون، اصلاحات امیرکبیر و جنبش مشروطهٔ ۱۲۸۵ را زایید.", eraId:"e0" },
+  { id:"ir-herat", track:"iran", period:"early", title:"جنگ هرات (ایران و بریتانیا — عهدنامهٔ پاریس)", years:"۱۸۵۶–۱۸۵۷ (۱۲۳۵–۱۲۳۶ ش)", parties:"ایران قاجار ↔ امپراتوری بریتانیا (حمله به بوشهر و خرمشهر)", toll:"چند هزار کشته", src:"ایرانیکا · آبراهامیان", impact:"جدایی قطعی هرات و تثبیت موقعیت حائل ایران میان روسیه و بریتانیا تا قرارداد ۱۹۰۷.", eraId:"e0" },
+  { id:"ir-ww1", track:"iran", period:"modern", title:"اشغال ایرانِ بی‌طرف و قحطی بزرگ جنگ جهانی اول", years:"۱۲۹۳–۱۲۹۸ ش (۱۹۱۴–۱۹۱۹)", parties:"ایرانِ بی‌طرف (میدان نبرد روسیه، بریتانیا و عثمانی)", toll:"≈۲ میلیون کشته (~۲۰٪ جمعیت در برآورد اتابکی، آبراهامیان و فلور؛ ادعای ۸–۱۰م مجد به‌شدت مورد نقد دانشگاهی است)", src:"تورج اتابکی (۲۰۰۶) · آبراهامیان · مجد (محل بحث)", impact:"فروپاشی عملی دولت قاجار، هرج‌ومرج ولایات و تقاضای عمومی برای نظم متمرکز ← برآمدن رضاشاه (۱۲۹۹–۱۳۰۴).", eraId:"e1" },
+  { id:"ir-ww2", track:"iran", period:"modern", title:"اشغال شهریور ۱۳۲۰ (جنگ جهانی دوم) و بحران آذربایجان", years:"۱۳۲۰–۱۳۲۵ ش (۱۹۴۱–۱۹۴۶)", parties:"ایران ↔ بریتانیا و شوروی («پل پیروزی»)", toll:"≈۸۰۰–۱٬۰۰۰ نظامی و غیرنظامی در اشغال + تلفات محلی ۱۳۲۴–۲۵", src:"ایرانیکا · تورج اتابکی (۱۹۹۳)", impact:"برکناری رضاشاه، ۱۲ سال فضای باز سیاسی (مصدق و جبههٔ ملی) و هم‌زمان خروج «مافیای در سایه» از خوابِ قم در ۳ بال (بروجردی، کاشانی، فداییان اسلام).", eraId:"e2" },
+  { id:"ir-dhofar", track:"iran", period:"modern", title:"مداخلهٔ نظامی ایران در جنگ ظفار (عمان)", years:"۱۳۵۲–۱۳۵۴ ش (۱۹۷۳–۱۹۷۶)", parties:"ارتش شاهنشاهی ایران + عمان + بریتانیا ↔ چریک‌های چپ‌گرای ظفار", toll:"≈۷۲۰ کشتهٔ ایرانی در نبردهای کوهستانی ظفار", src:"آبراهامیان · کاوه فرخ · اسناد نظامی", impact:"نقطهٔ اوج نقش منطقه‌ای ارتش پهلوی («ژاندارم خلیج فارس» زیر چتر دکترین نیکسون) درست پیش از انقلاب ۵۷.", eraId:"e3" },
+  { id:"ir-iraq", track:"iran", period:"modern", title:"جنگ هشت‌سالهٔ ایران و عراق", years:"۱۳۵۹–۱۳۶۷ ش (۱۹۸۰–۱۹۸۸)", parties:"ایران ↔ عراق (با حمایت مالی اعراب و تسلیحات شرق و غرب) + درگیری دریایی آمریکا ۱۹۸۸", toll:"ایران: ۱۹۰–۲۲۰ هزار کشتهٔ رسمی بنیاد شهید · مجموع ایران و عراق: ≈۴۵۰–۶۰۰ هزار کشته (پیر رزو؛ کمتر از عدد رایج «یک میلیون») + ده‌ها هزار مصدوم شیمیایی و ۲۹۰ مسافر پرواز ۶۵۵", src:"پیر رزو (۲۰۱۵) · آبراهامیان · آمار بنیاد شهید", impact:"بزرگ‌ترین نقطهٔ عطف نهادی ج.ا: تبدیل سپاه پاسداران به ستون نظامی–اقتصادیِ حاکم، تصفیهٔ داخلی («ضرورت جنگ») و اقتصاد دستوری.", eraId:"e6" },
+  { id:"ir-proxy", track:"iran", period:"c21", title:"جنگ‌های نیابتی منطقه‌ای (سوریه، داعش، یمن) و دی ۹۸", years:"۱۳۹۰–۱۴۰۲ ش (۲۰۱۱–۲۰۲۳)", parties:"سپاه قدس و شبکهٔ محور مقاومت ↔ داعش، مخالفان سوریه، ائتلاف عربی، اسرائیل و آمریکا", toll:"هزاران نیروی ایرانی و متحدان در سوریه/عراق + ترور سلیمانی و سرنگونی پرواز PS752 (۱۷۶ غیرنظامی، دی ۱۳۹۸)", src:"IISS · گروه بحران · SIPRI", impact:"هزینهٔ سنگین مالی و تحریمی، تعمیق نارضایتی داخلی («نه غزه نه لبنان») و قرار دادن اقتصاد ایران زیر تحریم حداکثری.", eraId:"e10" },
+  { id:"ir-2024-25", track:"iran", period:"c21", title:"تبادل موشکی ۱۴۰۳ و جنگ ۱۲روزهٔ خرداد ۱۴۰۴ (ژوئن ۲۰۲۵)", years:"فروردین ۱۴۰۳ – خرداد ۱۴۰۴ (Apr 2024 – Jun 2025)", parties:"ایران ↔ اسرائیل و آمریکا (پس از تضعیف حزب‌الله و سقوط اسد)", toll:"صدها تا بیش از هزار کشته و مجروح نظامی و غیرنظامی + تخریب گستردهٔ تأسیسات هسته‌ای و پدافندی (برآوردهای متغیر)", src:"IISS 2026 · رویترز · گروه بحران", impact:"پایان ۴۰ سال دکترین «جنگ نیابتی بیرون از مرز» و آغاز آسیب‌پذیری مستقیم زیرساخت‌های داخلی و شکاف عمیق در هستهٔ تصمیم.", eraId:"e12" },
+  { id:"ir-2026", track:"iran", period:"c21", title:"جنگ مستقیم اسفند ۱۴۰۴، ترور رهبر دوم و محاصرهٔ دریایی ۱۴۰۵", years:"اسفند ۱۴۰۴ – آذر ۱۴۰۵ (Feb – Dec 2026)", parties:"ایران ↔ آمریکا و اسرائیل (+ تنش تنگهٔ هرمز و میانجی‌گری منطقه‌ای)", toll:"تلفات سنگین نظامی، زیرساختی و غیرنظامی در جریان جنگ و محاصره (آمار تفکیکی مستقل همچنان در دست راستی‌آزمایی)", src:"رویترز ۲۰۲۶ · چتم هاوس · گروه بحران · شورای آتلانتیک", impact:"کشته شدن علی خامنه‌ای (۹ اسفند ۰۴)، جانشینی مجتبی خامنه‌ای زیر سایهٔ سپاه (ممیزی f-2)، تورم ۸۷٫۹٪ و باز شدن ۵ سناریوی آیندهٔ میز مافیا.", eraId:"e13" },
+
+  // ---- 14 MAJOR WORLD WARS & GLOBAL CONFLICTS ----
+  { id:"wd-ww1", track:"world", period:"modern", title:"جنگ جهانی اول (WWI)", years:"۱۹۱۴–۱۹۱۸ (۱۲۹۳–۱۲۹۷ ش)", parties:"متفقین (بریتانیا، فرانسه، روسیه، آمریکا) ↔ قدرت‌های مرکزی (آلمان، اتریش، عثمانی)", toll:"≈۱۵ تا ۲۲ میلیون کشته (نظامی و غیرنظامی) + سقوط ۴ امپراتوری", src:"Correlates of War · بریتانیکا · Our World in Data", impact:"ایرانِ بی‌طرف را به میدان اشغال و قحطی کشاند و با سقوط روسیهٔ تزاری و عثمانی، جغرافیای پیرامون ایران را برای همیشه عوض کرد.", eraId:"e1" },
+  { id:"wd-ww2", track:"world", period:"modern", title:"جنگ جهانی دوم (WWII)", years:"۱۹۳۹–۱۹۴۵ (۱۳۱۸–۱۳۲۴ ش)", parties:"متفقین (آمریکا، شوروی، بریتانیا، چین) ↔ محور (آلمان نازی، ژاپن، ایتالیا)", toll:"≈۷۰ تا ۸۵ میلیون کشته (خونین‌ترین جنگ تاریخ بشر، شامل ۶ میلیون قربانی هولوکاست و هیروشیما/ناکازاکی)", src:"بریتانیکا · Correlates of War · Our World in Data", impact:"برای ارسال کمک به شوروی از راه «دالان ایرانی»، متفقین در شهریور ۱۳۲۰ ایران را اشغال کردند و رضاشاه کنار رفت.", eraId:"e2" },
+  { id:"wd-korea", track:"world", period:"modern", title:"جنگ کره (آغاز جنگ‌های گرمِ جنگ سرد)", years:"۱۹۵۰–۱۹۵۳ (۱۳۲۹–۱۳۳۲ ش)", parties:"کرهٔ جنوبی و ائتلاف سازمان ملل/آمریکا ↔ کرهٔ شمالی و چین (حمایت شوروی)", toll:"≈۲٫۵ تا ۳ میلیون کشته (اکثراً غیرنظامیان کره‌ای)", src:"Correlates of War · بریتانیکا", impact:"هراس آمریکا و بریتانیا از گسترش کمونیسم را به اوج رساند و نگاه واشنگتن به ملی‌شدن نفت و حزب توده در ۲۸ مرداد ۱۳۳۲ را امنیتی کرد.", eraId:"e2" },
+  { id:"wd-vietnam", track:"world", period:"modern", title:"جنگ ویتنام (هندوچین دوم)", years:"۱۹۵۵–۱۹۷۵ (۱۳۳۴–۱۳۵۴ ش)", parties:"ویتنام شمالی و ویت‌کنگ ↔ ویتنام جنوبی و آمریکا", toll:"≈۱٫۳ تا ۳٫۸ میلیون کشته (برآوردهای دولت ویتنام و پژوهش‌های جمعیت‌شناختی)", src:"UCDP · بریتانیکا · هیرشمن (۱۹۹۵)", impact:"درگیری آمریکا در ویتنام باعث شد واشنگتن «دکترین نیکسون» را اجرا کند و تأمین امنیت خلیج فارس را با فروش بی‌سابقهٔ سلاح به شاه بسپارد.", eraId:"e3" },
+  { id:"wd-arabisrael", track:"world", period:"modern", title:"جنگ‌های اعراب و اسرائیل (۱۹۴۸، ۱۹۶۷ و شوک نفتی ۱۹۷۳)", years:"۱۹۴۸ · ۱۹۶۷ · ۱۹۷۳", parties:"اسرائیل ↔ مصر، سوریه، اردن و ائتلاف عربی", toll:"ده‌ها هزار کشته نظامی و غیرنظامی + آوارگی صدها هزار فلسطینی", src:"Correlates of War · بریتانیکا", impact:"تحریم نفتی ۱۹۷۳ درآمد نفت ایران را یک‌شبه ۴ برابر کرد؛ این جهش هم نوسازی و رفاه آورد و هم تورم و غرور تک‌حزبیِ رستاخیز (۱۳۵۳) را شعله‌ور کرد.", eraId:"e3" },
+  { id:"wd-afghan79", track:"world", period:"modern", title:"تهاجم شوروی به افغانستان", years:"۱۹۷۹–۱۹۸۹ (۱۳۵۸–۱۳۶۸ ش)", parties:"اتحاد شوروی و دولت کابل ↔ مجاهدین افغان (حمایت آمریکا، پاکستان و اعراب)", toll:"≈۱ تا ۲ میلیون کشتهٔ افغان + بیش از ۵ میلیون آواره", src:"UCDP · UNHCR · بریتانیکا", impact:"هم‌زمان با انقلاب ۵۷ و جنگ ایران و عراق، میلیون‌ها مهاجر افغان به ایران آمدند و شرق ایران به یک مرز امنیتی دائمی بدل شد.", eraId:"e6" },
+  { id:"wd-gulf91", track:"world", period:"modern", title:"جنگ اول خلیج فارس (اشغال کویت توسط صدام)", years:"۱۹۹۰–۱۹۹۱ (۱۳۶۹–۱۳۷۰ ش)", parties:"عراق ↔ ائتلاف بین‌المللی به رهبری آمریکا (۳۵ کشور)", toll:"≈۲۵–۵۰ هزار کشتهٔ نظامی عراقی + چند هزار غیرنظامی + شورش‌های خونین شیعیان و کردهای عراق ۱۹۹۱", src:"UCDP · بریتانیکا · Human Rights Watch", impact:"ارتش صدام تنها دو سال پس از جنگ با ایران در هم شکست و نخستین بار حضور نظامی دائم آمریکا در خلیج فارس تثبیت شد.", eraId:"e7" },
+  { id:"wd-yugo", track:"world", period:"modern", title:"جنگ‌های فروپاشی یوگسلاوی (بوسنی و کوزوو)", years:"۱۹۹۱–۲۰۰۱", parties:"صربستان، کرواسی، بوسنی و هرزگوین، کوزوو (+ مداخلهٔ ناتو)", toll:"≈۱۳۰ تا ۱۴۰ هزار کشته + حدود ۴ میلیون آواره (از جمله نسل‌کشی سربرنیتسا)", src:"ICTY · UCDP · Humanitarian Law Center", impact:"درس هولناک جهانی برای ایرانِ چندقومیتی: گذارِ بی‌میثاق همراه با ملی‌گرایی افراطی چگونه یک کشور را به جنگ داخلی می‌کشاند.", eraId:"e7" },
+  { id:"wd-rwanda", track:"world", period:"modern", title:"نسل‌کشی رواندا (صد روزِ خون)", years:"آوریل–ژوئیه ۱۹۹۴ (۱۳۷۳ ش)", parties:"نیروهای افراطی هوتو ↔ جمعیت توتسی و هوتوهای میانه‌رو", toll:"≈۵۰۰ هزار تا ۸۰۰ هزار کشته در تنها ۱۰۰ روز", src:"سازمان ملل (UN) · Human Rights Watch · UCDP", impact:"شاخص جهانیِ نقش رادیوی نفرت‌پراکن (RTLM) و بی‌تفاوتی قدرت‌های جهانی در تولید فاجعهٔ انسانی بدون نهادهای مهارکننده.", eraId:"e7" },
+  { id:"wd-afg-irq", track:"world", period:"c21", title:"جنگ‌های آمریکا در افغانستان (۲۰۰۱–۲۱) و عراق (۲۰۰۳–۱۱)", years:"۲۰۰۱–۲۰۲۱ و ۲۰۰۳–۲۰۱۱", parties:"ائتلاف آمریکا/ناتو ↔ طالبان (افغانستان) و رژیم بعث عراق (+ شورش‌های بعدی)", toll:"پروژهٔ Costs of War (دانشگاه براون): چند صد هزار مرگ مستقیم جنگی (در عراق ~۱۸۵–۲۱۰ هزار غیرنظامی ثبت‌شده در IBC؛ افغانستان >۱۷۰ هزار کشتهٔ مستقیم)", src:"Watson Institute (Brown Univ.) · Iraq Body Count · UCDP", impact:"پارادوکس راهبردی قرن برای ایران: آمریکا دو دشمن هم‌مرز ج.ا (طالبان و صدام) را حذف کرد و راه نفوذ سپاه قدس در عراق و سپس «هلال شیعی» را باز نمود.", eraId:"e8" },
+  { id:"wd-syria-yemen", track:"world", period:"c21", title:"بهار عربی و جنگ‌های داخلی سوریه، یمن و لیبی", years:"۲۰۱۱ تا امروز (۱۳۹۰–۱۴۰۵ ش)", parties:"دولت‌ها، شورشیان، داعش، روسیه، ایران، ترکیه، عربستان، امارات و آمریکا", toll:"سوریه: ۵۰۰–۶۰۰+ هزار کشته و ~۱۲ میلیون آواره (SOHR/UN) · یمن: ~۱۵۰ هزار کشتهٔ مستقیم + ~۲۲۷ هزار مرگ غیرمستقیم قحطی/بیماری (برآورد UNDP 2021)", src:"UCDP · سازمان ملل (OHCHR/UNDP) · IISS", impact:"مداخلهٔ مستقیم ایران برای حفظ اسد و حمایت از حوثی‌ها، سیاست خارجی ایران را کاملاً امنیتی کرد و میلیاردها دلار از منابع کشور را درگیر فرسایش منطقه‌ای نمود.", eraId:"e10" },
+  { id:"wd-ukraine", track:"world", period:"c21", title:"جنگ روسیه و اوکراین", years:"فوریه ۲۰۲۲ تا امروز (۱۴۰۰–۱۴۰۵ ش)", parties:"روسیه ↔ اوکراین (با حمایت تسلیحاتی و مالی غرب)", toll:"صدها هزار کشته و زخمی نظامی در دو سو + بیش از ۱۲–۱۴ هزار غیرنظامی تأییدشده توسط OHCHR (رقم واقعی بالاتر) و ~۱۰ میلیون آواره", src:"UN OHCHR · IISS 2025–26 · UCDP", impact:"فروش پهپادهای شاهد ایران به مسکو، جبههٔ اروپا را یکپارچه علیه ایران کرد، تحریم‌ها را سنگین‌تر نمود و زمینه‌ساز قرارگرفتن سپاه در فهرست تروریستی EU (فوریه ۲۰۲۶) شد.", eraId:"e11" },
+  { id:"wd-sudan", track:"world", period:"c21", title:"جنگ داخلی سودان (بزرگ‌ترین بحران آوارگی معاصر)", years:"آوریل ۲۰۲۳ تا امروز (۱۴۰۲–۱۴۰۵ ش)", parties:"ارتش سودان (SAF) ↔ نیروهای پشتیبانی سریع (RSF)", toll:"ده‌ها هزار کشته (برآورد پژوهشگران مدرسهٔ بهداشت لندن تا ۱۵۰ هزار با مرگ‌های غیرمستقیم) + بیش از ۱۰ تا ۱۲ میلیون آواره", src:"UNHCR · ACLED · London School of Hygiene & Tropical Medicine", impact:"هشدار زنده دربارهٔ آیندهٔ هـ (پراکندگی مسلحانه): هنگامی که ارتش رسمی و نیروی شبه‌نظامی موازی پس از سقوط دیکتاتور بدون میثاق به جان هم بیفتند.", eraId:"f5" },
+  { id:"wd-gaza-leb", track:"world", period:"c21", title:"جنگ غزه، لبنان و شعله‌ور شدن خاورمیانه", years:"اکتبر ۲۰۲۳ – ۲۰۲۶ (مهر ۱۴۰۲ – ۱۴۰۵)", parties:"اسرائیل (حمایت آمریکا) ↔ حماس، حزب‌الله، حوثی‌ها و سرانجام ایران", toll:"بیش از ۱٬۲۰۰ کشته و ~۲۵۰ گروگان در حملهٔ ۷ اکتبر ۲۰۲۳ اسرائیل · ده‌ها هزار کشتهٔ فلسطینی در غزه (وزارت بهداشت غزه >۴۵–۶۰+ هزار؛ تحلیل‌های مستقل و UN دربارهٔ سهم بالای غیرنظامیان) + هزاران کشته در لبنان", src:"UN OCHA · UCDP · رویترز · IISS 2026", impact:"زنجیرهٔ دومینویی که ظرف دو سال حماس و حزب‌الله را در هم شکست، اسد را انداخت و در خرداد و اسفند ۱۴۰۴ جنگ را مستقیماً به خاک ایران کشاند.", eraId:"e12" }
+];
+
+let warsFilter = "all";
+let warsSearchQuery = "";
+
+function renderWarsScaleChart() {
+  const svg = document.getElementById("warsScaleSvg");
+  if (!svg) return;
+  svg.innerHTML = "";
+  const items = [
+    { label:"جنگ جهانی دوم (۱۹۳۹–۴۵)", track:"world", low:70000000, high:85000000, txt:"۷۰–۸۵ میلیون", src:"COW / بریتانیکا" },
+    { label:"جنگ جهانی اول (۱۹۱۴–۱۸)", track:"world", low:15000000, high:22000000, txt:"۱۵–۲۲ میلیون", src:"COW / OWID" },
+    { label:"جنگ کره (۱۹۵۰–۵۳)", track:"world", low:2500000, high:3000000, txt:"۲٫۵–۳ میلیون", src:"COW" },
+    { label:"جنگ ویتنام (۱۹۵۵–۷۵)", track:"world", low:1300000, high:3800000, txt:"۱٫۳–۳٫۸ میلیون", src:"UCDP / هیرشمن" },
+    { label:"اشغال و قحطی ایران در WWII/WWI (۱۲۹۳–۹۸)", track:"iran", low:1500000, high:2500000, txt:"≈۲ میلیون (~۲۰٪ جمعیت)", src:"اتابکی / آبراهامیان" },
+    { label:"جنگ شوروی در افغانستان (۱۹۷۹–۸۹)", track:"world", low:1000000, high:2000000, txt:"۱–۲ میلیون", src:"UCDP / UNHCR" },
+    { label:"نسل‌کشی رواندا (۱۹۹۴)", track:"world", low:500000, high:800000, txt:"۵۰۰–۸۰۰ هزار (۱۰۰ روز)", src:"UN / HRW" },
+    { label:"جنگ داخلی سوریه (۲۰۱۱+)", track:"world", low:500000, high:650000, txt:"۵۰۰–۶۰۰+ هزار", src:"UN / SOHR" },
+    { label:"جنگ ایران و عراق (۱۳۵۹–۶۷)", track:"iran", low:450000, high:600000, txt:"۴۵۰–۶۰۰ هزار (ایران: ۱۹۰–۲۲۰هزار)", src:"رزو / بنیاد شهید" },
+    { label:"جنگ روسیه و اوکراین (۲۰۲۲+)", track:"world", low:200000, high:500000, txt:"صدها هزار نظامی+غیرنظامی", src:"IISS / OHCHR" },
+    { label:"جنگ‌های یوگسلاوی (۱۹۹۱–۲۰۰۱)", track:"world", low:130000, high:140000, txt:"۱۳۰–۱۴۰ هزار", src:"ICTY / UCDP" },
+    { label:"جنگ غزه و لبنان (۲۰۲۳–۲۵)", track:"world", low:50000, high:80000, txt:"۵۰–۷۰+ هزار", src:"UN OCHA / UCDP" },
+    { label:"سرکوب آبان ۱۳۹۸ (داخلی، نه جنگ)", track:"iran", low:225, high:1500, txt:"۲۰۰–۲۲۵ (رسمی) تا ~۱٬۵۰۰ (رویترز)", src:"رویترز / عفو / وز. کشور" }
+  ];
+  const W = 1040, H = 360, pL = 290, pR = 230, pT = 22, pB = 34;
+  const pw = W - pL - pR;
+  const minLog = Math.log10(100), maxLog = Math.log10(100000000);
+  const xOf = v => pL + ((Math.log10(Math.max(100, v)) - minLog) / (maxLog - minLog)) * pw;
+
+  // Grid ticks
+  [[1000,"۱ هزار"],[10000,"۱۰ هزار"],[100000,"۱۰۰ هزار"],[1000000,"۱ میلیون"],[10000000,"۱۰ میلیون"],[100000000,"۱۰۰ میلیون"]].forEach(([v, lb]) => {
+    const x = xOf(v);
+    svg.appendChild(mk("line", { x1:x, y1:pT, x2:x, y2:H-pB, stroke:"var(--line)", "stroke-dasharray":"3 3" }));
+    const t = mk("text", { x, y:H-12, fill:"var(--muted)", "text-anchor":"middle", "font-size":"11" });
+    t.textContent = lb; svg.appendChild(t);
+  });
+
+  const rowH = (H - pT - pB) / items.length;
+  items.forEach((it, i) => {
+    const cy = pT + i * rowH + rowH / 2;
+    const x1 = xOf(it.low), x2 = xOf(it.high);
+    const col = it.track === "iran" ? "var(--mafia)" : "var(--lajvard)";
+    // Base bar up to low
+    svg.appendChild(mk("rect", { x:pL, y:cy-6, width:Math.max(4, x1 - pL), height:12, rx:4, fill:col, "fill-opacity":".75" }));
+    // Uncertainty range band low..high
+    if (x2 > x1) {
+      svg.appendChild(mk("rect", { x:x1, y:cy-6, width:Math.max(4, x2 - x1), height:12, rx:3, fill:col, "fill-opacity":".28", stroke:col, "stroke-width":"1.2" }));
+    }
+    // Right label (RTL -> sits visually on left in SVG coords, wait: SVG is LTR coordinates so pL..W-pR)
+    const lbl = mk("text", { x:pL - 10, y:cy + 4, fill:"var(--ink)", "text-anchor":"end", "font-size":"11.5", "font-weight":it.track==="iran"?"700":"500" });
+    lbl.textContent = it.label; svg.appendChild(lbl);
+
+    const val = mk("text", { x:W - pR + 10, y:cy + 4, fill:col, "text-anchor":"start", "font-size":"11", "font-weight":"700" });
+    val.textContent = it.txt + " · " + it.src; svg.appendChild(val);
+  });
+}
+
+function renderWarsTab() {
+  renderWarsScaleChart();
+  const grid = document.getElementById("warsDualGrid");
+  if (!grid) return;
+  const q = warsSearchQuery.trim().toLowerCase();
+  const match = w => {
+    if (warsFilter === "iran" && w.track !== "iran") return false;
+    if (warsFilter === "world" && w.track !== "world") return false;
+    if (warsFilter === "modern" && (w.period === "ancient" || w.period === "early")) return false;
+    if (warsFilter === "c21" && w.period !== "c21") return false;
+    if (q && !(w.title + " " + w.years + " " + w.parties + " " + w.impact + " " + w.toll).toLowerCase().includes(q)) return false;
+    return true;
+  };
+  const irList = WARS_DATA.filter(w => w.track === "iran" && match(w));
+  const wdList = WARS_DATA.filter(w => w.track === "world" && match(w));
+
+  const cardHtml = w => {
+    const ei = idxOf(w.eraId);
+    const eraName = ei >= 0 ? ERAS[ei].short : "";
+    return `
+      <article class="war-card ${w.track === "iran" ? "ir" : "wd"}">
+        <div class="war-card-top">
+          <h4>${w.title}</h4>
+          <span class="war-yr num">${w.years}</span>
+        </div>
+        <div class="war-meta">
+          <span><b>طرفین:</b> ${w.parties}</span>
+        </div>
+        <div class="war-meta">
+          <span><b>تلفات / مقیاس:</b> ${w.toll}</span>
+        </div>
+        <div class="war-impact">
+          <strong>اثر بر ساختار قدرت و میز مافیای ایران:</strong> ${w.impact}
+        </div>
+        <div class="war-foot">
+          <span>منبع: ${w.src}</span>
+          ${ei >= 0 ? `<button type="button" class="chip" style="padding:2px 10px;font-size:.73rem" data-jump-era="${ei}">میز مافیا: ${eraName} ←</button>` : ""}
+        </div>
+      </article>
+    `;
+  };
+
+  let htmlOut = "";
+  if (warsFilter !== "world") {
+    htmlOut += `<div><div class="war-col-head ir"><span>جنگ‌های تاریخ ایران</span><span class="num">${faN(irList.length)} مورد</span></div>${irList.length ? irList.map(cardHtml).join("") : '<div class="muted" style="padding:14px">موردی با این فیلتر پیدا نشد.</div>'}</div>`;
+  }
+  if (warsFilter !== "iran") {
+    htmlOut += `<div><div class="war-col-head wd"><span>جنگ‌های بزرگ جهان و پیوند با ایران</span><span class="num">${faN(wdList.length)} مورد</span></div>${wdList.length ? wdList.map(cardHtml).join("") : '<div class="muted" style="padding:14px">موردی با این فیلتر پیدا نشد.</div>'}</div>`;
+  }
+  grid.style.gridTemplateColumns = (warsFilter === "iran" || warsFilter === "world") ? "1fr" : "";
+  grid.innerHTML = htmlOut;
+
+  grid.querySelectorAll("[data-jump-era]").forEach(btn => btn.addEventListener("click", () => {
+    setEra(Number(btn.dataset.jumpEra));
+    switchTab("venn");
+  }));
+}
+
+document.getElementById("warsFilters").addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  warsFilter = b.dataset.wf;
+  document.querySelectorAll("#warsFilters .chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
+  renderWarsTab();
+});
+document.getElementById("warsSearch").addEventListener("input", ev => {
+  warsSearchQuery = ev.target.value;
+  renderWarsTab();
+});
+document.getElementById("btnJumpAban98").addEventListener("click", () => {
+  setEra(idxOf("e10b"));
+  switchTab("venn");
+});
 
 function renderMethodCorpus() {
   const host = document.getElementById("modalCorpusWrap");
@@ -4414,7 +4787,8 @@ modal.addEventListener("click", ev => { if (ev.target === modal) modal.classList
 renderMethodCorpus();
 initSelects();
 renderLifecycleMatrix();
-setEra(13); // Launch directly on Today (Azar 1405 — Continuous-Mafia Atlas v3.0)
+document.getElementById("eraSlider").max = String(ERAS.length - 1);
+setEra(TODAY_IDX); // Launch directly on Today (Azar 1405 — Continuous-Mafia Atlas v3.0)
 </script>
 
 <link rel="stylesheet" href="assets/frag.css">

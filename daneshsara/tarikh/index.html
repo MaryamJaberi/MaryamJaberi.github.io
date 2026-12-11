@@ -58,26 +58,58 @@ p.sub{color:var(--ink-3);font-size:var(--small);margin:0 0 var(--s4);max-width:4
 footer.f{border-top:1px solid var(--line);padding-block:var(--s5);font-size:var(--small);color:var(--ink-3)}
 footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
 @media (max-width:640px){.stats{gap:var(--s4)}.stats b{font-size:1.35rem}.idx{columns:2 130px}}
+
+.hero-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:var(--s4)}
+.hero-srch{position:relative;flex:1 1 280px;max-width:460px}
+.hero-srch input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:10px 16px;border-radius:var(--r-full);border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.hero-srch input:focus{outline:2px solid var(--w);outline-offset:2px}
+.hero-hits{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.15);z-index:30;max-height:55vh;overflow:auto}
+.hero-hits a{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);font-size:var(--small)}
+.hero-hits a:hover{background:var(--surface)}
+.hero-hits small{color:var(--ink-3);white-space:nowrap}
+.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--r-full);background:var(--w);color:#fff;text-decoration:none;font-weight:700;font-size:var(--small);white-space:nowrap}
+.hero-cta:hover{opacity:.92}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+.hub-card{display:grid;gap:7px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-inline-start:3px solid var(--w);border-radius:var(--r-lg);background:var(--surface)}
+.hub-card.rich{border-inline-start-width:4px;background:color-mix(in srgb,var(--w) 5%,var(--surface))}
+.hub-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hub-head a{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;line-height:1.5}
+.hub-head a:hover{color:var(--w);text-decoration:underline}
+.hub-badges{display:flex;flex-wrap:wrap;gap:5px;flex:none}
+.hbadge{font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.hbadge.star{background:color-mix(in srgb,var(--w) 14%,var(--paper));border-color:color-mix(in srgb,var(--w) 45%,var(--line));color:var(--w);font-weight:700}
+.hub-sum{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hub-refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;align-items:center}
+.hub-refs span.rlbl{font-size:.72rem;color:var(--ink-3)}
+.hub-refs a{font-size:.74rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);text-decoration:none}
+.hub-refs a:hover{border-color:var(--w);color:var(--w)}
+.hub-refs a.xwiki{border-style:dashed;color:var(--w)}
+details.more-fld{margin-top:10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);padding:8px 14px}
+details.more-fld summary{cursor:pointer;font-size:var(--small);font-weight:600;color:var(--ink-2);padding:4px 0}
+details.more-fld .more-lst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+details.more-fld .more-lst a{font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);text-decoration:none;background:var(--surface)}
+details.more-fld .more-lst a:hover{border-color:var(--w);color:var(--ink)}
+details.more-fld .more-lst small{color:var(--ink-3);font-size:.7rem;margin-inline-start:4px}
+
 </style>
 </head>
 <body>
 <style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><b>ویکی تاریخ و ایران‌شناسی</b></nav><script src="../core/nav.js" defer></script>
-<header class="top"><div class="wrap">
- <a class="brand" href="../"><i></i>دانش‌سرا</a>
- <nav class="main"><a href="entries.html">همهٔ مدخل‌ها</a><a href="#tools">ابزارها</a><a href="#subs">زیرمجموعه‌ها</a><a href="#bridges">پل به رشته‌ها</a><a href="#contents">فهرست مطالب</a><a href="#index">نمایهٔ واژه‌ها</a><a href="#roadmap" hidden>در راه</a></nav>
-</div></header>
 <main class="wrap">
  <section class="hero">
   <h1>ویکی تاریخ و ایران‌شناسی</h1>
   <p class="lead">چه شد که این‌طور شد؟ بزرگ‌ترین قفسهٔ مخزن دانش‌سرا (۲۸۲ کتاب) همین پرسش را دنبال می‌کند: تاریخ سیاسی و اجتماعی ایران، باستان‌شناسی، و تاریخ جهان در پیوند با آن. این ویکی تازه‌ساز است و تا الان با سه جلد (از هفت) یک اثر کلاسیک شروع شده؛ بقیهٔ مخزن هنوز خوانده نشده.</p>
-  <p class="sib">کنار این ویکی: <a href="../psy/">روان</a><a href="../soc/">جامعه</a><a href="../tabar/">تبار و ژنتیک</a><a href="../phil/">فلسفه</a><a href="../miyan/">ارتباط رشته‌ها</a><a href="../iran/">ایران</a><a href="../simorgh/">سیمرغ</a><a href="../sakht/">ساخت ایران</a></p>
-  <div class="stats"><div><b>۲۳</b><span>مدخل</span></div><div><b>۴</b><span>شهر دانش</span></div><div><b>۰</b><span>چهره</span></div><div><b>۲۳</b><span>منبع</span></div><div><b>۰</b><span>دادهٔ ایران</span></div></div>
+  
+  <div class="hero-bar">
+    <div class="hero-srch" role="search"><input id="w-q" type="search" autocomplete="off" placeholder="جست‌وجوی سریع در این ویکی…" aria-label="جست‌وجو در این ویکی"><div class="hero-hits" id="w-hits" hidden></div></div>
+    <a class="hero-cta" href="entries.html">مرور همهٔ مدخل‌ها ←</a>
+  </div>
  </section>
 
  <section class="sec" id="subs">
   <h2 class="sh">۴ زیرمجموعهٔ این ویکی</h2>
   <p class="sub">هر شهر یک رشته یا موضوع اصلی در این ویکی است؛ روی آن بزنید تا مدخل‌هایش را ببینید.</p>
-  <div class="subs"><a class="sub-c" href="#f-0"><b>پیش از تاریخ و ایران باستان</b><em>۱ مدخل</em><span>از نخستین شهرهای فلات ایران در هزارهٔ سوم پیش از میلاد تا پایان ساسانیان.</span></a><a class="sub-c" href="#f-1"><b>ایران در سده‌های نخست اسلامی</b><em>۷ مدخل</em><span>از فروپاشی ساسانیان (سدهٔ ۷ م) تا سر برآوردن نخستین حکومت‌های نیمه‌مستقل و مستقل ایرانی — طاهریان و صفاریان (س</span></a><a class="sub-c" href="#f-2"><b>ایران معاصر: از مشروطه تا امروز</b><em>۱۲ مدخل</em><span>صد و بیست سال کشاکش بر سر یک پرسش: قدرت را چگونه می‌شود به قانون و رأی مردم بست؟ از مشروطه (۱۲۸۵) و ملی‌شدن نف</span></a><a class="sub-c" href="#f-3"><b>ایران و همسایگان</b><em>۳ مدخل</em><span>مردمان و سرزمین‌هایی که تاریخشان با ایران گره خورده است: ارمنستان، قفقاز، میان‌رودان، آسیای میانه و شبه‌قاره.</span></a></div>
+  <div class="subs"><a class="sub-c" href="#f-0"><b>پیش از تاریخ و ایران باستان</b><em>۱ مدخل</em><span>از نخستین شهرهای فلات ایران در هزارهٔ سوم پیش از میلاد تا پایان ساسانیان.</span></a><a class="sub-c" href="#f-1"><b>ایران در سده‌های نخست اسلامی</b><em>۷ مدخل</em><span>از فروپاشی ساسانیان (سدهٔ ۷ م) تا سر برآوردن نخستین حکومت‌های نیمه‌مستقل و مستقل ایرانی — طاهریان و صفاریان (سدهٔ ۹</span></a><a class="sub-c" href="#f-2"><b>از صفویه تا قاجار: دین، دولت و روحانیت</b><em>۳ مدخل</em><span>سه سده‌ای که ایران شیعه شد و روحانیتِ شیعه از کارگزارِ دولت به قدرتی مستقل با پول، پیرو و سلسله‌مراتبِ خودش بدل شد؛</span></a><a class="sub-c" href="#f-3"><b>ایران معاصر: از مشروطه تا امروز</b><em>۱۵ مدخل · ۵ شرح جامع</em><span>صد و بیست سال کشاکش بر سر یک پرسش: قدرت را چگونه می‌شود به قانون و رأی مردم بست؟ از مشروطه (۱۲۸۵) و ملی‌شدن نفت تا </span></a><a class="sub-c" href="#f-4"><b>ایران و همسایگان</b><em>۵ مدخل · ۱ شرح جامع</em><span>مردمان و سرزمین‌هایی که تاریخشان با ایران گره خورده است: ارمنستان، قفقاز، میان‌رودان، آسیای میانه و شبه‌قاره.</span></a></div>
  </section>
 
  <section class="sec" id="questions" hidden>
@@ -99,22 +131,280 @@ footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
  </section>
 
  <section class="sec" id="contents">
-  <h2 class="sh">فهرست همهٔ مطالب</h2>
-  <p class="sub">مدخل‌ها به تفکیک شهرهای دانش این سرزمین.</p>
-  <section class="fld" id="f-0"><h3>پیش از تاریخ و ایران باستان <small>۱</small></h3><p>از نخستین شهرهای فلات ایران در هزارهٔ سوم پیش از میلاد تا پایان ساسانیان.</p><div class="lst"><a href="entries.html#shahr-i-sokhta-bronze-age-city">شهر سوخته: شهری در سیستان، پنج هزار سال پیش</a></div></section><section class="fld" id="f-1"><h3>ایران در سده‌های نخست اسلامی <small>۷</small></h3><p>از فروپاشی ساسانیان (سدهٔ ۷ م) تا سر برآوردن نخستین حکومت‌های نیمه‌مستقل و مستقل ایرانی — طاهریان و صفاریان (سدهٔ ۹ م): فتح عربی، نقش ایرانیان در تحولات سیاسی خلافت، عصر طلایی عباسی، خانواده‌های ایرانی‌تباری که در خدمت خلافت قدرت یافتند، و طبقهٔ عیاران که از دل شورش محلی فرمانروا ساخت.</p><div class="lst"><a href="entries.html#saffarid-rise">برآمدن یعقوب لیث: از عیاری تا امارت صفاریان</a><a href="entries.html#tahirid-origins">خاستگاه طاهریان: از پوشنگ تا درگاه مأمون</a><a href="entries.html#abbasid-golden-age">عصر طلایی عباسی و دنیای هزار و یک شب</a><a href="entries.html#ayyarun-class">عیاران: طبقهٔ جوانمردان مسلح سده‌های میانه</a><a href="entries.html#arab-conquest-iran">فتح عربی ایران: واقعهٔ جسر و پیامدش</a><a href="entries.html#abu-muslim-revolt">قیام سیاه‌جامگان ابومسلم خراسانی</a><a href="entries.html#sources-early-islamic-iran-zarrinkoub">منابع تاریخ ایران در سده‌های نخست اسلامی: سنجش زرین‌کوب</a></div></section><section class="fld" id="f-2"><h3>ایران معاصر: از مشروطه تا امروز <small>۱۲</small></h3><p>صد و بیست سال کشاکش بر سر یک پرسش: قدرت را چگونه می‌شود به قانون و رأی مردم بست؟ از مشروطه (۱۲۸۵) و ملی‌شدن نفت تا انقلاب ۱۳۵۷، جنگ هشت‌ساله و موج‌های اعتراض ۱۳۸۸، ۱۳۹۸ و ۱۴۰۱.</p><div class="lst"><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)</a><a href="entries.html#revolution-1979">انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد</a><a href="entries.html#iran-between-powers-1800-1828-mahmud">ایران میان قدرت‌ها، ۱۸۰۰ تا ۱۸۲۸: عهدنامه‌ای که با دویست هزار تومان بازخرید شد</a><a href="entries.html#iran-iraq-war">جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)</a><a href="entries.html#herat-war-1856-treaty-of-paris-1857">جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵۷)</a><a href="entries.html#iran-railway-not-built-1865-1910-concessions-and-veto">راه‌آهنی که ساخته نشد (۱۸۶۵ تا ۱۹۱۰)</a><a href="entries.html#telegraph-line-iran-1860s-wire-to-india">سیم تلگراف در ایران (دههٔ ۱۸۶۰): راه خبر به هند</a><a href="entries.html#anglo-russian-convention-1907-iran-not-told">قرارداد ۱۹۰۷: تقسیم ایران بی‌خبر از ایران</a><a href="entries.html#persian-marxist-print-1953-1979-bibliography-map">قفسهٔ چپ ایران، ۱۳۳۲ تا ۱۳۵۸: نقشهٔ یک کتاب‌شناسی</a><a href="entries.html#oil-nationalisation-1953-coup">ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲</a><a href="entries.html#protest-waves-2009-2022">موج‌های اعتراض: ۱۳۸۸، ۱۳۹۶، ۱۳۹۸، ۱۴۰۱</a><a href="entries.html#prison-massacre-1988">کشتار زندانیان سیاسی در تابستان ۱۳۶۷</a></div></section><section class="fld" id="f-3"><h3>ایران و همسایگان <small>۳</small></h3><p>مردمان و سرزمین‌هایی که تاریخشان با ایران گره خورده است: ارمنستان، قفقاز، میان‌رودان، آسیای میانه و شبه‌قاره.</p><div class="lst"><a href="entries.html#armenia-between-iran-and-rome">ارمنستان میان ایران و روم: ماندن بدون دولت</a><a href="entries.html#afghanistan-1919-1945-pashtun-card-great-powers">افغانستان ۱۹۱۹ تا ۱۹۴۵: «کارت پشتون» در دست قدرت‌ها</a><a href="entries.html#akhal-treaty-1881-iran-russia-turkmen-border">قرارنامهٔ آخال (۱۸۸۱): مرز ایران و روسیه در شرق خزر</a></div></section>
+  <h2 class="sh">نقشهٔ موضوعی، مدخل‌های جامع و شبکهٔ پیوندها</h2>
+  <p class="sub">در هر زیرمجموعه، مدخل‌های کلیدی و شرح‌داده‌شده همراه با پیوندهای مستقیمشان به مدخل‌ها و ویکی‌های دیگر آمده‌اند؛ بقیهٔ مدخل‌ها به ترتیب بیشترین ارجاع در بخش بازشونده مرتب شده‌اند.</p>
+  <section class="fld" id="f-0"><h3>پیش از تاریخ و ایران باستان <small>(۱ مدخل)</small></h3><p>از نخستین شهرهای فلات ایران در هزارهٔ سوم پیش از میلاد تا پایان ساسانیان.</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#shahr-i-sokhta-bronze-age-city">شهر سوخته: شهری در سیستان، پنج هزار سال پیش</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">در دلتای هیرمند، جایی که امروز از خشک‌ترین گوشه‌های ایران است، در هزارهٔ سوم پیش از میلاد شهری بزرگ بود با محلهٔ صنعتگران، انبارهای مُهرشده و بازرگانی سنگ لاجورد تا میان‌رودان. سیدمنصور سیدسجادی، باستان‌شناسی که خود در کاوش‌های آن کار کرده، یافته‌ها را در یک گفتار گرد آورده است. این شهر نشان می‌دهد که شرق ایران حاشیهٔ تمدن نبوده است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../soc/#oil-fed-urbanisation-iran" class="xwiki">شهرنشینی نفتی: چرا شهرهای ایران از روس (جامعه ↗)</a><a href="../soc/#baluchestan-1970s-witness-dowlatabadi" class="xwiki">بلوچستان در دههٔ ۱۳۵۰ از چشم یک مسافر: (جامعه ↗)</a><a href="../soc/#qanat-share-of-water-baluchestan-1969" class="xwiki">آب بلوچستان پیش از موتور پمپ: سهم کاری (جامعه ↗)</a></div>
+      </article></div></section>
+<section class="fld" id="f-1"><h3>ایران در سده‌های نخست اسلامی <small>(۷ مدخل)</small></h3><p>از فروپاشی ساسانیان (سدهٔ ۷ م) تا سر برآوردن نخستین حکومت‌های نیمه‌مستقل و مستقل ایرانی — طاهریان و صفاریان (سدهٔ ۹ م): فتح عربی، نقش ایرانیان در تحولات سیاسی خلافت، عصر طلایی عباسی، خانواده‌های ایرانی‌تباری که در خدمت خلافت قدرت یافتند، و طبقهٔ عیاران که از دل شورش محلی فرمانروا ساخت.</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#arab-conquest-iran">فتح عربی ایران: واقعهٔ جسر و پیامدش</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">اولین شکست بزرگ عرب‌های مسلمان در عراق از سپاه ساسانی (حدود ۱۳ هجری/۶۳۴ م)، در نبردی کنار یک پل بر فرات. شکست چنان شرم‌آور بود که فراریان در مدینه ماه‌ها از شرم خانه‌نشین شدند؛ عمر برای مدتی نام «عراق» را به زبان نمی‌آورد. این شکست موقتی بود، نه پایان ماجرا.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../soc/#jasemi-arab-conquest-iran-resistance-narrative" class="xwiki">فتح ایران به روایت جاسمی: مقاومت‌های ط (جامعه ↗)</a><a href="../soc/#early-islam-sources-casualty-claims" class="xwiki">چگونه با شمار کشته‌شدگان در منابع کهن  (جامعه ↗)</a><a href="../soc/#sasanian-state-administration" class="xwiki">دستگاه نظامی و مالیاتی ساسانیان (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#sources-early-islamic-iran-zarrinkoub">منابع تاریخ ایران در سده‌های نخست اسلامی: سنجش زرین‌کوب</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">زرین‌کوب پیش از روایت تاریخ، منابع را می‌سنجد: روایت‌های فتوح قبیله‌ای و گزافه‌آمیزند ولی ناگزیر، طبری گردآورنده است نه منتقد، ابن‌اثیر و مسکویه نقادترند، و تاریخ‌های عمومی فارسی متأخر را باید با احتیاط خواند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#arab-conquest-iran">فتح عربی ایران: واقعهٔ جسر و پیامدش</a><a href="../soc/#jasemi-arab-conquest-iran-resistance-narrative" class="xwiki">فتح ایران به روایت جاسمی: مقاومت‌های ط (جامعه ↗)</a><a href="../soc/#early-islamic-iran-continuity-debate" class="xwiki">ایران سده‌های نخست اسلامی: گسست یا پیو (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#abbasid-golden-age">عصر طلایی عباسی و دنیای هزار و یک شب</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">عباسیان، برخلاف امویان، حکومتی بر پایهٔ سیادت قومی عرب نساختند؛ قدرتشان را بر سیاه‌جامگان و خراسانیان استوار کردند و مرکز را به عراق — نزدیک جای پیشین تیسفون — بردند. دورهٔ مهدی و هارون‌الرشید، با شکوه دربار و زمینهٔ افسانه‌های هزار و یک شب، همراه بود، اما همان‌زمان نیز جنگ و ناامنی مرزی ادامه داشت.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#abu-muslim-revolt">قیام سیاه‌جامگان ابومسلم خراسانی</a><a href="entries.html#tahirid-origins">خاستگاه طاهریان: از پوشنگ تا درگاه مأم</a><a href="../soc/#abbasid-iranian-bureaucracy-viziers" class="xwiki">دیوان‌سالاری و وزارت ایرانی در خلافت ع (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#tahirid-origins">خاستگاه طاهریان: از پوشنگ تا درگاه مأمون</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">نیاکان طاهر بن حسین — بنیان‌گذار حکومت طاهریان، نخستین سلسلهٔ نیمه‌مستقل ایرانی پس از اسلام — از مردم پوشنگِ خراسان بودند و نسل به نسل در خدمت خلافت عباسی بالا آمدند؛ نسبشان به قبیلهٔ عرب خزاعه از راه «مولات» (پیوند غیرخویشاوندی) بود، نه خون. اعراب از سر طعنه آن‌ها را «بیت‌النار» (زادهٔ آتشکده) می‌خواندند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#abbasid-golden-age">عصر طلایی عباسی و دنیای هزار و یک شب</a><a href="../soc/#early-islamic-iran-revolts-local-dynasties" class="xwiki">قیام‌های خراسان و شمال ایران و پیدایش  (جامعه ↗)</a><a href="entries.html#saffarid-rise">برآمدن یعقوب لیث: از عیاری تا امارت صف</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#ayyarun-class">عیاران: طبقهٔ جوانمردان مسلح سده‌های میانه</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">عیاران طبقه‌ای از جوانان مسلح عوام بودند که در بغداد، نشابور، سمرقند، سیستان و بیشتر شهرهای بزرگ خلافت، به‌خصوص در دوره‌های ضعف حکومت مرکزی، سر برمی‌آوردند. رفتارشان آمیزه‌ای متناقض بود: هم راهزنی و باج‌گیری، هم دفاع از مظلوم و وفاداری قبیله‌ای به سرکردهٔ خود — زیر لوای آیین «جوانمردی».</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../soc/#futuwwa-ayyaran-code" class="xwiki">فتوت، عیاران و آیین جوانمردی در پیشینه (جامعه ↗)</a><a href="../soc/#zurkhaneh-institution-social-base" class="xwiki">زورخانه به‌مثابه نهاد اجتماعی مردم‌عاد (جامعه ↗)</a><a href="../soc/#inclusive-politics-needs-central-state" class="xwiki">فراگیر یعنی کثرت‌گرا و متمرکز: درس سوم (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#saffarid-rise">برآمدن یعقوب لیث: از عیاری تا امارت صفاریان</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">یعقوب بن لیث، پسر یک مسگر از سیستان، از دل شبکهٔ «عیاران» و «مطوعهٔ» ضدخوارجِ سیستان بالا آمد و در سال ۲۴۷ هجری امیر محلی سیستان را برانداخت و نخستین سلسلهٔ ایرانی‌ای را بنیاد نهاد که دیگر حتی اسماً هم تابع فرمانروای عرب محلی نبود — صفاریان.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#ayyarun-class">عیاران: طبقهٔ جوانمردان مسلح سده‌های م</a><a href="entries.html#tahirid-origins">خاستگاه طاهریان: از پوشنگ تا درگاه مأم</a><a href="../soc/#saffarid-pouriya-civic-networks" class="xwiki">یعقوب لیث، پوریای ولی و پیوند گروه‌های (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#abu-muslim-revolt">قیام سیاه‌جامگان ابومسلم خراسانی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">جنبشی در خراسان (حدود ۱۲۹-۱۳۰ هجری/۷۴۷ م) که به سقوط امویان و برآمدن عباسیان رسید. ابومسلم با ترکیبی از سازمان‌دهی نظامی و سیاستِ آزادکردنِ اسیران برای کسب آبرو، در چندماه از شهر به شهرِ خراسان گسترش یافت.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#arab-conquest-iran">فتح عربی ایران: واقعهٔ جسر و پیامدش</a><a href="../soc/#early-islamic-iran-revolts-local-dynasties" class="xwiki">قیام‌های خراسان و شمال ایران و پیدایش  (جامعه ↗)</a><a href="entries.html#abbasid-golden-age">عصر طلایی عباسی و دنیای هزار و یک شب</a></div>
+      </article></div></section>
+<section class="fld" id="f-2"><h3>از صفویه تا قاجار: دین، دولت و روحانیت <small>(۳ مدخل)</small></h3><p>سه سده‌ای که ایران شیعه شد و روحانیتِ شیعه از کارگزارِ دولت به قدرتی مستقل با پول، پیرو و سلسله‌مراتبِ خودش بدل شد؛ زمینهٔ مشروطه و ۱۳۵۷.</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#clerical-rise-eight-steps">پانصد سال بالا رفتن: هشت پلهٔ قدرتِ روحانیت</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">روحانیتِ شیعه یک‌شبه قدرت نگرفت: تا ۱۵۰۱ میلادی اکثریتِ ایران سنی بود و بعد، هشت پلهٔ انباشتِ نهادی که هیچ‌کدام بعداً پس گرفته نشد. درسِ امروز: سازمان‌یافتگی، نه محبوبیت، تعیین‌کنندهٔ برنده است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#shiism-becomes-iranian">ایران چطور شیعه شد</a><a href="entries.html#revolution-1979">انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد</a><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#two-irans-dispute-ledger">دفترِ مناقشه‌ها: هفت ادعای رایج دربارهٔ روحانیت و شاهدِ نقضشان</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۲ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">هر چه در «دو ایران» خوانده می‌شود تفسیر است نه واقعیتِ خام. دفتر هفت ادعای مرکزی را می‌گیرد و برای هرکدام شاهدِ نقض، تعبیرِ رقیب و وزنِ نهایی می‌دهد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#clerical-rise-eight-steps">پانصد سال بالا رفتن: هشت پلهٔ قدرتِ رو</a><a href="entries.html#shiism-becomes-iranian">ایران چطور شیعه شد</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#shiism-becomes-iranian">ایران چطور شیعه شد</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">روایتِ تاریخیِ اینکه چرا ایران شیعه شد و نه چیزِ دیگر، بر پایهٔ پژوهش‌های دانشگاهی. نه تاریخ‌نگاری از بالا و نه توطئه؛ تفسیری است با دفتر مناقشهٔ علنی، و کارکردگرایی (هر باور به چه کار دولت آمد) را به‌عنوان یک برش می‌خواند نه کلِ واقعیت.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#clerical-rise-eight-steps">پانصد سال بالا رفتن: هشت پلهٔ قدرتِ رو</a><a href="entries.html#two-irans-dispute-ledger">دفترِ مناقشه‌ها: هفت ادعای رایج درباره</a><a href="entries.html#iran-and-jews">ایران و یهودیان: ۲۶۰۰ سال پیوند، ۴۷ سا</a></div>
+      </article></div></section>
+<section class="fld" id="f-3"><h3>ایران معاصر: از مشروطه تا امروز <small>(۱۵ مدخل)</small></h3><p>صد و بیست سال کشاکش بر سر یک پرسش: قدرت را چگونه می‌شود به قانون و رأی مردم بست؟ از مشروطه (۱۲۸۵) و ملی‌شدن نفت تا انقلاب ۱۳۵۷، جنگ هشت‌ساله و موج‌های اعتراض ۱۳۸۸، ۱۳۹۸ و ۱۴۰۱.</p><div class="hub-grid"><article class="hub-card rich">
+        <div class="hub-head">
+          <a href="entries.html#protest-waves-2009-2022">موج‌های اعتراض: ۱۳۸۸، ۱۳۹۶، ۱۳۹۸، ۱۴۰۱</a>
+          <div class="hub-badges">
+            <span class="hbadge star">★ شرح جامع</span>
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">چهار موج پی‌درپی با چهار چهرهٔ متفاوت: ۱۳۸۸ اعتراض طبقهٔ متوسط شهری به نتیجهٔ انتخابات با شعار «رأی من کو»؛ دی ۱۳۹۶ اعتراض معیشتی شهرهای کوچک با شعار عبور از هر دو جناح؛ آبان ۱۳۹۸ خیزش بنزین در بیش از ۱۰۰ شهر که با قطع یک‌هفته‌ای اینترنت و خونین‌ترین سرکوب خیابانی تا آن تاریخ پاسخ گرفت (رویترز به نقل از سه مقام وزارت کشور: ~۱٬۵۰۰ کشته؛ عفو بین‌الملل: ۳۲۴+ نام مستند؛ وزیر کشور: ۲۰۰–۲۲۵)؛ و ۱۴۰۱ جنبش «زن، زندگی، آزادی» پس از مرگ مهسا (ژینا) امینی در بازداشت گشت ارشاد. روند کلی: کوتاه‌شدن فاصلهٔ موج‌ها، گسترش از تهران به سراسر کشور و عبور از اصلاح به گذار.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#aban-1398-november-2019">آبان ۱۳۹۸: خیزش بنزین، قطع سراسری اینت</a><a href="../soc/#civil-resistance-success-rates" class="xwiki">مقاومت مدنی چقدر موفق می‌شود؟ داده‌های (جامعه ↗)</a><a href="../soc/#self-organized-criticality" class="xwiki">بحرانی‌شدن خودسامان: تپهٔ شن و بهمن (جامعه ↗)</a></div>
+      </article><article class="hub-card rich">
+        <div class="hub-head">
+          <a href="entries.html#iran-wars-overview">همهٔ جنگ‌های تاریخ ایران: از باستان و قاجار تا جنگ هشت‌ساله و ۱۴۰۴–۱۴۰۵</a>
+          <div class="hub-badges">
+            <span class="hbadge star">★ شرح جامع</span>
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">جغرافیای ایران در چهارراه امپراتوری‌ها باعث شده جنگ‌های بزرگ بارها مرزها، جمعیت و ساختار قدرت داخلی را زیرورو کنند: از جنگ‌های ایران و یونان، هفت سده نبرد ایران و روم/بیزانس، فتح عربی، یورش مغول و جنگ‌های صفوی–عثمانی (چالدران) تا جنگ‌های تعیین‌کنندهٔ دوران معاصر — دو جنگ ایران و روس (گلستان و ترکمانچای)، جنگ هرات، اشغال و قحطی جنگ جهانی اول (۱۲۹۳–۱۲۹۸)، اشغال متفقین در شهریور ۱۳۲۰، جنگ هشت‌سالهٔ ایران و عراق (۱۳۵۹–۱۳۶۷)، جنگ‌های نیابتی منطقه‌ای (۱۳۹۰–۱۴۰۲) و رویارویی مستقیم نظامی ایران، اسرائیل و آمریکا (۱۴۰۳–۱۴۰۵). شناخت این الگو نشان می‌دهد هر جنگ خارجی چگونه توازن میان دولت، جامعه و شبکه‌های امنیتی–فقهی را عوض کرده است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#major-world-wars-and-iran">جنگ‌های بزرگ جهان (۱۹۰۰ تا امروز) و اث</a><a href="entries.html#iran-iraq-war">جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)</a><a href="entries.html#herat-war-1856-treaty-of-paris-1857">جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵</a></div>
+      </article><article class="hub-card rich">
+        <div class="hub-head">
+          <a href="entries.html#aban-1398-november-2019">آبان ۱۳۹۸: خیزش بنزین، قطع سراسری اینترنت و خونین‌ترین سرکوب خیابانی</a>
+          <div class="hub-badges">
+            <span class="hbadge star">★ شرح جامع</span>
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">بامداد جمعه ۲۴ آبان ۱۳۹۸، قیمت بنزین به‌طور ناگهانی و بدون اعلام قبلی تا سه‌برابر افزایش یافت (از ۱۰۰۰ به ۳۰۰۰ تومان آزاد). ظرف ۲۴ ساعت اعتراض‌ها به بیش از ۱۰۰ شهر و به‌ویژه حاشیهٔ کلان‌شهرها و مناطق کارگری گسترش یافت. حکومت برای نخستین بار اینترنت کل کشور را حدود یک هفته تقریباً به‌طور کامل قطع کرد (۴ تا ۵ درصد اتصال) و با شلیک مستقیم، خونین‌ترین سرکوب خیابانی چهار دهه تا آن تاریخ را رقم زد. برآورد شمار کشته‌شدگان میان منابع به‌شدت متفاوت است: خبرگزاری رویترز به نقل از سه مقام وزارت کشور ایران حدود ۱۵۰۰ کشته گزارش داد، وزارت خارجهٔ آمریکا از احتمال بیش از ۱۰۰۰ کشته گفت، عفو بین‌الملل نام و مشخصات بیش از ۳۰۴ تا ۳۲۴ کشته را به‌طور فردی مستند کرد (با تأکید بر بالاتر بودن رقم واقعی)، و وزیر کشور وقت ایران حدود ۲۰۰ تا ۲۲۵ کشته اعلام کرد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#protest-waves-2009-2022">موج‌های اعتراض: ۱۳۸۸، ۱۳۹۶، ۱۳۹۸، ۱۴۰۱</a><a href="../soc/#preference-falsification" class="xwiki">تحریف ترجیحات و غافلگیری انقلاب‌ها (جامعه ↗)</a><a href="../soc/#collective-action" class="xwiki">مسئلهٔ کنش جمعی و سواری مجانی (جامعه ↗)</a></div>
+      </article><article class="hub-card rich">
+        <div class="hub-head">
+          <a href="entries.html#shadow-mafia-lineage-pre-1979">تبارشناسی شبکهٔ دینی–سیاسی پیش از ۱۳۵۷: از خمس و مشروطه تا قم، فداییان اسلام و مؤتلفه</a>
+          <div class="hub-badges">
+            <span class="hbadge star">★ شرح جامع</span>
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">شبکهٔ حاکمِ پس از ۱۳۵۷ یک‌شبه از آسمان نیامد؛ ریشه‌اش در پیوستاری چندصدساله بود که در چهار مرحله پیش از انقلاب شکل گرفت: (۱) استقلال مالی و مرجعیت از صفویه تا مشروطه (وقف، خمس، اصولی‌گری و اصل ۲ متمم)؛ (۲) عقب‌نشینی حقوقی اما بقای خودمختار در حوزهٔ قم در عصر رضاشاه؛ (۳) سه بالِ بروجردی، کاشانی و ترورهای فداییان اسلام (منشور آبان ۱۳۲۹) در دههٔ ۱۳۲۰–۳۲؛ و (۴) جهش مساجد (۳۶۵۳ ← ۵۴۵۷)، شبکهٔ مؤتلفه–بازار و اتحاد سرخ‌وسیاه در عصر محمدرضاشاه. دربارهٔ ماهیت این شبکه پیش از ۵۷ دو روایت رقیب در منابع وجود دارد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#clerical-rise-eight-steps">پانصد سال بالا رفتن: هشت پلهٔ قدرتِ رو</a><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)</a><a href="entries.html#oil-nationalisation-1953-coup">ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲</a></div>
+      </article><article class="hub-card rich">
+        <div class="hub-head">
+          <a href="entries.html#iran-iraq-war">جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)</a>
+          <div class="hub-badges">
+            <span class="hbadge star">★ شرح جامع</span>
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">عراق در ۳۱ شهریور ۱۳۵۹ به ایران حمله کرد. ایران تا خرداد ۱۳۶۱ خرمشهر را پس گرفت، اما جنگ شش سال دیگر با هدف سرنگونی صدام ادامه یافت و با پذیرش قطعنامهٔ ۵۹۸ در تیر ۱۳۶۷ بی هیچ تغییر مرزی پایان گرفت. صدها هزار نفر کشته شدند، عراق بارها سلاح شیمیایی به کار برد، و جنگ نهادهای امنیتی و نظامی تازه (به‌ویژه سپاه) را به ستون حکومت بدل کرد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#revolution-1979">انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد</a><a href="entries.html#prison-massacre-1988">کشتار زندانیان سیاسی در تابستان ۱۳۶۷</a><a href="entries.html#iran-wars-overview">همهٔ جنگ‌های تاریخ ایران: از باستان و </a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#revolution-1979">انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۰ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">از دی ۱۳۵۶ تا بهمن ۱۳۵۷، چرخهٔ چهلم‌ها، اعتصاب‌های سراسری (به‌ویژه نفت) و راهپیمایی‌های میلیونی حکومتی را که ارتش بزرگ و درآمد نفت داشت فروریخت. کورزمن نشان می‌دهد هیچ‌کدام از توضیح‌های رایج (اقتصاد، سازمان، فرهنگ، ضعف سرکوب) به‌تنهایی کافی نیست: مردم وقتی پیوستند که باور کردند دیگران هم می‌پیوندند. انقلاب تا لحظهٔ آخر برای خود انقلابیان هم «تصورناپذیر» بود.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../soc/#preference-falsification" class="xwiki">تحریف ترجیحات و غافلگیری انقلاب‌ها (جامعه ↗)</a><a href="../soc/#threshold-models-of-collective-behaviour" class="xwiki">مدل آستانه: چرا جمع‌های همانند رفتار ن (جامعه ↗)</a><a href="../soc/#revolution-1357-religion-left-fusion-and-charisma" class="xwiki">انقلاب ۵۷ از چند زاویه: پیوند دین و چپ (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#iran-between-powers-1800-1828-mahmud">ایران میان قدرت‌ها، ۱۸۰۰ تا ۱۸۲۸: عهدنامه‌ای که با دویست هزار تومان بازخرید شد</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۱ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">در آغاز قرن نوزدهم ایران برای نخستین بار به بازی قدرت‌های اروپایی کشیده شد: ناپلئون راهی به هند می‌خواست، انگلیس سپری برای هند، و روسیه قفقاز را. محمود محمود در جلد اول اثر هشت‌جلدی‌اش سندهای این دوره را کنار هم می‌گذارد. روشن‌ترین نمونه عهدنامهٔ ۱۸۱۴ است: انگلیس وعدهٔ کمک در برابر حملهٔ اروپایی داد و چهارده سال بعد، وقتی ایران شکست‌خورده به آن نیاز داشت، همان وعده را با یک پرداخت نقدی از عهدنامه بیرون کشید.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)</a><a href="entries.html#oil-nationalisation-1953-coup">ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲</a><a href="entries.html#armenia-between-iran-and-rome">ارمنستان میان ایران و روم: ماندن بدون </a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#anglo-russian-convention-1907-iran-not-told">قرارداد ۱۹۰۷: تقسیم ایران بی‌خبر از ایران</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">در تابستان ۱۹۰۷، وقتی ایران سرگرم مشروطه بود، بریتانیا و روسیه در پترزبورگ کشور را به سه بخش کردند: شمال برای امتیازهای روسیه، جنوب‌شرق برای بریتانیا و میانه برای هر دو. محمود محمود در جلد هشتم تاریخش متن قرارداد و واکنش مجلس را می‌آورد و نشان می‌دهد دولت ایران تا روز انتشار از آن بی‌خبر نگه داشته شد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../phil/#talibov-1907-convention-and-ottoman-view" class="xwiki">نگاه طالبوف به رقابت روس و انگلیس و تج (فلسفه ↗)</a><a href="../soc/#constitution-and-great-power-pressure-qajar" class="xwiki">مشروطه و فشار قدرت‌های بزرگ بر ایران ق (جامعه ↗)</a><a href="../soc/#hidden-hand-british-imperial-memory-iran" class="xwiki">«دست پنهان» بریتانیا و حافظهٔ استعماری (جامعه ↗)</a></div>
+      </article></div><details class="more-fld"><summary>نمایش ۷ مدخل دیگر این زیرمجموعه (مرتب‌شده بر پایهٔ بیشترین ارجاع و پیوند)</summary><div class="more-lst"><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)<small>· ۸</small></a><a href="entries.html#telegraph-line-iran-1860s-wire-to-india">سیم تلگراف در ایران (دههٔ ۱۸۶۰): راه خبر به هند<small>· ۸</small></a><a href="entries.html#herat-war-1856-treaty-of-paris-1857">جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵۷)<small>· ۷</small></a><a href="entries.html#oil-nationalisation-1953-coup">ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲<small>· ۶</small></a><a href="entries.html#iran-railway-not-built-1865-1910-concessions-and-veto">راه‌آهنی که ساخته نشد (۱۸۶۵ تا ۱۹۱۰)<small>· ۶</small></a><a href="entries.html#persian-marxist-print-1953-1979-bibliography-map">قفسهٔ چپ ایران، ۱۳۳۲ تا ۱۳۵۸: نقشهٔ یک کتاب‌شناسی<small>· ۵</small></a><a href="entries.html#prison-massacre-1988">کشتار زندانیان سیاسی در تابستان ۱۳۶۷<small>· ۳</small></a></div></details></section>
+<section class="fld" id="f-4"><h3>ایران و همسایگان <small>(۵ مدخل)</small></h3><p>مردمان و سرزمین‌هایی که تاریخشان با ایران گره خورده است: ارمنستان، قفقاز، میان‌رودان، آسیای میانه و شبه‌قاره.</p><div class="hub-grid"><article class="hub-card rich">
+        <div class="hub-head">
+          <a href="entries.html#major-world-wars-and-iran">جنگ‌های بزرگ جهان (۱۹۰۰ تا امروز) و اثر مستقیم آن‌ها بر ایران</a>
+          <div class="hub-badges">
+            <span class="hbadge star">★ شرح جامع</span>
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">جنگ‌های بزرگ قرن بیستم و بیست‌ویکم در جهان — از جنگ جهانی اول (۱۵ تا ۲۲ میلیون کشته) و جنگ جهانی دوم (۷۰ تا ۸۵ میلیون کشته) تا جنگ‌های نیابتی جنگ سرد (کره، ویتنام، افغانستان، جنگ‌های اعراب و اسرائیل)، جنگ‌های خلیج فارس و عراق (۱۹۹۱ و ۲۰۰۳)، جنگ‌های سوریه و یمن، جنگ روسیه و اوکراین (۲۰۲۲+)، سودان (۲۰۲۳+) و جنگ غزه–لبنان–ایران (۲۰۲۳–۲۰۲۶) — هر بار با اثر مستقیم بر نفت، مرزها، مهاجرت، تسلیحات و توازن قدرت داخلی، سرنوشت ایران را نیز دگرگون کرده‌اند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#iran-wars-overview">همهٔ جنگ‌های تاریخ ایران: از باستان و </a><a href="entries.html#iran-iraq-war">جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)</a><a href="../soc/#gulf-war-us-trap-thesis-tolouei" class="xwiki">ادعای طلوعی: آمریکا صدام را عمداً به د (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#afghanistan-1919-1945-pashtun-card-great-powers">افغانستان ۱۹۱۹ تا ۱۹۴۵: «کارت پشتون» در دست قدرت‌ها</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۸ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">یوری تیخانف، تاریخ‌نگار روس، با سندهای بایگانی شوروی و بریتانیا نشان می‌دهد که در نیمهٔ نخست سدهٔ بیستم هر قدرتی که با بریتانیا دشمنی داشت کوشید قبایل پشتونِ مرز هند را بشوراند: آلمان، شوروی، و سپس کشورهای محور. افغانستان میدان این بازی بود و دولتش آموخته بود از رقابت بزرگ‌ترها برای ماندن خودش بهره بگیرد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#iran-between-powers-1800-1828-mahmud">ایران میان قدرت‌ها، ۱۸۰۰ تا ۱۸۲۸: عهدن</a><a href="entries.html#armenia-between-iran-and-rome">ارمنستان میان ایران و روم: ماندن بدون </a><a href="../soc/#ethnic-identity-crisis-iran-altaee" class="xwiki">بحران هویت قومی در ایران: «جامعه» به‌ج (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#armenia-between-iran-and-rome">ارمنستان میان ایران و روم: ماندن بدون دولت</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ارمنستان قرن‌ها میان دو قدرت بزرگ، ایران و روم، دست‌به‌دست شد و در پایان سدهٔ چهارم میلادی میانشان تقسیم گشت. سیرارپی درنرسسیان، تاریخ‌نگار هنر و تاریخ ارمنی، نشان می‌دهد این مردم چگونه با پذیرفتن مسیحیت، ساختن الفبای خود و ایستادگی در برابر تغییر دین اجباری، هویتشان را بدون دولت مستقل نگه داشتند. برای تاریخ ایران این روی دیگر سکه است: روایت همسایه‌ای که زیر فرمان ساسانیان زیست.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../soc/#coordination-focal-points" class="xwiki">بازی هماهنگی و نقطهٔ کانونی (جامعه ↗)</a><a href="../soc/#ethnic-identity-crisis-iran-altaee" class="xwiki">بحران هویت قومی در ایران: «جامعه» به‌ج (جامعه ↗)</a><a href="../soc/#nation-myths-symbols-cohesion-and-limits" class="xwiki">اسطوره‌ها و نمادهای ملی: چسب همبستگی ی (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#akhal-treaty-1881-iran-russia-turkmen-border">قرارنامهٔ آخال (۱۸۸۱): مرز ایران و روسیه در شرق خزر</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">در ۱۸۸۱، پس از آنکه روسیه ترکمن‌های آخال را شکست داد، ایران و روسیه در تهران مرز شرق دریای خزر را کشیدند. ایران از ادعای خود بر مرو گذشت و چند تعهد دربارهٔ آب، سلاح و مأموران مرزی روس پذیرفت. محمود محمود در جلد چهارم تاریخش متن کامل را می‌آورد و آن را اشتباه می‌داند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#herat-war-1856-treaty-of-paris-1857">جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵</a><a href="entries.html#afghanistan-1919-1945-pashtun-card-great-powers">افغانستان ۱۹۱۹ تا ۱۹۴۵: «کارت پشتون» د</a><a href="entries.html#anglo-russian-convention-1907-iran-not-told">قرارداد ۱۹۰۷: تقسیم ایران بی‌خبر از ای</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#iran-and-jews">ایران و یهودیان: ۲۶۰۰ سال پیوند، ۴۷ سال دشمنیِ دو دولت</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">دشمنیِ رسمیِ دو دولت ۴۷ سال عمر دارد و رابطهٔ دو سرزمین حدودِ ۲۶۰۰ سال؛ یعنی دشمنی کمتر از دو درصدِ عمرِ رابطه. این صفحه دربارهٔ یک دولت است، نه یک دین و نه یک جامعه، و جنگ را ندیده نمی‌گیرد و دربارهٔ حق‌وناحقش حکم نمی‌دهد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#shiism-becomes-iranian">ایران چطور شیعه شد</a></div>
+      </article></div></section>
+ </section><section class="fld" id="f-1"><h3>ایران در سده‌های نخست اسلامی <small>۷</small></h3><p>از فروپاشی ساسانیان (سدهٔ ۷ م) تا سر برآوردن نخستین حکومت‌های نیمه‌مستقل و مستقل ایرانی — طاهریان و صفاریان (سدهٔ ۹ م): فتح عربی، نقش ایرانیان در تحولات سیاسی خلافت، عصر طلایی عباسی، خانواده‌های ایرانی‌تباری که در خدمت خلافت قدرت یافتند، و طبقهٔ عیاران که از دل شورش محلی فرمانروا ساخت.</p><div class="lst"><a href="entries.html#saffarid-rise">برآمدن یعقوب لیث: از عیاری تا امارت صفاریان</a><a href="entries.html#tahirid-origins">خاستگاه طاهریان: از پوشنگ تا درگاه مأمون</a><a href="entries.html#abbasid-golden-age">عصر طلایی عباسی و دنیای هزار و یک شب</a><a href="entries.html#ayyarun-class">عیاران: طبقهٔ جوانمردان مسلح سده‌های میانه</a><a href="entries.html#arab-conquest-iran">فتح عربی ایران: واقعهٔ جسر و پیامدش</a><a href="entries.html#abu-muslim-revolt">قیام سیاه‌جامگان ابومسلم خراسانی</a><a href="entries.html#sources-early-islamic-iran-zarrinkoub">منابع تاریخ ایران در سده‌های نخست اسلامی: سنجش زرین‌کوب</a></div></section><section class="fld" id="f-2"><h3>ایران معاصر: از مشروطه تا امروز <small>۱۲</small></h3><p>صد و بیست سال کشاکش بر سر یک پرسش: قدرت را چگونه می‌شود به قانون و رأی مردم بست؟ از مشروطه (۱۲۸۵) و ملی‌شدن نفت تا انقلاب ۱۳۵۷، جنگ هشت‌ساله و موج‌های اعتراض ۱۳۸۸، ۱۳۹۸ و ۱۴۰۱.</p><div class="lst"><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)</a><a href="entries.html#revolution-1979">انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد</a><a href="entries.html#iran-between-powers-1800-1828-mahmud">ایران میان قدرت‌ها، ۱۸۰۰ تا ۱۸۲۸: عهدنامه‌ای که با دویست هزار تومان بازخرید شد</a><a href="entries.html#iran-iraq-war">جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)</a><a href="entries.html#herat-war-1856-treaty-of-paris-1857">جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵۷)</a><a href="entries.html#iran-railway-not-built-1865-1910-concessions-and-veto">راه‌آهنی که ساخته نشد (۱۸۶۵ تا ۱۹۱۰)</a><a href="entries.html#telegraph-line-iran-1860s-wire-to-india">سیم تلگراف در ایران (دههٔ ۱۸۶۰): راه خبر به هند</a><a href="entries.html#anglo-russian-convention-1907-iran-not-told">قرارداد ۱۹۰۷: تقسیم ایران بی‌خبر از ایران</a><a href="entries.html#persian-marxist-print-1953-1979-bibliography-map">قفسهٔ چپ ایران، ۱۳۳۲ تا ۱۳۵۸: نقشهٔ یک کتاب‌شناسی</a><a href="entries.html#oil-nationalisation-1953-coup">ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲</a><a href="entries.html#protest-waves-2009-2022">موج‌های اعتراض: ۱۳۸۸، ۱۳۹۶، ۱۳۹۸، ۱۴۰۱</a><a href="entries.html#prison-massacre-1988">کشتار زندانیان سیاسی در تابستان ۱۳۶۷</a></div></section><section class="fld" id="f-3"><h3>ایران و همسایگان <small>۳</small></h3><p>مردمان و سرزمین‌هایی که تاریخشان با ایران گره خورده است: ارمنستان، قفقاز، میان‌رودان، آسیای میانه و شبه‌قاره.</p><div class="lst"><a href="entries.html#armenia-between-iran-and-rome">ارمنستان میان ایران و روم: ماندن بدون دولت</a><a href="entries.html#afghanistan-1919-1945-pashtun-card-great-powers">افغانستان ۱۹۱۹ تا ۱۹۴۵: «کارت پشتون» در دست قدرت‌ها</a><a href="entries.html#akhal-treaty-1881-iran-russia-turkmen-border">قرارنامهٔ آخال (۱۸۸۱): مرز ایران و روسیه در شرق خزر</a></div></section>
  </section>
 
- <section class="sec" id="index">
-  <h2 class="sh">نمایهٔ واژه‌ها</h2>
-  <p class="sub">۴۱ عنوان و نام دیگر، به ترتیب الفبا.</p>
-  <div class="idx"><div class="ig"><b>ا</b><div><a href="entries.html#abu-muslim-revolt">ابومسلم خراسانی</a><a href="entries.html#armenia-between-iran-and-rome">ارمنستان میان ایران و روم: ماندن بدون دولت</a><a href="entries.html#afghanistan-1919-1945-pashtun-card-great-powers">افغانستان ۱۹۱۹ تا ۱۹۴۵: «کارت پشتون» در دست قدرت‌ها</a><a href="entries.html#abu-muslim-revolt">انقلاب عباسی در خراسان</a><a href="entries.html#constitutional-revolution-1906">انقلاب مشروطه (۱۲۸۵–۱۲۹۰)</a><a href="entries.html#revolution-1979">انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد</a><a href="entries.html#iran-between-powers-1800-1828-mahmud">ایران میان قدرت‌ها، ۱۸۰۰ تا ۱۸۲۸: عهدنامه‌ای که با دویست هزار تومان بازخرید شد</a></div></div><div class="ig"><b>ب</b><div><a href="entries.html#saffarid-rise">برآمدن یعقوب لیث: از عیاری تا امارت صفاریان</a><a href="entries.html#tahirid-origins">بیت‌النار</a></div></div><div class="ig"><b>ج</b><div><a href="entries.html#iran-iraq-war">جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)</a><a href="entries.html#herat-war-1856-treaty-of-paris-1857">جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵۷)</a><a href="entries.html#arab-conquest-iran">جنگ پل</a><a href="entries.html#ayyarun-class">جوانمردی</a></div></div><div class="ig"><b>خ</b><div><a href="entries.html#tahirid-origins">خاستگاه طاهریان: از پوشنگ تا درگاه مأمون</a><a href="entries.html#tahirid-origins">خاندان طاهری</a><a href="entries.html#abbasid-golden-age">خلافت عباسی</a></div></div><div class="ig"><b>د</b><div><a href="entries.html#abbasid-golden-age">دنیای هزار و یک شب</a></div></div><div class="ig"><b>ر</b><div><a href="entries.html#iran-railway-not-built-1865-1910-concessions-and-veto">راه‌آهنی که ساخته نشد (۱۸۶۵ تا ۱۹۱۰)</a></div></div><div class="ig"><b>س</b><div><a href="entries.html#abu-muslim-revolt">سیاه‌جامگان</a><a href="entries.html#telegraph-line-iran-1860s-wire-to-india">سیم تلگراف در ایران (دههٔ ۱۸۶۰): راه خبر به هند</a></div></div><div class="ig"><b>ش</b><div><a href="entries.html#shahr-i-sokhta-bronze-age-city">شهر سوخته: شهری در سیستان، پنج هزار سال پیش</a></div></div><div class="ig"><b>ص</b><div><a href="entries.html#saffarid-rise">صفاریان</a></div></div><div class="ig"><b>ط</b><div><a href="entries.html#tahirid-origins">طاهر بن حسین</a></div></div><div class="ig"><b>ع</b><div><a href="entries.html#abbasid-golden-age">عصر طلایی عباسی و دنیای هزار و یک شب</a><a href="entries.html#abbasid-golden-age">عهد مهدی و هارون</a><a href="entries.html#ayyarun-class">عیار</a><a href="entries.html#ayyarun-class">عیاران: طبقهٔ جوانمردان مسلح سده‌های میانه</a><a href="entries.html#ayyarun-class">عیاری</a></div></div><div class="ig"><b>ف</b><div><a href="entries.html#arab-conquest-iran">فتح ایران</a><a href="entries.html#arab-conquest-iran">فتح عربی ایران: واقعهٔ جسر و پیامدش</a></div></div><div class="ig"><b>ق</b><div><a href="entries.html#anglo-russian-convention-1907-iran-not-told">قرارداد ۱۹۰۷: تقسیم ایران بی‌خبر از ایران</a><a href="entries.html#akhal-treaty-1881-iran-russia-turkmen-border">قرارنامهٔ آخال (۱۸۸۱): مرز ایران و روسیه در شرق خزر</a><a href="entries.html#persian-marxist-print-1953-1979-bibliography-map">قفسهٔ چپ ایران، ۱۳۳۲ تا ۱۳۵۸: نقشهٔ یک کتاب‌شناسی</a><a href="entries.html#abu-muslim-revolt">قیام سیاه‌جامگان ابومسلم خراسانی</a></div></div><div class="ig"><b>م</b><div><a href="entries.html#oil-nationalisation-1953-coup">ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲</a><a href="entries.html#sources-early-islamic-iran-zarrinkoub">منابع تاریخ ایران در سده‌های نخست اسلامی: سنجش زرین‌کوب</a><a href="entries.html#protest-waves-2009-2022">موج‌های اعتراض: ۱۳۸۸، ۱۳۹۶، ۱۳۹۸، ۱۴۰۱</a></div></div><div class="ig"><b>و</b><div><a href="entries.html#arab-conquest-iran">واقعهٔ جسر</a></div></div><div class="ig"><b>ک</b><div><a href="entries.html#prison-massacre-1988">کشتار زندانیان سیاسی در تابستان ۱۳۶۷</a></div></div><div class="ig"><b>ی</b><div><a href="entries.html#saffarid-rise">یعقوب لیث</a><a href="entries.html#saffarid-rise">یعقوب لیث صفاری</a></div></div></div>
- </section>
-<section class="sec" id="roadmap" hidden><h2 class="sh">در راه</h2><p class="sub">کارهایی که برای این ویکی مانده.</p><ul class="road"></ul></section>
+ <section class="sec" id="roadmap" hidden><h2 class="sh">در راه</h2><p class="sub">کارهایی که برای این ویکی مانده.</p><ul class="road"></ul></section>
 </main>
 <footer class="f"><div class="wrap"><a href="../">دانش‌سرا</a><a href="entries.html">همهٔ مدخل‌ها</a><a href="../atlas/sitemap.html">نقشهٔ سایت</a><a href="../core/contribute.html">مشارکت</a><a href="../core/sources.html">منابع</a></div></footer>
 <script>
 // old deep links  <wiki>/#slug  →  entries.html#slug
 (function(){var h=location.hash,u="entries.html";if(h&&h.length>1&&/entries\.html$/.test(u)&&!document.getElementById(h.slice(1)))location.replace(u+h);})();
+</script>
+<script>
+(function(){
+  var I=[{"s":"aban-1398-november-2019","t":"آبان ۱۳۹۸: خیزش بنزین، قطع سراسری اینترنت و خونین‌ترین سرکوب خیابانی","f":"ایران معاصر: از مشروطه تا امروز","r":1},{"s":"abbasid-golden-age","t":"عصر طلایی عباسی و دنیای هزار و یک شب","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"abu-muslim-revolt","t":"قیام سیاه‌جامگان ابومسلم خراسانی","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"afghanistan-1919-1945-pashtun-card-great-powers","t":"افغانستان ۱۹۱۹ تا ۱۹۴۵: «کارت پشتون» در دست قدرت‌ها","f":"ایران و همسایگان","r":0},{"s":"akhal-treaty-1881-iran-russia-turkmen-border","t":"قرارنامهٔ آخال (۱۸۸۱): مرز ایران و روسیه در شرق خزر","f":"ایران و همسایگان","r":0},{"s":"anglo-russian-convention-1907-iran-not-told","t":"قرارداد ۱۹۰۷: تقسیم ایران بی‌خبر از ایران","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"arab-conquest-iran","t":"فتح عربی ایران: واقعهٔ جسر و پیامدش","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"armenia-between-iran-and-rome","t":"ارمنستان میان ایران و روم: ماندن بدون دولت","f":"ایران و همسایگان","r":0},{"s":"ayyarun-class","t":"عیاران: طبقهٔ جوانمردان مسلح سده‌های میانه","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"clerical-rise-eight-steps","t":"پانصد سال بالا رفتن: هشت پلهٔ قدرتِ روحانیت","f":"از صفویه تا قاجار: دین، دولت و روحانیت","r":0},{"s":"constitutional-revolution-1906","t":"انقلاب مشروطه (۱۲۸۵–۱۲۹۰)","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"herat-war-1856-treaty-of-paris-1857","t":"جنگ هرات و عهدنامهٔ پاریس (۱۸۵۶ تا ۱۸۵۷)","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"iran-and-jews","t":"ایران و یهودیان: ۲۶۰۰ سال پیوند، ۴۷ سال دشمنیِ دو دولت","f":"ایران و همسایگان","r":0},{"s":"iran-between-powers-1800-1828-mahmud","t":"ایران میان قدرت‌ها، ۱۸۰۰ تا ۱۸۲۸: عهدنامه‌ای که با دویست هزار تومان بازخرید شد","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"iran-iraq-war","t":"جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)","f":"ایران معاصر: از مشروطه تا امروز","r":1},{"s":"iran-railway-not-built-1865-1910-concessions-and-veto","t":"راه‌آهنی که ساخته نشد (۱۸۶۵ تا ۱۹۱۰)","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"iran-wars-overview","t":"همهٔ جنگ‌های تاریخ ایران: از باستان و قاجار تا جنگ هشت‌ساله و ۱۴۰۴–۱۴۰۵","f":"ایران معاصر: از مشروطه تا امروز","r":1},{"s":"major-world-wars-and-iran","t":"جنگ‌های بزرگ جهان (۱۹۰۰ تا امروز) و اثر مستقیم آن‌ها بر ایران","f":"ایران و همسایگان","r":1},{"s":"oil-nationalisation-1953-coup","t":"ملی‌شدن نفت و کودتای ۲۸ مرداد ۱۳۳۲","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"persian-marxist-print-1953-1979-bibliography-map","t":"قفسهٔ چپ ایران، ۱۳۳۲ تا ۱۳۵۸: نقشهٔ یک کتاب‌شناسی","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"prison-massacre-1988","t":"کشتار زندانیان سیاسی در تابستان ۱۳۶۷","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"protest-waves-2009-2022","t":"موج‌های اعتراض: ۱۳۸۸، ۱۳۹۶، ۱۳۹۸، ۱۴۰۱","f":"ایران معاصر: از مشروطه تا امروز","r":1},{"s":"revolution-1979","t":"انقلاب ۱۳۵۷: چرا کسی پیش‌بینی‌اش نکرد","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"saffarid-rise","t":"برآمدن یعقوب لیث: از عیاری تا امارت صفاریان","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"shadow-mafia-lineage-pre-1979","t":"تبارشناسی شبکهٔ دینی–سیاسی پیش از ۱۳۵۷: از خمس و مشروطه تا قم، فداییان اسلام و مؤتلفه","f":"ایران معاصر: از مشروطه تا امروز","r":1},{"s":"shahr-i-sokhta-bronze-age-city","t":"شهر سوخته: شهری در سیستان، پنج هزار سال پیش","f":"پیش از تاریخ و ایران باستان","r":0},{"s":"shiism-becomes-iranian","t":"ایران چطور شیعه شد","f":"از صفویه تا قاجار: دین، دولت و روحانیت","r":0},{"s":"sources-early-islamic-iran-zarrinkoub","t":"منابع تاریخ ایران در سده‌های نخست اسلامی: سنجش زرین‌کوب","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"tahirid-origins","t":"خاستگاه طاهریان: از پوشنگ تا درگاه مأمون","f":"ایران در سده‌های نخست اسلامی","r":0},{"s":"telegraph-line-iran-1860s-wire-to-india","t":"سیم تلگراف در ایران (دههٔ ۱۸۶۰): راه خبر به هند","f":"ایران معاصر: از مشروطه تا امروز","r":0},{"s":"two-irans-dispute-ledger","t":"دفترِ مناقشه‌ها: هفت ادعای رایج دربارهٔ روحانیت و شاهدِ نقضشان","f":"از صفویه تا قاجار: دین، دولت و روحانیت","r":0}];
+  var q=document.getElementById("w-q"),b=document.getElementById("w-hits");
+  if(!q||!b)return;
+  var norm=function(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإآ]/g,"ا").replace(/[\u200c\u200d]/g," ").trim();};
+  var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+  q.addEventListener("input",function(){
+    var v=norm(q.value); if(v.length<2){b.hidden=true;return;}
+    var ws=v.split(/\s+/);
+    var out=I.filter(function(x){var n=norm(x.t+" "+x.f); return ws.every(function(w){return n.includes(w);});}).sort(function(a,c){return c.r-a.r||a.t.length-c.t.length;}).slice(0,10);
+    b.innerHTML=out.length?out.map(function(x){return '<a href="entries.html#'+x.s+'"><span>'+(x.r?'★ ':'')+esc(x.t)+'</span><small>'+esc(x.f)+'</small></a>';}).join(""):'<div style="padding:10px 14px;font-size:.85rem;color:var(--ink-3)">موردی پیدا نشد.</div>';
+    b.hidden=false;
+  });
+  q.addEventListener("keydown",function(e){if(e.key==="Escape")b.hidden=true;if(e.key==="Enter"){var a=b.querySelector("a");if(a)location.href=a.href;}});
+  document.addEventListener("click",function(e){if(!e.target.closest(".hero-srch"))b.hidden=true;});
+})();
 </script>
 </body>
 </html>

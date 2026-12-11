@@ -58,26 +58,58 @@ p.sub{color:var(--ink-3);font-size:var(--small);margin:0 0 var(--s4);max-width:4
 footer.f{border-top:1px solid var(--line);padding-block:var(--s5);font-size:var(--small);color:var(--ink-3)}
 footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
 @media (max-width:640px){.stats{gap:var(--s4)}.stats b{font-size:1.35rem}.idx{columns:2 130px}}
+
+.hero-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:var(--s4)}
+.hero-srch{position:relative;flex:1 1 280px;max-width:460px}
+.hero-srch input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:10px 16px;border-radius:var(--r-full);border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.hero-srch input:focus{outline:2px solid var(--w);outline-offset:2px}
+.hero-hits{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:0 10px 28px rgba(0,0,0,.15);z-index:30;max-height:55vh;overflow:auto}
+.hero-hits a{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);font-size:var(--small)}
+.hero-hits a:hover{background:var(--surface)}
+.hero-hits small{color:var(--ink-3);white-space:nowrap}
+.hero-cta{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--r-full);background:var(--w);color:#fff;text-decoration:none;font-weight:700;font-size:var(--small);white-space:nowrap}
+.hero-cta:hover{opacity:.92}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+.hub-card{display:grid;gap:7px;align-content:start;padding:14px 16px;border:1px solid var(--line);border-inline-start:3px solid var(--w);border-radius:var(--r-lg);background:var(--surface)}
+.hub-card.rich{border-inline-start-width:4px;background:color-mix(in srgb,var(--w) 5%,var(--surface))}
+.hub-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hub-head a{font-weight:700;font-size:1rem;color:var(--ink);text-decoration:none;line-height:1.5}
+.hub-head a:hover{color:var(--w);text-decoration:underline}
+.hub-badges{display:flex;flex-wrap:wrap;gap:5px;flex:none}
+.hbadge{font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.hbadge.star{background:color-mix(in srgb,var(--w) 14%,var(--paper));border-color:color-mix(in srgb,var(--w) 45%,var(--line));color:var(--w);font-weight:700}
+.hub-sum{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hub-refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;align-items:center}
+.hub-refs span.rlbl{font-size:.72rem;color:var(--ink-3)}
+.hub-refs a{font-size:.74rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);text-decoration:none}
+.hub-refs a:hover{border-color:var(--w);color:var(--w)}
+.hub-refs a.xwiki{border-style:dashed;color:var(--w)}
+details.more-fld{margin-top:10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);padding:8px 14px}
+details.more-fld summary{cursor:pointer;font-size:var(--small);font-weight:600;color:var(--ink-2);padding:4px 0}
+details.more-fld .more-lst{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+details.more-fld .more-lst a{font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);text-decoration:none;background:var(--surface)}
+details.more-fld .more-lst a:hover{border-color:var(--w);color:var(--ink)}
+details.more-fld .more-lst small{color:var(--ink-3);font-size:.7rem;margin-inline-start:4px}
+
 </style>
 </head>
 <body>
 <style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><b>ویکی تبار و ژنتیک</b></nav><script src="../core/nav.js" defer></script>
-<header class="top"><div class="wrap">
- <a class="brand" href="../"><i></i>دانش‌سرا</a>
- <nav class="main"><a href="entries.html">همهٔ مدخل‌ها</a><a href="#tools">ابزارها</a><a href="#subs">زیرمجموعه‌ها</a><a href="#bridges">پل به رشته‌ها</a><a href="#contents">فهرست مطالب</a><a href="#index">نمایهٔ واژه‌ها</a><a href="#roadmap" hidden>در راه</a></nav>
-</div></header>
 <main class="wrap">
  <section class="hero">
   <h1>ویکی تبار و ژنتیک</h1>
   <p class="lead">از کجا آمده‌ایم و چه‌قدر از آنچه هستیم به ارث رسیده؟ این ویکی ژنتیک رفتاری، تاریخ ژنومیِ جمعیت‌ها، تکامل انسان، اپی‌ژنتیک و تبارشناسی را کنار هم می‌گذارد؛ با تأکید بر اینکه «وراثتی» به معنی «تغییرناپذیر» نیست.</p>
-  <p class="sib">کنار این ویکی: <a href="../psy/">روان</a><a href="../soc/">جامعه</a><a href="../phil/">فلسفه</a><a href="../tarikh/">تاریخ و ایران‌شناسی</a><a href="../miyan/">ارتباط رشته‌ها</a><a href="../iran/">ایران</a><a href="../simorgh/">سیمرغ</a><a href="../sakht/">ساخت ایران</a></p>
-  <div class="stats"><div><b>۹۰</b><span>مدخل</span></div><div><b>۷</b><span>شهر دانش</span></div><div><b>۹۱</b><span>چهره</span></div><div><b>۱۲۶</b><span>منبع</span></div><div><b>۵</b><span>دادهٔ ایران</span></div></div>
+  
+  <div class="hero-bar">
+    <div class="hero-srch" role="search"><input id="w-q" type="search" autocomplete="off" placeholder="جست‌وجوی سریع در این ویکی…" aria-label="جست‌وجو در این ویکی"><div class="hero-hits" id="w-hits" hidden></div></div>
+    <a class="hero-cta" href="entries.html">مرور همهٔ مدخل‌ها ←</a>
+  </div>
  </section>
 
  <section class="sec" id="subs">
   <h2 class="sh">۷ زیرمجموعهٔ این ویکی</h2>
   <p class="sub">هر شهر یک رشته یا موضوع اصلی در این ویکی است؛ روی آن بزنید تا مدخل‌هایش را ببینید.</p>
-  <div class="subs"><a class="sub-c" href="#f-0"><b>ژنتیک رفتاری</b><em>۶ مدخل</em><span>چه سهمی از تفاوت‌های ما در شخصیت، هوش و سلامت روان به تفاوت‌های ژنتیکی برمی‌گردد و این عدد چه معنایی دارد؟</span></a><a class="sub-c" href="#f-1"><b>ژنومیک جمعیت و تبار</b><em>۱۵ مدخل</em><span>دی‌ان‌ای مردم امروز و استخوان‌های باستانی چه می‌گویند دربارهٔ مهاجرت‌ها، آمیزش‌ها و شکل‌گیری جمعیت‌ها؟</span></a><a class="sub-c" href="#f-2"><b>تکامل انسان</b><em>۵۴ مدخل</em><span>انسان خردمند چگونه پدید آمد، با چه خویشاوندانی آمیخت و چرا این‌قدر اجتماعی شد؟</span></a><a class="sub-c" href="#f-3"><b>اپی‌ژنتیک</b><em>۲ مدخل</em><span>محیط چگونه روی خواندنِ ژن‌ها اثر می‌گذارد و آیا این اثر به نسل بعد می‌رسد؟</span></a><a class="sub-c" href="#f-4"><b>ژنتیک پزشکی و جامعه</b><em>۳ مدخل</em><span>ازدواج خویشاوندی، غربالگری و مشاورهٔ ژنتیک: دانش ژنتیک در خدمت سلامت یک جامعه چه شکلی دارد؟</span></a><a class="sub-c" href="#f-5"><b>تبارشناسی و شجره</b><em>۲ مدخل</em><span>شجره‌نامه‌ها، آزمون‌های تجاری تبار و ریاضیِ نیاکان مشترک: از یک نفر چند نیا داریم و چرا همهٔ ما خویشاوندیم؟</span></a><a class="sub-c" href="#f-6"><b>ژن، نژاد و اخلاق</b><em>۶ مدخل</em><span>آیا «نژاد» مقولهٔ زیست‌شناختی است؟ ژنتیک چه خطاهای فکری می‌سازد و چه سابقهٔ تاریکی دارد؟</span></a></div>
+  <div class="subs"><a class="sub-c" href="#f-0"><b>ژنتیک رفتاری</b><em>۶ مدخل</em><span>چه سهمی از تفاوت‌های ما در شخصیت، هوش و سلامت روان به تفاوت‌های ژنتیکی برمی‌گردد و این عدد چه معنایی دارد؟</span></a><a class="sub-c" href="#f-1"><b>ژنومیک جمعیت و تبار</b><em>۱۵ مدخل</em><span>دی‌ان‌ای مردم امروز و استخوان‌های باستانی چه می‌گویند دربارهٔ مهاجرت‌ها، آمیزش‌ها و شکل‌گیری جمعیت‌ها؟</span></a><a class="sub-c" href="#f-2"><b>تکامل انسان</b><em>۵۴ مدخل</em><span>انسان خردمند چگونه پدید آمد، با چه خویشاوندانی آمیخت و چرا این‌قدر اجتماعی شد؟</span></a><a class="sub-c" href="#f-3"><b>اپی‌ژنتیک</b><em>۲ مدخل</em><span>محیط چگونه روی خواندنِ ژن‌ها اثر می‌گذارد و آیا این اثر به نسل بعد می‌رسد؟</span></a><a class="sub-c" href="#f-4"><b>ژنتیک پزشکی و جامعه</b><em>۳ مدخل</em><span>ازدواج خویشاوندی، غربالگری و مشاورهٔ ژنتیک: دانش ژنتیک در خدمت سلامت یک جامعه چه شکلی دارد؟</span></a><a class="sub-c" href="#f-5"><b>تبارشناسی و شجره</b><em>۲ مدخل</em><span>شجره‌نامه‌ها، آزمون‌های تجاری تبار و ریاضیِ نیاکان مشترک: از یک نفر چند نیا داریم و چرا همهٔ ما خویشاوندیم؟</span></a><a class="sub-c" href="#f-6"><b>ژن، نژاد و اخلاق</b><em>۶ مدخل</em><span>آیا «نژاد» مقولهٔ زیست‌شناختی است؟ ژنتیک چه خطاهای فکری می‌سازد و چه سابقهٔ تاریکی دارد؟</span></a><a class="sub-c" href="#f-7"><b>مبانی</b><em>۲ مدخل</em><span>ژنوم، جهش، انتخاب و رانش: چهار مفهومی که بقیهٔ این ویکی روی آن‌ها ایستاده است.</span></a></div>
  </section>
 
  <section class="sec" id="questions" hidden>
@@ -99,22 +131,413 @@ footer.f a{color:var(--ink-2);margin-inline-end:var(--s4)}
  </section>
 
  <section class="sec" id="contents">
-  <h2 class="sh">فهرست همهٔ مطالب</h2>
-  <p class="sub">مدخل‌ها به تفکیک شهرهای دانش این سرزمین.</p>
-  <section class="fld" id="f-0"><h3>ژنتیک رفتاری <small>۶</small></h3><p>چه سهمی از تفاوت‌های ما در شخصیت، هوش و سلامت روان به تفاوت‌های ژنتیکی برمی‌گردد و این عدد چه معنایی دارد؟</p><div class="lst"><a href="entries.html#iq-heritability-debate">بحث وراثت‌پذیری هوش و اثر فلین</a><a href="entries.html#gene-environment">تعامل و همبستگی ژن و محیط</a><a href="entries.html#twin-adoption">مطالعات دوقلوها و فرزندخواندگی</a><a href="entries.html#gwas-polygenic">مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی</a><a href="entries.html#heritability">وراثت‌پذیری</a><a href="entries.html#nature-of-nurture">ژن‌های والدین به‌عنوان محیط فرزند</a></div></section><section class="fld" id="f-1"><h3>ژنومیک جمعیت و تبار <small>۱۵</small></h3><p>دی‌ان‌ای مردم امروز و استخوان‌های باستانی چه می‌گویند دربارهٔ مهاجرت‌ها، آمیزش‌ها و شکل‌گیری جمعیت‌ها؟</p><div class="lst"><a href="entries.html#europe-three-streams-yamnaya">اروپا از سه جریان ساخته شد: شکارگردآورندگان، کشاورزان آناتولی و دامداران استپ (یامنایا)</a><a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a><a href="entries.html#t1-iran-centred-eurasia-thesis">ایران‌زمین به‌مثابه کانون جمعیتی اوراسیا: دیدگاه وکیلی و نقد آن</a><a href="entries.html#india-two-migrations-ani-asi">تاریخ جمعیتی هند: دو موج مهاجرت و نقش تبار کشاورزان ایرانی</a><a href="entries.html#steppe-indo-iranian">تبار استپی و زبان‌های هندوایرانی</a><a href="entries.html#t1-americas-founding-lineages">تبارهای بنیان‌گذار بومیان آمریکا: Q و پنج خوشهٔ میتوکندریایی</a><a href="entries.html#iranian-genetic-diversity">تنوع ژنتیکی مردم ایران</a><a href="entries.html#ghost-populations-mixture">جمعیت‌های «روح»: ردیابی گروه‌های ناپدیدشده از رد ژنی‌شان</a><a href="entries.html#sex-bias-inequality-genome">جنسیت و قدرت در ژنوم: چرا Y و X تاریخ نابرابری را می‌گویند</a><a href="entries.html#indo-european-origin-debate">خاستگاه زبان‌های هندواروپایی: فرضیهٔ استپ، فرضیهٔ آناتولی و دیدگاه رایش</a><a href="entries.html#t1-haplogroup-method-and-limits">روش هاپلوگروه‌محور در بازسازی تاریخ جمعیت‌ها و محدودیت‌های آن</a><a href="entries.html#t1-africa-deep-lineages-bottleneck">ریشه‌های آفریقایی تبارنامهٔ انسان: شاخه‌های کهن و تنگنای خروج</a><a href="entries.html#t1-europe-three-ancestry-layers">سه لایهٔ تبار اروپاییان: شکارچیان، کشاورزان و دامداران استپ</a><a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a></div></section><section class="fld" id="f-2"><h3>تکامل انسان <small>۵۴</small></h3><p>انسان خردمند چگونه پدید آمد، با چه خویشاوندانی آمیخت و چرا این‌قدر اجتماعی شد؟</p><div class="lst"><a href="entries.html#what-does-it-mean-to-be-human-science">«انسان بودن» در علم و در زبان روزمره</a><a href="entries.html#cognitive-revolution-debate">«انقلاب شناختی» ۷۰ هزار سال پیش: ادعای هراری و نقد آن</a><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a><a href="entries.html#neanderthal-interbreeding-replacement">آمیزش یا جایگزینی: سرنوشت نئاندرتال‌ها و دنیسووایی‌ها در روایت هراری</a><a href="entries.html#brain-body-size-climate">اقلیم و اندازهٔ مغز و بدن در جنس انسان (هوموها)</a><a href="entries.html#darwin-sexual-selection">انتخاب جنسی (طرح نخست داروین)</a><a href="entries.html#darwin-natural-selection">انتخاب طبیعی: هستهٔ استدلال داروین</a><a href="entries.html#homo-erectus-endurance-and-handaxe">انسان راست‌قامت / انسان کارگر: بدن دونده، مغز بزرگ، تبردستی آشولی</a><a href="entries.html#homo-heidelbergensis-fire-and-campfire">انسان هایدلبرگ، مهار آتش و پیدایش «دورِ آتش»</a><a href="entries.html#animal-domestication-zagros-goat-pig-taboo">اهلی‌سازی جانوران: بزِ زاگرس، معیارهای اهلی‌پذیری، تابوی خوک و اسبِ استپ</a><a href="entries.html#fire-control-dating-debate">بحث دربارهٔ زمان مهار آتش و آغاز پختن</a><a href="entries.html#basal-eurasian-ancestry">تبار «اوراسیایی پایه» و نئاندرتال‌ها</a><a href="entries.html#lactase-gene-culture">تداوم لاکتاز: نمونهٔ هم‌تکاملی ژن و فرهنگ</a><a href="entries.html#lomekwi-3-site">جایگاه لومکوی ۳ در ترکانای غربی (کنیا)</a><a href="entries.html#social-brain-evolution">جهش اجتماعی: چرا مغز اجتماعی شدیم</a><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#origins-of-ritual-religion-shaman">خاستگاه آیین و باور به نادیدنی‌ها: از شامپانزه‌های سنگ‌انداز تا شمن پارینه‌سنگی و کاهن نوسنگی</a><a href="entries.html#origins-of-war-chagha-sofla">خاستگاه جنگ: خشونت همیشه بود، جنگ با کشاورزی پایدار شد (از تالهایم تا چغاسفلی)</a><a href="entries.html#sapiens-sapiens-dog-art-animism">خروج ششم: انسان خردمندِ خردمند، سگ، هنر غارها و جان‌انگاری</a><a href="entries.html#darwin-inheritance-gap">خلأ وراثت در نظریهٔ داروین: وراثت آمیخته و ارث اکتسابی</a><a href="entries.html#forager-sharing-reciprocity">خودخواهی، هم‌رسانی و «مبادلهٔ پایاپای» در جوامع شکارگر-گردآورنده</a><a href="entries.html#human-origins-how-we-know">دانستن خاستگاه انسان: کشف‌ها و فناوری‌های تازه</a><a href="entries.html#human-family-tree-branching">درخت خانوادگی شاخه‌شاخهٔ انسان</a><a href="entries.html#darwin-difficulties-fossil-record">دشواری‌های نظریه و ناکامل بودن سابقهٔ فسیلی</a><a href="entries.html#denisovans-genome-first-human">دنیسووایی‌ها: نخستین انسانی که از روی DNA شناخته شد</a><a href="entries.html#eurasian-waves-eec-wec">دو موج گسترش از کانون: شرق اوراسیایی و غرب اوراسیایی</a><a href="entries.html#darwin-domestic-variation">دگرگونی در اهلی‌سازی و گزینش مصنوعی نزد داروین</a><a href="entries.html#neanderthal-hunting-language-burial">ذهن نئاندرتال: شکار تن‌به‌تن، سخن گفتن، تدفین و آگاهی از مرگ</a><a href="entries.html#darwin-classification-descent">رده‌بندی، اندام‌های ناکارا و جنین‌شناسی به‌عنوان شاهد نیای مشترک</a><a href="entries.html#many-humans-dragon-man-nesher-ramla-naledi-hobbits">روزگار چند انسان: انسان اژدها، نشر رمله، ناله‌دی، «هابیت‌های» فلورس و لوزون</a><a href="entries.html#raw-food-diet-evidence">رژیم خام‌خواری و شواهدش دربارهٔ نیاز ما به پختن</a><a href="entries.html#near-east-first-farmers-structure">ساختار ژنتیکی نخستین کشاورزان خاور نزدیک</a><a href="entries.html#neanderthal-ancestry-selection">سرنوشت دی‌ان‌ای نئاندرتال: زمان آمیزش و پاک‌سازی با انتخاب طبیعی</a><a href="entries.html#racial-bias-in-paleoanthropology">سوگیری نژادی در تفسیر فسیل‌ها: خط موویوس، «بربرهای ژرمن» و انسان رودزیایی</a><a href="entries.html#cooked-diet-body-and-brain">غذای پخته، روده کوچک و مغز بزرگ</a><a href="entries.html#cooking-hypothesis">فرضیهٔ پختن: آتش و پیدایش انسان</a><a href="entries.html#meat-eating-hunting-hypothesis">فرضیهٔ گوشت‌خواری و «انسانِ شکارچی»</a><a href="entries.html#persian-plateau-hub">فلات ایران به‌عنوان «کانون» انسان خردمند پس از خروج از آفریقا</a><a href="entries.html#lomekwian-stone-technology">فناوری لومکوی: ابزارسازی پیش از اولدوان</a><a href="entries.html#primates-ape-ancestry-molecular-clock">ما نخستی‌ایم: ریشهٔ میمونی انسان و ساعت مولکولی</a><a href="entries.html#darwin-struggle-for-existence">مبارزه برای هستی و فشار جمعیت</a><a href="entries.html#iranian-farmer-legacy">میراث کشاورزان ایرانی در استپ، لوانت و جنوب آسیا</a><a href="entries.html#neanderthal-discovery-and-body">نئاندرتال: داستان کشف، بدن سازگار با یخبندان و زندگی پرمخاطره</a><a href="entries.html#first-toolmakers-debate">نخستین ابزارسازان: چه کسی و چرا</a><a href="entries.html#first-out-of-africa-java-peking-dmanisi">نخستین خروج از آفریقا: انسان جاوه، مرد پکن، دمانیسی و تبردستی‌های ایران</a><a href="entries.html#earliest-bipeds-and-australopithecus">نخستین دوپایان و استرالوپیتکوس‌ها (شاخ آفریقا، شکاف بزرگ آفریقا)</a><a href="entries.html#hominin-evolution-changing-environments">نیاکان ما در جهانی دستخوش دگرگونی</a><a href="entries.html#human-traits-gradual-mosaic">ویژگی‌های انسانی یک‌جا پدید نیامدند</a><a href="entries.html#cooking-energy-gain">پختن چگونه انرژی غذا را بالا می‌برد</a><a href="entries.html#darwin-biogeography">پراکنش جغرافیایی جانداران و جزیره‌ها نزد داروین</a><a href="entries.html#quaternary-climate-frameworks-dating">چارچوب‌های اقلیمی کواترنری برای تاریخ‌گذاری پارینه‌سنگی</a><a href="entries.html#bipedalism-why-upright-and-the-chimp-split">چرا روی دو پا ایستادیم؟ جدایی از نیای شامپانزه و سودهای دوپایی</a><a href="entries.html#neanderthal-genes-in-us-gifts-and-costs">ژن‌های نئاندرتالی در ما: هدیه‌ها، هزینه‌ها و بازنگری در مفهوم «گونه»</a><a href="entries.html#ochre-middle-stone-age">کاربرد اُکر در عصر حجر میانیِ آفریقا</a></div></section><section class="fld" id="f-3"><h3>اپی‌ژنتیک <small>۲</small></h3><p>محیط چگونه روی خواندنِ ژن‌ها اثر می‌گذارد و آیا این اثر به نسل بعد می‌رسد؟</p><div class="lst"><a href="entries.html#epigenetic-marks">نشانه‌های اپی‌ژنتیک</a><a href="entries.html#transgenerational">وراثت اپی‌ژنتیک بین‌نسلی</a></div></section><section class="fld" id="f-4"><h3>ژنتیک پزشکی و جامعه <small>۳</small></h3><p>ازدواج خویشاوندی، غربالگری و مشاورهٔ ژنتیک: دانش ژنتیک در خدمت سلامت یک جامعه چه شکلی دارد؟</p><div class="lst"><a href="entries.html#consanguinity">ازدواج خویشاوندی</a><a href="entries.html#thalassemia-screening">برنامهٔ ملی غربالگری تالاسمی ایران</a><a href="entries.html#caste-endogamy-founder-effect">درون‌همسری، کاست و «اثر بنیان‌گذار» در هند</a></div></section><section class="fld" id="f-5"><h3>تبارشناسی و شجره <small>۲</small></h3><p>شجره‌نامه‌ها، آزمون‌های تجاری تبار و ریاضیِ نیاکان مشترک: از یک نفر چند نیا داریم و چرا همهٔ ما خویشاوندیم؟</p><div class="lst"><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a><a href="entries.html#common-ancestors">ریاضی نیاکان: چرا همه خویشاوندیم</a></div></section><section class="fld" id="f-6"><h3>ژن، نژاد و اخلاق <small>۶</small></h3><p>آیا «نژاد» مقولهٔ زیست‌شناختی است؟ ژنتیک چه خطاهای فکری می‌سازد و چه سابقهٔ تاریکی دارد؟</p><div class="lst"><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="entries.html#eugenics">به‌نژادی: تاریخ تاریک ژنتیک</a><a href="entries.html#race-versus-culture-levi-strauss">جدایی نژاد از فرهنگ: خطای بنیادین نژادپرستی در روایت لوی‌استروس</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a><a href="entries.html#forager-lifeways-diversity">شیوهٔ زندگی شکارگر-خوراک‌جو: تنوع، احتیاط روش‌شناختی و بحث «جامعهٔ مرفه»</a><a href="entries.html#race-ancestry-reich-ethics">نژاد، تبار و اخلاق: استدلال رایش دربارهٔ «تفاوت‌های میانگین» میان جمعیت‌ها</a></div></section>
+  <h2 class="sh">نقشهٔ موضوعی، مدخل‌های جامع و شبکهٔ پیوندها</h2>
+  <p class="sub">در هر زیرمجموعه، مدخل‌های کلیدی و شرح‌داده‌شده همراه با پیوندهای مستقیمشان به مدخل‌ها و ویکی‌های دیگر آمده‌اند؛ بقیهٔ مدخل‌ها به ترتیب بیشترین ارجاع در بخش بازشونده مرتب شده‌اند.</p>
+  <section class="fld" id="f-0"><h3>ژنتیک رفتاری <small>(۶ مدخل)</small></h3><p>چه سهمی از تفاوت‌های ما در شخصیت، هوش و سلامت روان به تفاوت‌های ژنتیکی برمی‌گردد و این عدد چه معنایی دارد؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#gwas-polygenic">مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۸ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">به جای جست‌وجوی «ژنِ» یک صفت، میلیون‌ها تفاوت کوچک در ژنوم صدها هزار نفر با صفت مقایسه می‌شود؛ حاصل، نمره‌ای است که اندکی پیش‌بینی می‌کند و خیلی سوءتعبیر می‌شود.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../psy/entries.html#psych-genetics" class="xwiki">ژنتیک روانپزشکی (روان ↗)</a><a href="entries.html#heritability">وراثت‌پذیری</a><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#heritability">وراثت‌پذیری</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">وراثت‌پذیری نسبتی از تفاوت‌های یک صفت در یک جمعیت است که به تفاوت‌های ژنتیکی برمی‌گردد؛ دربارهٔ یک فرد، یا دربارهٔ تغییرپذیری، هیچ نمی‌گوید.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#twin-adoption">مطالعات دوقلوها و فرزندخواندگی</a><a href="entries.html#gene-environment">تعامل و همبستگی ژن و محیط</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#gene-environment">تعامل و همبستگی ژن و محیط</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ژن و محیط دو ستون جدا نیستند: ژن‌ها محیط را انتخاب و برمی‌انگیزند، و محیط تعیین می‌کند ژن‌ها چقدر بروز کنند. این است که «چند درصد ژن، چند درصد محیط» سؤال بدی است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#heritability">وراثت‌پذیری</a><a href="entries.html#iq-heritability-debate">بحث وراثت‌پذیری هوش و اثر فلین</a><a href="../soc/#mayr-organism-not-gene-selection" class="xwiki">مایر: فرد و جمعیت، نه ژن، محور تکامل ( (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#iq-heritability-debate">بحث وراثت‌پذیری هوش و اثر فلین</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">از مقالهٔ جنجالی جنسن (۱۹۶۹) تا اثر فلین: هوش درون جمعیت‌ها بسیار وراثت‌پذیر است و با این حال نمره‌های هوش در یک قرن حدود سه نمره در دهه بالا رفت. این دو واقعیت با هم سازگارند و درس مهمی دربارهٔ وراثت‌پذیری می‌دهند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#gene-environment">تعامل و همبستگی ژن و محیط</a><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="../psy/entries.html#p-psychometrics" class="xwiki">روان‌سنجی (روان ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#nature-of-nurture">ژن‌های والدین به‌عنوان محیط فرزند</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ژن‌هایی که والدین به فرزند نمی‌دهند هم روی او اثر می‌گذارند: از راه رفتار و محیطی که همان ژن‌ها در والدین می‌سازند. مرز ژن و محیط این‌جا محو می‌شود.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#gwas-polygenic">مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی</a><a href="entries.html#gene-environment">تعامل و همبستگی ژن و محیط</a><a href="../phil/#fixed-vs-malleable-human-nature-left" class="xwiki">سرشت ثابت یا دگرگون‌شدنی انسان و چپ دا (فلسفه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#twin-adoption">مطالعات دوقلوها و فرزندخواندگی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۲ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">دوقلوهای همسان در برابر ناهمسان، و فرزندخوانده‌ها در برابر خانوادهٔ زیستی و پرورشی: دو آزمایش طبیعی که ژن و محیط را از هم جدا می‌کنند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#heritability">وراثت‌پذیری</a><a href="entries.html#gwas-polygenic">مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی</a></div>
+      </article></div></section>
+<section class="fld" id="f-1"><h3>ژنومیک جمعیت و تبار <small>(۱۵ مدخل)</small></h3><p>دی‌ان‌ای مردم امروز و استخوان‌های باستانی چه می‌گویند دربارهٔ مهاجرت‌ها، آمیزش‌ها و شکل‌گیری جمعیت‌ها؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۲۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">از ۲۰۱۰ به بعد خواندن ژنوم از استخوان‌های هزاران‌ساله ممکن شد و تاریخ جمعیت‌ها را بازنویسی کرد: تقریباً هیچ جمعیت امروزی «خالص» نیست؛ همه حاصل چند موج مهاجرت و آمیزش‌اند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a><a href="../atlas/#archaeogen" class="xwiki">باستان‌ژنتیک و سنتز ژن–زبان–باستان‌شنا (اطلس ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#steppe-indo-iranian">تبار استپی و زبان‌های هندوایرانی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۲۰ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ژنتیک نشان می‌دهد در هزارهٔ دوم پیش از میلاد تباری از استپ اوراسیا به جنوب و میانهٔ آسیا رسید؛ این را با گسترش زبان‌های هندوایرانی پیوند می‌دهند. پیوند ژن و زبان اما استنباط است، نه مشاهده، و میان باستان‌شناسان و زبان‌شناسان محل بحث.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="../soc/#aryan-migration-linguistic-model" class="xwiki">کوچ آریایی‌ها: مدلی زبان‌شناختی برای ت (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ژنوم افراد ۹ تا ۱۰ هزار سال پیش از غرب ایران نشان داد کشاورزی در زاگرس به دست جمعیتی جدا از کشاورزان آناتولی آغاز شد؛ جمعیتی که به تبار ایرانیان امروز، جنوب آسیا و قفقاز کمک کرده است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a><a href="entries.html#iranian-genetic-diversity">تنوع ژنتیکی مردم ایران</a><a href="../soc/#neolithic-institutions-before-farming" class="xwiki">نهاد پیش از کشاورزی؟ ناتوفیان و یکجانش (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#iranian-genetic-diversity">تنوع ژنتیکی مردم ایران</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۷ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ایرانیان یکی از ناهمگن‌ترین جمعیت‌های ژنتیکی خاورمیانه‌اند؛ گروه‌های بزرگ (فارس، کرد، لر، آذری، عرب) به هم نزدیک‌اند و چند گروه (بلوچ، ترکمن، سیستانی) تمایز بیشتری دارند؛ و بخش قابل توجهی از واریانت‌های ایرانی در پایگاه‌های داده جهانی غایب است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a><a href="entries.html#gwas-polygenic">مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی</a><a href="entries.html#consanguinity">ازدواج خویشاوندی</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">دی‌ان‌ای میتوکندری فقط از مادر و کروموزوم Y فقط از پدر می‌رسد؛ پس دو «خطِ» تبار را بی‌آمیزش دنبال می‌کنند. خوب برای ردگیری مهاجرت‌های کهن، ضعیف برای گفتن «شما کی هستید»: فقط دو نیا از هزاران نیای شما.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a><a href="entries.html#common-ancestors">ریاضی نیاکان: چرا همه خویشاوندیم</a><a href="../soc/#iranian-genes-haplogroups-identity" class="xwiki">«ژن ایرانی»؟ هاپلوگروه، ردیابی تبار و  (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#indo-european-origin-debate">خاستگاه زبان‌های هندواروپایی: فرضیهٔ استپ، فرضیهٔ آناتولی و دیدگاه رایش</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">رایش می‌گوید ژنتیک باستانی «آخرین حرف» را درباره منشأ هندواروپایی نمی‌زند، اما فرضیهٔ آناتولیِ رنفرو را ناکارا کرده و نقش دامداران یامنایا را در پخش بیشتر این زبان‌ها محتمل ساخته است. او حدس می‌زند زبان نخستین هندواروپایی در جنوب قفقاز (شاید ایران یا ارمنستان) گویش می‌شد. زبان‌شناسان و باستان‌شناسان این تصویر را هنوز به‌طور کامل نپذیرفته‌اند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#steppe-indo-iranian">تبار استپی و زبان‌های هندوایرانی</a><a href="entries.html#europe-three-streams-yamnaya">اروپا از سه جریان ساخته شد: شکارگردآور</a><a href="entries.html#india-two-migrations-ani-asi">تاریخ جمعیتی هند: دو موج مهاجرت و نقش </a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#sex-bias-inequality-genome">جنسیت و قدرت در ژنوم: چرا Y و X تاریخ نابرابری را می‌گویند</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">چون مردان قدرتمند می‌توانند فرزندان بسیار بیشتری از زنان داشته باشند، مقایسهٔ کروموزوم Y، دی‌ان‌ای میتوکندری و کروموزوم X با بقیهٔ ژنوم می‌تواند نابرابری جنسیتی و طبقاتی گذشته را آشکار کند. رایش نمونه‌هایی از برده‌داری در آمریکا تا گسترش یامنایا می‌آورد. ولی این روش گرایش‌هایی را نشان می‌دهد نه نیات یا خشونت افراد، و بسیاری از تفسیرهای تاریخی (مثل ژنگیزخان) حدسی‌اند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a><a href="entries.html#europe-three-streams-yamnaya">اروپا از سه جریان ساخته شد: شکارگردآور</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#europe-three-streams-yamnaya">اروپا از سه جریان ساخته شد: شکارگردآورندگان، کشاورزان آناتولی و دامداران استپ (یامنایا)</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">بر پایهٔ ژنوم‌های باستانی، اروپاییان امروز از سه گروه بسیار متفاوت پدید آمده‌اند که طی حدود نه هزار سال به هم رسیدند. آخرین جریان، دامداران یامنایا از استپ، حدود ۵ هزار سال پیش با فرهنگ طناب‌نقش (Corded Ware) دگرگونی بزرگی در ترکیب ژنتیکی اروپای مرکزی ایجاد کرد. خود یامنایا آمیزه‌ای از شکارگردآورندگان اروپای شرقی و تباری «مرتبط با ایران و ارمنستان» بودند؛ این برچسب جغرافیایی بیش از حد دقیق نیست.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#steppe-indo-iranian">تبار استپی و زبان‌های هندوایرانی</a><a href="entries.html#iranian-farmer-legacy">میراث کشاورزان ایرانی در استپ، لوانت و</a><a href="entries.html#indo-european-origin-debate">خاستگاه زبان‌های هندواروپایی: فرضیهٔ ا</a></div>
+      </article></div><details class="more-fld"><summary>نمایش ۷ مدخل دیگر این زیرمجموعه (مرتب‌شده بر پایهٔ بیشترین ارجاع و پیوند)</summary><div class="more-lst"><a href="entries.html#india-two-migrations-ani-asi">تاریخ جمعیتی هند: دو موج مهاجرت و نقش تبار کشاورزان ایرانی<small>· ۵</small></a><a href="entries.html#ghost-populations-mixture">جمعیت‌های «روح»: ردیابی گروه‌های ناپدیدشده از رد ژنی‌شان<small>· ۵</small></a><a href="entries.html#t1-iran-centred-eurasia-thesis">ایران‌زمین به‌مثابه کانون جمعیتی اوراسیا: دیدگاه وکیلی و نقد آن<small>· ۵</small></a><a href="entries.html#t1-europe-three-ancestry-layers">سه لایهٔ تبار اروپاییان: شکارچیان، کشاورزان و دامداران استپ<small>· ۵</small></a><a href="entries.html#t1-haplogroup-method-and-limits">روش هاپلوگروه‌محور در بازسازی تاریخ جمعیت‌ها و محدودیت‌های آن<small>· ۴</small></a><a href="entries.html#t1-africa-deep-lineages-bottleneck">ریشه‌های آفریقایی تبارنامهٔ انسان: شاخه‌های کهن و تنگنای خروج<small>· ۴</small></a><a href="entries.html#t1-americas-founding-lineages">تبارهای بنیان‌گذار بومیان آمریکا: Q و پنج خوشهٔ میتوکندریایی<small>· ۳</small></a></div></details></section>
+<section class="fld" id="f-2"><h3>تکامل انسان <small>(۵۴ مدخل)</small></h3><p>انسان خردمند چگونه پدید آمد، با چه خویشاوندانی آمیخت و چرا این‌قدر اجتماعی شد؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۲۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">همهٔ انسان‌های امروزی از جمعیتی برآمده‌اند که در آفریقا شکل گرفت و در ۵۰ تا ۷۰ هزار سال اخیر در جهان پخش شد؛ تنوع ژنتیکی بیرون آفریقا زیرمجموعه‌ای از تنوع درون آفریقاست.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="../soc/#fair-data-prehistory-databases" class="xwiki">داده‌های باز و اصول فیر در پایگاه‌های  (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۸ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">انسان خردمند با خویشاوندان کهن خود فرزند آورد: همهٔ مردم بیرون آفریقا حدود ۱ تا ۲ درصد دی‌ان‌ای نئاندرتال دارند و مردم اقیانوسیه تا چند درصد دی‌ان‌ای دنیسووا. «ما» و «آن‌ها» گونه‌های کاملاً جدا نبودند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a><a href="../soc/#neanderthal-extinction-gene-flow" class="xwiki">انقراض نئاندرتال‌ها و آمیزش ژنی با انس (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#social-brain-evolution">جهش اجتماعی: چرا مغز اجتماعی شدیم</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۷ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">فون هیپل استدلال می‌کند بزرگ‌ترین تغییر تکاملی انسان نه ابزار، که همکاری بود: نیاکان ما وقتی از جنگل به ساوانا رانده شدند، با سنگ‌پرانیِ گروهی و تقسیم کار زنده ماندند و مغزی ساختند که برای زندگی در گروه طراحی شده است؛ با همهٔ شادی‌ها و رنج‌هایش.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../psy/entries.html#cultural-evolution" class="xwiki">تکامل فرهنگی (روان ↗)</a><a href="../psy/entries.html#self-domestication" class="xwiki">خوداهلی‌سازی (روان ↗)</a><a href="../psy/entries.html#happiness-origins" class="xwiki">ریشه‌های شادکامی (روان ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#persian-plateau-hub">فلات ایران به‌عنوان «کانون» انسان خردمند پس از خروج از آفریقا</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۲ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">شواهد ژنتیکی، فسیلی و باستان‌شناختی نشان می‌دهد انسان خردمند حدود ۷۰ تا ۶۰ هزار سال پیش از آفریقا بیرون آمد، اما تا حدود ۴۵ هزار سال پیش در سراسر اوراسیا پخش نشد. وانینی و همکاران (۲۰۲۴) پیشنهاد می‌کنند در این فاصلهٔ حدود ۲۰ هزار ساله، نیای همهٔ غیرآفریقایی‌های امروز در یک «کانون» زندگی می‌کرد و این کانون به احتمال زیاد فلات ایران بوده است. این فرضیه‌ای قوی اما هنوز مدل‌محور است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#cooking-hypothesis">فرضیهٔ پختن: آتش و پیدایش انسان</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ریچارد رانگهم می‌گوید گذار از «انسان‌های ابزارساز اولیه» به «هومو ارکتوس» (حدود ۱٫۹ تا ۱٫۸ میلیون سال پیش) را باید با مهار آتش و پختن غذا توضیح داد. به‌باور او پختن انرژی بیشتری از غذا بیرون می‌کشد و همین، بدن، مغز، وقت روزانه و زندگی اجتماعی ما را تغییر داده است. این فرضیه جذاب و پرنفوذ است، اما بخش‌های مهمش، به‌ویژه زمانِ آغاز پختن، همچنان محل بحث است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#human-evolution">تکامل انسان</a><a href="entries.html#cooking-energy-gain">پختن چگونه انرژی غذا را بالا می‌برد</a><a href="entries.html#fire-control-dating-debate">بحث دربارهٔ زمان مهار آتش و آغاز پختن</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#brain-body-size-climate">اقلیم و اندازهٔ مغز و بدن در جنس انسان (هوموها)</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">مانوئل ویل و همکارانش ۲۰۸ فسیل انسان‌سان از یک میلیون سال گذشته را با مدل اقلیمی سنجیدند. دما اندازهٔ بدن را در همهٔ گونه‌ها خوب پیش‌بینی کرد (قاعدهٔ برگمان)، اما اقلیم فقط بخشی از الگوی اندازهٔ مغز را توضیح داد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#social-brain-evolution">جهش اجتماعی: چرا مغز اجتماعی شدیم</a><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#homo-erectus-endurance-and-handaxe">انسان راست‌قامت / انسان کارگر: بدن دونده، مغز بزرگ، تبردستی آشولی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">حدود دو میلیون سال پیش، در آفریقایی که دریاچه‌ها و علفزارهایش در حال خشک‌شدن بودند، نوعی انسان پدید آمد که از نظر قامت و تناسب اندام نخستین بار شبیه ما بود: بلند و لاغر، با دست‌های کوتاه‌تر، بدنی کم‌مو و توانا در عرق‌کردن، و مغزی تقریباً دو برابرِ نیاکانش. «خداحافظ آفریقا» می‌گوید این مغزِ پرهزینه با پروتینِ گوشت تغذیه می‌شد و گوشت از راه «شکار پیگیرانه» (دنبال‌کردن شکار تا از گرما از پا بیفتد) به دست می‌آمد. ابزار شاخص این انسان، تبردستی بادامی‌شکل آشولی، به گفتهٔ برنامه نشان می‌دهد سازنده‌اش شکل نهایی را پیش از تراش در ذهن می‌دید و احتمالاً آن را با آموزش و ارتباطِ کلامیِ ساده به دیگران منتقل می‌کرد. تبردستی‌های غول‌پیکرِ بی‌استفاده هم به «خودنمایی» تعبیر شده‌اند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#earliest-bipeds-and-australopithecus">نخستین دوپایان و استرالوپیتکوس‌ها (شاخ</a><a href="entries.html#meat-eating-hunting-hypothesis">فرضیهٔ گوشت‌خواری و «انسانِ شکارچی»</a><a href="entries.html#cooking-hypothesis">فرضیهٔ پختن: آتش و پیدایش انسان</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#animal-domestication-zagros-goat-pig-taboo">اهلی‌سازی جانوران: بزِ زاگرس، معیارهای اهلی‌پذیری، تابوی خوک و اسبِ استپ</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">چرا بز و گوسفند در جنوب‌غرب آسیا اهلی شدند و گورخر، اسب آبی و کانگورو هرگز؟ «خداحافظ آفریقا» با تکیه بر معیارهای ملیندا زیدر نشان می‌دهد که اهلی‌پذیری به رفتار و فیزیولوژی خودِ جانور بستگی دارد — نه به «هوش» مردمانی که در کنارش زیستند — و این‌گونه یکی از پیش‌داوری‌های نژادپرستانهٔ اروپاییان دربارهٔ آفریقا، آمریکا و استرالیا را رد می‌کند. برنامه سپس داستان تک‌تک جانوران را دنبال می‌کند: بزی که از گنج‌دره در زاگرس ایران به سه مسیر تا اروپا و شمال آفریقا رفت؛ خوکی که در جنوب‌غرب آسیا کم‌کم کنار گذاشته شد و به تابوی خوراکی بدل شد؛ گاوی که چند بار اهلی شد؛ اسبی که حدود پنج هزار سال پیش در استپ‌ها اهلی شد (و این «سرنخی» برای تاریخ‌گذاری سنگ‌نگاره‌های ادعایی ایران است)؛ شتر، مرغ و گربه‌ای که «رام» شد، نه اهلی.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a><a href="entries.html#near-east-first-farmers-structure">ساختار ژنتیکی نخستین کشاورزان خاور نزد</a><a href="entries.html#darwin-domestic-variation">دگرگونی در اهلی‌سازی و گزینش مصنوعی نز</a></div>
+      </article></div><details class="more-fld"><summary>نمایش ۴۶ مدخل دیگر این زیرمجموعه (مرتب‌شده بر پایهٔ بیشترین ارجاع و پیوند)</summary><div class="more-lst"><a href="entries.html#origins-of-ritual-religion-shaman">خاستگاه آیین و باور به نادیدنی‌ها: از شامپانزه‌های سنگ‌انداز تا شمن پارینه‌سنگی و کاهن نوسنگی<small>· ۹</small></a><a href="entries.html#sapiens-sapiens-dog-art-animism">خروج ششم: انسان خردمندِ خردمند، سگ، هنر غارها و جان‌انگاری<small>· ۹</small></a><a href="entries.html#basal-eurasian-ancestry">تبار «اوراسیایی پایه» و نئاندرتال‌ها<small>· ۸</small></a><a href="entries.html#origins-of-war-chagha-sofla">خاستگاه جنگ: خشونت همیشه بود، جنگ با کشاورزی پایدار شد (از تالهایم تا چغاسفلی)<small>· ۸</small></a><a href="entries.html#neanderthal-discovery-and-body">نئاندرتال: داستان کشف، بدن سازگار با یخبندان و زندگی پرمخاطره<small>· ۸</small></a><a href="entries.html#darwin-natural-selection">انتخاب طبیعی: هستهٔ استدلال داروین<small>· ۷</small></a><a href="entries.html#cooked-diet-body-and-brain">غذای پخته، روده کوچک و مغز بزرگ<small>· ۷</small></a><a href="entries.html#lactase-gene-culture">تداوم لاکتاز: نمونهٔ هم‌تکاملی ژن و فرهنگ<small>· ۷</small></a><a href="entries.html#homo-heidelbergensis-fire-and-campfire">انسان هایدلبرگ، مهار آتش و پیدایش «دورِ آتش»<small>· ۷</small></a><a href="entries.html#human-family-tree-branching">درخت خانوادگی شاخه‌شاخهٔ انسان<small>· ۷</small></a><a href="entries.html#near-east-first-farmers-structure">ساختار ژنتیکی نخستین کشاورزان خاور نزدیک<small>· ۷</small></a><a href="entries.html#racial-bias-in-paleoanthropology">سوگیری نژادی در تفسیر فسیل‌ها: خط موویوس، «بربرهای ژرمن» و انسان رودزیایی<small>· ۷</small></a><a href="entries.html#ochre-middle-stone-age">کاربرد اُکر در عصر حجر میانیِ آفریقا<small>· ۷</small></a><a href="entries.html#iranian-farmer-legacy">میراث کشاورزان ایرانی در استپ، لوانت و جنوب آسیا<small>· ۷</small></a><a href="entries.html#first-out-of-africa-java-peking-dmanisi">نخستین خروج از آفریقا: انسان جاوه، مرد پکن، دمانیسی و تبردستی‌های ایران<small>· ۷</small></a><a href="entries.html#neanderthal-ancestry-selection">سرنوشت دی‌ان‌ای نئاندرتال: زمان آمیزش و پاک‌سازی با انتخاب طبیعی<small>· ۵</small></a><a href="entries.html#bipedalism-why-upright-and-the-chimp-split">چرا روی دو پا ایستادیم؟ جدایی از نیای شامپانزه و سودهای دوپایی<small>· ۶</small></a><a href="entries.html#neanderthal-hunting-language-burial">ذهن نئاندرتال: شکار تن‌به‌تن، سخن گفتن، تدفین و آگاهی از مرگ<small>· ۶</small></a><a href="entries.html#neanderthal-genes-in-us-gifts-and-costs">ژن‌های نئاندرتالی در ما: هدیه‌ها، هزینه‌ها و بازنگری در مفهوم «گونه»<small>· ۶</small></a><a href="entries.html#darwin-difficulties-fossil-record">دشواری‌های نظریه و ناکامل بودن سابقهٔ فسیلی<small>· ۵</small></a><a href="entries.html#cognitive-revolution-debate">«انقلاب شناختی» ۷۰ هزار سال پیش: ادعای هراری و نقد آن<small>· ۵</small></a><a href="entries.html#first-toolmakers-debate">نخستین ابزارسازان: چه کسی و چرا<small>· ۵</small></a><a href="entries.html#earliest-bipeds-and-australopithecus">نخستین دوپایان و استرالوپیتکوس‌ها (شاخ آفریقا، شکاف بزرگ آفریقا)<small>· ۵</small></a><a href="entries.html#primates-ape-ancestry-molecular-clock">ما نخستی‌ایم: ریشهٔ میمونی انسان و ساعت مولکولی<small>· ۵</small></a><a href="entries.html#hominin-evolution-changing-environments">نیاکان ما در جهانی دستخوش دگرگونی<small>· ۵</small></a><a href="entries.html#forager-sharing-reciprocity">خودخواهی، هم‌رسانی و «مبادلهٔ پایاپای» در جوامع شکارگر-گردآورنده<small>· ۵</small></a><a href="entries.html#denisovans-genome-first-human">دنیسووایی‌ها: نخستین انسانی که از روی DNA شناخته شد<small>· ۵</small></a><a href="entries.html#many-humans-dragon-man-nesher-ramla-naledi-hobbits">روزگار چند انسان: انسان اژدها، نشر رمله، ناله‌دی، «هابیت‌های» فلورس و لوزون<small>· ۵</small></a><a href="entries.html#lomekwian-stone-technology">فناوری لومکوی: ابزارسازی پیش از اولدوان<small>· ۵</small></a><a href="entries.html#neanderthal-interbreeding-replacement">آمیزش یا جایگزینی: سرنوشت نئاندرتال‌ها و دنیسووایی‌ها در روایت هراری<small>· ۴</small></a><a href="entries.html#darwin-sexual-selection">انتخاب جنسی (طرح نخست داروین)<small>· ۴</small></a><a href="entries.html#fire-control-dating-debate">بحث دربارهٔ زمان مهار آتش و آغاز پختن<small>· ۴</small></a><a href="entries.html#darwin-inheritance-gap">خلأ وراثت در نظریهٔ داروین: وراثت آمیخته و ارث اکتسابی<small>· ۴</small></a><a href="entries.html#darwin-biogeography">پراکنش جغرافیایی جانداران و جزیره‌ها نزد داروین<small>· ۴</small></a><a href="entries.html#darwin-domestic-variation">دگرگونی در اهلی‌سازی و گزینش مصنوعی نزد داروین<small>· ۴</small></a><a href="entries.html#darwin-classification-descent">رده‌بندی، اندام‌های ناکارا و جنین‌شناسی به‌عنوان شاهد نیای مشترک<small>· ۴</small></a><a href="entries.html#meat-eating-hunting-hypothesis">فرضیهٔ گوشت‌خواری و «انسانِ شکارچی»<small>· ۴</small></a><a href="entries.html#darwin-struggle-for-existence">مبارزه برای هستی و فشار جمعیت<small>· ۴</small></a><a href="entries.html#what-does-it-mean-to-be-human-science">«انسان بودن» در علم و در زبان روزمره<small>· ۴</small></a><a href="entries.html#quaternary-climate-frameworks-dating">چارچوب‌های اقلیمی کواترنری برای تاریخ‌گذاری پارینه‌سنگی<small>· ۴</small></a><a href="entries.html#eurasian-waves-eec-wec">دو موج گسترش از کانون: شرق اوراسیایی و غرب اوراسیایی<small>· ۴</small></a><a href="entries.html#human-traits-gradual-mosaic">ویژگی‌های انسانی یک‌جا پدید نیامدند<small>· ۴</small></a><a href="entries.html#cooking-energy-gain">پختن چگونه انرژی غذا را بالا می‌برد<small>· ۳</small></a><a href="entries.html#lomekwi-3-site">جایگاه لومکوی ۳ در ترکانای غربی (کنیا)<small>· ۳</small></a><a href="entries.html#human-origins-how-we-know">دانستن خاستگاه انسان: کشف‌ها و فناوری‌های تازه<small>· ۳</small></a><a href="entries.html#raw-food-diet-evidence">رژیم خام‌خواری و شواهدش دربارهٔ نیاز ما به پختن<small>· ۳</small></a></div></details></section>
+<section class="fld" id="f-3"><h3>اپی‌ژنتیک <small>(۲ مدخل)</small></h3><p>محیط چگونه روی خواندنِ ژن‌ها اثر می‌گذارد و آیا این اثر به نسل بعد می‌رسد؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#transgenerational">وراثت اپی‌ژنتیک بین‌نسلی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ادعای محبوب: ترومای پدربزرگ در ژن‌های نوه «ثبت» می‌شود. در گیاهان و کرم‌ها مستند است؛ در موش‌ها شواهدی هست؛ در انسان، شواهد مستقیم ضعیف و مطالعات کوچک و تکرارنشده‌اند. اثرهای بین‌نسلی از راه رفتار و محیط واقعی‌اند، ولی لزوماً «اپی‌ژنتیک» نیستند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#epigenetic-marks">نشانه‌های اپی‌ژنتیک</a><a href="../psy/entries.html#ptsd" class="xwiki">تروما و PTSD (روان ↗)</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#epigenetic-marks">نشانه‌های اپی‌ژنتیک</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">متیل شدن دی‌ان‌ای و تغییر هیستون‌ها تعیین می‌کنند کدام ژن‌ها در کدام سلول خوانده شوند؛ این نشانه‌ها با تغذیه، استرس و سن تغییر می‌کنند. اپی‌ژنتیک واقعی و مهم است، اما بیشتر آنچه در رسانه‌ها «اپی‌ژنتیک» خوانده می‌شود، گمانه است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#transgenerational">وراثت اپی‌ژنتیک بین‌نسلی</a><a href="../psy/entries.html#n-stress" class="xwiki">استرس و محور HPA (روان ↗)</a><a href="entries.html#darwin-inheritance-gap">خلأ وراثت در نظریهٔ داروین: وراثت آمیخ</a></div>
+      </article></div></section>
+<section class="fld" id="f-4"><h3>ژنتیک پزشکی و جامعه <small>(۳ مدخل)</small></h3><p>ازدواج خویشاوندی، غربالگری و مشاورهٔ ژنتیک: دانش ژنتیک در خدمت سلامت یک جامعه چه شکلی دارد؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#consanguinity">ازدواج خویشاوندی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۷ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">ازدواج با خویشاوند نزدیک در ایران و بسیاری از کشورهای خاورمیانه و جنوب آسیا رایج است. احتمال بیماری مغلوب در فرزندان دخترعمو/پسرعمو از حدود ۲ تا ۳ درصد به ۴ تا ۶ درصد می‌رسد؛ کم نیست، ولی «فاجعه» هم نیست، و با مشاورهٔ ژنتیک قابل مدیریت است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#thalassemia-screening">برنامهٔ ملی غربالگری تالاسمی ایران</a><a href="entries.html#iranian-genetic-diversity">تنوع ژنتیکی مردم ایران</a><a href="../soc/#cultural-signs-gender-control" class="xwiki">فرهنگ به‌مثابه نظام نشانه‌ها و کنترل ت (جامعه ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#caste-endogamy-founder-effect">درون‌همسری، کاست و «اثر بنیان‌گذار» در هند</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">رایش نشان می‌دهد بسیاری از گروه‌های هندی (جاتی) از جمعیت‌های کوچک بنیان‌گذار پدید آمده و هزاران سال از هم جدا مانده‌اند. در نتیجه تفاوت ژنتیکی گروه‌های همسایه گاه چند برابر تفاوت شمال و جنوب اروپاست و بیماری‌های ارثی نادر در هر گروه شایع می‌شود. این تصویر پزشکی کاربردی دارد، اما پرسش «درون‌همسری در هند چقدر قدیمی است؟» میان مورخان محل بحث است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#consanguinity">ازدواج خویشاوندی</a><a href="entries.html#thalassemia-screening">برنامهٔ ملی غربالگری تالاسمی ایران</a><a href="entries.html#india-two-migrations-ani-asi">تاریخ جمعیتی هند: دو موج مهاجرت و نقش </a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#thalassemia-screening">برنامهٔ ملی غربالگری تالاسمی ایران</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۳ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">از ۱۹۹۷ غربالگری ناقلان تالاسمی پیش از ازدواج در ایران اجباری شد، همراه با مشاوره و بعدها تشخیص پیش از تولد. یکی از معدود برنامه‌های ژنتیک جمعیتی موفق در کشورهای با درآمد متوسط، و الگویی که در BMJ معرفی شد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#consanguinity">ازدواج خویشاوندی</a><a href="../atlas/#genethics" class="xwiki">زیست‌اخلاق ژنتیک (اطلس ↗)</a><a href="entries.html#caste-endogamy-founder-effect">درون‌همسری، کاست و «اثر بنیان‌گذار» در</a></div>
+      </article></div></section>
+<section class="fld" id="f-5"><h3>تبارشناسی و شجره <small>(۲ مدخل)</small></h3><p>شجره‌نامه‌ها، آزمون‌های تجاری تبار و ریاضیِ نیاکان مشترک: از یک نفر چند نیا داریم و چرا همهٔ ما خویشاوندیم؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">«۴۲ درصد ایرانی، ۱۸ درصد قفقازی…» این درصدها مقایسهٔ دی‌ان‌ای شما با پنل مرجعِ شرکت است، نه واقعیتی ثابت؛ با تغییر پنل، عدد عوض می‌شود. برای یافتن خویشاوند زنده دقیق‌اند، برای «هویت» گمراه‌کننده.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a><a href="entries.html#common-ancestors">ریاضی نیاکان: چرا همه خویشاوندیم</a><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#common-ancestors">ریاضی نیاکان: چرا همه خویشاوندیم</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">تعداد نیاکان شما در هر نسل دو برابر می‌شود و در ۳۰ نسل از جمعیت کل زمین در آن زمان بیشتر؛ پس شجره‌ها خیلی زود در هم می‌روند. مدل‌سازی نشان می‌دهد نیای مشترک همهٔ انسان‌های زنده فقط چند هزار سال پیش می‌زیسته است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a><a href="../soc/#demographic-transition" class="xwiki">گذار جمعیتی (جامعه ↗)</a></div>
+      </article></div></section>
+<section class="fld" id="f-6"><h3>ژن، نژاد و اخلاق <small>(۶ مدخل)</small></h3><p>آیا «نژاد» مقولهٔ زیست‌شناختی است؟ ژنتیک چه خطاهای فکری می‌سازد و چه سابقهٔ تاریکی دارد؟</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">حدود ۸۵ تا ۹۰ درصد تنوع ژنتیکی انسان درون جمعیت‌هاست، نه بین آن‌ها؛ تنوع، پیوسته و جغرافیایی است، نه گسسته. با این حال الگوریتم‌ها می‌توانند تبار قاره‌ای را از دی‌ان‌ای تشخیص دهند. هر دو واقعیت درست‌اند؛ «نژاد» اجتماعی مقوله‌ای واقعی با پیامد واقعی است، اما مرزهایش زیست‌شناختی نیست.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#iq-heritability-debate">بحث وراثت‌پذیری هوش و اثر فلین</a><a href="../psy/entries.html#dehumanization" class="xwiki">انسانیت‌زدایی (روان ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۹ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">گرایش ذهن به اینکه ژن را «ذات» پنهان و تغییرناپذیر بداند: اگر چیزی ژنتیکی است، پس طبیعی، ثابت، سرنوشت و مرزبندی‌کننده است. این سوگیری شناختی مستند است و نحوهٔ خبررسانی علمی آن را تشدید یا تضعیف می‌کند.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#heritability">وراثت‌پذیری</a><a href="../psy/entries.html#cognitive-biases" class="xwiki">سوگیری‌های شناختی (روان ↗)</a><a href="../psy/entries.html#mindsets" class="xwiki">ذهنیت‌ها (روان ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#eugenics">به‌نژادی: تاریخ تاریک ژنتیک</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۸ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">گالتون در ۱۸۸۳ واژهٔ eugenics را ساخت: «بهبود نژاد» با کنترل تولیدمثل. در نیمهٔ اول قرن بیستم به عقیم‌سازی اجباری ده‌ها هزار نفر در آمریکا و اسکاندیناوی و به نسل‌کشی نازی انجامید. ژنتیک امروز با همین سابقه زندگی می‌کند و هر بحث «ژن و جامعه» باید آن را به یاد داشته باشد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="../atlas/#genethics" class="xwiki">زیست‌اخلاق ژنتیک (اطلس ↗)</a><a href="../psy/entries.html#degeneration" class="xwiki">نظریهٔ انحطاط (روان ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#race-ancestry-reich-ethics">نژاد، تبار و اخلاق: استدلال رایش دربارهٔ «تفاوت‌های میانگین» میان جمعیت‌ها</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">رایش می‌گوید اجماع ضدنژادیِ قرن بیستم درست بود که «نژاد زیستی» را رد کرد، اما به این برداشت تبدیل شد که تفاوت‌های ژنتیکی میان جمعیت‌ها را باید نادیده گرفت. او با آن موافق نیست و می‌گوید «تبار» را باید جایگزین «نژاد» کرد. در همان حال تصور قالبی نژادپرستانه را نادرست می‌داند. بسیاری از دانشمندان و انسان‌شناسان نظر او را پرمناقشه می‌دانند و بخشی از شواهدش (مثل انتخاب چندژنی ارتفاع) بعداً تضعیف شده است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#forager-lifeways-diversity">شیوهٔ زندگی شکارگر-خوراک‌جو: تنوع، احتیاط روش‌شناختی و بحث «جامعهٔ مرفه»</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۶ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">هراری می‌گوید دربارهٔ زندگی نیاکان خوراک‌جوی ما کم می‌دانیم، قیاس با خوراک‌جویان امروزی محدودیت دارد، و هیچ «شیوهٔ زیست طبیعی» واحدی برای انسان خردمند وجود نداشت. او همچنین تصویری نسبتاً مثبت از زندگی خوراک‌جویان (کار کمتر و دانش گسترده) می‌دهد که خود محل بحث است.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="../psy/entries.html#anthropology" class="xwiki">انسان‌شناسی تکاملی (روان ↗)</a><a href="entries.html#human-evolution">تکامل انسان</a><a href="../psy/entries.html#dog-cognition" class="xwiki">شناخت اجتماعی سگ‌ها (روان ↗)</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#race-versus-culture-levi-strauss">جدایی نژاد از فرهنگ: خطای بنیادین نژادپرستی در روایت لوی‌استروس</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۵ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">لوی‌استروس در رسالهٔ یونسکو (۱۹۵۲) می‌گوید خطای اصلی نظریهٔ نژادی آن است که تفاوت زیستی گروه‌ها (به فرض وجود) را با تفاوت‌های روانی، اجتماعی و فرهنگی یکی می‌گیرد. او حتی «نژادگرایی وارونه» را هم رد می‌کند: نسبت‌دادن سهم ویژهٔ فرهنگی به هر نژاد، باز همان خطاست.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="entries.html#eugenics">به‌نژادی: تاریخ تاریک ژنتیک</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a></div>
+      </article></div></section>
+<section class="fld" id="f-7"><h3>مبانی <small>(۲ مدخل)</small></h3><p>ژنوم، جهش، انتخاب و رانش: چهار مفهومی که بقیهٔ این ویکی روی آن‌ها ایستاده است.</p><div class="hub-grid"><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#mutation-selection-drift">جهش، انتخاب و رانش</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۱۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">جهش خام‌مایهٔ تنوع را می‌سازد، انتخاب طبیعی آن را بر اساس بقا و تولیدمثل غربال می‌کند، و رانش (شانس) در جمعیت‌های کوچک فراوانی ژن‌ها را بی‌دلیل بالا و پایین می‌برد. بیشتر تفاوت‌های ژنتیکی میان جمعیت‌ها حاصل رانش و مهاجرت‌اند، نه انتخاب.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#lactase-gene-culture">تداوم لاکتاز: نمونهٔ هم‌تکاملی ژن و فر</a><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#human-genome">ژنوم انسان: ۹۹٫۹ درصد مشترک</a></div>
+      </article><article class="hub-card">
+        <div class="hub-head">
+          <a href="entries.html#human-genome">ژنوم انسان: ۹۹٫۹ درصد مشترک</a>
+          <div class="hub-badges">
+            
+            <span class="hbadge">🔗 ۴ ارتباط</span>
+          </div>
+        </div>
+        <p class="hub-sum">حدود ۳ میلیارد حرف، نزدیک به ۲۰ هزار ژن پروتئین‌ساز، و دو انسان تصادفی در حدود یک حرف از هر هزار حرف با هم فرق دارند. همین یک‌دهم درصد، همهٔ تفاوت‌های ارثی ما را می‌سازد.</p>
+        <div class="hub-refs"><span class="rlbl">پیوندها:</span><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="entries.html#mutation-selection-drift">جهش، انتخاب و رانش</a><a href="../soc/#neanderthal-extinction-gene-flow" class="xwiki">انقراض نئاندرتال‌ها و آمیزش ژنی با انس (جامعه ↗)</a></div>
+      </article></div></section>
+ </section><section class="fld" id="f-1"><h3>ژنومیک جمعیت و تبار <small>۱۵</small></h3><p>دی‌ان‌ای مردم امروز و استخوان‌های باستانی چه می‌گویند دربارهٔ مهاجرت‌ها، آمیزش‌ها و شکل‌گیری جمعیت‌ها؟</p><div class="lst"><a href="entries.html#europe-three-streams-yamnaya">اروپا از سه جریان ساخته شد: شکارگردآورندگان، کشاورزان آناتولی و دامداران استپ (یامنایا)</a><a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a><a href="entries.html#t1-iran-centred-eurasia-thesis">ایران‌زمین به‌مثابه کانون جمعیتی اوراسیا: دیدگاه وکیلی و نقد آن</a><a href="entries.html#india-two-migrations-ani-asi">تاریخ جمعیتی هند: دو موج مهاجرت و نقش تبار کشاورزان ایرانی</a><a href="entries.html#steppe-indo-iranian">تبار استپی و زبان‌های هندوایرانی</a><a href="entries.html#t1-americas-founding-lineages">تبارهای بنیان‌گذار بومیان آمریکا: Q و پنج خوشهٔ میتوکندریایی</a><a href="entries.html#iranian-genetic-diversity">تنوع ژنتیکی مردم ایران</a><a href="entries.html#ghost-populations-mixture">جمعیت‌های «روح»: ردیابی گروه‌های ناپدیدشده از رد ژنی‌شان</a><a href="entries.html#sex-bias-inequality-genome">جنسیت و قدرت در ژنوم: چرا Y و X تاریخ نابرابری را می‌گویند</a><a href="entries.html#indo-european-origin-debate">خاستگاه زبان‌های هندواروپایی: فرضیهٔ استپ، فرضیهٔ آناتولی و دیدگاه رایش</a><a href="entries.html#t1-haplogroup-method-and-limits">روش هاپلوگروه‌محور در بازسازی تاریخ جمعیت‌ها و محدودیت‌های آن</a><a href="entries.html#t1-africa-deep-lineages-bottleneck">ریشه‌های آفریقایی تبارنامهٔ انسان: شاخه‌های کهن و تنگنای خروج</a><a href="entries.html#t1-europe-three-ancestry-layers">سه لایهٔ تبار اروپاییان: شکارچیان، کشاورزان و دامداران استپ</a><a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a></div></section><section class="fld" id="f-2"><h3>تکامل انسان <small>۵۴</small></h3><p>انسان خردمند چگونه پدید آمد، با چه خویشاوندانی آمیخت و چرا این‌قدر اجتماعی شد؟</p><div class="lst"><a href="entries.html#what-does-it-mean-to-be-human-science">«انسان بودن» در علم و در زبان روزمره</a><a href="entries.html#cognitive-revolution-debate">«انقلاب شناختی» ۷۰ هزار سال پیش: ادعای هراری و نقد آن</a><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a><a href="entries.html#neanderthal-interbreeding-replacement">آمیزش یا جایگزینی: سرنوشت نئاندرتال‌ها و دنیسووایی‌ها در روایت هراری</a><a href="entries.html#brain-body-size-climate">اقلیم و اندازهٔ مغز و بدن در جنس انسان (هوموها)</a><a href="entries.html#darwin-sexual-selection">انتخاب جنسی (طرح نخست داروین)</a><a href="entries.html#darwin-natural-selection">انتخاب طبیعی: هستهٔ استدلال داروین</a><a href="entries.html#homo-erectus-endurance-and-handaxe">انسان راست‌قامت / انسان کارگر: بدن دونده، مغز بزرگ، تبردستی آشولی</a><a href="entries.html#homo-heidelbergensis-fire-and-campfire">انسان هایدلبرگ، مهار آتش و پیدایش «دورِ آتش»</a><a href="entries.html#animal-domestication-zagros-goat-pig-taboo">اهلی‌سازی جانوران: بزِ زاگرس، معیارهای اهلی‌پذیری، تابوی خوک و اسبِ استپ</a><a href="entries.html#fire-control-dating-debate">بحث دربارهٔ زمان مهار آتش و آغاز پختن</a><a href="entries.html#basal-eurasian-ancestry">تبار «اوراسیایی پایه» و نئاندرتال‌ها</a><a href="entries.html#lactase-gene-culture">تداوم لاکتاز: نمونهٔ هم‌تکاملی ژن و فرهنگ</a><a href="entries.html#lomekwi-3-site">جایگاه لومکوی ۳ در ترکانای غربی (کنیا)</a><a href="entries.html#social-brain-evolution">جهش اجتماعی: چرا مغز اجتماعی شدیم</a><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#origins-of-ritual-religion-shaman">خاستگاه آیین و باور به نادیدنی‌ها: از شامپانزه‌های سنگ‌انداز تا شمن پارینه‌سنگی و کاهن نوسنگی</a><a href="entries.html#origins-of-war-chagha-sofla">خاستگاه جنگ: خشونت همیشه بود، جنگ با کشاورزی پایدار شد (از تالهایم تا چغاسفلی)</a><a href="entries.html#sapiens-sapiens-dog-art-animism">خروج ششم: انسان خردمندِ خردمند، سگ، هنر غارها و جان‌انگاری</a><a href="entries.html#darwin-inheritance-gap">خلأ وراثت در نظریهٔ داروین: وراثت آمیخته و ارث اکتسابی</a><a href="entries.html#forager-sharing-reciprocity">خودخواهی، هم‌رسانی و «مبادلهٔ پایاپای» در جوامع شکارگر-گردآورنده</a><a href="entries.html#human-origins-how-we-know">دانستن خاستگاه انسان: کشف‌ها و فناوری‌های تازه</a><a href="entries.html#human-family-tree-branching">درخت خانوادگی شاخه‌شاخهٔ انسان</a><a href="entries.html#darwin-difficulties-fossil-record">دشواری‌های نظریه و ناکامل بودن سابقهٔ فسیلی</a><a href="entries.html#denisovans-genome-first-human">دنیسووایی‌ها: نخستین انسانی که از روی DNA شناخته شد</a><a href="entries.html#eurasian-waves-eec-wec">دو موج گسترش از کانون: شرق اوراسیایی و غرب اوراسیایی</a><a href="entries.html#darwin-domestic-variation">دگرگونی در اهلی‌سازی و گزینش مصنوعی نزد داروین</a><a href="entries.html#neanderthal-hunting-language-burial">ذهن نئاندرتال: شکار تن‌به‌تن، سخن گفتن، تدفین و آگاهی از مرگ</a><a href="entries.html#darwin-classification-descent">رده‌بندی، اندام‌های ناکارا و جنین‌شناسی به‌عنوان شاهد نیای مشترک</a><a href="entries.html#many-humans-dragon-man-nesher-ramla-naledi-hobbits">روزگار چند انسان: انسان اژدها، نشر رمله، ناله‌دی، «هابیت‌های» فلورس و لوزون</a><a href="entries.html#raw-food-diet-evidence">رژیم خام‌خواری و شواهدش دربارهٔ نیاز ما به پختن</a><a href="entries.html#near-east-first-farmers-structure">ساختار ژنتیکی نخستین کشاورزان خاور نزدیک</a><a href="entries.html#neanderthal-ancestry-selection">سرنوشت دی‌ان‌ای نئاندرتال: زمان آمیزش و پاک‌سازی با انتخاب طبیعی</a><a href="entries.html#racial-bias-in-paleoanthropology">سوگیری نژادی در تفسیر فسیل‌ها: خط موویوس، «بربرهای ژرمن» و انسان رودزیایی</a><a href="entries.html#cooked-diet-body-and-brain">غذای پخته، روده کوچک و مغز بزرگ</a><a href="entries.html#cooking-hypothesis">فرضیهٔ پختن: آتش و پیدایش انسان</a><a href="entries.html#meat-eating-hunting-hypothesis">فرضیهٔ گوشت‌خواری و «انسانِ شکارچی»</a><a href="entries.html#persian-plateau-hub">فلات ایران به‌عنوان «کانون» انسان خردمند پس از خروج از آفریقا</a><a href="entries.html#lomekwian-stone-technology">فناوری لومکوی: ابزارسازی پیش از اولدوان</a><a href="entries.html#primates-ape-ancestry-molecular-clock">ما نخستی‌ایم: ریشهٔ میمونی انسان و ساعت مولکولی</a><a href="entries.html#darwin-struggle-for-existence">مبارزه برای هستی و فشار جمعیت</a><a href="entries.html#iranian-farmer-legacy">میراث کشاورزان ایرانی در استپ، لوانت و جنوب آسیا</a><a href="entries.html#neanderthal-discovery-and-body">نئاندرتال: داستان کشف، بدن سازگار با یخبندان و زندگی پرمخاطره</a><a href="entries.html#first-toolmakers-debate">نخستین ابزارسازان: چه کسی و چرا</a><a href="entries.html#first-out-of-africa-java-peking-dmanisi">نخستین خروج از آفریقا: انسان جاوه، مرد پکن، دمانیسی و تبردستی‌های ایران</a><a href="entries.html#earliest-bipeds-and-australopithecus">نخستین دوپایان و استرالوپیتکوس‌ها (شاخ آفریقا، شکاف بزرگ آفریقا)</a><a href="entries.html#hominin-evolution-changing-environments">نیاکان ما در جهانی دستخوش دگرگونی</a><a href="entries.html#human-traits-gradual-mosaic">ویژگی‌های انسانی یک‌جا پدید نیامدند</a><a href="entries.html#cooking-energy-gain">پختن چگونه انرژی غذا را بالا می‌برد</a><a href="entries.html#darwin-biogeography">پراکنش جغرافیایی جانداران و جزیره‌ها نزد داروین</a><a href="entries.html#quaternary-climate-frameworks-dating">چارچوب‌های اقلیمی کواترنری برای تاریخ‌گذاری پارینه‌سنگی</a><a href="entries.html#bipedalism-why-upright-and-the-chimp-split">چرا روی دو پا ایستادیم؟ جدایی از نیای شامپانزه و سودهای دوپایی</a><a href="entries.html#neanderthal-genes-in-us-gifts-and-costs">ژن‌های نئاندرتالی در ما: هدیه‌ها، هزینه‌ها و بازنگری در مفهوم «گونه»</a><a href="entries.html#ochre-middle-stone-age">کاربرد اُکر در عصر حجر میانیِ آفریقا</a></div></section><section class="fld" id="f-3"><h3>اپی‌ژنتیک <small>۲</small></h3><p>محیط چگونه روی خواندنِ ژن‌ها اثر می‌گذارد و آیا این اثر به نسل بعد می‌رسد؟</p><div class="lst"><a href="entries.html#epigenetic-marks">نشانه‌های اپی‌ژنتیک</a><a href="entries.html#transgenerational">وراثت اپی‌ژنتیک بین‌نسلی</a></div></section><section class="fld" id="f-4"><h3>ژنتیک پزشکی و جامعه <small>۳</small></h3><p>ازدواج خویشاوندی، غربالگری و مشاورهٔ ژنتیک: دانش ژنتیک در خدمت سلامت یک جامعه چه شکلی دارد؟</p><div class="lst"><a href="entries.html#consanguinity">ازدواج خویشاوندی</a><a href="entries.html#thalassemia-screening">برنامهٔ ملی غربالگری تالاسمی ایران</a><a href="entries.html#caste-endogamy-founder-effect">درون‌همسری، کاست و «اثر بنیان‌گذار» در هند</a></div></section><section class="fld" id="f-5"><h3>تبارشناسی و شجره <small>۲</small></h3><p>شجره‌نامه‌ها، آزمون‌های تجاری تبار و ریاضیِ نیاکان مشترک: از یک نفر چند نیا داریم و چرا همهٔ ما خویشاوندیم؟</p><div class="lst"><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a><a href="entries.html#common-ancestors">ریاضی نیاکان: چرا همه خویشاوندیم</a></div></section><section class="fld" id="f-6"><h3>ژن، نژاد و اخلاق <small>۶</small></h3><p>آیا «نژاد» مقولهٔ زیست‌شناختی است؟ ژنتیک چه خطاهای فکری می‌سازد و چه سابقهٔ تاریکی دارد؟</p><div class="lst"><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a><a href="entries.html#eugenics">به‌نژادی: تاریخ تاریک ژنتیک</a><a href="entries.html#race-versus-culture-levi-strauss">جدایی نژاد از فرهنگ: خطای بنیادین نژادپرستی در روایت لوی‌استروس</a><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a><a href="entries.html#forager-lifeways-diversity">شیوهٔ زندگی شکارگر-خوراک‌جو: تنوع، احتیاط روش‌شناختی و بحث «جامعهٔ مرفه»</a><a href="entries.html#race-ancestry-reich-ethics">نژاد، تبار و اخلاق: استدلال رایش دربارهٔ «تفاوت‌های میانگین» میان جمعیت‌ها</a></div></section>
  </section>
 
- <section class="sec" id="index">
-  <h2 class="sh">نمایهٔ واژه‌ها</h2>
-  <p class="sub">۱۰۸ عنوان و نام دیگر، به ترتیب الفبا.</p>
-  <div class="idx"><div class="ig"><b>G</b><div><a href="entries.html#gwas-polygenic">GWAS</a><a href="entries.html#zagros-neolithic">Ganj Dareh</a></div></div><div class="ig"><b>I</b><div><a href="entries.html#iranian-genetic-diversity">Iranome</a></div></div><div class="ig"><b>P</b><div><a href="entries.html#gwas-polygenic">PGS</a><a href="entries.html#gwas-polygenic">PRS</a></div></div><div class="ig"><b>W</b><div><a href="entries.html#zagros-neolithic">Wezmeh</a></div></div><div class="ig"><b>Y</b><div><a href="entries.html#haplogroups">Y-DNA</a></div></div><div class="ig"><b>h</b><div><a href="entries.html#heritability">heritability</a></div></div><div class="ig"><b>m</b><div><a href="entries.html#haplogroups">mtDNA</a></div></div><div class="ig"><b>p</b><div><a href="entries.html#common-ancestors">pedigree collapse</a><a href="entries.html#gwas-polygenic">polygenic score</a></div></div><div class="ig"><b>آ</b><div><a href="entries.html#haplogroups">آدم کروموزوم Y</a><a href="entries.html#ancestry-tests">آزمون‌های تجاری تبار</a><a href="entries.html#neanderthal-admixture">آمیزش با نئاندرتال‌ها و دنیسوواها</a><a href="entries.html#neanderthal-interbreeding-replacement">آمیزش یا جایگزینی: سرنوشت نئاندرتال‌ها و دنیسووایی‌ها در روایت هراری</a><a href="entries.html#race-biology">آیا «نژاد» مقولهٔ زیست‌شناختی است؟</a></div></div><div class="ig"><b>ا</b><div><a href="entries.html#europe-three-streams-yamnaya">اروپا از سه جریان ساخته شد: شکارگردآورندگان، کشاورزان آناتولی و دامداران استپ (یامنایا)</a><a href="entries.html#consanguinity">ازدواج خویشاوندی</a><a href="entries.html#brain-body-size-climate">اقلیم و اندازهٔ مغز و بدن در جنس انسان (هوموها)</a><a href="entries.html#darwin-sexual-selection">انتخاب جنسی (طرح نخست داروین)</a><a href="entries.html#darwin-natural-selection">انتخاب طبیعی: هستهٔ استدلال داروین</a><a href="entries.html#what-does-it-mean-to-be-human-science">انسان بودن» در علم و در زبان روزمره</a><a href="entries.html#homo-erectus-endurance-and-handaxe">انسان راست‌قامت / انسان کارگر: بدن دونده، مغز بزرگ، تبردستی آشولی</a><a href="entries.html#homo-heidelbergensis-fire-and-campfire">انسان هایدلبرگ، مهار آتش و پیدایش «دورِ آتش»</a><a href="entries.html#ancient-dna">انقلاب دی‌ان‌ای باستانی</a><a href="entries.html#cognitive-revolution-debate">انقلاب شناختی» ۷۰ هزار سال پیش: ادعای هراری و نقد آن</a><a href="entries.html#animal-domestication-zagros-goat-pig-taboo">اهلی‌سازی جانوران: بزِ زاگرس، معیارهای اهلی‌پذیری، تابوی خوک و اسبِ استپ</a><a href="entries.html#iranian-genetic-diversity">ایرانوم</a><a href="entries.html#t1-iran-centred-eurasia-thesis">ایران‌زمین به‌مثابه کانون جمعیتی اوراسیا: دیدگاه وکیلی و نقد آن</a></div></div><div class="ig"><b>ب</b><div><a href="entries.html#fire-control-dating-debate">بحث دربارهٔ زمان مهار آتش و آغاز پختن</a><a href="entries.html#iq-heritability-debate">بحث وراثت‌پذیری هوش و اثر فلین</a><a href="entries.html#thalassemia-screening">برنامهٔ ملی غربالگری تالاسمی ایران</a><a href="entries.html#eugenics">به‌نژادی: تاریخ تاریک ژنتیک</a></div></div><div class="ig"><b>ت</b><div><a href="entries.html#india-two-migrations-ani-asi">تاریخ جمعیتی هند: دو موج مهاجرت و نقش تبار کشاورزان ایرانی</a><a href="entries.html#basal-eurasian-ancestry">تبار «اوراسیایی پایه» و نئاندرتال‌ها</a><a href="entries.html#steppe-indo-iranian">تبار استپی و زبان‌های هندوایرانی</a><a href="entries.html#t1-americas-founding-lineages">تبارهای بنیان‌گذار بومیان آمریکا: Q و پنج خوشهٔ میتوکندریایی</a><a href="entries.html#lactase-gene-culture">تداوم لاکتاز: نمونهٔ هم‌تکاملی ژن و فرهنگ</a><a href="entries.html#gene-environment">تعامل و همبستگی ژن و محیط</a><a href="entries.html#iranian-genetic-diversity">تنوع ژنتیکی مردم ایران</a></div></div><div class="ig"><b>ج</b><div><a href="entries.html#lomekwi-3-site">جایگاه لومکوی ۳ در ترکانای غربی (کنیا)</a><a href="entries.html#race-versus-culture-levi-strauss">جدایی نژاد از فرهنگ: خطای بنیادین نژادپرستی در روایت لوی‌استروس</a><a href="entries.html#ghost-populations-mixture">جمعیت‌های «روح»: ردیابی گروه‌های ناپدیدشده از رد ژنی‌شان</a><a href="entries.html#sex-bias-inequality-genome">جنسیت و قدرت در ژنوم: چرا Y و X تاریخ نابرابری را می‌گویند</a><a href="entries.html#social-brain-evolution">جهش اجتماعی: چرا مغز اجتماعی شدیم</a><a href="entries.html#mutation-selection-drift">جهش، انتخاب و رانش</a></div></div><div class="ig"><b>ح</b><div><a href="entries.html#haplogroups">حوای میتوکندریایی</a></div></div><div class="ig"><b>خ</b><div><a href="entries.html#out-of-africa">خاستگاه آفریقایی انسان خردمند</a><a href="entries.html#origins-of-ritual-religion-shaman">خاستگاه آیین و باور به نادیدنی‌ها: از شامپانزه‌های سنگ‌انداز تا شمن پارینه‌سنگی و کاهن نوسنگی</a><a href="entries.html#origins-of-war-chagha-sofla">خاستگاه جنگ: خشونت همیشه بود، جنگ با کشاورزی پایدار شد (از تالهایم تا چغاسفلی)</a><a href="entries.html#indo-european-origin-debate">خاستگاه زبان‌های هندواروپایی: فرضیهٔ استپ، فرضیهٔ آناتولی و دیدگاه رایش</a><a href="entries.html#sapiens-sapiens-dog-art-animism">خروج ششم: انسان خردمندِ خردمند، سگ، هنر غارها و جان‌انگاری</a><a href="entries.html#darwin-inheritance-gap">خلأ وراثت در نظریهٔ داروین: وراثت آمیخته و ارث اکتسابی</a><a href="entries.html#forager-sharing-reciprocity">خودخواهی، هم‌رسانی و «مبادلهٔ پایاپای» در جوامع شکارگر-گردآورنده</a></div></div><div class="ig"><b>د</b><div><a href="entries.html#human-origins-how-we-know">دانستن خاستگاه انسان: کشف‌ها و فناوری‌های تازه</a><a href="entries.html#human-family-tree-branching">درخت خانوادگی شاخه‌شاخهٔ انسان</a><a href="entries.html#caste-endogamy-founder-effect">درون‌همسری، کاست و «اثر بنیان‌گذار» در هند</a><a href="entries.html#darwin-difficulties-fossil-record">دشواری‌های نظریه و ناکامل بودن سابقهٔ فسیلی</a><a href="entries.html#denisovans-genome-first-human">دنیسووایی‌ها: نخستین انسانی که از روی DNA شناخته شد</a><a href="entries.html#eurasian-waves-eec-wec">دو موج گسترش از کانون: شرق اوراسیایی و غرب اوراسیایی</a><a href="entries.html#darwin-domestic-variation">دگرگونی در اهلی‌سازی و گزینش مصنوعی نزد داروین</a></div></div><div class="ig"><b>ذ</b><div><a href="entries.html#genetic-essentialism">ذات‌گرایی ژنتیکی</a><a href="entries.html#neanderthal-hunting-language-burial">ذهن نئاندرتال: شکار تن‌به‌تن، سخن گفتن، تدفین و آگاهی از مرگ</a></div></div><div class="ig"><b>ر</b><div><a href="entries.html#darwin-classification-descent">رده‌بندی، اندام‌های ناکارا و جنین‌شناسی به‌عنوان شاهد نیای مشترک</a><a href="entries.html#many-humans-dragon-man-nesher-ramla-naledi-hobbits">روزگار چند انسان: انسان اژدها، نشر رمله، ناله‌دی، «هابیت‌های» فلورس و لوزون</a><a href="entries.html#t1-haplogroup-method-and-limits">روش هاپلوگروه‌محور در بازسازی تاریخ جمعیت‌ها و محدودیت‌های آن</a><a href="entries.html#raw-food-diet-evidence">رژیم خام‌خواری و شواهدش دربارهٔ نیاز ما به پختن</a><a href="entries.html#common-ancestors">ریاضی نیاکان: چرا همه خویشاوندیم</a><a href="entries.html#t1-africa-deep-lineages-bottleneck">ریشه‌های آفریقایی تبارنامهٔ انسان: شاخه‌های کهن و تنگنای خروج</a></div></div><div class="ig"><b>س</b><div><a href="entries.html#near-east-first-farmers-structure">ساختار ژنتیکی نخستین کشاورزان خاور نزدیک</a><a href="entries.html#neanderthal-ancestry-selection">سرنوشت دی‌ان‌ای نئاندرتال: زمان آمیزش و پاک‌سازی با انتخاب طبیعی</a><a href="entries.html#t1-europe-three-ancestry-layers">سه لایهٔ تبار اروپاییان: شکارچیان، کشاورزان و دامداران استپ</a><a href="entries.html#racial-bias-in-paleoanthropology">سوگیری نژادی در تفسیر فسیل‌ها: خط موویوس، «بربرهای ژرمن» و انسان رودزیایی</a></div></div><div class="ig"><b>ش</b><div><a href="entries.html#forager-lifeways-diversity">شیوهٔ زندگی شکارگر-خوراک‌جو: تنوع، احتیاط روش‌شناختی و بحث «جامعهٔ مرفه»</a></div></div><div class="ig"><b>غ</b><div><a href="entries.html#cooked-diet-body-and-brain">غذای پخته، روده کوچک و مغز بزرگ</a></div></div><div class="ig"><b>ف</b><div><a href="entries.html#cooking-hypothesis">فرضیهٔ پختن: آتش و پیدایش انسان</a><a href="entries.html#meat-eating-hunting-hypothesis">فرضیهٔ گوشت‌خواری و «انسانِ شکارچی»</a><a href="entries.html#common-ancestors">فروریزی شجره</a><a href="entries.html#persian-plateau-hub">فلات ایران به‌عنوان «کانون» انسان خردمند پس از خروج از آفریقا</a><a href="entries.html#lomekwian-stone-technology">فناوری لومکوی: ابزارسازی پیش از اولدوان</a></div></div><div class="ig"><b>م</b><div><a href="entries.html#primates-ape-ancestry-molecular-clock">ما نخستی‌ایم: ریشهٔ میمونی انسان و ساعت مولکولی</a><a href="entries.html#darwin-struggle-for-existence">مبارزه برای هستی و فشار جمعیت</a><a href="entries.html#twin-adoption">مطالعات دوقلوها و فرزندخواندگی</a><a href="entries.html#gwas-polygenic">مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی</a><a href="entries.html#iranian-farmer-legacy">میراث کشاورزان ایرانی در استپ، لوانت و جنوب آسیا</a></div></div><div class="ig"><b>ن</b><div><a href="entries.html#neanderthal-discovery-and-body">نئاندرتال: داستان کشف، بدن سازگار با یخبندان و زندگی پرمخاطره</a><a href="entries.html#first-toolmakers-debate">نخستین ابزارسازان: چه کسی و چرا</a><a href="entries.html#first-out-of-africa-java-peking-dmanisi">نخستین خروج از آفریقا: انسان جاوه، مرد پکن، دمانیسی و تبردستی‌های ایران</a><a href="entries.html#earliest-bipeds-and-australopithecus">نخستین دوپایان و استرالوپیتکوس‌ها (شاخ آفریقا، شکاف بزرگ آفریقا)</a><a href="entries.html#epigenetic-marks">نشانه‌های اپی‌ژنتیک</a><a href="entries.html#race-ancestry-reich-ethics">نژاد، تبار و اخلاق: استدلال رایش دربارهٔ «تفاوت‌های میانگین» میان جمعیت‌ها</a><a href="entries.html#hominin-evolution-changing-environments">نیاکان ما در جهانی دستخوش دگرگونی</a><a href="entries.html#common-ancestors">نیای مشترک</a></div></div><div class="ig"><b>ه</b><div><a href="entries.html#haplogroups">هاپلوگروه‌ها: مادرتبار و پدرتبار</a></div></div><div class="ig"><b>و</b><div><a href="entries.html#transgenerational">وراثت اپی‌ژنتیک بین‌نسلی</a><a href="entries.html#heritability">وراثت پذیری</a><a href="entries.html#heritability">وراثت‌پذیری</a><a href="entries.html#human-traits-gradual-mosaic">ویژگی‌های انسانی یک‌جا پدید نیامدند</a></div></div><div class="ig"><b>پ</b><div><a href="entries.html#cooking-energy-gain">پختن چگونه انرژی غذا را بالا می‌برد</a><a href="entries.html#darwin-biogeography">پراکنش جغرافیایی جانداران و جزیره‌ها نزد داروین</a></div></div><div class="ig"><b>چ</b><div><a href="entries.html#quaternary-climate-frameworks-dating">چارچوب‌های اقلیمی کواترنری برای تاریخ‌گذاری پارینه‌سنگی</a><a href="entries.html#bipedalism-why-upright-and-the-chimp-split">چرا روی دو پا ایستادیم؟ جدایی از نیای شامپانزه و سودهای دوپایی</a></div></div><div class="ig"><b>ژ</b><div><a href="entries.html#human-genome">ژنوم انسان: ۹۹٫۹ درصد مشترک</a><a href="entries.html#neanderthal-genes-in-us-gifts-and-costs">ژن‌های نئاندرتالی در ما: هدیه‌ها، هزینه‌ها و بازنگری در مفهوم «گونه»</a><a href="entries.html#nature-of-nurture">ژن‌های والدین به‌عنوان محیط فرزند</a></div></div><div class="ig"><b>ک</b><div><a href="entries.html#ochre-middle-stone-age">کاربرد اُکر در عصر حجر میانیِ آفریقا</a><a href="entries.html#zagros-neolithic">کشاورزان نوسنگی زاگرس</a></div></div><div class="ig"><b>گ</b><div><a href="entries.html#zagros-neolithic">گنج دره</a></div></div></div>
- </section>
-<section class="sec" id="roadmap" hidden><h2 class="sh">در راه</h2><p class="sub">کارهایی که برای این ویکی مانده.</p><ul class="road"></ul></section>
+ <section class="sec" id="roadmap" hidden><h2 class="sh">در راه</h2><p class="sub">کارهایی که برای این ویکی مانده.</p><ul class="road"></ul></section>
 </main>
 <footer class="f"><div class="wrap"><a href="../">دانش‌سرا</a><a href="entries.html">همهٔ مدخل‌ها</a><a href="../atlas/sitemap.html">نقشهٔ سایت</a><a href="../core/contribute.html">مشارکت</a><a href="../core/sources.html">منابع</a></div></footer>
 <script>
 // old deep links  <wiki>/#slug  →  entries.html#slug
 (function(){var h=location.hash,u="entries.html";if(h&&h.length>1&&/entries\.html$/.test(u)&&!document.getElementById(h.slice(1)))location.replace(u+h);})();
+</script>
+<script>
+(function(){
+  var I=[{"s":"ancestry-tests","t":"آزمون‌های تجاری تبار","f":"تبارشناسی و شجره","r":0},{"s":"ancient-dna","t":"انقلاب دی‌ان‌ای باستانی","f":"ژنومیک جمعیت و تبار","r":0},{"s":"animal-domestication-zagros-goat-pig-taboo","t":"اهلی‌سازی جانوران: بزِ زاگرس، معیارهای اهلی‌پذیری، تابوی خوک و اسبِ استپ","f":"تکامل انسان","r":0},{"s":"basal-eurasian-ancestry","t":"تبار «اوراسیایی پایه» و نئاندرتال‌ها","f":"تکامل انسان","r":0},{"s":"bipedalism-why-upright-and-the-chimp-split","t":"چرا روی دو پا ایستادیم؟ جدایی از نیای شامپانزه و سودهای دوپایی","f":"تکامل انسان","r":0},{"s":"brain-body-size-climate","t":"اقلیم و اندازهٔ مغز و بدن در جنس انسان (هوموها)","f":"تکامل انسان","r":0},{"s":"caste-endogamy-founder-effect","t":"درون‌همسری، کاست و «اثر بنیان‌گذار» در هند","f":"ژنتیک پزشکی و جامعه","r":0},{"s":"cognitive-revolution-debate","t":"«انقلاب شناختی» ۷۰ هزار سال پیش: ادعای هراری و نقد آن","f":"تکامل انسان","r":0},{"s":"common-ancestors","t":"ریاضی نیاکان: چرا همه خویشاوندیم","f":"تبارشناسی و شجره","r":0},{"s":"consanguinity","t":"ازدواج خویشاوندی","f":"ژنتیک پزشکی و جامعه","r":0},{"s":"cooked-diet-body-and-brain","t":"غذای پخته، روده کوچک و مغز بزرگ","f":"تکامل انسان","r":0},{"s":"cooking-energy-gain","t":"پختن چگونه انرژی غذا را بالا می‌برد","f":"تکامل انسان","r":0},{"s":"cooking-hypothesis","t":"فرضیهٔ پختن: آتش و پیدایش انسان","f":"تکامل انسان","r":0},{"s":"darwin-biogeography","t":"پراکنش جغرافیایی جانداران و جزیره‌ها نزد داروین","f":"تکامل انسان","r":0},{"s":"darwin-classification-descent","t":"رده‌بندی، اندام‌های ناکارا و جنین‌شناسی به‌عنوان شاهد نیای مشترک","f":"تکامل انسان","r":0},{"s":"darwin-difficulties-fossil-record","t":"دشواری‌های نظریه و ناکامل بودن سابقهٔ فسیلی","f":"تکامل انسان","r":0},{"s":"darwin-domestic-variation","t":"دگرگونی در اهلی‌سازی و گزینش مصنوعی نزد داروین","f":"تکامل انسان","r":0},{"s":"darwin-inheritance-gap","t":"خلأ وراثت در نظریهٔ داروین: وراثت آمیخته و ارث اکتسابی","f":"تکامل انسان","r":0},{"s":"darwin-natural-selection","t":"انتخاب طبیعی: هستهٔ استدلال داروین","f":"تکامل انسان","r":0},{"s":"darwin-sexual-selection","t":"انتخاب جنسی (طرح نخست داروین)","f":"تکامل انسان","r":0},{"s":"darwin-struggle-for-existence","t":"مبارزه برای هستی و فشار جمعیت","f":"تکامل انسان","r":0},{"s":"denisovans-genome-first-human","t":"دنیسووایی‌ها: نخستین انسانی که از روی DNA شناخته شد","f":"تکامل انسان","r":0},{"s":"earliest-bipeds-and-australopithecus","t":"نخستین دوپایان و استرالوپیتکوس‌ها (شاخ آفریقا، شکاف بزرگ آفریقا)","f":"تکامل انسان","r":0},{"s":"epigenetic-marks","t":"نشانه‌های اپی‌ژنتیک","f":"اپی‌ژنتیک","r":0},{"s":"eugenics","t":"به‌نژادی: تاریخ تاریک ژنتیک","f":"ژن، نژاد و اخلاق","r":0},{"s":"eurasian-waves-eec-wec","t":"دو موج گسترش از کانون: شرق اوراسیایی و غرب اوراسیایی","f":"تکامل انسان","r":0},{"s":"europe-three-streams-yamnaya","t":"اروپا از سه جریان ساخته شد: شکارگردآورندگان، کشاورزان آناتولی و دامداران استپ (یامنایا)","f":"ژنومیک جمعیت و تبار","r":0},{"s":"fire-control-dating-debate","t":"بحث دربارهٔ زمان مهار آتش و آغاز پختن","f":"تکامل انسان","r":0},{"s":"first-out-of-africa-java-peking-dmanisi","t":"نخستین خروج از آفریقا: انسان جاوه، مرد پکن، دمانیسی و تبردستی‌های ایران","f":"تکامل انسان","r":0},{"s":"first-toolmakers-debate","t":"نخستین ابزارسازان: چه کسی و چرا","f":"تکامل انسان","r":0},{"s":"forager-lifeways-diversity","t":"شیوهٔ زندگی شکارگر-خوراک‌جو: تنوع، احتیاط روش‌شناختی و بحث «جامعهٔ مرفه»","f":"ژن، نژاد و اخلاق","r":0},{"s":"forager-sharing-reciprocity","t":"خودخواهی، هم‌رسانی و «مبادلهٔ پایاپای» در جوامع شکارگر-گردآورنده","f":"تکامل انسان","r":0},{"s":"gene-environment","t":"تعامل و همبستگی ژن و محیط","f":"ژنتیک رفتاری","r":0},{"s":"genetic-essentialism","t":"ذات‌گرایی ژنتیکی","f":"ژن، نژاد و اخلاق","r":0},{"s":"ghost-populations-mixture","t":"جمعیت‌های «روح»: ردیابی گروه‌های ناپدیدشده از رد ژنی‌شان","f":"ژنومیک جمعیت و تبار","r":0},{"s":"gwas-polygenic","t":"مطالعات گسترهٔ ژنوم و نمرهٔ چندژنی","f":"ژنتیک رفتاری","r":0},{"s":"haplogroups","t":"هاپلوگروه‌ها: مادرتبار و پدرتبار","f":"ژنومیک جمعیت و تبار","r":0},{"s":"heritability","t":"وراثت‌پذیری","f":"ژنتیک رفتاری","r":0},{"s":"hominin-evolution-changing-environments","t":"نیاکان ما در جهانی دستخوش دگرگونی","f":"تکامل انسان","r":0},{"s":"homo-erectus-endurance-and-handaxe","t":"انسان راست‌قامت / انسان کارگر: بدن دونده، مغز بزرگ، تبردستی آشولی","f":"تکامل انسان","r":0},{"s":"homo-heidelbergensis-fire-and-campfire","t":"انسان هایدلبرگ، مهار آتش و پیدایش «دورِ آتش»","f":"تکامل انسان","r":0},{"s":"human-family-tree-branching","t":"درخت خانوادگی شاخه‌شاخهٔ انسان","f":"تکامل انسان","r":0},{"s":"human-genome","t":"ژنوم انسان: ۹۹٫۹ درصد مشترک","f":"مبانی","r":0},{"s":"human-origins-how-we-know","t":"دانستن خاستگاه انسان: کشف‌ها و فناوری‌های تازه","f":"تکامل انسان","r":0},{"s":"human-traits-gradual-mosaic","t":"ویژگی‌های انسانی یک‌جا پدید نیامدند","f":"تکامل انسان","r":0},{"s":"india-two-migrations-ani-asi","t":"تاریخ جمعیتی هند: دو موج مهاجرت و نقش تبار کشاورزان ایرانی","f":"ژنومیک جمعیت و تبار","r":0},{"s":"indo-european-origin-debate","t":"خاستگاه زبان‌های هندواروپایی: فرضیهٔ استپ، فرضیهٔ آناتولی و دیدگاه رایش","f":"ژنومیک جمعیت و تبار","r":0},{"s":"iq-heritability-debate","t":"بحث وراثت‌پذیری هوش و اثر فلین","f":"ژنتیک رفتاری","r":0},{"s":"iranian-farmer-legacy","t":"میراث کشاورزان ایرانی در استپ، لوانت و جنوب آسیا","f":"تکامل انسان","r":0},{"s":"iranian-genetic-diversity","t":"تنوع ژنتیکی مردم ایران","f":"ژنومیک جمعیت و تبار","r":0},{"s":"lactase-gene-culture","t":"تداوم لاکتاز: نمونهٔ هم‌تکاملی ژن و فرهنگ","f":"تکامل انسان","r":0},{"s":"lomekwi-3-site","t":"جایگاه لومکوی ۳ در ترکانای غربی (کنیا)","f":"تکامل انسان","r":0},{"s":"lomekwian-stone-technology","t":"فناوری لومکوی: ابزارسازی پیش از اولدوان","f":"تکامل انسان","r":0},{"s":"many-humans-dragon-man-nesher-ramla-naledi-hobbits","t":"روزگار چند انسان: انسان اژدها، نشر رمله، ناله‌دی، «هابیت‌های» فلورس و لوزون","f":"تکامل انسان","r":0},{"s":"meat-eating-hunting-hypothesis","t":"فرضیهٔ گوشت‌خواری و «انسانِ شکارچی»","f":"تکامل انسان","r":0},{"s":"mutation-selection-drift","t":"جهش، انتخاب و رانش","f":"مبانی","r":0},{"s":"nature-of-nurture","t":"ژن‌های والدین به‌عنوان محیط فرزند","f":"ژنتیک رفتاری","r":0},{"s":"neanderthal-admixture","t":"آمیزش با نئاندرتال‌ها و دنیسوواها","f":"تکامل انسان","r":0},{"s":"neanderthal-ancestry-selection","t":"سرنوشت دی‌ان‌ای نئاندرتال: زمان آمیزش و پاک‌سازی با انتخاب طبیعی","f":"تکامل انسان","r":0},{"s":"neanderthal-discovery-and-body","t":"نئاندرتال: داستان کشف، بدن سازگار با یخبندان و زندگی پرمخاطره","f":"تکامل انسان","r":0},{"s":"neanderthal-genes-in-us-gifts-and-costs","t":"ژن‌های نئاندرتالی در ما: هدیه‌ها، هزینه‌ها و بازنگری در مفهوم «گونه»","f":"تکامل انسان","r":0},{"s":"neanderthal-hunting-language-burial","t":"ذهن نئاندرتال: شکار تن‌به‌تن، سخن گفتن، تدفین و آگاهی از مرگ","f":"تکامل انسان","r":0},{"s":"neanderthal-interbreeding-replacement","t":"آمیزش یا جایگزینی: سرنوشت نئاندرتال‌ها و دنیسووایی‌ها در روایت هراری","f":"تکامل انسان","r":0},{"s":"near-east-first-farmers-structure","t":"ساختار ژنتیکی نخستین کشاورزان خاور نزدیک","f":"تکامل انسان","r":0},{"s":"ochre-middle-stone-age","t":"کاربرد اُکر در عصر حجر میانیِ آفریقا","f":"تکامل انسان","r":0},{"s":"origins-of-ritual-religion-shaman","t":"خاستگاه آیین و باور به نادیدنی‌ها: از شامپانزه‌های سنگ‌انداز تا شمن پارینه‌سنگی و کاهن نوسنگی","f":"تکامل انسان","r":0},{"s":"origins-of-war-chagha-sofla","t":"خاستگاه جنگ: خشونت همیشه بود، جنگ با کشاورزی پایدار شد (از تالهایم تا چغاسفلی)","f":"تکامل انسان","r":0},{"s":"out-of-africa","t":"خاستگاه آفریقایی انسان خردمند","f":"تکامل انسان","r":0},{"s":"persian-plateau-hub","t":"فلات ایران به‌عنوان «کانون» انسان خردمند پس از خروج از آفریقا","f":"تکامل انسان","r":0},{"s":"primates-ape-ancestry-molecular-clock","t":"ما نخستی‌ایم: ریشهٔ میمونی انسان و ساعت مولکولی","f":"تکامل انسان","r":0},{"s":"quaternary-climate-frameworks-dating","t":"چارچوب‌های اقلیمی کواترنری برای تاریخ‌گذاری پارینه‌سنگی","f":"تکامل انسان","r":0},{"s":"race-ancestry-reich-ethics","t":"نژاد، تبار و اخلاق: استدلال رایش دربارهٔ «تفاوت‌های میانگین» میان جمعیت‌ها","f":"ژن، نژاد و اخلاق","r":0},{"s":"race-biology","t":"آیا «نژاد» مقولهٔ زیست‌شناختی است؟","f":"ژن، نژاد و اخلاق","r":0},{"s":"race-versus-culture-levi-strauss","t":"جدایی نژاد از فرهنگ: خطای بنیادین نژادپرستی در روایت لوی‌استروس","f":"ژن، نژاد و اخلاق","r":0},{"s":"racial-bias-in-paleoanthropology","t":"سوگیری نژادی در تفسیر فسیل‌ها: خط موویوس، «بربرهای ژرمن» و انسان رودزیایی","f":"تکامل انسان","r":0},{"s":"raw-food-diet-evidence","t":"رژیم خام‌خواری و شواهدش دربارهٔ نیاز ما به پختن","f":"تکامل انسان","r":0},{"s":"sapiens-sapiens-dog-art-animism","t":"خروج ششم: انسان خردمندِ خردمند، سگ، هنر غارها و جان‌انگاری","f":"تکامل انسان","r":0},{"s":"sex-bias-inequality-genome","t":"جنسیت و قدرت در ژنوم: چرا Y و X تاریخ نابرابری را می‌گویند","f":"ژنومیک جمعیت و تبار","r":0},{"s":"social-brain-evolution","t":"جهش اجتماعی: چرا مغز اجتماعی شدیم","f":"تکامل انسان","r":0},{"s":"steppe-indo-iranian","t":"تبار استپی و زبان‌های هندوایرانی","f":"ژنومیک جمعیت و تبار","r":0},{"s":"t1-africa-deep-lineages-bottleneck","t":"ریشه‌های آفریقایی تبارنامهٔ انسان: شاخه‌های کهن و تنگنای خروج","f":"ژنومیک جمعیت و تبار","r":0},{"s":"t1-americas-founding-lineages","t":"تبارهای بنیان‌گذار بومیان آمریکا: Q و پنج خوشهٔ میتوکندریایی","f":"ژنومیک جمعیت و تبار","r":0},{"s":"t1-europe-three-ancestry-layers","t":"سه لایهٔ تبار اروپاییان: شکارچیان، کشاورزان و دامداران استپ","f":"ژنومیک جمعیت و تبار","r":0},{"s":"t1-haplogroup-method-and-limits","t":"روش هاپلوگروه‌محور در بازسازی تاریخ جمعیت‌ها و محدودیت‌های آن","f":"ژنومیک جمعیت و تبار","r":0},{"s":"t1-iran-centred-eurasia-thesis","t":"ایران‌زمین به‌مثابه کانون جمعیتی اوراسیا: دیدگاه وکیلی و نقد آن","f":"ژنومیک جمعیت و تبار","r":0},{"s":"thalassemia-screening","t":"برنامهٔ ملی غربالگری تالاسمی ایران","f":"ژنتیک پزشکی و جامعه","r":0},{"s":"transgenerational","t":"وراثت اپی‌ژنتیک بین‌نسلی","f":"اپی‌ژنتیک","r":0},{"s":"twin-adoption","t":"مطالعات دوقلوها و فرزندخواندگی","f":"ژنتیک رفتاری","r":0},{"s":"what-does-it-mean-to-be-human-science","t":"«انسان بودن» در علم و در زبان روزمره","f":"تکامل انسان","r":0},{"s":"zagros-neolithic","t":"کشاورزان نوسنگی زاگرس","f":"ژنومیک جمعیت و تبار","r":0}];
+  var q=document.getElementById("w-q"),b=document.getElementById("w-hits");
+  if(!q||!b)return;
+  var norm=function(s){return String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[ۀة]/g,"ه").replace(/[أإآ]/g,"ا").replace(/[\u200c\u200d]/g," ").trim();};
+  var esc=function(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+  q.addEventListener("input",function(){
+    var v=norm(q.value); if(v.length<2){b.hidden=true;return;}
+    var ws=v.split(/\s+/);
+    var out=I.filter(function(x){var n=norm(x.t+" "+x.f); return ws.every(function(w){return n.includes(w);});}).sort(function(a,c){return c.r-a.r||a.t.length-c.t.length;}).slice(0,10);
+    b.innerHTML=out.length?out.map(function(x){return '<a href="entries.html#'+x.s+'"><span>'+(x.r?'★ ':'')+esc(x.t)+'</span><small>'+esc(x.f)+'</small></a>';}).join(""):'<div style="padding:10px 14px;font-size:.85rem;color:var(--ink-3)">موردی پیدا نشد.</div>';
+    b.hidden=false;
+  });
+  q.addEventListener("keydown",function(e){if(e.key==="Escape")b.hidden=true;if(e.key==="Enter"){var a=b.querySelector("a");if(a)location.href=a.href;}});
+  document.addEventListener("click",function(e){if(!e.target.closest(".hero-srch"))b.hidden=true;});
+})();
 </script>
 </body>
 </html>

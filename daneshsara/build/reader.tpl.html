@@ -7,14 +7,10 @@
 <title>__TITLE_FA__ — دانش‌سرا</title>
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:var(--header-h)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
-.brand svg{width:26px;height:26px;color:var(--primary)}
-.crumbs{font-size:var(--small);color:var(--ink-2)}.crumbs a{color:var(--ink-2)}
-.lang{display:flex;gap:2px;border:1px solid var(--line-strong);border-radius:var(--r-full);padding:2px}
-.lang button{font:inherit;font-size:var(--chip);padding:4px 10px;border:0;border-radius:var(--r-full);background:transparent;color:var(--ink-2);cursor:pointer}
+.lang{display:inline-flex;gap:2px;border:1px solid var(--line-strong);border-radius:var(--r-full);padding:2px}
+.lang button{font:inherit;font-size:var(--chip);padding:3px 9px;border:0;border-radius:var(--r-full);background:transparent;color:var(--ink-2);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+footer.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4)}
 main{padding-block:var(--s6) var(--s16)}
 .hero{display:grid;gap:var(--s3);margin-bottom:var(--s6)}
 .hero h1{margin:0}
@@ -72,12 +68,8 @@ footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(-
 .nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}</style>
 </head>
 <body>
-<header class="top"><div class="wrap">
- <a class="brand" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>دانش‌سرا</span></a>
- <div class="lang" role="group" aria-label="زبان"><button data-l="fa" aria-pressed="true">فا</button><button data-l="en">EN</button><button data-l="nl">NL</button></div>
-</div></header>
 <main class="wrap" id="main"></main>
-<footer class="foot"><div class="wrap" data-i="foot"></div></footer>
+<footer class="foot"><div class="wrap"><div data-i="foot"></div><div class="lang" role="group" aria-label="زبان"><button data-l="fa" aria-pressed="true">فا</button><button data-l="en">EN</button><button data-l="nl">NL</button></div></div></footer>
 <script>
 const D = __DATA__;
 const UI = {
@@ -108,7 +100,7 @@ function list(){
     ${ROOT.links && ROOT.links.length ? `<div class="ppl">${ROOT.links.map(l => `<a class="chip" style="text-decoration:none" href="${urlOf(l.to)}">${esc(tx(l.note))} ↗</a>`).join("")}</div>` : ""}</section>
    <div class="search"><input id="q" type="search" placeholder="${T("search")}" value="${esc(q)}" aria-label="${T("search")}"></div>
    <div class="fields"><button data-f="" aria-pressed="${!fieldSel}">${T("all")}</button>${FIELDS.map(f => `<button data-f="${f.id}" aria-pressed="${fieldSel === f.id}">${esc(tx(f.title))}</button>`).join("")}</div>
-   ${groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2><p>${esc(tx(g.f.summary))}</p><div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3>${L === "fa" && c.title.en ? `<div class="sub">${esc(c.title.en)}</div>` : ""}<p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("")}`;
+   ${groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2><p>${esc(tx(g.f.summary))}</p><div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("")}`;
 }
 function detail(c){
   c = FULL[c.id] || c;
@@ -134,7 +126,7 @@ function detail(c){
   const cf = (c.confusions || []).map(x => tx(x)).filter(Boolean); const conf = cf.length ? `<h2 class="sec">${XL.conf}</h2><ul class="conf">${cf.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const srcs = srcIds.map((id, i) => { const s = D.sources[id]; if (!s) return ""; return `<li id="src-${i + 1}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)} <small>(${T("tier")} ${fa(s.tier)})</small></li>`; }).join("");
   return `<article class="detail"><button class="back" data-back>${T("back")}</button>
-   <div><div class="kick">${f ? esc(tx(f.title)) : ""}</div><h1>${esc(tx(c.title))}</h1>${L === "fa" && c.title.en ? `<div class="sub">${esc(c.title.en)}${c.title.nl && c.title.nl !== c.title.en ? ` · ${esc(c.title.nl)}` : ""}</div>` : ""}</div>
+   <div><div class="kick">${f ? esc(tx(f.title)) : ""}</div><h1>${esc(tx(c.title))}</h1></div>
    <p class="lead">${esc(tx(c.summary))}</p>
    ${xp}${exs ? `<h2 class="sec">${XL.ex}</h2><div class="exs">${exs}</div>` : ""}${why}${tr}${conf}
    ${pts ? `<h2 class="sec">${T("points")}</h2><ol class="pts">${pts}</ol>` : ""}
@@ -192,7 +184,7 @@ document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key =
 document.addEventListener("input", ev => { if (ev.target.id === "q") { q = ev.target.value; render(); } });
 window.addEventListener("hashchange", render);
 function i18n(){ document.documentElement.lang = L; document.documentElement.dir = L === "fa" ? "rtl" : "ltr"; document.querySelectorAll("[data-i]").forEach(el => el.textContent = T(el.dataset.i)); const _wn = document.getElementById("wname"); if (_wn) _wn.textContent = tx(ROOT.title); document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L)); document.title = (L === "fa" ? "همهٔ مدخل‌ها | ویکی " + tx(ROOT.title) + " | دانش‌سرا" : "All entries | " + tx(ROOT.title) + " | Daneshsara"); render(); }
-document.querySelector(".lang").addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });
+const _langEl = document.querySelector(".lang"); if (_langEl) _langEl.addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });
 i18n();
 </script>
 </body>
