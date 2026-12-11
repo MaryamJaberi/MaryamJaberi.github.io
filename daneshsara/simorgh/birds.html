@@ -34,6 +34,31 @@ h1{font-size:var(--h1);margin:var(--s4) 0 var(--s2);line-height:var(--lh-tight)}
 .card h3{margin:6px 0 0;font-size:.85rem;color:var(--ink-3);font-weight:600}
 .card ul{margin:0;padding-inline-start:18px;font-size:.88rem;color:var(--ink-2)}
 .note{font-size:.82rem;color:var(--ink-3);margin-top:var(--s4);max-width:62ch;line-height:1.9}
+.ds-crumbs{align-items:center!important}
+@media(max-width:720px){
+  .ds-crumbs{gap:4px 6px!important;padding-block:5px!important}
+  .ds-crumbs .ds-layer,.ds-crumbs .ds-here,
+  .ds-crumbs>a:not(:last-of-type),.ds-crumbs>i:not(:last-of-type){display:none!important}
+  .ds-crumbs .ds-sb{margin-inline-start:auto!important}
+  .ds-crumbs .ds-mapb{margin-inline-start:0!important}
+}
+.squad-box{margin:0 0 18px;padding:16px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--surface));display:grid;gap:10px}
+.squad-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.squad-head h2{margin:0;font-size:1.18rem}
+.squad-slots{display:flex;flex-wrap:wrap;gap:6px}
+.slot{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:650;background:var(--surface);border:1px solid var(--line-strong)}
+.slot button{border:0;background:none;color:var(--ink-3);cursor:pointer;font-weight:800;padding:0 2px}
+.slot.empty{border-style:dashed;color:var(--ink-3);font-weight:400}
+.sq-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.sq-m{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem}
+.sq-m b{display:block;font-size:.95rem;color:var(--c)}
+.sq-btn{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--c);background:var(--c);color:#fff;cursor:pointer}
+.sq-btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.trap-box{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#9F1239 7%,var(--paper));border-inline-start:4px solid #9F1239;font-size:.84rem;line-height:1.8}
+.gift-box{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#2F6B4F 8%,var(--paper));border-inline-start:4px solid #2F6B4F;font-size:.84rem;line-height:1.8}
+.src-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.src-pill{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);text-decoration:none}
+.src-pill b{color:var(--ink)}
 </style>
 <style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
 <body>
@@ -47,36 +72,115 @@ h1{font-size:var(--h1);margin:var(--s4) 0 var(--s2);line-height:var(--lh-tight)}
 <p style="margin:0">هر کارت یک گروهِ سازنده است با یک هدفِ مشخص. سه ستونش را با هم بخوان: <b>امروز</b> چه کاری از دستش برمی‌آید، <b>روز آزادی</b> چه نقشی دارد، و در <b>صد روز اول</b> چه چیزی باید بسازد. اگر دنبال خودت می‌گردی، از کاری که هر روز می‌کنی شروع کن، نه از عقیده‌ات.</p>
 </div>
 <div class="flt"><button type="button" id="fAll" aria-pressed="true">همهٔ مرغ‌ها</button><button type="button" id="fOpen" aria-pressed="false">بدون نیاز به تخصص</button></div>
+<section class="squad-box" aria-label="بازی ساخت هستهٔ ریزوماتیک ۵ نفره">
+  <div class="squad-head">
+    <div>
+      <h2>🧩 بازیِ ساخت «هستهٔ ریزوماتیک ۵ نفره» (الگوی سرگلزایی و میز آرنت صبوری)</h2>
+      <div style="font-size:.82rem;color:var(--ink-2)">به‌جای سازمانِ هرمیِ آسیب‌پذیر، یک حلقهٔ ۵ نفره از مرغ‌های زیر بچین و تاب‌آوری‌اش را در برابر سرکوب، فرسودگی «ناجی‌گری» و روز بعد بسنج!</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="sq-btn ghost" id="sqSample">چیدمان پیشنهادی</button>
+      <button type="button" class="sq-btn ghost" id="sqClear">پاک کردن</button>
+    </div>
+  </div>
+  <div class="squad-slots" id="sqSlots"></div>
+  <div class="sq-meters" id="sqMeters"></div>
+  <div id="sqAdvice" style="font-size:.83rem;line-height:1.8;color:var(--ink-2)"></div>
+  <div id="sqSources" class="src-row"></div>
+</section>
 <div class="lay"><div id="fams"></div><aside class="card" id="card" aria-live="polite"></aside></div>
-<p class="note">قدم امروز همیشه کوچک، قانونی و کم‌خطر است، به‌ویژه برای کسی که داخل ایران است. انتخاب مرغ جایی ثبت نمی‌شود. تصویر کامل: <a href="plan.html">نقشهٔ کلان سیمرغ</a> · سهم خودت: <a href="plan.html#me">سهم من</a></p>
+<p class="note">قدم امروز همیشه کوچک، قانونی و کم‌خطر است، به‌ویژه برای کسی که داخل ایران است. انتخاب مرغ جایی ثبت نمی‌شود. تصویر کامل: <a href="plan.html">نقشهٔ کلان سیمرغ</a> · سهم خودت: <a href="plan.html#me">سهم من</a> · هشدار ناجی‌گری: <a href="../psy/narcissism.html#s2">پروندهٔ خودشیفتگی و مثلث کارپمن ←</a></p>
 </main>
+<script src="assets/simorgh-sources.js"></script>
 <script>
 const D = {"birds": [["نگهبانان جان", ["پزشک و پرستار", "روان‌یار و سوگ‌یار", "امداد و بحران", "همراه کودک", "همراه رهایی از اعتیاد"]], ["نگهبانان سرزمین", ["آب‌بان", "نگهبان طبیعت و جنگل", "کشاورزی پایدار", "انرژی پاک", "نگهبان میراث"]], ["سازندگان نهاد", ["دادرسی و حقوق", "انتخابات و قانون اساسی", "اقتصاد و بودجه", "دولت دیجیتال", "امنیت پاسخگو"]], ["سازندگان دانایی", ["آموزگار سوادآموزی", "پژوهشگر و داده", "راستی‌آزما", "رسانه و روایت", "مترجم"]], ["سازندگان پیوند", ["میانجی", "ضامن اعتماد", "همسایه‌یار محله", "پل ایرانیان خارج", "جشن‌ساز و فرهنگ"]], ["سازندگان شهر و کار", ["شهرساز و مسکن", "حمل‌ونقل", "نوسازی صنعت", "کارآفرین و سرمایه‌گذار", "پاک‌سازی و داوطلبی"]]], "cards": {"پزشک و پرستار": ["هیچ بیماری در روزهای گذار بی‌درمان نماند", ["سلامت"], "فهرست داروهای حیاتی محله‌ات را بشناس", "اورژانس جشن‌ها و درمانگاه باز", "شبکهٔ درمان محله و بازگرداندن پزشکان مهاجر", false, [["سلامت روان در ایران", "../iran/#mental-disorder-prevalence"]]], "روان‌یار و سوگ‌یار": ["کسی با سوگ و تروما تنها نماند", ["روان جمعی", "حقوق بشر و دادخواهی"], "شنیدن بدون داوری را تمرین کن", "کنار خانواده‌های داغدار و زندانیان آزادشده", "گروه‌های همیاری سوگ در هر شهر", false, [["تروما", "../psy/topics/trauma.html"], ["دادخواهی بدون انتقام", "../soc/#collective-trauma-justice-revenge"]]], "امداد و بحران": ["آب، برق، غذا و دارو قطع نشود", ["شهرها", "هوا و انرژی"], "کمک‌های اولیه یاد بگیر", "کمک‌های اولیه در میدان‌ها؛ خدمات سر کار بمانند", "ستاد بحران محله‌ای برای زلزله و قطعی", true, [["روز بعد", "../sakht/day.html"]]], "همراه کودک": ["هیچ کودکی قربانی گذار نشود", ["کودک و خانواده", "آموزش"], "نشانه‌های کودک‌آزاری را بشناس", "فضای امن کودکان در جشن‌ها؛ کودکان گم‌شده", "پایان ازدواج و کار کودک؛ تغذیهٔ مدرسه", true, [["تجربه‌های ناگوار کودکی", "../miyan/roots.html#aces"], ["ازدواج کودک", "../iran/#child-marriage"]]], "همراه رهایی از اعتیاد": ["درمان به جای زندان", ["سلامت", "جامعه و اعتماد"], "اعتیاد را بیماری ببین نه جرم", "مراکز کاهش آسیب باز بمانند", "شبکهٔ درمان و کار برای بهبودیافتگان", false, [["زنجیرهٔ اعتیاد و زندان", "../miyan/roots.html#addiction-prison"], ["اختلال مصرف مواد", "../iran/#drug-use-disorders"]]], "آب‌بان": ["نجات آبخوان‌ها و آب آشامیدنی", ["آب"], "مصرف آب خانه و زمینت را اندازه بگیر", "گزارش خرابی آب محله", "ممیزی چاه‌ها و برنامهٔ اضطراری تابستان اول", false, []], "نگهبان طبیعت و جنگل": ["جنگل، تالاب و حیات وحش بماند", ["خاک و طبیعت"], "یک پاک‌سازی کوچک طبیعت با دوستان", "نگهبانی از پارک‌های ملی در خلأ نظارت", "کاشت درخت و توقف قطع جنگل", true, []], "کشاورزی پایدار": ["غذا با آب کمتر", ["آب", "روستاها و مناطق محروم"], "یک روش کم‌آب را آزمایش کن", "رساندن غذا به شهرها", "تغییر الگوی کشت و بیمهٔ کشاورز", false, []], "انرژی پاک": ["برق پایدار بی مازوت", ["هوا و انرژی"], "مصرف برق و گاز را بشناس", "نیروگاه‌ها و شبکه سر کار بمانند", "برنامهٔ خورشیدی و پایان مازوت‌سوزی", false, []], "نگهبان میراث": ["هیچ اثر و سندی نابود نشود", ["میراث و فرهنگ"], "آثار محله‌ات را عکاسی و ثبت کن", "نگهبانی از موزه‌ها و بایگانی‌ها", "مرمت آثار آسیب‌دیده و یادبودها", true, [["تالار هنر", "../atlas/library-plan.html#hall-honar"]]], "دادرسی و حقوق": ["دادخواهی در دادگاه، نه در خیابان", ["حقوق بشر و دادخواهی", "زنان", "اقلیت‌ها"], "قانون‌های تبعیض‌آمیز را برای خودت فهرست کن", "ثبت امن روایت شاهدان", "هیئت حقیقت‌یاب و حذف قوانین تبعیض", false, [["ریزش نیروها و تعهد باورپذیر", "../soc/#security-defection-credible-commitment"]]], "انتخابات و قانون اساسی": ["قدرت از رأی آزاد بیاید", ["نهادها و حکمرانی"], "شکل‌های حکومت را در دانش‌سرا مقایسه کن", "معرفی شورای گذار و تاریخ انتخابات", "انتخابات محلی و مجلس مؤسسان", false, [["ساخت ایران", "../sakht/#organs"]]], "اقتصاد و بودجه": ["حقوق‌ها پرداخت شود و پول ارزش بگیرد", ["اقتصاد", "فقر و شکاف طبقاتی"], "بودجهٔ خانواده‌ات را شفاف کن؛ اقتصاد رانتی را بشناس", "تضمین حقوق و باز ماندن بانک‌ها", "مهار تورم، حساب‌رسی بنیادها، رفع تحریم", false, [["ضریب جینی", "../iran/#gini"], ["فقر", "../iran/#poverty-rate"]]], "دولت دیجیتال": ["اینترنت آزاد و شناسهٔ دیجیتال امن", ["آزادی و اطلاعات"], "امنیت دیجیتال خودت را بالا ببر", "برقراری اینترنت و نگهبانی از سرورها", "شناسهٔ شهروندی و خدمات الکترونیک", false, []], "امنیت پاسخگو": ["سلاح فقط در دست نیروی قانونی و پاسخگو", ["نهادها و حکمرانی"], "در هیچ سرکوبی شریک نشو", "خلع سلاح داوطلبانه", "پلیس تازه زیر نظارت غیرنظامی", false, [["ریزش نیروها", "../soc/#security-defection-credible-commitment"]]], "آموزگار سوادآموزی": ["هر ایرانی بخواند، بنویسد و بسنجد", ["آموزش"], "به یک نفر چیزی یاد بده", "مدرسه پایگاه امن محله", "سوادآموزی و کتاب درسی تازه", true, []], "پژوهشگر و داده": ["آمار راست، برای تصمیم درست", ["جامعه و اعتماد"], "یک عدد دفتر ویرانی‌ها را با منبع کامل کن", "نگهبانی از اسناد و داده‌ها", "سرشماری و آمار رسمی قابل اعتماد", false, [["یادداشت‌های ایران", "../iran/"]]], "راستی‌آزما": ["شایعه نتواند شهر را به هم بریزد", ["آزادی و اطلاعات"], "پیش از بازنشر، منبع را بسنج", "یک منبع رسمی راستی‌آزمایی‌شده", "رسانهٔ عمومی مستقل", true, [["تحریف ترجیحات", "../soc/#preference-falsification"]]], "رسانه و روایت": ["روایت همهٔ مردم، نه یک صدا", ["آزادی و اطلاعات", "میراث و فرهنگ"], "روایت خودت را بنویس", "پوشش آزاد و چندصدایی", "قانون رسانهٔ آزاد", false, []], "مترجم": ["صدای ایران به جهان و برعکس", ["روابط خارجی و حقوق بین‌الملل"], "یک مدخل دانش‌سرا را ترجمه کن", "ترجمه برای خبرنگاران خارجی", "ترجمهٔ قانون‌ها و تجربه‌های کشورهای دیگر", true, []], "میانجی": ["اختلاف به خشونت نرسد", ["جامعه و اعتماد", "اقلیت‌ها"], "یک گفتگوی سخت را بی‌دعوا تمرین کن", "جلوگیری از انتقام در محله", "گفتگوی ملی بر سر قواعد", true, [["نقطهٔ کانونی", "../soc/#coordination-focal-points"]]], "ضامن اعتماد": ["اعتماد، حلقه به حلقه", ["جامعه و اعتماد"], "فقط کسی را دعوت کن که می‌شناسی", "معرفی آدم‌های مطمئن به گروه‌های کار", "شبکه‌های محلی همکاری", true, [["بازی تکراری و همکاری", "../soc/#repeated-games-cooperation"], ["اعتماد اجتماعی", "../iran/#social-trust"]]], "همسایه‌یار محله": ["هیچ همسایه‌ای تنها نماند", ["شهرها", "جامعه و اعتماد"], "همسایه‌های سالمند و بیمارت را بشناس", "سر زدن به پنج خانه", "شورای محله", true, [["قدمِ تو", "../simorgh/par/gam.html"]]], "پل ایرانیان خارج": ["تخصص و سرمایه برگردد", ["اقتصاد", "روابط خارجی و حقوق بین‌الملل"], "از محصولات پروژه بخر یا حامی شو", "پاسخ به فهرست نیازهای فوری", "بازگشت تخصص، سرمایه‌گذاری، دیپلماسی مردمی", true, [["محصولات", "plan.html#money"]]], "جشن‌ساز و فرهنگ": ["شادی، همبستگی می‌سازد", ["میراث و فرهنگ", "روان جمعی"], "یک شب بازی سیمرغ برگزار کن", "جشن امن با همهٔ زبان‌ها و موسیقی‌ها", "جشن ملی و نخستین نوروز آزاد", true, [["جشن‌ها", "plan.html#day"]]], "شهرساز و مسکن": ["خانهٔ ایمن برای همه", ["شهرها", "فقر و شکاف طبقاتی"], "ایمنی خانه‌ات در زلزله را بسنج", "پناهگاه موقت برای بی‌خانمان‌شدگان", "ارزیابی ایمنی و نوسازی بافت فرسوده", false, []], "حمل‌ونقل": ["جاده و خودروی ایمن", ["شهرها"], "ایمن رانندگی کن؛ آمار تصادف‌ها را بشناس", "حمل‌ونقل عمومی سر کار بماند", "جایگزینی خودروهای ناایمن", false, []], "نوسازی صنعت": ["کارخانه‌ها کار کنند و کار بسازند", ["اقتصاد"], "گلوگاه صنعت خودت را بنویس", "کارخانه‌ها و کارگران سر کار بمانند", "فناوری تازه و پایان انحصارهای رانتی", false, []], "کارآفرین و سرمایه‌گذار": ["کار برای جوانان، در همهٔ استان‌ها", ["اقتصاد", "روستاها و مناطق محروم"], "کسب‌وکارت را سرپا نگه دار", "مغازه و نانوایی باز", "سرمایه‌گذاری در شهرهای دور", false, []], "پاک‌سازی و داوطلبی": ["هر کس، هر جا، یک کار", ["خاک و طبیعت", "شهرها"], "یک کار داوطلبانهٔ کوچک در محله", "پاک‌سازی فردای جشن", "بازسازی مدرسه‌ها و درمانگاه‌ها", true, [["کارهای روز آزادی", "plan.html#day"]]]}, "tasks": [["ساعت اول", "به همسایه‌های سالمند و تنها سر بزن", "همه", "همسایه‌یار محله"], ["ساعت اول", "آب و غذا به جمع‌ها برسان", "همه", "جشن‌ساز و فرهنگ"], ["ساعت اول", "کمک‌های اولیه در میدان‌ها", "مهارت", "امداد و بحران"], ["ساعت اول", "نگهبانی آرام از مدرسه، بیمارستان یا موزهٔ محله", "همه", "همسایه‌یار محله"], ["ساعت اول", "جلوی هر خشونتی را بگیر و میانجی را خبر کن", "همه", "میانجی"], ["ساعت اول", "شایعه را پیش از پخش با منبع رسمی بسنج", "همه", "راستی‌آزما"], ["روز اول", "پاک‌سازی خیابان‌ها پس از جشن", "همه", "پاک‌سازی و داوطلبی"], ["روز اول", "نانوایی، داروخانه یا مغازه‌ات را باز نگه دار", "همه", "کارآفرین و سرمایه‌گذار"], ["روز اول", "اهدای خون", "همه", "پزشک و پرستار"], ["روز اول", "سر کار بمان اگر در آب، برق، بیمارستان یا حمل‌ونقل کار می‌کنی", "مهارت", "امداد و بحران"], ["روز اول", "از بایگانی و سرورهای اداره‌ات محافظت کن", "مهارت", "پژوهشگر و داده"], ["روز اول", "برای خبرنگاران خارجی ترجمه کن", "مهارت", "مترجم"], ["هفتهٔ اول", "از زندانیان آزادشده و خانواده‌هایشان استقبال و حمایت کن", "همه", "روان‌یار و سوگ‌یار"], ["هفتهٔ اول", "شورای محله را با همسایه‌ها تشکیل بده", "همه", "همسایه‌یار محله"], ["هفتهٔ اول", "ثبت امن روایت شاهدان برای هیئت حقیقت‌یاب", "مهارت", "دادرسی و حقوق"], ["هفتهٔ اول", "رساندن دارو به بیماران مزمن", "همه", "پزشک و پرستار"], ["هفتهٔ اول", "برقراری اینترنت آزاد و امن", "متخصص", "دولت دیجیتال"], ["هفتهٔ اول", "گزارش خرابی آب و برق محله در سامانهٔ مشترک", "همه", "آب‌بان"], ["هفتهٔ اول", "خلع سلاح داوطلبانه و تحویل سلاح", "همه", "امنیت پاسخگو"], ["صد روز", "یاد دادن خواندن و نوشتن به یک نفر", "همه", "آموزگار سوادآموزی"], ["صد روز", "کاشت درخت در زمین‌های خالی محله", "همه", "نگهبان طبیعت و جنگل"], ["صد روز", "بازسازی یک مدرسه یا درمانگاه روستایی", "همه", "شهرساز و مسکن"], ["صد روز", "جمع‌آوری زباله از طبیعت و رودخانه‌ها", "همه", "نگهبان طبیعت و جنگل"], ["صد روز", "کمک به سرشماری و آمار تازه", "مهارت", "پژوهشگر و داده"], ["صد روز", "گروه‌های همیاری سوگ برای خانواده‌های جان‌باختگان", "مهارت", "روان‌یار و سوگ‌یار"], ["صد روز", "آموزش رأی دادن و نامزدی در انتخابات محلی", "همه", "انتخابات و قانون اساسی"], ["صد روز", "بازنویسی کتاب‌های درسی", "متخصص", "آموزگار سوادآموزی"], ["صد روز", "ممیزی چاه‌ها و برنامهٔ نجات آبخوان‌ها", "متخصص", "آب‌بان"], ["صد روز", "ارزیابی ایمنی ساختمان‌ها در برابر زلزله", "متخصص", "شهرساز و مسکن"], ["صد روز", "سرمایه‌گذاری یا مربی‌گری برای کسب‌وکار کوچک در شهرهای دور", "مهارت", "کارآفرین و سرمایه‌گذار"], ["صد روز", "بازگرداندن سرمایه یا تخصص از خارج", "مهارت", "پل ایرانیان خارج"], ["صد روز", "مستندسازی و مرمت آثار آسیب‌دیده", "متخصص", "نگهبان میراث"]], "risks": [["انتقام و خشونت خیابانی", "شعار مرگ برای افراد، فهرست‌های سیاه دست‌به‌دست", "پیام از پیش: دادخواهی در دادگاه؛ میانجی‌ها در محله", "میانجی"], ["غارت و هرج‌ومرج", "شکستن مغازه‌ها، حمله به انبارها", "همسایه‌یاران و نگهبانی محله‌ای از اماکن", "همسایه‌یار محله"], ["خلأ قدرت یا کودتا", "غیبت نهاد پذیرفته‌شده در روز اول", "شورای گذار از پیش معرفی‌شده و زمان‌بندی انتخابات", "انتخابات و قانون اساسی"], ["گروه‌های مسلح", "سلاح در دست بسیج و داوطلبان «جان‌فدا»", "برنامهٔ خلع سلاح و بازگشت به زندگی مدنی با شغل", "امنیت پاسخگو"], ["جنگ قومی یا تجزیه", "خشونت در استان‌های مرزی، شعارهای قومی", "تمرکززدایی و حقوق برابر از پیش تعهدشده", "میانجی"], ["مداخلهٔ خارجی", "نیروهای خارجی یا نیابتی در خاک ایران", "دیپلماسی فوری با همسایه‌ها", "دادرسی و حقوق"], ["فروپاشی اقتصادی", "جهش قیمت نان و دارو، بانک‌ها بسته", "تضمین حقوق‌ها، باز ماندن نانوایی‌ها، کمک اضطراری", "اقتصاد و بودجه"], ["قطع خدمات", "قطع آب، برق، دارو یا اینترنت", "کارکنان خدمات سر کار؛ فهرست اضطراری", "امداد و بحران"], ["موج شایعه", "خبرهای متناقض دربارهٔ کشته‌ها یا دستگیری‌ها", "یک منبع رسمی و راستی‌آزمایی‌شده", "راستی‌آزما"], ["پاک‌سازی افراطی", "اخراج دسته‌جمعی کارمندان", "درس عراق ۲۰۰۳: فقط آمران و عاملان جنایت", "دادرسی و حقوق"], ["استبداد تازه", "تمدید بی‌پایان دورهٔ گذار، سرکوب منتقدان تازه", "تاریخ ثابت انتخابات و رسانهٔ آزاد", "رسانه و روایت"], ["دعوای اپوزیسیون بر سر شکل حکومت", "تحریم یکدیگر، تفرقه در روز اول", "توافق بر قواعد گفتگو، نه بر پاسخ‌ها؛ تصمیم با رأی مردم", "میانجی"], ["نابودی اسناد", "آتش زدن پرونده‌ها، پاک کردن سرورها", "نگهبانی از بایگانی‌ها و مراکز داده", "پژوهشگر و داده"], ["زندان‌ها", "آشوب در زندان‌ها، خطر جان زندانیان", "آزادی منظم زندانیان سیاسی و امنیت بقیه", "دادرسی و حقوق"], ["بحران آب در تابستان اول", "قطع آب شهرها", "برنامهٔ اضطراری آب پیش از تابستان", "آب‌بان"]]}, $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const FAM = ["--fam-psy", "--fam-bio", "--fam-soc", "--fam-hum", "--fam-hist", "--fam-formal"];
+const FAM_META = {
+  "--fam-psy":   { fam: "نگهبانان جان", dim: "مقیاس: محله/فرد · روش: حمایتی–غیرمستقیم", gift: "موهبت مراقب (پیرسون/سرگلزایی): مرهمِ ترومای جمعی و حفظ جان در بحران.", trap: "تلهٔ مثلث کارپمن و فرسودگی «قوی باش»: اگر خودت مرز نگذاری، قربانیِ ناجی‌گری می‌شوی (← پروندهٔ خودشیفتگی)." },
+  "--fam-bio":   { fam: "نگهبانان سرزمین", dim: "مقیاس: زیست‌بوم/ملی · روش: تخصصی–مدنی", gift: "موهبت خالق/نگهبان: پیوند آب و خاک و کفِ بقای زیست‌بوم (اهرم ۱ ملکیان).", trap: "تلهٔ هوندا/ولوو: پراکنده کردن انرژی روی صد پروژهٔ کوچک بی‌خروجی به‌جای یک گلوگاه حیاتی." },
+  "--fam-soc":   { fam: "سازندگان نهاد", dim: "مقیاس: نهادی · روش: حقوقی–ساختاری", gift: "موهبت معمار (۷ رکن فتاحی): بستن راه بازگشت مافیا و کَندرو با قانون و دادگاه مستقل.", trap: "تلهٔ اخلاق‌پرستیِ انتزاعی (ملکیان) یا عجلهٔ تدوین همه‌چیز پیش از رأی آزاد." },
+  "--fam-hum":   { fam: "سازندگان دانایی", dim: "مقیاس: عمومی/رسانه · روش: شفافیت و راستی‌آزمایی", gift: "موهبت شکنندهٔ مه (کوران/صبوری): خنثی کردن سم‌پاشی «این از ماست» و دروغ‌پردازی.", trap: "تلهٔ «کنشگری مبل‌نشینی» (سرگلزایی) و ترویج امید سمی بدون سنجش داده." },
+  "--fam-hist":  { fam: "سازندگان پیوند", dim: "مقیاس: جمعی/محله · روش: پل‌سازی و میز آرنت", gift: "موهبت مهرِ دروغ‌شکن (وکیلی) و هم‌رقابتی: تبدیل رقیب به مکمل پیش از صندوق رأی.", trap: "تلهٔ بازآسیب‌زنیِ پارانویا: قضاوت کنشگرانِ نامرئی (ارمایل‌ها) با استانداردهای سلبریتی." },
+  "--fam-formal":{ fam: "سازندگان شهر و کار", dim: "مقیاس: اقتصادی/صنفی · روش: پایدارسازی کف بقا", gift: "موهبت کفِ بقا (ملکیان): باز نگه داشتن نانوایی، برق و شغل تا گرسنگی اخلاق را نشکند.", trap: "تلهٔ انکار یا انفعالِ «ما نه سر پیازیم نه ته پیاز» در روزهای سخت." }
+};
 const KOF = {}; D.birds.forEach((f, i) => f[1].forEach(b => KOF[b] = FAM[i]));
-let sel = null, open = false;
+let sel = null, open = false, squad = [];
+try { const sv = JSON.parse(localStorage.getItem("simorgh_rhizome_5") || "[]"); if (Array.isArray(sv)) squad = sv.filter(x => D.cards[x]).slice(0, 5); } catch (_) {}
+
+function saveSquad() { try { localStorage.setItem("simorgh_rhizome_5", JSON.stringify(squad)); } catch (_) {} }
+function toggleSquad(b) {
+  const idx = squad.indexOf(b);
+  if (idx >= 0) squad.splice(idx, 1);
+  else if (squad.length < 5) squad.push(b);
+  saveSquad(); renderSquad(); card();
+}
+function renderSquad() {
+  const slots = [];
+  for (let i = 0; i < 5; i++) {
+    if (squad[i]) slots.push(`<span class="slot" style="border-color:var(${KOF[squad[i]]})">${esc(squad[i])} <button type="button" data-rm="${esc(squad[i])}" aria-label="حذف">✕</button></span>`);
+    else slots.push(`<span class="slot empty">جای خالی ${i + 1}</span>`);
+  }
+  $("sqSlots").innerHTML = slots.join("");
+  const fams = new Set(squad.map(b => KOF[b])).size;
+  const openCnt = squad.filter(b => D.cards[b][5]).length;
+  const hasInst = squad.some(b => KOF[b] === "--fam-soc");
+  const hasCare = squad.some(b => KOF[b] === "--fam-psy" || KOF[b] === "--fam-hist");
+  const hasTruth = squad.some(b => KOF[b] === "--fam-hum");
+  const score = Math.min(100, squad.length * 10 + fams * 10 + (hasInst ? 10 : 0) + (hasCare ? 10 : 0) + (hasTruth ? 10 : 0) - (squad.length === 5 && fams <= 2 ? 20 : 0));
+  $("sqMeters").innerHTML = `
+    <div class="sq-m"><span>امتیاز تاب‌آوری ریزوماتیک</span><b>${score} / ۱۰۰</b></div>
+    <div class="sq-m"><span>تنوع خانواده‌ها (ضدِ تک‌بعدی)</span><b>${fams} از ۶ خانواده</b></div>
+    <div class="sq-m"><span>دسترسی‌پذیریِ عمومی</span><b>${openCnt} مرغِ بی‌نیاز از تخصص</b></div>
+    <div class="sq-m"><span>پوشش ۷ رکن روز بعد</span><b>${hasInst && hasCare && hasTruth ? "متوازن ✓" : "ناقص"}</b></div>
+  `;
+  const msgs = [];
+  if (!squad.length) msgs.push("روی هر مرغ بزن و دکمهٔ «افزودن به هستهٔ ۵ نفره» را بزن (یا روی «چیدمان پیشنهادی» کلیک کن).");
+  else {
+    if (squad.length < 5) msgs.push(`هنوز ${5 - squad.length} جای خالی در هسته داری.`);
+    if (!hasCare) msgs.push("⚠️ هشدار فرسودگی (سرگلزایی): هیچ «نگهبان جان» یا «سازندهٔ پیوند» نداری؛ هسته در فشار روانی سریع فرسوده می‌شود.");
+    if (!hasInst) msgs.push("⚠️ هشدار آزمون فریدون (فتاحی): هیچ «سازندهٔ نهاد» در هسته نیست؛ برای روز بعد به یک مرغ نهادی نیاز داری.");
+    if (!hasTruth) msgs.push("⚠️ هشدار دام «این از ماست» (صبوری): یک «راستی‌آزما» یا «پژوهشگر» اضافه کن تا شایعه هسته را نپاشاند.");
+    if (squad.length === 5 && fams >= 4 && hasInst && hasCare && hasTruth) msgs.push("✅ عالی! این یک هستهٔ ریزوماتیک متوازن است: هم امروزِ کم‌خطر را پوشش می‌دهد، هم ضدِ سم‌پاشی و فرسودگی است و هم در ۱۰۰ روز اولِ فریدون دوام می‌آورد.");
+  }
+  $("sqAdvice").textContent = msgs.join(" ");
+  if (window.SimorghSources && $("sqSources")) $("sqSources").innerHTML = window.SimorghSources.renderPillList(["sg-traps", "ds-civic", "im-dayafter", "psy-narc"], "");
+}
+
 function list(){
-  $("fams").innerHTML = D.birds.map((f, i) => `<div class="fam" style="--k:var(${FAM[i]})"><h2>${esc(f[0])}</h2><div class="bs">${f[1].map(b => { const c = D.cards[b]; return `<button type="button" class="b${open && !c[5] ? " off" : ""}" data-b="${esc(b)}" aria-pressed="${b === sel}"><b>${esc(b)}</b><small>${esc(c[0])}</small></button>`; }).join("")}</div></div>`).join("");
+  $("fams").innerHTML = D.birds.map((f, i) => `<div class="fam" style="--k:var(${FAM[i]})"><h2>${esc(f[0])}</h2><div class="bs">${f[1].map(b => { const c = D.cards[b]; const inSq = squad.includes(b); return `<button type="button" class="b${open && !c[5] ? " off" : ""}" data-b="${esc(b)}" aria-pressed="${b === sel}"><b>${inSq ? "★ " : ""}${esc(b)}</b><small>${esc(c[0])}</small></button>`; }).join("")}</div></div>`).join("");
 }
 function card(){
-  const c = D.cards[sel], k = KOF[sel];
+  const c = D.cards[sel], k = KOF[sel], fm = FAM_META[k] || {};
   const tasks = D.tasks.filter(t => t[3] === sel), risks = D.risks.filter(r => r[3] === sel);
+  const inSq = squad.includes(sel);
   $("card").style.setProperty("--k", `var(${k})`);
-  $("card").innerHTML = `<h2>${esc(sel)}</h2><div class="goal">${esc(c[0])}</div>
-    <div class="chips">${c[1].map(x => `<a href="plan.html#ledger">${esc(x)}</a>`).join("")}${c[5] ? "<span>بدون نیاز به تخصص</span>" : "<span>با مهارت یا تخصص</span>"}</div>
+  $("card").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <h2>${esc(sel)}</h2>
+      <button type="button" class="sq-btn${inSq ? " ghost" : ""}" id="btnToggleSq">${inSq ? "حذف از هستهٔ ۵ نفره ✕" : (squad.length >= 5 ? "هسته پر است (۵/۵)" : "+ افزودن به هستهٔ ۵ نفره")}</button>
+    </div>
+    <div class="goal">${esc(c[0])}</div>
+    <div class="chips">${c[1].map(x => `<a href="plan.html#ledger">${esc(x)}</a>`).join("")}${c[5] ? "<span>بدون نیاز به تخصص</span>" : "<span>با مهارت یا تخصص</span>"}<span>${esc(fm.dim || "")}</span></div>
     <div class="st"><small>قدم امن امروز</small>${esc(c[2])}</div>
     <div class="st"><small>روز آزادی</small>${esc(c[3])}</div>
     <div class="st"><small>صد روز اول</small>${esc(c[4])}</div>
+    <div class="gift-box"><b>🌱 موهبت کهن‌الگویی:</b> ${esc(fm.gift || "")}</div>
+    <div class="trap-box"><b>⚠️ تلهٔ روان‌شناختی (سرگلزایی/ملکیان):</b> ${esc(fm.trap || "")}</div>
     ${tasks.length ? `<h3>کارهای این مرغ در فهرست روز آزادی</h3><ul>${tasks.map(t => `<li>${esc(t[1])} <small>(${esc(t[0])})</small></li>`).join("")}</ul>` : ""}
     ${risks.length ? `<h3>خطرهایی که این مرغ پاسخگوست</h3><ul>${risks.map(r => `<li>${esc(r[0])}: ${esc(r[2])}</li>`).join("")}</ul>` : ""}
     ${c[6].length ? `<h3>دانش پشت این مرغ</h3><div class="chips">${c[6].map(l => `<a href="${l[1]}">${esc(l[0])}</a>`).join("")}</div>` : ""}`;
+  const b = $("btnToggleSq");
+  if (b) b.onclick = () => { if (inSq || squad.length < 5) { toggleSquad(sel); list(); } };
 }
 function pick(b, scroll){ sel = b; try { history.replaceState(null, "", "#" + encodeURIComponent(b)); } catch (_) {} list(); card(); if (scroll && innerWidth < 900) $("card").scrollIntoView({behavior: "smooth", block: "start"}); }
 $("fams").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) pick(b.dataset.b, true); });
+$("sqSlots").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) { toggleSquad(b.dataset.rm); list(); } });
+$("sqSample").addEventListener("click", () => { squad = ["همسایه‌یار محله", "راستی‌آزما", "دادرسی و حقوق", "روان‌یار و سوگ‌یار", "اقتصاد و بودجه"]; saveSquad(); renderSquad(); list(); card(); });
+$("sqClear").addEventListener("click", () => { squad = []; saveSquad(); renderSquad(); list(); card(); });
 $("fAll").addEventListener("click", () => { open = false; $("fAll").setAttribute("aria-pressed", true); $("fOpen").setAttribute("aria-pressed", false); list(); });
 $("fOpen").addEventListener("click", () => { open = true; $("fAll").setAttribute("aria-pressed", false); $("fOpen").setAttribute("aria-pressed", true); list(); });
 let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+renderSquad();
 pick(D.cards[h] ? h : "همسایه‌یار محله", false);
 </script>
 <nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="why.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">چرا؟ علم پشت هر نقش</a> <span style="opacity:.6">(بعدی در همین بخش)</span><br><span style="opacity:.6;font-size:.85em">بخش: سیمرغ · بازی و سنجش · آخرین بررسی: 2026-11-24</span></nav></body>

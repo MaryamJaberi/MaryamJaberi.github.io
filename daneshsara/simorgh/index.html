@@ -311,6 +311,31 @@ footer.sm-foot{
 footer.sm-foot a{color:var(--ink-2);margin-inline-end:14px;text-decoration:none}
 footer.sm-foot a:hover{color:var(--sim-gold)}
 
+/* Quick 30-second doors & Corpus Transparency Strip (inspired by psy/narcissism.html) */
+.qdoors{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;
+  padding:16px 0 6px;
+}
+.qdoor{
+  display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:13px;
+  text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:.15s;
+}
+.qdoor:hover{border-color:var(--sim-teal);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.qdoor small{font-size:.72rem;font-weight:700;color:var(--sim-teal)}
+.qdoor b{font-size:.94rem;line-height:1.4}
+.qdoor span{font-size:.76rem;color:var(--ink-2);line-height:1.6}
+.corpus-box{
+  margin-top:22px;background:var(--surface);border:1px solid var(--line);
+  border-inline-start:4px solid var(--sim-gold);border-radius:16px;padding:18px 20px;
+}
+.ch-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ch-pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:.76rem;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+}
+.ch-pill b{color:var(--ink)}
+.ch-pill em{font-style:normal;color:var(--sim-gold);font-weight:700}
+
 @media(max-width:640px){
   section.act{padding:36px 0}
   .story-stage,.prof-box,.prof-out,.mvp-banner{padding:16px}
@@ -330,8 +355,8 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
     <div class="cinema-inner">
       <div>
         <div class="eyebrow-row">
-          <span class="pill-tag gold">سیمرغ ۲.۰ · زیرساخت مشارکتی و روایی ایران</span>
-          <span class="pill-tag teal">بی‌ردیابی · بی‌حساب اجباری · باز و شفاف</span>
+          <span class="pill-tag gold">سیمرغ ۲.۵ · تبار پیوستهٔ مافیا و دیتابیس ۱۰۱۴ ترنسکریپت</span>
+          <span class="pill-tag teal">بی‌ردیابی · ۹ کانال + ویکی روان/مکری · باز و قابل ابطال</span>
           <button type="button" class="theme-mini" id="btnThemeToggle" title="تغییر تم روشن/تاریک">◐ تم</button>
         </div>
 
@@ -393,14 +418,39 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
     </div>
   </div>
 
-  <!-- 7-Stage Connected Ecosystem Rail -->
+  <!-- 30-Second Quick Doors (inspired by psy/narcissism.html) -->
   <div class="rail-wrap">
+    <div class="sm-wrap">
+      <div style="padding-top:12px;font-size:.78rem;font-weight:700;color:var(--ink-3)">اگر الان خسته یا گیجی، در ۳۰ ثانیه از یکی از این ۴ در شروع کن:</div>
+      <div class="qdoors">
+        <a class="qdoor" href="par/evolution.html">
+          <small>۱ · تاریخ و تبار مافیا</small>
+          <b>مافیا از کجا آمد و چطور ماند؟</b>
+          <span>۱۹ مقطع پیوسته از صفویه و رضاشاه تا ۱۴۰۵ و ۵ آینده + چندصدایی منابع.</span>
+        </a>
+        <a class="qdoor" href="sim.html">
+          <small>۲ · بازی سه‌حالتهٔ شهر</small>
+          <b>قواعد بازی را خودت تجربه کن</b>
+          <span>از مافیای در سایه (۱۳۲۰–۵۷) تا قفل امروز و «آزمون فریدون» در ۱۰۰ روز اول.</span>
+        </a>
+        <a class="qdoor" href="birds.html">
+          <small>۳ · بازی هستهٔ ریزوماتیک</small>
+          <b>تیم ۵ نفرهٔ بی‌سر خودت را بساز</b>
+          <span>۳۰ مرغِ سازنده + آزمون هدیه و تلهٔ هر نقش و ماتریس کنشگری مدنی.</span>
+        </a>
+        <a class="qdoor" href="#profile">
+          <small>۴ · جایگاه بی‌نامِ من</small>
+          <b>سهم کوچک و واقعی من چیست؟</b>
+          <span>پروفایل کاملاً محلیِ مهارت‌ها و وصل‌شدن به پایلوت آموزش و پروژه‌ها.</span>
+        </a>
+      </div>
+    </div>
     <nav class="sm-wrap rail" aria-label="هفت پردهٔ سیمرغ">
-      <a href="#story"><i>۱</i>داستان ایران</a>
+      <a href="#story"><i>۱</i>تبار پیوستهٔ مافیا</a>
       <a href="#people"><i>۲</i>زندگی مردم</a>
-      <a href="#system"><i>۳</i>قواعد بازی و سیستم</a>
+      <a href="#system"><i>۳</i>قواعد و ۱۰۱۴ ترنسکریپت</a>
       <a href="#profile" class="hi"><i>۴</i>پیدا کردن جایگاه من</a>
-      <a href="#connect"><i>۵</i>بازی و هم‌فکری</a>
+      <a href="#connect"><i>۵</i>بازی‌ها و ۱۸ گذار</a>
       <a href="#projects" class="hi"><i>۶</i>پروژه‌های واقعی (MVP)</a>
       <a href="#governance"><i>۷</i>حکمرانی و بایگانی</a>
     </nav>
@@ -422,21 +472,55 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
         <a class="card" href="par/two-irans.html">
           <span class="badge gold">ریشه‌های ۵۰۰ساله</span>
           <h3>دو ایران</h3>
-          <p>چگونه در پنج قرن، دو ساختار فرهنگی و سیاسی کنار هم شکل گرفتند و بالا رفتن نهاد قدرت چگونه رخ داد؟ همراه با دفتر مناقشه‌ها.</p>
+          <p>چگونه در پنج قرن، دو ساختار فرهنگی و سیاسی کنار هم شکل گرفتند و نظام خمس، مرجعیت و شکاف مشروعه ساخته شد؟ همراه با دفتر مناقشه‌ها.</p>
           <span class="go">خواندن روایت ←</span>
         </a>
         <a class="card featured" href="par/evolution.html">
-          <span class="badge teal">اطلس صدساله · ۱۳۰۴ تا ۱۴۰۵</span>
-          <h3>تحول میز مافیای ایران</h3>
-          <p>از رضاشاه تا امروز در ۱۳ نقطهٔ عطف: چه نقش‌هایی متولد شدند، چه نقش‌هایی حذف شدند و تحت چه شرایطی به کدام ۵ آینده می‌رسیم؟</p>
+          <span class="badge teal">اطلس ۱۹ مقطعی · صفویه تا ۱۴۰۵ + ۵ آینده</span>
+          <h3>تحول میز مافیای پیوستهٔ ایران</h3>
+          <p>مافیا همیشه یک شبکهٔ پیوسته بوده است: از <strong>مافیای در سایه</strong> در عصر رضاشاه، مصدق و محمدرضاشاه ← تا تسخیر دولت در ۵۷ و آزمون فریدون در ۵ آینده.</p>
           <span class="go">ورود به اطلس تعاملی ←</span>
         </a>
-        <a class="card" href="par/game.html">
-          <span class="badge story">روایت شاهنامه‌ای · ۷ شب</span>
-          <h3>متنِ کاملِ داستان پَرِ سیمرغ</h3>
-          <p>ایرانِ امروز به زبان یک داستان و اسطورهٔ ایرانی: قاعده‌ها، شخصیت‌ها، هفت شب تاریخی، سه راه پیشِ رو و میزِ نقدِ مخالفان.</p>
-          <span class="go">خواندن ۱۲ دفتر ←</span>
+        <a class="card" href="par/roles.html">
+          <span class="badge story">۵۱ نقش · ۱۲ دور پیوسته</span>
+          <h3>دفترچهٔ نقش‌های مافیا و شهر</h3>
+          <p>از «مافیای در سایه» پیش از ۵۷ تا «سم‌پاشِ این از ماست»، «کَندرو» و «اخلاق‌پرستِ مطلق‌گرا» — با توان، آسیب‌پذیری و منابع مستقیم.</p>
+          <span class="go">باز کردن ۵۱ نقش ←</span>
         </a>
+      </div>
+
+      <!-- Plain-Language 3-Phase Continuous-Mafia Table (inspired by psy/narcissism.html clarity) -->
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table>
+          <thead>
+            <tr>
+              <th>فاز مافیای پیوسته</th>
+              <th>شکلِ شبکه روی میز</th>
+              <th>چرا برنده شد یا قفل ماند؟</th>
+              <th>دروازهٔ آزمایش و بازی</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>فاز ۱ · مافیای در سایه (صفویه تا ۱۳۵۷)</strong></td>
+              <td>خمس، حوزهٔ قم، ۵۴۵۷ مسجد، فداییان اسلام (منشور آبان ۲۹)، مؤتلفه و اتحاد سرخ‌وسیاه.</td>
+              <td>دولت نوساز سیاست علنی را بست، اما شبکهٔ زیرپوستی مسجد–بازار را ندید و در ۵۷ تنها تشکیلات آماده همین بود.</td>
+              <td><a href="sim.html" style="font-weight:700">حالت ۱ بازی شهر</a> · <a href="par/evolution.html">اطلس (دور ۱–۴)</a></td>
+            </tr>
+            <tr>
+              <td><strong>فاز ۲ · مافیای حاکم (۱۳۵۷ تا ۱۴۰۵)</strong></td>
+              <td>تسخیر دولت، تصفیهٔ متحدان ۵۸–۶۰، سپاه–بنیادها، خصولتی‌ها، جنگ اعتماد («این از ماست»).</td>
+              <td>اقتدار دینی ریخته (۷۲٫۹٪ جدایی دین از حکومت)، اما قفل شکار گوزن و نبود میثاقِ ایجابی میز را نگه داشته است.</td>
+              <td><a href="sim.html" style="font-weight:700">حالت ۲ بازی شهر</a> · <a href="par/evolution.html">امروز (۱۴۰۵)</a></td>
+            </tr>
+            <tr>
+              <td><strong>فاز ۳ · خطر بازتولید پس از گذار (آزمون فریدون)</strong></td>
+              <td>کَندرو (تقلیدکنندهٔ ضحاک)، تلهٔ ترومای جمعی، انحلال ناگهانی نهادها و تقسیم رانت میان خودی‌ها.</td>
+              <td>سرنگونی ضحاک کافی نیست؛ بدون ۷ رکن روز بعد، عدالت انتقالیِ قانونمند و هسته‌های ریزوماتیک، مافیا با لباس نو برمی‌گردد.</td>
+              <td><a href="sim.html" style="font-weight:700">حالت ۳: آزمون فریدون</a> · <a href="birds.html">هستهٔ ۵ مرغ</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -474,16 +558,16 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
           <span class="go">باز کردن آزمایشگاه ←</span>
         </a>
         <a class="card" href="sim.html">
-          <span class="badge teal">تجربهٔ ۳ دقیقه‌ای</span>
-          <h3>شهر: بازی ده‌نوبته</h3>
-          <p>به‌جای خواندن نظریه، در ده نوبت بازی کن و با چشم خودت اثر اعتماد، سازمان، ترس و تضمین را ببین.</p>
+          <span class="badge teal">بازی سه‌حالته · با منابع</span>
+          <h3>شهر: مافیای در سایه، ۱۴۰۵ و آزمون فریدون</h3>
+          <p>به‌جای خواندن نظریه، در سه سناریوی تاریخی و آینده بازی کن و اثر اعتماد، سم‌پاشی، عدالت انتقالی و کَندرو را ببین.</p>
           <span class="go">شروع بازی ←</span>
         </a>
-        <a class="card" href="par/map.html">
-          <span class="badge">۴۷ نقش + ۲۷ شخصیت</span>
-          <h3>کجای میز ایستاده‌ای؟</h3>
-          <p>نمودار ون دوگانهٔ امروز (مافیا، شهر، مستقل) و پیوند میان شخصیت‌های نمایشی و موقعیت‌های اجتماعی.</p>
-          <span class="go">دیدن نقشهٔ میز ←</span>
+        <a class="card" href="../psy/narcissism.html">
+          <span class="badge story">الگوی کیفیت · روان‌شناسی کنترل</span>
+          <h3>پروندهٔ خودشیفتگی و کنترل (دکتر مکری و همکاران)</h3>
+          <p>گازلایتینگ، قمار محبت و مثلث کارپمن در خانواده و سیاست؛ چرا «رفتار به‌جای برچسب» پادزهر مشترک فرد و شهر است.</p>
+          <span class="go">باز کردن پرونده ←</span>
         </a>
         <a class="card" href="par/data.html">
           <span class="badge">شفافیت و ممیزی</span>
@@ -492,6 +576,9 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
           <span class="go">بازرسی شواهد ←</span>
         </a>
       </div>
+
+      <!-- Live 1,014-Transcript Corpus Transparency Panel -->
+      <div class="corpus-box" id="corpusSummaryBox"></div>
     </div>
   </section>
 
@@ -539,29 +626,29 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
       </div>
 
       <div class="grid-4">
-        <a class="card featured" href="meet.html">
-          <span class="badge gold">۹۰ دقیقه · بی‌ردیابی</span>
-          <h3>شبِ بازی آنلاین با دوستان</h3>
-          <p>اجرای «شبِ صفر سیمرغ» روی گوگل میت: پخش نقش با پیام خصوصی، راهنمای گرداننده و شروع ۱۴روزه.</p>
-          <span class="go">باز کردن میز آنلاین ←</span>
-        </a>
-        <a class="card" href="par/gam.html">
-          <span class="badge teal">۲۳ قشر و تخصص</span>
-          <h3>کارتِ «قدمِ تو»</h3>
-          <p>کوچک‌ترین کار کم‌خطر و اثرگذاری که از جایگاه شغلی و روزمرهٔ تو برمی‌آید — با پژوهش پشت هر کارت.</p>
-          <span class="go">پیدا کردن کارت من ←</span>
+        <a class="card featured" href="sim.html">
+          <span class="badge gold">بازی سه‌حالته · تک‌نفره و کلاسی</span>
+          <h3>شهر: مافیای در سایه تا آزمون فریدون</h3>
+          <p>سه سناریوی قابل بازی: ۱۳۲۰–۱۳۵۷ (آیا جلوی تسخیر را می‌گیری؟)، آذر ۱۴۰۵ (شکستن قفل)، و ۱۰۰ روز اول پس از گذار.</p>
+          <span class="go">ورود به بازی ←</span>
         </a>
         <a class="card" href="birds.html">
-          <span class="badge">۳۰ گروه سازنده</span>
-          <h3>کارت‌های سی مرغ</h3>
-          <p>هر گروه از امروز تا روز آزادی و صد روز اول چه مسئولیت و سهم مشخصی می‌تواند بر عهده بگیرد؟</p>
-          <span class="go">دیدن سی مرغ ←</span>
+          <span class="badge teal">۳۰ مرغ + بازی هستهٔ ۵ نفره</span>
+          <h3>سی مرغ و سازندهٔ هستهٔ ریزوماتیک</h3>
+          <p>۵ مرغ بساز و در برابر سم‌پاشی، قفل گفتگو و کَندرو محکش بزن؛ همراه با هدیه و تلهٔ هر نقش و ماتریس کنشگری.</p>
+          <span class="go">ساخت هستهٔ ۵ نفره ←</span>
         </a>
         <a class="card" href="transitions.html">
-          <span class="badge">تجربهٔ جهانی</span>
-          <h3>گذار در ۱۵ کشور + نبضِ میز</h3>
-          <p>چه چیزی در لهستان، شیلی، اسپانیا و آفریقای جنوبی نتیجه ساخت؟ همراه با <a href="poll.html" style="font-weight:700">نبضِ میز</a>.</p>
-          <span class="go">بررسی ۱۵ تجربه ←</span>
+          <span class="badge">۱۸ تجربه + ماتریس ۲×۲</span>
+          <h3>گذار در ۱۸ کشور (از کرهٔ جنوبی تا مشروطه)</h3>
+          <p>مقایسهٔ «بهار کاذب» کرهٔ جنوبی، مشروطه ۱۲۸۵، ۲۸ مرداد، لهستان و آفریقای جنوبی بر محور مشروعیت × کارایی.</p>
+          <span class="go">بررسی ۱۸ گذار ←</span>
+        </a>
+        <a class="card" href="par/gam.html">
+          <span class="badge">۲۳ قشر و تخصص</span>
+          <h3>کارتِ «قدمِ تو» + متنِ داستان</h3>
+          <p>کوچک‌ترین کار کم‌خطر و اثرگذاری که از جایگاه شغلی تو برمی‌آید؛ همراه با <a href="par/game.html" style="font-weight:700">۱۲ دفتر داستان پَرِ سیمرغ</a>.</p>
+          <span class="go">پیدا کردن کارت من ←</span>
         </a>
       </div>
     </div>
@@ -678,19 +765,21 @@ footer.sm-foot a:hover{color:var(--sim-gold)}
 
 <footer class="sm-foot">
   <div class="sm-wrap">
-    <p><strong>سیمرغ ۲.۰ — از شناختن ایران تا ساختن آیندهٔ آن.</strong> هیچ نماد حزبی، دولتی یا دینی در این مجموعه به کار نرفته؛ همهٔ نمادها از اسطوره و فرهنگ ایرانی‌اند.</p>
+    <p><strong>سیمرغ ۲.۵ — تبار پیوستهٔ مافیا، بازی‌های تحلیلی و دیتابیس ۱۰۱۴ ترنسکریپت.</strong> هیچ نماد حزبی، دولتی یا دینی در این مجموعه به کار نرفته؛ همهٔ نمادها از اسطوره و فرهنگ ایرانی‌اند.</p>
     <p>
-      <a href="par/evolution.html">اطلس تحول میز</a>
-      <a href="par/gam.html">کارتِ قدمِ تو</a>
-      <a href="meet.html">شبِ بازی آنلاین</a>
+      <a href="par/evolution.html">اطلس تحول ۱۹ مقطعی</a>
+      <a href="sim.html">بازی سه‌حالتهٔ شهر</a>
+      <a href="birds.html">سی مرغ و هستهٔ ۵ نفره</a>
+      <a href="transitions.html">۱۸ گذار جهانی</a>
+      <a href="par/roles.html">دفترچهٔ ۵۱ نقش</a>
+      <a href="../psy/narcissism.html">پروندهٔ کنترل (روان‌شناسی)</a>
       <a href="par/audit.html">دفتر ممیزی</a>
       <a href="archive.html">بایگانی ۳۶ صفحه</a>
-      <a href="../sakht/">ساخت ایران</a>
-      <a href="../core/sources.html">منابع دانش‌سرا</a>
     </p>
   </div>
 </footer>
 
+<script src="assets/simorgh-sources.js"></script>
 <script>
 "use strict";
 
@@ -1030,6 +1119,29 @@ document.getElementById("btnPrefillEdu").addEventListener("click", () => {
   }
 })();
 
+function renderCorpusSummary() {
+  const host = document.getElementById("corpusSummaryBox");
+  const SS = window.SimorghSources || null;
+  if (!host || !SS) return;
+  const cm = SS.CORPUS_META;
+  const faN = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  host.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+      <h3 style="font-size:1.35rem;margin:0">پشتوانهٔ دیتابیس تازه: ${faN(cm.totalVideos)} ترنسکریپت (${cm.totalCharsM}) در ۹ کانال + ویکی روان/مکری</h3>
+      <span class="badge gold">چندصدایی + جاهای خالی صادقانه</span>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin:6px 0 8px">همهٔ تحلیل‌ها، بازی‌ها و اختلاف‌نظرهای این مجموعه به سخنرانی‌های واقعیِ همین ۹ کانال (از جمله <strong>رسانه پارسی</strong> و <strong>تاملات با اشکان زارع</strong>) و جزوه‌های ویکی روان‌شناسی دانش‌سرا (<strong>دکتر آذرخش مکری</strong> و پروندهٔ کنترل) گره خورده‌اند:</p>
+    <div class="ch-pills">
+      ${cm.channels.map(c => `<span class="ch-pill" title="${c.role}"><b>${c.name}</b> <em>${faN(c.count)}</em></span>`).join("")}
+    </div>
+    <div style="font-size:.8rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)" class="muted">
+      <strong style="color:var(--ink)">شفافیت دربارهٔ جاهای خالی (هرجا در دیتابیس نبوده، صریح می‌گوییم):</strong>
+      ${cm.honestGaps.join(" · ")}
+    </div>
+  `;
+}
+
+renderCorpusSummary();
 renderStories();
 renderProfileBuilders();
 </script>
