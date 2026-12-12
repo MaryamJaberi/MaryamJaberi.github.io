@@ -1,58 +1,202 @@
 # -*- coding: utf-8 -*-
-"""صفحهٔ اول دانش‌سرا (index.html) بر پایهٔ پنج لایه تا سیمرغ و زبان ساده برای عموم جامعهٔ ایران.
+"""صفحهٔ اول دانش‌سرا (index.html): ساختار تمیز و متمرکز بر پنج لایهٔ بازشونده تا سیمرغ.
 python3 build/home.py"""
 import os, json, html
-HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(HERE + '/..')
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(HERE + '/..')
 E = html.escape
 fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+
 reg = json.load(open(f'{R}/core/registry.json', encoding='utf-8'))['entries']
 cnt = {}
-for v in reg.values(): cnt[v['wiki']] = cnt.get(v['wiki'], 0) + 1
-ex = lambda p: os.path.exists(f'{R}/' + (p + 'index.html' if p.endswith('/') else p.split('#')[0]))
+for v in reg.values():
+    cnt[v['wiki']] = cnt.get(v['wiki'], 0) + 1
 
-# چهار درِ ورود متعادل (گرید ۲×۲، بدون کارت یتیم) به زبان روزمرهٔ مردم
-DOORS = [
- ('آمار ایران را حدس بزنم یا حرفی را بسنجم', '۲۳ پرسش واقعی دربارهٔ ایران: اول حدس بزن، بعد عدد و منبعش را ببین', 'iran/tools/guess.html', '#A8481A'),
- ('یک مفهوم علمی را ساده یاد بگیرم', 'روان‌شناسی، جامعه، فلسفه، تاریخ و زبان؛ با مثال روشن و منبع', '#wikis', '#0A6B60'),
- ('بفهمم گره کجاست و فردا چه باید ساخت', 'نقشهٔ مشکل‌های امروز ایران و نهادهایی که کشور را سر پا نگه می‌دارند', 'naghshe.html', '#2A6F7A'),
- ('بازی مافیای وارونه و شروعِ جمعی را ببینم', 'چطور از تنهایی دربیاییم و سیمرغ را با هم بسازیم؟ (اطلس تحول مافیا، جنگ‌ها و بازی سه‌حالتهٔ شهر)', 'simorgh/', '#5B4B8A'),
-]
-# پنج لایهٔ واحد در کل سایت: از پایهٔ علم تا قلهٔ سیمرغ
+def ex(p):
+    clean = p.split('#')[0]
+    return os.path.exists(f'{R}/' + (clean + 'index.html' if clean.endswith('/') else clean))
+
+# پنج لایهٔ واحدِ دانش‌سرا؛ هر لایه توضیح کامل دارد و زیرمجموعه‌ها و ابزارهایش همین‌جا به‌شکل بازشونده نمایش داده می‌شوند.
 LAYERS = [
- ('۱', 'علم به زبان ساده', 'انسان، ذهن، جامعه و تاریخ اصلاً چطور کار می‌کنند؟ (با منبع و درجهٔ اعتبار)', [('#wikis', 'هفت ویکی علم'), ('soc/entries.html#myth-patterns', 'اسطوره‌ها'), ('atlas/world.html', 'نقشهٔ جهان دانش'), ('core/library.html', 'کتابخانه')], '#0A6B60'),
- ('۲', 'علم دربارهٔ ایران', 'آمار واقعی ایران چیست و کدام حرفِ رسانه‌ها و شبکه‌ها راست یا شایعه است؟', [('iran/', 'عددهای ایران'), ('iran/tools/guess.html', 'اول حدس بزن'), ('iran/tools/check.html', 'راستی‌آزمای ادعا'), ('iran/tools/media-mirror.html', 'آینهٔ رسانه‌ها'), ('core/seen.html', 'دیده‌ها در شبکه‌ها')], '#A8481A'),
- ('۳', 'مشکل‌های امروز ما', 'چرا وضع ما این‌طور شده و چه قفل‌هایی ما را اینجا نگه داشته است؟', [('naghshe.html', 'نقشهٔ مسئله'), ('miyan/roots.html', 'ریشه‌یابی آسیب‌ها'), ('simorgh/par/problems.html', '۲۴ مشکل اصلی')], '#2A6F7A'),
- ('۴', 'راه‌حل و ساختِ فردا', 'کشور چطور بدون فروپاشی سر پا می‌ماند و در بحران روانی همین الان چه کنیم؟', [('sakht/', 'ساخت ایران'), ('sakht/day.html', 'روز بعد'), ('psy/topics/crisis.html', 'کمک فوری در بحران')], '#2F6B4F'),
- ('۵', 'سیمرغ و بازی مافیای وارونه', 'ما که اکثریتیم، چطور ترس و تنهایی را بشکنیم و کار را با هم شروع کنیم؟', [('simorgh/', 'ویکی سیمرغ'), ('simorgh/par/evolution.html', 'اطلس تحول میز مافیا و جنگ‌ها'), ('simorgh/sim.html', 'بازی سه‌حالتهٔ شهر'), ('simorgh/birds.html', 'سی مرغ و هستهٔ ۵ نفره'), ('core/contribute.html', 'از کجا شروع کنم')], '#5B4B8A'),
+    {
+        'num': '۱',
+        'id': 'layer-1',
+        'color': '#0A6B60',
+        'title': 'علم به زبان ساده',
+        'subtitle': 'ابزارهای شناخت انسان، ذهن، جامعه، تاریخ و زبان',
+        'desc': (
+            'پیش از آنکه دربارهٔ ایران قضاوت کنیم، باید خودِ سازوکارهای انسان و جامعه را بشناسیم: '
+            'ذهن و هیجان ما چطور خطا می‌کند؟ اعتماد اجتماعی چطور می‌سازد و می‌شکند؟ آزادی، اخلاق و قدرت در فلسفه چه معنایی دارند؟ '
+            'و تاریخ، ژنتیک و زبان چه الگوهایی را آشکار می‌کنند؟ در این لایه، هفت ویکیِ علمی، اطلس رشته‌ها و کتابخانه با مثال‌های روشن و منبعِ درجه‌بندی‌شده کنار هم آمده‌اند.'
+        ),
+        'open': True,
+        'groups': [
+            (
+                'هفت ویکیِ علم',
+                [
+                    ('psy/', 'روان‌شناسی', 'ذهن، هیجان، عادت، تروما و پروندهٔ کامل خودشیفتگی و کنترل (با ۲۱ ابزار تعاملی)', f'{fa(cnt.get("psy", 0))} مدخل + ۸۵ درس‌نامه'),
+                    ('soc/', 'جامعه', 'اعتماد، سرمایهٔ اجتماعی، کنش جمعی، نابرابری، نهادها و نظریهٔ بازی', f'{fa(cnt.get("soc", 0))} مدخل'),
+                    ('phil/', 'فلسفه', 'حقیقت، آزادی، اخلاق، عدالت، فلسفهٔ سیاسی و نقد ایدئولوژی', f'{fa(cnt.get("phil", 0))} مدخل'),
+                    ('tarikh/', 'تاریخ و ایران‌شناسی', 'از ایران باستان و مشروطه تا آبان ۱۳۹۸، جنگ‌های ایران و جهان و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل'),
+                    ('tabar/', 'تبار و ژنتیک', 'وراثت، تکامل انسان، کوچ‌های تاریخی و نسبت زیست و فرهنگ', f'{fa(cnt.get("tabar", 0))} مدخل'),
+                    ('zaban/', 'زبان و نشانه', 'نشانه‌شناسی، قدرت واژه، رسانه و چگونگی ساخته‌شدن معنا', 'ویکی و یادداشت‌ها'),
+                    ('miyan/', 'ارتباط رشته‌ها', '۲۵ پل میان‌رشته‌ای که نشان می‌دهد روان، زیست، جامعه و فلسفه کجا به هم می‌رسند', '۲۵ پل علمی'),
+                ],
+            ),
+            (
+                'اطلس‌ها، اسطوره‌ها و کتابخانه',
+                [
+                    ('atlas/world.html', 'نقشهٔ جهان دانش', 'نقشهٔ زوم‌پذیر همهٔ سرزمین‌ها و شهرهای علم در یک نگاه', 'نقشهٔ تعاملی'),
+                    ('atlas/lands.html', 'سرزمین دانش و پل‌سازان', 'شبکهٔ پیوند میان رشته‌ها و دانشمندانی که این پل‌ها را ساختند', 'اطلس پیوندها'),
+                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', 'مدخل و الگوها'),
+                    ('core/library.html', 'کتابخانهٔ دانش‌سرا', 'قفسهٔ کتاب‌ها و منابع کلیدی همراه با اعتبارسنجی و نقد', 'منابع و کتاب‌ها'),
+                ],
+            ),
+        ],
+    },
+    {
+        'num': '۲',
+        'id': 'layer-2',
+        'color': '#A8481A',
+        'title': 'علم دربارهٔ ایران',
+        'subtitle': 'آمار واقعی و سنجش ادعاها در برابر شایعه و پروپاگاندا',
+        'desc': (
+            'در این لایه همان ابزارهای علمیِ لایهٔ اول را مستقیم روی واقعیتِ امروز ایران می‌گذاریم: '
+            'نرخ فقر، اعتماد عمومی، مهاجرت، بحران آب، وضعیت آموزش و تغییر ارزش‌ها واقعاً چه عددی دارد؟ '
+            'هر رقم با سال، روش اندازه‌گیری، ردهٔ کیفیت داده (A تا D) و منبع اصلی آمده تا میان شایعهٔ شبکه‌ها و تبلیغات رسمی گیر نیفتی.'
+        ),
+        'open': False,
+        'groups': [
+            (
+                'داده‌ها و ابزارهای راستی‌آزمایی ایران',
+                [
+                    ('iran/', 'ویکی عددهای ایران', 'پرونده‌های آماری ایران در حوزه‌های روان، جامعه و تبار همراه با کیفیت شواهد', 'پرونده‌های داده'),
+                    ('iran/tools/guess.html', 'اول حدس بزن: ایران در عدد', '۲۳ پرسش واقعی دربارهٔ ایران: اول حدس خودت را بزن، بعد عدد واقعی و منبعش را ببین', 'آزمون تعاملی'),
+                    ('iran/tools/check.html', 'راستی‌آزمای ادعا', 'سنجش ادعاهای پرمخاطب دربارهٔ ایران با منبع اصلی و شاهد نقض', 'راستی‌آزمایی'),
+                    ('iran/tools/media-mirror.html', 'آینهٔ رسانه‌ها', 'یک خبر واحد در رسانه‌های مختلف چطور قاب‌بندی و روایت می‌شود؟', 'مقایسهٔ رسانه'),
+                    ('core/seen.html', 'دیده‌ها در شبکه‌های اجتماعی', 'بررسی دقیق ادعاها و عددهای وایرال‌شده در شبکه‌های اجتماعی', 'پایش ادعاها'),
+                    ('iran/tools/', 'همهٔ ابزارهای ایران', 'ماتریس، خط زمانی و لنزهای تحلیلی برای بررسی داده‌های ایران', 'جعبهٔ ابزار'),
+                ],
+            ),
+        ],
+    },
+    {
+        'num': '۳',
+        'id': 'layer-3',
+        'color': '#2A6F7A',
+        'title': 'مشکل‌های امروز ما',
+        'subtitle': 'ریشه‌یابی قفل‌ها، آسیب‌های انباشته و چرخه‌های تکراری',
+        'desc': (
+            'چرا با وجود ثروت طبیعی، نیروی انسانی و موج‌های پیاپی اعتراض، بحران‌های ایران مدام بازتولید می‌شوند؟ '
+            'این لایه به‌جای شعار یا مقصریابیِ سطحی، زنجیره‌های علّیِ آسیب‌ها، ۲۴ گرهٔ اصلی کشور، موج‌های اعتراضی و اثر جنگ‌ها را کنار هم می‌گذارد تا روشن شود قفلِ اصلی دقیقاً کجاست.'
+        ),
+        'open': False,
+        'groups': [
+            (
+                'نقشهٔ گره‌ها، ریشه‌یابی و پرونده‌های تاریخی',
+                [
+                    ('naghshe.html', 'نقشهٔ مسئلهٔ ایران', 'تصویر به‌هم‌پیوستهٔ بحران‌های امروز و روابط علّی میان آن‌ها', 'نقشهٔ کلان'),
+                    ('miyan/roots.html', 'ریشه‌یابی آسیب‌ها', 'زنجیره‌های علّی از زخم‌های فردی و اجتماعی تا پیامدهای بلندمدت در ایران', 'تحلیل علّی'),
+                    ('simorgh/par/problems.html', '۲۴ مشکل اصلی کشور', 'فهرست مستند و دسته‌بندی‌شدهٔ گره‌های ساختاری امروز ایران', '۲۴ گره'),
+                    ('tarikh/entries.html#aban-1398-november-2019', 'آبان ۱۳۹۸ و موج‌های اعتراضی', 'بررسی مستند و چندمنبعیِ خیزش‌ها از ۱۳۸۸ تا ۱۴۰۱ و تغییر الگوی سرکوب', 'پروندهٔ مستند'),
+                    ('tarikh/entries.html#iran-wars-overview', 'همهٔ جنگ‌های ایران و جهان', 'جنگ‌های ایران و جهان چطور مرزها، جمعیت، اقتصاد و ساختار قدرت را عوض کردند', 'اطلس تاریخ'),
+                ],
+            ),
+        ],
+    },
+    {
+        'num': '۴',
+        'id': 'layer-4',
+        'color': '#2F6B4F',
+        'title': 'راه‌حل و ساختِ فردا',
+        'subtitle': 'کشور چطور سر پا می‌ماند و در زندگی امروز چه کنیم؟',
+        'desc': (
+            'دانستنِ مشکل بدون نقشهٔ ساختن کافی نیست. این لایه دو بالِ عملی دارد: '
+            'بالِ نخست نشان می‌دهد برای «روزِ بعد» چه نهادها، صندلی‌های تخصصی و سازوکارهایی لازم است تا کشور بدون فروپاشی و بدون بازتولید استبداد سر پا بماند؛ '
+            'و بالِ دوم راهنماهای ملموس و فوری برای سلامت روان، عبور از بحران و شکستن چرخهٔ کنترل در زندگی روزمرهٔ همین امروز است.'
+        ),
+        'open': False,
+        'groups': [
+            (
+                'نهادسازی و نقشهٔ روزِ بعد',
+                [
+                    ('sakht/', 'ساخت ایران', 'کدام نهادها برای کشورداریِ پایدار ضروری‌اند و چه خطرهایی در راه گذار هست؟', 'نقشهٔ نهادها'),
+                    ('sakht/day.html', 'نقشهٔ روزِ بعد', 'گام‌های کلیدی برای جلوگیری از خلأ قدرت، فروپاشی زیرساخت یا بازگشت اقتدارگرایی', 'برنامهٔ گذار'),
+                    ('sakht/work.html', 'صندلی‌های تخصصی', 'کدام تخصص‌ها و ظرفیت‌ها برای سرپا نگه‌داشتن و بازسازی کشور ضروری‌اند', 'گراف ظرفیت'),
+                ],
+            ),
+            (
+                'تاب‌آوری و کمک عملیِ همین امروز',
+                [
+                    ('psy/narcissism.html', 'پروندهٔ خودشیفتگی و کنترل', 'راهنمای داستانی و عملی در ۲۰ پرسش برای شناخت و شکستن روابط کنترل‌گرانه', '۲۰ پرسش + ۱۰ ابزار'),
+                    ('psy/topics/crisis.html', 'کمک فوری در بحران روانی (۱۱۵ و ۱۲۳)', 'راهنمای آرام، گام‌به‌گام و عملی برای لحظه‌های فشار شدید، اضطراب یا خطر', 'کمک فوری'),
+                ],
+            ),
+        ],
+    },
+    {
+        'num': '۵',
+        'id': 'layer-5',
+        'color': '#5B4B8A',
+        'title': 'سیمرغ و بازی مافیای وارونه',
+        'subtitle': 'از تنهایی و تلهٔ سکوت تا همبستگی و کنشِ جمعیِ بی‌چهره',
+        'desc': (
+            'در قلهٔ پنج لایه به پرسشِ اصلی می‌رسیم: وقتی اکثریتِ جامعه خواهان تغییر است، چرا هنوز در تلهٔ سکوت و پراکندگی گیر کرده‌ایم و چطور بدون فردمحوری و خشونت می‌توانیم قواعد بازی را عوض کنیم؟ '
+            'در این لایه تبارشناسی مافیای پیوستهٔ ایران (از صفویه و مشروطه تا آبان ۹۸، جنگ‌ها و ۱۴۰۵)، ۵ آیندهٔ احتمالی، بازی سه‌حالتهٔ شهر و الگوی هسته‌های ۵ نفرهٔ «سی مرغ» را می‌بینی و تجربه می‌کنی.'
+        ),
+        'open': False,
+        'groups': [
+            (
+                'اطلس مافیا، بازی‌ها و مسیرِ شروعِ جمعی',
+                [
+                    ('simorgh/', 'دروازه و ویکی سیمرغ', 'تصویر کلانِ داستان مافیای وارونه، منطق بازی و مسیر همگرایی', 'نقطهٔ ورود'),
+                    ('simorgh/par/evolution.html', 'اطلس تحول میز مافیا و جنگ‌ها', '۲۰ ایستگاه تاریخی (از جمله آبان ۹۸)، تب جنگ‌های ایران و جهان، شبیه‌ساز ۲۰۰ عامل و ۵ میز آینده', '۲۰ ایستگاه + ۲۸ جنگ'),
+                    ('simorgh/sim.html', 'بازی سه‌حالتهٔ شهر', 'تجربهٔ تعاملی مافیای در سایه، میز امروز ۱۴۰۵ و آزمون فریدون', 'بازی تعاملی'),
+                    ('simorgh/birds.html', 'سی مرغ و هستهٔ ۵ نفره', 'شناخت نقش‌های مکمل و شکل‌دهیِ هسته‌های افقیِ بدون فردمحوری', 'الگوی سازماندهی'),
+                    ('simorgh/transitions.html', 'گذارها و آزمون فریدون', 'مقایسهٔ مسیرهای گذار و شرط‌های جلوگیری از «بهار دروغین»', 'تحلیل گذار'),
+                    ('simorgh/par/roles.html', 'دفترچهٔ ۴۷ نقشِ میز مافیا', 'شمار، قدرت، نقطه‌ضعف و جایگاه هر گروه اجتماعی و حکومتی روی میز امروز', '۴۷ نقش مستند'),
+                    ('core/contribute.html', 'از کجا کمک کنم و ممیزی منابع', 'راه‌های بی‌نام و امن برای مشارکت در راستی‌آزمایی و تکمیل دانش‌سرا', 'مشارکت امن'),
+                ],
+            ),
+        ],
+    },
 ]
 
-# هشت کارت متعادل (۷ ویکی + اطلس جهان دانش) — بدون جای خالی در گرید
-WIKIS = [
- ('psy/', 'psy', 'روان‌شناسی', 'ذهن، هیجان، رشد، تاب‌آوری و آسیب'),
- ('soc/', 'soc', 'جامعه', 'اعتماد، نهاد، همکاری و کنش جمعی'),
- ('phil/', 'phil', 'فلسفه', 'حقیقت، آزادی، اخلاق و حکومت'),
- ('tabar/', 'tabar', 'تبار و ژنتیک', 'وراثت، کوچ و پیشینهٔ زیستی'),
- ('tarikh/', 'tarikh', 'تاریخ و ایران‌شناسی', 'دوره‌ها، تحول‌ها و روایت‌ها'),
- ('zaban/', 'zaban', 'زبان و نشانه', 'زبان فارسی، معنا و قدرت واژه'),
- ('miyan/', 'miyan', 'ارتباط رشته‌ها', 'جایی که دو علم به هم می‌رسند'),
- ('atlas/world.html', 'atlas', 'اطلس جهان دانش', 'نقشهٔ تصویری همهٔ رشته‌ها در یک نگاه'),
-]
-
-door = lambda d: f'<a class="door" href="{d[2]}" style="--dc:{d[3]}"><b>{E(d[0])}</b><span>{E(d[1])}</span></a>'
-def layer_item(r):
-    links = ''.join(f'<a href="{u}">{E(t)}</a>' for u, t in r[3] if u.startswith('#') or ex(u))
-    return f'<li style="--rc:{r[4]}"><span class="rn">{r[0]}</span><div><b>{E(r[1])}</b><p>{E(r[2])}</p><div class="rl">{links}</div></div></li>'
-def wiki_card(w):
-    if not ex(w[0]): return ''
-    n = cnt.get(w[1], 0)
-    meta = f'<i>{fa(n)} مدخل</i>' if n else '<i>نقشه و راهنما</i>'
-    return f'<a class="wk" href="{w[0]}" style="--c:var(--c-{w[1]},var(--primary))"><b>{E(w[2])}</b><small>{E(w[3])}</small>{meta}</a>'
-
-total = sum(cnt.values())
-stack_svg = ''.join(
-    f'<rect x="{12 + i*8}" y="{118 - i*24}" width="{136 - i*16}" height="18" rx="9" fill="{r[4]}" opacity=".92"/>'
-    for i, r in enumerate(LAYERS)
-) + '<path d="M80 4L93 17H67L80 4Z" fill="#C59B27"/>'
+def render_layer(layer):
+    total_items = 0
+    groups_html = []
+    for g_title, items in layer['groups']:
+        valid = [it for it in items if ex(it[0])]
+        if not valid:
+            continue
+        total_items += len(valid)
+        cards = ''.join(
+            f'<a class="subcard" href="{E(u)}">'
+            f'<div class="sc-top"><b>{E(t)}</b>'
+            + (f'<span class="sc-tag">{E(tag)}</span>' if tag else '')
+            + f'</div><p>{E(d)}</p></a>'
+            for u, t, d, tag in valid
+        )
+        groups_html.append(
+            f'<div class="lgrp">'
+            + (f'<div class="lgrp-h">{E(g_title)}</div>' if len(layer['groups']) > 1 or g_title else '')
+            + f'<div class="subgrid">{cards}</div></div>'
+        )
+    open_attr = ' open' if layer.get('open') else ''
+    return (
+        f'<details class="layer" id="{layer["id"]}" style="--lc:{layer["color"]}"{open_attr}>'
+        f'<summary class="lhead">'
+        f'<span class="lnum" aria-hidden="true">{layer["num"]}</span>'
+        f'<div class="linfo">'
+        f'<div class="ltitle-row"><h2>{E(layer["title"])}</h2><span class="lsub">{E(layer["subtitle"])}</span></div>'
+        f'<p class="ldesc">{E(layer["desc"])}</p>'
+        f'</div>'
+        f'<span class="ltog"><span class="lcnt">{fa(total_items)} بخش</span><i class="chev" aria-hidden="true">▾</i></span>'
+        f'</summary>'
+        f'<div class="lbody">{"".join(groups_html)}</div>'
+        f'</details>'
+    )
 
 PAGE = '''<!doctype html>
 <html lang="fa" dir="rtl">
@@ -61,54 +205,72 @@ PAGE = '''<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دانش‌سرا — از علم ساده تا ساختن سیمرغ</title>
-<meta name="description" content="دانش‌سرا: علم به زبان ساده و با منبع، آمار واقعی ایران، نقشهٔ مشکل‌ها و راه‌حل‌ها، و بازی مافیای وارونه برای ساختن سیمرغ؛ کاملاً بی‌نام و بدون ردیاب.">
+<meta name="description" content="دانش‌سرا: پنج لایهٔ پیوسته از علم ساده و آمار ایران تا ریشه‌یابی مشکل‌ها، ساخت فردا و سیمرغ؛ کاملاً بی‌نام و بدون ردیاب.">
 <link rel="stylesheet" href="core/design/tokens.css">
 <style>
-body{margin:0}main{padding-bottom:64px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{padding-bottom:56px}
+
+/* Single top bar (search & map live here via nav.js + plus.js) */
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:10px;min-height:var(--header-h,56px);flex-wrap:wrap;padding-block:6px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}.brand svg{width:28px;height:28px;flex:none}
+header.top .wrap{display:flex;align-items:center;gap:10px;min-height:var(--header-h,54px);flex-wrap:wrap;padding-block:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand svg{width:28px;height:28px;flex:none}
 .ds-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
-.hero{padding-block:var(--s8) var(--s4);text-align:center}
-.kicker{display:inline-block;font-size:var(--chip,.78rem);font-weight:700;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,#C59B27 16%,var(--surface));color:#8A5E0A;margin-bottom:var(--s3)}
-@media (prefers-color-scheme:dark){.kicker{color:#E8C362}}
-.hero h1{font-size:clamp(2rem,5.5vw,2.75rem);margin:0 0 var(--s2);line-height:1.25}
-.hero p{max-width:36em;margin:0 auto;color:var(--ink-2);line-height:1.95;font-size:1.05rem}
-.search{position:relative;max-width:560px;margin:var(--s5) auto 0}
-.search input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:13px 20px;border-radius:var(--r-full);border:1.5px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink)}
-.search input:focus{outline:2px solid var(--primary);outline-offset:2px}
-.results{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:25;text-align:start;overflow:hidden}
-.results a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:var(--small)}
-.results a:hover,.results a:focus{background:var(--primary-soft,#e6f0ee)}.results small{color:var(--ink-3);white-space:nowrap}.results .none{display:block;padding:10px 14px;font-size:var(--small);line-height:1.9}
-.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:var(--s5) 0 0;padding:0;list-style:none}
-@media (max-width:680px){.promise{grid-template-columns:1fr}}
-.promise li{padding:12px 14px;border-radius:var(--r-md);background:var(--surface,#fff);border:1px solid var(--line);font-size:var(--small);line-height:1.8;text-align:start}.promise b{display:block;color:var(--ink)}
-.crisis-bar{margin-top:var(--s4);padding:10px 14px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,#2F6B4F 35%,var(--line));background:color-mix(in srgb,#2F6B4F 7%,var(--surface));font-size:var(--small);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.crisis-bar a{color:var(--primary);font-weight:700;text-decoration:none}
-h2{font-size:var(--h3,1.3rem);margin:var(--s10) 0 var(--s2)}
-p.sub{color:var(--ink-2);font-size:var(--small);margin:0 0 var(--s4);line-height:1.85;max-width:62ch}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:640px){.doors{grid-template-columns:1fr}}
-.door{display:block;padding:16px 18px;border-radius:var(--r-md);border:1px solid var(--line-strong);border-inline-start:5px solid var(--dc,var(--primary));background:var(--surface,#fff);text-decoration:none;color:var(--ink);line-height:1.8;transition:border-color .15s}
-.door b{display:block;font-size:1.05rem}.door span{color:var(--ink-2);font-size:var(--small)}.door:hover,.door:focus{border-color:var(--dc,var(--primary))}.door b::after{content:"\\00a0←";color:var(--dc,var(--primary));white-space:nowrap}
-.rings{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:var(--s5);align-items:start}
-.stack-box{position:sticky;top:74px;text-align:center;padding:12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface,#fff)}
-.stack-box svg{width:140px;height:132px;display:block;margin:0 auto}
-.stack-box small{display:block;font-size:var(--chip,.75rem);color:var(--ink-3);margin-top:6px;line-height:1.6}
-@media (max-width:680px){.rings{grid-template-columns:1fr}.stack-box{position:static;display:flex;align-items:center;gap:12px;text-align:start;order:-1}.stack-box svg{width:84px;height:80px;margin:0;flex:none}}
-ol.rl6{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-ol.rl6 li{display:flex;gap:12px;padding:13px 15px;border-radius:var(--r-md);background:var(--surface,#fff);border:1px solid var(--line);border-inline-start:5px solid var(--rc)}
-.rn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--rc);color:#fff;font-weight:700}
-ol.rl6 b{font-size:1.02rem}ol.rl6 p{margin:2px 0 8px;color:var(--ink-2);font-size:var(--small);line-height:1.8}
-.rl{display:flex;flex-wrap:wrap;gap:6px}.rl a{font-size:var(--small);padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);background:var(--paper)}
-.rl a:hover{border-color:var(--rc);color:var(--rc)}
-.wikis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media (max-width:900px){.wikis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.wikis{grid-template-columns:1fr}}
-.wk{display:block;padding:14px 16px;border-radius:var(--r-md);border:1px solid var(--line);border-top:4px solid var(--c);background:var(--surface,#fff);text-decoration:none;color:var(--ink);line-height:1.7}
-.wk b{display:block}.wk small{color:var(--ink-2)}.wk i{display:block;font-style:normal;font-size:var(--chip,.75rem);color:var(--ink-3);margin-top:4px}
-footer.foot{margin-top:var(--s12);border-top:1px solid var(--line);padding-block:var(--s6) var(--s8);font-size:var(--small);color:var(--ink-3);line-height:2}
-footer.foot a{color:var(--ink-2)}
+
+/* Clean minimal page header */
+.page-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:var(--s6) 0 var(--s4)}
+.page-top h1{font-size:clamp(1.85rem,4.5vw,2.5rem);margin:0;line-height:1.25}
+.layer-ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.layer-ctrls button{font:inherit;font-size:.82rem;padding:5px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink-2);cursor:pointer;transition:.15s}
+.layer-ctrls button:hover{border-color:var(--primary);color:var(--primary)}
+
+/* 5 Expandable Layers */
+.layers-list{display:grid;gap:14px}
+details.layer{border:1px solid var(--line);border-inline-start:5px solid var(--lc);border-radius:16px;background:var(--surface,#fff);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+details.layer[open]{border-color:color-mix(in srgb,var(--lc) 45%,var(--line));border-inline-start-color:var(--lc);box-shadow:0 8px 26px rgba(0,0,0,.05)}
+summary.lhead{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px 20px;user-select:none}
+summary.lhead::-webkit-details-marker{display:none}
+summary.lhead:hover{background:color-mix(in srgb,var(--lc) 4%,var(--surface,#fff))}
+.lnum{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--lc);color:#fff;font-weight:800;font-size:1.15rem;flex:none;margin-top:2px}
+.linfo{min-width:0;display:grid;gap:6px}
+.ltitle-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.ltitle-row h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.38rem);line-height:1.35;color:var(--ink)}
+.lsub{font-size:.84rem;font-weight:600;color:var(--lc)}
+.ldesc{margin:0;font-size:.92rem;line-height:1.9;color:var(--ink-2);max-width:74ch}
+.ltog{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lc) 35%,var(--line));background:color-mix(in srgb,var(--lc) 7%,var(--paper));color:var(--lc);font-size:.78rem;font-weight:700;white-space:nowrap;margin-top:4px}
+.ltog .chev{font-style:normal;font-size:.9rem;transition:transform .2s;display:inline-block}
+details.layer[open] .ltog .chev{transform:rotate(180deg)}
+
+.lbody{padding:4px 20px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--lc) 2.5%,var(--paper));display:grid;gap:16px}
+.lgrp{display:grid;gap:10px;padding-top:12px}
+.lgrp-h{font-size:.8rem;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.subcard{display:grid;gap:6px;align-content:start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.subcard:hover,.subcard:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);outline:none}
+.sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sc-top b{font-size:.96rem;line-height:1.45;color:var(--ink)}
+.sc-top b::after{content:"\00a0←";color:var(--lc);font-weight:700;opacity:.75}
+.sc-tag{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--lc) 10%,var(--paper));color:var(--lc);white-space:nowrap;flex:none}
+.subcard p{margin:0;font-size:.82rem;line-height:1.75;color:var(--ink-2)}
+
+/* Bottom section: subtle crisis note + 3 trust promises at the very bottom */
+.bottom-meta{margin-top:var(--s10);padding-top:var(--s6);border-top:1px solid var(--line);display:grid;gap:14px}
+.crisis-bar{padding:11px 16px;border-radius:12px;border:1px solid color-mix(in srgb,#2F6B4F 35%,var(--line));background:color-mix(in srgb,#2F6B4F 6%,var(--surface));font-size:.86rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.crisis-bar a{color:#2F6B4F;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){.crisis-bar a{color:#78c89e}}
+.promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.promise li{padding:13px 15px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line);font-size:.84rem;line-height:1.8;color:var(--ink-2)}
+.promise b{display:block;color:var(--ink);margin-bottom:2px;font-size:.9rem}
+
+@media (max-width:720px){
+  summary.lhead{grid-template-columns:34px minmax(0,1fr);padding:14px 14px;gap:10px}
+  .lnum{width:34px;height:34px;font-size:1rem}
+  .ltog{grid-column:1/-1;justify-self:start;margin-top:2px}
+  .lbody{padding:4px 14px 16px}
+  .promise{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -125,75 +287,56 @@ footer.foot a{color:var(--ink-2)}
  </a>
  <div class="ds-actions" id="ds-home-actions"></div>
 </div></header>
+
 <main class="wrap">
- <section class="hero">
-  <span class="kicker">پنج لایه از علم ساده تا ساختنِ سیمرغ</span>
-  <h1>دانش‌سرا</h1>
-  <p>علم به زبان ساده و با منبع، آمار واقعی ایران، نقشهٔ گره‌ها و راه‌حل‌ها — و اینکه ما که اکثریتیم چطور از تنهایی دربیاییم و با هم شروع کنیم.</p>
-  <div class="search" role="search"><input id="q" type="search" autocomplete="off" placeholder="جست‌وجو: اعتماد، تورم، مافیا، تروما" aria-label="جست‌وجو در دانش‌سرا" aria-controls="res"><div class="results" id="res" hidden></div></div>
+ <div class="page-top" id="rings">
+  <h1>پنج لایهٔ دانش‌سرا</h1>
+  <div class="layer-ctrls">
+   <button type="button" id="btnExpandAll">باز کردن همهٔ لایه‌ها</button>
+   <button type="button" id="btnCollapseAll">بستن همه</button>
+  </div>
+ </div>
+
+ <div class="layers-list">
+__LAYERS__
+ </div>
+
+ <section class="bottom-meta" aria-label="کمک فوری و اصول دانش‌سرا">
+  <div class="crisis-bar">
+   <span>اگر همین الان در فشار شدید روانی یا بحران هستی، لازم نیست مقاله بخوانی:</span>
+   <a href="psy/topics/crisis.html">راهنمای گام‌به‌گام کمک فوری (۱۱۵ و ۱۲۳) ←</a>
+  </div>
   <ul class="promise">
    <li><b>کاملاً بی‌نام و امن</b>نه حساب کاربری، نه ایمیل، نه ردیاب؛ همه‌چیز روی دستگاه خودت کار می‌کند.</li>
    <li><b>هر حرف با منبع و اعتبار</b>کنار هر ادعا منبع و درجهٔ اطمینانش هست تا مجبور نباشی حرف کسی را چشم‌بسته باور کنی.</li>
    <li><b>روراست با نادانسته‌ها</b>هرجا داده نداریم یا میان پژوهشگران اختلاف هست، صریح نوشته‌ایم.</li>
   </ul>
-  <div class="crisis-bar">
-   <span>اگر همین الان در فشار شدید روانی یا بحران هستی، لازم نیست مقاله بخوانی:</span>
-   <a href="psy/topics/crisis.html">راهنمای گام‌به‌گام کمک فوری (۱۱۵ و ۱۲۳) ←</a>
-  </div>
  </section>
-
- <h2>از کجا شروع کنم؟</h2>
- <p class="sub">هر کس بسته به نیاز امروزش می‌تواند از یکی از این چهار در وارد شود — بدون اینکه در صفحه‌ها گم شود:</p>
- <div class="doors">__DOORS__</div>
-
- <h2 id="rings">تصویر کل: پنج لایه روی هم (از علم تا سیمرغ)</h2>
- <p class="sub">کل این سایت روی پنج لایهٔ پیوسته چیده شده است: اول عینک علم، بعد عددهای ایران، بعد تشخیص گره‌ها، بعد تصویر روشنِ فردا، و در قله، ساختنِ سیمرغ.</p>
- <div class="rings">
-  <ol class="rl6">__LAYERS__</ol>
-  <div class="stack-box">
-   <svg viewBox="0 0 160 142" aria-hidden="true">__SVG__</svg>
-   <small><b>پنج لایه تا سیمرغ</b><br>از پایهٔ علم (پایین) تا همبستگی و کنش جمعی (قلهٔ زرین)</small>
-  </div>
- </div>
-
- <h2 id="wikis">ویکی‌های علم و اطلس</h2>
- <p class="sub">لایهٔ پایهٔ دانش‌سرا: مرجع بی‌طرف برای یادگیری مفاهیم اصلی با مثال و منبع.</p>
- <div class="wikis">__WIKIS__</div>
 </main>
-<footer class="foot"><div class="wrap">
- <div>__TOTAL__ مدخل · <a href="core/users.html">این سایت برای کیست</a> · <a href="core/contribute.html">از کجا کمک کنم</a> · <a href="core/sources.html">منابع</a> · <a href="core/map.html">نقشهٔ پنج لایه</a> · <a href="atlas/sitemap.html">فهرست کامل</a></div>
-</div></footer>
+
 <script src="core/nav.js" defer></script>
 <script>
 (() => {
-const $ = id => document.getElementById(id), box = $("res");
-const NAME = {psy:"روان", soc:"جامعه", phil:"فلسفه", tabar:"تبار و ژنتیک", tarikh:"تاریخ", miyan:"ارتباط رشته‌ها", iran:"ایران", simorgh:"سیمرغ", sakht:"ساخت ایران", zaban:"زبان", atlas:"اطلس"};
-const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/[\\u064B-\\u065F]/g, "").replace(/[\\u200c\\u200d]/g, " ").replace(/\\s+/g, " ").trim();
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const CRISIS_RX = /خودکش|بحران|اضطراب شدید|ناامید|کمک فوری|پانیک|حمله عصبی/;
-let IDX = null;
-const load = () => IDX ? Promise.resolve(IDX) : fetch("core/registry.json").then(r => r.json()).then(r => (IDX = Object.entries(r.entries).map(([i, e]) => ({t: e.title.fa || "", n: norm((e.title.fa || "") + " " + (e.title.en || "")), w: e.wiki, u: e.url}))));
-function show(){
-  const q = norm($("q").value); if (q.length < 2) { box.hidden = true; return; }
-  const pin = CRISIS_RX.test(q) ? `<a href="psy/topics/crisis.html" style="background:color-mix(in srgb,#2F6B4F 14%,var(--paper));font-weight:700"><span>کمک فوری در بحران روانی (شماره‌های ۱۱۵ و ۱۲۳)</span><small>کمک فوری</small></a>` : "";
-  load().then(I => {
-    const words = q.split(" ");
-    const out = I.filter(x => words.every(w => x.n.includes(w))).sort((a, b) => (a.n.indexOf(q) < 0) - (b.n.indexOf(q) < 0) || a.t.length - b.t.length).slice(0, 8);
-    box.innerHTML = pin + (out.length ? out.map(x => `<a href="${x.u}"><span>${esc(x.t)}</span><small>${NAME[x.w] || x.w}</small></a>`).join("")
-      : (pin ? "" : `<div class="none" role="status">برای «${esc($("q").value)}» مدخلی پیدا نشد. واژهٔ ساده‌تری بنویس یا <a href="core/ask.html">بپرس</a> و <a href="naghshe.html">نقشهٔ مسئله</a> را ببین.</div>`));
-    box.hidden = false;
-  }).catch(() => { box.innerHTML = pin + '<div class="none" role="alert">جست‌وجو بار نشد؛ دوباره امتحان کن.</div>'; box.hidden = false; IDX = null; });
-}
-$("q").addEventListener("input", show);
-$("q").addEventListener("keydown", e => { if (e.key === "Enter") { const a = box.querySelector("a[href]"); if (a) location.href = a.href; } if (e.key === "Escape") box.hidden = true; });
-document.addEventListener("click", e => { if (!e.target.closest(".search")) box.hidden = true; });
+  const all = () => [...document.querySelectorAll("details.layer")];
+  const bOpen = document.getElementById("btnExpandAll");
+  const bClose = document.getElementById("btnCollapseAll");
+  if (bOpen) bOpen.addEventListener("click", () => all().forEach(d => { d.open = true; }));
+  if (bClose) bClose.addEventListener("click", () => all().forEach(d => { d.open = false; }));
+  // Open matching layer when navigated via hash (#layer-1 .. #layer-5)
+  const openHash = () => {
+    const h = location.hash.slice(1);
+    if (!h) return;
+    const el = document.getElementById(h);
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({behavior: "smooth", block: "start"}); }
+  };
+  addEventListener("hashchange", openHash);
+  openHash();
 })();
 </script>
 </body>
 </html>
 '''
-out = (PAGE.replace('__DOORS__', ''.join(door(d) for d in DOORS if d[2].startswith('#') or ex(d[2])))
-       .replace('__LAYERS__', ''.join(layer_item(r) for r in LAYERS)).replace('__SVG__', stack_svg)
-       .replace('__WIKIS__', ''.join(wiki_card(w) for w in WIKIS)).replace('__TOTAL__', fa(total)))
+
+out = PAGE.replace('__LAYERS__', '\n'.join(render_layer(l) for l in LAYERS))
 open(f'{R}/index.html', 'w', encoding='utf-8').write(out)
-print('index.html:', len(out) // 1024, 'KB;', total, 'entries')
+print('index.html rebuilt:', len(out) // 1024, 'KB;', len(LAYERS), 'expandable layers')
