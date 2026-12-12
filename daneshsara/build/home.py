@@ -28,7 +28,7 @@ LAYERS = [
         'desc': (
             'پیش از آنکه دربارهٔ ایران قضاوت کنیم، باید خودِ سازوکارهای انسان و جامعه را بشناسیم: '
             'ذهن و هیجان ما چطور خطا می‌کند؟ اعتماد اجتماعی چطور می‌سازد و می‌شکند؟ آزادی، اخلاق و قدرت در فلسفه چه معنایی دارند؟ '
-            'و تاریخ، ژنتیک و زبان چه الگوهایی را آشکار می‌کنند؟ در این لایه، هفت ویکیِ علمی، اطلس رشته‌ها و کتابخانه با مثال‌های روشن و منبعِ درجه‌بندی‌شده کنار هم آمده‌اند.'
+            'و تاریخ، ژنتیک، زبان و اسطوره‌ها چه الگوهایی را آشکار می‌کنند؟ در این لایه، هفت ویکیِ علمی، اطلس‌ها، ارتباط رشته‌ها و کتابخانه با مثال‌های روشن و منبعِ درجه‌بندی‌شده کنار هم آمده‌اند.'
         ),
         'open': True,
         'groups': [
@@ -41,15 +41,15 @@ LAYERS = [
                     ('tarikh/', 'تاریخ و ایران‌شناسی', 'از ایران باستان و مشروطه تا آبان ۱۳۹۸، جنگ‌های ایران و جهان و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل'),
                     ('tabar/', 'تبار و ژنتیک', 'وراثت، تکامل انسان، کوچ‌های تاریخی و نسبت زیست و فرهنگ', f'{fa(cnt.get("tabar", 0))} مدخل'),
                     ('zaban/', 'زبان و نشانه', 'نشانه‌شناسی، قدرت واژه، رسانه و چگونگی ساخته‌شدن معنا', 'ویکی و یادداشت‌ها'),
-                    ('miyan/', 'ارتباط رشته‌ها', '۲۵ پل میان‌رشته‌ای که نشان می‌دهد روان، زیست، جامعه و فلسفه کجا به هم می‌رسند', '۲۵ پل علمی'),
+                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', 'مدخل و الگوها'),
                 ],
             ),
             (
-                'اطلس‌ها، اسطوره‌ها و کتابخانه',
+                'اطلس‌ها، ارتباط رشته‌ها و کتابخانه',
                 [
+                    ('miyan/', 'ارتباط رشته‌ها', '۲۵ پل میان‌رشته‌ای که نشان می‌دهد روان، زیست، جامعه و فلسفه کجا به هم می‌رسند', '۲۵ پل علمی'),
                     ('atlas/world.html', 'نقشهٔ جهان دانش', 'نقشهٔ زوم‌پذیر همهٔ سرزمین‌ها و شهرهای علم در یک نگاه', 'نقشهٔ تعاملی'),
                     ('atlas/lands.html', 'سرزمین دانش و پل‌سازان', 'شبکهٔ پیوند میان رشته‌ها و دانشمندانی که این پل‌ها را ساختند', 'اطلس پیوندها'),
-                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', 'مدخل و الگوها'),
                     ('core/library.html', 'کتابخانهٔ دانش‌سرا', 'قفسهٔ کتاب‌ها و منابع کلیدی همراه با اعتبارسنجی و نقد', 'منابع و کتاب‌ها'),
                 ],
             ),
@@ -248,7 +248,9 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 .lgrp-h{font-size:.8rem;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
 .subcard{display:grid;gap:6px;align-content:start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
-.subcard:hover,.subcard:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);outline:none}
+.subcard:hover,.subcard:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);outline:none;text-decoration:none}
+.subcard:hover *,.subcard:focus-visible *{text-decoration:none}
+.subcard:hover .sc-top b{color:var(--lc)}
 .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .sc-top b{font-size:.96rem;line-height:1.45;color:var(--ink)}
 .sc-top b::after{content:" ←";color:var(--lc);font-weight:700;opacity:.75}

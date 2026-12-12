@@ -12,7 +12,7 @@ P = {}
 for p in sorted(glob.glob('**/*.html', recursive=True)):
     if p.startswith('build/'): continue
     s = open(p, encoding='utf-8', errors='ignore').read()
-    if 'http-equiv="refresh"' in s: continue
+    if 'http-equiv="refresh"' in s or 'name="robots" content="noindex"' in s: continue
     t = re.search(r'<title[^>]*>(.*?)</title>', s, re.S); d = re.search(r'<meta name="description" content="([^"]*)"', s)
     t = txt(t.group(1)).split(' | ')[0] if t else p
     P[p.replace(os.sep, '/')] = [t, cut(html.unescape(d.group(1))) if d else '']
@@ -28,8 +28,8 @@ for p in glob.glob('iran/*.json'):
 json.dump({'p': P, 'c': C}, open('core/preview.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 NAV = [   # پنج لایهٔ یکپارچهٔ دانش‌سرا: علم، علم برای ایران، مشکل‌ها، راه‌حل و ساخت، سیمرغ
- ['شروع', [['index.html', 'صفحهٔ اول'], ['core/users.html', 'این سایت برای کیست'], ['core/map.html', 'نقشهٔ پنج لایه'], ['core/ask.html', 'بپرس از دانش‌سرا']]],
- ['۱ · علم', [['psy/', 'روان‌شناسی'], ['soc/', 'جامعه'], ['phil/', 'فلسفه'], ['tabar/', 'تبار و ژنتیک'], ['tarikh/', 'تاریخ و ایران‌شناسی'], ['zaban/', 'زبان و نشانه'], ['miyan/', 'ارتباط رشته‌ها'], ['soc/entries.html#myth-patterns', 'اسطوره‌ها'], ['atlas/world.html', 'نقشهٔ جهان دانش'], ['core/library.html', 'کتابخانه']]],
+ ['شروع', [['index.html', 'صفحهٔ اول'], ['core/map.html', 'نقشهٔ پنج لایه'], ['core/ask.html', 'بپرس از دانش‌سرا']]],
+ ['۱ · علم', [['psy/', 'روان‌شناسی'], ['soc/', 'جامعه'], ['phil/', 'فلسفه'], ['tabar/', 'تبار و ژنتیک'], ['tarikh/', 'تاریخ و ایران‌شناسی'], ['zaban/', 'زبان و نشانه'], ['soc/entries.html#myth-patterns', 'اسطوره‌ها'], ['miyan/', 'ارتباط رشته‌ها'], ['atlas/world.html', 'نقشهٔ جهان دانش'], ['core/library.html', 'کتابخانه']]],
  ['۲ · علم برای ایران', [['iran/', 'عددهای ایران با منبع'], ['iran/tools/guess.html', 'اول حدس بزن: ایران در عدد'], ['iran/tools/check.html', 'راستی‌آزمای ادعا'], ['iran/tools/media-mirror.html', 'آینهٔ رسانه‌ها'], ['core/seen.html', 'دیده‌ها در شبکه‌ها'], ['iran/tools/', 'همهٔ ابزارهای ایران']]],
  ['۳ · مشکل‌های امروز', [['naghshe.html', 'نقشهٔ مسئله'], ['miyan/roots.html', 'ریشه‌یابی آسیب‌ها'], ['simorgh/par/problems.html', '۲۴ مشکل اصلی']]],
  ['۴ · راه‌حل و ساخت', [['sakht/', 'ساخت ایران'], ['sakht/day.html', 'روز بعد'], ['sakht/work.html', 'صندلی‌های تخصصی'], ['psy/topics/crisis.html', 'کمک فوری در بحران (۱۱۵/۱۲۳)']]],
@@ -42,7 +42,8 @@ def _here(u):
     u = u.split('#')[0]
     f = u + 'index.html' if u.endswith('/') else u
     # a public redirect stub to the vault (meta refresh to vault.html#…) does not count as present
-    return os.path.exists(f) and 'vault.html#' not in open(f, encoding='utf-8').read(2000)
+    head = open(f, encoding='utf-8').read(2000) if os.path.exists(f) else ''
+    return os.path.exists(f) and 'vault.html#' not in head and 'name="robots" content="noindex"' not in head
 NAV = [[g, [it for it in items if _here(it[0])]] for g, items in NAV]
 NAV = [[g, items] for g, items in NAV if items]
 assert NAV, 'nav: هیچ صفحه‌ای پیدا نشد'

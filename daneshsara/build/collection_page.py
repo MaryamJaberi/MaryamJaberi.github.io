@@ -5,7 +5,7 @@ import os, json, html, collections
 R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/..')
 E = html.escape
 fa = lambda n: str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
-C = json.load(open(f'{R}/data/library/collection.json', encoding='utf-8'))
+C = [x for x in json.load(open(f'{R}/data/library/collection.json', encoding='utf-8')) if not x.get('excluded')]
 WIKI = {'tarikh': ('تاریخ و ایران‌شناسی', '#8a6d3b', None),
         'phil': ('فلسفه', 'var(--fam-hum)', '../phil/'),
         'soc': ('جامعه', 'var(--fam-soc)', '../soc/'),

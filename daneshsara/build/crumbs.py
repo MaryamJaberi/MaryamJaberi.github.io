@@ -73,7 +73,7 @@ for p in sorted(glob.glob(f'{R}/**/*.html', recursive=True)):
     rel = os.path.relpath(p, R).replace(os.sep, '/')
     if rel.startswith('build/') or rel == 'index.html': continue
     s = open(p, encoding='utf-8').read()
-    if 'http-equiv="refresh"' in s: continue   # a redirect stub needs no breadcrumb
+    if 'http-equiv="refresh"' in s or 'name="robots" content="noindex"' in s: continue   # redirect/private stub needs no breadcrumb
     s = re.sub(r'<nav class="ds-crumbs".*?</nav>\s*', '', s, flags=re.S)
     s = re.sub(r'<style id="ds-crumbs-css">.*?</style>\s*', '', s, flags=re.S)
     s = re.sub(r'<script src="[^"]*(?:core/)?nav\.js" defer></script>\s*', '', s)

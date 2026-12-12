@@ -83,7 +83,7 @@ svg{direction:ltr}
 </section>
 
 <section class="panel" id="sources" hidden>
-  <div class="ctl"><input id="sq" type="search" placeholder="جست‌وجو در ۲٬۵۰۷ منبع (نویسنده، عنوان، سال)…"><select id="sw"><option value="">همهٔ ویکی‌ها</option></select><select id="st"><option value="">همهٔ رده‌ها</option></select><span class="cap" id="scount"></span></div>
+  <div class="ctl"><input id="sq" type="search" placeholder="جست‌وجو در همهٔ منابع (نویسنده، عنوان، سال)…"><select id="sw"><option value="">همهٔ ویکی‌ها</option></select><select id="st"><option value="">همهٔ رده‌ها</option></select><span class="cap" id="scount"></span></div>
   <div class="card"><h3>منابع در گذر زمان</h3><div id="hist"></div><div class="cap">سال انتشار منبع؛ رنگ‌ها ردهٔ اعتبارند. روی یک ستون بزنید تا جدول به همان دهه محدود شود.</div></div>
   <table><thead><tr><th style="width:56px">رده</th><th>منبع</th><th style="width:70px">سال</th><th style="width:130px">ویکی‌ها</th></tr></thead><tbody id="stbody"></tbody></table>
   <div class="more"><button class="chip" id="smore">بیشتر</button></div>
@@ -92,7 +92,7 @@ svg{direction:ltr}
 <section class="panel" id="insight" hidden>
   <div class="grid2">
     <div class="card"><h3>اعتبار منابع هر ویکی</h3><div id="ins1"></div><div class="cap">سهم هر رده از منابع ثبت‌شدهٔ هر ویکی. ردهٔ ۱ فراتحلیل یا یافتهٔ تکرارشده است و ردهٔ ۴ سرنخ.</div></div>
-    <div class="card"><h3>کتاب‌ها: خوانده‌شده تا چه اندازه؟</h3><div id="ins2"></div><div class="cap">از ۲۴۹ کتاب ارزیابی‌شده.</div></div>
+    <div class="card"><h3>کتاب‌ها: خوانده‌شده تا چه اندازه؟</h3><div id="ins2"></div><div class="cap" id="ins2cap">از کتاب‌های ارزیابی‌شده.</div></div>
     <div class="card"><h3>پربارترین کتاب‌ها</h3><div id="ins3"></div><div class="cap">کتاب‌هایی که بیشترین مدخل از آن‌ها آمده است.</div></div>
     <div class="card"><h3>آنچه باید حواسمان باشد</h3><div id="ins4"></div></div>
   </div>
@@ -101,11 +101,11 @@ svg{direction:ltr}
 <section class="panel" id="more" hidden>
   <p class="lead">این صفحه همهٔ کتابخانه‌های پراکندهٔ دانش‌سرا را یکی می‌کند. نسخه‌های قبلی همچنان سر جایشان هستند:</p>
   <div class="links">
-    <a href="../atlas/collection.html">مخزن کتاب‌ها<small>فهرست ۷۵۵ کتاب و سند، به تفکیک رشته و قفسه (فهرست‌شده از روی عنوان)</small></a>
+    <a href="../atlas/collection.html">مخزن کتاب‌ها<small>فهرست کامل کتاب‌ها و سندها، به تفکیک رشته و قفسه (فهرست‌شده از روی عنوان)</small></a>
     <a href="../atlas/library-plan.html">برنامهٔ خواندن<small>کدام کتاب کی و برای کدام شکاف خوانده شود</small></a>
-    <a href="../atlas/tools/library.html">کتابخانه و اعتبار منابع<small>کارت‌های ارزیابی ۲۴۹ کتاب</small></a>
+    <a href="../atlas/tools/library.html">کتابخانه و اعتبار منابع<small>کارت‌های ارزیابی کتاب‌های بررسی‌شده</small></a>
     <a href="../psy/tools/library.html">کتابخانهٔ ویکی روان<small>کتاب‌های روان‌شناسی و درس‌ها</small></a>
-    <a href="sources.html">فهرست کامل منابع<small>۲٬۵۰۷ منبع با رده</small></a>
+    <a href="sources.html">فهرست کامل منابع<small>همهٔ منابع ثبت‌شده با ردهٔ اعتبار</small></a>
   </div>
 </section>
 </div>
@@ -216,6 +216,7 @@ function bars(rows, total) {
 function insights() {
   document.getElementById("ins1").innerHTML = bars(Object.entries(WIKI).filter(([k]) => S.some(s => s.wikis.includes(k))).map(([k, v]) => ({l: v, v: [1,2,3,4].map(t => ({n: S.filter(s => s.wikis.includes(k) && s.tier === t).length, c: TC[t], t: TN[t]}))})));
   document.getElementById("ins2").innerHTML = bars([{l: "همه", v: ["full", "partial", "metadata-only"].map((r, i) => ({n: B.filter(b => b.read === r).length, c: ["#2F6B4F", "#B45309", "#8A847A"][i], t: READ[r]}))}]) + `<div class="legend"><span><i style="background:#2F6B4F"></i>کامل</span><span><i style="background:#B45309"></i>بخشی</span><span><i style="background:#8A847A"></i>خوانده نشد</span></div>`;
+  const ins2cap = document.getElementById("ins2cap"); if (ins2cap) ins2cap.textContent = `از ${fa(B.length)} کتاب ارزیابی‌شده.`;
   const top = [...B].sort((a, b) => b.entries.length - a.entries.length).slice(0, 10);
   const mx = top[0].entries.length;
   document.getElementById("ins3").innerHTML = top.map(b => `<div style="display:grid;grid-template-columns:1fr 140px;gap:8px;align-items:center;font-size:.85rem;margin:3px 0;cursor:pointer" data-n="${b.n}"><span>${esc(b.title.replace(/\s*\(.*$/, "").slice(0, 60))}</span><span style="background:var(--line);border-radius:4px;height:14px;position:relative"><i style="position:absolute;inset-block:0;inset-inline-start:0;width:${b.entries.length / mx * 100}%;background:${TC[b.tier]};border-radius:4px"></i></span></div>`).join("");

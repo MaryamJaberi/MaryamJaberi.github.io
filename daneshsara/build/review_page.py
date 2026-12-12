@@ -58,7 +58,6 @@ textarea{width:100%;min-height:90px;font:inherit;font-size:var(--small);padding:
 .exp button.ghost{background:transparent;color:var(--primary)}
 footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 </style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg><span>دانش‌سرا</span></a><span style="font-size:var(--small);color:var(--ink-2)">صف بازبینی</span></div></header>
 <main class="wrap">
 <h1>صف بازبینی</h1>
 <p class="lead">همهٔ مدخل‌ها و یادداشت‌هایی که هنوز «پیش‌نویس»اند، یک‌جا. هر کدام را باز کنید، با چک‌لیست زیر بسنجید، و اگر قابل انتشار است تیک بزنید. تیک‌ها فقط در همین مرورگر ذخیره می‌شوند؛ در پایان «کپی فهرست تأییدشده‌ها» را بزنید و متن را برای من بفرستید تا وضعیتشان را به «بازبینی‌شده» تغییر دهم. اگر چیزی باید اصلاح شود، شناسه و نکته را در یادداشت پایین بنویسید.</p>

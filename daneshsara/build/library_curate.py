@@ -38,7 +38,7 @@ MOVE = {
  138: 'tarikh:ancient-empires', 204: 'tarikh:ancient-empires', 238: 'tarikh:ancient-empires', 392: 'tarikh:modern-pahlavi', 185: 'tarikh:modern-pahlavi',
  157: 'tarikh:modern-revolution', 485: 'tarikh:modern-pahlavi', 486: 'tarikh:modern-pahlavi', 487: 'tarikh:modern-pahlavi', 488: 'tarikh:modern-pahlavi',
  490: 'tarikh:modern-pahlavi', 492: 'tarikh:modern-pahlavi', 496: 'tarikh:modern-pahlavi', 498: 'tarikh:modern-pahlavi', 268: 'din:world', 717: 'din:world',
- 662: 'honar:skills', 676: 'honar:skills', 738: 'honar:skills', 48: 'soc:gender', 281: 'soc:gender', 554: 'soc:gender', 750: 'soc:gender', 728: 'adab:shahnameh',
+ 662: 'honar:skills', 676: 'honar:skills', 48: 'soc:gender', 281: 'soc:gender', 554: 'soc:gender', 750: 'soc:gender', 728: 'adab:shahnameh',
  746: 'din:quran', 139: 'tarikh:ancient-empires', 272: 'tarikh:ancient-empires', 243: 'tarikh:ancient-empires', 26: 'adab:novel', 455: 'din:superst',
  395: 'psy:popular', 273: 'din:mystic', 381: 'adab:shahnameh', 90: 'phil:logic', 408: 'phil:contemporary', 389: 'phil:political', 415: 'psy:social',
  627: 'din:mystic', 576: 'tarikh:modern-revolution', 134: 'soc:dictatorship', 465: 'tarikh:modern-pahlavi', 559: 'tabar:genetics', 561: 'tabar:genetics',
@@ -52,7 +52,7 @@ MOVE = {
  99: 'psy:popular', 105: 'psy:bodymind', 65: 'psy:culture', 12: 'psy:bodymind', 13: 'psy:bodymind', 15: 'psy:bodymind', 302: 'psy:popular', 500: 'psy:psychoanalysis',
  111: 'psy:psychoanalysis', 245: 'psy:psychoanalysis', 330: 'psy:psychoanalysis', 473: 'psy:psychoanalysis', 569: 'psy:cognition',
  66: 'tabar:bio', 184: 'tabar:bio', 621: 'tabar:bio', 223: 'tabar:bio', 206: 'miyan:sciencehist', 21: 'zaban:lang',
- 115: None, 33: 'dup:25', 404: 'dup:50', 471: 'dup:57', 633: 'dup:266', 597: 'dup:457', 634: 'dup:477', 727: 'dup:693', 659: 'dup:69', 667: 'dup:28',
+ 115: None, 738: None, 33: 'dup:25', 404: 'dup:50', 471: 'dup:57', 633: 'dup:266', 597: 'dup:457', 634: 'dup:477', 727: 'dup:693', 659: 'dup:69', 667: 'dup:28',
  474: 'dup:24', 308: 'dup:25', 272: 'dup:139', 243: 'dup:139', 155: 'dup:23', 688: 'psy:cognition',
 }
 # indices with no usable title/content: kept in the reception, not in halls
@@ -251,7 +251,7 @@ def add(key, it):
 unknown = []; excluded = []
 for i, x in enumerate(COL):
     mv = MOVE.get(i, 'auto') if i in MOVE else 'auto'
-    if i in MOVE and MOVE[i] is None: excluded.append(x['title']); continue
+    if x.get('excluded') or (i in MOVE and MOVE[i] is None): excluded.append(x['title']); continue
     if x['ext'] not in ('pdf', 'epub', 'PDF', 'Pdf') and x['ext'].lower() not in ('pdf', 'epub', 'djvu'): excluded.append(x['title']); continue
     if i in UNKNOWN: unknown.append({'t': x['title'] or x['file'], 'f': x['file']}); continue
     b = BOOKS.get(x['id'])
