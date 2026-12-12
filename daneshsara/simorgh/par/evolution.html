@@ -39,6 +39,33 @@
 .war-impact{font-size:.82rem;line-height:1.8;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--zar) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--zar) 25%,var(--line))}
 .war-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.74rem;color:var(--muted);padding-top:4px}
 .era-war-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--lajvard) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--lajvard) 25%,var(--line));font-size:.8rem;line-height:1.7}
+.ws-chart{display:grid;gap:8px;margin-top:8px}
+.ws-axis{display:grid;grid-template-columns:230px minmax(0,1fr) 235px;gap:12px;align-items:center;font-size:.7rem;color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ws-ticks{position:relative;height:16px;direction:ltr}
+.ws-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.ws-row{display:grid;grid-template-columns:230px minmax(0,1fr) 235px;gap:12px;align-items:center;padding:4px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 55%,transparent)}
+.ws-row:last-child{border-bottom:0}
+.ws-lbl{font-size:.8rem;line-height:1.45;color:var(--ink);font-weight:500}
+.ws-row.ir .ws-lbl{font-weight:700}
+.ws-track{position:relative;height:14px;border-radius:7px;background:color-mix(in srgb,var(--line) 45%,transparent);direction:ltr;overflow:hidden}
+.ws-base{position:absolute;top:0;bottom:0;left:0;border-radius:7px 0 0 7px}
+.ws-range{position:absolute;top:0;bottom:0;border-radius:0 7px 7px 0;box-sizing:border-box}
+.ws-row.ir .ws-base{background:var(--mafia);opacity:.82}
+.ws-row.ir .ws-range{background:color-mix(in srgb,var(--mafia) 32%,transparent);border:1.5px solid var(--mafia)}
+.ws-row.wd .ws-base{background:var(--lajvard);opacity:.78}
+.ws-row.wd .ws-range{background:color-mix(in srgb,var(--lajvard) 28%,transparent);border:1.5px solid var(--lajvard)}
+.ws-val{font-size:.74rem;line-height:1.45;text-align:start}
+.ws-val b{display:block;font-weight:700}
+.ws-row.ir .ws-val b{color:var(--mafia)}
+.ws-row.wd .ws-val b{color:var(--lajvard)}
+.ws-val small{color:var(--muted);font-size:.7rem}
+@media(max-width:860px){
+  .ws-axis{display:none}
+  .ws-row{grid-template-columns:1fr;gap:4px;padding:8px 0}
+  .ws-val{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+  .ws-val b{display:inline}
+}
+
 
 </style>
 <style>
@@ -998,7 +1025,7 @@ footer.site p{margin:0 0 8px}
           <strong style="font-size:.86rem">مقایسهٔ مقیاس انسانیِ جنگ‌های کلیدی ایران و جهان (مقیاس لگاریتمی بر پایهٔ بازهٔ منابع دانشگاهی UCDP / COW / اتابکی / رزو / UN)</strong>
           <span class="badge b-i">🟢 مستند و 🟡 برآورد با بازهٔ عدم‌قطعیت</span>
         </div>
-        <svg id="warsScaleSvg" viewBox="0 0 1040 360" style="width:100%;height:auto;min-width:560px;display:block" role="img" aria-label="نمودار مقیاس تلفات جنگ‌های ایران و جهان"></svg>
+        <div id="warsScaleChart" class="ws-chart" role="region" aria-label="نمودار مقیاس تلفات جنگ‌های ایران و جهان"></div>
       </div>
 
       <div class="row-bar" style="margin-bottom:14px">
@@ -4628,57 +4655,42 @@ let warsFilter = "all";
 let warsSearchQuery = "";
 
 function renderWarsScaleChart() {
-  const svg = document.getElementById("warsScaleSvg");
-  if (!svg) return;
-  svg.innerHTML = "";
+  const host = document.getElementById("warsScaleChart");
+  if (!host) return;
   const items = [
     { label:"جنگ جهانی دوم (۱۹۳۹–۴۵)", track:"world", low:70000000, high:85000000, txt:"۷۰–۸۵ میلیون", src:"COW / بریتانیکا" },
     { label:"جنگ جهانی اول (۱۹۱۴–۱۸)", track:"world", low:15000000, high:22000000, txt:"۱۵–۲۲ میلیون", src:"COW / OWID" },
     { label:"جنگ کره (۱۹۵۰–۵۳)", track:"world", low:2500000, high:3000000, txt:"۲٫۵–۳ میلیون", src:"COW" },
     { label:"جنگ ویتنام (۱۹۵۵–۷۵)", track:"world", low:1300000, high:3800000, txt:"۱٫۳–۳٫۸ میلیون", src:"UCDP / هیرشمن" },
-    { label:"اشغال و قحطی ایران در WWII/WWI (۱۲۹۳–۹۸)", track:"iran", low:1500000, high:2500000, txt:"≈۲ میلیون (~۲۰٪ جمعیت)", src:"اتابکی / آبراهامیان" },
+    { label:"قحطی و اشغال ایران در جنگ اول (۱۲۹۳–۹۸)", track:"iran", low:1500000, high:2500000, txt:"≈۲ میلیون (~۲۰٪ جمعیت)", src:"اتابکی / آبراهامیان" },
     { label:"جنگ شوروی در افغانستان (۱۹۷۹–۸۹)", track:"world", low:1000000, high:2000000, txt:"۱–۲ میلیون", src:"UCDP / UNHCR" },
     { label:"نسل‌کشی رواندا (۱۹۹۴)", track:"world", low:500000, high:800000, txt:"۵۰۰–۸۰۰ هزار (۱۰۰ روز)", src:"UN / HRW" },
     { label:"جنگ داخلی سوریه (۲۰۱۱+)", track:"world", low:500000, high:650000, txt:"۵۰۰–۶۰۰+ هزار", src:"UN / SOHR" },
     { label:"جنگ ایران و عراق (۱۳۵۹–۶۷)", track:"iran", low:450000, high:600000, txt:"۴۵۰–۶۰۰ هزار (ایران: ۱۹۰–۲۲۰هزار)", src:"رزو / بنیاد شهید" },
-    { label:"جنگ روسیه و اوکراین (۲۰۲۲+)", track:"world", low:200000, high:500000, txt:"صدها هزار نظامی+غیرنظامی", src:"IISS / OHCHR" },
+    { label:"جنگ روسیه و اوکراین (۲۰۲۲+)", track:"world", low:200000, high:500000, txt:"صدها هزار نظامی و غیرنظامی", src:"IISS / OHCHR" },
     { label:"جنگ‌های یوگسلاوی (۱۹۹۱–۲۰۰۱)", track:"world", low:130000, high:140000, txt:"۱۳۰–۱۴۰ هزار", src:"ICTY / UCDP" },
     { label:"جنگ غزه و لبنان (۲۰۲۳–۲۵)", track:"world", low:50000, high:80000, txt:"۵۰–۷۰+ هزار", src:"UN OCHA / UCDP" },
     { label:"سرکوب آبان ۱۳۹۸ (داخلی، نه جنگ)", track:"iran", low:225, high:1500, txt:"۲۰۰–۲۲۵ (رسمی) تا ~۱٬۵۰۰ (رویترز)", src:"رویترز / عفو / وز. کشور" }
   ];
-  const W = 1040, H = 360, pL = 290, pR = 230, pT = 22, pB = 34;
-  const pw = W - pL - pR;
   const minLog = Math.log10(100), maxLog = Math.log10(100000000);
-  const xOf = v => pL + ((Math.log10(Math.max(100, v)) - minLog) / (maxLog - minLog)) * pw;
+  const pctOf = v => Math.max(2, Math.min(100, ((Math.log10(Math.max(100, v)) - minLog) / (maxLog - minLog)) * 100));
+  const ticks = [[1000,"۱ هزار"],[10000,"۱۰ هزار"],[100000,"۱۰۰ هزار"],[1000000,"۱ میلیون"],[10000000,"۱۰ میلیون"],[100000000,"۱۰۰م"]];
 
-  // Grid ticks
-  [[1000,"۱ هزار"],[10000,"۱۰ هزار"],[100000,"۱۰۰ هزار"],[1000000,"۱ میلیون"],[10000000,"۱۰ میلیون"],[100000000,"۱۰۰ میلیون"]].forEach(([v, lb]) => {
-    const x = xOf(v);
-    svg.appendChild(mk("line", { x1:x, y1:pT, x2:x, y2:H-pB, stroke:"var(--line)", "stroke-dasharray":"3 3" }));
-    const t = mk("text", { x, y:H-12, fill:"var(--muted)", "text-anchor":"middle", "font-size":"11" });
-    t.textContent = lb; svg.appendChild(t);
-  });
-
-  const rowH = (H - pT - pB) / items.length;
-  items.forEach((it, i) => {
-    const cy = pT + i * rowH + rowH / 2;
-    const x1 = xOf(it.low), x2 = xOf(it.high);
-    const col = it.track === "iran" ? "var(--mafia)" : "var(--lajvard)";
-    // Base bar up to low
-    svg.appendChild(mk("rect", { x:pL, y:cy-6, width:Math.max(4, x1 - pL), height:12, rx:4, fill:col, "fill-opacity":".75" }));
-    // Uncertainty range band low..high
-    if (x2 > x1) {
-      svg.appendChild(mk("rect", { x:x1, y:cy-6, width:Math.max(4, x2 - x1), height:12, rx:3, fill:col, "fill-opacity":".28", stroke:col, "stroke-width":"1.2" }));
-    }
-    // Right label (RTL -> sits visually on left in SVG coords, wait: SVG is LTR coordinates so pL..W-pR)
-    const lbl = mk("text", { x:pL - 10, y:cy + 4, fill:"var(--ink)", "text-anchor":"end", "font-size":"11.5", "font-weight":it.track==="iran"?"700":"500" });
-    lbl.textContent = it.label; svg.appendChild(lbl);
-
-    const val = mk("text", { x:W - pR + 10, y:cy + 4, fill:col, "text-anchor":"start", "font-size":"11", "font-weight":"700" });
-    val.textContent = it.txt + " · " + it.src; svg.appendChild(val);
-  });
+  const axisHtml = `<div class="ws-axis"><span>رویداد / جنگ</span><div class="ws-ticks">${ticks.map(([v,lb])=>`<span style="left:${pctOf(v).toFixed(1)}%">${lb}</span>`).join("")}</div><span>بازهٔ برآورد و منبع</span></div>`;
+  const rowsHtml = items.map(it => {
+    const p1 = pctOf(it.low), p2 = pctOf(it.high);
+    const cls = it.track === "iran" ? "ir" : "wd";
+    return `<div class="ws-row ${cls}">
+      <div class="ws-lbl">${it.label}</div>
+      <div class="ws-track" title="${it.txt}">
+        <div class="ws-base" style="width:${p1.toFixed(1)}%"></div>
+        ${p2 > p1 ? `<div class="ws-range" style="left:${p1.toFixed(1)}%;width:${Math.max(1.5, p2 - p1).toFixed(1)}%"></div>` : ""}
+      </div>
+      <div class="ws-val"><b class="num">${it.txt}</b><small>${it.src}</small></div>
+    </div>`;
+  }).join("");
+  host.innerHTML = axisHtml + rowsHtml;
 }
-
 function renderWarsTab() {
   renderWarsScaleChart();
   const grid = document.getElementById("warsDualGrid");

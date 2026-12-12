@@ -251,7 +251,7 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 .subcard:hover,.subcard:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);outline:none}
 .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .sc-top b{font-size:.96rem;line-height:1.45;color:var(--ink)}
-.sc-top b::after{content:"\00a0←";color:var(--lc);font-weight:700;opacity:.75}
+.sc-top b::after{content:" ←";color:var(--lc);font-weight:700;opacity:.75}
 .sc-tag{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--lc) 10%,var(--paper));color:var(--lc);white-space:nowrap;flex:none}
 .subcard p{margin:0;font-size:.82rem;line-height:1.75;color:var(--ink-2)}
 
