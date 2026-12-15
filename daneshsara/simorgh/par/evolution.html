@@ -4463,7 +4463,7 @@ document.getElementById("btnAbmAB").addEventListener("click", () => {
     <div class="kv-box persona">
       <strong>نتیجهٔ آزمایش A/B (۶۰ بار مونت‌کارلو با دانهٔ تصادفی یکسان):</strong>
       در شرایط فعلی اسلایدرها، هم‌گرایی به «آیندهٔ ج (گذار میثاقی)» <strong class="num">${faN(pBase)}٪</strong> و ریسک «آیندهٔ هـ (خشونت)» <strong class="num">${faN(vBase)}٪</strong> است.
-      پس از فعال‌کردن مکانیزم‌های سیمرغ (شفافیت ≥۸۲، صندوق ≥۸۰، سیاوش ≥۸۴، کم‌خشونتی ≥۹۰)، هم‌گرایی به «گذار میثاقی» به <strong class="num" style="color:var(--city)">${faN(pTreat)}٪</strong> رسید و ریسک خشونت به <strong class="num" style="color:var(--mafia)">${faN(vTreat)}٪</strong> تغییر یافت (🔵 مدل آزمایش حساسیت).
+      پس از فعال‌کردن مکانیزم‌های سیمرغ (شفافیت ≥۸۲، صندوق ≥۸۰، عدالت انتقالی ≥۸۴، کم‌خشونتی ≥۹۰)، هم‌گرایی به «گذار میثاقی» به <strong class="num" style="color:var(--city)">${faN(pTreat)}٪</strong> رسید و ریسک خشونت به <strong class="num" style="color:var(--mafia)">${faN(vTreat)}٪</strong> تغییر یافت (🔵 مدل آزمایش حساسیت).
     </div>
   `;
 });
@@ -4477,7 +4477,8 @@ document.getElementById("eraFilters").addEventListener("click", ev => {
   else renderEraStrip();
 });
 
-document.getElementById("layerSwitcher").addEventListener("click", ev => {
+const _ls = document.getElementById("layerSwitcher");
+if (_ls) _ls.addEventListener("click", ev => {
   const b = ev.target.closest(".chip"); if (!b) return;
   layerMode = b.dataset.layer;
   document.querySelectorAll("#layerSwitcher .chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true" : "false"));
