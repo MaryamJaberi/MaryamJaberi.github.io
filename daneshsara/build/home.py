@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""صفحهٔ اول دانش‌سرا (index.html): ساختار تمیز و متمرکز بر پنج لایهٔ بازشونده تا سیمرغ.
-python3 build/home.py"""
-import os, json, html
+"""صفحهٔ اول دانش‌سرا (index.html): پنج لایهٔ هم‌تراز بر پایهٔ یک ستون فقرات رشته‌ای واحد + بخش مستقل همیاری.
+python build/home.py"""
+import os, json, html, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(HERE + '/..')
@@ -17,40 +17,47 @@ def ex(p):
     clean = p.split('#')[0]
     return os.path.exists(f'{R}/' + (clean + 'index.html' if clean.endswith('/') else clean))
 
-# پنج لایهٔ واحدِ دانش‌سرا؛ هر لایه توضیح کامل دارد و زیرمجموعه‌ها و ابزارهایش همین‌جا به‌شکل بازشونده نمایش داده می‌شوند.
+# ستون فقرات ۱۱ رشتهٔ علمیِ مشترک میان لایه‌های ۱ تا ۴
+# (۷ رشتهٔ فعال + ۴ جای خالیِ علمی که اولویتشان از آسیب‌های لایهٔ ۳ می‌آید)
 LAYERS = [
     {
         'num': '۱',
         'id': 'layer-1',
         'color': '#0A6B60',
         'title': 'علم به زبان ساده',
-        'subtitle': 'ابزارهای شناخت انسان، ذهن، جامعه، تاریخ و زبان',
+        'subtitle': 'پایهٔ شناخت انسان، جامعه، تاریخ و زبان + جاهای خالیِ علمی در نوبت ساخت',
         'desc': (
-            'پیش از آنکه دربارهٔ ایران قضاوت کنیم، باید خودِ سازوکارهای انسان و جامعه را بشناسیم: '
-            'ذهن و هیجان ما چطور خطا می‌کند؟ اعتماد اجتماعی چطور می‌سازد و می‌شکند؟ آزادی، اخلاق و قدرت در فلسفه چه معنایی دارند؟ '
-            'و تاریخ، ژنتیک، زبان و اسطوره‌ها چه الگوهایی را آشکار می‌کنند؟ در این لایه، هفت ویکیِ علمی، اطلس‌ها، ارتباط رشته‌ها و کتابخانه با مثال‌های روشن و منبعِ درجه‌بندی‌شده کنار هم آمده‌اند.'
+            'پیش از داوری دربارهٔ ایران، سازوکارهای پایهٔ انسان و جامعه را با منبع درجه‌بندی‌شده می‌شناسیم. '
+            'هفت ویکیِ علمیِ فعال اینجا هستند و چهار رشتهٔ غایب (اقتصاد، محیط‌زیست، حقوق، سلامت و آموزش) که اولویتشان از آسیب‌های لایهٔ ۳ بیرون آمده، به‌شکل جای خالیِ روشن مشخص شده‌اند.'
         ),
         'open': True,
         'groups': [
             (
-                'هفت ویکیِ علم',
+                'هفت ویکیِ علم (فعال)',
                 [
-                    ('psy/', 'روان‌شناسی', 'ذهن، هیجان، عادت، تروما و پروندهٔ کامل خودشیفتگی و کنترل (با ۲۱ ابزار تعاملی)', f'{fa(cnt.get("psy", 0))} مدخل + ۸۵ درس‌نامه'),
-                    ('soc/', 'جامعه', 'اعتماد، سرمایهٔ اجتماعی، کنش جمعی، نابرابری، نهادها و نظریهٔ بازی', f'{fa(cnt.get("soc", 0))} مدخل'),
-                    ('phil/', 'فلسفه', 'حقیقت، آزادی، اخلاق، عدالت، فلسفهٔ سیاسی و نقد ایدئولوژی', f'{fa(cnt.get("phil", 0))} مدخل'),
-                    ('tarikh/', 'تاریخ و ایران‌شناسی', 'از ایران باستان و مشروطه تا آبان ۱۳۹۸، جنگ‌های ایران و جهان و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل'),
-                    ('tabar/', 'تبار و ژنتیک', 'وراثت، تکامل انسان، کوچ‌های تاریخی و نسبت زیست و فرهنگ', f'{fa(cnt.get("tabar", 0))} مدخل'),
-                    ('zaban/', 'زبان و نشانه', 'نشانه‌شناسی، قدرت واژه، رسانه و چگونگی ساخته‌شدن معنا', 'ویکی و یادداشت‌ها'),
-                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', 'مدخل و الگوها'),
+                    ('psy/', 'روان‌شناسی', 'ذهن، هیجان، عادت، تروما و روابط انسانی (با ۲۱ ابزار تعاملی)', f'{fa(cnt.get("psy", 0))} مدخل + ۸۵ درس', False),
+                    ('soc/', 'جامعه', 'اعتماد اجتماعی، کنش جمعی، نابرابری، نهادها و نظریهٔ بازی', f'{fa(cnt.get("soc", 0))} مدخل', False),
+                    ('phil/', 'فلسفه', 'حقیقت، آزادی، اخلاق، عدالت، فلسفهٔ سیاسی و نقد ایدئولوژی', f'{fa(cnt.get("phil", 0))} مدخل', False),
+                    ('tarikh/', 'تاریخ و ایران‌شناسی', 'از ایران باستان و مشروطه تا آبان ۱۳۹۸، جنگ‌ها و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل', False),
+                    ('tabar/', 'تبار و ژنتیک', 'وراثت، تکامل انسان، کوچ‌های تاریخی و نسبت زیست و فرهنگ', f'{fa(cnt.get("tabar", 0))} مدخل', False),
+                    ('zaban/', 'زبان و نشانه', 'نشانه‌شناسی، قدرت واژه، رسانه و چگونگی ساخته‌شدن معنا', 'ویکی و یادداشت', False),
+                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', 'مدخل و الگوها', False),
                 ],
             ),
             (
-                'اطلس‌ها، ارتباط رشته‌ها و کتابخانه',
+                'جاهای خالیِ علمی (اولویت از آسیب‌های لایهٔ ۳)',
                 [
-                    ('miyan/', 'ارتباط رشته‌ها', '۲۵ پل میان‌رشته‌ای که نشان می‌دهد روان، زیست، جامعه و فلسفه کجا به هم می‌رسند', '۲۵ پل علمی'),
-                    ('atlas/world.html', 'نقشهٔ جهان دانش', 'نقشهٔ زوم‌پذیر همهٔ سرزمین‌ها و شهرهای علم در یک نگاه', 'نقشهٔ تعاملی'),
-                    ('atlas/lands.html', 'سرزمین دانش و پل‌سازان', 'شبکهٔ پیوند میان رشته‌ها و دانشمندانی که این پل‌ها را ساختند', 'اطلس پیوندها'),
-                    ('core/library.html', 'کتابخانهٔ دانش‌سرا', 'قفسهٔ کتاب‌ها و منابع کلیدی همراه با اعتبارسنجی و نقد', 'منابع و کتاب‌ها'),
+                    ('iran/problems.html#d-econ', 'اقتصاد و معیشت', 'تورم، فقر، بودجه، بازار و رانت — هنوز ویکی پایه ندارد و در اولویت ساخت است', 'جای خالی · اولویت', True),
+                    ('iran/problems.html#d-env', 'محیط‌زیست، آب و انرژی', 'بحران آب، فرونشست، آلودگی هوا و ناترازی انرژی — نیاز به ویکی پایه', 'جای خالی · اولویت', True),
+                    ('iran/problems.html#d-law', 'حقوق، قضا و قانون اساسی', 'حاکمیت قانون، دادرسی عادلانه، حقوق شهروندی و عدالت انتقالی', 'جای خالی · اولویت', True),
+                    ('iran/problems.html#d-health', 'سلامت و آموزش', 'نظام درمان، بهداشت عمومی و آموزش‌وپرورش — نیاز به ویکی پایه', 'جای خالی · اولویت', True),
+                ],
+            ),
+            (
+                'ارتباط رشته‌ها و کتابخانهٔ علم',
+                [
+                    ('miyan/', 'ارتباط رشته‌ها و نقشهٔ جهان دانش', 'یکپارچه: ۲۵ پل میان‌رشته‌ای، نقشهٔ زوم‌پذیر جهان دانش و سرزمین پل‌سازان در یک درگاه', 'نقشه + ۲۵ پل', False),
+                    ('core/library.html', 'کتابخانه و منابعِ علم پایه', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و نوشته‌های علمی با ردهٔ اعتبار و نقد', 'همهٔ منابع', False),
                 ],
             ),
         ],
@@ -60,23 +67,34 @@ LAYERS = [
         'id': 'layer-2',
         'color': '#A8481A',
         'title': 'علم دربارهٔ ایران',
-        'subtitle': 'آمار واقعی و سنجش ادعاها در برابر شایعه و پروپاگاندا',
+        'subtitle': 'همهٔ داده‌ها، آمارها و پژوهش‌های ایران به تفکیک همان رشته‌های علمی',
         'desc': (
-            'در این لایه همان ابزارهای علمیِ لایهٔ اول را مستقیم روی واقعیتِ امروز ایران می‌گذاریم: '
-            'نرخ فقر، اعتماد عمومی، مهاجرت، بحران آب، وضعیت آموزش و تغییر ارزش‌ها واقعاً چه عددی دارد؟ '
-            'هر رقم با سال، روش اندازه‌گیری، ردهٔ کیفیت داده (A تا D) و منبع اصلی آمده تا میان شایعهٔ شبکه‌ها و تبلیغات رسمی گیر نیفتی.'
+            'به‌جای پراکندگی در ابزارهای جداگانه، همهٔ آمارها، پرونده‌های کیفیت‌سنجی‌شده و مدخل‌های ایران دقیقاً بر اساس رشته‌های علمیِ لایهٔ اول چیده شده‌اند '
+            'تا در هر علم ببینیم دربارهٔ ایران چه می‌دانیم، چطور به هم وصل‌اند و کجاها خالی است و به داده نیاز داریم.'
         ),
         'open': False,
         'groups': [
             (
-                'داده‌ها و ابزارهای راستی‌آزمایی ایران',
+                'رشته‌های علمی دربارهٔ ایران (آمار، پژوهش و جاهای خالی)',
                 [
-                    ('iran/', 'ویکی عددهای ایران', 'پرونده‌های آماری ایران در حوزه‌های روان، جامعه و تبار همراه با کیفیت شواهد', 'پرونده‌های داده'),
-                    ('iran/tools/guess.html', 'اول حدس بزن: ایران در عدد', '۲۳ پرسش واقعی دربارهٔ ایران: اول حدس خودت را بزن، بعد عدد واقعی و منبعش را ببین', 'آزمون تعاملی'),
-                    ('iran/tools/check.html', 'راستی‌آزمای ادعا', 'سنجش ادعاهای پرمخاطب دربارهٔ ایران با منبع اصلی و شاهد نقض', 'راستی‌آزمایی'),
-                    ('iran/tools/media-mirror.html', 'آینهٔ رسانه‌ها', 'یک خبر واحد در رسانه‌های مختلف چطور قاب‌بندی و روایت می‌شود؟', 'مقایسهٔ رسانه'),
-                    ('core/seen.html', 'دیده‌ها در شبکه‌های اجتماعی', 'بررسی دقیق ادعاها و عددهای وایرال‌شده در شبکه‌های اجتماعی', 'پایش ادعاها'),
-                    ('iran/tools/', 'همهٔ ابزارهای ایران', 'ماتریس، خط زمانی و لنزهای تحلیلی برای بررسی داده‌های ایران', 'جعبهٔ ابزار'),
+                    ('iran/index.html#d-psy', 'روان‌شناسی در ایران', 'آمار سلامت روان، آسیب کودکی (ACE)، استرس خانواده و تاب‌آوری در ایران', 'آمار + مدخل', False),
+                    ('iran/index.html#d-soc', 'جامعه در ایران', 'اعتماد عمومی، سرمایهٔ اجتماعی، مهاجرت، نسل‌ها و نهادها در ایران', 'آمار + مدخل', False),
+                    ('iran/index.html#d-phil', 'فلسفه و اندیشه در ایران', 'بحث‌های آزادی، دین و دولت، مشروعیت و اخلاق عمومی در ایران', 'مدخل‌ها', False),
+                    ('iran/index.html#d-tarikh', 'تاریخ و ایران‌شناسی', 'دوره‌های تاریخی، مشروطه، آبان ۹۸، جنگ‌ها و تبارشناسی قدرت', 'پرونده‌ها', False),
+                    ('iran/index.html#d-tabar', 'تبار و ژنتیک در ایران', 'ژنتیک جمعیت ایران، ازدواج خویشاوندی و تنوع جمعیتی', 'آمار + مدخل', False),
+                    ('iran/index.html#d-zaban', 'زبان، رسانه و نشانه در ایران', 'سانسور، فیلترینگ، فضای مجازی، زبان فارسی و زبان‌های ایران', 'داده و مدخل', False),
+                    ('iran/index.html#d-myth', 'اسطوره و روایت در ایران', 'اسطوره‌ها و نمادهای قدرت در ذهن جمعی ایرانیان', 'مدخل‌ها', False),
+                    ('iran/index.html#d-econ', 'اقتصاد و معیشت ایران', 'آمار تورم، فقر، نابرابری و مسکن — نیازمند تکمیل داده‌های ساختاریافته', 'نیاز به تکمیل', True),
+                    ('iran/index.html#d-env', 'محیط‌زیست، آب و انرژی ایران', 'داده‌های بحران آب، فرونشست و آلودگی — جای خالیِ دادهٔ مستند', 'جای خالی · داده', True),
+                    ('iran/index.html#d-law', 'حقوق و قضا در ایران', 'داده‌های قضایی، کودک‌همسری، زندانیان و قوانین — نیازمند تکمیل', 'نیاز به تکمیل', True),
+                    ('iran/index.html#d-health', 'سلامت و آموزش در ایران', 'آمار درمان، مدارس و مهاجرت تخصصی — جای خالیِ دادهٔ مستند', 'جای خالی · داده', True),
+                ],
+            ),
+            (
+                'ارتباط علم‌ها در ایران و کتابخانهٔ ایران',
+                [
+                    ('iran/index.html#d-links', 'ارتباط علم‌ها در ایران و نقشهٔ جاهای خالی', 'پیوند میان آمارهای روان، اقتصاد، جامعه و تاریخ ایران + ابزارهای سنجش ادعا', 'پیوند + ابزارها', False),
+                    ('iran/index.html#d-library', 'کتابخانه و منابعِ ایران', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و گزارش‌های دربارهٔ ایران در یک قفسه', 'کتابخانهٔ ایران', False),
                 ],
             ),
         ],
@@ -85,22 +103,35 @@ LAYERS = [
         'num': '۳',
         'id': 'layer-3',
         'color': '#2A6F7A',
-        'title': 'مشکل‌های امروز ما',
-        'subtitle': 'ریشه‌یابی قفل‌ها، آسیب‌های انباشته و چرخه‌های تکراری',
+        'title': 'مشکل‌ها و آسیب‌های امروز ما',
+        'subtitle': 'دسته‌بندی ۲۴ گره و آسیب‌های ایران بر اساس رشته‌های علمی (تعیین‌کنندهٔ اولویتِ لایهٔ ۱ و ۲)',
         'desc': (
-            'چرا با وجود ثروت طبیعی، نیروی انسانی و موج‌های پیاپی اعتراض، بحران‌های ایران مدام بازتولید می‌شوند؟ '
-            'این لایه به‌جای شعار یا مقصریابیِ سطحی، زنجیره‌های علّیِ آسیب‌ها، ۲۴ گرهٔ اصلی کشور، موج‌های اعتراضی و اثر جنگ‌ها را کنار هم می‌گذارد تا روشن شود قفلِ اصلی دقیقاً کجاست.'
+            'همهٔ بحران‌ها، ۲۴ مشکل اصلی، زنجیره‌های علّی آسیب، موج‌های اعتراضی و اثر جنگ‌ها بر پایهٔ رشته‌های علمی دسته‌بندی شده‌اند. '
+            'این لایه موتورِ اولویت‌بندیِ کل دانش‌سراست: هرجا آسیبی داریم که علمِ پایه‌اش در لایهٔ ۱ و ۲ نیست، جای خالی‌اش دقیقاً اینجا نشان داده می‌شود.'
         ),
         'open': False,
         'groups': [
             (
-                'نقشهٔ گره‌ها، ریشه‌یابی و پرونده‌های تاریخی',
+                'آسیب‌ها و مشکل‌های ایران به تفکیک رشته‌های علمی',
                 [
-                    ('naghshe.html', 'نقشهٔ مسئلهٔ ایران', 'تصویر به‌هم‌پیوستهٔ بحران‌های امروز و روابط علّی میان آن‌ها', 'نقشهٔ کلان'),
-                    ('miyan/roots.html', 'ریشه‌یابی آسیب‌ها', 'زنجیره‌های علّی از زخم‌های فردی و اجتماعی تا پیامدهای بلندمدت در ایران', 'تحلیل علّی'),
-                    ('simorgh/par/problems.html', '۲۴ مشکل اصلی کشور', 'فهرست مستند و دسته‌بندی‌شدهٔ گره‌های ساختاری امروز ایران', '۲۴ گره'),
-                    ('tarikh/entries.html#aban-1398-november-2019', 'آبان ۱۳۹۸ و موج‌های اعتراضی', 'بررسی مستند و چندمنبعیِ خیزش‌ها از ۱۳۸۸ تا ۱۴۰۱ و تغییر الگوی سرکوب', 'پروندهٔ مستند'),
-                    ('tarikh/entries.html#iran-wars-overview', 'همهٔ جنگ‌های ایران و جهان', 'جنگ‌های ایران و جهان چطور مرزها، جمعیت، اقتصاد و ساختار قدرت را عوض کردند', 'اطلس تاریخ'),
+                    ('iran/problems.html#d-psy', 'آسیب‌های روانی و تروما', 'تجربه‌های ناگوار کودکی، فرسودگی، اضطراب، استرس خانواده و اعتیاد', 'آسیب + زنجیره', False),
+                    ('iran/problems.html#d-soc', 'آسیب‌های اجتماعی و نهادی', 'بی‌اعتمادی عمومی، گسست نسلی، نابرابری و فرسایش سرمایهٔ اجتماعی', 'آسیب + زنجیره', False),
+                    ('iran/problems.html#d-phil', 'بحران مشروعیت و اخلاق عمومی', 'ایدئولوژی‌زدگی، بی‌اعتمادی به قانون و تضاد ارزش‌ها', 'پرونده', False),
+                    ('iran/problems.html#d-tarikh', 'چرخه‌های تاریخی، آبان ۹۸ و جنگ‌ها', 'بازتولید استبداد، سرکوب خیزش‌ها و اثر جنگ‌های ایران و جهان', 'پروندهٔ مستند', False),
+                    ('iran/problems.html#d-tabar', 'آسیب‌های تبار و جمعیت', 'ازدواج خویشاوندی، پیامدهای ژنتیکی و سیاست‌های جمعیتی', 'زنجیرهٔ علّی', False),
+                    ('iran/problems.html#d-zaban', 'سانسور، پروپاگاندا و قطبی‌سازی', 'دست‌کاری زبان، فیلترینگ و تخریب فضای گفت‌وگو', 'گره‌های رسانه', False),
+                    ('iran/problems.html#d-myth', 'تلهٔ منجی‌گرایی و روایت ترس', 'بازتولید انتظار قهرمان و دوگانه‌سازیِ اسطوره‌ای', 'تحلیل روایت', False),
+                    ('iran/problems.html#d-econ', 'بحران اقتصاد، تورم و فساد ساختاری', 'تورم، بیکاری، مسکن، بدهی خانوار — نیازمند ویکی پایه در لایهٔ ۱ و ۲', 'نیاز به ویکی پایه', True),
+                    ('iran/problems.html#d-env', 'بحران آب، فرونشست، هوا و انرژی', 'آلودگی هوا، خشکی تالاب‌ها، ناترازی برق و گاز — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
+                    ('iran/problems.html#d-law', 'بی‌قانونی، قضا و حقوق شهروندی', 'دادرسی ناعادلانه، زندان، کودک‌همسری و حقوق زنان — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
+                    ('iran/problems.html#d-health', 'بحران درمان، آموزش و مهاجرت نخبگان', 'هزینهٔ درمان، فرسودگی مدارس و خروج متخصصان — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
+                ],
+            ),
+            (
+                'پیوند آسیب‌ها و کتابخانهٔ مشکل‌های ایران',
+                [
+                    ('naghshe.html', 'نقشهٔ پیوند آسیب‌ها و ریشه‌یابی', 'تصویر به‌هم‌پیوستهٔ بحران‌ها و زنجیره‌های علّی میان رشته‌ها', 'نقشهٔ کلان', False),
+                    ('iran/problems.html#d-library', 'کتابخانه و منابعِ آسیب‌ها و بحران‌ها', 'همهٔ کتاب‌ها، گزارش‌ها، سخنرانی‌ها و پرونده‌های مستندِ مشکل‌های ایران', 'کتابخانهٔ لایهٔ ۳', False),
                 ],
             ),
         ],
@@ -110,27 +141,33 @@ LAYERS = [
         'id': 'layer-4',
         'color': '#2F6B4F',
         'title': 'راه‌حل و ساختِ فردا',
-        'subtitle': 'کشور چطور سر پا می‌ماند و در زندگی امروز چه کنیم؟',
+        'subtitle': 'نهادها، متخصصان و نقشهٔ روزِ بعد به تفکیک همان رشته‌های علمی',
         'desc': (
-            'دانستنِ مشکل بدون نقشهٔ ساختن کافی نیست. این لایه دو بالِ عملی دارد: '
-            'بالِ نخست نشان می‌دهد برای «روزِ بعد» چه نهادها، صندلی‌های تخصصی و سازوکارهایی لازم است تا کشور بدون فروپاشی و بدون بازتولید استبداد سر پا بماند؛ '
-            'و بالِ دوم راهنماهای ملموس و فوری برای سلامت روان، عبور از بحران و شکستن چرخهٔ کنترل در زندگی روزمرهٔ همین امروز است.'
+            'همهٔ کارهای «ساخت ایران»، «نقشهٔ روزِ بعد» و «صندلی‌های تخصصی» اینجا بر اساس همان رشته‌های علمیِ لایه‌های قبل دسته‌بندی شده‌اند '
+            'تا برای هر مشکل در لایهٔ ۳، دقیقاً ببینیم چه نهادهایی باید سر پا بمانند و کدام متخصصان و گام‌های اجرایی لازم‌اند.'
         ),
         'open': False,
         'groups': [
             (
-                'نهادسازی و نقشهٔ روزِ بعد',
+                'نهادها، متخصصان و نقشهٔ روزِ بعد به تفکیک رشته‌های علمی',
                 [
-                    ('sakht/', 'ساخت ایران', 'کدام نهادها برای کشورداریِ پایدار ضروری‌اند و چه خطرهایی در راه گذار هست؟', 'نقشهٔ نهادها'),
-                    ('sakht/day.html', 'نقشهٔ روزِ بعد', 'گام‌های کلیدی برای جلوگیری از خلأ قدرت، فروپاشی زیرساخت یا بازگشت اقتدارگرایی', 'برنامهٔ گذار'),
-                    ('sakht/work.html', 'صندلی‌های تخصصی', 'کدام تخصص‌ها و ظرفیت‌ها برای سرپا نگه‌داشتن و بازسازی کشور ضروری‌اند', 'گراف ظرفیت'),
+                    ('sakht/fields.html#d-law', 'حقوق، قانون موقت و عدالت انتقالی', 'صندلی حقوق‌دانان، اصول دولت موقت، دادرسی و امنیت بدون انتقام', 'صندلی + نهاد', False),
+                    ('sakht/fields.html#d-econ', 'اقتصاد، بانک مرکزی و معیشت روز بعد', 'تثبیت ارز، بودجه، شفافیت مالی و حمایت از اقشار آسیب‌پذیر', 'صندلی + نهاد', False),
+                    ('sakht/fields.html#d-env', 'آب، انرژی، زیرساخت و شهر', 'سرپا نگه داشتن برق، آب، حمل‌ونقل و نجات محیط‌زیست', 'صندلی + نهاد', False),
+                    ('sakht/fields.html#d-health', 'درمان، بیمارستان و بازسازی آموزش', 'تأمین دارو، نظام سلامت و بازسازی مدارس و دانشگاه‌ها', 'صندلی + نهاد', False),
+                    ('sakht/fields.html#d-psy', 'سلامت روان و التیام جمعی', 'بازتوانی ترومای جمعی، حمایت از خانواده‌های داغدار و کودکان', 'صندلی + برنامه', False),
+                    ('sakht/fields.html#d-soc', 'نهادهای مدنی، اصناف و اعتمادسازی', 'بازسازی سرمایهٔ اجتماعی، شوراهای محلی و همبستگی صنفی', 'صندلی + نهاد', False),
+                    ('sakht/fields.html#d-zaban', 'رسانهٔ مستقل، اینترنت و شفافیت داده', 'آزادی اطلاعات، زیرساخت ارتباطی و گزارش‌دهی بی‌طرف', 'صندلی + ابزار', False),
+                    ('sakht/fields.html#d-phil', 'میثاق مدنی، آزادی و اخلاق عمومی', 'قواعد همزیستی، آزادی بیان و جلوگیری از بازگشت استبداد', 'چارچوب میثاق', False),
+                    ('sakht/fields.html#d-tarikh', 'حافظهٔ تاریخی و درس‌های گذار', 'آرشیو مستند، درس‌های مشروطه و ۵۷ و پرهیز از خطاهای تکرارشده', 'حافظه و درس', False),
+                    ('sakht/fields.html#d-tabar', 'ژنتیک، سلامت جمعیت و اقوام', 'سیاست علمی جمعیت و عدالت بهداشتی در همهٔ استان‌ها', 'در نوبت تکمیل', True),
+                    ('sakht/fields.html#d-myth', 'روایت مشترک و هویت مدنی', 'بازآفرینی نمادهای همبستگی بدون حذف و دشمن‌تراشی', 'در نوبت تکمیل', True),
                 ],
             ),
             (
-                'تاب‌آوری و کمک عملیِ همین امروز',
+                'کتابخانه و منابعِ ساخت فردا',
                 [
-                    ('psy/narcissism.html', 'پروندهٔ خودشیفتگی و کنترل', 'راهنمای داستانی و عملی در ۲۰ پرسش برای شناخت و شکستن روابط کنترل‌گرانه', '۲۰ پرسش + ۱۰ ابزار'),
-                    ('psy/topics/crisis.html', 'کمک فوری در بحران روانی (۱۱۵ و ۱۲۳)', 'راهنمای آرام، گام‌به‌گام و عملی برای لحظه‌های فشار شدید، اضطراب یا خطر', 'کمک فوری'),
+                    ('sakht/fields.html#d-library', 'کتابخانه و منابعِ راه‌حل و گذار', 'گزارش‌های بانک جهانی، USIP، RAND و کتاب‌های گذار و نهادسازی', 'کتابخانهٔ لایهٔ ۴', False),
                 ],
             ),
         ],
@@ -140,27 +177,34 @@ LAYERS = [
         'id': 'layer-5',
         'color': '#5B4B8A',
         'title': 'سیمرغ و بازی مافیای وارونه',
-        'subtitle': 'از تنهایی و تلهٔ سکوت تا همبستگی و کنشِ جمعیِ بی‌چهره',
+        'subtitle': 'چطور از قفل لایهٔ ۳ عبور کنیم و به ساخت فردا (لایهٔ ۴) برسیم؟',
         'desc': (
-            'در قلهٔ پنج لایه به پرسشِ اصلی می‌رسیم: وقتی اکثریتِ جامعه خواهان تغییر است، چرا هنوز در تلهٔ سکوت و پراکندگی گیر کرده‌ایم و چطور بدون فردمحوری و خشونت می‌توانیم قواعد بازی را عوض کنیم؟ '
-            'در این لایه تبارشناسی مافیای پیوستهٔ ایران (از صفویه و مشروطه تا آبان ۹۸، جنگ‌ها و ۱۴۰۵)، ۵ آیندهٔ احتمالی، بازی سه‌حالتهٔ شهر و الگوی هسته‌های ۵ نفرهٔ «سی مرغ» را می‌بینی و تجربه می‌کنی.'
+            'در قلهٔ پنج لایه، دانشِ لایه‌های ۱ تا ۴ به «موتورِ کنش جمعی و تغییر قواعد بازی» تبدیل می‌شود: '
+            'تبارشناسی مافیای پیوستهٔ ایران (از صفویه و مشروطه تا آبان ۹۸، جنگ‌ها و ۱۴۰۵)، ۵ آیندهٔ احتمالی، بازی سه‌حالتهٔ شهر و الگوی هسته‌های ۵ نفرهٔ افقی بدون فردمحوری.'
         ),
         'open': False,
         'groups': [
             (
-                'اطلس مافیا، بازی‌ها و مسیرِ شروعِ جمعی',
+                'اطلس مافیا، بازی‌ها، گذار و کتابخانهٔ سیمرغ',
                 [
-                    ('simorgh/', 'دروازه و ویکی سیمرغ', 'تصویر کلانِ داستان مافیای وارونه، منطق بازی و مسیر همگرایی', 'نقطهٔ ورود'),
-                    ('simorgh/par/evolution.html', 'اطلس تحول میز مافیا و جنگ‌ها', '۲۰ ایستگاه تاریخی (از جمله آبان ۹۸)، تب جنگ‌های ایران و جهان، شبیه‌ساز ۲۰۰ عامل و ۵ میز آینده', '۲۰ ایستگاه + ۲۸ جنگ'),
-                    ('simorgh/sim.html', 'بازی سه‌حالتهٔ شهر', 'تجربهٔ تعاملی مافیای در سایه، میز امروز ۱۴۰۵ و آزمون فریدون', 'بازی تعاملی'),
-                    ('simorgh/birds.html', 'سی مرغ و هستهٔ ۵ نفره', 'شناخت نقش‌های مکمل و شکل‌دهیِ هسته‌های افقیِ بدون فردمحوری', 'الگوی سازماندهی'),
-                    ('simorgh/transitions.html', 'گذارها و آزمون فریدون', 'مقایسهٔ مسیرهای گذار و شرط‌های جلوگیری از «بهار دروغین»', 'تحلیل گذار'),
-                    ('simorgh/par/roles.html', 'دفترچهٔ ۴۷ نقشِ میز مافیا', 'شمار، قدرت، نقطه‌ضعف و جایگاه هر گروه اجتماعی و حکومتی روی میز امروز', '۴۷ نقش مستند'),
-                    ('core/contribute.html', 'از کجا کمک کنم و ممیزی منابع', 'راه‌های بی‌نام و امن برای مشارکت در راستی‌آزمایی و تکمیل دانش‌سرا', 'مشارکت امن'),
+                    ('simorgh/', 'دروازه و ویکی سیمرغ', 'تصویر کلانِ منطق بازی، داستان مردم و مسیر همگرایی', 'نقطهٔ ورود', False),
+                    ('simorgh/par/evolution.html', 'اطلس تحول میز مافیا و جنگ‌ها', '۲۰ ایستگاه تاریخی (از جمله آبان ۹۸)، ۲۸ جنگ ایران و جهان، شبیه‌ساز ۲۰۰ عامل و ۵ میز آینده', '۲۰ ایستگاه + ۲۸ جنگ', False),
+                    ('simorgh/sim.html', 'بازی سه‌حالتهٔ شهر', 'تجربهٔ تعاملی مافیای در سایه، میز امروز ۱۴۰۵ و آزمون گذار', 'بازی تعاملی', False),
+                    ('simorgh/birds.html', 'سی مرغ و هستهٔ ۵ نفره', 'شناخت نقش‌های مکمل و شکل‌دهیِ هسته‌های افقیِ بدون فردمحوری', 'الگوی سازماندهی', False),
+                    ('simorgh/transitions.html', 'گذارها و شرط‌های جلوگیری از بهار دروغین', 'مقایسهٔ مسیرهای گذار و پیوند با صندلی‌های لایهٔ ۴', 'تحلیل گذار', False),
+                    ('simorgh/par/roles.html', 'دفترچهٔ ۴۷ نقشِ میز مافیا', 'شمار، قدرت، نقطه‌ضعف و جایگاه هر گروه اجتماعی و حکومتی روی میز امروز', '۴۷ نقش مستند', False),
+                    ('core/archive.html', 'کتابخانه و بایگانی منابعِ سیمرغ', 'کتاب‌ها، سخنرانی‌ها، ۱٬۰۱۴ ترنسکریپت و منابع پژوهشی ۱۲ حوزه', 'کتابخانهٔ لایهٔ ۵', False),
                 ],
             ),
         ],
     },
+]
+
+HAMYARI_CARDS = [
+    ('psy/topics/crisis.html', 'کمک فوری در بحران روانی (۱۱۵ و ۱۲۳)', 'راهنمای آرام، گام‌به‌گام و عملی برای لحظه‌های فشار شدید، اضطراب یا خطر', 'کمک فوری'),
+    ('psy/narcissism.html', 'پروندهٔ خودشیفتگی و روابط کنترل‌گرانه', 'راهنمای داستانی و عملی در ۲۰ پرسش + ۱۰ ابزار برای شکستن روابط کنترل‌گرانه', '۲۰ پرسش + ۱۰ ابزار'),
+    ('core/hamyari.html#must-know', 'داده‌ها و راهنماهایی که همه باید بدانند', 'سنجش شایعه، آمادگی خانگی در بحران، سواد عمومی و راهنماهای بقا', 'سواد عمومی'),
+    ('core/hamyari.html#intake', 'همیاری، تصمیم‌های جمعی و ثبت مشکلات مردم', 'دستِ هم را بگیریم + فرم بی‌ردیابی برای رساندن مشکلات واقعی مردم به اولویت‌های دانش‌سرا', 'همیاری و ثبت مشکل'),
 ]
 
 def render_layer(layer):
@@ -172,15 +216,15 @@ def render_layer(layer):
             continue
         total_items += len(valid)
         cards = ''.join(
-            f'<a class="subcard" href="{E(u)}">'
+            f'<a class="subcard{" is-gap" if is_gap else ""}" href="{E(u)}">'
             f'<div class="sc-top"><b>{E(t)}</b>'
-            + (f'<span class="sc-tag">{E(tag)}</span>' if tag else '')
+            + (f'<span class="sc-tag{" gap" if is_gap else ""}">{E(tag)}</span>' if tag else '')
             + f'</div><p>{E(d)}</p></a>'
-            for u, t, d, tag in valid
+            for u, t, d, tag, is_gap in valid
         )
         groups_html.append(
             f'<div class="lgrp">'
-            + (f'<div class="lgrp-h">{E(g_title)}</div>' if len(layer['groups']) > 1 or g_title else '')
+            + (f'<div class="lgrp-h">{E(g_title)}</div>' if g_title else '')
             + f'<div class="subgrid">{cards}</div></div>'
         )
     open_attr = ' open' if layer.get('open') else ''
@@ -198,6 +242,13 @@ def render_layer(layer):
         f'</details>'
     )
 
+hamyari_html = ''.join(
+    f'<a class="subcard" href="{E(u)}">'
+    f'<div class="sc-top"><b>{E(t)}</b><span class="sc-tag">{E(tag)}</span></div>'
+    f'<p>{E(d)}</p></a>'
+    for u, t, d, tag in HAMYARI_CARDS if ex(u)
+)
+
 PAGE = '''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -205,7 +256,7 @@ PAGE = '''<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دانش‌سرا — از علم ساده تا ساختن سیمرغ</title>
-<meta name="description" content="دانش‌سرا: پنج لایهٔ پیوسته از علم ساده و آمار ایران تا ریشه‌یابی مشکل‌ها، ساخت فردا و سیمرغ؛ کاملاً بی‌نام و بدون ردیاب.">
+<meta name="description" content="دانش‌سرا: پنج لایهٔ هم‌تراز بر پایهٔ رشته‌های علمی از علم ساده و آمار ایران تا آسیب‌ها، ساخت فردا و سیمرغ، همراه با بخش همیاری و کمک عملی مردم.">
 <link rel="stylesheet" href="core/design/tokens.css">
 <style>
 *{box-sizing:border-box}
@@ -238,7 +289,7 @@ summary.lhead:hover{background:color-mix(in srgb,var(--lc) 4%,var(--surface,#fff
 .ltitle-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .ltitle-row h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.38rem);line-height:1.35;color:var(--ink)}
 .lsub{font-size:.84rem;font-weight:600;color:var(--lc)}
-.ldesc{margin:0;font-size:.92rem;line-height:1.9;color:var(--ink-2);max-width:74ch}
+.ldesc{margin:0;font-size:.92rem;line-height:1.9;color:var(--ink-2);max-width:76ch}
 .ltog{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lc) 35%,var(--line));background:color-mix(in srgb,var(--lc) 7%,var(--paper));color:var(--lc);font-size:.78rem;font-weight:700;white-space:nowrap;margin-top:4px}
 .ltog .chev{font-style:normal;font-size:.9rem;transition:transform .2s;display:inline-block}
 details.layer[open] .ltog .chev{transform:rotate(180deg)}
@@ -246,22 +297,29 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 .lbody{padding:4px 20px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--lc) 2.5%,var(--paper));display:grid;gap:16px}
 .lgrp{display:grid;gap:10px;padding-top:12px}
 .lgrp-h{font-size:.8rem;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
-.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
 .subcard{display:grid;gap:6px;align-content:start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.subcard.is-gap{border-style:dashed;background:color-mix(in srgb,#b7791f 4%,var(--surface,#fff))}
 .subcard:hover,.subcard:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);outline:none;text-decoration:none}
 .subcard:hover *,.subcard:focus-visible *{text-decoration:none}
 .subcard:hover .sc-top b{color:var(--lc)}
 .sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.sc-top b{font-size:.96rem;line-height:1.45;color:var(--ink)}
+.sc-top b{font-size:.95rem;line-height:1.45;color:var(--ink)}
 .sc-top b::after{content:" ←";color:var(--lc);font-weight:700;opacity:.75}
 .sc-tag{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--lc) 10%,var(--paper));color:var(--lc);white-space:nowrap;flex:none}
+.sc-tag.gap{background:#fbeed2;color:#7a4b06}
 .subcard p{margin:0;font-size:.82rem;line-height:1.75;color:var(--ink-2)}
 
-/* Bottom section: subtle crisis note + 3 trust promises at the very bottom */
-.bottom-meta{margin-top:var(--s10);padding-top:var(--s6);border-top:1px solid var(--line);display:grid;gap:14px}
-.crisis-bar{padding:11px 16px;border-radius:12px;border:1px solid color-mix(in srgb,#2F6B4F 35%,var(--line));background:color-mix(in srgb,#2F6B4F 6%,var(--surface));font-size:.86rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.crisis-bar a{color:#2F6B4F;font-weight:700;text-decoration:none}
-@media (prefers-color-scheme:dark){.crisis-bar a{color:#78c89e}}
+/* Standalone People's Help & Mutual Aid Section (separate from the 5 research layers) */
+.hamyari-sec{--lc:#2F6B4F;margin-top:var(--s8);padding:20px;border-radius:16px;border:1.5px solid color-mix(in srgb,#2F6B4F 42%,var(--line));background:color-mix(in srgb,#2F6B4F 5%,var(--surface,#fff));display:grid;gap:14px}
+.hamyari-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.hamyari-head h2{margin:0;font-size:clamp(1.18rem,2.4vw,1.42rem);color:var(--ink)}
+.hamyari-head a{font-size:.84rem;font-weight:700;color:#2F6B4F;text-decoration:none}
+.hamyari-head a:hover{text-decoration:underline}
+.hamyari-lead{margin:0;font-size:.9rem;line-height:1.85;color:var(--ink-2);max-width:74ch}
+
+/* Bottom trust promises */
+.bottom-meta{margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid var(--line);display:grid;gap:14px}
 .promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .promise li{padding:13px 15px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line);font-size:.84rem;line-height:1.8;color:var(--ink-2)}
 .promise b{display:block;color:var(--ink);margin-bottom:2px;font-size:.9rem}
@@ -271,6 +329,7 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
   .lnum{width:34px;height:34px;font-size:1rem}
   .ltog{grid-column:1/-1;justify-self:start;margin-top:2px}
   .lbody{padding:4px 14px 16px}
+  .hamyari-sec{padding:15px}
   .promise{grid-template-columns:1fr}
 }
 </style>
@@ -303,15 +362,22 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 __LAYERS__
  </div>
 
- <section class="bottom-meta" aria-label="کمک فوری و اصول دانش‌سرا">
-  <div class="crisis-bar">
-   <span>اگر همین الان در فشار شدید روانی یا بحران هستی، لازم نیست مقاله بخوانی:</span>
-   <a href="psy/topics/crisis.html">راهنمای گام‌به‌گام کمک فوری (۱۱۵ و ۱۲۳) ←</a>
+ <section class="hamyari-sec" id="hamyari" aria-label="همیاری و کمک عملی به مردم">
+  <div class="hamyari-head">
+   <h2>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم</h2>
+   <a href="core/hamyari.html">ورود به درگاه کامل همیاری ←</a>
   </div>
+  <p class="hamyari-lead">بخشِ جداگانه برای کمک مستقیم به مردم همین امروز: کمک فوری در بحران، راهنماها و داده‌هایی که همه باید بدانند، تصمیم‌ها و همیاریِ محلی، و مسیر بی‌ردیابی برای رساندن مشکلات مردم ایران به اولویت‌های دانش‌سرا.</p>
+  <div class="subgrid">
+__HAMYARI__
+  </div>
+ </section>
+
+ <section class="bottom-meta" aria-label="اصول دانش‌سرا">
   <ul class="promise">
    <li><b>کاملاً بی‌نام و امن</b>نه حساب کاربری، نه ایمیل، نه ردیاب؛ همه‌چیز روی دستگاه خودت کار می‌کند.</li>
    <li><b>هر حرف با منبع و اعتبار</b>کنار هر ادعا منبع و درجهٔ اطمینانش هست تا مجبور نباشی حرف کسی را چشم‌بسته باور کنی.</li>
-   <li><b>روراست با نادانسته‌ها</b>هرجا داده نداریم یا میان پژوهشگران اختلاف هست، صریح نوشته‌ایم.</li>
+   <li><b>روراست با نادانسته‌ها</b>هرجا داده نداریم یا علمِ پایه‌اش خالی است، صریح نشانش داده‌ایم تا با هم کاملش کنیم.</li>
   </ul>
  </section>
 </main>
@@ -324,7 +390,6 @@ __LAYERS__
   const bClose = document.getElementById("btnCollapseAll");
   if (bOpen) bOpen.addEventListener("click", () => all().forEach(d => { d.open = true; }));
   if (bClose) bClose.addEventListener("click", () => all().forEach(d => { d.open = false; }));
-  // Open matching layer when navigated via hash (#layer-1 .. #layer-5)
   const openHash = () => {
     const h = location.hash.slice(1);
     if (!h) return;
@@ -339,6 +404,6 @@ __LAYERS__
 </html>
 '''
 
-out = PAGE.replace('__LAYERS__', '\n'.join(render_layer(l) for l in LAYERS))
+out = PAGE.replace('__LAYERS__', '\n'.join(render_layer(l) for l in LAYERS)).replace('__HAMYARI__', hamyari_html)
 open(f'{R}/index.html', 'w', encoding='utf-8').write(out)
-print('index.html rebuilt:', len(out) // 1024, 'KB;', len(LAYERS), 'expandable layers')
+print('index.html rebuilt:', len(out) // 1024, 'KB;', len(LAYERS), 'expandable layers + standalone hamyari section')
