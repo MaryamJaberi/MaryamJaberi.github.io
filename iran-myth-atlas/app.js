@@ -82,13 +82,30 @@ const STORY_META = {
   'MYTH-0069': { title: 'عصای شکوفه‌دار هارون ↔ سرو کاشمر زرتشت', hook: 'معجزه گیاهی به عنوان گواه پیامبری: عصای بادام‌دار هارون و سرو بهشتی کاشمر', icon: '🌱', cat: 'abrahamic', featured: false },
   'MYTH-0070': { title: 'فروهر (فَرَوَشی) ↔ فرشته نگهبان و دایمون', hook: 'اندیشه همزاد و نگهبان نورانی هر انسان از فروردین‌یشت اوستا تا سقراط و ادیان ابراهیمی', icon: '🪽', cat: 'iran', featured: false },
   'MYTH-0071': { title: 'بت‌شکنی و یکتاپرستی: ابراهیم، آخناتون و زرتشت', hook: 'سه انقلاب بزرگ تاریخ اندیشه از مصر (۱۳۵۰ پ.م.) و ایران (گات‌ها) تا ابراهیم', icon: '☀️', cat: 'abrahamic', featured: false },
-  'MYTH-0072': { title: 'اسب تروا ↔ صندوق‌های اسفندیار و خمره‌های علی‌بابا', hook: 'قبلاً: ۲۰۰ سبد فتح یافا در مصر (۱۴۵۰ پ.م.) ← اسب تروا ← رویین‌دژ شاهنامه ← علی‌بابا!', icon: '🐴', cat: 'heroes', featured: false }
+  'MYTH-0072': { title: 'اسب تروا ↔ صندوق‌های اسفندیار و خمره‌های علی‌بابا', hook: 'قبلاً: ۲۰۰ سبد فتح یافا در مصر (۱۴۵۰ پ.م.) ← اسب تروا ← رویین‌دژ شاهنامه ← علی‌بابا!', icon: '🐴', cat: 'heroes', featured: false },
+  'MYTH-0073': { title: 'دختر نارنج و ترنج ↔ عشق سه پرتقال', hook: 'قصه محبوب سراسر ایران (مارزلف 408) و همتای دقیقش در پنتامرون ایتالیا (۱۶۳۴)', icon: '🍊', cat: 'world_regions', featured: false },
+  'MYTH-0074': { title: 'مَم و زین (شاهکار عاشقانه کردی)', hook: 'آشنایی در جشن نوروز، فتنه‌انگیزی بکو و پیوند ادبیات کردی با عاشقانه‌های ایران', icon: '💐', cat: 'world_regions', featured: false },
+  'MYTH-0075': { title: 'چاکر و گوهرام و هانی و شه‌مرید (بلوچستان)', hook: 'حماسه سی‌ساله پیمان مهمان‌نوازی و عاشقانه پهلوانی در مکران و بلوچستان', icon: '🪕', cat: 'world_regions', featured: false },
+  'MYTH-0076': { title: 'سمک عیار و امیر ارسلان نامدار', hook: 'دنیای عیاران، نقالی قهوه‌خانه‌ای و شیشه عمر فولادزره دیو در ایران', icon: '🗡️', cat: 'world_regions', featured: false },
+  'MYTH-0077': { title: 'شنگول و منگول ↔ گرگ و هفت بزغاله و ببر', hook: 'پیوند اثبات‌شده فیلوژنتیک (ATU 123): ایران، آلمان (گریم)، چین و نیای شنل‌قرمزی!', icon: '🐐', cat: 'world_regions', featured: false },
+  'MYTH-0078': { title: 'کچل زیرک و دیو در اقوام ایران', hook: 'لرستان، گیلان، آذربایجان و خراسان: قهرمان حیله‌گر مردمی در برابر دیو و شاه', icon: '🎭', cat: 'world_regions', featured: false },
+  'MYTH-0079': { title: 'آنان‌سی عنکبوت و صندوق قصه‌های جهان (آفریقا)', hook: 'چگونه عنکبوت باهوش قوم آکان در غنا همه داستان‌های دنیا را از آسمان آورد!', icon: '🕷️', cat: 'world_regions', featured: false },
+  'MYTH-0080': { title: 'حماسه سوندیاتا کیتا: شیرِ مالی (آفریقا)', hook: 'کودکِ ناتوان در راه رفتن که درخت بائوباب را کند و امپراتوری مالی را ساخت', icon: '🦁', cat: 'world_regions', featured: false },
+  'MYTH-0081': { title: 'حماسه مواندو (آفریقای مرکزی — کنگو)', hook: 'کودک سخن‌گو در طبل روی رودخانه و سفر به جهان زیرین برای آشتی', icon: '🥁', cat: 'world_regions', featured: false },
+  'MYTH-0082': { title: 'غواص زمین (بومیان آمریکا ↔ سیبری و هند)', hook: 'سفر ۱۵٬۰۰۰ ساله موتیف برزکین C6 از واراهای هند و سیبری تا جزیره لاک‌پشت آمریکا!', icon: '🐢', cat: 'world_regions', featured: false },
+  'MYTH-0083': { title: 'پنج خورشید آزتک و کتسالكواتل (مکزیک)', hook: 'چهار جهان پیشین و فداکاری ایزد فروتن در آتش تئوتیئواکان برای خورشید پنجم', icon: '☀️', cat: 'world_regions', featured: false },
+  'MYTH-0084': { title: 'ویراکوچا و طلوع اینکا در تیتیکاکا (آند)', hook: 'آفرینش انسان از سنگ و یافتن شهر کوسکو با عصای زرین در آمریکای جنوبی', icon: '🏔️', cat: 'world_regions', featured: false },
+  'MYTH-0085': { title: 'سون ووکونگ (پادشاه میمون‌ها) ↔ هانومان', hook: 'پیوند جاده ابریشم میان هانومان رامایانای هند و میمون افسانه‌ای چین', icon: '🐒', cat: 'world_regions', featured: false },
+  'MYTH-0086': { title: 'بانوی ماه (چانگ‌اِ چین) و کاگویا (ژاپن)', hook: 'دو افسانه شاعرانه شرق آسیا درباره ماه، اکسیر جاودانگی و کوه فوجی', icon: '🌕', cat: 'world_regions', featured: false },
+  'MYTH-0087': { title: 'دانگون و خرسِ صبور در غار (کره باستان)', hook: 'آزمون صدروزه تاریکی با سیر و برنجاسف و بنیان‌گذاری نخستین پادشاهی کره', icon: '🐻', cat: 'world_regions', featured: false },
+  'MYTH-0088': { title: 'زمان رویا (استرالیا) و ماهی مائویی (پلینزی)', hook: 'آفرینش قاره استرالیا با «خطوط آواز» و بالا کشیدن جزایر نیوزیلند با قلاب!', icon: '🌏', cat: 'world_regions', featured: false }
 };
 
 const CATEGORIES = [
   { id: 'all', label: 'همه قصه‌ها' },
   { id: 'iran', label: 'محور ایران‌زمین' },
   { id: 'abrahamic', label: 'ادیان ابراهیمی' },
+  { id: 'world_regions', label: '۵ قاره و اقوام ایران' },
   { id: 'folktales', label: 'افسانه‌ها و عاشقانه‌ها' },
   { id: 'heroes', label: 'قهرمانان و حماسه‌ها' },
   { id: 'creation', label: 'آفرینش، مرگ و کیهان' }
@@ -366,11 +383,38 @@ function renderStoryPage() {
       ${heroImg ? `<img class="story-hero-img" src="${heroImg}" alt="${meta.title}" />` : ''}
     </div>
 
+    <!-- SCIENTIFIC CLASSIFICATION CODES (ATU / THOMPSON / BEREZKIN / MARZOLPH) -->
+    ${(story.atu_code || story.thompson_motifs || story.berezkin_codes || story.marzolph_code) ? `
+      <div class="sci-codes-bar">
+        ${story.atu_code && story.atu_code !== '—' ? `<span class="sci-code-pill"><strong>کد ATU:</strong> ${story.atu_code}</span>` : ''}
+        ${story.thompson_motifs && story.thompson_motifs !== '—' ? `<span class="sci-code-pill"><strong>موتیف تامپسون:</strong> ${story.thompson_motifs}</span>` : ''}
+        ${story.berezkin_codes && story.berezkin_codes !== '—' ? `<span class="sci-code-pill"><strong>کاتالوگ برزکین:</strong> ${story.berezkin_codes}</span>` : ''}
+        ${story.marzolph_code && story.marzolph_code !== '—' ? `<span class="sci-code-pill" style="border-color:var(--iran);"><strong>رده‌بندی مارزلف (ایران):</strong> ${story.marzolph_code}</span>` : ''}
+      </div>` : ''}
+
     <!-- FULL NARRATIVE ESSAY -->
     ${story.long_summary ? `
       <div class="story-narrative-box">
         <div style="font-weight:800; color:var(--iran); margin-bottom:8px; font-size:15px;">📖 داستان از چه قرار است؟ (نمای کامل و ریشه‌یابی)</div>
         <div>${story.long_summary}</div>
+      </div>` : ''}
+
+    <!-- AUTHENTIC PERSIAN CLASSICAL VERSES (GANJOOR) -->
+    ${(story.verses && story.verses.length) ? `
+      <div class="verses-box">
+        <div style="font-weight:800; color:var(--iran); font-size:14.5px;">📜 ابیات مستند در ادب فارسی (گنجور)</div>
+        ${story.verses.map(v => `
+          <div>
+            <div class="verse-row">
+              <span>${v.m1}</span>
+              <span>${v.m2}</span>
+            </div>
+            <div class="verse-meta" style="margin-top:5px;">
+              <span>${v.poet} — ${v.work}</span>
+              ${v.ganjoor_url ? `<a href="${v.ganjoor_url}" target="_blank" rel="noopener">مطالعه متن کامل در گنجور ↗</a>` : ''}
+            </div>
+          </div>
+        `).join('')}
       </div>` : ''}
 
     <!-- SECTION 1: INTERACTIVE ZOOMABLE MAP + STEP-BY-STEP JOURNEY -->

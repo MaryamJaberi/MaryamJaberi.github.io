@@ -298,6 +298,36 @@
     .variant-text { font-size: 13.5px; line-height: 1.9; color: var(--text); }
     .variant-link-text { font-size: 13px; line-height: 1.85; color: var(--muted); border-top: 1px solid var(--border); padding-top: 9px; margin-top: 2px; }
     .variant-meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .sci-codes-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 12px;
+    }
+    .sci-code-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .sci-code-pill strong { color: var(--primary); font-weight: 700; }
+    .verses-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--iran) 10%, var(--surface)), var(--surface-2));
+      border: 1px solid color-mix(in srgb, var(--iran) 45%, var(--border));
+      border-radius: var(--radius); padding: 18px 22px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .verse-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+      padding: 8px 12px; border-radius: 10px;
+      background: color-mix(in srgb, var(--bg) 55%, transparent);
+      font-size: 15px; font-weight: 600; text-align: center;
+    }
+    @media (max-width: 680px) { .verse-row { grid-template-columns: 1fr; gap: 6px; } }
+    .verse-meta {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 12px; color: var(--muted);
+    }
+    .verse-meta a { color: var(--iran); font-weight: 700; text-decoration: none; }
+    .verse-meta a:hover { text-decoration: underline; }
   </style>
   <script src="../earth-through-time/tabar/vendor/d3.min.js"></script>
   <script src="../earth-through-time/land.js"></script>
@@ -313,7 +343,7 @@
         <span class="brand-title">اطلس قصه‌های کهن جهان</span>
       </a>
       <nav class="nav">
-        <button class="nav-btn active" data-page="home">قصه‌ها (<span id="nav-count">۷۲</span>)</button>
+        <button class="nav-btn active" data-page="home">قصه‌ها (<span id="nav-count">۸۸</span>)</button>
         <button class="nav-btn" data-page="iran">نقشه ایران‌زمین</button>
         <button class="nav-btn" data-page="archives">زمین و تبارشناسی</button>
         <button id="theme-toggle" title="تغییر تم روشن / تیره">☀/☾</button>
