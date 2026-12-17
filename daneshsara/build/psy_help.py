@@ -8,7 +8,7 @@ CSS = ('<style>.ds-help{margin:32px 0;padding:18px 20px;border:2px solid var(--g
        '.ds-help ol{list-style:persian;margin:0;padding-inline-start:1.3em;display:grid;gap:6px}'
        '.ds-help .pro{margin-top:12px;padding:10px 14px;border-inline-start:4px solid var(--bad,#b3261e);background:color-mix(in srgb,var(--bad,#b3261e) 6%,transparent);border-radius:10px;font-size:.95rem}'
        '.ds-help .sos,.ds-help .base{margin:8px 0 0;font-size:.82rem;color:var(--muted,#667)}</style>')
-SOS = 'اگر فکر آسیب به خودت داری، تنها نمان: همین حالا با یک نفر مورد اعتماد حرف بزن و با اورژانس تماس بگیر (ایران ۱۱۵ و اورژانس اجتماعی ۱۲۳؛ هلند ۱۱۳).'
+SOS = 'اگر فکر آسیب به خودت داری، تنها نمان: همین حالا با یک نفر مورد اعتماد حرف بزن و با اورژانس تماس بگیر (ایران ۱۱۵ و اورژانس اجتماعی ۱۲۳؛ هلند ۱۱۳؛ کشورهای دیگر: <a href="crisis.html#now">فهرست خط‌های کمک</a>).'
 n = 0
 for slug, (title, steps, pro, base) in H.items():
     p = f'{R}/psy/topics/{slug}.html'

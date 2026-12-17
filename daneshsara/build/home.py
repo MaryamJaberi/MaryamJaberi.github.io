@@ -9,6 +9,14 @@ E = html.escape
 fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 
 reg = json.load(open(f'{R}/core/registry.json', encoding='utf-8'))['entries']
+# عددهای ویکی روان از همان جایی خوانده می‌شوند که صفحهٔ خود ویکی نشان می‌دهد، تا دو عدد متفاوت دیده نشود.
+def _psy_counts():
+    import json as _j, re as _r
+    s = open('psy/index.html', encoding='utf-8').read(); i = s.find('const W = '); j = s.find('\n', i)
+    w = _j.loads(s[i + 10:j].rstrip(';'))
+    tools = len(_r.findall(r'class="btn" href=', open('psy/tools/index.html', encoding='utf-8').read()))
+    return len(w['nfa']), len(w['P']), tools
+PSY_CONCEPTS, PSY_PAGES, PSY_TOOLS = _psy_counts()
 cnt = {}
 for v in reg.values():
     cnt[v['wiki']] = cnt.get(v['wiki'], 0) + 1
@@ -35,7 +43,7 @@ LAYERS = [
             (
                 'هفت ویکیِ علم (فعال)',
                 [
-                    ('psy/', 'روان‌شناسی', 'ذهن، هیجان، عادت، تروما و روابط انسانی (با ۲۱ ابزار تعاملی)', f'{fa(cnt.get("psy", 0))} مدخل + ۸۵ درس', False),
+                    ('psy/', 'روان‌شناسی', f'ذهن، هیجان، عادت، تروما و روابط انسانی (با {fa(PSY_TOOLS)} ابزار تعاملی)', f'{fa(PSY_CONCEPTS)} مفهوم + {fa(PSY_PAGES)} صفحه', False),
                     ('soc/', 'جامعه', 'اعتماد اجتماعی، کنش جمعی، نابرابری، نهادها و نظریهٔ بازی', f'{fa(cnt.get("soc", 0))} مدخل', False),
                     ('phil/', 'فلسفه', 'حقیقت، آزادی، اخلاق، عدالت، فلسفهٔ سیاسی و نقد ایدئولوژی', f'{fa(cnt.get("phil", 0))} مدخل', False),
                     ('tarikh/', 'تاریخ و ایران‌شناسی', 'از ایران باستان و مشروطه تا آبان ۱۳۹۸، جنگ‌ها و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل', False),
@@ -273,6 +281,14 @@ header.top .wrap{display:flex;align-items:center;gap:10px;min-height:var(--heade
 /* Clean minimal page header */
 .page-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:var(--s6) 0 var(--s4)}
 .page-top h1{font-size:clamp(1.85rem,4.5vw,2.5rem);margin:0;line-height:1.25}
+.page-top .pt-h{font-size:clamp(1.4rem,3.5vw,1.9rem);margin:0;line-height:1.3}
+.welcome{padding:var(--s6,32px) 0 var(--s2,8px);max-width:46em}
+.welcome h1{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0 0 10px;line-height:1.35}
+.welcome p{margin:0 0 16px;font-size:1.05rem;line-height:2;color:var(--ink-2)}
+.w-go{display:flex;flex-wrap:wrap;gap:10px}
+.w-go a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink);text-decoration:none;font-weight:600}
+.w-go a:hover{border-color:var(--primary);color:var(--primary)}
+.w-go a.w-main{background:var(--primary,#0a6b60);border-color:var(--primary,#0a6b60);color:var(--paper,#fff)}
 .layer-ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .layer-ctrls button{font:inherit;font-size:.82rem;padding:5px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink-2);cursor:pointer;transition:.15s}
 .layer-ctrls button:hover{border-color:var(--primary);color:var(--primary)}
@@ -350,8 +366,17 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 </div></header>
 
 <main class="wrap">
+ <section class="welcome" aria-labelledby="w-h">
+  <h1 id="w-h">علم دربارهٔ آدم و جامعه، به زبان ساده و با منبع</h1>
+  <p>اینجا جواب‌های کوتاه و مستند به پرسش‌های روزمره پیدا می‌کنی: چرا نگرانی رها نمی‌شود، چطور عادتی را ترک کنیم، کنترل در رابطه چه شکلی دارد. هر صفحه با یک کار کوچک برای همین امروز تمام می‌شود.</p>
+  <div class="w-go">
+   <a class="w-main" href="psy/">از روان‌شناسی شروع کن ←</a>
+   <a href="psy/topics/crisis.html">حالم خیلی بد است؛ کمک فوری</a>
+   <a href="#rings">همهٔ بخش‌ها</a>
+  </div>
+ </section>
  <div class="page-top" id="rings">
-  <h1>پنج لایهٔ دانش‌سرا</h1>
+  <h2 class="pt-h">پنج لایهٔ دانش‌سرا</h2>
   <div class="layer-ctrls">
    <button type="button" id="btnExpandAll">باز کردن همهٔ لایه‌ها</button>
    <button type="button" id="btnCollapseAll">بستن همه</button>

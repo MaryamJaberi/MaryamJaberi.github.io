@@ -140,6 +140,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { hide(); if
 GUARD = '\n(()=>{const c=document.querySelector(\'script[src$="core/nav.js"]\')||document.currentScript;if(!c)return;const s=document.createElement("script");s.src=new URL("guard.js",c.src).href;s.defer=true;document.head.appendChild(s)})();\n'
 # افزونه‌ها: plus.js (جست‌وجوی سراسری، نوار پیشرفت، لایه‌بندی مدخل‌ها)، qa.js، و guide.js فقط در صفحه‌هایی که #exp دارند
 EXTRAS = ''.join('\n(()=>{const c=document.querySelector(\'script[src$="core/nav.js"]\')||document.currentScript;if(!c)return;' + cond + 'const s=document.createElement("script");s.src=new URL("' + f + '",c.src).href;s.defer=true;document.head.appendChild(s)})();\n'
-                 for f, cond in [('plus.js', ''), ('qa.js', ''), ('guide.js', 'if(!document.getElementById("exp"))return;')] if os.path.exists('core/' + f))
+                 for f, cond in [('plus.js', ''), ('qa.js', ''), ('ux.js', ''), ('guide.js', 'if(!document.getElementById("exp"))return;')] if os.path.exists('core/' + f))
 open('core/nav.js', 'w', encoding='utf-8').write(JS.replace('__NAV__', json.dumps(NAV, ensure_ascii=False)) + GUARD + EXTRAS)
 print(f'core/preview.json: {len(P)} pages, {len(C)} concepts, {os.path.getsize("core/preview.json") // 1024} KB; core/nav.js {os.path.getsize("core/nav.js") // 1024} KB')
