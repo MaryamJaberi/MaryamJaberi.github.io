@@ -75,10 +75,13 @@ L2_SPECS = [
     ('econ',   'اقتصاد و معیشت ایران',              'آمار تورم، فقر، نابرابری درآمد، مسکن و اقتصاد سیاسی ایران'),
     ('env',    'محیط‌زیست، آب و انرژی ایران',       'داده‌های بحران آب، فرونشست، آلودگی هوا و ناترازی انرژی'),
     ('law',    'حقوق و قضا در ایران',               'داده‌های قضایی، کودک‌همسری، زندانیان و قوانین ایران'),
-    ('health', 'سلامت و آموزش در ایران',            'آمار درمان، مدارس، دانشگاه‌ها و مهاجرت تخصصی'),
+    ('health', 'سلامت و درمان در ایران',           'آمار درمان، دارو، بیمارستان و بهداشت عمومی در ایران'),
+    ('edu',    'آموزش، دانشگاه و پژوهش در ایران',   'داده‌های مدارس، دانشگاه، سواد علمی و مهاجرت تخصصی'),
+    ('intl',   'روابط بین‌الملل و امنیت در ایران',  'تحریم‌ها، سیاست خارجی، اثر جنگ‌ها و امنیت مدنی ایران'),
     ('tech',   'فناوری، اینترنت و حریم خصوصی ایران','داده‌های فیلترینگ، قطعی اینترنت و حقوق دیجیتال در ایران'),
     ('policy', 'سنجش عواقب قوانین در ایران',        'بررسی علمیِ عواقب واقعی قوانین تصویب‌شده در ایران'),
 ]
+DISC_COUNT = len(L2_SPECS)
 l2_active, l2_gaps = [], []
 for did, title, desc in L2_SPECS:
     tag, is_gap = l2_tag(did)
@@ -96,7 +99,9 @@ L3_SPECS = [
     ('econ',   False, 'بحران اقتصاد، تورم و فساد ساختاری',  'تورم، بیکاری، مسکن، بدهی خانوار و رانت نفتی'),
     ('env',    False, 'بحران آب، فرونشست، هوا و انرژی',     'آلودگی هوا، خشکی تالاب‌ها، ناترازی برق و گاز'),
     ('law',    False, 'بی‌قانونی، قضا و حقوق شهروندی',      'دادرسی ناعادلانه، زندان، کودک‌همسری و حقوق زنان'),
-    ('health', False, 'بحران درمان، آموزش و مهاجرت نخبگان', 'هزینهٔ درمان، فرسودگی مدارس و خروج متخصصان'),
+    ('health', False, 'بحران درمان، دارو و سلامت عمومی',    'هزینهٔ درمان، کمبود دارو و فرسودگی زیرساخت بیمارستانی'),
+    ('edu',    False, 'بحران آموزش، دانشگاه و مهاجرت نخبگان','فرسودگی مدارس، افت آموزش علمی و خروج متخصصان'),
+    ('intl',   False, 'تحریم، انزوای خارجی و نبود نظارت مدنی','اثر تحریم‌های پایدار، تنش نظامی و نبود کنترل مدنی بر نیروهای مسلح'),
     ('tech',   False, 'قطع اینترنت، فیلترینگ و شنود بی‌حکم','آسیب معیشتی، روانی و امنیتی سانسور دیجیتال'),
     ('policy', False, 'قانون‌گذاریِ بدون سنجش عواقب',       'تصویب قوانین مبهم و پرهزینه بدون ارزیابی علمیِ پیشینی'),
 ]
@@ -110,7 +115,9 @@ L4_SPECS = [
     ('law',    'حقوق، قانون موقت و عدالت انتقالی',    'صندلی حقوق‌دانان، اصول دولت موقت، دادرسی و امنیت بدون انتقام'),
     ('econ',   'اقتصاد، بانک مرکزی و معیشت روز بعد',  'تثبیت ارز، بودجهٔ شفاف، صندوق ثروت ملی و حمایت از اقشار آسیب‌پذیر'),
     ('env',    'آب، انرژی، زیرساخت و عدالت بین‌نسلی', 'سرپا نگه داشتن برق، آب، حمل‌ونقل و حفاظت قانونی از محیط‌زیست'),
-    ('health', 'درمان، بیمارستان و بازسازی آموزش',    'تأمین دارو، نظام سلامت و بازسازی مدارس و دانشگاه‌ها'),
+    ('health', 'درمان، دارو و نظام سلامت',            'تأمین دارو، بیمارستان‌ها، بیمهٔ پایه و بهداشت همگانی'),
+    ('edu',    'آموزش، دانشگاه آزاد و پژوهش',         'بازسازی مدارس، استقلال دانشگاه‌ها و بازگشت نخبگان'),
+    ('intl',   'سیاست خارجی، رفع تحریم و کنترل مدنی', 'دیپلماسی متوازن، عادی‌سازی اقتصادی و پاسخ‌گویی نیروهای مسلح'),
     ('psy',    'سلامت روان و التیام جمعی',            'بازتوانی ترومای جمعی، حمایت از خانواده‌های داغدار و کودکان'),
     ('soc',    'نهادهای مدنی، اصناف و اعتمادسازی',    'بازسازی سرمایهٔ اجتماعی، شوراهای محلی و همبستگی صنفی'),
     ('zaban',  'رسانهٔ مستقل و نگارش سادهٔ قوانین',   'آزادی اطلاعات، گزارش‌دهی بی‌طرف و زبان روشنِ قانونی'),
@@ -133,10 +140,10 @@ LAYERS = [
         'id': 'layer-1',
         'color': 'var(--fam-psy)',
         'title': 'علم به زبان ساده',
-        'subtitle': '۷ ویکیِ فعال + ۶ جای خالیِ علمی (اولویت از لایهٔ ۳ و قانون اساسی)',
+        'subtitle': f'۷ ویکیِ فعال + {fa(DISC_COUNT - 7)} جای خالیِ علمی (اولویت از لایهٔ ۳ و قانون اساسی)',
         'desc': (
             'پیش از داوری دربارهٔ ایران یا نوشتن قانون اساسی، سازوکارهای پایهٔ انسان، جامعه و قانون را با منبع درجه‌بندی‌شده می‌شناسیم. '
-            'هفت ویکیِ علمیِ فعال اینجا هستند و شش رشتهٔ غایبِ ضروری به‌شکل جای خالیِ روشن مشخص شده‌اند.'
+            f'هفت ویکیِ علمیِ فعال اینجا هستند و {fa(DISC_COUNT - 7)} رشتهٔ غایبِ ضروری به‌شکل جای خالیِ روشن مشخص شده‌اند.'
         ),
         'open': True,
         'groups': [
@@ -162,15 +169,17 @@ LAYERS = [
                 ],
             ),
             (
-                '۶ جای خالیِ علمی (ببین چرا در اولویت‌اند ← لایهٔ ۳)',
+                f'{fa(DISC_COUNT - 7)} جای خالیِ علمی (ببین چرا در اولویت‌اند ← لایهٔ ۳)',
                 True,
                 [
                     ('iran/problems.html#d-law', 'حقوق اساسی، قضا و قانون‌گذاری تطبیقی', 'تفکیک قوا، دادگاه قانون اساسی، حقوق بنیادین و تجربهٔ ۲۰۰+ قانون اساسی جهان', 'جای خالی · قانون اساسی', True),
                     ('iran/problems.html#d-econ', 'اقتصاد سیاسی، مالیه و معیشت', 'استقلال بانک مرکزی، شفافیت بودجه، صندوق ثروت ملی، تورم و منع رانت', 'جای خالی · قانون اساسی', True),
                     ('iran/problems.html#d-env', 'محیط‌زیست، آب و عدالت بین‌نسلی', 'حق آب، فرونشست، آلودگی هوا، ناترازی انرژی و حق نسل‌های آینده', 'جای خالی · قانون اساسی', True),
+                    ('iran/problems.html#d-intl', 'روابط بین‌الملل، دفاع و امنیت مدنی', 'سیاست خارجی، رفع تحریم، پیشگیری از جنگ و کنترل مدنی بر نیروهای مسلح', 'جای خالی · قانون اساسی', True),
                     ('iran/problems.html#d-tech', 'فناوری، حریم خصوصی و حقوق دیجیتال', 'ممنوعیت قطع اینترنت و شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-policy', 'سیاست‌گذاری و سنجش پیشینی عواقب قانون', 'ارزیابی علمی (RIA) عواقب اقتصادی، اجتماعی و روانیِ هر قانون پیش از تصویب', 'جای خالی · کمیتهٔ علمی', True),
-                    ('iran/problems.html#d-health', 'سلامت و آموزش', 'نظام درمان، بهداشت عمومی و آموزش‌وپرورش', 'جای خالی · اولویت', True),
+                    ('iran/problems.html#d-policy', 'سیاست‌گذاری و سنجش پیشینی عواقب قانون', 'ارزیابی علمی عواقب اقتصادی، اجتماعی و روانیِ هر قانون پیش از تصویب', 'جای خالی · کمیتهٔ علمی', True),
+                    ('iran/problems.html#d-health', 'سلامت و درمان', 'نظام درمان، دارو، بیمارستان و بهداشت عمومی', 'جای خالی · اولویت', True),
+                    ('iran/problems.html#d-edu', 'آموزش، دانشگاه و پژوهش', 'مدارس، استقلال دانشگاه، سواد علمی و بازگشت نخبگان', 'جای خالی · اولویت', True),
                 ],
             ),
         ],
@@ -180,7 +189,7 @@ LAYERS = [
         'id': 'layer-2',
         'color': 'var(--fam-bio)',
         'title': 'علم دربارهٔ ایران',
-        'subtitle': 'آمارها، پژوهش‌ها و کتابخانهٔ ایران به تفکیک ۱۳ رشتهٔ علمی',
+        'subtitle': f'آمارها، پژوهش‌ها و کتابخانهٔ ایران به تفکیک {fa(DISC_COUNT)} رشتهٔ علمی',
         'desc': (
             'همهٔ آمارهای کیفیت‌سنجی‌شده (A تا D) و مدخل‌های علمی ایران دقیقاً بر اساس رشته‌های لایهٔ اول چیده شده‌اند '
             'تا در هر علم ببینیم دربارهٔ ایران چه می‌دانیم، چطور به هم وصل‌اند و کدام رشته‌ها هنوز به داده نیاز دارند.'
@@ -204,7 +213,7 @@ LAYERS = [
         'id': 'layer-3',
         'color': 'var(--fam-soc)',
         'title': 'مشکل‌ها و آسیب‌های امروز ما',
-        'subtitle': '۲۴ گره، زنجیره‌های علّی، آبان ۹۸ و جنگ‌ها بر اساس ۱۳ رشته',
+        'subtitle': f'۲۴ گره، زنجیره‌های علّی، آبان ۹۸ و جنگ‌ها بر اساس {fa(DISC_COUNT)} رشته',
         'desc': (
             'این لایه موتورِ اولویت‌بندیِ کل دانش‌سراست: همهٔ آسیب‌ها و بحران‌های ایران بر پایهٔ رشته‌های علمی چیده شده‌اند '
             'تا هرجا آسیبی هست که علمِ پایه‌اش در لایهٔ ۱ و ۲ غایب است، دقیقاً اولویتِ ساخت مشخص شود.'
@@ -231,7 +240,7 @@ LAYERS = [
         'subtitle': 'کارگاه قانون اساسی به زبان ساده + نهادها، متخصصان و نقشهٔ روزِ بعد',
         'desc': (
             'در این لایه دو کارِ اصلیِ ساخت فردا کنار هم آمده‌اند: نخست «کارگاه نوشتن قانون اساسی ایران به زبان ساده» با داستان‌های واقعی، رأی ۴گانه و کمیتهٔ بررسی علمی عواقب؛ '
-            'و سپس همهٔ نهادهای «ساخت ایران»، «نقشهٔ روزِ بعد» و «صندلی‌های تخصصی» روی همان ۱۳ رشتهٔ علمی.'
+            f'و سپس همهٔ نهادهای «ساخت ایران»، «نقشهٔ روزِ بعد» و «صندلی‌های تخصصی» روی همان {fa(DISC_COUNT)} رشتهٔ علمی.'
         ),
         'open': False,
         'groups': [
@@ -244,8 +253,8 @@ LAYERS = [
                     ('sakht/constitution.html#propose', 'پیشنهاد اصل، تبصره یا داستان جدید', 'ثبت اصل پیشنهادی به زبان ساده با داستان زندگی روزمره (بی‌ردیابی روی دستگاه خودت)', 'مشارکت شهروندی', False),
                 ],
             ),
-            ('نهادها، متخصصان و نقشهٔ روزِ بعد (رشته‌های فعال)', False, l4_active),
-            ('رشته‌های در نوبت تکمیلِ صندلی و نهاد', True, l4_gaps),
+            (f'نهادها، متخصصان و نقشهٔ روزِ بعد — {fa(len(l4_active))} رشتهٔ فعال از {fa(DISC_COUNT)} رشته', False, l4_active),
+            (f'{fa(len(l4_gaps))} رشتهٔ در نوبت تکمیلِ صندلی و نهاد', True, l4_gaps),
             (
                 'کتابخانه و منابعِ راه‌حل، قانون اساسی و ساخت فردا',
                 False,
@@ -346,8 +355,8 @@ PAGE = r'''<!doctype html>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دانش‌سرا — از علم ساده تا ساختن سیمرغ</title>
-<meta name="description" content="دانش‌سرا: پنج لایهٔ هم‌تراز بر پایهٔ ۱۳ رشتهٔ علمی از علم ساده و آمار ایران تا آسیب‌ها، قانون اساسی به زبان ساده، ساخت فردا و سیمرغ، همراه با بخش همیاری مردم.">
+<title>دانش‌سرا — شناخت علمی ایران، حل بحران‌ها و ساختن فردا</title>
+<meta name="description" content="دانش‌سرا: پنج لایهٔ به‌هم‌پیوسته از شناخت علمی و آمار واقعی ایران تا ریشه‌یابی بحران‌ها، نوشتن قانون اساسی به زبان ساده، ساخت فردا و سیمرغ، همراه با درگاه همیاری.">
 <link rel="stylesheet" href="core/design/tokens.css">
 <style>
 *{box-sizing:border-box}
@@ -365,17 +374,9 @@ header.top .wrap{display:flex;align-items:center;gap:10px;min-height:var(--heade
 .theme-btn:hover{border-color:var(--primary);color:var(--primary)}
 
 /* Welcome hero */
-.welcome{padding:var(--s5,24px) 0 var(--s2,8px);max-width:48em}
-.welcome h1{font-size:clamp(1.6rem,4.2vw,2.3rem);margin:0 0 8px;line-height:1.35}
-.welcome p{margin:0 0 14px;font-size:1rem;line-height:1.95;color:var(--ink-2)}
-.w-go{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.w-go a{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
-.w-go a:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
-.w-go a.w-main{background:var(--primary);border-color:var(--primary);color:var(--paper)}
-.w-go a.w-main:hover{opacity:.92;color:var(--paper)}
-.w-go a.w-crisis{border-color:color-mix(in srgb,var(--ok) 48%,var(--line-strong));background:color-mix(in srgb,var(--ok) 9%,var(--surface));color:var(--ok)}
-.w-go a.w-sub{background:transparent;border-color:transparent;color:var(--ink-2);padding-inline:10px}
-.w-go a.w-sub:hover{background:var(--surface-subtle);color:var(--primary)}
+.welcome{padding:var(--s5,24px) 0 var(--s1,4px);max-width:52em}
+.welcome h1{font-size:clamp(1.55rem,4vw,2.2rem);margin:0 0 8px;line-height:1.32}
+.welcome p{margin:0;font-size:.98rem;line-height:1.9;color:var(--ink-2)}
 
 /* 5-layer header & causal thread */
 .page-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:var(--s5) 0 var(--s2)}
@@ -438,6 +439,11 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 .hamyari-head a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:700;color:var(--ok);text-decoration:none;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
 .hamyari-head a:hover{background:color-mix(in srgb,var(--ok) 10%,var(--surface));text-decoration:none}
 .hamyari-lead{margin:0;font-size:.89rem;line-height:1.85;color:var(--ink-2);max-width:74ch}
+@media (min-width:860px){
+  .hamyari-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .hamyari-grid .subcard:nth-child(-n+3){grid-column:span 2}
+  .hamyari-grid .subcard:nth-child(n+4){grid-column:span 3}
+}
 
 /* Bottom trust promises */
 .bottom-meta{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--line);display:grid;gap:14px}
@@ -446,15 +452,21 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 .promise b{display:block;color:var(--ink);margin-bottom:2px;font-size:.9rem}
 
 @media (max-width:720px){
-  .welcome{padding:var(--s4) 0 var(--s2)}
-  .welcome p{font-size:.94rem;line-height:1.85;margin-bottom:12px}
-  .page-top{padding:var(--s3) 0 var(--s2)}
-  .ds-sb,.ds-mapb,.theme-btn,.layer-ctrls button{min-height:38px;padding:6px 12px;display:inline-flex;align-items:center}
+  .welcome{padding:14px 0 4px}
+  .welcome h1{font-size:1.35rem;margin-bottom:5px}
+  .welcome p{font-size:.88rem;line-height:1.75}
+  .page-top{padding:12px 0 6px;gap:6px}
+  .page-top .pt-h{font-size:1.2rem}
+  .flow-thread{font-size:.73rem;margin-bottom:8px;gap:2px 6px}
+  .ds-sb,.ds-mapb,.theme-btn,.layer-ctrls button{min-height:36px;padding:4px 10px;font-size:.77rem;display:inline-flex;align-items:center}
   .ds-sb kbd{display:none}
-  summary.lhead{grid-template-columns:34px minmax(0,1fr);padding:12px 14px;gap:10px}
-  .lnum{width:34px;height:34px;font-size:1rem}
-  .ltog{grid-column:1/-1;justify-self:start;margin-top:2px}
-  .lbody{padding:10px 14px 14px}
+  summary.lhead{grid-template-columns:30px minmax(0,1fr) auto;padding:10px 12px;gap:8px;align-items:center}
+  .lnum{width:30px;height:30px;font-size:.95rem;border-radius:9px}
+  .ltitle{font-size:.98rem}
+  .lsub{font-size:.73rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ltog{padding:3px 8px;font-size:.69rem;gap:4px}
+  .lbody{padding:10px 12px 12px;gap:10px}
+  .ldesc{font-size:.82rem;line-height:1.7}
   .hamyari-sec{padding:15px}
   .promise{grid-template-columns:1fr}
 }
@@ -479,13 +491,8 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 
 <main class="wrap">
  <section class="welcome" aria-labelledby="w-h">
-  <h1 id="w-h">علم دربارهٔ آدم و جامعه، به زبان ساده و با منبع</h1>
-  <p>اینجا از شناخت ذهن و جامعه تا داده‌های واقعی ایران، ریشه‌یابی بحران‌ها، نوشتن قانون اساسی به زبان ساده و همیاری امروز را بی‌نام و با منبع درجه‌بندی‌شده کنار هم می‌بینی.</p>
-  <div class="w-go">
-   <a class="w-main" href="psy/">از روان‌شناسی شروع کن ←</a>
-   <a class="w-crisis" href="psy/topics/crisis.html">حالم خیلی بد است؛ کمک فوری</a>
-   <a class="w-sub" href="sakht/constitution.html">کارگاه قانون اساسی ←</a>
-  </div>
+  <h1 id="w-h">شناخت علمی ایران، حل بحران‌ها و ساختن فردا</h1>
+  <p>پنج لایهٔ به‌هم‌پیوسته برای عبور از تاریکی و تکرار خطا: از علم پایه و داده‌های واقعی ایران تا ریشه‌یابی بحران‌های امروز، نوشتن قانون اساسی به زبان ساده و همبستگی جمعیِ بی‌چهره — در کنار درگاه همیاری همین امروز.</p>
  </section>
 
  <div class="page-top" id="rings">
@@ -514,7 +521,7 @@ __LAYERS__
    <a href="core/hamyari.html">ورود به درگاه کامل همیاری ←</a>
   </div>
   <p class="hamyari-lead">بخشِ جداگانه برای کمک مستقیم به مردم همین امروز: کمک فوری در بحران، راهنماها و داده‌هایی که همه باید بدانند، همیاریِ محلی و مسیر بی‌ردیابی برای رساندن مشکلات مردم ایران به اولویت‌های دانش‌سرا.</p>
-  <div class="subgrid">
+  <div class="subgrid hamyari-grid">
 __HAMYARI__
   </div>
  </section>

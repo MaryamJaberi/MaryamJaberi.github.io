@@ -1,6 +1,5 @@
 /* دانش‌سرا — کمک‌های خوانایی (برنامهٔ اصلاحی آذر ۱۴۰۵). از nav.js بار می‌شود؛ دستی ویرایش‌پذیر است.
    - موبایل: فهرست صفحه و دکمه‌های «صفحه‌های همین موضوع» بسته می‌مانند تا متن زود شروع شود
-   - دکمهٔ «متن بزرگ‌تر» (در همین مرورگر به خاطر می‌ماند)
    - دکمهٔ «نسخهٔ چاپی» و برگهٔ چاپ تمیز در صفحه‌های مقاله
    - خط «بی‌نام و بدون ثبت‌نام» بالای ابزارهای ویکی روان */
 (() => {
@@ -18,7 +17,6 @@ css.textContent = `
 .ux-tools{display:inline-flex;gap:6px;flex-wrap:wrap}
 .ux-tools button{font:inherit;font-size:.8rem;padding:2px 12px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer;white-space:nowrap}
 .ux-tools button[aria-pressed=true]{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
-html.ux-big{font-size:118%}
 .ux-safe{margin:6px 0 14px;font-size:.9rem;color:var(--ink-2,#5c574c)}
 @media print{
  .ds-crumbs,.mast,.toc,.ds-mapb,.ux-tools,.ux-foldb,.dstools,.nextbox,.ux-next,#ds-map,.ds-pv,button,nav{display:none!important}
@@ -43,20 +41,12 @@ if (sibs) fold(sibs, "صفحه‌های همین موضوع (" + sibs.querySelec
 const toc = document.querySelector("nav.toc");
 if (toc) fold(toc, "فهرست این صفحه");
 
-/* متن بزرگ‌تر و نسخهٔ چاپی */
-const KEY = "ds-big";
-try { if (localStorage.getItem(KEY) === "1") document.documentElement.classList.add("ux-big"); } catch (e) {}
+/* نسخهٔ چاپی در صفحه‌های مقاله */
 const bar = document.querySelector(".ds-crumbs");
-if (bar) {
+if (bar && document.querySelector("main article")) {
   const box = document.createElement("span"); box.className = "ux-tools";
-  const big = document.createElement("button"); big.type = "button"; big.textContent = "متن بزرگ‌تر";
-  const sync = () => big.setAttribute("aria-pressed", String(document.documentElement.classList.contains("ux-big")));
-  big.addEventListener("click", () => { const on = document.documentElement.classList.toggle("ux-big"); try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {} sync(); });
-  sync(); box.appendChild(big);
-  if (document.querySelector("main article")) {
-    const pr = document.createElement("button"); pr.type = "button"; pr.textContent = "نسخهٔ چاپی";
-    pr.addEventListener("click", () => window.print()); box.appendChild(pr);
-  }
+  const pr = document.createElement("button"); pr.type = "button"; pr.textContent = "نسخهٔ چاپی";
+  pr.addEventListener("click", () => window.print()); box.appendChild(pr);
   bar.appendChild(box);
 }
 

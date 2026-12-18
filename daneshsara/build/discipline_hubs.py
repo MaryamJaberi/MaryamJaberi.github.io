@@ -14,7 +14,7 @@ E = html.escape
 fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 load = lambda p: json.load(open(p, encoding='utf-8'))
 
-# ── Shared 11-Discipline Scientific Spine (7 active wikis + 4 gap sciences demanded by Iran's problems) ──
+# ── Shared 15-Discipline Scientific Spine (7 active wikis + 8 gap sciences demanded by Iran's problems & constitution) ──
 DISCIPLINES = [
     {'id': 'psy',    'name': 'روان‌شناسی',             'color': '#0A6B60', 'has_l1': True,  'l1_url': '../psy/',                           'desc': 'ذهن، هیجان، تروما، عادت، روابط و سلامت روان'},
     {'id': 'soc',    'name': 'جامعه',                  'color': '#1F5E78', 'has_l1': True,  'l1_url': '../soc/',                           'desc': 'اعتماد اجتماعی، کنش جمعی، نابرابری، نهادها و نظریهٔ بازی'},
@@ -26,9 +26,11 @@ DISCIPLINES = [
     {'id': 'econ',   'name': 'اقتصاد، مالیه و معیشت',         'color': '#B45309', 'has_l1': False, 'l1_url': None,                                'desc': 'تورم، فقر، بودجهٔ شفاف، استقلال بانک مرکزی، رانت نفتی و فساد ساختاری (لازم برای قانون اساسی)'},
     {'id': 'env',    'name': 'محیط‌زیست، آب و عدالت بین‌نسلی','color': '#2B6E5C', 'has_l1': False, 'l1_url': None,                                'desc': 'بحران آب، فرونشست، آلودگی هوا، ناترازی انرژی و حق نسل‌های آینده (لازم برای قانون اساسی)'},
     {'id': 'law',    'name': 'حقوق، قضا و قانون اساسی',       'color': '#7B341E', 'has_l1': False, 'l1_url': None,                                'desc': 'حقوق اساسی تطبیقی، تفکیک قوا، دادرسی عادلانه، حقوق زنان و عدالت انتقالی (لازم برای قانون اساسی)'},
-    {'id': 'health', 'name': 'سلامت و آموزش',                 'color': '#355C7D', 'has_l1': False, 'l1_url': None,                                'desc': 'نظام درمان، بهداشت عمومی، آموزش‌وپرورش و مهاجرت نخبگان'},
+    {'id': 'health', 'name': 'سلامت و درمان',                 'color': '#355C7D', 'has_l1': False, 'l1_url': None,                                'desc': 'نظام درمان، دارو، بیمارستان، بهداشت عمومی و سلامت جسمی و روانی'},
+    {'id': 'edu',    'name': 'آموزش، دانشگاه و پژوهش',        'color': '#4A6FA5', 'has_l1': False, 'l1_url': None,                                'desc': 'مدارس، دانشگاه آزاد، سواد علمی و بازگرداندن سرمایهٔ علمی و نخبگان'},
+    {'id': 'intl',   'name': 'روابط بین‌الملل، دفاع و امنیت مدنی','color': '#5B4B6B','has_l1': False, 'l1_url': None,                              'desc': 'سیاست خارجی، تحریم، پیشگیری از جنگ و کنترل مدنیِ نیروهای مسلح (لازم برای قانون اساسی)'},
     {'id': 'tech',   'name': 'فناوری، حریم خصوصی و حقوق دیجیتال','color': '#2E5A88','has_l1': False, 'l1_url': None,                                'desc': 'اینترنت آزاد، منع شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال (لازم برای قانون اساسی)'},
-    {'id': 'policy', 'name': 'سیاست‌گذاری و سنجش عواقب قانون','color': '#6D4C41','has_l1': False,'l1_url': None,                             'desc': 'ارزیابی علمی پیشینی (RIA) عواقب اقتصادی، اجتماعی و روانی هر قانون و سیاست پیش از تصویب (لازم برای قانون اساسی)'},
+    {'id': 'policy', 'name': 'سیاست‌گذاری و سنجش عواقب قانون','color': '#6D4C41','has_l1': False,'l1_url': None,                             'desc': 'ارزیابی علمی پیشینی عواقب اقتصادی، اجتماعی و روانی هر قانون و سیاست پیش از تصویب (لازم برای قانون اساسی)'},
 ]
 DISC_MAP = {d['id']: d for d in DISCIPLINES}
 
@@ -118,7 +120,11 @@ for w in ('psy', 'soc', 'phil', 'tabar', 'tarikh'):
             disc = 'env'
         elif any(k in tfa for k in ('قانون', 'دادگاه', 'قضا', 'حقوق', 'کیفری', 'عدالت انتقالی')):
             disc = 'law'
-        elif any(k in tfa for k in ('درمان', 'بهداشت', 'سلامت', 'آموزش', 'مدرسه', 'دانشگاه')):
+        elif any(k in tfa for k in ('دیپلماسی', 'تحریم', 'سیاست خارجی', 'امنیت ملی', 'ارتش', 'نظامی')):
+            disc = 'intl'
+        elif any(k in tfa for k in ('آموزش', 'مدرسه', 'دانشگاه', 'پژوهش', 'سواد')):
+            disc = 'edu'
+        elif any(k in tfa for k in ('درمان', 'بهداشت', 'سلامت', 'پزشک', 'بیمارستان')):
             disc = 'health'
         iran_concepts_by_disc[disc].append({'t': tfa, 's': sfa[:160], 'u': url, 'w': w})
 
@@ -139,7 +145,11 @@ for n in iran_notes:
         disc = 'env'
     elif any(k in blob for k in ('اعدام', 'زندانی', 'بازداشت', 'قانون', 'حقوق', 'قضایی', 'کودک‌همسری')):
         disc = 'law'
-    elif any(k in blob for k in ('پزشک', 'درمان', 'آموزش', 'مدرسه', 'بی‌سوادی', 'دانشجو', 'سلامت')):
+    elif any(k in blob for k in ('تحریم', 'دیپلماسی', 'سیاست خارجی', 'امنیت ملی')):
+        disc = 'intl'
+    elif any(k in blob for k in ('آموزش', 'مدرسه', 'بی‌سوادی', 'دانشجو', 'دانشگاه')):
+        disc = 'edu'
+    elif any(k in blob for k in ('پزشک', 'درمان', 'سلامت', 'بیمارستان', 'دارو')):
         disc = 'health'
     elif any(k in blob for k in ('اینترنت', 'فیلتر', 'شنود', 'دیجیتال')):
         disc = 'tech'
@@ -292,7 +302,9 @@ PROB_DOMAIN_TO_DISC = {
     'env': 'env',
     'energy': 'env',
     'health': 'health',
-    'edu': 'health',
+    'edu': 'edu',
+    'sec': 'intl',
+    'intl': 'intl',
     'law': 'law',
     'rights': 'law',
     'psy': 'psy',
@@ -324,7 +336,11 @@ def build_problems_layer3():
             disc = 'econ'
         elif any(k in t for k in ('آب', 'آلودگی', 'فرونشست', 'برق', 'گاز', 'انرژی', 'محیط')):
             disc = 'env'
-        elif any(k in t for k in ('درمان', 'آموزش', 'مدرسه', 'مهاجرت نخبگان')):
+        elif any(k in t for k in ('تحریم', 'سیاست خارجی', 'انزوای بین‌المللی', 'جنگ', 'امنیت')):
+            disc = 'intl'
+        elif any(k in t for k in ('آموزش', 'مدرسه', 'دانشگاه', 'مهاجرت نخبگان')):
+            disc = 'edu'
+        elif any(k in t for k in ('درمان', 'بیمارستان', 'دارو', 'بهداشت')):
             disc = 'health'
         elif any(k in t for k in ('قانون', 'قضا', 'زندانی', 'زنان', 'آزادی', 'دادگاه', 'حجاب')):
             disc = 'law'
@@ -358,8 +374,11 @@ def build_problems_layer3():
         'tech': [
             ('فیلترینگ سراسری، قطع اینترنت و شنود بی‌ضابطه', 'آسیب معیشتی، روانی و امنیتی قطع اینترنت و نبود حریم خصوصی دیجیتال در ایران.', '../sakht/constitution.html#L5'),
         ],
+        'intl': [
+            ('تحریم، انزوای بین‌المللی و کنترل مدنیِ نیروهای مسلح', 'چطور تنش خارجی، تحریم‌های پایدار و نبود نظارت مدنی بر نیروهای نظامی اقتصاد و امنیت ایران را فرسوده است.', '../sakht/constitution.html#L4'),
+        ],
         'policy': [
-            ('قانون‌گذاریِ بدون ارزیابی علمیِ عواقب (RIA)', 'تصویب قوانین شتاب‌زده و پر از واژه‌های مبهم بدون سنجش اثر اقتصادی و اجتماعی پیش از اجرا.', '../sakht/constitution.html#committee'),
+            ('قانون‌گذاریِ بدون سنجش علمیِ عواقب', 'تصویب قوانین شتاب‌زده و پر از واژه‌های مبهم بدون سنجش اثر اقتصادی و اجتماعی پیش از اجرا.', '../sakht/constitution.html#committee'),
         ],
     }
 
@@ -449,7 +468,7 @@ def build_problems_layer3():
 </head><body>
 <main class="wrap">
   <h1>لایهٔ ۳ · مشکل‌ها و آسیب‌های امروز ما</h1>
-  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>۱۳ رشتهٔ علمیِ مشترک</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست (<b>حقوق</b>، <b>اقتصاد</b>، <b>محیط‌زیست و آب</b>، <b>فناوری و حقوق دیجیتال</b>، <b>سنجش عواقب قانون</b> و <b>سلامت و آموزش</b>)، جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
+  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>{fa(len(DISCIPLINES))} رشتهٔ علمیِ مشترک</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست ({'، '.join(f'<b>{E(d["name"])}</b>' for d in DISCIPLINES if not d['has_l1'])}), جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
   <nav class="pill-bar" aria-label="رشته‌های علمی آسیب‌ها">
     {"".join(pills)}
     <a href="#d-library">کتابخانهٔ آسیب‌ها</a>
@@ -479,24 +498,29 @@ SEAT_TO_DISC = {
     'energy': 'env',
     'env': 'env',
     'health': 'health',
-    'edu': 'health',
+    'edu': 'edu',
     'psy': 'psy',
     'soc': 'soc',
     'media': 'zaban',
     'tech': 'tech',
     'policy': 'policy',
-    'sec': 'law',
+    'sec': 'intl',
+    'intl': 'intl',
     'hist': 'tarikh',
 }
 
 def classify_sakht_text(text):
-    if any(k in text for k in ('حقوق', 'قضا', 'قانون', 'دادگاه', 'عدالت', 'پلیس', 'ارتش', 'انتخابات', 'مجلس', 'دولت موقت', 'انتقالی')):
+    if any(k in text for k in ('سیاست خارجی', 'دیپلماسی', 'تحریم', 'ارتش', 'نظامی', 'امنیت ملی', 'پلیس', 'دفاع')):
+        return 'intl'
+    if any(k in text for k in ('حقوق', 'قضا', 'قانون', 'دادگاه', 'عدالت', 'انتخابات', 'مجلس', 'دولت موقت', 'انتقالی')):
         return 'law'
     if any(k in text for k in ('اقتصاد', 'بانک', 'بودجه', 'مالیات', 'تورم', 'یارانه', 'بازار', 'نفت', 'صنعت', 'بانکی')):
         return 'econ'
     if any(k in text for k in ('آب', 'برق', 'انرژی', 'محیط', 'شهر', 'زیرساخت', 'کشاورزی', 'حمل‌ونقل', 'خاک')):
         return 'env'
-    if any(k in text for k in ('درمان', 'بیمارستان', 'بهداشت', 'پزشک', 'آموزش', 'مدرسه', 'دانشگاه', 'دارو')):
+    if any(k in text for k in ('آموزش', 'مدرسه', 'دانشگاه', 'پژوهش', 'معلم', 'سواد')):
+        return 'edu'
+    if any(k in text for k in ('درمان', 'بیمارستان', 'بهداشت', 'پزشک', 'دارو')):
         return 'health'
     if any(k in text for k in ('روان', 'تروما', 'بحران روانی', 'بهزیستی', 'کودک')):
         return 'psy'
