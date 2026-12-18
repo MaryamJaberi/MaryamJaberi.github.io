@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(HERE + '/..')
 E = html.escape
 fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+fa_year = lambda y: str(y).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 load = lambda p: json.load(open(p, encoding='utf-8'))
 
 # ── Shared 15-Discipline Scientific Spine (7 active wikis + 8 gap sciences demanded by Iran's problems & constitution) ──
@@ -43,8 +44,13 @@ main.wrap{padding-block:var(--s6) var(--s16)}
 h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 var(--s2);line-height:1.3}
 .lead{color:var(--ink-2);max-width:74ch;line-height:1.9;margin:0 0 var(--s5)}
 .pill-bar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 var(--s6)}
-.pill-bar a,.pill-bar button{font:inherit;font-size:.82rem;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pill-bar a,.pill-bar button{font:inherit;font-size:.82rem;min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;flex:none}
 .pill-bar a:hover,.pill-bar button:hover{border-color:var(--primary);color:var(--primary)}
+@media (max-width:720px){
+  .pill-bar{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:6px;margin-bottom:var(--s4);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pill-bar::-webkit-scrollbar{display:none}
+  .disc-sec{padding:14px}
+}
 .pill-bar .gap-pill{border-style:dashed;color:var(--ink-2)}
 .pill-bar b{font-size:.74rem;padding:0 7px;border-radius:999px;background:var(--surface-subtle);color:var(--ink-2)}
 .disc-sec{margin:0 0 var(--s6);padding:var(--s5);border-radius:16px;border:1px solid var(--line);border-inline-start:5px solid var(--dc,var(--primary));background:var(--surface);scroll-margin-top:68px}
@@ -283,6 +289,7 @@ def build_iran_layer2():
     <a href="tools/check.html">راستی‌آزمای ادعا</a>
     <a href="tools/media-mirror.html">آینهٔ رسانه‌ها</a>
     <a href="../core/seen.html">دیده‌ها در شبکه‌ها</a>
+    <span style="margin-inline-start:auto;font-weight:400;color:var(--ink-3)">کیفیت شواهد: A عالی · B خوب · C متوسط · D ضعیف</span>
   </div>
   {"".join(secs)}
   {links_sec}
@@ -468,7 +475,7 @@ def build_problems_layer3():
 </head><body>
 <main class="wrap">
   <h1>لایهٔ ۳ · مشکل‌ها و آسیب‌های امروز ما</h1>
-  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>{fa(len(DISCIPLINES))} رشتهٔ علمیِ مشترک</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست ({'، '.join(f'<b>{E(d["name"])}</b>' for d in DISCIPLINES if not d['has_l1'])}), جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
+  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>{fa(len(DISCIPLINES))} رشتهٔ علمیِ مشترک</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست ({'، '.join(f'<b>{E(d["name"])}</b>' for d in DISCIPLINES if not d['has_l1'])})، جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
   <nav class="pill-bar" aria-label="رشته‌های علمی آسیب‌ها">
     {"".join(pills)}
     <a href="#d-library">کتابخانهٔ آسیب‌ها</a>
@@ -607,8 +614,8 @@ def build_sakht_layer4():
     # Sakht Library (all sources from sakht.json + transition books)
     sakht_srcs = list((sakht_data.get('sources') or {}).values())
     lib_cards = ''.join(
-        f'<div class="lib-item"><b>{E(s.get("cite", "")[:140])}</b>'
-        f'<small>سال: {fa(s["year"]) if s.get("year") else "—"} · ردهٔ {fa(s.get("tier", 2))}</small></div>'
+        f'<div class="lib-item"><b>{E((s.get("cite", "")[:125].rsplit(" ", 1)[0] + "…") if len(s.get("cite", "")) > 125 else s.get("cite", ""))}</b>'
+        f'<small>سال: {fa_year(s["year"]) if s.get("year") else "—"} · ردهٔ {fa(s.get("tier", 2))}</small></div>'
         for s in sakht_srcs[:16]
     )
     lib_sec = f'''
@@ -636,7 +643,7 @@ def build_sakht_layer4():
 </head><body>
 <main class="wrap">
   <h1>لایهٔ ۴ · راه‌حل، قانون اساسی و ساختِ فردا</h1>
-  <p class="lead">به‌جای پراکندگی میان «قانون اساسی»، «ساخت ایران»، «روزِ بعد» و «صندلی‌های تخصصی»، همه‌چیز اینجا دقیقاً روی <b>همان ۱۳ رشتهٔ علمیِ لایه‌های ۱ تا ۳</b> چیده شده است تا برای هر مشکل در لایهٔ ۳، دقیقاً ببینیم چه اصل قانونی، چه نهاد و چه تخصصی در لایهٔ ۴ پاسخ آن است.</p>
+  <p class="lead">به‌جای پراکندگی میان «قانون اساسی»، «ساخت ایران»، «روزِ بعد» و «صندلی‌های تخصصی»، همه‌چیز اینجا دقیقاً روی <b>همان {fa(len(DISCIPLINES))} رشتهٔ علمیِ لایه‌های ۱ تا ۳</b> چیده شده است تا برای هر مشکل در لایهٔ ۳، دقیقاً ببینیم چه اصل قانونی، چه نهاد و چه تخصصی در لایهٔ ۴ پاسخ آن است.</p>
   <section class="disc-sec" id="constitution-box" style="--dc:#0A6B60">
     <div class="disc-h"><h2>کارگاه نوشتن قانون اساسی ایران به زبان ساده</h2><span class="badge">مشارکت شهروندی · رأی و کمیتهٔ علمی</span></div>
     <p class="disc-sub">همهٔ لایه‌ها، اصل‌ها و تبصره‌های قانون اساسی با داستان‌های واقعی، تلهٔ واژه‌های مبهم، نقشهٔ ۱۲ علم لازم، رأی ۴گانه (موافق/مخالف/ممتنع/کمیتهٔ علمی) و پیشنهاد اصل جدید.</p>

@@ -16,11 +16,26 @@ LAYER = {'psy':('لایهٔ علم','index.html#rings'),'soc':('لایهٔ عل�
          'iran':('لایهٔ ایران','index.html#rings'),'simorgh':('لایهٔ سیمرغ','index.html#rings'),'sakht':('لایهٔ ساخت','index.html#rings'),
          'core':('هستهٔ مشترک','atlas/sitemap.html')}
 
-CSS = ('<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));'
- 'border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}'
- '.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}'
- '.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}'
- '@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style>')
+CSS = (
+ '<style id="ds-crumbs-css">'
+ '.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;'
+ 'padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));'
+ 'min-height:46px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));'
+ 'background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);'
+ 'backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));'
+ 'display:flex;flex-wrap:nowrap;gap:6px;align-items:center}'
+ '.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}'
+ '.ds-trail::-webkit-scrollbar{display:none}'
+ '.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px}'
+ '.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}'
+ '.ds-crumbs i{font-style:normal;opacity:.45;flex:none}'
+ '.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap}'
+ ':root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}'
+ ':root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}'
+ ':root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}'
+ '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}'
+ '</style>'
+)
 
 def title_of(s, fallback):
     m = re.search(r'<title[^>]*>(.*?)</title>', s, re.S)
@@ -41,7 +56,9 @@ def trail(rel, s):
     pre = '../' * depth
     out = [('دانش‌سرا', pre + 'index.html')]
     if rel == 'index.html': return [('دانش‌سرا', None)]
-    if d in LAYER:
+    if rel == 'iran/problems.html':
+        out.append(('لایهٔ مشکل‌ها', pre + 'index.html#layer-3'))
+    elif d in LAYER:
         ln, lu = LAYER[d]; out.append((ln, pre + lu))
     if d in WIKI:
         if f == 'index' and depth == 1: out.append((WIKI[d], None)); return out
@@ -91,7 +108,7 @@ for p in sorted(glob.glob(f'{R}/**/*.html', recursive=True)):
     for i, (t, u) in enumerate(tr):
         last = i == len(tr) - 1
         items.append(f'<b>{E(t)}</b>' if last or not u else f'<a href="{E(u)}">{E(t)}</a>')
-    bar = CSS + '<nav class="ds-crumbs" aria-label="مسیر صفحه">' + '<i>›</i>'.join(items) + '</nav>'
+    bar = CSS + '<nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail">' + '<i>›</i>'.join(items) + '</span></nav>'
     bar += '<script src="' + '../' * (rel.count('/')) + 'core/nav.js" defer></script>'
     # one title convention everywhere:  <page> | <wiki> | دانش‌سرا
     names = [t for t, _ in tr[1:]]

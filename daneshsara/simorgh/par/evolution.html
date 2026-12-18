@@ -290,7 +290,7 @@ main{padding:20px 0 56px}
 .board-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);overflow-x:auto}
 .board-card h3{font-size:1.15rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 6px 8px}
 .board-card h3 small{font-family:"Vazirmatn";font-size:.75rem;color:var(--muted);font-weight:500}
-svg.venn{display:block;width:100%;height:auto;min-width:560px}
+svg.venn{display:block;width:100%;max-width:100%;height:auto}
 .chip-g{cursor:pointer;transition:opacity .15s}
 .chip-g:hover rect{filter:brightness(1.1)}
 .chip-g.sel rect{stroke:var(--text)!important;stroke-width:3!important}
@@ -413,7 +413,8 @@ select.sel-box{
 .mda-cell b{display:block;color:var(--lajvard);margin-bottom:2px;font-size:.73rem}
 
 /* 2x2 Normal-Form Payoff Matrix */
-.payoff-tbl{width:100%;border-collapse:separate;border-spacing:5px;font-size:.77rem;margin-top:6px}
+.payoff-tbl{width:100%;max-width:100%;border-collapse:separate;border-spacing:5px;font-size:.77rem;margin-top:6px}
+.card,.panel,.gm-card,.box{min-width:0}
 .payoff-tbl th{background:transparent;border:none;padding:4px 6px;color:var(--muted);font-weight:700;text-align:center}
 .payoff-tbl th.row-h{text-align:right;white-space:normal;min-width:96px}
 .payoff-cell{
@@ -517,13 +518,13 @@ footer.site p{margin:0 0 8px}
   .evo-panel{padding:14px}
   .search-in{min-width:0;width:100%}
   .tab-btn{font-size:.78rem;padding:.44em .76em}
-  svg.venn{min-width:460px}
+  svg.venn{min-width:0;width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<style id="ds-crumbs-css">.ds-crumbs{font:400 .82rem/1.7 inherit;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:var(--paper,var(--bg,#faf8f3));color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none}.ds-crumbs a:hover{text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.5}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922)}@media (prefers-color-scheme:dark){.ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:var(--paper,var(--bg,#1b1a17));color:var(--ink-3,#a39d92)}.ds-crumbs a{color:var(--ink-2,#c9c3b8)}.ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای ایران (۱۳۰۴–۱۴۰۵ و ۵ آینده)</b></nav><script src="../../core/nav.js" defer></script>
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:46px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ds-trail::-webkit-scrollbar{display:none}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای ایران (۱۳۰۴–۱۴۰۵ و ۵ آینده)</b></span></nav><script src="../../core/nav.js" defer></script>
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">

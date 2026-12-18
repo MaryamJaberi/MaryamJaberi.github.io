@@ -12,15 +12,26 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و")
   .replace(/[ً-ٰٟٔ]/g, "").replace(/[‌‍­]/g, " ").replace(/\s+/g, " ").trim();
 
+/* ---------- تم روشن/تاریک سراسری (همگام در همهٔ صفحه‌ها) ---------- */
+(() => {
+  try {
+    const t = localStorage.getItem("ds-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (_) {}
+})();
+
 /* ---------- لایه‌ها ---------- */
 const LAYERS = [   /* پنج لایهٔ واحد دانش‌سرا: ۱ علم، ۲ علم برای ایران، ۳ مشکل‌ها، ۴ راه‌حل و ساخت، ۵ سیمرغ */
+  [/^iran\/problems\.html/, "۳", "مشکل‌های امروز", "#2A6F7A"],
+  [/^miyan\/roots\.html/, "۳", "ریشه‌یابی آسیب‌ها", "#2A6F7A"],
+  [/^miyan\//, "۱", "ارتباط رشته‌ها", "#0A6B60"],
   [/^(psy|soc|phil|tabar|tarikh|zaban)\//, "۱", "علم", "#0A6B60"],
-  [/^miyan\//, "۳", "ریشه‌یابی و پیوند", "#2A6F7A"],
   [/^atlas\//, "۱", "علم: اطلس‌ها", "#0A6B60"],
   [/^iran\//, "۲", "علم دربارهٔ ایران", "#A8481A"],
   [/^naghshe\.html/, "۳", "مشکل‌های امروز", "#2A6F7A"],
   [/^sakht\//, "۴", "راه‌حل و ساخت فردا", "#2F6B4F"],
   [/^simorgh\//, "۵", "سیمرغ و مافیا", "#5B4B8A"],
+  [/^core\/hamyari\.html/, "همیاری", "کمک عملی به مردم", "#2F6B4F"],
   [/^core\/(contribute|need)\.html/, "۵", "شروعِ جمعی", "#5B4B8A"],
   [/^wellbeing\//, "محصول", "سنجش سلامت سازمان", "#0A6B60"],
   [/^(core\/|vault)/, "راهنما", "راهنمای سایت", "#5C574F"]
@@ -29,11 +40,20 @@ const layer = LAYERS.find(l => l[0].test(PATH));
 
 const css = document.createElement("style");
 css.textContent = `
-.ds-layer{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 9px;color:#fff;white-space:nowrap}
-.ds-here{font-size:.78rem;color:var(--ink-2,#5c574c);border:1px dashed var(--line-strong,#cfc9bc);border-radius:999px;padding:0 10px;cursor:pointer;background:none;font:inherit;max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-layer{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff;white-space:nowrap;flex:none}
+.ds-here{font:inherit;font-size:.78rem;min-height:36px;color:var(--ink-2,#5c574c);border:1px dashed var(--line-strong,#cfc9bc);border-radius:999px;padding:4px 10px;cursor:pointer;background:var(--surface,#fff);max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex:none}
 .ds-here[hidden]{display:none}
-.ds-sb{font:inherit;font-size:.8rem;padding:2px 12px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer;white-space:nowrap}
+.ds-sb,.ds-thb{font:inherit;font-size:.8rem;min-height:36px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none}
+.ds-sb:hover,.ds-thb:hover,.ds-here:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
+.ds-thb{min-width:36px;padding:4px 9px}
 .ds-sb kbd{font:600 .65rem ui-monospace,monospace;border:1px solid var(--line-strong,#cfc9bc);border-radius:4px;padding:0 4px;margin-inline-start:4px;opacity:.7}
+@media (max-width:720px){
+  .ds-layer{display:none}
+  .ds-crumbs .ds-sb{padding:4px 10px;min-width:38px}
+  .ds-crumbs .ds-sb .ds-lbl,.ds-crumbs .ds-sb kbd{display:none}
+  .ds-crumbs .ds-here{padding:4px 9px;min-width:36px;max-width:38px;justify-content:center}
+  .ds-crumbs .ds-here .ds-hlbl{display:none}
+}
 .ds-prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:90;pointer-events:none}
 .ds-prog i{display:block;height:100%;width:0;background:var(--primary,#0a6b60);transition:width .1s}
 .ds-crumbs{position:sticky;top:0;z-index:50}
@@ -111,16 +131,37 @@ function boot() {
     c.textContent = (/^\d|[۱-۵]/.test(layer[1]) ? "لایهٔ " + layer[1] + ": " : layer[1] + ": ") + layer[2];
     c.title = "لایه‌ای که این صفحه در آن است"; bar.insertBefore(c, bar.firstChild);
   }
-  /* «اینجا»: بخش فعلی صفحه */
-  const here = document.createElement("button"); here.type = "button"; here.className = "ds-here"; here.hidden = true; here.title = "فهرست بخش‌های این صفحه";
-  const sb = document.createElement("button"); sb.type = "button"; sb.className = "ds-sb"; sb.innerHTML = "⌕ جست‌وجو<kbd>/</kbd>";
-  if (bar) { const mb = bar.querySelector(".ds-mapb"); if (isCrumb) bar.insertBefore(here, mb || null); bar.insertBefore(sb, mb || null); }
+  /* «اینجا»: بخش فعلی صفحه + دکمهٔ تم سراسری + جست‌وجو */
+  const here = document.createElement("button"); here.type = "button"; here.className = "ds-here"; here.hidden = true; here.title = "فهرست بخش‌های این صفحه"; here.setAttribute("aria-label", "بخش‌های این صفحه");
+  const sb = document.createElement("button"); sb.type = "button"; sb.className = "ds-sb"; sb.innerHTML = '⌕<span class="ds-lbl"> جست‌وجو</span><kbd>/</kbd>'; sb.setAttribute("aria-label", "جست‌وجو در دانش‌سرا");
+  let thb = null;
+  if (isCrumb && !document.getElementById("btnTheme") && !document.getElementById("themeToggle") && !document.getElementById("ds-theme-btn")) {
+    thb = document.createElement("button"); thb.type = "button"; thb.id = "ds-theme-btn"; thb.className = "ds-thb";
+    thb.textContent = "◐"; thb.title = "تغییر حالت روشن یا تاریک"; thb.setAttribute("aria-label", "تغییر حالت روشن یا تاریک");
+    thb.addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+      const next = dark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ds-theme", next); } catch (_) {}
+    });
+  }
+  if (bar) {
+    const mb = bar.querySelector(".ds-mapb");
+    if (isCrumb) bar.insertBefore(here, mb || null);
+    if (thb) bar.insertBefore(thb, mb || null);
+    bar.insertBefore(sb, mb || null);
+  }
   else { sb.style.cssText = "position:fixed;inset-block-end:14px;inset-inline-start:110px;z-index:60;padding:7px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18)"; document.body.appendChild(sb); }
   sb.addEventListener("click", openSearch);
 
-  /* فهرست این صفحه */
+  /* فهرست این صفحه (فقط وقتی واقعاً ۲+ سرفصل h2 وجود داشته باشد) */
   let toc = null, heads = [];
-  const collect = () => { heads = [...document.querySelectorAll("main h2, main h3, article h2, article h3, section > h2, body > h2")].filter(h => h.offsetParent && h.textContent.trim() && !h.closest("#ds-map,#ds-toc,#ds-search,.ds-pv,nav,header")); };
+  const collect = () => {
+    const allH = [...document.querySelectorAll("main h2, main h3, article h2, article h3, section > h2, body > h2")].filter(h => h.offsetParent && h.textContent.trim() && !h.closest("#ds-map,#ds-toc,#ds-search,.ds-pv,nav,header"));
+    const h2s = allH.filter(h => h.tagName === "H2");
+    heads = h2s.length >= 2 ? allH : [];
+  };
   const buildToc = () => {
     collect(); if (!toc) { toc = document.createElement("nav"); toc.id = "ds-toc"; toc.hidden = true; toc.setAttribute("aria-label", "بخش‌های این صفحه"); document.body.appendChild(toc); }
     heads.forEach((h, i) => { if (!h.id) h.id = "ds-h-" + i; });
@@ -137,7 +178,12 @@ function boot() {
     if (!heads.length) collect();
     const y = (bar ? bar.offsetHeight : 0) + 20;
     let c = null; for (const x of heads) { if (x.getBoundingClientRect().top < y + 60) c = x; else break; }
-    if (c !== cur) { cur = c; if (c) { here.textContent = "§ " + c.textContent.trim().slice(0, 40); here.hidden = false; } else here.hidden = heads.length < 3; if (heads.length >= 3 && !c) here.textContent = "§ بخش‌های صفحه"; mark(); }
+    if (c !== cur) {
+      cur = c;
+      if (c) { here.innerHTML = '§<span class="ds-hlbl"> ' + esc(c.textContent.trim().slice(0, 34)) + '</span>'; here.hidden = false; }
+      else { here.hidden = heads.length < 3; if (heads.length >= 3) here.innerHTML = '§<span class="ds-hlbl"> بخش‌های صفحه</span>'; }
+      mark();
+    }
   };
   addEventListener("scroll", onScroll, {passive: true}); setTimeout(() => { collect(); onScroll(); }, 600);
   new MutationObserver(() => { heads = []; }).observe(document.body, {childList: true, subtree: false});

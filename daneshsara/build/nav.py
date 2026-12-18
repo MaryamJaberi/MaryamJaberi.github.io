@@ -59,19 +59,20 @@ const rel = u => { try { const x = new URL(u, location.href); if (!x.href.starts
 const here = rel(location.href);
 const css = document.createElement("style");
 css.textContent = `
-.ds-mapb{margin-inline-start:auto;font:inherit;font-size:.8rem;padding:2px 12px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer;white-space:nowrap}
+.ds-mapb{font:inherit;font-size:.8rem;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none}
 .ds-mapb:hover,.ds-mapb[aria-expanded=true]{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
 .ds-mapb.float{position:fixed;inset-block-end:14px;inset-inline-start:14px;z-index:60;padding:7px 16px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media (max-width:720px){.ds-crumbs .ds-mapb{padding:4px 10px;min-width:38px}.ds-crumbs .ds-mapb .ds-lbl{display:none}}
 #ds-map{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,var(--ink,#000) 35%,transparent);display:grid;align-items:start;justify-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 10px 10px;overflow:auto}
 #ds-map[hidden]{display:none}
 #ds-map .in{width:min(100%,980px);background:var(--paper,#faf8f3);color:var(--ink,#222);border:1px solid var(--line-strong,#cfc9bc);border-radius:16px;padding:16px 18px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);direction:rtl;font-size:.92rem;line-height:1.8}
 #ds-map .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
 #ds-map .top b{font-size:1.05rem}#ds-map .top a{color:var(--primary,#0a6b60);font-size:.85rem}
-#ds-map .x{font:inherit;border:1px solid var(--line-strong,#cfc9bc);background:none;color:inherit;border-radius:999px;padding:1px 12px;cursor:pointer}
+#ds-map .x{font:inherit;min-height:36px;border:1px solid var(--line-strong,#cfc9bc);background:none;color:inherit;border-radius:999px;padding:4px 14px;cursor:pointer}
 #ds-map .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
 #ds-map h3{margin:0 0 4px;font-size:.82rem;color:var(--ink-3,#6b655b);font-weight:600;border-bottom:1px solid var(--line,#e5e1d8);padding-bottom:3px}
-#ds-map ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
-#ds-map li a{display:block;padding:3px 8px;border-radius:8px;color:inherit;text-decoration:none}
+#ds-map ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#ds-map li a{display:flex;align-items:center;min-height:36px;padding:4px 9px;border-radius:8px;color:inherit;text-decoration:none}
 #ds-map li a:hover{background:var(--surface-subtle,#f1ede6)}
 #ds-map li a.on{background:var(--primary,#0a6b60);color:var(--paper,#fff);font-weight:600}
 #ds-map .w{font-size:.8rem;color:var(--ink-3,#6b655b);margin:10px 0 0}
@@ -85,7 +86,7 @@ css.textContent = `
 document.head.appendChild(css);
 
 /* ---- نقشه ---- */
-const btn = document.createElement("button"); btn.type = "button"; btn.className = "ds-mapb"; btn.textContent = "☰ نقشه"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "ds-map");
+const btn = document.createElement("button"); btn.type = "button"; btn.className = "ds-mapb"; btn.innerHTML = '☰<span class="ds-lbl"> نقشه</span>'; btn.setAttribute("aria-label", "نقشهٔ دانش‌سرا"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", "ds-map");
 const bar = document.querySelector(".ds-crumbs") || document.getElementById("ds-home-actions");
 if (bar) bar.appendChild(btn); else { btn.classList.add("float"); document.body.appendChild(btn); }
 let map = null;
