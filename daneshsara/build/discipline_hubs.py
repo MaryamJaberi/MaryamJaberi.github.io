@@ -28,7 +28,7 @@ DISCIPLINES = [
     {'id': 'law',    'name': 'حقوق، قضا و قانون اساسی',       'color': '#7B341E', 'has_l1': False, 'l1_url': None,                                'desc': 'حقوق اساسی تطبیقی، تفکیک قوا، دادرسی عادلانه، حقوق زنان و عدالت انتقالی (لازم برای قانون اساسی)'},
     {'id': 'health', 'name': 'سلامت و آموزش',                 'color': '#355C7D', 'has_l1': False, 'l1_url': None,                                'desc': 'نظام درمان، بهداشت عمومی، آموزش‌وپرورش و مهاجرت نخبگان'},
     {'id': 'tech',   'name': 'فناوری، حریم خصوصی و حقوق دیجیتال','color': '#2E5A88','has_l1': False, 'l1_url': None,                                'desc': 'اینترنت آزاد، منع شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال (لازم برای قانون اساسی)'},
-    {'id': 'policy', 'name': 'سیاست‌گذاری و ارزیابی اثر قانون (RIA)','color': '#6D4C41','has_l1': False,'l1_url': None,                             'desc': 'سنجش علمی عواقب اقتصادی، اجتماعی و روانی هر قانون و سیاست پیش از تصویب (لازم برای قانون اساسی)'},
+    {'id': 'policy', 'name': 'سیاست‌گذاری و سنجش عواقب قانون','color': '#6D4C41','has_l1': False,'l1_url': None,                             'desc': 'ارزیابی علمی پیشینی (RIA) عواقب اقتصادی، اجتماعی و روانی هر قانون و سیاست پیش از تصویب (لازم برای قانون اساسی)'},
 ]
 DISC_MAP = {d['id']: d for d in DISCIPLINES}
 
@@ -98,9 +98,9 @@ for w in ('psy', 'soc', 'phil', 'tabar', 'tarikh'):
             continue
         tfa = (c.get('title') or {}).get('fa', '')
         sfa = ((c.get('summary') or {}).get('fa') or '')
-        if not (c.get('iran') or 'ایران' in tfa or 'آبان' in tfa or 'مشروطه' in tfa or 'قاجار' in tfa or 'صفوی' in tfa or 'پهلوی' in tfa):
-            continue
         slug = c['id'].split(':')[1]
+        if not (c.get('iran') or 'iran' in slug or 'ایران' in tfa or 'آبان' in tfa or 'مشروطه' in tfa or 'قاجار' in tfa or 'صفوی' in tfa or 'پهلوی' in tfa):
+            continue
         url = f'../{w}/entries.html#{slug}'
         # Classify into 11 disciplines accurately
         disc = w
@@ -347,7 +347,10 @@ def build_problems_layer3():
             ('جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)', 'چطور هشت سال جنگ ساختار امنیتی و اقتصادی کشور را دگرگون کرد.', '../tarikh/entries.html#iran-iraq-war'),
         ],
         'phil': [
-            ('بحران مشروعیت و ایدئولوژی‌زدگی در دولت', 'وقتی حکومت از کارآمدی تهی می‌شود و تنها به اجبار تکیه می‌کند.', '../phil/entries.html#legitimacy'),
+            ('بحران مشروعیت، اعتماد و کارآمدی دولت', 'وقتی حکومت از کارآمدی و اعتماد عمومی تهی می‌شود و تنها به اجبار تکیه می‌کند.', '../soc/entries.html#legitimacy-trust-function'),
+        ],
+        'zaban': [
+            ('سانسور، سانسور نامرئی در رسانه و دست‌کاری زبان', 'چطور ساختار انحصاری رسانه و واژه‌های مبهم، واقعیت و گفت‌وگوی عمومی را مخدوش می‌کنند.', '../soc/entries.html#bourdieu-on-television-invisible-censorship'),
         ],
         'myth': [
             ('تلهٔ منجی‌گرایی و دوگانه‌سازیِ اسطوره‌ای', 'چطور روایت‌های اسطوره‌ای ترس، دشمن‌تراشی و انتظار منجی را بازتولید می‌کنند.', '../soc/entries.html#mythic-power-symbols-iran'),
@@ -446,7 +449,7 @@ def build_problems_layer3():
 </head><body>
 <main class="wrap">
   <h1>لایهٔ ۳ · مشکل‌ها و آسیب‌های امروز ما</h1>
-  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>رشته‌های علمی</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست (مثل <b>اقتصاد</b>، <b>محیط‌زیست و آب</b>، <b>حقوق</b> و <b>سلامت و آموزش</b>)، جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
+  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>۱۳ رشتهٔ علمیِ مشترک</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست (<b>حقوق</b>، <b>اقتصاد</b>، <b>محیط‌زیست و آب</b>، <b>فناوری و حقوق دیجیتال</b>، <b>سنجش عواقب قانون</b> و <b>سلامت و آموزش</b>)، جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
   <nav class="pill-bar" aria-label="رشته‌های علمی آسیب‌ها">
     {"".join(pills)}
     <a href="#d-library">کتابخانهٔ آسیب‌ها</a>
@@ -464,6 +467,7 @@ def build_problems_layer3():
 </body></html>'''
     open(f'{R}/iran/problems.html', 'w', encoding='utf-8').write(page)
     print(f'Built iran/problems.html: {len(problems_data)} problems, {len(flows)} causal flows')
+    return {d['id']: {'probs': len(probs_by_disc[d['id']]), 'flows': len(flows_by_disc[d['id']]), 'dossiers': len(extra_dossiers.get(d['id'], []))} for d in DISCIPLINES}
 
 # ══════════════════════════════════════════════════════════════════════════════
 # 3. BUILD LAYER 4: sakht/fields.html
@@ -636,6 +640,7 @@ def build_sakht_layer4():
 </body></html>'''
     open(f'{R}/sakht/fields.html', 'w', encoding='utf-8').write(page)
     print(f'Built sakht/fields.html: {len(sakht_data.get("organs", []))} organs, {len(work_data.get("seats", []))} seats, {len(day_data.get("lanes", []))} day lanes')
+    return {d['id']: {'seats': len(seats_by_disc[d['id']]), 'organs': len(organs_by_disc[d['id']]), 'lanes': len(lanes_by_disc[d['id']])} for d in DISCIPLINES}, len(sakht_srcs)
 
 # ══════════════════════════════════════════════════════════════════════════════
 # 4. BUILD STANDALONE BOTTOM SECTION PAGE: core/hamyari.html
@@ -785,6 +790,16 @@ def build_hamyari_page():
 
 if __name__ == '__main__':
     build_iran_layer2()
-    build_problems_layer3()
-    build_sakht_layer4()
+    l3_counts = build_problems_layer3()
+    l4_counts, sakht_src_cnt = build_sakht_layer4()
     build_hamyari_page()
+    spine_stats = {
+        'library_total': len(lib_items),
+        'iran_library': len(iran_lib),
+        'sakht_sources': sakht_src_cnt,
+        'l2': {d['id']: {'notes': len(iran_notes_by_disc[d['id']]), 'concepts': len(iran_concepts_by_disc[d['id']])} for d in DISCIPLINES},
+        'l3': l3_counts,
+        'l4': l4_counts,
+    }
+    json.dump(spine_stats, open(f'{R}/data/spine-counts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('Wrote data/spine-counts.json')

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""صفحهٔ اول دانش‌سرا (index.html): پنج لایهٔ هم‌تراز بر پایهٔ یک ستون فقرات رشته‌ای واحد + بخش مستقل همیاری.
+"""صفحهٔ اول دانش‌سرا (index.html): پنج لایهٔ هم‌تراز بر پایهٔ ستون فقرات ۱۳ رشتهٔ علمی + بخش مستقل همیاری.
 python build/home.py"""
-import os, json, html, glob
+import os, json, html, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(HERE + '/..')
@@ -9,39 +9,140 @@ E = html.escape
 fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 
 reg = json.load(open(f'{R}/core/registry.json', encoding='utf-8'))['entries']
-# عددهای ویکی روان از همان جایی خوانده می‌شوند که صفحهٔ خود ویکی نشان می‌دهد، تا دو عدد متفاوت دیده نشود.
+spine = json.load(open(f'{R}/data/spine-counts.json', encoding='utf-8'))
+
+# عددهای ویکی روان از همان جایی خوانده می‌شوند که صفحهٔ خود ویکی نشان می‌دهد (مسیر مطلق، بی‌وابستگی به CWD).
 def _psy_counts():
-    import json as _j, re as _r
-    s = open('psy/index.html', encoding='utf-8').read(); i = s.find('const W = '); j = s.find('\n', i)
-    w = _j.loads(s[i + 10:j].rstrip(';'))
-    tools = len(_r.findall(r'class="btn" href=', open('psy/tools/index.html', encoding='utf-8').read()))
+    s = open(f'{R}/psy/index.html', encoding='utf-8').read()
+    i = s.find('const W = '); j = s.find('\n', i)
+    w = json.loads(s[i + 10:j].rstrip(';'))
+    tools = len(re.findall(r'class="btn" href=', open(f'{R}/psy/tools/index.html', encoding='utf-8').read()))
     return len(w['nfa']), len(w['P']), tools
+
 PSY_CONCEPTS, PSY_PAGES, PSY_TOOLS = _psy_counts()
 cnt = {}
-for v in reg.values():
+myth_cnt = 0
+for k, v in reg.items():
     cnt[v['wiki']] = cnt.get(v['wiki'], 0) + 1
+    if 'myth' in k or 'اسطوره' in ((v.get('title') or {}).get('fa') or ''):
+        myth_cnt += 1
 
 def ex(p):
     clean = p.split('#')[0]
     return os.path.exists(f'{R}/' + (clean + 'index.html' if clean.endswith('/') else clean))
 
-# ستون فقرات ۱۱ رشتهٔ علمیِ مشترک میان لایه‌های ۱ تا ۴
-# (۷ رشتهٔ فعال + ۴ جای خالیِ علمی که اولویتشان از آسیب‌های لایهٔ ۳ می‌آید)
+def l2_tag(did):
+    c = spine['l2'].get(did, {'notes': 0, 'concepts': 0})
+    n, m = c['notes'], c['concepts']
+    if n and m: return f'{fa(n)} آمار · {fa(m)} مدخل', False
+    if n: return f'{fa(n)} آمار', False
+    if m: return f'{fa(m)} مدخل', False
+    return 'جای خالی · نیاز به داده', True
+
+def l3_tag(did, has_l1):
+    c = spine['l3'].get(did, {'probs': 0, 'flows': 0, 'dossiers': 0})
+    parts = []
+    if c['probs']: parts.append(f'{fa(c["probs"])} گره')
+    if c['flows']: parts.append(f'{fa(c["flows"])} زنجیره')
+    if c['dossiers']: parts.append(f'{fa(c["dossiers"])} پرونده')
+    total = c['probs'] + c['flows'] + c['dossiers']
+    if not total:
+        return 'جای خالی · در انتظار ثبت', True
+    lbl = ' · '.join(parts)
+    if not has_l1:
+        return f'{lbl} · بی‌ویکی پایه', True
+    return lbl, False
+
+def l4_tag(did):
+    c = spine['l4'].get(did, {'seats': 0, 'organs': 0, 'lanes': 0})
+    parts = []
+    if c['seats']: parts.append(f'{fa(c["seats"])} صندلی')
+    if c['organs']: parts.append(f'{fa(c["organs"])} نهاد')
+    if c['lanes']: parts.append(f'{fa(c["lanes"])} مسیر')
+    if not parts:
+        return 'جای خالی · در نوبت تکمیل', True
+    return ' · '.join(parts), False
+
+# ستون فقرات ۱۳ رشتهٔ علمیِ مشترک میان لایه‌های ۱ تا ۴ (۷ فعال + ۶ جای خالی در اولویت)
+L2_SPECS = [
+    ('psy',    'روان‌شناسی در ایران',               'آمار سلامت روان، آسیب کودکی (ACE)، استرس خانواده و تاب‌آوری در ایران'),
+    ('soc',    'جامعه در ایران',                    'اعتماد عمومی، سرمایهٔ اجتماعی، مهاجرت، نسل‌ها و نهادها در ایران'),
+    ('phil',   'فلسفه و اندیشه در ایران',           'بحث‌های آزادی، دین و دولت، مشروعیت و اخلاق عمومی در ایران'),
+    ('tarikh', 'تاریخ و ایران‌شناسی',               'دوره‌های تاریخی، مشروطه، آبان ۹۸، جنگ‌ها و تبارشناسی قدرت'),
+    ('tabar',  'تبار و ژنتیک در ایران',             'ژنتیک جمعیت ایران، ازدواج خویشاوندی و تنوع جمعیتی'),
+    ('zaban',  'زبان، رسانه و نشانه در ایران',      'سانسور، فضای عمومی، زبان فارسی و زبان‌های ایران'),
+    ('myth',   'اسطوره و روایت در ایران',           'اسطوره‌ها و نمادهای قدرت در ذهن جمعی ایرانیان'),
+    ('econ',   'اقتصاد و معیشت ایران',              'آمار تورم، فقر، نابرابری درآمد، مسکن و اقتصاد سیاسی ایران'),
+    ('env',    'محیط‌زیست، آب و انرژی ایران',       'داده‌های بحران آب، فرونشست، آلودگی هوا و ناترازی انرژی'),
+    ('law',    'حقوق و قضا در ایران',               'داده‌های قضایی، کودک‌همسری، زندانیان و قوانین ایران'),
+    ('health', 'سلامت و آموزش در ایران',            'آمار درمان، مدارس، دانشگاه‌ها و مهاجرت تخصصی'),
+    ('tech',   'فناوری، اینترنت و حریم خصوصی ایران','داده‌های فیلترینگ، قطعی اینترنت و حقوق دیجیتال در ایران'),
+    ('policy', 'سنجش عواقب قوانین در ایران',        'بررسی علمیِ عواقب واقعی قوانین تصویب‌شده در ایران'),
+]
+l2_active, l2_gaps = [], []
+for did, title, desc in L2_SPECS:
+    tag, is_gap = l2_tag(did)
+    item = (f'iran/index.html#d-{did}', title, desc, tag, is_gap)
+    (l2_gaps if is_gap else l2_active).append(item)
+
+L3_SPECS = [
+    ('psy',    True,  'آسیب‌های روانی و تروما',             'تجربه‌های ناگوار کودکی، فرسودگی، اضطراب، استرس خانواده و اعتیاد'),
+    ('soc',    True,  'آسیب‌های اجتماعی و نهادی',           'بی‌اعتمادی عمومی، گسست نسلی، نابرابری و فرسایش سرمایهٔ اجتماعی'),
+    ('phil',   True,  'بحران مشروعیت و اخلاق عمومی',        'ایدئولوژی‌زدگی، بی‌اعتمادی به قانون و تضاد ارزش‌ها'),
+    ('tarikh', True,  'چرخه‌های تاریخی، آبان ۹۸ و جنگ‌ها',  'بازتولید استبداد، سرکوب خیزش‌ها و اثر جنگ‌های ایران و جهان'),
+    ('tabar',  True,  'آسیب‌های تبار و جمعیت',              'ازدواج خویشاوندی، پیامدهای ژنتیکی و سیاست‌های جمعیتی'),
+    ('zaban',  True,  'سانسور، رسانه و دست‌کاری زبان',      'سانسور نامرئی، پروپاگاندا و تخریب فضای گفت‌وگوی عمومی'),
+    ('myth',   True,  'تلهٔ منجی‌گرایی و روایت ترس',        'بازتولید انتظار قهرمان و دوگانه‌سازیِ اسطوره‌ای'),
+    ('econ',   False, 'بحران اقتصاد، تورم و فساد ساختاری',  'تورم، بیکاری، مسکن، بدهی خانوار و رانت نفتی'),
+    ('env',    False, 'بحران آب، فرونشست، هوا و انرژی',     'آلودگی هوا، خشکی تالاب‌ها، ناترازی برق و گاز'),
+    ('law',    False, 'بی‌قانونی، قضا و حقوق شهروندی',      'دادرسی ناعادلانه، زندان، کودک‌همسری و حقوق زنان'),
+    ('health', False, 'بحران درمان، آموزش و مهاجرت نخبگان', 'هزینهٔ درمان، فرسودگی مدارس و خروج متخصصان'),
+    ('tech',   False, 'قطع اینترنت، فیلترینگ و شنود بی‌حکم','آسیب معیشتی، روانی و امنیتی سانسور دیجیتال'),
+    ('policy', False, 'قانون‌گذاریِ بدون سنجش عواقب',       'تصویب قوانین مبهم و پرهزینه بدون ارزیابی علمیِ پیشینی'),
+]
+l3_active, l3_gaps = [], []
+for did, has_l1, title, desc in L3_SPECS:
+    tag, is_gap = l3_tag(did, has_l1)
+    item = (f'iran/problems.html#d-{did}', title, desc, tag, is_gap)
+    (l3_gaps if is_gap else l3_active).append(item)
+
+L4_SPECS = [
+    ('law',    'حقوق، قانون موقت و عدالت انتقالی',    'صندلی حقوق‌دانان، اصول دولت موقت، دادرسی و امنیت بدون انتقام'),
+    ('econ',   'اقتصاد، بانک مرکزی و معیشت روز بعد',  'تثبیت ارز، بودجهٔ شفاف، صندوق ثروت ملی و حمایت از اقشار آسیب‌پذیر'),
+    ('env',    'آب، انرژی، زیرساخت و عدالت بین‌نسلی', 'سرپا نگه داشتن برق، آب، حمل‌ونقل و حفاظت قانونی از محیط‌زیست'),
+    ('health', 'درمان، بیمارستان و بازسازی آموزش',    'تأمین دارو، نظام سلامت و بازسازی مدارس و دانشگاه‌ها'),
+    ('psy',    'سلامت روان و التیام جمعی',            'بازتوانی ترومای جمعی، حمایت از خانواده‌های داغدار و کودکان'),
+    ('soc',    'نهادهای مدنی، اصناف و اعتمادسازی',    'بازسازی سرمایهٔ اجتماعی، شوراهای محلی و همبستگی صنفی'),
+    ('zaban',  'رسانهٔ مستقل و نگارش سادهٔ قوانین',   'آزادی اطلاعات، گزارش‌دهی بی‌طرف و زبان روشنِ قانونی'),
+    ('tarikh', 'حافظهٔ تاریخی و درس‌های گذار',        'آرشیو مستند، درس‌های مشروطه و ۵۷ و پرهیز از خطاهای تکرارشده'),
+    ('tech',   'فناوری، اینترنت آزاد و حقوق دیجیتال', 'زیرساخت ارتباطی بدون سانسور، شفافیت داده‌های دولتی و حریم خصوصی'),
+    ('policy', 'سیاست‌گذاری و سنجش پیشینی عواقب قانون','سازوکار بررسی علمیِ عواقب هر لایحه و سیاست پیش از اجرا'),
+    ('phil',   'میثاق مدنی، آزادی و اخلاق عمومی',     'قواعد همزیستی، آزادی بیان و جلوگیری از بازگشت استبداد'),
+    ('tabar',  'ژنتیک، سلامت جمعیت و اقوام',          'سیاست علمی جمعیت و عدالت بهداشتی در همهٔ استان‌ها'),
+    ('myth',   'روایت مشترک و هویت مدنی',             'بازآفرینی نمادهای همبستگی بدون حذف و دشمن‌تراشی'),
+]
+l4_active, l4_gaps = [], []
+for did, title, desc in L4_SPECS:
+    tag, is_gap = l4_tag(did)
+    item = (f'sakht/fields.html#d-{did}', title, desc, tag, is_gap)
+    (l4_gaps if is_gap else l4_active).append(item)
+
 LAYERS = [
     {
         'num': '۱',
         'id': 'layer-1',
-        'color': '#0A6B60',
+        'color': 'var(--fam-psy)',
         'title': 'علم به زبان ساده',
-        'subtitle': 'پایهٔ شناخت انسان، جامعه، تاریخ و زبان + جاهای خالیِ علمی در نوبت ساخت',
+        'subtitle': '۷ ویکیِ فعال + ۶ جای خالیِ علمی (اولویت از لایهٔ ۳ و قانون اساسی)',
         'desc': (
             'پیش از داوری دربارهٔ ایران یا نوشتن قانون اساسی، سازوکارهای پایهٔ انسان، جامعه و قانون را با منبع درجه‌بندی‌شده می‌شناسیم. '
-            'هفت ویکیِ علمیِ فعال اینجا هستند و شش رشتهٔ غایبِ ضروری (که اولویتشان از آسیب‌های لایهٔ ۳ و نیازهای قانون اساسی می‌آید) به‌شکل جای خالیِ روشن مشخص شده‌اند.'
+            'هفت ویکیِ علمیِ فعال اینجا هستند و شش رشتهٔ غایبِ ضروری به‌شکل جای خالیِ روشن مشخص شده‌اند.'
         ),
         'open': True,
         'groups': [
             (
                 'هفت ویکیِ علم (فعال)',
+                False,
                 [
                     ('psy/', 'روان‌شناسی و اقتصاد رفتاری', f'ذهن، هیجان، عادت، تروما، روان‌شناسی سیاسی و روابط انسانی (با {fa(PSY_TOOLS)} ابزار تعاملی)', f'{fa(PSY_CONCEPTS)} مفهوم + {fa(PSY_PAGES)} صفحه', False),
                     ('soc/', 'جامعه، سیاست و نظریهٔ بازی', 'اعتماد اجتماعی، نظام‌های انتخاباتی، کنش جمعی، نهادها و طراحی مکانیزم', f'{fa(cnt.get("soc", 0))} مدخل', False),
@@ -49,25 +150,27 @@ LAYERS = [
                     ('tarikh/', 'تاریخ و ایران‌شناسی حقوقی', 'از ایران باستان و مشروطهٔ ۱۲۸۵ تا آبان ۱۳۹۸، جنگ‌ها و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل', False),
                     ('tabar/', 'تبار و ژنتیک', 'وراثت، تکامل انسان، کوچ‌های تاریخی و نسبت زیست و فرهنگ', f'{fa(cnt.get("tabar", 0))} مدخل', False),
                     ('zaban/', 'زبان، نشانه و نگارش سادهٔ قانون', 'نشانه‌شناسی، قدرت واژه، زبان‌شناسی حقوقی و حذف واژه‌های مبهم', 'ویکی و یادداشت', False),
-                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', 'مدخل و الگوها', False),
-                ],
-            ),
-            (
-                'جاهای خالیِ علمی (اولویت از لایهٔ ۳ و قانون اساسی)',
-                [
-                    ('iran/problems.html#d-law', 'حقوق اساسی، قضا و قانون‌گذاری تطبیقی', 'تفکیک قوا، دادگاه قانون اساسی، حقوق بنیادین و تجربهٔ ۲۰۰+ قانون اساسی جهان', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-econ', 'اقتصاد سیاسی، مالیه و معیشت', 'استقلال بانک مرکزی، شفافیت بودجه، صندوق ثروت ملی، تورم و منع رانت', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-env', 'محیط‌زیست، آب و عدالت بین‌نسلی', 'حق آب، فرونشست، آلودگی هوا، ناترازی انرژی و حفاظت از حق نسل‌های آینده', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-tech', 'فناوری، حریم خصوصی و حقوق دیجیتال', 'ممنوعیت قطع اینترنت و شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-policy', 'سیاست‌گذاری و ارزیابی علمی اثر قانون (RIA)', 'سنجش پیشینی عواقب اقتصادی، اجتماعی و روانیِ هر قانون و تبصره پیش از تصویب', 'جای خالی · کمیتهٔ علمی', True),
-                    ('iran/problems.html#d-health', 'سلامت و آموزش', 'نظام درمان، بهداشت عمومی و آموزش‌وپرورش — نیاز به ویکی پایه', 'جای خالی · اولویت', True),
+                    ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', f'{fa(myth_cnt)} مدخل در ویکی‌ها', False),
                 ],
             ),
             (
                 'ارتباط رشته‌ها و کتابخانهٔ علم',
+                False,
                 [
                     ('miyan/', 'ارتباط رشته‌ها و نقشهٔ جهان دانش', 'یکپارچه: ۲۵ پل میان‌رشته‌ای، نقشهٔ زوم‌پذیر جهان دانش و سرزمین پل‌سازان در یک درگاه', 'نقشه + ۲۵ پل', False),
-                    ('core/library.html', 'کتابخانه و منابعِ علم پایه', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و نوشته‌های علمی با ردهٔ اعتبار و نقد', 'همهٔ منابع', False),
+                    ('core/library.html', 'کتابخانه و منابعِ علم پایه', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و نوشته‌های علمی با ردهٔ اعتبار و نقد', f'{fa(spine["library_total"])} اثر', False),
+                ],
+            ),
+            (
+                '۶ جای خالیِ علمی (ببین چرا در اولویت‌اند ← لایهٔ ۳)',
+                True,
+                [
+                    ('iran/problems.html#d-law', 'حقوق اساسی، قضا و قانون‌گذاری تطبیقی', 'تفکیک قوا، دادگاه قانون اساسی، حقوق بنیادین و تجربهٔ ۲۰۰+ قانون اساسی جهان', 'جای خالی · قانون اساسی', True),
+                    ('iran/problems.html#d-econ', 'اقتصاد سیاسی، مالیه و معیشت', 'استقلال بانک مرکزی، شفافیت بودجه، صندوق ثروت ملی، تورم و منع رانت', 'جای خالی · قانون اساسی', True),
+                    ('iran/problems.html#d-env', 'محیط‌زیست، آب و عدالت بین‌نسلی', 'حق آب، فرونشست، آلودگی هوا، ناترازی انرژی و حق نسل‌های آینده', 'جای خالی · قانون اساسی', True),
+                    ('iran/problems.html#d-tech', 'فناوری، حریم خصوصی و حقوق دیجیتال', 'ممنوعیت قطع اینترنت و شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال', 'جای خالی · قانون اساسی', True),
+                    ('iran/problems.html#d-policy', 'سیاست‌گذاری و سنجش پیشینی عواقب قانون', 'ارزیابی علمی (RIA) عواقب اقتصادی، اجتماعی و روانیِ هر قانون پیش از تصویب', 'جای خالی · کمیتهٔ علمی', True),
+                    ('iran/problems.html#d-health', 'سلامت و آموزش', 'نظام درمان، بهداشت عمومی و آموزش‌وپرورش', 'جای خالی · اولویت', True),
                 ],
             ),
         ],
@@ -75,76 +178,46 @@ LAYERS = [
     {
         'num': '۲',
         'id': 'layer-2',
-        'color': '#A8481A',
+        'color': 'var(--fam-bio)',
         'title': 'علم دربارهٔ ایران',
-        'subtitle': 'همهٔ داده‌ها، آمارها و پژوهش‌های ایران به تفکیک همان رشته‌های علمی',
+        'subtitle': 'آمارها، پژوهش‌ها و کتابخانهٔ ایران به تفکیک ۱۳ رشتهٔ علمی',
         'desc': (
-            'به‌جای پراکندگی در ابزارهای جداگانه، همهٔ آمارها، پرونده‌های کیفیت‌سنجی‌شده و مدخل‌های ایران دقیقاً بر اساس رشته‌های علمیِ لایهٔ اول چیده شده‌اند '
-            'تا در هر علم ببینیم دربارهٔ ایران چه می‌دانیم، چطور به هم وصل‌اند و کجاها خالی است و به داده نیاز داریم.'
+            'همهٔ آمارهای کیفیت‌سنجی‌شده (A تا D) و مدخل‌های علمی ایران دقیقاً بر اساس رشته‌های لایهٔ اول چیده شده‌اند '
+            'تا در هر علم ببینیم دربارهٔ ایران چه می‌دانیم، چطور به هم وصل‌اند و کدام رشته‌ها هنوز به داده نیاز دارند.'
         ),
         'open': False,
         'groups': [
-            (
-                'رشته‌های علمی دربارهٔ ایران (آمار، پژوهش و جاهای خالی)',
-                [
-                    ('iran/index.html#d-psy', 'روان‌شناسی در ایران', 'آمار سلامت روان، آسیب کودکی (ACE)، استرس خانواده و تاب‌آوری در ایران', 'آمار + مدخل', False),
-                    ('iran/index.html#d-soc', 'جامعه در ایران', 'اعتماد عمومی، سرمایهٔ اجتماعی، مهاجرت، نسل‌ها و نهادها در ایران', 'آمار + مدخل', False),
-                    ('iran/index.html#d-phil', 'فلسفه و اندیشه در ایران', 'بحث‌های آزادی، دین و دولت، مشروعیت و اخلاق عمومی در ایران', 'مدخل‌ها', False),
-                    ('iran/index.html#d-tarikh', 'تاریخ و ایران‌شناسی', 'دوره‌های تاریخی، مشروطه، آبان ۹۸، جنگ‌ها و تبارشناسی قدرت', 'پرونده‌ها', False),
-                    ('iran/index.html#d-tabar', 'تبار و ژنتیک در ایران', 'ژنتیک جمعیت ایران، ازدواج خویشاوندی و تنوع جمعیتی', 'آمار + مدخل', False),
-                    ('iran/index.html#d-zaban', 'زبان، رسانه و نشانه در ایران', 'سانسور، فیلترینگ، فضای مجازی، زبان فارسی و زبان‌های ایران', 'داده و مدخل', False),
-                    ('iran/index.html#d-myth', 'اسطوره و روایت در ایران', 'اسطوره‌ها و نمادهای قدرت در ذهن جمعی ایرانیان', 'مدخل‌ها', False),
-                    ('iran/index.html#d-econ', 'اقتصاد و معیشت ایران', 'آمار تورم، فقر، نابرابری و مسکن — نیازمند تکمیل داده‌های ساختاریافته', 'نیاز به تکمیل', True),
-                    ('iran/index.html#d-env', 'محیط‌زیست، آب و انرژی ایران', 'داده‌های بحران آب، فرونشست و آلودگی — جای خالیِ دادهٔ مستند', 'جای خالی · داده', True),
-                    ('iran/index.html#d-law', 'حقوق و قضا در ایران', 'داده‌های قضایی، کودک‌همسری، زندانیان و قوانین — نیازمند تکمیل برای قانون اساسی', 'نیاز به تکمیل', True),
-                    ('iran/index.html#d-tech', 'فناوری، اینترنت و حریم خصوصی در ایران', 'داده‌های فیلترینگ، قطعی اینترنت و حقوق دیجیتال در ایران — جای خالی داده', 'جای خالی · داده', True),
-                    ('iran/index.html#d-policy', 'ارزیابی اثر قوانین در ایران (RIA)', 'بررسی عواقب واقعی قوانینِ تصویب‌شده در ایران — جای خالی پژوهشی', 'جای خالی · داده', True),
-                    ('iran/index.html#d-health', 'سلامت و آموزش در ایران', 'آمار درمان، مدارس و مهاجرت تخصصی — جای خالیِ دادهٔ مستند', 'جای خالی · داده', True),
-                ],
-            ),
+            ('رشته‌های دارای آمار و مدخل دربارهٔ ایران', False, l2_active),
             (
                 'ارتباط علم‌ها در ایران و کتابخانهٔ ایران',
+                False,
                 [
-                    ('iran/index.html#d-links', 'ارتباط علم‌ها در ایران و نقشهٔ جاهای خالی', 'پیوند میان آمارهای روان، اقتصاد، جامعه و تاریخ ایران + ابزارهای سنجش ادعا', 'پیوند + ابزارها', False),
-                    ('iran/index.html#d-library', 'کتابخانه و منابعِ ایران', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و گزارش‌های دربارهٔ ایران در یک قفسه', 'کتابخانهٔ ایران', False),
+                    ('iran/index.html#d-links', 'ارتباط علم‌ها در ایران و ابزارهای سنجش', 'پیوند آمارهای روان، اقتصاد، جامعه و تاریخ ایران + «اول حدس بزن» و راستی‌آزمایی', 'پیوند + ابزارها', False),
+                    ('iran/index.html#d-library', 'کتابخانه و منابعِ ایران', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و گزارش‌های دربارهٔ ایران در یک قفسه', f'{fa(spine["iran_library"])} اثر دربارهٔ ایران', False),
                 ],
             ),
+            ('جاهای خالیِ داده در لایهٔ ایران', True, l2_gaps),
         ],
     },
     {
         'num': '۳',
         'id': 'layer-3',
-        'color': '#2A6F7A',
+        'color': 'var(--fam-soc)',
         'title': 'مشکل‌ها و آسیب‌های امروز ما',
-        'subtitle': 'دسته‌بندی ۲۴ گره و آسیب‌های ایران بر اساس رشته‌های علمی (تعیین‌کنندهٔ اولویتِ لایهٔ ۱ و ۲)',
+        'subtitle': '۲۴ گره، زنجیره‌های علّی، آبان ۹۸ و جنگ‌ها بر اساس ۱۳ رشته',
         'desc': (
-            'همهٔ بحران‌ها، ۲۴ مشکل اصلی، زنجیره‌های علّی آسیب، موج‌های اعتراضی و اثر جنگ‌ها بر پایهٔ رشته‌های علمی دسته‌بندی شده‌اند. '
-            'این لایه موتورِ اولویت‌بندیِ کل دانش‌سراست: هرجا آسیبی داریم که علمِ پایه‌اش در لایهٔ ۱ و ۲ نیست، جای خالی‌اش دقیقاً اینجا نشان داده می‌شود.'
+            'این لایه موتورِ اولویت‌بندیِ کل دانش‌سراست: همهٔ آسیب‌ها و بحران‌های ایران بر پایهٔ رشته‌های علمی چیده شده‌اند '
+            'تا هرجا آسیبی هست که علمِ پایه‌اش در لایهٔ ۱ و ۲ غایب است، دقیقاً اولویتِ ساخت مشخص شود.'
         ),
         'open': False,
         'groups': [
-            (
-                'آسیب‌ها و مشکل‌های ایران به تفکیک رشته‌های علمی',
-                [
-                    ('iran/problems.html#d-psy', 'آسیب‌های روانی و تروما', 'تجربه‌های ناگوار کودکی، فرسودگی، اضطراب، استرس خانواده و اعتیاد', 'آسیب + زنجیره', False),
-                    ('iran/problems.html#d-soc', 'آسیب‌های اجتماعی و نهادی', 'بی‌اعتمادی عمومی، گسست نسلی، نابرابری و فرسایش سرمایهٔ اجتماعی', 'آسیب + زنجیره', False),
-                    ('iran/problems.html#d-phil', 'بحران مشروعیت و اخلاق عمومی', 'ایدئولوژی‌زدگی، بی‌اعتمادی به قانون و تضاد ارزش‌ها', 'پرونده', False),
-                    ('iran/problems.html#d-tarikh', 'چرخه‌های تاریخی، آبان ۹۸ و جنگ‌ها', 'بازتولید استبداد، سرکوب خیزش‌ها و اثر جنگ‌های ایران و جهان', 'پروندهٔ مستند', False),
-                    ('iran/problems.html#d-tabar', 'آسیب‌های تبار و جمعیت', 'ازدواج خویشاوندی، پیامدهای ژنتیکی و سیاست‌های جمعیتی', 'زنجیرهٔ علّی', False),
-                    ('iran/problems.html#d-zaban', 'سانسور، پروپاگاندا و قطبی‌سازی', 'دست‌کاری زبان، فیلترینگ و تخریب فضای گفت‌وگو', 'گره‌های رسانه', False),
-                    ('iran/problems.html#d-myth', 'تلهٔ منجی‌گرایی و روایت ترس', 'بازتولید انتظار قهرمان و دوگانه‌سازیِ اسطوره‌ای', 'تحلیل روایت', False),
-                    ('iran/problems.html#d-econ', 'بحران اقتصاد، تورم و فساد ساختاری', 'تورم، بیکاری، مسکن، بدهی خانوار — نیازمند ویکی پایه در لایهٔ ۱ و ۲', 'نیاز به ویکی پایه', True),
-                    ('iran/problems.html#d-env', 'بحران آب، فرونشست، هوا و انرژی', 'آلودگی هوا، خشکی تالاب‌ها، ناترازی برق و گاز — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
-                    ('iran/problems.html#d-law', 'بی‌قانونی، قضا و حقوق شهروندی', 'دادرسی ناعادلانه، زندان، کودک‌همسری و حقوق زنان — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
-                    ('iran/problems.html#d-tech', 'قطع اینترنت، فیلترینگ و شنود بی‌ضابطه', 'آسیب معیشتی، روانی و امنیتی سانسور دیجیتال — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
-                    ('iran/problems.html#d-policy', 'قانون‌گذاریِ بدون ارزیابی عواقب (RIA)', 'تصویب قوانین مبهم و پرهزینه بدون سنجش علمیِ پیشینی — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
-                    ('iran/problems.html#d-health', 'بحران درمان، آموزش و مهاجرت نخبگان', 'هزینهٔ درمان، فرسودگی مدارس و خروج متخصصان — نیازمند ویکی پایه', 'نیاز به ویکی پایه', True),
-                ],
-            ),
+            ('آسیب‌ها در رشته‌های دارای ویکیِ پایه', False, l3_active),
+            ('آسیب‌هایی که نیاز به ساخت ویکیِ پایه در لایهٔ ۱ دارند', True, l3_gaps),
             (
                 'پیوند آسیب‌ها و کتابخانهٔ مشکل‌های ایران',
+                False,
                 [
-                    ('naghshe.html', 'نقشهٔ پیوند آسیب‌ها و ریشه‌یابی', 'تصویر به‌هم‌پیوستهٔ بحران‌ها و زنجیره‌های علّی میان رشته‌ها', 'نقشهٔ کلان', False),
+                    ('naghshe.html', 'نقشهٔ پیوند آسیب‌ها و ریشه‌یابی', 'تصویر به‌هم‌پیوستهٔ بحران‌ها و ۷ زنجیرهٔ علّی میان رشته‌ها', 'نقشهٔ کلان', False),
                     ('iran/problems.html#d-library', 'کتابخانه و منابعِ آسیب‌ها و بحران‌ها', 'همهٔ کتاب‌ها، گزارش‌ها، سخنرانی‌ها و پرونده‌های مستندِ مشکل‌های ایران', 'کتابخانهٔ لایهٔ ۳', False),
                 ],
             ),
@@ -153,45 +226,31 @@ LAYERS = [
     {
         'num': '۴',
         'id': 'layer-4',
-        'color': '#2F6B4F',
+        'color': 'var(--ok)',
         'title': 'راه‌حل، قانون اساسی و ساختِ فردا',
-        'subtitle': 'نوشتن قانون اساسی به زبان ساده + نهادها، متخصصان و نقشهٔ روزِ بعد به تفکیک ۱۳ رشتهٔ علمی',
+        'subtitle': 'کارگاه قانون اساسی به زبان ساده + نهادها، متخصصان و نقشهٔ روزِ بعد',
         'desc': (
             'در این لایه دو کارِ اصلیِ ساخت فردا کنار هم آمده‌اند: نخست «کارگاه نوشتن قانون اساسی ایران به زبان ساده» با داستان‌های واقعی، رأی ۴گانه و کمیتهٔ بررسی علمی عواقب؛ '
-            'و سپس همهٔ نهادهای «ساخت ایران»، «نقشهٔ روزِ بعد» و «صندلی‌های تخصصی» چیده‌شده روی همان ۱۳ رشتهٔ علمیِ لایه‌های ۱ تا ۳.'
+            'و سپس همهٔ نهادهای «ساخت ایران»، «نقشهٔ روزِ بعد» و «صندلی‌های تخصصی» روی همان ۱۳ رشتهٔ علمی.'
         ),
         'open': False,
         'groups': [
             (
                 'قانون اساسی ایران به زبان ساده (نوشتن، رأی‌گیری و کمیتهٔ علمی)',
+                False,
                 [
-                    ('sakht/constitution.html', 'کارگاه نوشتن قانون اساسی به زبان ساده', '۱۲ علم لازم، ۶ لایه و ۱۲ اصل و تبصره با داستان واقعی، تلهٔ واژه‌های مبهم و شواهد تطبیقی', '۶ لایه + ۱۲ اصل', False),
-                    ('sakht/constitution.html#committee', 'کمیتهٔ بررسی علمی و سنجش عواقب قانون', 'پرونده‌هایی که مردم برای جمع‌آوری علم و بررسی عواقب اقتصادی/اجتماعی پیش از تصویب ارجاع داده‌اند', 'سنجش عواقب (RIA)', False),
+                    ('sakht/constitution.html', 'کارگاه نوشتن قانون اساسی به زبان ساده', '۱۲ علم قانون‌گذاری، ۶ لایه و ۱۲ اصل و تبصره با داستان واقعی، تلهٔ واژه‌های مبهم و شواهد تطبیقی', '۶ لایه + ۱۲ اصل', False),
+                    ('sakht/constitution.html#committee', 'کمیتهٔ بررسی علمی و سنجش عواقب قانون', 'پرونده‌هایی که شهروندان برای جمع‌آوری علم و سنجش عواقب اقتصادی/اجتماعی پیش از تصویب ارجاع داده‌اند', 'سنجش عواقب', False),
                     ('sakht/constitution.html#propose', 'پیشنهاد اصل، تبصره یا داستان جدید', 'ثبت اصل پیشنهادی به زبان ساده با داستان زندگی روزمره (بی‌ردیابی روی دستگاه خودت)', 'مشارکت شهروندی', False),
                 ],
             ),
-            (
-                'نهادها، متخصصان و نقشهٔ روزِ بعد به تفکیک ۱۳ رشتهٔ علمی',
-                [
-                    ('sakht/fields.html#d-law', 'حقوق، قانون موقت و عدالت انتقالی', 'صندلی حقوق‌دانان، اصول دولت موقت، دادرسی و امنیت بدون انتقام', 'صندلی + نهاد', False),
-                    ('sakht/fields.html#d-econ', 'اقتصاد، بانک مرکزی و معیشت روز بعد', 'تثبیت ارز، بودجهٔ شفاف، صندوق ثروت ملی و حمایت از اقشار آسیب‌پذیر', 'صندلی + نهاد', False),
-                    ('sakht/fields.html#d-env', 'آب، انرژی، زیرساخت و عدالت بین‌نسلی', 'سرپا نگه داشتن برق، آب، حمل‌ونقل و حفاظت قانونی از محیط‌زیست', 'صندلی + نهاد', False),
-                    ('sakht/fields.html#d-tech', 'فناوری، اینترنت آزاد و حقوق دیجیتال', 'زیرساخت ارتباطی بدون سانسور، شفافیت داده‌های دولتی و حریم خصوصی', 'صندلی + ابزار', False),
-                    ('sakht/fields.html#d-policy', 'سیاست‌گذاری و ارزیابی علمی اثر قانون (RIA)', 'سازوکار بررسی علمیِ عواقب هر لایحه و سیاست پیش از اجرا', 'کمیتهٔ علمی', True),
-                    ('sakht/fields.html#d-health', 'درمان، بیمارستان و بازسازی آموزش', 'تأمین دارو، نظام سلامت و بازسازی مدارس و دانشگاه‌ها', 'صندلی + نهاد', False),
-                    ('sakht/fields.html#d-psy', 'سلامت روان و التیام جمعی', 'بازتوانی ترومای جمعی، حمایت از خانواده‌های داغدار و کودکان', 'صندلی + برنامه', False),
-                    ('sakht/fields.html#d-soc', 'نهادهای مدنی، اصناف و اعتمادسازی', 'بازسازی سرمایهٔ اجتماعی، شوراهای محلی و همبستگی صنفی', 'صندلی + نهاد', False),
-                    ('sakht/fields.html#d-zaban', 'رسانهٔ مستقل و نگارش سادهٔ قوانین', 'آزادی اطلاعات، گزارش‌دهی بی‌طرف و زبان روشنِ قانونی', 'صندلی + ابزار', False),
-                    ('sakht/fields.html#d-phil', 'میثاق مدنی، آزادی و اخلاق عمومی', 'قواعد همزیستی، آزادی بیان و جلوگیری از بازگشت استبداد', 'چارچوب میثاق', False),
-                    ('sakht/fields.html#d-tarikh', 'حافظهٔ تاریخی و درس‌های گذار', 'آرشیو مستند، درس‌های مشروطه و ۵۷ و پرهیز از خطاهای تکرارشده', 'حافظه و درس', False),
-                    ('sakht/fields.html#d-tabar', 'ژنتیک، سلامت جمعیت و اقوام', 'سیاست علمی جمعیت و عدالت بهداشتی در همهٔ استان‌ها', 'در نوبت تکمیل', True),
-                    ('sakht/fields.html#d-myth', 'روایت مشترک و هویت مدنی', 'بازآفرینی نمادهای همبستگی بدون حذف و دشمن‌تراشی', 'در نوبت تکمیل', True),
-                ],
-            ),
+            ('نهادها، متخصصان و نقشهٔ روزِ بعد (رشته‌های فعال)', False, l4_active),
+            ('رشته‌های در نوبت تکمیلِ صندلی و نهاد', True, l4_gaps),
             (
                 'کتابخانه و منابعِ راه‌حل، قانون اساسی و ساخت فردا',
+                False,
                 [
-                    ('sakht/fields.html#d-library', 'کتابخانه و منابعِ راه‌حل، قانون اساسی و گذار', 'گزارش‌های بانک جهانی، USIP، RAND، قوانین اساسی تطبیقی و سندهای نهادسازی', 'کتابخانهٔ لایهٔ ۴', False),
+                    ('sakht/fields.html#d-library', 'کتابخانه و منابعِ راه‌حل، قانون اساسی و گذار', 'گزارش‌های بانک جهانی، USIP، RAND، قوانین اساسی تطبیقی و سندهای نهادسازی', f'{fa(spine["sakht_sources"])} منبع گذار', False),
                 ],
             ),
         ],
@@ -199,17 +258,18 @@ LAYERS = [
     {
         'num': '۵',
         'id': 'layer-5',
-        'color': '#5B4B8A',
+        'color': 'var(--fam-hum)',
         'title': 'سیمرغ و بازی مافیای وارونه',
-        'subtitle': 'چطور از قفل لایهٔ ۳ عبور کنیم و به ساخت فردا (لایهٔ ۴) برسیم؟',
+        'subtitle': 'پُل عبور از قفل لایهٔ ۳ به ساخت فردا (لایهٔ ۴) بدون فردمحوری',
         'desc': (
             'در قلهٔ پنج لایه، دانشِ لایه‌های ۱ تا ۴ به «موتورِ کنش جمعی و تغییر قواعد بازی» تبدیل می‌شود: '
-            'تبارشناسی مافیای پیوستهٔ ایران (از صفویه و مشروطه تا آبان ۹۸، جنگ‌ها و ۱۴۰۵)، ۵ آیندهٔ احتمالی، بازی سه‌حالتهٔ شهر و الگوی هسته‌های ۵ نفرهٔ افقی بدون فردمحوری.'
+            'تبارشناسی مافیای پیوستهٔ ایران (از صفویه و مشروطه تا آبان ۹۸، جنگ‌ها و ۱۴۰۵)، ۵ آیندهٔ احتمالی، بازی سه‌حالتهٔ شهر و الگوی هسته‌های ۵ نفره.'
         ),
         'open': False,
         'groups': [
             (
                 'اطلس مافیا، بازی‌ها، گذار و کتابخانهٔ سیمرغ',
+                False,
                 [
                     ('simorgh/', 'دروازه و ویکی سیمرغ', 'تصویر کلانِ منطق بازی، داستان مردم و مسیر همگرایی', 'نقطهٔ ورود', False),
                     ('simorgh/par/evolution.html', 'اطلس تحول میز مافیا و جنگ‌ها', '۲۰ ایستگاه تاریخی (از جمله آبان ۹۸)، ۲۸ جنگ ایران و جهان، شبیه‌ساز ۲۰۰ عامل و ۵ میز آینده', '۲۰ ایستگاه + ۲۸ جنگ', False),
@@ -228,139 +288,173 @@ HAMYARI_CARDS = [
     ('psy/topics/crisis.html', 'کمک فوری در بحران روانی (۱۱۵ و ۱۲۳)', 'راهنمای آرام، گام‌به‌گام و عملی برای لحظه‌های فشار شدید، اضطراب یا خطر', 'کمک فوری'),
     ('psy/narcissism.html', 'پروندهٔ خودشیفتگی و روابط کنترل‌گرانه', 'راهنمای داستانی و عملی در ۲۰ پرسش + ۱۰ ابزار برای شکستن روابط کنترل‌گرانه', '۲۰ پرسش + ۱۰ ابزار'),
     ('core/hamyari.html#must-know', 'داده‌ها و راهنماهایی که همه باید بدانند', 'سنجش شایعه، آمادگی خانگی در بحران، سواد عمومی و راهنماهای بقا', 'سواد عمومی'),
-    ('core/hamyari.html#intake', 'همیاری، تصمیم‌های جمعی و ثبت مشکلات مردم', 'دستِ هم را بگیریم + فرم بی‌ردیابی برای رساندن مشکلات واقعی مردم به اولویت‌های دانش‌سرا', 'همیاری و ثبت مشکل'),
+    ('core/hamyari.html#mutual-aid', 'دستِ هم را بگیریم: همیاریِ محلی و تصمیم‌ها', 'الگوی حلقه‌های ۵ نفرهٔ حمایت، تابلوی تصمیم‌ها و فراخوان همکاری بی‌نام', 'همیاری محلی'),
+    ('core/hamyari.html#intake', 'ثبت بی‌نام مشکلات و نیازهای مردم ایران', 'فرم آفلاین روی دستگاه خودت برای رساندن مشکلات واقعی مردم به اولویت‌های لایهٔ ۱ تا ۳', 'ثبت مشکل مردم'),
 ]
 
 def render_layer(layer):
-    total_items = 0
+    active_cnt = 0
+    gap_cnt = 0
     groups_html = []
-    for g_title, items in layer['groups']:
+    for g_title, is_gap_grp, items in layer['groups']:
         valid = [it for it in items if ex(it[0])]
         if not valid:
             continue
-        total_items += len(valid)
+        for it in valid:
+            if it[4]: gap_cnt += 1
+            else: active_cnt += 1
         cards = ''.join(
-            f'<a class="subcard{" is-gap" if is_gap else ""}" href="{E(u)}">'
+            f'<a class="subcard{" is-gap" if is_gap else ""}" href="{E(u)}" data-nopv>'
             f'<div class="sc-top"><b>{E(t)}</b>'
             + (f'<span class="sc-tag{" gap" if is_gap else ""}">{E(tag)}</span>' if tag else '')
             + f'</div><p>{E(d)}</p></a>'
             for u, t, d, tag, is_gap in valid
         )
+        gcls = 'lgrp lgrp-gaps' if is_gap_grp else 'lgrp'
+        scls = 'subgrid is-gap-grid' if is_gap_grp else ('subgrid is-single' if len(valid) == 1 else 'subgrid')
         groups_html.append(
-            f'<div class="lgrp">'
-            + (f'<div class="lgrp-h">{E(g_title)}</div>' if g_title else '')
-            + f'<div class="subgrid">{cards}</div></div>'
+            f'<div class="{gcls}">'
+            + (f'<h4 class="lgrp-h">{E(g_title)}</h4>' if g_title else '')
+            + f'<div class="{scls}">{cards}</div></div>'
         )
     open_attr = ' open' if layer.get('open') else ''
+    cnt_txt = f'{fa(active_cnt)} فعال · {fa(gap_cnt)} جای خالی' if gap_cnt else f'{fa(active_cnt)} بخش'
     return (
         f'<details class="layer" id="{layer["id"]}" style="--lc:{layer["color"]}"{open_attr}>'
         f'<summary class="lhead">'
         f'<span class="lnum" aria-hidden="true">{layer["num"]}</span>'
         f'<div class="linfo">'
-        f'<div class="ltitle-row"><h2>{E(layer["title"])}</h2><span class="lsub">{E(layer["subtitle"])}</span></div>'
-        f'<p class="ldesc">{E(layer["desc"])}</p>'
+        f'<h3 class="ltitle">{E(layer["title"])}</h3>'
+        f'<span class="lsub">{E(layer["subtitle"])}</span>'
         f'</div>'
-        f'<span class="ltog"><span class="lcnt">{fa(total_items)} بخش</span><i class="chev" aria-hidden="true">▾</i></span>'
+        f'<span class="ltog"><span class="lcnt">{cnt_txt}</span><i class="chev" aria-hidden="true">▾</i></span>'
         f'</summary>'
-        f'<div class="lbody">{"".join(groups_html)}</div>'
+        f'<div class="lbody"><p class="ldesc">{E(layer["desc"])}</p>{"".join(groups_html)}</div>'
         f'</details>'
     )
 
 hamyari_html = ''.join(
-    f'<a class="subcard" href="{E(u)}">'
+    f'<a class="subcard" href="{E(u)}" data-nopv>'
     f'<div class="sc-top"><b>{E(t)}</b><span class="sc-tag">{E(tag)}</span></div>'
     f'<p>{E(d)}</p></a>'
     for u, t, d, tag in HAMYARI_CARDS if ex(u)
 )
 
-PAGE = '''<!doctype html>
+PAGE = r'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دانش‌سرا — از علم ساده تا ساختن سیمرغ</title>
-<meta name="description" content="دانش‌سرا: پنج لایهٔ هم‌تراز بر پایهٔ رشته‌های علمی از علم ساده و آمار ایران تا آسیب‌ها، ساخت فردا و سیمرغ، همراه با بخش همیاری و کمک عملی مردم.">
+<meta name="description" content="دانش‌سرا: پنج لایهٔ هم‌تراز بر پایهٔ ۱۳ رشتهٔ علمی از علم ساده و آمار ایران تا آسیب‌ها، قانون اساسی به زبان ساده، ساخت فردا و سیمرغ، همراه با بخش همیاری مردم.">
 <link rel="stylesheet" href="core/design/tokens.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink)}
 main{padding-bottom:56px}
+#rings,details.layer,#hamyari{scroll-margin-top:calc(var(--header-h,64px) + 12px)}
 
-/* Single top bar (search & map live here via nav.js + plus.js) */
+/* Single top bar (search, map & theme toggle) */
 header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:10px;min-height:var(--header-h,54px);flex-wrap:wrap;padding-block:6px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem;min-height:38px}
 .brand svg{width:28px;height:28px;flex:none}
 .ds-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.theme-btn{font:inherit;font-size:.8rem;min-height:34px;padding:3px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary)}
 
-/* Clean minimal page header */
-.page-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;padding:var(--s6) 0 var(--s4)}
-.page-top h1{font-size:clamp(1.85rem,4.5vw,2.5rem);margin:0;line-height:1.25}
-.page-top .pt-h{font-size:clamp(1.4rem,3.5vw,1.9rem);margin:0;line-height:1.3}
-.welcome{padding:var(--s6,32px) 0 var(--s2,8px);max-width:46em}
-.welcome h1{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0 0 10px;line-height:1.35}
-.welcome p{margin:0 0 16px;font-size:1.05rem;line-height:2;color:var(--ink-2)}
-.w-go{display:flex;flex-wrap:wrap;gap:10px}
-.w-go a{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink);text-decoration:none;font-weight:600}
-.w-go a:hover{border-color:var(--primary);color:var(--primary)}
-.w-go a.w-main{background:var(--primary,#0a6b60);border-color:var(--primary,#0a6b60);color:var(--paper,#fff)}
-.layer-ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.layer-ctrls button{font:inherit;font-size:.82rem;padding:5px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink-2);cursor:pointer;transition:.15s}
-.layer-ctrls button:hover{border-color:var(--primary);color:var(--primary)}
+/* Welcome hero */
+.welcome{padding:var(--s5,24px) 0 var(--s2,8px);max-width:48em}
+.welcome h1{font-size:clamp(1.6rem,4.2vw,2.3rem);margin:0 0 8px;line-height:1.35}
+.welcome p{margin:0 0 14px;font-size:1rem;line-height:1.95;color:var(--ink-2)}
+.w-go{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.w-go a{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
+.w-go a:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+.w-go a.w-main{background:var(--primary);border-color:var(--primary);color:var(--paper)}
+.w-go a.w-main:hover{opacity:.92;color:var(--paper)}
+.w-go a.w-crisis{border-color:color-mix(in srgb,var(--ok) 48%,var(--line-strong));background:color-mix(in srgb,var(--ok) 9%,var(--surface));color:var(--ok)}
+.w-go a.w-sub{background:transparent;border-color:transparent;color:var(--ink-2);padding-inline:10px}
+.w-go a.w-sub:hover{background:var(--surface-subtle);color:var(--primary)}
+
+/* 5-layer header & causal thread */
+.page-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:var(--s5) 0 var(--s2)}
+.page-top .pt-h{font-size:clamp(1.32rem,3.2vw,1.75rem);margin:0;line-height:1.3}
+.flow-thread{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.79rem;color:var(--ink-3);margin:0 0 var(--s3);padding:0;list-style:none}
+.flow-thread li{display:inline-flex;align-items:center;gap:6px}
+.flow-thread li+li::before{content:"←";opacity:.5}
+.flow-thread a{color:var(--ink-2);text-decoration:none;font-weight:600}
+.flow-thread a:hover{color:var(--primary);text-decoration:underline}
+
+.layer-ctrls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.layer-ctrls button{font:inherit;font-size:.8rem;min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.layer-ctrls button:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}
+.layer-ctrls button:disabled{opacity:.45;cursor:default}
+.layer-ctrls button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* 5 Expandable Layers */
-.layers-list{display:grid;gap:14px}
-details.layer{border:1px solid var(--line);border-inline-start:5px solid var(--lc);border-radius:16px;background:var(--surface,#fff);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.layers-list{display:grid;gap:12px}
+.layers-list.hide-gaps .lgrp-gaps,.layers-list.hide-gaps .subcard.is-gap{display:none}
+details.layer{border:1px solid var(--line);border-inline-start:5px solid var(--lc);border-radius:16px;background:var(--surface);transition:border-color .18s,box-shadow .18s}
 details.layer[open]{border-color:color-mix(in srgb,var(--lc) 45%,var(--line));border-inline-start-color:var(--lc);box-shadow:0 8px 26px rgba(0,0,0,.05)}
-summary.lhead{list-style:none;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px 20px;user-select:none}
+summary.lhead{list-style:none;cursor:pointer;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;user-select:none;border-radius:14px}
 summary.lhead::-webkit-details-marker{display:none}
-summary.lhead:hover{background:color-mix(in srgb,var(--lc) 4%,var(--surface,#fff))}
-.lnum{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--lc);color:#fff;font-weight:800;font-size:1.15rem;flex:none;margin-top:2px}
-.linfo{min-width:0;display:grid;gap:6px}
-.ltitle-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.ltitle-row h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.38rem);line-height:1.35;color:var(--ink)}
-.lsub{font-size:.84rem;font-weight:600;color:var(--lc)}
-.ldesc{margin:0;font-size:.92rem;line-height:1.9;color:var(--ink-2);max-width:76ch}
-.ltog{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lc) 35%,var(--line));background:color-mix(in srgb,var(--lc) 7%,var(--paper));color:var(--lc);font-size:.78rem;font-weight:700;white-space:nowrap;margin-top:4px}
-.ltog .chev{font-style:normal;font-size:.9rem;transition:transform .2s;display:inline-block}
+summary.lhead:hover{background:color-mix(in srgb,var(--lc) 5%,var(--surface))}
+summary.lhead:focus-visible{outline:2px solid var(--lc);outline-offset:-3px}
+.lnum{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--lc);color:var(--paper);font-weight:800;font-size:1.1rem;flex:none}
+.linfo{min-width:0;display:grid;gap:2px}
+.ltitle{margin:0;font-size:clamp(1.08rem,2.3vw,1.3rem);line-height:1.35;color:var(--ink)}
+.lsub{font-size:.82rem;font-weight:600;color:var(--lc);line-height:1.55}
+.ltog{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lc) 38%,var(--line));background:color-mix(in srgb,var(--lc) 8%,var(--paper));color:var(--lc);font-size:.76rem;font-weight:700;white-space:nowrap}
+.ltog .chev{font-style:normal;font-size:.88rem;transition:transform .2s;display:inline-block}
 details.layer[open] .ltog .chev{transform:rotate(180deg)}
 
-.lbody{padding:4px 20px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--lc) 2.5%,var(--paper));display:grid;gap:16px}
-.lgrp{display:grid;gap:10px;padding-top:12px}
-.lgrp-h{font-size:.8rem;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
+.lbody{padding:12px 18px 18px;border-top:1px solid var(--line);border-radius:0 0 15px 15px;background:color-mix(in srgb,var(--lc) 3%,var(--paper));display:grid;gap:14px}
+.ldesc{margin:0;font-size:.88rem;line-height:1.85;color:var(--ink-2);max-width:78ch}
+.lgrp{display:grid;gap:8px}
+.lgrp-h{margin:0;font-size:.79rem;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
-.subcard{display:grid;gap:6px;align-content:start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
-.subcard.is-gap{border-style:dashed;background:color-mix(in srgb,#b7791f 4%,var(--surface,#fff))}
-.subcard:hover,.subcard:focus-visible{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);outline:none;text-decoration:none}
+.subgrid.is-single{grid-template-columns:minmax(0,540px)}
+.subgrid.is-gap-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+
+.subcard{display:grid;gap:5px;align-content:start;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.subcard.is-gap{padding:10px 12px;gap:4px;border-style:dashed;border-color:color-mix(in srgb,var(--warn) 40%,var(--line));background:color-mix(in srgb,var(--warn) 4%,var(--surface))}
+.subcard:hover{border-color:var(--lc);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06);text-decoration:none}
+.subcard:focus-visible{outline:2px solid var(--lc);outline-offset:2px;border-color:var(--lc);text-decoration:none}
 .subcard:hover *,.subcard:focus-visible *{text-decoration:none}
 .subcard:hover .sc-top b{color:var(--lc)}
-.sc-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.sc-top b{font-size:.95rem;line-height:1.45;color:var(--ink)}
-.sc-top b::after{content:" ←";color:var(--lc);font-weight:700;opacity:.75}
-.sc-tag{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--lc) 10%,var(--paper));color:var(--lc);white-space:nowrap;flex:none}
-.sc-tag.gap{background:#fbeed2;color:#7a4b06}
-.subcard p{margin:0;font-size:.82rem;line-height:1.75;color:var(--ink-2)}
+.sc-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px}
+.sc-top b{font-size:.93rem;line-height:1.45;color:var(--ink)}
+.sc-top b::after{content:"\00a0←";color:var(--lc);font-weight:700;opacity:.75}
+.sc-tag{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--lc) 11%,var(--paper));color:var(--lc);white-space:nowrap;flex:none}
+.sc-tag.gap{background:color-mix(in srgb,var(--warn) 14%,var(--surface));color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent)}
+.subcard p{margin:0;font-size:.81rem;line-height:1.75;color:var(--ink-2)}
+.subcard.is-gap p{font-size:.77rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
-/* Standalone People's Help & Mutual Aid Section (separate from the 5 research layers) */
-.hamyari-sec{--lc:#2F6B4F;margin-top:var(--s8);padding:20px;border-radius:16px;border:1.5px solid color-mix(in srgb,#2F6B4F 42%,var(--line));background:color-mix(in srgb,#2F6B4F 5%,var(--surface,#fff));display:grid;gap:14px}
-.hamyari-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
-.hamyari-head h2{margin:0;font-size:clamp(1.18rem,2.4vw,1.42rem);color:var(--ink)}
-.hamyari-head a{font-size:.84rem;font-weight:700;color:#2F6B4F;text-decoration:none}
-.hamyari-head a:hover{text-decoration:underline}
-.hamyari-lead{margin:0;font-size:.9rem;line-height:1.85;color:var(--ink-2);max-width:74ch}
+/* Standalone People's Help & Mutual Aid Section */
+.hamyari-sec{--lc:var(--ok);margin-top:var(--s8);padding:18px 20px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--ok) 42%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--surface));display:grid;gap:12px}
+.hamyari-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.hamyari-head h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.38rem);color:var(--ink)}
+.hamyari-head a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:700;color:var(--ok);text-decoration:none;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.hamyari-head a:hover{background:color-mix(in srgb,var(--ok) 10%,var(--surface));text-decoration:none}
+.hamyari-lead{margin:0;font-size:.89rem;line-height:1.85;color:var(--ink-2);max-width:74ch}
 
 /* Bottom trust promises */
-.bottom-meta{margin-top:var(--s8);padding-top:var(--s6);border-top:1px solid var(--line);display:grid;gap:14px}
+.bottom-meta{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--line);display:grid;gap:14px}
 .promise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.promise li{padding:13px 15px;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line);font-size:.84rem;line-height:1.8;color:var(--ink-2)}
+.promise li{padding:13px 15px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.84rem;line-height:1.8;color:var(--ink-2)}
 .promise b{display:block;color:var(--ink);margin-bottom:2px;font-size:.9rem}
 
 @media (max-width:720px){
-  summary.lhead{grid-template-columns:34px minmax(0,1fr);padding:14px 14px;gap:10px}
+  .welcome{padding:var(--s4) 0 var(--s2)}
+  .welcome p{font-size:.94rem;line-height:1.85;margin-bottom:12px}
+  .page-top{padding:var(--s3) 0 var(--s2)}
+  .ds-sb,.ds-mapb,.theme-btn,.layer-ctrls button{min-height:38px;padding:6px 12px;display:inline-flex;align-items:center}
+  .ds-sb kbd{display:none}
+  summary.lhead{grid-template-columns:34px minmax(0,1fr);padding:12px 14px;gap:10px}
   .lnum{width:34px;height:34px;font-size:1rem}
   .ltog{grid-column:1/-1;justify-self:start;margin-top:2px}
-  .lbody{padding:4px 14px 16px}
+  .lbody{padding:10px 14px 14px}
   .hamyari-sec{padding:15px}
   .promise{grid-template-columns:1fr}
 }
@@ -378,28 +472,39 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
   </svg>
   <span>دانش‌سرا</span>
  </a>
- <div class="ds-actions" id="ds-home-actions"></div>
+ <div class="ds-actions" id="ds-home-actions">
+  <button type="button" class="theme-btn" id="btnTheme" aria-label="تغییر حالت روشن یا تاریک" title="تغییر تم روشن/تاریک">◐ تم</button>
+ </div>
 </div></header>
 
 <main class="wrap">
  <section class="welcome" aria-labelledby="w-h">
   <h1 id="w-h">علم دربارهٔ آدم و جامعه، به زبان ساده و با منبع</h1>
-  <p>اینجا جواب‌های کوتاه و مستند به پرسش‌های روزمره پیدا می‌کنی: چرا نگرانی رها نمی‌شود، چطور عادتی را ترک کنیم، کنترل در رابطه چه شکلی دارد. هر صفحه با یک کار کوچک برای همین امروز تمام می‌شود.</p>
+  <p>اینجا از شناخت ذهن و جامعه تا داده‌های واقعی ایران، ریشه‌یابی بحران‌ها، نوشتن قانون اساسی به زبان ساده و همیاری امروز را بی‌نام و با منبع درجه‌بندی‌شده کنار هم می‌بینی.</p>
   <div class="w-go">
    <a class="w-main" href="psy/">از روان‌شناسی شروع کن ←</a>
-   <a href="psy/topics/crisis.html">حالم خیلی بد است؛ کمک فوری</a>
-   <a href="#rings">همهٔ بخش‌ها</a>
+   <a class="w-crisis" href="psy/topics/crisis.html">حالم خیلی بد است؛ کمک فوری</a>
+   <a class="w-sub" href="sakht/constitution.html">کارگاه قانون اساسی ←</a>
   </div>
  </section>
+
  <div class="page-top" id="rings">
   <h2 class="pt-h">پنج لایهٔ دانش‌سرا</h2>
   <div class="layer-ctrls">
-   <button type="button" id="btnExpandAll">باز کردن همهٔ لایه‌ها</button>
+   <button type="button" id="btnToggleGaps" aria-pressed="false">پنهان کردن جاهای خالی</button>
+   <button type="button" id="btnExpandAll">باز کردن همه</button>
    <button type="button" id="btnCollapseAll">بستن همه</button>
   </div>
  </div>
+ <ol class="flow-thread" aria-label="مسیر پیوستهٔ پنج لایه">
+  <li><a href="#layer-1">۱. علم پایه</a></li>
+  <li><a href="#layer-2">۲. تصویر ایران</a></li>
+  <li><a href="#layer-3">۳. گره‌های امروز</a></li>
+  <li><a href="#layer-4">۴. قانون اساسی و ساخت فردا</a></li>
+  <li><a href="#layer-5">۵. سیمرغ (کنش جمعی)</a></li>
+ </ol>
 
- <div class="layers-list">
+ <div class="layers-list" id="layersList">
 __LAYERS__
  </div>
 
@@ -408,7 +513,7 @@ __LAYERS__
    <h2>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم</h2>
    <a href="core/hamyari.html">ورود به درگاه کامل همیاری ←</a>
   </div>
-  <p class="hamyari-lead">بخشِ جداگانه برای کمک مستقیم به مردم همین امروز: کمک فوری در بحران، راهنماها و داده‌هایی که همه باید بدانند، تصمیم‌ها و همیاریِ محلی، و مسیر بی‌ردیابی برای رساندن مشکلات مردم ایران به اولویت‌های دانش‌سرا.</p>
+  <p class="hamyari-lead">بخشِ جداگانه برای کمک مستقیم به مردم همین امروز: کمک فوری در بحران، راهنماها و داده‌هایی که همه باید بدانند، همیاریِ محلی و مسیر بی‌ردیابی برای رساندن مشکلات مردم ایران به اولویت‌های دانش‌سرا.</p>
   <div class="subgrid">
 __HAMYARI__
   </div>
@@ -426,19 +531,46 @@ __HAMYARI__
 <script src="core/nav.js" defer></script>
 <script>
 (() => {
+  const root = document.documentElement;
+  const savedTheme = (() => { try { return localStorage.getItem("ds-theme"); } catch(_) { return null; } })();
+  if (savedTheme === "dark" || savedTheme === "light") root.setAttribute("data-theme", savedTheme);
+  const bTheme = document.getElementById("btnTheme");
+  if (bTheme) bTheme.addEventListener("click", () => {
+    const isDark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+    const next = isDark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ds-theme", next); } catch(_) {}
+  });
+
+  const list = document.getElementById("layersList");
   const all = () => [...document.querySelectorAll("details.layer")];
   const bOpen = document.getElementById("btnExpandAll");
   const bClose = document.getElementById("btnCollapseAll");
-  if (bOpen) bOpen.addEventListener("click", () => all().forEach(d => { d.open = true; }));
-  if (bClose) bClose.addEventListener("click", () => all().forEach(d => { d.open = false; }));
+  const bGaps = document.getElementById("btnToggleGaps");
+
+  const syncBtns = () => {
+    const ds = all();
+    if (bOpen) bOpen.disabled = ds.every(d => d.open);
+    if (bClose) bClose.disabled = ds.every(d => !d.open);
+  };
+  all().forEach(d => d.addEventListener("toggle", syncBtns));
+  if (bOpen) bOpen.addEventListener("click", () => { all().forEach(d => { d.open = true; }); syncBtns(); });
+  if (bClose) bClose.addEventListener("click", () => { all().forEach(d => { d.open = false; }); syncBtns(); });
+  if (bGaps && list) bGaps.addEventListener("click", () => {
+    const hide = list.classList.toggle("hide-gaps");
+    bGaps.setAttribute("aria-pressed", String(hide));
+    bGaps.textContent = hide ? "نمایش جاهای خالی" : "پنهان کردن جاهای خالی";
+  });
+
   const openHash = () => {
     const h = location.hash.slice(1);
     if (!h) return;
     const el = document.getElementById(h);
-    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({behavior: "smooth", block: "start"}); }
+    if (el && el.tagName === "DETAILS") { el.open = true; syncBtns(); el.scrollIntoView({behavior: "smooth", block: "start"}); }
   };
   addEventListener("hashchange", openHash);
   openHash();
+  syncBtns();
 })();
 </script>
 </body>

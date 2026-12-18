@@ -305,5 +305,9 @@ document.getElementById("btnResetVotes").addEventListener("click", () => {
 
 renderArticles();
 renderProps();
+if (location.hash) {
+  const _el = document.getElementById(location.hash.slice(1));
+  if (_el) setTimeout(() => _el.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+}
 </script>
 </body></html>
