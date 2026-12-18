@@ -207,13 +207,14 @@ function handleHash() {
       return;
     }
   }
+  if (h === '#funnel') { showPage('funnel'); renderFunnelPage(); return; }
   if (h === '#iran') { showPage('iran'); renderIranPage(); return; }
   if (h === '#archives') { showPage('archives'); return; }
   showPage('home');
 }
 
 function showPage(page) {
-  ['home', 'story', 'iran', 'archives'].forEach(p => {
+  ['home', 'story', 'funnel', 'iran', 'archives'].forEach(p => {
     document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
   });
   document.querySelectorAll('.nav-btn').forEach(b => {
@@ -443,6 +444,18 @@ function renderStoryPage() {
       </div>
     </div>
 
+    <!-- SECTION 1B: EMBEDDED HISTORICAL FUNNEL & FLOW DIAGRAM -->
+    <div class="section-card">
+      <div class="section-title">
+        <span>🔻 فانل تاریخی و مسیر انتقال در میان اقوام (از سرچشمه تا امروز)</span>
+        <button onclick="openFunnelForStory('${story.story_id}')">باز کردن در ابزار فانل بزرگ ↗</button>
+      </div>
+      <div class="map-stage" style="padding:6px;">
+        <svg id="story-inline-funnel-svg" style="width:100%; height:auto; display:block;"></svg>
+      </div>
+      <div id="story-inline-funnel-detail" class="subcard" style="margin-top:10px; border-color:var(--iran);"></div>
+    </div>
+
     <!-- SECTION 2: CHRONOLOGICAL TIMELINE WITH EXACT TIME & DISTANCE GAPS -->
     <div class="section-card">
       <div class="section-title">
@@ -530,6 +543,9 @@ function renderStoryPage() {
   `;
 
   renderStoryMap(vars, conns, journey);
+  if (typeof renderStoryFunnelSvg === 'function') {
+    renderStoryFunnelSvg('#story-inline-funnel-svg', story, vars, conns, '#story-inline-funnel-detail');
+  }
   if (journey) renderStoryJourneyPanel(journey);
   if (vars.length >= 2) {
     const selA = document.getElementById('st-cmp-a');
@@ -781,6 +797,7 @@ document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', (
   const p = b.dataset.page;
   history.pushState(null, '', `#${p}`);
   showPage(p);
+  if (p === 'funnel') renderFunnelPage();
   if (p === 'iran') renderIranPage();
 }));
 document.getElementById('home-search').addEventListener('input', renderHomeGrid);
