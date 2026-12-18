@@ -594,6 +594,7 @@ def build_sakht_layer4():
   </nav>
   <div class="tool-strip">
     <span>نماهای تخصصی:</span>
+    <a href="constitution.html"><b>کارگاه نوشتن قانون اساسی به زبان ساده ←</b></a>
     <a href="index.html">نهادهای ساخت ایران</a>
     <a href="day.html">نقشهٔ زمانی روزِ بعد</a>
     <a href="work.html">صندلی‌های تخصصی و کارها</a>
