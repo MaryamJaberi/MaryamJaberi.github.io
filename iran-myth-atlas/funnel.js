@@ -358,7 +358,7 @@ function renderFunnelPage() {
             ببین هر قصه دقیقاً از <strong>کدام قوم، کدام زمان و کدام مکان</strong> شروع شده، به چه سمتی جریان یافته و هر تمدن چه قصه‌هایی را از اقوام قبلی گرفته یا به اقوام بعدی داده است.
           </div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div class="stage-tabs">
           <button class="${funnelMode === 'story' ? 'active' : ''}" onclick="setFunnelMode('story')">🔻 فانل زمانی یک قصه</button>
           <button class="${funnelMode === 'macro' ? 'active' : ''}" onclick="setFunnelMode('macro')">🌐 شبکه کلان اقوام (کی از کی گرفت؟)</button>
         </div>

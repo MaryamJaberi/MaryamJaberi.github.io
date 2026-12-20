@@ -3,301 +3,365 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اطلس قصه‌های کهن جهان — با محوریت ایران‌زمین</title>
+  <title>اطلس قصه‌های کهن جهان — شجره‌نامه زنده اسطوره‌ها با محوریت ایران‌زمین</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       v4 EDITORIAL DESIGN SYSTEM — Lapis Midnight & Illuminated Parchment
+       ===================================================================== */
     :root {
-      --bg: #070d19;
-      --surface: #101a2f;
-      --surface-2: #0a1222;
-      --surface-hover: #162440;
-      --border: #203152;
-      --text: #f3f6fb;
-      --muted: #93a4c3;
-      --iran: #e5aa36;
-      --iran-soft: rgba(229, 170, 54, 0.14);
-      --primary: #14b8a6;
-      --primary-fg: #042f2e;
+      --bg: #060a13;
+      --bg-glow-1: rgba(245, 158, 11, 0.08);
+      --bg-glow-2: rgba(45, 212, 191, 0.07);
+      --surface: #0d1526;
+      --surface-2: #131f38;
+      --surface-glass: rgba(10, 17, 31, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(245, 158, 11, 0.42);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --iran: #f59e0b;
+      --iran-soft: rgba(245, 158, 11, 0.14);
       --origin: #2dd4bf;
-      --diffusion: #f59e0b;
+      --origin-soft: rgba(45, 212, 191, 0.13);
+      --diffusion: #fb923c;
       --independent: #a78bfa;
-      --dna: #f43f5e;
+      --primary: #38bdf8;
+      --radius-lg: 22px;
       --radius: 16px;
-    }
-    body.light {
-      --bg: #faf7f0;
-      --surface: #ffffff;
-      --surface-2: #f2ede2;
-      --surface-hover: #f7f4ec;
-      --border: #e2d9c6;
-      --text: #18202c;
-      --muted: #5a6578;
-      --iran: #b47b08;
-      --iran-soft: rgba(180, 123, 8, 0.11);
-      --primary: #0a6b60;
-      --primary-fg: #ffffff;
-      --origin: #059669;
-      --diffusion: #c2410c;
-      --independent: #6d28d9;
-      --dna: #be123c;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
-      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
-      font-size: 14px; line-height: 1.7;
+      --radius-sm: 11px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.42);
     }
 
-    /* Sticky Minimal Top Nav */
+    body.light {
+      --bg: #f6f1e7;
+      --bg-glow-1: rgba(180, 83, 9, 0.07);
+      --bg-glow-2: rgba(13, 148, 136, 0.06);
+      --surface: #fffdf8;
+      --surface-2: #f1eadc;
+      --surface-glass: rgba(246, 241, 231, 0.88);
+      --border: rgba(120, 100, 70, 0.18);
+      --border-strong: rgba(180, 83, 9, 0.42);
+      --text: #1c1917;
+      --text-soft: #44403c;
+      --muted: #78716c;
+      --iran: #b45309;
+      --iran-soft: rgba(180, 83, 9, 0.11);
+      --origin: #0f766e;
+      --origin-soft: rgba(15, 118, 110, 0.1);
+      --diffusion: #c2410c;
+      --independent: #6d28d9;
+      --primary: #0369a1;
+      --shadow-card: 0 8px 24px rgba(80, 60, 30, 0.08);
+      --shadow-hover: 0 16px 36px rgba(80, 60, 30, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 85% 0%, var(--bg-glow-1), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 15% 12%, var(--bg-glow-2), transparent 60%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+    .ltr { direction: ltr; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12.5px; }
+
+    /* =====================================================================
+       GLASSMORPHIC TOP NAVIGATION
+       ===================================================================== */
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 60;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 20px;
     }
     .topbar-inner {
       max-width: 1320px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 11px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
     }
     .brand {
-      display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit;
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none; color: inherit; cursor: pointer;
     }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--iran), #a16207);
-      color: #1c1917; display: grid; place-items: center; font-weight: 900; font-size: 16px;
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24 55%, #2dd4bf);
+      color: #060a13; font-weight: 900; font-size: 18px;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.32);
     }
-    .brand-title { font-size: 15.5px; font-weight: 800; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-title { font-size: 15.5px; font-weight: 900; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
     .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    button, a.btn {
-      font-family: inherit; cursor: pointer; text-decoration: none;
-      color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 13px; font-size: 12.5px; font-weight: 600;
-      transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 6px;
+    button, .btn, select {
+      font-family: inherit; font-size: 13px;
+      border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      padding: 7.5px 14px; cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; font-weight: 600;
     }
-    button:hover, a.btn:hover { border-color: var(--iran); background: var(--surface-hover); }
-    button.active { background: var(--iran); color: #1c1917; border-color: var(--iran); font-weight: 800; }
-    button.active-teal { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+    button:hover, .btn:hover {
+      border-color: var(--iran);
+      transform: translateY(-1px);
+    }
+    button.active {
+      background: var(--iran); color: #060a13;
+      border-color: var(--iran); font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+    button.active-teal {
+      background: var(--origin); color: #060a13;
+      border-color: var(--origin); font-weight: 800;
+    }
+    button.ghost-btn {
+      background: transparent; border-color: transparent; color: var(--text-soft);
+    }
+    button.ghost-btn:hover {
+      background: var(--surface-2); border-color: var(--border); color: var(--text); transform: none;
+    }
+    button.ghost-btn.active {
+      background: var(--iran-soft); border-color: var(--border-strong); color: var(--iran); box-shadow: none;
+    }
 
-    .container { max-width: 1320px; margin: 0 auto; padding: 20px 20px 56px; }
-    .hidden { display: none !important; }
-    .muted { color: var(--muted); }
-    .text-xs { font-size: 12px; }
-    .ltr { direction: ltr; }
+    /* =====================================================================
+       MAIN CONTAINER & EDITORIAL HERO
+       ===================================================================== */
+    .container { max-width: 1320px; margin: 0 auto; padding: 24px 22px 64px; }
 
-    /* ============================================================== */
-    /* HOMEPAGE: EDITORIAL HERO + BENTO WIDGET GALLERY                */
-    /* ============================================================== */
-    .home-hero {
-      padding: 18px 0 22px;
-      display: flex; flex-direction: column; gap: 14px;
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 34px 32px 26px;
+      margin-bottom: 24px;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--iran) 11%, var(--surface)), var(--surface) 58%, color-mix(in srgb, var(--origin) 9%, var(--surface)));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
     }
-    .home-hero h1 {
-      margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 900; line-height: 1.3;
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 700; color: var(--iran);
+      background: var(--iran-soft); border: 1px solid var(--border-strong);
+      padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
     }
-    .home-hero p {
-      margin: 0; color: var(--muted); max-width: 720px; font-size: 14.5px;
+    .hero-banner h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 900; line-height: 1.3; letter-spacing: -0.02em;
     }
-    .filter-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding-top: 6px;
+    .hero-lead {
+      margin: 0 0 20px; max-width: 780px;
+      font-size: 15px; color: var(--text-soft); line-height: 1.85;
+    }
+
+    .kpi-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+    }
+    .kpi-pill {
+      display: inline-flex; align-items: baseline; gap: 6px;
+      padding: 7px 14px; border-radius: 12px;
+      background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+      border: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+    .kpi-pill strong { font-size: 16px; font-weight: 900; color: var(--text); }
+    .kpi-pill.gold strong { color: var(--iran); }
+
+    .control-bar {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+      padding-top: 16px; border-top: 1px solid var(--border);
     }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-pill { border-radius: 99px; padding: 6px 13px; font-size: 12.5px; }
+    .cat-pill { border-radius: 99px; padding: 6.5px 14px; font-size: 12.5px; }
+    .search-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .search-input {
-      font-family: inherit; width: 290px; max-width: 100%;
-      padding: 8px 14px; border-radius: 99px;
-      border: 1px solid var(--border); background: var(--surface);
+      font-family: inherit; width: 310px; max-width: 100%;
+      padding: 8.5px 16px; border-radius: 99px;
+      border: 1px solid var(--border); background: var(--bg);
       color: var(--text); font-size: 13px;
     }
-    .search-input:focus { outline: none; border-color: var(--iran); }
+    .search-input:focus { outline: none; border-color: var(--iran); box-shadow: 0 0 0 3px var(--iran-soft); }
 
-    /* Bento Grid: Large Featured Widgets (2-col) + Compact Story Widgets (1-col) */
+    /* =====================================================================
+       BENTO GALLERY & STORY LINEAGE CARDS
+       ===================================================================== */
     .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 8px;
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
     }
     .widget {
       grid-column: span 4;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
+      overflow: hidden; cursor: pointer;
       display: flex; flex-direction: column;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .widget:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--iran);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--shadow-hover);
     }
     .widget.widget-large {
       grid-column: span 6;
-      border-color: color-mix(in srgb, var(--iran) 45%, var(--border));
+      border-color: var(--border-strong);
     }
-    .widget.widget-wide {
-      grid-column: span 4;
-    }
-    @media (max-width: 1060px) {
-      .widget, .widget.widget-large { grid-column: span 6; }
-    }
-    @media (max-width: 680px) {
-      .widget, .widget.widget-large { grid-column: span 12; }
-    }
+    @media (max-width: 1080px) { .widget, .widget.widget-large { grid-column: span 6; } }
+    @media (max-width: 680px)  { .widget, .widget.widget-large { grid-column: span 12; } }
 
     .widget-img-wrap {
-      position: relative; width: 100%; aspect-ratio: 16 / 8.5; overflow: hidden;
-      background: var(--surface-2);
+      position: relative; width: 100%; aspect-ratio: 16 / 8.2;
+      overflow: hidden; background: var(--surface-2);
     }
     .widget-img-wrap img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.4s ease;
     }
-    .widget:hover .widget-img-wrap img { transform: scale(1.04); }
+    .widget:hover .widget-img-wrap img { transform: scale(1.05); }
     .widget-img-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(7,13,25,0.92) 0%, rgba(7,13,25,0.2) 55%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 16px;
+      background: linear-gradient(to top, rgba(6,10,19,0.94) 0%, rgba(6,10,19,0.28) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 18px;
     }
-    .widget-img-overlay h2 { margin: 4px 0 0; font-size: 18px; font-weight: 900; color: #fff; }
+    .widget-img-overlay h2 { margin: 6px 0 0; font-size: 20px; font-weight: 900; color: #fff; }
 
     .widget-body {
-      padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1;
     }
-    .widget-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .widget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .widget-icon {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 12px;
       background: var(--surface-2); border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 17px; shrink: 0;
+      display: grid; place-items: center; font-size: 19px; flex-shrink: 0;
     }
-    .widget-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.4; }
+    .widget-title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.4; }
     .widget-origin {
-      font-size: 12.5px; color: var(--iran); font-weight: 600;
+      font-size: 12.5px; color: var(--iran); font-weight: 600; line-height: 1.55;
     }
+    .widget-lineage {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+      font-size: 11.5px; color: var(--text-soft);
+      background: var(--surface-2); border-radius: 9px; padding: 6px 10px;
+      border: 1px solid var(--border);
+    }
+    .widget-lineage .arrow { color: var(--iran); font-weight: 800; }
     .widget-desc {
-      font-size: 12.5px; color: var(--muted); margin: 0;
+      margin: 0; font-size: 12.8px; color: var(--muted); line-height: 1.7;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .widget-cultures {
-      display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px;
-    }
-    .chip {
-      font-size: 11px; padding: 2px 8px; border-radius: 99px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-    }
-    .chip-iran {
-      background: var(--iran-soft); border-color: var(--iran); color: var(--iran); font-weight: 700;
-    }
     .widget-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted);
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted);
     }
 
-    /* ============================================================== */
-    /* DEDICATED STORY DETAIL PAGE (CLEAN VERTICAL READING FLOW)      */
-    /* ============================================================== */
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft);
+    }
+    .chip-iran {
+      background: var(--iran-soft); border-color: var(--border-strong); color: var(--iran); font-weight: 700;
+    }
+    .chip-origin {
+      background: var(--origin-soft); border-color: color-mix(in srgb, var(--origin) 45%, transparent); color: var(--origin); font-weight: 700;
+    }
+
+    /* =====================================================================
+       STORY DETAIL PAGE — 4-ACT EDITORIAL LAYOUT
+       ===================================================================== */
     .story-page { display: flex; flex-direction: column; gap: 20px; }
-    .back-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .story-topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .story-jump-bar {
+      position: sticky; top: 64px; z-index: 40;
+      display: flex; gap: 6px; flex-wrap: wrap;
+      padding: 8px 12px; border-radius: 14px;
+      background: var(--surface-glass); backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    .story-jump-bar a {
+      font-size: 12px; font-weight: 700; color: var(--text-soft); text-decoration: none;
+      padding: 5px 11px; border-radius: 99px; transition: all 0.15s;
+    }
+    .story-jump-bar a:hover { background: var(--iran-soft); color: var(--iran); }
+
     .story-hero {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: grid; grid-template-columns: 1.25fr 1fr;
+      box-shadow: var(--shadow-card);
     }
     .story-hero.no-img { grid-template-columns: 1fr; }
     @media (max-width: 860px) { .story-hero { grid-template-columns: 1fr; } }
-    .story-hero-text { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
-    .story-hero-text h1 { margin: 0; font-size: clamp(20px, 2.5vw, 27px); font-weight: 900; line-height: 1.35; }
-    .story-hero-img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; }
+    .story-hero-text { padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .story-hero-text h1 { margin: 0; font-size: clamp(22px, 2.8vw, 31px); font-weight: 900; line-height: 1.3; }
+    .story-hero-img { width: 100%; height: 100%; min-height: 240px; object-fit: cover; display: block; }
+
+    .origin-summary-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 760px) { .origin-summary-strip { grid-template-columns: 1fr; } }
+    .origin-metric {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 16px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .origin-metric span { font-size: 11.5px; color: var(--muted); }
+    .origin-metric strong { font-size: 14.5px; color: var(--text); font-weight: 800; }
+    .origin-metric.highlight { border-color: var(--border-strong); background: linear-gradient(135deg, var(--iran-soft), var(--surface)); }
+    .origin-metric.highlight strong { color: var(--iran); }
 
     .section-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 24px;
+      box-shadow: var(--shadow-card);
     }
     .section-title {
-      margin: 0 0 12px; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      margin: 0 0 14px; font-size: 17px; font-weight: 900;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .map-and-journey {
-      display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 16px; align-items: start;
+    .subcard {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 14px 16px;
     }
-    .map-and-journey.full { grid-template-columns: 1fr; }
-    @media (max-width: 980px) { .map-and-journey { grid-template-columns: 1fr; } }
-
-    .map-stage {
-      position: relative; border-radius: 12px; border: 1px solid var(--border);
-      background: radial-gradient(ellipse at 50% 35%, #112240, var(--surface-2) 75%);
-      overflow: hidden;
-    }
-    body.light .map-stage { background: radial-gradient(ellipse at 50% 35%, #e6f0f5, #f5f2ea 75%); }
-    .zoom-controls {
-      position: absolute; top: 10px; right: 10px; z-index: 10; display: flex; flex-direction: column; gap: 4px;
-    }
-    .zoom-controls button { width: 30px; height: 30px; padding: 0; justify-content: center; font-weight: 800; }
-
-    .subcard { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 960px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-    .variant-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .variant-card.is-iran { border-color: var(--iran); background: linear-gradient(160deg, var(--iran-soft), var(--surface-2) 60%); }
-    .chrono-list { display: flex; flex-direction: column; gap: 0; }
-    .chrono-connector {
-      display: flex; align-items: center; gap: 10px; padding: 8px 20px;
-      color: var(--muted); font-size: 12px;
-    }
-    .chrono-line {
-      width: 2px; height: 28px; background: linear-gradient(to bottom, var(--iran), var(--primary));
-      border-radius: 99px; shrink: 0;
-    }
-    .gap-pill {
-      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      padding: 4px 12px; border-radius: 99px;
-      background: var(--surface-2); border: 1px dashed var(--border);
-      font-size: 11.5px; color: var(--text);
-    }
-
-    select {
-      font-family: inherit; padding: 7px 11px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12.5px;
-    }
-    input[type="range"] { width: 100%; accent-color: var(--iran); margin: 8px 0; }
-    .embed-frame { width: 100%; height: 740px; border: 1px solid var(--border); border-radius: 12px; background: #070d19; margin-top: 12px; }
-
-    @keyframes flowDash { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
-    .arc-flow { animation: flowDash 2.5s linear infinite; }
-    @keyframes pulseRing { 0% { r: 8; opacity: 0.75; } 100% { r: 21; opacity: 0; } }
-    .pulse-ring { animation: pulseRing 2s ease-out infinite; }
-
-    .floating-tip {
-      position: fixed; pointer-events: none; z-index: 100; max-width: 270px;
-      padding: 8px 11px; background: var(--surface); border: 1px solid var(--iran);
-      border-radius: 9px; box-shadow: 0 10px 26px rgba(0,0,0,0.4); font-size: 12px;
-    }
-    .map-node { cursor: pointer; }
     .story-narrative-box {
       background: linear-gradient(135deg, color-mix(in srgb, var(--iran) 8%, var(--surface)), var(--surface));
-      border: 1px solid color-mix(in srgb, var(--iran) 38%, var(--border));
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      line-height: 2;
-      font-size: 14.5px;
-      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 22px 26px;
+      line-height: 2.05; font-size: 15px; color: var(--text);
     }
-    .variant-text { font-size: 13.5px; line-height: 1.9; color: var(--text); }
-    .variant-link-text { font-size: 13px; line-height: 1.85; color: var(--muted); border-top: 1px solid var(--border); padding-top: 9px; margin-top: 2px; }
-    .variant-meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
     .sci-codes-bar {
       display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
       background: var(--surface-2); border: 1px solid var(--border);
@@ -309,17 +373,18 @@
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
     }
     .sci-code-pill strong { color: var(--primary); font-weight: 700; }
+
     .verses-box {
       background: linear-gradient(135deg, color-mix(in srgb, var(--iran) 10%, var(--surface)), var(--surface-2));
-      border: 1px solid color-mix(in srgb, var(--iran) 45%, var(--border));
-      border-radius: var(--radius); padding: 18px 22px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 20px 24px;
       display: flex; flex-direction: column; gap: 12px;
     }
     .verse-row {
       display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-      padding: 8px 12px; border-radius: 10px;
+      padding: 10px 14px; border-radius: 10px;
       background: color-mix(in srgb, var(--bg) 55%, transparent);
-      font-size: 15px; font-weight: 600; text-align: center;
+      font-size: 15.5px; font-weight: 600; text-align: center;
     }
     @media (max-width: 680px) { .verse-row { grid-template-columns: 1fr; gap: 6px; } }
     .verse-meta {
@@ -328,6 +393,87 @@
     }
     .verse-meta a { color: var(--iran); font-weight: 700; text-decoration: none; }
     .verse-meta a:hover { text-decoration: underline; }
+
+    /* Segmented Stage Switcher (Map vs Funnel) */
+    .stage-tabs {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .stage-tabs button {
+      border: none; background: transparent; padding: 6px 14px; border-radius: 9px; font-size: 12.5px;
+    }
+    .stage-tabs button.active {
+      background: var(--iran); color: #060a13; box-shadow: none;
+    }
+
+    .map-and-journey { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+    .map-and-journey.full { grid-template-columns: 1fr; }
+    @media (max-width: 960px) { .map-and-journey { grid-template-columns: 1fr; } }
+
+    .map-stage {
+      position: relative; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .zoom-controls {
+      position: absolute; top: 12px; right: 12px; z-index: 5;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .zoom-controls button {
+      width: 32px; height: 32px; padding: 0; justify-content: center;
+      font-weight: 800; font-size: 15px; background: var(--surface-glass);
+    }
+
+    /* Chronological Timeline */
+    .chrono-list { display: flex; flex-direction: column; }
+    .chrono-connector {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 22px; position: relative;
+    }
+    .chrono-line { width: 2px; height: 34px; background: var(--border-strong); margin: 0 10px; }
+    .gap-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 5px 13px; border-radius: 99px; font-size: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft);
+    }
+    .gap-pill strong { color: var(--iran); }
+
+    .variant-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .variant-card.is-iran {
+      border-color: var(--border-strong);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--iran) 8%, var(--surface-2)), var(--surface-2));
+    }
+    .variant-text { font-size: 13.8px; line-height: 1.95; color: var(--text); }
+    .variant-link-text {
+      font-size: 13px; line-height: 1.85; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 10px;
+    }
+    .variant-meta-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    input[type="range"] { width: 100%; accent-color: var(--iran); cursor: pointer; }
+    .embed-frame { width: 100%; height: 78vh; border: 1px solid var(--border); border-radius: 12px; background: #000; }
+
+    @keyframes arcFlow { to { stroke-dashoffset: -28; } }
+    .arc-flow { animation: arcFlow 2.6s linear infinite; }
+    @keyframes pulseRing { 0% { r: 8; opacity: 0.75; } 100% { r: 21; opacity: 0; } }
+    .pulse-ring { animation: pulseRing 2s ease-out infinite; }
+
+    .floating-tip {
+      position: fixed; pointer-events: none; z-index: 100; max-width: 280px;
+      padding: 9px 12px; background: var(--surface); border: 1px solid var(--iran);
+      border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.45); font-size: 12px; line-height: 1.65;
+    }
+    .map-node { cursor: pointer; }
+
+    .site-footer {
+      max-width: 1320px; margin: 20px auto 0; padding: 20px 22px 36px;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
   </style>
   <script src="../earth-through-time/tabar/vendor/d3.min.js"></script>
   <script src="../earth-through-time/land.js"></script>
@@ -336,36 +482,46 @@
   <script src="funnel.js"></script>
 </head>
 <body>
-  <!-- MINIMAL TOP NAVIGATION -->
+  <!-- GLASSMORPHIC TOP NAVIGATION -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#home" onclick="goHome(); return false;">
         <div class="brand-mark">ا</div>
-        <span class="brand-title">اطلس قصه‌های کهن جهان</span>
+        <div class="brand-copy">
+          <span class="brand-title">اطلس قصه‌های کهن جهان</span>
+          <span class="brand-sub">شجره‌نامه زنده اسطوره‌ها با محوریت ایران‌زمین</span>
+        </div>
       </a>
       <nav class="nav">
-        <button class="nav-btn active" data-page="home">قصه‌ها (<span id="nav-count">۸۸</span>)</button>
-        <button class="nav-btn" data-page="funnel">🔻 جریان و فانل انتقال</button>
-        <button class="nav-btn" data-page="iran">نقشه ایران‌زمین</button>
-        <button class="nav-btn" data-page="archives">زمین و تبارشناسی</button>
-        <button id="theme-toggle" title="تغییر تم روشن / تیره">☀/☾</button>
+        <button class="nav-btn ghost-btn active" data-page="home">📖 کاوش قصه‌ها (<span id="nav-count">۸۸</span>)</button>
+        <button class="nav-btn ghost-btn" data-page="funnel">🔻 فانل انتقال اقوام</button>
+        <button class="nav-btn ghost-btn" data-page="iran">🗺 اطلس ایران‌زمین</button>
+        <button class="nav-btn ghost-btn" data-page="archives">🌍 زمین و تبار</button>
+        <button id="theme-toggle" title="تغییر تم شب لاجوردی / روز کاغذی" style="padding:7px 11px;">☀/☾</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <!-- ================================================================ -->
-    <!-- PAGE 1: HOMEPAGE — BENTO WIDGET GALLERY OF ALL 43 STORIES        -->
+    <!-- PAGE 1: EDITORIAL DISCOVERY GALLERY                              -->
     <!-- ================================================================ -->
     <section id="page-home">
-      <div class="home-hero">
-        <h1>قصه‌های کهن از کجا آمدند و کجاها تکرار شدند؟</h1>
-        <p>
-          روی هر ویجت کلیک کن تا ببینی قصه‌ای که می‌شناسی <strong>قبلاً در چه تمدن‌هایی بوده</strong>، روی نقشه جهان چه مسیری را طی کرده، اقوام سازنده‌اش چه خصوصیاتی داشته‌اند و چه پیوندی با <strong>ایران‌زمین</strong> دارد.
+      <div class="hero-banner">
+        <div class="hero-eyebrow">✨ شجره‌نامه تطبیقی قصه‌ها، ادیان و حماسه‌های ۵ قاره</div>
+        <h1>قصه‌ای که می‌شناسی، هزاران سال پیش در کدام قوم آغاز شد؟</h1>
+        <p class="hero-lead">
+          از <strong>طوفان نوح</strong> و <strong>سیاوش</strong> تا <strong>سیندرلا (ماه‌پیشانی)</strong>، <strong>فریدون و یعقوب</strong>، <strong>سیمرغ</strong> و <strong>اسب تروا</strong> — هر قصه را انتخاب کن تا سرچشمه تاریخی‌اش، مسیرش روی نقشه جهان، فانل انتقالش میان اقوام، کد علمی (ATU / تامپسون / برزکین) و ابیاتش در گنجور را ببینی.
         </p>
-        <div class="filter-bar">
+
+        <div class="kpi-strip" id="home-kpis"></div>
+
+        <div class="control-bar">
           <div class="cat-pills" id="cat-pills"></div>
-          <input id="home-search" class="search-input" type="text" placeholder="جستجوی قصه: سیمرغ، سیندرلا، نوح، سیاوش، آتلانتیس، کلیله..." />
+          <div class="search-actions">
+            <input id="home-search" class="search-input" type="text" placeholder="جستجو: نوح، سیاوش، سیندرلا، سیمرغ، ATU 510A، مصر..." />
+            <button id="random-story-btn" title="کشف یک قصه شگفت‌انگیز تصادفی">🎲 کشف تصادفی</button>
+          </div>
         </div>
       </div>
 
@@ -373,22 +529,22 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- PAGE 2: DEDICATED STORY DETAIL PAGE (ON CLICKING ANY WIDGET)     -->
+    <!-- PAGE 2: 4-ACT DEDICATED STORY EXPERIENCE                         -->
     <!-- ================================================================ -->
     <section id="page-story" class="story-page hidden"></section>
 
     <!-- ================================================================ -->
-    <!-- PAGE 2B: FUNNEL & CIVILIZATIONAL FLOW TIMELINE TOOL              -->
+    <!-- PAGE 3: FUNNEL & MACRO CIVILIZATIONAL FLOW LAB                   -->
     <!-- ================================================================ -->
     <section id="page-funnel" class="hidden" style="display:flex; flex-direction:column; gap:18px;"></section>
 
     <!-- ================================================================ -->
-    <!-- PAGE 3: IRAN-ZAMIN TIMELINE & ZOOM MAP                           -->
+    <!-- PAGE 4: IRAN-ZAMIN 12-ERA TIMELINE & ZOOM MAP                    -->
     <!-- ================================================================ -->
     <section id="page-iran" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
       <div class="section-card">
         <div class="section-title">
-          <span>نقشه تاریخ و جغرافیای اسطوره‌ای ایران‌زمین (از اقیانوس تتیس تا امروز)</span>
+          <span>🗺 نقشه تاریخ و جغرافیای اسطوره‌ای ایران‌زمین (از اقیانوس تتیس تا امروز)</span>
           <div style="display:flex; gap:6px;">
             <button id="iran-prev">قبلی</button>
             <button id="iran-play">▶ پخش سفر زمانی</button>
@@ -402,7 +558,7 @@
             </div>
             <div class="subcard" style="margin-top:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <strong id="iran-era-name" style="color:var(--iran); font-size:15px;"></strong>
+                <strong id="iran-era-name" style="color:var(--iran); font-size:15.5px;"></strong>
                 <span id="iran-era-period" class="chip chip-iran"></span>
               </div>
               <input id="iran-slider" type="range" min="0" max="11" value="5" step="1" />
@@ -423,35 +579,39 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- PAGE 4: CONNECTED ARCHIVES (EARTH, TABAR, DANESHSARA)            -->
+    <!-- PAGE 5: CONNECTED ARCHIVES (EARTH, TABAR, DANESHSARA)            -->
     <!-- ================================================================ -->
     <section id="page-archives" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
-      <div class="grid-3">
-        <div class="section-card" style="display:flex; flex-direction:column; gap:10px;">
-          <span class="chip" style="align-self:start;">تاریخ سیاره و قاره‌ها</span>
-          <h2 style="margin:0;">زمین در گذر زمان</h2>
-          <p class="text-xs muted" style="margin:0;">نقشه قاره‌ها و حیات روی زمین از ۴.۵ میلیارد سال پیش تا ۱۰۰۰ سال آینده.</p>
-          <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('earth/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
-            <a class="btn" href="../earth-through-time/index.html" target="_blank">تب جدید ↗</a>
+      <div class="section-card">
+        <h2 class="section-title" style="margin-bottom:6px;">🌍 آرشیوهای علمی پیوسته (زمین‌شناسی، باستان‌شناسی و ژنتیک تبار)</h2>
+        <p class="text-xs muted" style="margin:0 0 18px;">اسطوره‌ها در خلأ ساخته نشده‌اند؛ این سه پروژه پیوسته بستر زمین‌شناختی، پارینه‌سنگی و DNA باستانی اقوام سازنده قصه‌ها را نشان می‌دهند.</p>
+        <div class="grid-3">
+          <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+            <span class="chip chip-origin" style="align-self:start;">تاریخ سیاره و قاره‌ها</span>
+            <h3 style="margin:0; font-size:17px;">زمین در گذر زمان</h3>
+            <p class="text-xs muted" style="margin:0;">نقشه قاره‌ها، اقیانوس تتیس و حیات روی زمین از ۴.۵ میلیارد سال پیش تا ۱۰۰۰ سال آینده.</p>
+            <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px;">
+              <button class="active-teal" onclick="openArchive('earth/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
+              <a class="btn" href="../earth-through-time/index.html" target="_blank">تب جدید ↗</a>
+            </div>
           </div>
-        </div>
-        <div class="section-card" style="display:flex; flex-direction:column; gap:10px;">
-          <span class="chip" style="align-self:start;">باستان‌شناسی و DNA باستانی</span>
-          <h2 style="margin:0;">ویکی تبار (پارینه‌سنگی)</h2>
-          <p class="text-xs muted" style="margin:0;">۶۲ مقاله، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی (AADR).</p>
-          <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('earth/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
-            <a class="btn" href="../earth-through-time/tabar/index.html" target="_blank">تب جدید ↗</a>
+          <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+            <span class="chip chip-iran" style="align-self:start;">باستان‌شناسی و DNA باستانی</span>
+            <h3 style="margin:0; font-size:17px;">ویکی تبار (پارینه‌سنگی)</h3>
+            <p class="text-xs muted" style="margin:0;">۶۲ مقاله، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی (AADR).</p>
+            <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px;">
+              <button class="active-teal" onclick="openArchive('earth/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
+              <a class="btn" href="../earth-through-time/tabar/index.html" target="_blank">تب جدید ↗</a>
+            </div>
           </div>
-        </div>
-        <div class="section-card" style="display:flex; flex-direction:column; gap:10px;">
-          <span class="chip" style="align-self:start;">ژنتیک جمعیت و تبارشناسی</span>
-          <h2 style="margin:0;">ویکی تبار و ژنتیک (دانش‌سرا)</h2>
-          <p class="text-xs muted" style="margin:0;">مدخل‌های تبارشناسی، ۵ آزمایشگاه تعاملی، خط زمانی استپ و واژه‌نامه تصویری.</p>
-          <div style="display:flex; gap:8px; margin-top:auto;">
-            <button class="active-teal" onclick="openArchive('daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
-            <a class="btn" href="../daneshsara/tabar/index.html" target="_blank">تب جدید ↗</a>
+          <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+            <span class="chip" style="align-self:start;">ژنتیک جمعیت و تبارشناسی</span>
+            <h3 style="margin:0; font-size:17px;">ویکی تبار و ژنتیک (دانش‌سرا)</h3>
+            <p class="text-xs muted" style="margin:0;">مدخل‌های تبارشناسی، ۵ آزمایشگاه تعاملی، خط زمانی استپ و واژه‌نامه تصویری.</p>
+            <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px;">
+              <button class="active-teal" onclick="openArchive('daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
+              <a class="btn" href="../daneshsara/tabar/index.html" target="_blank">تب جدید ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -465,6 +625,11 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <span>اطلس قصه‌های کهن جهان — با محوریت ایران‌زمین · استاندارد ATU / تامپسون / برزکین / مارزلف</span>
+    <span>تمامی سنت‌های زنده دینی و فرهنگی با احترام و بی‌طرفی کامل علمی بررسی شده‌اند.</span>
+  </footer>
 
   <div id="floating-tip" class="floating-tip hidden"></div>
   <script src="app.js"></script>
