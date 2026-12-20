@@ -112,19 +112,22 @@ slugs = sorted({os.path.relpath(p, f'{R}/psy')[:-5] for p in glob.glob(f'{R}/psy
 slugs = [x for x in slugs if 'http-equiv="refresh"' not in open(f'{R}/psy/{x}.html', encoding='utf-8').read(3000)]
 for sl in slugs: page(sl)
 
-# کمک فوری: برای ایران و بیرون از ایران
-NOW = ('<!--ux-now--><section id="now" style="margin:0 0 22px;padding:16px 18px;border:2px solid var(--bad,#b3261e);border-radius:16px;line-height:2">'
-       '<h2 style="margin:0 0 6px;font-size:1.15rem">کمک فوری، همین حالا</h2>'
+# کمک فوری: برای ایران و بیرون از ایران (بلافاصله زیر عنوان h1 تا در موبایل هم بالای خط تا باشد)
+NOW = ('<!--ux-now--><section id="now" style="margin:10px 0 20px;padding:14px 16px;border:2px solid var(--err,#b3261e);border-radius:14px;background:color-mix(in srgb,var(--err,#b3261e) 6%,var(--surface,#fff));line-height:1.9">'
+       '<h2 style="margin:0 0 6px;font-size:1.08rem;color:var(--err,#b3261e)">کمک فوری، همین حالا</h2>'
        '<p style="margin:0 0 6px">اگر در خطری یا فکر آسیب به خودت داری، تنها نمان. با یک نفر مورد اعتماد حرف بزن و یکی از این شماره‌ها را بگیر:</p>'
        '<ul style="margin:0;padding-inline-start:1.2em">'
        '<li><b>ایران:</b> اورژانس ۱۱۵ · اورژانس اجتماعی ۱۲۳ · صدای مشاور بهزیستی ۱۴۸۰</li>'
-       '<li><b>اروپا:</b> اورژانس <span dir="ltr">112</span> (در همهٔ کشورهای اتحادیهٔ اروپا)</li>'
-       '<li><b>هلند:</b> <span dir="ltr">113</span> یا <span dir="ltr">0800 0113</span> · <b>آلمان:</b> <span dir="ltr">0800 111 0 111</span> · <b>بریتانیا و ایرلند:</b> <span dir="ltr">116 123</span></li>'
-       '<li><b>آمریکا و کانادا:</b> <span dir="ltr">988</span></li>'
-       '<li><b>کشورهای دیگر:</b> فهرست خط‌های کمک رایگان هر کشور در <a href="https://findahelpline.com" rel="noopener" lang="en" dir="ltr">findahelpline.com</a></li>'
+       '<li><b>اروپا:</b> اورژانس <span dir="ltr">112</span> · <b>هلند:</b> <span dir="ltr">113</span> · <b>آلمان:</b> <span dir="ltr">0800 111 0 111</span> · <b>بریتانیا:</b> <span dir="ltr">116 123</span> · <b>آمریکا/کانادا:</b> <span dir="ltr">988</span></li>'
+       '<li><b>کشورهای دیگر:</b> <a href="https://findahelpline.com" rel="noopener" lang="en" dir="ltr" style="color:var(--primary,#0a6b60);font-weight:700;text-decoration:underline">findahelpline.com</a></li>'
        '</ul></section><!--/ux-now-->')
 p = f'{R}/psy/topics/crisis.html'; s = strip_blocks(open(p, encoding='utf-8').read())
-i = s.find('<h1'); s = s[:i] + NOW + s[i:]; open(p, 'w', encoding='utf-8').write(s)
+m_h1 = re.search(r'<h1[^>]*>.*?</h1>', s, re.S)
+if m_h1:
+    s = s[:m_h1.end()] + NOW + s[m_h1.end():]
+else:
+    i = s.find('<h1'); s = s[:i] + NOW + s[i:]
+open(p, 'w', encoding='utf-8').write(s)
 
 # پروندهٔ خودشیفتگی: برای کسی که لینک را از شریک یا خانواده گرفته
 PART = ('<!--ux-partner--><aside style="margin:14px 0;padding:12px 16px;border-inline-start:4px solid var(--primary,#0a6b60);border-radius:10px;background:var(--surface-subtle,#f4f1ea);line-height:1.95">'

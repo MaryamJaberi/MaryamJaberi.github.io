@@ -19,8 +19,16 @@ main{padding-block:var(--s6) var(--s16)}
 .search{display:flex;gap:8px;margin:var(--s4) 0}
 .search input{font:inherit;flex:1;min-width:0;padding:10px 14px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
 .fields{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s6)}
-.fields button{font:inherit;font-size:var(--small);padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.fields button{font:inherit;font-size:var(--small);min-height:36px;padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
 .fields button[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
+@media (max-width:720px){
+  .fields{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:6px;margin-bottom:var(--s4);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fields::-webkit-scrollbar{display:none}
+}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:var(--s6) 0 var(--s2)}
+.pager button{font:inherit;font-size:.9rem;font-weight:700;min-height:42px;padding:8px 20px;border-radius:var(--r-full);border:1px solid var(--primary);background:var(--primary);color:var(--paper);cursor:pointer}
+.pager button:hover{opacity:.92}
+.pager span{font-size:.84rem;color:var(--ink-3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s4)}
 .grid .card{padding:var(--s5);display:grid;gap:8px;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .grid .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
@@ -90,17 +98,26 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fa = s => L === "fa" ? String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(s);
 const BY = Object.fromEntries(D.concepts.map(c => [c.id, c]));
 const ROOT = D.concepts.find(c => c.kind === "root"), FIELDS = D.concepts.filter(c => c.kind === "field").sort((a, b) => (D.order || []).indexOf(a.id) - (D.order || []).indexOf(b.id)), ITEMS = D.concepts.filter(c => c.kind === "concept" || c.kind === "subfield");
-let fieldSel = null, q = "";
+let fieldSel = null, q = "", pageLimit = 30;
 const titleOf = id => BY[id] ? tx(BY[id].title) : (D.ext[id] ? tx(D.ext[id].title) : id);
 const urlOf = id => BY[id] ? "#" + id.split(":")[1] : (D.ext[id] ? D.ext[id].url : null);
 function list(){
   const items = ITEMS.filter(c => (!fieldSel || c.field === fieldSel || c.parent === fieldSel) && (!q || JSON.stringify([c.title, c.summary, c.aliases]).toLowerCase().includes(q.toLowerCase())));
-  const groups = FIELDS.filter(f => !fieldSel || f.id === fieldSel).map(f => ({f, items: items.filter(c => c.field === f.id || c.parent === f.id)})).filter(g => g.items.length);
+  const total = items.length;
+  const shownItems = items.slice(0, pageLimit);
+  const shownSet = new Set(shownItems.map(x => x.id));
+  const groups = FIELDS.filter(f => !fieldSel || f.id === fieldSel).map(f => ({f, items: shownItems.filter(c => c.field === f.id || c.parent === f.id)})).filter(g => g.items.length);
+  const ungrouped = shownItems.filter(c => !FIELDS.some(f => c.field === f.id || c.parent === f.id));
+  if (ungrouped.length) groups.push({f: {title: {fa: "سایر مدخل‌ها", en: "Other entries", nl: "Overige"}, summary: {fa: ""}}, items: ungrouped});
+  const remain = total - shownItems.length;
+  const moreTxt = L === "fa" ? `نمایش ${fa(Math.min(30, remain))} مدخل بیشتر (باقی‌مانده: ${fa(remain)})` : `Show ${Math.min(30, remain)} more (${remain} left)`;
+  const cntTxt = L === "fa" ? `نمایش ${fa(shownItems.length)} از ${fa(total)} مدخل` : `Showing ${shownItems.length} of ${total}`;
   return `<section class="hero"><h1>${esc(tx(ROOT.title))}</h1><p>${esc(tx(ROOT.summary))}</p><div><span class="draft">⚑ ${T("draft")} · ${fa(ITEMS.length)} ${T("concepts")}</span></div>
     ${ROOT.links && ROOT.links.length ? `<div class="ppl">${ROOT.links.map(l => `<a class="chip" style="text-decoration:none" href="${urlOf(l.to)}">${esc(tx(l.note))} ↗</a>`).join("")}</div>` : ""}</section>
    <div class="search"><input id="q" type="search" placeholder="${T("search")}" value="${esc(q)}" aria-label="${T("search")}"></div>
-   <div class="fields"><button data-f="" aria-pressed="${!fieldSel}">${T("all")}</button>${FIELDS.map(f => `<button data-f="${f.id}" aria-pressed="${fieldSel === f.id}">${esc(tx(f.title))}</button>`).join("")}</div>
-   ${groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2><p>${esc(tx(g.f.summary))}</p><div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("")}`;
+   <div class="fields"><button data-f="" aria-pressed="${!fieldSel}">${T("all")} (${fa(ITEMS.length)})</button>${FIELDS.map(f => `<button data-f="${f.id}" aria-pressed="${fieldSel === f.id}">${esc(tx(f.title))}</button>`).join("")}</div>
+   ${groups.length ? groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2>${tx(g.f.summary) ? `<p>${esc(tx(g.f.summary))}</p>` : ""}<div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("") : `<div class="nf"><b>${L==="fa"?"مدخلی با این جست‌وجو پیدا نشد":"No matching entries"}</b></div>`}
+   <div class="pager"><span>${cntTxt}</span>${remain > 0 ? `<button type="button" data-more>${moreTxt}</button>` : ""}</div>`;
 }
 function detail(c){
   c = FULL[c.id] || c;
@@ -159,7 +176,7 @@ function nextBlock(c, f){
   const up = c.parent && c.parent !== (ROOT && ROOT.id) && urlOf(c.parent) ? `<a href="${urlOf(c.parent)}">${esc(N[1])} ${esc(titleOf(c.parent))}</a>` : "";
   const tool = c.try && c.try.tool && /^[a-z]/.test(c.try.tool) && c.try.tool.includes(".html") ? `<a href="../${esc(c.try.tool)}">${esc(N[2])} ←</a>` : "";
   const rel = (c.links || []).filter(l => l.to !== c.parent && urlOf(l.to)).slice(0, 3).map(l => `<a href="${urlOf(l.to)}">${esc(titleOf(l.to))}</a>`).join("");
-  return `<nav class="nextb" aria-label="${esc(N[0])}"><h2 class="sec">${esc(N[0])}</h2><div class="rels">${up}${tool}${rel}<a href="./" data-back>${esc(N[6])}</a></div><p class="nx"><button type="button" class="back" data-share data-done="${esc(N[5])}">${esc(N[4])}</button> <a href="../core/contribute.html">${esc(N[7])}</a></p></nav>`;
+  return `<nav class="nextb" aria-label="${esc(N[0])}"><h2 class="sec">${esc(N[0])}</h2><div class="rels">${up}${tool}${rel}<a href="#" data-back>${esc(N[6])}</a><a href="./">${esc(T("home"))} ←</a></div><p class="nx"><button type="button" class="back" data-share data-done="${esc(N[5])}">${esc(N[4])}</button> <a href="../core/contribute.html">${esc(N[7])}</a></p></nav>`;
 }
 function render(){
   let h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith(D.wiki + ":")) h = h.slice(D.wiki.length + 1);   /* پیوندهای «wiki:slug» هم کار کنند */
@@ -177,11 +194,12 @@ document.addEventListener("click", ev => {
   { const sl = ev.target.closest("[data-src]"); if (sl) { const t = document.getElementById("src-" + sl.dataset.src); if (t) { t.scrollIntoView({behavior: "smooth", block: "center"}); t.style.outline = "2px solid var(--primary)"; setTimeout(() => t.style.outline = "", 1600); } return; } }
   if (ev.target.closest("[data-retry]")) { render(); return; }
   { const sh = ev.target.closest("[data-share]"); if (sh) { const u = location.href.split("?")[0]; if (navigator.share) navigator.share({title: document.title, url: u}).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => { sh.textContent = sh.dataset.done; }); return; } }
-  if (ev.target.closest("[data-back]")) { history.pushState(null, "", location.pathname); render(); return; }
-  const f = ev.target.closest("[data-f]"); if (f) { fieldSel = f.dataset.f || null; render(); }
+  if (ev.target.closest("[data-more]")) { pageLimit += 30; render(); return; }
+  if (ev.target.closest("[data-back]")) { ev.preventDefault(); history.pushState(null, "", location.pathname); render(); return; }
+  const f = ev.target.closest("[data-f]"); if (f) { fieldSel = f.dataset.f || null; pageLimit = 30; render(); }
 });
 document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("[data-go]")) { ev.preventDefault(); ev.target.click(); } });
-document.addEventListener("input", ev => { if (ev.target.id === "q") { q = ev.target.value; render(); } });
+document.addEventListener("input", ev => { if (ev.target.id === "q") { q = ev.target.value; pageLimit = 30; render(); } });
 window.addEventListener("hashchange", render);
 function i18n(){ document.documentElement.lang = L; document.documentElement.dir = L === "fa" ? "rtl" : "ltr"; document.querySelectorAll("[data-i]").forEach(el => el.textContent = T(el.dataset.i)); const _wn = document.getElementById("wname"); if (_wn) _wn.textContent = tx(ROOT.title); document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L)); document.title = (L === "fa" ? "همهٔ مدخل‌ها | ویکی " + tx(ROOT.title) + " | دانش‌سرا" : "All entries | " + tx(ROOT.title) + " | Daneshsara"); render(); }
 const _langEl = document.querySelector(".lang"); if (_langEl) _langEl.addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });

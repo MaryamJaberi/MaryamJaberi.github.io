@@ -17,7 +17,7 @@ h1{font-size:2rem;margin:.2em 0 .1em}
 .kpi b{display:block;font-size:1.6rem;line-height:1.3}
 .kpi span{font-size:.8rem;color:var(--ink-3)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 14px}
-.tabs button{font:inherit;font-size:.95rem;background:none;border:0;border-bottom:3px solid transparent;padding:6px 14px;cursor:pointer;color:var(--ink-2)}
+.tabs button{font:inherit;font-size:.93rem;min-height:40px;background:none;border:0;border-bottom:3px solid transparent;padding:6px 14px;cursor:pointer;color:var(--ink-2)}
 .tabs button[aria-selected=true]{border-color:var(--primary);color:var(--ink);font-weight:700}
 .panel[hidden]{display:none}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
@@ -37,11 +37,11 @@ h1{font-size:2rem;margin:.2em 0 .1em}
 .spine.dim{opacity:.18}
 .spine.ro{background-image:repeating-linear-gradient(0deg,transparent 0 8px,rgba(255,255,255,.18) 8px 9px)}
 .spine.no{opacity:.55;border:1px dashed rgba(255,255,255,.7)}
-.drawer{position:fixed;top:0;bottom:0;left:0;right:auto;width:min(440px,100vw);background:var(--surface);border-inline-end:1px solid var(--line-strong);box-shadow:8px 0 30px rgba(0,0,0,.18);z-index:80;overflow:auto;padding:18px 20px 40px;transform:translateX(-110%);visibility:hidden;transition:transform .2s}
+.drawer{position:fixed;top:0;bottom:0;left:0;right:auto;width:min(440px,100vw);background:var(--surface);border-inline-end:1px solid var(--line-strong);box-shadow:8px 0 30px rgba(0,0,0,.18);z-index:90;overflow:auto;padding:18px 20px 40px;transform:translateX(-110%);visibility:hidden;transition:transform .2s}
 .drawer.on{transform:none!important;visibility:visible}
 .drawer h2{font-size:1.2rem;line-height:1.6;margin:.3em 0}
 .drawer .meta{color:var(--ink-3);font-size:.85rem}
-.drawer .x{font:inherit;border:1px solid var(--line-strong);background:none;border-radius:999px;padding:0 12px;cursor:pointer;color:var(--ink)}
+.drawer .x{font:inherit;min-height:36px;border:1px solid var(--line-strong);background:none;border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--ink)}
 .drawer .box{background:var(--surface-subtle);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.9rem}
 .drawer ul{padding-inline-start:18px;margin:4px 0}
 .drawer li{font-size:.88rem}
@@ -66,7 +66,7 @@ svg{direction:ltr}
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:46px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ds-trail::-webkit-scrollbar{display:none}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../atlas/sitemap.html">هستهٔ مشترک</a><i>›</i><b>کتابخانهٔ دانش‌سرا</b></span></nav><script src="../core/nav.js" defer></script>
 <div class="wrap">
 <h1>کتابخانهٔ دانش‌سرا</h1>
-<p class="lead">همهٔ کتاب‌ها و منابع دانش‌سرا در یک جا. هر کتاب یک عطف روی قفسه است: رنگش ردهٔ اعتبار، بلندی‌اش شمار مدخل‌هایی که از آن آمده، و راه‌راه بودنش یعنی هنوز بخشی از آن خوانده شده. روی هر عطف بزنید تا ارزیابی، هشدارها و مدخل‌هایش را ببینید.</p>
+<p class="lead">همهٔ کتاب‌ها و منابع دانش‌سرا در یک جا. برای دیدن کل <b>۱٬۸۸۴ اثر</b> (گوگل درایو، آرشیو محلی و ۱٬۰۱۴ سخنرانی با نمرهٔ اعتبار)، <a href="../atlas/library-plan.html"><b>تالارهای کامل کتابخانه ←</b></a> را ببینید.</p>
 <div class="kpis" id="kpis"></div>
 <div class="tabs" role="tablist">
   <button role="tab" data-p="shelves" aria-selected="true">قفسه‌ها</button>
@@ -119,7 +119,17 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const TC = {1:"#2F6B4F",2:"#0A6B60",3:"#B45309",4:"#9F1239",0:"#8A847A"};
 const TN = {1:"ردهٔ ۱ · فراتحلیل یا تکرار",2:"ردهٔ ۲ · پژوهش یا سند رسمی",3:"ردهٔ ۳ · کتاب یا دیدگاه کارشناس",4:"ردهٔ ۴ · سرنخ یا نامطمئن",0:"بی‌رده"};
 const READ = {full:"کامل خوانده شد", partial:"بخشی خوانده شد", "metadata-only":"خوانده نشد"};
-const TYPE = {"primary-source":"منبع دست‌اول","religious-political":"دینی و سیاسی","other":"دیگر","history":"تاریخ","scholarly":"پژوهشی","literature":"ادبیات","reference":"مرجع","academic":"دانشگاهی","self-help":"خودیاری","book":"کتاب","debate":"جدلی","memoir":"خاطره"};
+const TYPE = {
+  "primary-source":"منبع دست‌اول و سند", "testimony":"منبع دست‌اول و سند",
+  "religious-political":"دینی و سیاسی",
+  "history":"تاریخ و روایت", "memoir":"خاطره و تاریخ شفاهی",
+  "scholarly":"پژوهشی و دانشگاهی", "academic":"پژوهشی و دانشگاهی", "academic-trade":"پژوهشی و دانشگاهی", "textbook":"پژوهشی و دانشگاهی", "paper":"پژوهشی و دانشگاهی", "chapter":"پژوهشی و دانشگاهی", "survey":"پژوهشی و دانشگاهی",
+  "literature":"ادبیات و داستان", "fiction":"ادبیات و داستان",
+  "reference":"مرجع و دستنامه", "handbook":"مرجع و دستنامه",
+  "essay":"جستار و تحلیل عمومی", "essays":"جستار و تحلیل عمومی", "popular":"جستار و تحلیل عمومی", "popular-economics":"جستار و تحلیل عمومی", "journalism":"جستار و تحلیل عمومی", "lecture":"جستار و تحلیل عمومی", "book":"جستار و تحلیل عمومی",
+  "debate":"دیدگاه و جدلی", "polemic":"دیدگاه و جدلی",
+  "self-help":"خودیاری و کاربردی", "other":"سایر منابع"
+};
 const WIKI = {psy:"روان",soc:"جامعه",phil:"فلسفه",tabar:"تبار",tarikh:"تاریخ",sakht:"ساخت",iran:"ایران"};
 let B = [], S = [], tierOn = new Set([1,2,3,4,0]);
 const wikiOf = b => { const c = {}; b.entries.forEach(e => { const w = (e.u || "").split("/")[0]; c[w] = (c[w] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0] || "—"; };

@@ -118,19 +118,21 @@
   }
 
   if (HAS_DS) {
-    /* داخل دانش‌سرا: نوارِ .ds-crumbs خودِ بردکرامب یکتاست؛ دیگر نوارِ دومی ساخته نمی‌شود */
+    /* داخل دانش‌سرا: نوارِ .ds-crumbs خودِ بردکرامب یکتاست؛ تم را دکمهٔ سراسری #ds-theme-btn مدیریت می‌کند */
     document.body.classList.add("has-ds-bar");
+    var pst = document.createElement("style");
+    pst.textContent = ".par-tools{display:inline-flex;align-items:center;gap:5px;flex:none}.par-btn{min-height:36px!important;min-width:36px;padding:4px 10px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;border-radius:999px;font:inherit;font-size:.78rem}@media(max-width:720px){#tb-share,#tb-menu span{display:none!important}}";
+    document.head.appendChild(pst);
     var mini = el("span", { "class": "par-tools" });
     mini.innerHTML =
-      '<button id="tb-menu" class="par-btn par-pri" type="button" title="' + esc(T.map) + '">' +
+      '<button id="tb-menu" class="par-btn par-pri" type="button" title="' + esc(T.map) + '" aria-label="' + (EN ? "Simorgh menu" : "فهرست سیمرغ") + '">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>' +
         '<span>' + (EN ? "Simorgh" : "فهرست سیمرغ") + '</span></button>' +
-      '<button id="tb-theme" class="par-btn" type="button" title="' + esc(T.theme) + '">◐</button>' +
-      '<button id="tb-share" class="par-btn" type="button" title="' + esc(T.share) + '">' +
+      '<button id="tb-share" class="par-btn" type="button" title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>' +
         '<span class="lbl">' + esc(T.share) + '</span></button>' +
       (OTHER ? '<a id="tb-lang" class="par-btn" href="' + OTHER + '" title="' + esc(T.langTitle) + '" lang="' + (EN ? "fa" : "en") + '">' + esc(T.lang) + '</a>' : '');
-    var anchorBefore = dsBar.querySelector(".ds-here, .ds-sb, .ds-mapb");
+    var anchorBefore = dsBar.querySelector(".ds-here, .ds-thb, .ds-sb, .ds-mapb");
     if (anchorBefore) dsBar.insertBefore(mini, anchorBefore);
     else dsBar.appendChild(mini);
     function syncBarH() {
@@ -403,14 +405,15 @@
     var c = document.documentElement.getAttribute("data-theme");
     var dark = c ? c === "dark"
       : (window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches);
-    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-    try { localStorage.setItem("simorgh_theme", dark ? "light" : "dark"); } catch (e) {}
+    var nxt = dark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nxt);
+    try { localStorage.setItem("ds-theme", nxt); localStorage.setItem("simorgh_theme", nxt); } catch (e) {}
   }
   document.getElementById("shelltheme").addEventListener("click", toggleTheme);
   var tbTheme = document.getElementById("tb-theme");
   if (tbTheme) tbTheme.addEventListener("click", toggleTheme);
   try {
-    var saved = localStorage.getItem("simorgh_theme");
+    var saved = localStorage.getItem("ds-theme") || localStorage.getItem("simorgh_theme");
     if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
   } catch (e) {}
 

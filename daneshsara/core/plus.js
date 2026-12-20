@@ -135,7 +135,8 @@ function boot() {
   const here = document.createElement("button"); here.type = "button"; here.className = "ds-here"; here.hidden = true; here.title = "فهرست بخش‌های این صفحه"; here.setAttribute("aria-label", "بخش‌های این صفحه");
   const sb = document.createElement("button"); sb.type = "button"; sb.className = "ds-sb"; sb.innerHTML = '⌕<span class="ds-lbl"> جست‌وجو</span><kbd>/</kbd>'; sb.setAttribute("aria-label", "جست‌وجو در دانش‌سرا");
   let thb = null;
-  if (isCrumb && !document.getElementById("btnTheme") && !document.getElementById("themeToggle") && !document.getElementById("ds-theme-btn")) {
+  const hasOwnTheme = !!(document.getElementById("btnTheme") || document.getElementById("themeToggle") || document.getElementById("ds-theme-btn") || document.querySelector('[data-theme-toggle], .theme-btn, .theme-tog, [onclick*="theme" i]') || [...document.querySelectorAll("button")].some(b => (b.textContent || "").includes("◐")));
+  if (isCrumb && !hasOwnTheme) {
     thb = document.createElement("button"); thb.type = "button"; thb.id = "ds-theme-btn"; thb.className = "ds-thb";
     thb.textContent = "◐"; thb.title = "تغییر حالت روشن یا تاریک"; thb.setAttribute("aria-label", "تغییر حالت روشن یا تاریک");
     thb.addEventListener("click", () => {

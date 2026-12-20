@@ -5,6 +5,7 @@
 (() => {
 const css = document.createElement("style");
 css.textContent = `
+html{scroll-padding-top:64px}
 .ux-foldb{display:none}
 @media (max-width:760px){
  .ux-fold > .ux-foldb{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:44px;font:inherit;font-size:.92rem;font-weight:650;padding:6px 14px;border:1px solid var(--line-strong,var(--rule,#cfc9bc));border-radius:12px;background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer}
@@ -21,9 +22,13 @@ css.textContent = `
 .ux-top{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);font:700 1.05rem/1 inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.16);display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .18s,transform .18s}
 .ux-top.on{opacity:1;transform:translateY(0);pointer-events:auto}
 .ux-top:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
+.ux-endnav{max-width:var(--container,1120px);margin:28px auto 12px;padding:14px 16px;border-top:1px solid var(--line,#e5e1d8);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:.84rem}
+.ux-endnav .ux-elinks{display:flex;flex-wrap:wrap;gap:8px}
+.ux-endnav a{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);text-decoration:none;font-weight:600}
+.ux-endnav a:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60);text-decoration:none}
 .ux-safe{margin:6px 0 14px;font-size:.9rem;color:var(--ink-2,#5c574c)}
 @media print{
- .ds-crumbs,.mast,.toc,.ds-mapb,.ux-tools,.ux-foldb,.ux-top,.dstools,.nextbox,.ux-next,#ds-map,.ds-pv,button,nav{display:none!important}
+ .ds-crumbs,.mast,.toc,.ds-mapb,.ux-tools,.ux-foldb,.ux-top,.ux-endnav,.dstools,.nextbox,.ux-next,#ds-map,.ds-pv,button,nav{display:none!important}
  .wrap{display:block!important;max-width:none!important}
  body{background:#fff!important;color:#000!important;font-size:12pt}
  a{color:#000!important;text-decoration:none!important}
@@ -63,6 +68,20 @@ document.body.appendChild(topBtn);
 const syncTop = () => topBtn.classList.toggle("on", window.scrollY > 520);
 window.addEventListener("scroll", syncTop, { passive: true });
 syncTop();
+
+/* نوار رفت‌وبرگشت انتهای صفحه‌های عمقیِ بی‌ادامه (بدون تغییر در صفحهٔ اول) */
+const crumbs = document.querySelectorAll(".ds-crumbs .ds-trail a, .ds-crumbs > a");
+const hasEnd = document.querySelector(".nextbox, .nextb, .ux-next, #hamyari, .ux-endnav");
+if (crumbs.length >= 2 && !hasEnd && !/\/daneshsara\/(?:index\.html)?$/.test(location.pathname)) {
+  const parent = crumbs[crumbs.length - 1];
+  const home = crumbs[0];
+  const host = document.querySelector("main") || document.body;
+  const nav = document.createElement("nav");
+  nav.className = "ux-endnav";
+  nav.setAttribute("aria-label", "ادامهٔ مسیر");
+  nav.innerHTML = `<span style="color:var(--ink-3,#6b655b)">ادامهٔ مسیر:</span><div class="ux-elinks"><a href="${parent.getAttribute("href")}">→ بازگشت به ${parent.textContent.trim()}</a><a href="${home.getAttribute("href")}">صفحهٔ اول دانش‌سرا</a></div>`;
+  host.appendChild(nav);
+}
 
 /* ابزارهای ویکی روان: هیچ پاسخی فرستاده نمی‌شود (این ابزارها درخواستی به بیرون نمی‌فرستند) */
 if (/\/psy\/tools\/[^/]+\.html$/.test(location.pathname) && !/\/tools\/index\.html$/.test(location.pathname)) {
