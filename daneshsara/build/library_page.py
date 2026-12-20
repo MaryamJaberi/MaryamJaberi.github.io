@@ -16,7 +16,7 @@ for it in LIB['items']:
     en = [[e[0], eurl(e[1])] for e in it.get('en') or [] if len(e) == 2 and eurl(e[1])]
     x = {k: it[k] for k in ('id', 't', 'a', 'hall', 'shelf', 'kind') if it.get(k)}
     x['s'] = it['shelf'].split(':')[1]
-    for k in ('vols', 'tier', 'mb', 'copies', 'y', 'lv', 'pk', 'd', 'en', 'ch', 'as', 'inrepo'):
+    for k in ('vols', 'tier', 'score', 'tags', 'ep_count', 'mb', 'copies', 'y', 'lv', 'pk', 'd', 'en', 'ch', 'as', 'inrepo'):
         if it.get(k): x[k] = it[k]
     if en: x['en'] = en
     else: x.pop('en', None)
@@ -212,10 +212,10 @@ function panel(it){
   const s = document.getElementById("side"); if (!s) return;
   if (!it) { s.innerHTML = `<h3>یک عطف را انتخاب کنید</h3><p class="meta" style="margin:0">روی هر کتاب، مجموعه، جزوه یا درس‌گفتار بزنید. برای مجموعه‌ها فهرست جلدها، برای درس‌گفتارها فهرست جلسه‌ها و خلاصهٔ هر جلسه، و برای کتاب‌هایی که خوانده شده‌اند ردهٔ اعتبار و مدخل‌هایی که از آن‌ها ساخته شد می‌آید.</p>`; return; }
   const a = it.as || {};
-  const vols = it.vols && it.vols.length ? `<div><b>${it.kind === "set" ? `${fa(it.vols.length)} جلد در مخزن` : it.kind === "booklet" ? `${fa(it.vols.length)} جلسه` : `${fa(it.vols.length)} جلسه یا قسمت`}</b><ol class="vols">${it.vols.map(v => `<li><b class="vn">${fa(v.v || "؟")}</b><span>${v.u ? `<a href="${v.u}">${esc(v.title)}</a>` : v.sum ? `<details><summary>${esc(v.title)}</summary>${esc(v.sum)}…</details>` : esc(v.title)}${v.read ? ` <span class="r">· خوانده و سنجیده شده</span>` : ""}${v.mb ? ` <span class="meta">· ${fa(v.mb)} مگابایت</span>` : ""}</span></li>`).join("")}</ol></div>` : "";
+  const vols = it.vols && it.vols.length ? `<div><b>${it.ep_count ? `${fa(it.ep_count)} جلسه سخنرانی (نمونهٔ ${fa(it.vols.length)} جلسهٔ نخست)` : it.kind === "set" ? `${fa(it.vols.length)} جلد در مخزن` : it.kind === "booklet" ? `${fa(it.vols.length)} جلسه` : `${fa(it.vols.length)} جلسه یا قسمت`}</b><ol class="vols">${it.vols.map(v => `<li><b class="vn">${fa(v.v || v.n || "؟")}</b><span>${v.u ? `<a href="${v.u}">${esc(v.title || v.t || "")}</a>` : v.sum ? `<details><summary>${esc(v.title || v.t || "")}</summary>${esc(v.sum)}…</details>` : esc(v.title || v.t || "")}${v.read ? ` <span class="r">· خوانده و سنجیده شده</span>` : ""}${v.mb ? ` <span class="meta">· ${fa(v.mb)} مگابایت</span>` : ""}</span></li>`).join("")}</ol></div>` : "";
   s.innerHTML = `<h3>${esc(it.t)}</h3>
     <div class="meta">${it.a ? esc(it.a) : "نویسنده ثبت نشده"}${it.y || a.y ? " · " + fa(it.y || a.y) : ""}</div>
-    <div><span class="tag">${KIND[it.kind]}</span><span class="tag">${H[it.hall].fa} › ${shelfName(it)}</span>${it.tier ? `<span class="tag tier">${TIER[it.tier] || ""}</span>` : ""}${it.pk ? `<span class="tag">${PK[it.pk]}</span>` : ""}${it.copies ? `<span class="tag">${fa(it.copies)} نسخه در مخزن (یکی شد)</span>` : ""}${it.inrepo ? `<span class="tag">فایلش در مخزن هست</span>` : ""}</div>
+    <div><span class="tag">${KIND[it.kind]}</span><span class="tag">${H[it.hall].fa} › ${shelfName(it)}</span>${it.tier ? `<span class="tag tier">${TIER[it.tier] || ""}${it.score ? ` · امتیاز ${fa(it.score)} از ۱۰۰` : ""}</span>` : ""}${(it.tags || []).slice(0, 3).map(tg => `<span class="tag">${esc(tg)}</span>`).join("")}${it.pk ? `<span class="tag">${PK[it.pk]}</span>` : ""}${it.copies ? `<span class="tag">${fa(it.copies)} نسخه در مخزن (یکی شد)</span>` : ""}${it.inrepo ? `<span class="tag">فایلش در مخزن هست</span>` : ""}</div>
     ${it.d ? `<p style="margin:0">${esc(it.d)}</p>` : ""}
     ${a.lab ? `<p style="margin:0"><b>سنجش:</b> ${esc(a.lab)}</p>` : ""}
     ${a.best ? `<p style="margin:0"><b>بهترین کاربرد:</b> ${esc(a.best)}</p>` : ""}
