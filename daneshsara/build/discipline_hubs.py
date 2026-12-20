@@ -225,6 +225,12 @@ def build_iran_layer2():
             )
             body += f'<div class="gap-box" style="margin-top:10px">{need_msg}</div>'
 
+        body += (
+            f'<div class="chip-links" style="margin-top:10px">'
+            f'<a href="../core/library.html?disc={did}#needs">📥 قفسه، جاهای خالی و آپلود منبع ({E(d["name"])}) ←</a>'
+            f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان مورد نیاز و معرفی ({E(d["name"])}) ←</a>'
+            f'</div>'
+        )
         l1_link = f'<a class="tag" href="{E(d["l1_url"])}" style="text-decoration:none">ویکی پایه در لایهٔ ۱ ←</a>' if d['has_l1'] else '<span class="badge gap">جای خالی در لایهٔ ۱</span>'
         secs.append(
             f'<section class="disc-sec{" is-gap" if is_gap else ""}" id="d-{did}" style="--dc:{d["color"]}">'
@@ -437,13 +443,19 @@ def build_problems_layer3():
                 f'<a href="../core/hamyari.html#intake">ثبت مشکل یا آسیب واقعی مردم در {E(d["name"])} ←</a></div>'
             )
 
+        disc_actions = (
+            f'<div class="chip-links" style="margin-top:10px">'
+            f'<a href="../core/library.html?disc={did}#needs">📥 جاهای خالی و آپلود منابعِ {E(d["name"])} ←</a>'
+            f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان مورد نیاز و معرفیِ {E(d["name"])} ←</a>'
+            f'</div>'
+        )
         badge = '<span class="badge gap">نیاز به ساخت ویکیِ پایه در لایهٔ ۱ و ۲</span>' if not d['has_l1'] else f'<a class="tag" href="index.html#d-{did}" style="text-decoration:none">داده‌های ایران در این رشته ←</a>'
         secs.append(
             f'<section class="disc-sec{" is-gap" if not d["has_l1"] else ""}" id="d-{did}" style="--dc:{d["color"]}">'
             f'<div class="disc-h"><h2>{E(d["name"])} <span class="badge">{fa(cnt)} مورد</span></h2>{badge}</div>'
             f'<p class="disc-sub">{E(d["desc"])}</p>'
             + (f'<div class="grid">{"".join(cards)}</div>' if cards else '')
-            + gap_html + '</section>'
+            + gap_html + disc_actions + '</section>'
         )
 
     lib_sec = f'''
@@ -607,11 +619,17 @@ def build_sakht_layer4():
             f'<div class="gap-box">هنوز صندلی تخصصی یا نهادِ مشخصی برای <b>{E(d["name"])}</b> در نقشهٔ فردا ثبت نشده است. '
             f'<a href="../core/contribute.html">پیشنهاد یا همکاری تخصصی ←</a></div>'
         )
+        disc_actions = (
+            f'<div class="chip-links" style="margin-top:10px">'
+            f'<a href="../core/library.html?disc={did}#needs">📥 قفسه و آپلود منابعِ {E(d["name"])} ←</a>'
+            f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان و رزومه‌های لازمِ {E(d["name"])} ←</a>'
+            f'</div>'
+        )
         secs.append(
             f'<section class="disc-sec{" is-gap" if not cards else ""}" id="d-{did}" style="--dc:{d["color"]}">'
             f'<div class="disc-h"><h2>{E(d["name"])} <span class="badge">{fa(len(seats))} صندلی · {fa(len(orgs))} نهاد · {fa(len(lanes))} مسیر روز بعد</span></h2>'
             f'<a class="tag" href="../iran/problems.html#d-{did}" style="text-decoration:none">مشکل‌های این رشته در لایهٔ ۳ ←</a></div>'
-            f'<p class="disc-sub">{E(d["desc"])}</p>{body}</section>'
+            f'<p class="disc-sub">{E(d["desc"])}</p>{body}{disc_actions}</section>'
         )
 
     # Sakht Library (all sources from sakht.json + transition books)
