@@ -99,6 +99,8 @@ const fa = s => L === "fa" ? String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹
 const BY = Object.fromEntries(D.concepts.map(c => [c.id, c]));
 const ROOT = D.concepts.find(c => c.kind === "root"), FIELDS = D.concepts.filter(c => c.kind === "field").sort((a, b) => (D.order || []).indexOf(a.id) - (D.order || []).indexOf(b.id)), ITEMS = D.concepts.filter(c => c.kind === "concept" || c.kind === "subfield");
 let fieldSel = null, q = "", pageLimit = 30;
+const WIKI_FA = {psy:"روان‌شناسی",soc:"جامعه",phil:"فلسفه",tabar:"تبار و ژنتیک",tarikh:"تاریخ",zaban:"زبان و نشانه",iran:"ایران",miyan:"ارتباط رشته‌ها",sakht:"ساخت فردا",simorgh:"سیمرغ",atlas:"اطلس"};
+const wname = w => L === "fa" ? (WIKI_FA[w] || w) : w;
 const titleOf = id => BY[id] ? tx(BY[id].title) : (D.ext[id] ? tx(D.ext[id].title) : id);
 const urlOf = id => BY[id] ? "#" + id.split(":")[1] : (D.ext[id] ? D.ext[id].url : null);
 function list(){
@@ -126,9 +128,9 @@ function detail(c){
   const evOf = p => { const t = (p.sources || []).map(id => D.sources[id] && D.sources[id].tier).filter(Boolean); return t.length ? Math.min(...t) : 0; };
   const pts = (c.points || []).map(p => { const refs = (p.sources || []).map(sref); const ev = evOf(p); return `<li>${esc(tx(p.text))}<div class="ref"><span class="ev t${ev}" title="${esc(T("evl"))}">${esc(T("ev")[ev])}</span>${(p.flags || []).map(fl => `<span class="flag ${fl}">${esc(T("flag")[fl] || fl)}</span>`).join("")}${(p.sources || []).map(id => { const s = D.sources[id]; if (!s) return ""; const n = sref(id); const m = String(s.cite || "").match(/^(.{2,60}?)[\.،,]?\s*\((\d{4}|n\.d\.|بی‌تا)/); const lab = m ? `${m[1].split(/[,،]/)[0]}، ${m[2] === "n.d." ? "بی‌تا" : fa(m[2])}` : String(s.cite || "").slice(0, 40); return `<a class="sl" role="button" tabindex="0" data-src="${n}" title="${esc(s.cite)}">[${fa(n)}] ${esc(lab)}</a>`; }).join("")}</div></li>`; }).join("");
   (c.sources || []).forEach(sref);
-  const links = (c.links || []).map(l => { const u = urlOf(l.to); if (!u) return ""; const extW = !BY[l.to] ? l.to.split(":")[0] : ""; return `<a href="${u}"><span class="rel">${esc(T("rel")[l.rel] || l.rel)}</span><span><b>${esc(titleOf(l.to))}</b>${extW ? ` <span class="ext">(${T("inwiki")} ${extW})</span>` : ""}<div class="nt">${esc(tx(l.note))}</div></span></a>`; }).join("");
+  const links = (c.links || []).map(l => { const u = urlOf(l.to); if (!u) return ""; const extW = !BY[l.to] ? l.to.split(":")[0] : ""; return `<a href="${u}"><span class="rel">${esc(T("rel")[l.rel] || l.rel)}</span><span><b>${esc(titleOf(l.to))}</b>${extW ? ` <span class="ext">(${T("inwiki")} ${esc(wname(extW))})</span>` : ""}<div class="nt">${esc(tx(l.note))}</div></span></a>`; }).join("");
   const slug = c.id.split(":")[1];
-  const chipOf = id => { const u = urlOf(id); if (!u) return ""; const w = !BY[id] ? id.split(":")[0] : ""; return `<a href="${u}">${esc(titleOf(id))}${w ? ` <span class="ext">(${T("inwiki")} ${w})</span>` : ""}</a>`; };
+  const chipOf = id => { const u = urlOf(id); if (!u) return ""; const w = !BY[id] ? id.split(":")[0] : ""; return `<a href="${u}">${esc(titleOf(id))}${w ? ` <span class="ext">(${T("inwiki")} ${esc(wname(w))})</span>` : ""}</a>`; };
   const back = ((D.back || {})[slug] || []).map(chipOf).join("");
   const same = ((D.same || {})[slug] || []).map(chipOf).join("");
   const LB = {fa: ["به این مدخل پیوند داده‌اند", "از همین منبع"], en: ["Linked from", "From the same source"], nl: ["Verwezen vanuit", "Uit dezelfde bron"]}[L] || ["Linked from", "From the same source"];
@@ -195,7 +197,7 @@ document.addEventListener("click", ev => {
   if (ev.target.closest("[data-retry]")) { render(); return; }
   { const sh = ev.target.closest("[data-share]"); if (sh) { const u = location.href.split("?")[0]; if (navigator.share) navigator.share({title: document.title, url: u}).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => { sh.textContent = sh.dataset.done; }); return; } }
   if (ev.target.closest("[data-more]")) { pageLimit += 30; render(); return; }
-  if (ev.target.closest("[data-back]")) { ev.preventDefault(); history.pushState(null, "", location.pathname); render(); return; }
+  if (ev.target.closest("[data-back]")) { ev.preventDefault(); history.pushState(null, "", location.pathname + location.search); render(); return; }
   const f = ev.target.closest("[data-f]"); if (f) { fieldSel = f.dataset.f || null; pageLimit = 30; render(); }
 });
 document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("[data-go]")) { ev.preventDefault(); ev.target.click(); } });

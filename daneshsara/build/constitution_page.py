@@ -527,12 +527,12 @@ main.wrap{padding-block:var(--s5) var(--s16);max-width:1040px}
       <div class="sci-grid" id="sciGrid"></div>
     </div>
     <div class="sec-card" id="library">
-      <h2>منابع و پیوندهای مرتبط در دانش‌سرا</h2>
-      <div class="lib-links">
+      <h2>📚 کتابخانهٔ قانون اساسی و طراحی نهادها</h2>
+      <p class="sec-sub">همان قفسهٔ کتابخانهٔ علم دانش‌سرا، فیلترشده روی کتاب‌ها و سخنرانی‌های حقوق اساسی، تفکیک قوا، نظریهٔ بازی، اقتصاد سیاسی و گذار:</p>
+      <div data-ds-shelf data-scope="constitution" data-title="قفسهٔ منابع قانون اساسی و نهادسازی"></div>
+      <div class="lib-links" style="margin-top:8px">
         <a href="fields.html#d-law">صندلی‌های حقوق و عدالت انتقالی در لایهٔ ۴ ←</a>
-        <a href="fields.html#d-library">کتابخانهٔ ساخت فردا و گذار ←</a>
         <a href="../phil/entries.html#montesquieu-law-liberty-separation-of-powers">تفکیک قوا (منتسکیو) ←</a>
-        <a href="../core/library.html#sources">جست‌وجو در همهٔ منابع دانش‌سرا ←</a>
       </div>
     </div>
   </section>

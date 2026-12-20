@@ -58,7 +58,7 @@ h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 var(--s2);line-height:1.3}
 .disc-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 var(--s3)}
 .disc-h h2{margin:0;font-size:1.22rem;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge{font-size:.73rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--dc,var(--primary)) 12%,var(--paper));color:var(--dc,var(--primary))}
-.badge.gap{background:#fbeed2;color:#7a4b06;border:1px dashed #b7791f}
+.badge.gap{background:color-mix(in srgb,var(--warn) 14%,var(--surface));color:var(--warn);border:1px dashed color-mix(in srgb,var(--warn) 48%,var(--line))}
 .disc-sub{margin:0 0 var(--s3);font-size:.88rem;color:var(--ink-2);line-height:1.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
 .card{display:grid;gap:6px;align-content:start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .15s}
@@ -69,8 +69,8 @@ a.card:hover *{text-decoration:none}
 .card .meta{font-size:.75rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tag{font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--surface)}
 .grade{font-weight:700;color:#fff;padding:1px 8px;border-radius:999px;font-size:.7rem}
-.gA{background:#2F6B4F}.gB{background:#0A6B60}.gC{background:#B45309}.gD{background:#9F1239}
-.gap-box{padding:12px 15px;border-radius:10px;border:1px dashed #b7791f;background:color-mix(in srgb,#b7791f 6%,var(--surface));font-size:.86rem;line-height:1.85;color:var(--ink-2)}
+.gA{background:var(--ok)}.gB{background:var(--primary)}.gC{background:var(--warn)}.gD{background:var(--err)}
+.gap-box{padding:12px 15px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 7%,var(--surface));font-size:.86rem;line-height:1.85;color:var(--ink-2)}
 .gap-box b{color:var(--ink)}
 details.more{margin-top:10px}
 details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--primary);padding:4px 0}
@@ -254,14 +254,10 @@ def build_iran_layer2():
         for it in iran_lib[:18]
     )
     lib_sec = f'''
-<section class="disc-sec" id="d-library" style="--dc:#8A5A2B">
-  <div class="disc-h"><h2>کتابخانهٔ ایران (کتاب‌ها، سخنرانی‌ها، مقالات و منابع)</h2><span class="badge">{fa(len(iran_lib))} اثر دربارهٔ ایران</span></div>
-  <p class="disc-sub">همهٔ کتاب‌ها، سخنرانی‌ها، پژوهش‌ها و نوشته‌های مرتبط با ایران در کتابخانهٔ دانش‌سرا با ردهٔ اعتبار.</p>
-  <div class="lib-list">{lib_cards}</div>
-  <div class="chip-links" style="margin-top:12px">
-    <a href="../atlas/library-plan.html#hall-tarikh">تالار تاریخ و ایران‌شناسی در کتابخانه ←</a>
-    <a href="../core/library.html#sources">همهٔ منابع و مقاله‌ها ←</a>
-  </div>
+<section class="disc-sec" id="d-library" style="--dc:#6b4a2f">
+  <div class="disc-h"><h2>کتابخانهٔ ایران (قفسهٔ یکپارچهٔ کتاب‌ها و سخنرانی‌ها)</h2><span class="badge">{fa(len(iran_lib))} اثر دربارهٔ ایران</span></div>
+  <p class="disc-sub">دقیقاً با همان الگوی کتابخانهٔ علم دانش‌سرا: هر عطف کتاب بر اساس ردهٔ اعتبار رنگ‌آمیزی شده و با کلیک روی هر کتاب، نمرهٔ اعتبار، سنجش و پیوندهایش باز می‌شود.</p>
+  <div data-ds-shelf data-scope="iran" data-title="قفسهٔ کتاب‌ها و سخنرانی‌های ایران"></div>
 </section>'''
 
     page = f'''<!doctype html>
@@ -451,16 +447,10 @@ def build_problems_layer3():
         )
 
     lib_sec = f'''
-<section class="disc-sec" id="d-library" style="--dc:#2A6F7A">
-  <div class="disc-h"><h2>کتابخانه و منابعِ آسیب‌ها و مشکل‌های ایران</h2><span class="badge">کتاب، گزارش، سخنرانی و داده</span></div>
-  <p class="disc-sub">همهٔ منابع، کتاب‌ها، سخنرانی‌ها و گزارش‌های مستند دربارهٔ بحران‌ها، ریشه‌یابی آسیب‌ها، اعتراض‌ها و جنگ‌های ایران.</p>
-  <div class="chip-links">
-    <a href="../naghshe.html">نقشهٔ کلانِ مسئلهٔ ایران ←</a>
-    <a href="../miyan/roots.html">زنجیره‌های ریشه‌یابی آسیب ←</a>
-    <a href="../simorgh/par/problems.html">فهرست کامل ۲۴ مشکل اصلی ←</a>
-    <a href="../core/library.html#sources">جست‌وجو در همهٔ منابع ثبت‌شده ←</a>
-    <a href="../atlas/library-plan.html#hall-soc">تالار جامعه و بحران‌ها در کتابخانه ←</a>
-  </div>
+<section class="disc-sec" id="d-library" style="--dc:#6b4a2f">
+  <div class="disc-h"><h2>کتابخانه و منابعِ آسیب‌ها و مشکل‌های ایران</h2><span class="badge">قفسهٔ یکپارچه · کتاب، گزارش و سخنرانی</span></div>
+  <p class="disc-sub">همهٔ منابع مستند، کتاب‌ها و سخنرانی‌های مرتبط با بحران‌ها، اقتصاد، حقوق، محیط‌زیست و تاریخ معاصر ایران — با همان قفسهٔ کتابخانهٔ علم:</p>
+  <div data-ds-shelf data-scope="problems" data-title="قفسهٔ منابع آسیب‌ها و بحران‌های ایران"></div>
 </section>'''
 
     page = f'''<!doctype html>
@@ -600,6 +590,19 @@ def build_sakht_layer4():
                 f'<p>{E((ln.get("d") or "") + (" — " + first_step if first_step else ""))}</p></a>'
             )
 
+        if did == 'phil':
+            cards.append(
+                '<a class="card" href="constitution.html#L3">'
+                '<div class="meta"><span class="tag">میثاق مدنی · قانون اساسی</span></div>'
+                '<h3>بی‌طرفی دولت، آزادی وجدان و اخلاق عمومی</h3>'
+                '<p>چارچوب فلسفیِ همزیستی در ایران متکثر، سکولاریسم مدنی و مهار ایدئولوژی‌زدگی در کارگاه قانون اساسی.</p></a>'
+            )
+            cards.append(
+                '<a class="card" href="../phil/tools/path.html">'
+                '<div class="meta"><span class="tag">مسیر یادگیری فلسفهٔ سیاسی</span></div>'
+                '<h3>چرا باید از قانون اطاعت کرد و مرز آزادی کجاست؟</h3>'
+                '<p>مسیر گام‌به‌گامِ اندیشهٔ سیاسی و اخلاق عمومی برای شهروندان و قانون‌گذاران.</p></a>'
+            )
         body = f'<div class="grid">{"".join(cards)}</div>' if cards else (
             f'<div class="gap-box">هنوز صندلی تخصصی یا نهادِ مشخصی برای <b>{E(d["name"])}</b> در نقشهٔ فردا ثبت نشده است. '
             f'<a href="../core/contribute.html">پیشنهاد یا همکاری تخصصی ←</a></div>'
@@ -619,15 +622,15 @@ def build_sakht_layer4():
         for s in sakht_srcs[:16]
     )
     lib_sec = f'''
-<section class="disc-sec" id="d-library" style="--dc:#2F6B4F">
-  <div class="disc-h"><h2>کتابخانه و منابعِ راه‌حل و ساختِ فردا</h2><span class="badge">{fa(len(sakht_srcs))} منبع ساخت و گذار</span></div>
-  <p class="disc-sub">گزارش‌های بین‌المللی تثبیت و بازسازی (بانک جهانی، USIP، RAND)، تجربه‌های گذار و منابع تخصصی صندلی‌های ساخت ایران.</p>
-  <div class="lib-list">{lib_cards}</div>
+<section class="disc-sec" id="d-library" style="--dc:#6b4a2f">
+  <div class="disc-h"><h2>کتابخانه و منابعِ راه‌حل، قانون اساسی و ساختِ فردا</h2><span class="badge">{fa(len(sakht_srcs))} سند گذار + قفسهٔ کتابخانه</span></div>
+  <p class="disc-sub">گزارش‌های بین‌المللی تثبیت و بازسازی (بانک جهانی، USIP، RAND) در کنار قفسهٔ یکپارچهٔ کتاب‌ها و سخنرانی‌های گذار، اقتصاد و حقوق اساسی:</p>
+  <div data-ds-shelf data-scope="sakht" data-title="قفسهٔ کتاب‌ها و سخنرانی‌های ساخت فردا و گذار"></div>
+  <details class="more" style="margin-top:12px"><summary>نمایش {fa(len(sakht_srcs))} سند و گزارش فنیِ ساخت ایران ▾</summary><div class="lib-list" style="margin-top:8px">{lib_cards}</div></details>
   <div class="chip-links" style="margin-top:12px">
     <a href="index.html">نمای کامل ساخت ایران ←</a>
     <a href="day.html">جدول زمانی روزِ بعد ←</a>
     <a href="work.html">همهٔ صندلی‌های تخصصی ←</a>
-    <a href="../core/library.html#sources">همهٔ منابع دانش‌سرا ←</a>
   </div>
 </section>'''
 

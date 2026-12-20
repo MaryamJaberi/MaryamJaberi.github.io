@@ -95,4 +95,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { hide(); if
 
 (()=>{const c=document.querySelector('script[src$="core/nav.js"]')||document.currentScript;if(!c)return;const s=document.createElement("script");s.src=new URL("ux.js",c.src).href;s.defer=true;document.head.appendChild(s)})();
 
+(()=>{const c=document.querySelector('script[src$="core/nav.js"]')||document.currentScript;if(!c)return;if(!document.querySelector("[data-ds-shelf]"))return;const s=document.createElement("script");s.src=new URL("lib-shelf.js",c.src).href;s.defer=true;document.head.appendChild(s)})();
+
 (()=>{const c=document.querySelector('script[src$="core/nav.js"]')||document.currentScript;if(!c)return;if(!document.getElementById("exp"))return;const s=document.createElement("script");s.src=new URL("guide.js",c.src).href;s.defer=true;document.head.appendChild(s)})();

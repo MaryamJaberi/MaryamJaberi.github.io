@@ -20,13 +20,17 @@ const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace
   } catch (_) {}
 })();
 
-/* ---------- لایه‌ها ---------- */
-const LAYERS = [   /* پنج لایهٔ واحد دانش‌سرا: ۱ علم، ۲ علم برای ایران، ۳ مشکل‌ها، ۴ راه‌حل و ساخت، ۵ سیمرغ */
+/* ---------- لایه‌ها و جنسِ صفحه ---------- */
+const LAYERS = [   /* پنج لایهٔ واحد دانش‌سرا + جنس شفاف برای هر صفحه */
+  [/library|collection\.html|archive\.html/, "کتابخانه", "قفسه و منابع", "#6B4A2F"],
+  [/\/tools\//, "ابزار تعاملی", "آزمایشگاه و کاوش", "#1F5E78"],
+  [/^sakht\/constitution\.html/, "کارگاه", "قانون اساسی به زبان ساده", "#0A6B60"],
   [/^iran\/problems\.html/, "۳", "مشکل‌های امروز", "#2A6F7A"],
   [/^miyan\/roots\.html/, "۳", "ریشه‌یابی آسیب‌ها", "#2A6F7A"],
   [/^miyan\//, "۱", "ارتباط رشته‌ها", "#0A6B60"],
-  [/^(psy|soc|phil|tabar|tarikh|zaban)\//, "۱", "علم", "#0A6B60"],
-  [/^atlas\//, "۱", "علم: اطلس‌ها", "#0A6B60"],
+  [/^(psy|soc|phil|tabar|tarikh|zaban)\/entries\.html/, "مدخل علمی", "دائرةالمعارف مستند", "#0A6B60"],
+  [/^(psy|soc|phil|tabar|tarikh|zaban)\//, "۱", "ویکی علم", "#0A6B60"],
+  [/^atlas\//, "اطلس", "نقشهٔ دانش", "#0A6B60"],
   [/^iran\//, "۲", "علم دربارهٔ ایران", "#A8481A"],
   [/^naghshe\.html/, "۳", "مشکل‌های امروز", "#2A6F7A"],
   [/^sakht\//, "۴", "راه‌حل و ساخت فردا", "#2F6B4F"],
@@ -34,7 +38,7 @@ const LAYERS = [   /* پنج لایهٔ واحد دانش‌سرا: ۱ علم، 
   [/^core\/hamyari\.html/, "همیاری", "کمک عملی به مردم", "#2F6B4F"],
   [/^core\/(contribute|need)\.html/, "۵", "شروعِ جمعی", "#5B4B8A"],
   [/^wellbeing\//, "محصول", "سنجش سلامت سازمان", "#0A6B60"],
-  [/^(core\/|vault)/, "راهنما", "راهنمای سایت", "#5C574F"]
+  [/^(core\/|vault)/, "هسته", "راهنما و فهرست", "#5C574F"]
 ];
 const layer = LAYERS.find(l => l[0].test(PATH));
 
@@ -49,9 +53,9 @@ css.textContent = `
 .ds-sb kbd{font:600 .65rem ui-monospace,monospace;border:1px solid var(--line-strong,#cfc9bc);border-radius:4px;padding:0 4px;margin-inline-start:4px;opacity:.7}
 @media (max-width:720px){
   .ds-layer{display:none}
-  .ds-crumbs .ds-sb{padding:4px 10px;min-width:38px}
+  .ds-crumbs .ds-sb{padding:0;width:36px;min-width:36px;height:36px;font-size:1.05rem;line-height:1}
   .ds-crumbs .ds-sb .ds-lbl,.ds-crumbs .ds-sb kbd{display:none}
-  .ds-crumbs .ds-here{padding:4px 9px;min-width:36px;max-width:38px;justify-content:center}
+  .ds-crumbs .ds-here{padding:0;width:36px;min-width:36px;max-width:36px;height:36px;justify-content:center}
   .ds-crumbs .ds-here .ds-hlbl{display:none}
 }
 .ds-prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:90;pointer-events:none}
