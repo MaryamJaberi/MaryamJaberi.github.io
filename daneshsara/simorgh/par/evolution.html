@@ -5,16 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>تحول میز مافیای ایران (۱۳۰۴–۱۴۰۵ و ۵ آینده) | ویکی سیمرغ | دانش‌سرا</title>
-<meta name="description" content="اطلس تعاملیِ تحول میز مافیای ایران از رضاشاه (۱۳۰۴) تا آذر ۱۴۰۵ در دو لایهٔ اجتماعی (۴۷ نقش + نقش‌های تاریخی) و نمایشی (۲۷ شخصیت + ۱۰ نقش نساخته)، همراه با ۵ میز احتمالی آینده.">
-<meta property="og:title" content="تحول میز مافیای ایران — پَرِ سیمرغ">
-<meta property="og:description" content="۱۳ نقطهٔ عطف تاریخی (۱۳۰۴–۱۴۰۵) و ۵ میز احتمالی آینده در نمودار ون دوگانهٔ پَرِ سیمرغ.">
+<title>تحول میز مافیای پیوستهٔ ایران (صفویه و مشروطه تا ۱۴۰۵ و ۵ آینده) | ویکی سیمرغ | دانش‌سرا</title>
+<meta name="description" content="اطلس روایی و تعاملیِ تحول میز مافیای پیوستهٔ ایران از صفویه و مشروطه تا آذر ۱۴۰۵ (۱۵ مقطع تاریخی + ۵ آینده)، آبان ۹۸ و ۲۸ جنگ، حلقه‌های علّی و شبیه‌ساز ۲۰۰ شهروند.">
+<meta property="og:title" content="تحول میز مافیای پیوستهٔ ایران — پَرِ سیمرغ">
+<meta property="og:description" content="۱۵ مقطع تاریخی از صفویه و مشروطه تا آذر ۱۴۰۵ + ۵ میز آینده، ۲۸ جنگ ایران و جهان و آزمایشگاه ۲۰۰ شهروند.">
 <meta property="og:type" content="website">
-<script>window.SHELL_BASE="";window.SHELL_ASSETS="assets/";window.SHELL_OTHER=null;</script>
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
-<link rel="stylesheet" href="assets/shell.css">
-<script defer src="assets/art.js"></script>
-<script defer src="assets/shell.js"></script>
 <style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}
 /* Tab 6: Wars of Iran & the World */
 .wars-callout{border:1px solid color-mix(in srgb,var(--mafia) 45%,var(--line));border-inline-start:5px solid var(--mafia);border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--mafia) 6%,var(--surface));margin-bottom:16px}
@@ -513,86 +509,134 @@ footer.site p{margin:0 0 8px}
 .thinker-card h4{font-size:1.08rem;margin:0 0 5px;color:var(--text)}
 .thinker-card small{display:block;font-size:.72rem;font-weight:700;color:var(--tc,var(--firuze));margin-bottom:4px}
 
+/* Story Hero Acts, Chapter Pager & Unified Finale */
+.act-ribbon{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;
+}
+@media(max-width:780px){.act-ribbon{grid-template-columns:1fr}}
+.act-card{
+  text-align:right;font-family:inherit;cursor:pointer;padding:12px 14px;border-radius:14px;
+  border:1px solid var(--line);border-top:3px solid var(--ac,var(--firuze));
+  background:var(--surface);color:var(--text);transition:.16s;
+  display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow);
+}
+.act-card:hover{border-color:var(--ac,var(--firuze));transform:translateY(-2px)}
+.act-card small{font-size:.73rem;font-weight:800;color:var(--ac,var(--firuze))}
+.act-card b{font-size:.94rem;line-height:1.45}
+.act-card span{font-size:.77rem;color:var(--muted);line-height:1.6}
+.board-toolbar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 4px 10px;margin-bottom:8px;border-bottom:1px solid var(--line);
+}
+.chapter-pager{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:20px;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);
+}
+.chapter-pager .cp-btn{
+  font-family:inherit;font-size:.84rem;font-weight:700;cursor:pointer;
+  padding:.55em 1.05em;border-radius:11px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text);transition:.15s;display:inline-flex;align-items:center;gap:6px;
+}
+.chapter-pager .cp-btn:hover{border-color:var(--firuze);color:var(--firuze)}
+.chapter-pager .cp-btn.next{background:var(--lajvard);border-color:var(--lajvard);color:#fff;margin-inline-start:auto}
+.chapter-pager .cp-btn.next:hover{filter:brightness(1.08);color:#fff}
+.deep-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);
+}
+#ds-story-finale{
+  margin:28px auto 32px;max-width:1280px;padding:0 18px;
+}
+.evo-finale-card{
+  background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--zar);
+  border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);
+}
+.evo-finale-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px;
+}
+.evo-finale-link{
+  display:flex;flex-direction:column;gap:4px;padding:13px 15px;border-radius:13px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--text);text-decoration:none;transition:.16s;
+}
+.evo-finale-link:hover{border-color:var(--firuze);transform:translateY(-2px)}
+.evo-finale-link small{font-size:.73rem;font-weight:700;color:var(--firuze)}
+.evo-finale-link b{font-size:.96rem}
+.evo-finale-link span{font-size:.79rem;color:var(--muted);line-height:1.65}
+
 @media(max-width:640px){
-  .hero .wrap{padding:28px 14px 22px}
+  .hero .wrap{padding:24px 14px 18px}
   .evo-panel{padding:14px}
   .search-in{min-width:0;width:100%}
   .tab-btn{font-size:.78rem;padding:.44em .76em}
   svg.venn{min-width:0;width:100%}
+  .viz-svg{min-width:560px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای ایران (۱۳۰۴–۱۴۰۵ و ۵ آینده)</b></span></nav><script src="../../core/nav.js" defer></script>
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای پیوستهٔ ایران (صفویه و مشروطه تا ۱۴۰۵ و ۵ آینده)</b></span></nav><script src="../../core/nav.js" defer></script>
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
       <div>
         <div class="kicker-row">
-          <span class="kicker">تبارشناسی پیوسته: صفویه و مشروطه تا آذر ۱۴۰۵ + ۵ آینده</span>
-          <span class="kicker">مافیا همیشه شبکهٔ تبار جمهوری اسلامی است (در سایه پیش از ۵۷ ← حاکم پس از ۵۷)</span>
-          <span class="kicker gold">۱۰۱۴ ترنسکریپت ۹ کانال · چندصدایی منابع · نظریهٔ بازی و ABM</span>
+          <span class="kicker">روایت پیوسته: صفویه و مشروطه تا آذر ۱۴۰۵ + ۵ آینده</span>
+          <span class="kicker gold">۱۰۱۴ ترنسکریپت از ۹ کانال · نظریهٔ بازی و آزمایشگاه ۲۰۰ شهروند</span>
         </div>
-        <h1>تحول میز مافیای پیوستهٔ ایران</h1>
+        <h1>مافیا در ایران از کجا آمد و چطور میز را عوض کنیم؟</h1>
         <p class="dek">
-          این نسخهٔ بازسازی‌شده بر پایهٔ <strong>۱۰۱۴ ترنسکریپت دیتابیس سیمرغ</strong> و «دو ایران» نشان می‌دهد <strong>مافیا همیشه یک شبکهٔ پیوسته بوده است</strong>: از فقهای صفویه، نظام خمس و شکاف مشروعهٔ ۱۲۸۵ ← <strong>مافیای در سایه</strong> در دورهٔ رضاشاه (حوزهٔ خودمختار قم)، مصدق (سه‌بال بروجردی/کاشانی/فداییان اسلام) و محمدرضاشاه (مؤتلفه، ۵۴۵۷ مسجد و اتحاد سرخ‌وسیاه) ← تا <strong>تسخیر دولت در ۱۳۵۷</strong>، کارتل‌های خصولتی امروز و <strong>آزمون فریدون</strong> در ۵ آیندهٔ پساجنگ.
+          روی این میزِ زنده، تبار پیوستهٔ <strong>مافیای جمهوری اسلامی</strong> را از شبکهٔ مالی–فقهیِ در سایه (صفویه، مشروطه، رضاشاه، مصدق و پهلوی دوم) تا تسخیر دولت در ۱۳۵۷، آبان ۹۸، جنگ‌های ۱۴۰۴–۱۴۰۵ و <strong>۵ میز احتمالی آینده</strong> قدم‌به‌قدم دنبال کنید.
         </p>
       </div>
       <div class="hero-actions">
-        <a href="../index.html" class="btn">← خانهٔ سیمرغ ۲.۰</a>
-        <a href="../sim.html" class="btn primary">▶ بازی سه‌حالته (مافیای پنهان / ۱۴۰۵ / فریدون)</a>
-        <button id="btnMethod" type="button" class="btn">دیتابیس ۱۰۱۴ ترنسکریپت و روش‌شناسی</button>
-        <a href="roles.html" class="btn">دفترچهٔ نقش‌ها</a>
+        <a href="../index.html" class="btn">← خانهٔ سیمرغ</a>
+        <a href="../sim.html" class="btn primary">▶ بازی سه‌حالتهٔ شهر</a>
+        <button id="btnMethod" type="button" class="btn">منابع و روش‌شناسی (۱۰۱۴ ترنسکریپت)</button>
       </div>
     </div>
 
     <div class="kpi-strip">
-      <div class="kpi-cell"><div class="k">بازهٔ پیوستهٔ مافیا</div><div class="v num">مشروطه ← ۱۴۰۵</div><div class="sub">۱۴ مقطع تاریخی (تبارشناسی تا امروز) + ۵ آینده</div></div>
-      <div class="kpi-cell"><div class="k">پشتوانهٔ دیتابیس تازه</div><div class="v num">۱۰۱۴ ترنسکریپت</div><div class="sub">۹ کانال · ۴۹٫۳م کاراکتر + دو ایران + ویکی روان/مکری</div></div>
-      <div class="kpi-cell"><div class="k">کل نقش‌های ردیابی‌شده</div><div class="v num" id="kpiTotalRoles">—</div><div class="sub">مافیای در سایه + مافیای حاکم + ۴۷ نقش + ۲۷ نمایشی</div></div>
-      <div class="kpi-cell"><div class="k">چندصدایی و ردهٔ اعتبار</div><div class="v" style="font-size:1.12rem;padding-top:4px">🟢 مستند · 🟡 برآورد · 🔵 دیدگاه/مدل</div><div class="sub">هر اختلاف‌نظر تاریخی با نام گوینده و زمان ویدیو</div></div>
+      <div class="kpi-cell"><div class="k">ایستگاه‌های زمانی و آینده</div><div class="v num">۱۵ + ۵ = ۲۰</div><div class="sub">۱۵ مقطع تاریخی (صفویه و مشروطه تا ۱۴۰۵) + ۵ آینده</div></div>
+      <div class="kpi-cell"><div class="k">پشتوانهٔ دیتابیس سیمرغ</div><div class="v num">۱۰۱۴ ترنسکریپت</div><div class="sub">۹ کانال · ۴۹٫۳ میلیون کاراکتر + ویکی تاریخ و روان</div></div>
+      <div class="kpi-cell"><div class="k">نقش‌های اجتماعی–تاریخی</div><div class="v num" id="kpiTotalRoles">—</div><div class="sub">مافیای در سایه، مافیای حاکم، ۴۷ نقش امروز و نهادهای آینده</div></div>
+      <div class="kpi-cell"><div class="k">شفافیت و چندصدایی</div><div class="v" style="font-size:1.12rem;padding-top:4px">🟢 مستند · 🟡 برآورد · 🔵 مدل</div><div class="sub">اختلاف‌نظرهای تاریخی با نام گوینده و پیوند مستقیم ویدیو</div></div>
     </div>
 
-    <nav class="tabs" role="tablist" aria-label="نماهای اطلس">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">۱ · میزِ هر دوره (ون + نظریهٔ بازی)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">۲ · حلقه‌های علّی، مکانیزم و راهبرد</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">۳ · شبیه‌ساز ۲۰۰ عامل و مونت‌کارلو</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">۴ · نقشهٔ فاز و عمر نقش‌ها</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">۵ · جمعیت، شپلی و مقایسهٔ دو میز</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">۶ · جنگ‌های ایران و جهان + آبان ۹۸</button>
+    <div class="act-ribbon" aria-label="سه پردهٔ داستان">
+      <button type="button" class="act-card" style="--ac:var(--mafia)" data-wp="shadow-roots">
+        <small>پردهٔ ۱ · ریشه در سایه (پیش از ۵۷)</small>
+        <b>آدم‌های مافیا از کجا آمدند؟</b>
+        <span>از خمس و حوزهٔ قم در عصر رضاشاه تا سه‌بال عصر مصدق و اتحاد سرخ‌وسیاه.</span>
+      </button>
+      <button type="button" class="act-card" style="--ac:var(--lajvard)" data-wp="today-lock">
+        <small>پردهٔ ۲ · تسخیر، جنگ‌ها و قفل ۱۴۰۵</small>
+        <b>چطور کارتلِ امروز شکل گرفت و قفل شد؟</b>
+        <span>از ۱۳۵۷ و آبان ۹۸ تا ۲۸ جنگ ایران و جهان و میز ۴۷ نقشیِ امروز.</span>
+      </button>
+      <button type="button" class="act-card" style="--ac:var(--city)" data-wp="mech-design">
+        <small>پردهٔ ۳ · شکستن قفل و ۵ آینده</small>
+        <b>کدام ۱۰ نهادِ مدنی قواعد بازی را برمی‌گرداند؟</b>
+        <span>آزمون زندهٔ ۲۰۰ شهروند، مونت‌کارلو و ۵ سناریوی پساجنگ.</span>
+      </button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="فصل‌های اطلس">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">فصل ۱ · میزِ مافیا در هر دوره</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">فصل ۲ · آبان ۹۸ و ۲۸ جنگ ایران و جهان</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">فصل ۳ · چرا وضع موجود قفل است؟</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">فصل ۴ · آزمایشگاه ۲۰۰ شهروند</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">فصل ۵ · مسیر تاریخی و عمر نقش‌ها</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">فصل ۶ · جمعیت، مقایسه و ۵ آینده</button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
 
-  <!-- ==================== TAB 1: INTERACTIVE VENN TABLE ==================== -->
+  <!-- ==================== CHAPTER 1: INTERACTIVE VENN TABLE ==================== -->
   <section id="panel-venn">
-
-    <!-- Guided Story Waypoints (The Pudding progressive entry) -->
-    <div class="waypoints" aria-label="مسیرهای روایی پیشنهادی">
-      <button type="button" class="wp-btn" data-wp="shadow-roots">
-        <small>مسیر ۱ · تبار مافیای در سایه</small>
-        <b>آدم‌های مافیا از کجا آمدند؟ (صفویه ← رضاشاه ← مصدق)</b>
-        <span>خمس، حوزهٔ خودمختار قم، کاشانی و منشور آبان ۲۹ فداییان اسلام</span>
-      </button>
-      <button type="button" class="wp-btn" data-wp="today-lock">
-        <small>مسیر ۲ · تشخیص امروز (۱۴۰۵)</small>
-        <b>چطور مافیای حاکم به کارتل خصولتی رسید و قفل شد؟</b>
-        <span>رد دیون، ۵ خوانش از مافیا، شکار گوزن و دی ۱۴۰۴</span>
-      </button>
-      <button type="button" class="wp-btn" data-wp="mech-design">
-        <small>مسیر ۳ · ۵ متفکر و آزمون فریدون</small>
-        <b>ارزش‌شبکه، الاکلنگ ملکیان، مهر و ۷ رکن روز بعد</b>
-        <span>چطور کَندرو و شکاف سلم و تور را ببندیم؟</span>
-      </button>
-      <button type="button" class="wp-btn" data-wp="run-abm">
-        <small>مسیر ۴ · آزمایشگاه محاسباتی</small>
-        <b>آزمون زندهٔ ۲۰۰ عامل و مونت‌کارلو</b>
-        <span>تست حساسیتِ شرط‌های گذار در برابر خشونت</span>
-      </button>
-    </div>
 
     <!-- Era Filter & Timeline Scrubber -->
     <div class="evo-panel evo-panel-tight">
@@ -608,7 +652,7 @@ footer.site p{margin:0 0 8px}
         </div>
         <div class="chips">
           <button id="btnPrevEra" type="button" class="btn">‹ قبلی</button>
-          <button id="btnPlayTour" type="button" class="btn primary">▶ پخش تبارشناسی مافیا</button>
+          <button id="btnPlayTour" type="button" class="btn primary">▶ پخش داستانِ تحول مافیا</button>
           <button id="btnNextEra" type="button" class="btn">بعدی ›</button>
         </div>
       </div>
@@ -622,28 +666,28 @@ footer.site p{margin:0 0 8px}
       </div>
     </div>
 
-    <!-- Active Era Header + Quantitative Strip -->
-    <div id="eraHeaderCard" class="evo-panel"></div>
+    <!-- Compact Active Era Story Banner -->
+    <div id="eraHeaderCard" class="evo-panel evo-panel-tight"></div>
 
-    <!-- Controls & Search (Single Unified Main Board) -->
-    <div class="evo-panel evo-panel-tight">
-      <div class="layer-bar">
+    <!-- Slim Board Toolbar (outside #boardsStage so typing never loses focus) -->
+    <div class="evo-panel evo-panel-tight" style="margin-bottom:10px;padding:10px 14px">
+      <div class="board-toolbar" style="padding:0;margin:0;border:none">
         <div class="chips">
-          <input id="vennSearch" type="search" class="search-in" placeholder="جست‌وجوی نقش اجتماعی یا تاریخی…">
+          <input id="vennSearch" type="search" class="search-in" placeholder="جست‌وجوی نقش روی این میز…">
           <button id="btnHighlightChanges" type="button" class="chip" aria-pressed="false">فقط تولد و تغییر این دوره</button>
         </div>
-      </div>
-      <div class="legend-inline">
-        <span><i class="dot" style="background:var(--mafia)"></i><span id="vennLegendMafia">مافیای حاکم (ج.ا)</span></span>
-        <span><i class="dot" style="background:var(--city)"></i>شهر / جامعه</span>
-        <span><i class="dot" style="background:var(--indie)"></i><span id="vennLegendIndie">مستقل / مرزی</span></span>
-        <span>· ★ تولد در این دوره</span>
-        <span>· ⇄ تغییر ناحیه</span>
-        <span>· ◌ نهادِ مدنیِ نساخته</span>
+        <div class="legend-inline">
+          <span><i class="dot" style="background:var(--mafia)"></i><span id="vennLegendMafia">مافیای حاکم (ج.ا)</span></span>
+          <span><i class="dot" style="background:var(--city)"></i>شهر / جامعه</span>
+          <span><i class="dot" style="background:var(--indie)"></i><span id="vennLegendIndie">مستقل / مرزی</span></span>
+          <span>· ★ تولد</span>
+          <span>· ⇄ تغییر ناحیه</span>
+          <span>· ◌ نهاد نساخته</span>
+        </div>
       </div>
     </div>
 
-    <!-- Venn Boards Container (switches between dual & single+aside) -->
+    <!-- Venn Board + Live Dossier (Prominent Above-the-Fold Experience) -->
     <div id="boardsStage"></div>
 
     <!-- Future Conditions Box -->
@@ -663,6 +707,14 @@ footer.site p{margin:0 0 8px}
         <h3><span><span style="color:var(--indie)">⇄</span> جابه‌جایی میان جناح‌ها</span><span id="shiftedCount" class="badge b-i num">۰</span></h3>
         <div id="shiftedList"></div>
       </div>
+    </div>
+
+    <!-- Deep Analysis Below the Board: Lineage, Multi-Voice Debates & Game Theory -->
+    <div id="eraDeepAnalysis" class="evo-panel" style="margin-top:16px"></div>
+
+    <div class="chapter-pager">
+      <span class="muted" style="font-size:.82rem">پایان فصل ۱ از ۶ · داستان را با آبان ۹۸ و اثر ۲۸ جنگ بر این میز ادامه دهید:</span>
+      <button type="button" class="cp-btn next" data-goto-tab="wars">فصل ۲ · آبان ۹۸ و ۲۸ جنگ ایران و جهان ←</button>
     </div>
 
   </section>
@@ -746,10 +798,15 @@ footer.site p{margin:0 0 8px}
 
     <!-- 2E. Five-Thinker Architecture from 1,014 Transcripts -->
     <div class="evo-panel">
-      <span class="kicker gold">سنتز ۱۰۱۴ ترنسکریپت · طراحی قواعد بازی و آزمون فریدون</span>
+      <span class="kicker gold">سنتز ۱۰۱۴ ترنسکریپت · طراحی قواعد بازی و آزمون پس از گذار</span>
       <h2 class="sec-h" style="margin-top:6px">پنج چارچوب فکری دیتابیس سیمرغ که قواعد این میز را می‌سازند</h2>
       <p class="sec-sub">قواعد بازی فقط از نظریهٔ بازی کتابی نیامده‌اند؛ مستقیماً از سخنرانی‌ها و مناظره‌های ثبت‌شده در ۹ کانال دیتابیس سیمرغ (به‌علاوهٔ ویکی روان‌شناسی و پروندهٔ کنترل/دکتر مکری) استخراج شده‌اند.</p>
       <div class="thinkers-grid" id="thinkersGrid"></div>
+    </div>
+
+    <div class="chapter-pager">
+      <button type="button" class="cp-btn" data-goto-tab="wars">→ فصل ۲ · آبان ۹۸ و ۲۸ جنگ</button>
+      <button type="button" class="cp-btn next" data-goto-tab="abm">فصل ۴ · آزمایشگاه زندهٔ ۲۰۰ شهروند ←</button>
     </div>
 
   </section>
@@ -837,34 +894,39 @@ footer.site p{margin:0 0 8px}
         </div>
       </div>
     </div>
+
+    <div class="chapter-pager">
+      <button type="button" class="cp-btn" data-goto-tab="systems">→ فصل ۳ · چرا وضع موجود قفل است؟</button>
+      <button type="button" class="cp-btn next" data-goto-tab="lifecycle">فصل ۵ · مسیر تاریخی و عمر نقش‌ها ←</button>
+    </div>
   </section>
 
-  <!-- ==================== TAB 4: GAPMINDER PHASE-SPACE + LIFECYCLE MATRIX ==================== -->
+  <!-- ==================== CHAPTER 5: GAPMINDER PHASE-SPACE + LIFECYCLE MATRIX ==================== -->
   <section id="panel-lifecycle" class="hidden">
     <div class="evo-panel">
       <div class="row-bar" style="margin-bottom:10px">
         <div>
-          <span class="kicker">نقشهٔ حرکت صدساله · الگوی Gapminder / Rosling</span>
-          <h2 class="sec-h" style="margin-top:6px">مسیر ایران در فضای فاز (۱۳۰۴ تا ۱۴۰۵ و انشعاب به ۵ جاذب آینده)</h2>
+          <span class="kicker">نقشهٔ حرکت تاریخی · الگوی Gapminder / Rosling</span>
+          <h2 class="sec-h" style="margin-top:6px">مسیر ایران در فضای فاز (از مشروطه تا ۱۴۰۵ و انشعاب به ۵ جاذب آینده)</h2>
           <p class="sec-sub" style="margin-bottom:0">محور افقی: تمرکز قدرت وتو/شپلی هستهٔ حاکم (۰–۱۰۰٪) · محور عمودی: آگاهی مشترک و ظرفیت سازمان‌یافتگی مدنی (۰–۱۰۰٪) · اندازهٔ حباب متناسب با جمعیت ایران. روی هر حباب بزنید تا به میز همان دوره بروید.</p>
         </div>
         <div class="chips" id="phaseZoomSwitch">
-          <button type="button" class="chip" aria-pressed="true" data-pzoom="all">نمای کامل (۱۳۰۴–۱۴۰۵ + ۵ آینده)</button>
+          <button type="button" class="chip" aria-pressed="true" data-pzoom="all">نمای کامل (مشروطه–۱۴۰۵ + ۵ آینده)</button>
           <button type="button" class="chip gold-dash" aria-pressed="false" data-pzoom="modern">بزرگ‌نمایی دوران معاصر (۱۳۷۶–۱۴۰۵)</button>
         </div>
       </div>
       <div class="viz-box">
-        <svg id="phaseSpaceSvg" class="viz-svg" viewBox="0 0 1040 460" role="img" aria-label="نقشه فاز تحول صدساله میز مافیای ایران"></svg>
+        <svg id="phaseSpaceSvg" class="viz-svg" viewBox="0 0 1040 460" role="img" aria-label="نقشه فاز تحول تاریخی میز مافیای ایران"></svg>
       </div>
       <div id="phaseNote" class="kv-box" style="margin-top:10px">
-        <strong>خوانش نقشهٔ فاز:</strong> طی یک قرن، ایران روی محور عمودی (شهرنشینی، سواد، دانشگاه و آگاهی مشترک) جهشی پیوسته داشته، اما هر بار پس از اوج‌های ۱۳۳۲ و ۱۳۵۷ تمرکز قدرت وتو در محور افقی دوباره به راست بازگشته است. تفاوت ۱۴۰۵ این است که جامعه در بالاترین نقطهٔ تاریخ خود قرار دارد در حالی که پنجرهٔ انشعاب به ۵ جاذب آینده هم‌زمان باز شده است.
+        <strong>خوانش نقشهٔ فاز:</strong> طی بیش از یک قرن، ایران روی محور عمودی (شهرنشینی، سواد، دانشگاه و آگاهی مشترک) جهشی پیوسته داشته، اما هر بار پس از اوج‌های ۱۳۳۲ و ۱۳۵۷ تمرکز قدرت وتو در محور افقی دوباره به راست بازگشته است. تفاوت ۱۴۰۵ این است که جامعه در بالاترین نقطهٔ تاریخ خود قرار دارد در حالی که پنجرهٔ انشعاب به ۵ جاذب آینده هم‌زمان باز شده است.
       </div>
     </div>
 
     <div class="evo-panel">
       <div class="row-bar" style="margin-bottom:12px">
         <div>
-          <h2 class="sec-h">ماتریس عمر نقش‌ها: تولد، انقراض و مهاجرت در ۱۰۱ سال + آینده‌ها</h2>
+          <h2 class="sec-h">ماتریس عمر نقش‌ها: تولد، انقراض و مهاجرت در ۱۵ مقطع تاریخی + ۵ آینده</h2>
           <p class="sec-sub" style="margin-bottom:0">هر سطر یک نقش اجتماعی یا تاریخی و هر ستون یک نقطهٔ عطف است. روی هر خانه بزنید تا به همان میز و همان نقش بروید.</p>
         </div>
         <div class="chips">
@@ -881,15 +943,20 @@ footer.site p{margin:0 0 8px}
       <div id="lcSummaryCards" class="kpi-strip" style="margin:0 0 14px"></div>
       <div class="tbl-wrap"><table id="lifecycleTable"></table></div>
     </div>
+
+    <div class="chapter-pager">
+      <button type="button" class="cp-btn" data-goto-tab="abm">→ فصل ۴ · آزمایشگاه ۲۰۰ شهروند</button>
+      <button type="button" class="cp-btn next" data-goto-tab="compare">فصل ۶ · جمعیت، مقایسه و سازندهٔ ۵ آینده ←</button>
+    </div>
   </section>
 
-  <!-- ==================== TAB 5: POPULATION vs SHAPLEY POWER + COMPARE & CONDITIONS ==================== -->
+  <!-- ==================== CHAPTER 6: POPULATION vs SHAPLEY POWER + COMPARE & CONDITIONS ==================== -->
   <section id="panel-compare" class="hidden">
     <div class="evo-panel">
       <div class="row-bar" style="margin-bottom:12px">
         <div>
           <span class="kicker">جمعیت در برابر قدرت وتو (Shapley Power Index)</span>
-          <h2 class="sec-h" style="margin-top:6px">تعداد افراد هر نقش و شکاف «سهم جمعیتی» با «قدرت ائتلافی» در ۱۳ دوره</h2>
+          <h2 class="sec-h" style="margin-top:6px">تعداد افراد هر نقش و شکاف «سهم جمعیتی» با «قدرت ائتلافی» در ۱۵ دوره</h2>
           <p class="sec-sub" style="margin-bottom:0">بالا: رشد جمعیت و ترکیب بلوک‌ها (ستونی) در کنار منحنی قدرت وتو/شپلی هستهٔ سخت در برابر شهر (🔵 مدل). روی هر ستون بزنید تا جدول جزئیات همان دوره باز شود.</p>
         </div>
         <select id="demoEraSelect" class="sel-box" style="width:auto;min-width:250px"></select>
@@ -897,12 +964,12 @@ footer.site p{margin:0 0 8px}
 
       <div class="two-col" style="margin:10px 0 14px">
         <div class="viz-box">
-          <strong style="font-size:.82rem;display:block;margin-bottom:4px">۱ · جمعیت و سهم عددی بلوک‌ها (۱۳۰۴–۱۴۰۵)</strong>
-          <svg id="popChartSvg" viewBox="0 0 680 265" style="width:100%;height:auto;min-width:420px;display:block" role="img" aria-label="نمودار رشد جمعیت ایران از ۱۳۰۴ تا ۱۴۰۵"></svg>
+          <strong style="font-size:.82rem;display:block;margin-bottom:4px">۱ · جمعیت و سهم عددی بلوک‌ها (مشروطه تا ۱۴۰۵)</strong>
+          <svg id="popChartSvg" viewBox="0 0 680 265" style="width:100%;height:auto;min-width:460px;display:block" role="img" aria-label="نمودار رشد جمعیت ایران از مشروطه تا ۱۴۰۵"></svg>
         </div>
         <div class="viz-box">
           <strong style="font-size:.82rem;display:block;margin-bottom:4px">۲ · شاخص قدرت وتوی شپلی (Shapley — 🔵 مدل): حاکم در برابر شهر</strong>
-          <svg id="shapleyChartSvg" viewBox="0 0 680 250" style="width:100%;height:auto;min-width:420px;display:block" role="img" aria-label="نمودار تحول شاخص قدرت وتوی شپلی در صد سال"></svg>
+          <svg id="shapleyChartSvg" viewBox="0 0 680 250" style="width:100%;height:auto;min-width:460px;display:block" role="img" aria-label="نمودار تحول شاخص قدرت وتوی شپلی از مشروطه تا ۱۴۰۵"></svg>
           <div class="legend-inline" style="margin-top:6px">
             <span><i class="dot" style="background:var(--mafia)"></i>قدرت وتوی هستهٔ حاکم (شپلی)</span>
             <span><i class="dot" style="background:var(--city)"></i>قدرت وتوی شهروند (شپلی)</span>
@@ -930,7 +997,7 @@ footer.site p{margin:0 0 8px}
           <button type="button" class="chip preset-cmp" data-a="e0" data-b="e13">تبار مشروطه ← امروز</button>
           <button type="button" class="chip preset-cmp" data-a="e2" data-b="e4">مصدق (مافیای سه‌باله) ← تسخیر ۵۷</button>
           <button type="button" class="chip preset-cmp" data-a="e10b" data-b="e13">آبان ۱۳۹۸ ← امروز</button>
-          <button type="button" class="chip preset-cmp" data-a="e13" data-b="f3">امروز ← گذار میثاقی (آزمون فریدون)</button>
+          <button type="button" class="chip preset-cmp" data-a="e13" data-b="f3">امروز ← گذار میثاقیِ دموکراتیک</button>
           <button type="button" class="chip preset-cmp" data-a="e13" data-b="f1">امروز ← پادگان محاصره‌شده</button>
         </div>
       </div>
@@ -951,6 +1018,11 @@ footer.site p{margin:0 0 8px}
       <p class="sec-sub">شش متغیر ساختاری را تغییر دهید تا ببینید کدام میز احتمالی آینده با آن ترکیب هم‌راستا می‌شود، سیگنال‌های هشدار زودهنگام آن چیست و نقد متقابلش کدام است.</p>
       <div id="condControls" class="cond-grid"></div>
       <div id="futureMatchOutput"></div>
+    </div>
+
+    <div class="chapter-pager">
+      <button type="button" class="cp-btn" data-goto-tab="lifecycle">→ فصل ۵ · مسیر تاریخی و عمر نقش‌ها</button>
+      <button type="button" class="cp-btn next" data-goto-tab="venn">بازگشت به فصل ۱ · میزِ مافیا در هر دوره ↺</button>
     </div>
   </section>
 
@@ -1033,9 +1105,52 @@ footer.site p{margin:0 0 8px}
 
       <div id="warsDualGrid" class="wars-dual"></div>
     </div>
+
+    <div class="chapter-pager">
+      <button type="button" class="cp-btn" data-goto-tab="venn">→ فصل ۱ · میزِ مافیا در هر دوره</button>
+      <button type="button" class="cp-btn next" data-goto-tab="systems">فصل ۳ · چرا وضع موجود قفل است؟ ←</button>
+    </div>
   </section>
 
 </main>
+
+<!-- UNIFIED STORY FINALE + DANESHSARA CROSS-LAYER LINKS + LIBRARY/UPLOAD/SPECIALISTS -->
+<section id="ds-story-finale" aria-label="قدم بعدی و مشارکت">
+  <div class="evo-finale-card">
+    <span class="kicker gold">پایانِ روایت نیست — اینجا جایی است که خواننده وارد میدان می‌شود</span>
+    <h2 class="sec-h" style="margin-top:8px">از شناختنِ میز مافیا تا ساختنِ قواعدِ فردا</h2>
+    <p class="sec-sub" style="margin-bottom:0">
+      این اطلس نشان داد چرا وضع موجود قفل مانده و کدام ۱۰ نهاد مدنی هنوز ساخته نشده‌اند. میزهای آینده <strong>مدل ساختاری</strong> هستند نه پیش‌بینی؛ حالا در چهار لایهٔ دیگرِ دانش‌سرا می‌توانید وارد تجربهٔ عملی، بررسی آسیب‌ها یا نوشتن قانون اساسیِ روزِ بعد شوید:
+    </p>
+    <div class="evo-finale-grid">
+      <a class="evo-finale-link" href="../sim.html">
+        <small>لایهٔ ۵ · تجربهٔ تعاملی</small>
+        <b>بازی سه‌حالتهٔ شهر</b>
+        <span>مافیای در سایه، میز امروز ۱۴۰۵ و آزمونِ گذارِ دموکراتیک را خودتان بازی کنید.</span>
+      </a>
+      <a class="evo-finale-link" href="../birds.html">
+        <small>لایهٔ ۵ · سازماندهی افقی</small>
+        <b>سی مرغ و هستهٔ ۵ نفره</b>
+        <span>چطور بدون فردمحوری و دکل متمرکز، هسته‌های مکملِ مقاوم در برابر نفوذ بسازیم؟</span>
+      </a>
+      <a class="evo-finale-link" href="../../iran/problems.html">
+        <small>لایهٔ ۳ · آسیب‌ها و گره‌ها</small>
+        <b>نقشهٔ آسیب‌های امروز ایران</b>
+        <span>ریشه‌یابی علمیِ بحران‌های ایران به تفکیک ۱۳ رشتهٔ علمی (اقتصاد، روان، آب، حقوق و تاریخ).</span>
+      </a>
+      <a class="evo-finale-link" href="../../sakht/constitution.html">
+        <small>لایهٔ ۴ · ساختِ فردا</small>
+        <b>کارگاه قانون اساسیِ ساده</b>
+        <span>قوانین روزِ بعد را با داستان، رأی دادن و ارجاع به کمیتهٔ علمی مرور و تکمیل کنید.</span>
+      </a>
+    </div>
+    <p class="muted" style="font-size:.79rem;margin:14px 0 0">
+      همهٔ ارجاع‌ها بر پایهٔ منابع عمومی و ۱۰۱۴ ترنسکریپت قابل راستی‌آزمایی است؛ هیچ نماد حزبی یا پروندهٔ فردی در این صفحه وجود ندارد. برای فهرست ۴۷ نقش امروز، <a href="roles.html">دفترچهٔ نقش‌ها</a> یا <a href="game.html">متن کامل بازی</a> را ببینید.
+    </p>
+  </div>
+
+  <div data-ds-shelf data-scope="tarikh" data-title="کتابخانهٔ تاریخ، منابع مورد نیاز و متخصصان این حوزه" style="margin-top:20px"></div>
+</section>
 
 <!-- METHODOLOGY MODAL -->
 <div id="methodModal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-label="منابع و روش‌شناسی">
@@ -1045,21 +1160,15 @@ footer.site p{margin:0 0 8px}
       <button id="btnCloseMethod" type="button" class="btn">بستن ✕</button>
     </div>
     <p style="font-size:.88rem;color:var(--muted);margin:0 0 12px">
-      نسخهٔ ۳.۰ این اطلس بر پایهٔ <strong>دیتابیس ۱۰۱۴ ترنسکریپت فارسی سیمرغ</strong> (۹ کانال: رسانه پارسی، آوای فلسفه، مناظره‌های غنی‌نژاد، شروین وکیلی، اشکان زارع، مصطفی ملکیان، محمدرضا سرگلزایی، ایران مانا و داروین صبوری)، <a href="two-irans.html">دو ایران</a>، <a href="../../psy/narcissism.html">پروندهٔ خودشیفتگی و جزوه‌های دکتر مکری</a>، و <a href="roles.html">۴۷ نقش اجتماعی</a> بازسازی شده است.
+      این اطلس بر پایهٔ <strong>دیتابیس ۱۰۱۴ ترنسکریپت فارسی سیمرغ</strong> (۹ کانال: رسانه پارسی، آوای فلسفه، مناظره‌های غنی‌نژاد، شروین وکیلی، اشکان زارع، مصطفی ملکیان، محمدرضا سرگلزایی، ایران مانا و داروین صبوری)، <a href="two-irans.html">دو ایران</a>، <a href="../../psy/narcissism.html">پروندهٔ خودشیفتگی و جزوه‌های دکتر مکری</a>، و <a href="roles.html">۴۷ نقش اجتماعی</a> بازسازی شده است.
     </p>
     <div id="modalCorpusWrap" style="margin-bottom:12px"></div>
     <div class="kv-grid">
-      <div class="kv-item"><strong>محور تحلیلی تازه (مافیای پیوسته):</strong> در تمام مقاطع پیش از ۱۳۵۷، دایرهٔ سرخ نمایان‌گر <em>«مافیای در سایه»</em> (شبکهٔ فقهی–سیاسیِ تبار جمهوری اسلامی از صفویه و مشروعه تا قم، کاشانی، فداییان اسلام، مؤتلفه و اتحاد سرخ‌وسیاه) است و دولت مدرن/دربار پهلوی در لایهٔ مرزی/دولتی تحلیل می‌شود — همراه با ثبت صریح چندصدایی و نقد خطاهای هر دو سو.</div>
+      <div class="kv-item"><strong>محور تحلیلی (مافیای پیوسته):</strong> در تمام مقاطع پیش از ۱۳۵۷، دایرهٔ سرخ نمایان‌گر <em>«مافیای در سایه»</em> (شبکهٔ فقهی–سیاسیِ تبار جمهوری اسلامی از صفویه و مشروعه تا قم، کاشانی، فداییان اسلام، مؤتلفه و اتحاد سرخ‌وسیاه) است و دولت مدرن/دربار پهلوی در لایهٔ مرزی/دولتی تحلیل می‌شود — همراه با ثبت صریح چندصدایی و نقد خطاهای هر دو سو.</div>
       <div class="kv-item"><strong>🟢 مستند / 🟡 برآورد / 🔵 دیدگاه و مدل:</strong> همهٔ ارجاع‌های ترنسکریپتی دارای نام گوینده، کانال و لینک مستقیم به دقیقهٔ دقیق ویدیو هستند؛ اختلاف‌نظرهای بنیادین (۲۸ مرداد، مصدق، شریعتی، نقش روحانیت پیش از ۵۷، بازار آزاد یا دولت توسعه‌گرا، و شکل گذار) با نام گویندگان کنار هم آمده‌اند.</div>
     </div>
   </div>
 </div>
-
-<footer class="site"><div class="wrap">
-  <p><b>پَرِ سیمرغ — اطلس تحول میز مافیای پیوستهٔ ایران (صفویه و مشروطه تا ۱۴۰۵ + ۵ آینده)</b> — بازسازی‌شده بر پایهٔ ۱۰۱۴ ترنسکریپت و <a href="../sim.html">بازی دوپرده‌ای شهر و آزمون فریدون</a>.</p>
-  <p>هیچ نمادِ حزبی، دولتی یا دینی در این مجموعه به کار نرفته؛ هیچ پرونده‌ای از افراد خصوصی ساخته نشده و تمام چهره‌های تاریخی صرفاً با استناد به منابع عمومی تحلیل شده‌اند. میزهای آینده <b>مدلِ ساختاری</b> هستند، نه پیش‌بینی.</p>
-  <p>برای جست‌وجو در دانش‌سرا کلید <code>/</code> را بزنید یا دکمهٔ «فهرست سیمرغ» را در نوارِ بالا.</p>
-</div></footer>
 
 <script src="../assets/simorgh-sources.js"></script>
 <script>
@@ -1201,7 +1310,7 @@ const ROLE_META = {
   "صندوق اعتصاب و سپر حقوقی": { cat:"future", desc:"صندوق پشتیبانی صنفی (تضمین ۱–۳ ماه حقوق در گلوگاه‌های رسمی) + شبکهٔ وکیل و پزشک داوطلب.", power:"حل نامتقارنی هزینه در اقتصاد ۶۰٪ غیررسمی.", weak:"نیاز به حسابرسی شفاف و حفاظت از تشکل‌های موجود.", src:"game.html (دفتر چهارم)" },
   "نهاد حقیقت و آشتی": { cat:"future", desc:"کمیتهٔ عدالت انتقالی با تفکیک صریح آمر از مجری و عفو مشروط در برابر اعتراف کامل.", power:"بازکردن راه چرخش برای ضابط خُرد، کارمند و تکنوکرات.", weak:"چالش اتکاپذیری تعهد پیش از انتقال قدرت.", src:"game.html (دفتر چهارم)" },
   "میثاق‌نویس و مؤسسان": { cat:"future", desc:"تدوین میثاق شش‌بندی فراجناحی و فرایند مشارکتی قانون اساسی از فاز اول، بدون تعیین فرم پیش از رأی.", power:"تکمیل شرط سوم گذار (فرایند تأسیس).", weak:"نیازمند امضاکنندگان خط قرمز از طیف‌های رقیب.", src:"game.html (برنامه ۹۰/۹/۶۰۰)" },
-  "سازمان‌دهندهٔ افقی و هدهد": { cat:"future", desc:"شبکهٔ سلولی جانشین‌پرور (گُردآفرید) + دبیرخانهٔ بی‌چهره و تعهد متقابل عدم‌نامزدی (رستم/هدهد).", power:"بیمه در برابر بازداشت و جلوگیری از تکرار فردمحوری.", weak:"هماهنگی آهسته‌تر از ساختارهای عمودی.", src:"game.html (دفتر چهارم)" },
+  "سازمان‌دهندهٔ افقی و دبیرخانه": { cat:"future", desc:"شبکهٔ سلولی جانشین‌پرور + دبیرخانهٔ بی‌چهره و تعهد متقابل عدم‌نامزدی در قدرت بعدی.", power:"بیمه در برابر بازداشت و جلوگیری از تکرار فردمحوری.", weak:"هماهنگی آهسته‌تر از ساختارهای عمودی.", src:"game.html (دفتر چهارم)" },
   "شورای امنیتی پادگانی": { cat:"future", desc:"حکمرانی مستقیم نظامی-امنیتی متمرکز بر سپاه و شورای عالی امنیت ملی.", power:"تمرکز کامل ابزار سرکوب و اقتصاد جنگی.", weak:"حذف کامل مشروعیت انتخاباتی و تشدید انزوای بین‌المللی.", src:"چتم هاوس؛ گروه بحران؛ شورای آتلانتیک ۲۰۲۶" },
   "مدیر اقتصاد سهمیه‌بندی": { cat:"future", desc:"تکنوکراتِ تقلیل‌یافته به مدیریت اضطراری انرژی، کوپن و محاصره.", power:"حفظ حداقل کارکرد شبکهٔ برق و آب.", weak:"ناتوانی در سرمایه‌گذاری و مهار فرسایش زیرساخت.", src:"تحلیل‌های اقتصادی ۲۰۲۶" },
   "میانجی آتش‌بس": { cat:"future", desc:"دولت‌های ثالث (قطر، پاکستان، عمان) و واسطه‌های فنی مدیریت وضعیت «نه جنگ، نه صلح».", power:"کاهش مقطعی تنش نظامی و گشایش محدود ارزی.", weak:"تثبیت قفل داخلی بدون حل بحران مشروعیت.", src:"رویترز/گروه بحران ۲۰۲۶" },
@@ -1924,7 +2033,7 @@ const ERAS = [
   {
     id:"e13", idx:12, type:["leader","president","protest"], isFuture:false, isCurrent:true,
     short:"★ امروز (آذر ۱۴۰۵ · ۴۷ نقش)", years:"اسفند ۱۴۰۴ – آذر ۱۴۰۵ (Mar – Dec 2026)",
-    title:"میزِ امروز (آذر ۱۴۰۵): جنگ، جانشینی مجتبی خامنه‌ای و هر ۴۷ نقش اجتماعی + ۲۷ شخصیت نمایشی",
+    title:"میزِ امروز (آذر ۱۴۰۵): جنگ، جانشینی مجتبی خامنه‌ای و هر ۴۷ نقش اجتماعی",
     tags:["رهبر سوم: مجتبی خامنه‌ای (اسفند ۱۴۰۴ / مارس ۲۰۲۶)","رئیس‌جمهور: مسعود پزشکیان","بحران: جنگ اسفند ۰۴، محاصرهٔ دریایی و «نه جنگ، نه صلح»"],
     popM:87.0, popLabel:"۸۷ میلیون (مرکز آمار) تا ≈۹۲م (UN 2026)", shares:{m:12,c:81,i:7},
     metrics:[
@@ -1936,7 +2045,7 @@ const ERAS = [
       {k:"ممیزی f-2 (اسفند ۰۴+)",v:"بازسنجی فرضِ «رأسِ منسجم» پس از جانشینی"}
     ],
     simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: میزِ ۴۷نقشی قفل‌شده — فرضِ «رأسِ منسجم» (ممیزی f-2) پس از جنگ و جانشینی لرزان‌تر شده",
-    summary:"این میز کاملِ امروز (آذر ۱۴۰۵ / دسامبر ۲۰۲۶) با هر ۴۷ نقشِ «roles.html» و ۲۷ شخصیت «map.html» است — به‌روزشده با رویدادهای پس از اسفند ۱۴۰۴: در ۲۸ فوریهٔ ۲۰۲۶ (۹ اسفند ۱۴۰۴) حملات آمریکا و اسرائیل به کشته شدن علی خامنه‌ای و آغاز جنگ و محاصرهٔ دریایی انجامید و مجلس خبرگان در مارس ۲۰۲۶ مجتبی خامنه‌ای را رهبر سوم معرفی کرد. به تحلیل چتم هاوس، گروه بحران و شورای آتلانتیک، اقتدار عملی بیشتر به سپاه و شعام متکی شده، دولت پزشکیان زیر تورم ۸۷٫۹٪ به‌دنبال خروج از «نه جنگ، نه صلح» است، و اکثریتِ ۸۰–۸۵ درصدی همچنان روی «نخواستن» اجماع دارد اما بدون فرایند تأسیس قفل مانده است.",
+    summary:"این میز کاملِ امروز (آذر ۱۴۰۵ / دسامبر ۲۰۲۶) با هر ۴۷ نقش اجتماعیِ دفترچهٔ نقش‌هاست — به‌روزشده با رویدادهای پس از اسفند ۱۴۰۴: در ۲۸ فوریهٔ ۲۰۲۶ (۹ اسفند ۱۴۰۴) حملات آمریکا و اسرائیل به کشته شدن علی خامنه‌ای و آغاز جنگ و محاصرهٔ دریایی انجامید و مجلس خبرگان در مارس ۲۰۲۶ مجتبی خامنه‌ای را رهبر سوم معرفی کرد. به تحلیل چتم هاوس، گروه بحران و شورای آتلانتیک، اقتدار عملی بیشتر به سپاه و شعام متکی شده، دولت پزشکیان زیر تورم ۸۷٫۹٪ به‌دنبال خروج از «نه جنگ، نه صلح» است، و اکثریتِ ۸۰–۸۵ درصدی همچنان روی «نخواستن» اجماع دارد اما بدون فرایند تأسیس قفل مانده است.",
     sources:"پَرِ سیمرغ (roles.html, map.html, status.html ممیزی f-2) · مرکز آمار · IISS 2026 · رویترز/ویکی‌پدیا ۲۰۲۶ · چتم هاوس · گروه بحران · شورای آتلانتیک",
     dramaticFilter:null, // All 27 characters active — 100% matching map.html!
     roles:[
@@ -2142,7 +2251,7 @@ const ERAS = [
       {k:"مدت ناامنی / بازگشت",v:"۱–۳ سال ناامنی · ۲–۴ سال بازگشت"},
       {k:"شرط‌های گذار",v:"اراده ✓ · دریچه ✓ · فرایند و ۱۰ نقش ✓"}
     ],
-    simorghState:"closed-united", simorghLabel:"حلقهٔ سیمرغ: بسته و روشن — چرخش لایه‌های میانی (MC) و فعال‌شدن ۱۰ نقش نساختهٔ شاهنامه‌ای",
+    simorghState:"closed-united", simorghLabel:"حلقهٔ سیمرغ: بسته و روشن — چرخش لایه‌های میانی (MC) و فعال‌شدن ۱۰ نهادِ مدنیِ نساخته",
     summary:"این میز مدل «راه یکم» در پَرِ سیمرغ (بر قیاس لهستان ۱۹۸۹، شیلی ۱۹۸۸–۹۰ و آفریقای جنوبی ۱۹۹۰–۹۴) با اعمال اصلاحات «میزِ نقد» است. شرط رسیدن به این میز، ساخته‌شدن ۱۰ نقشِ نساخته (نهاد شفافیت، صندوق اعتصاب گلوگاه‌های رسمی، میثاق شش‌بندی فراجناحی، کمیتهٔ حقیقت و آشتی با تفکیک آمر از مجری و تعهد متقابل عدم فردمحوری)، حفظ خشونت نزدیک به صفر، و شکاف و چرخش در جزء دوم و سوم ائتلاف حاکم است.",
     sources:"game.html (دفترهای ۴، ۵، ۶، ۷ و میز نقد) · اودانل و اشمیتر · چنووث · کدیور",
     dramaticFilter:["مأمور ناچار","مردد درون نظام","رانت‌خوار (نمایشی)","نمایندهٔ بین‌المللی","صاحب زیرساخت","شهروند عادی","آمارگر مستقل","صدای پرمخاطب","رابط داخل و خارج","ثبت‌کنندهٔ وقایع","شاهد","سنجندهٔ اعتبار","رصدگر اقتصاد","حامی و پوشش‌دهنده","ضامن","مترجم","ناظر مستقل","قدرت خارجی","نمادساز (کاوه)","فراخوان‌دهنده (زال)","امضاکنندهٔ خط قرمز (آرش)","صندوق پشتیبانی اعتصاب","سازمان‌دهندهٔ میدانی (گُردآفرید)","نهاد حقیقت و آشتی ","نویسندهٔ قانون (بزرگمهر)","نهاد شفافیت و آمار","چهرهٔ بی‌ادعای قدرت (رستم)","هماهنگ‌کنندهٔ راه (هدهد)"],
@@ -2175,14 +2284,14 @@ const ERAS = [
       {n:"کارگر غیررسمی",z:"C",f:"city",cnt:"شاخص توزیع و پوشش حمایتی دهک‌های پایین",tier:"🔵",note:"مهار نابرابری در گذار"},
       {n:"نهاد شفافیت و آمار",z:"CI",f:"city",cnt:"مؤسسهٔ مستقل راستی‌آزمایی و پیمایش ماهانه",tier:"🔵",note:"حسابرسی ادعاهای هر دو سو"},
       {n:"میثاق‌نویس و مؤسسان",z:"CI",f:"city",cnt:"جمع مشارکتی تدوین میثاق ۶بندی و پیش‌نویس قانون اساسی",tier:"🔵",note:"آغاز نگارش از فاز اول؛ تاریخ قطعی همه‌پرسی"},
-      {n:"سازمان‌دهندهٔ افقی و هدهد",z:"CI",f:"city",cnt:"شبکهٔ سلولی + دبیرخانهٔ بی‌چهره + تعهد متقابل عدم‌نامزدی",tier:"🔵",note:"قفل‌کردن راه بازگشت فردمحوری"},
+      {n:"سازمان‌دهندهٔ افقی و دبیرخانه",z:"CI",f:"city",cnt:"شبکهٔ سلولی + دبیرخانهٔ بی‌چهره + تعهد متقابل عدم‌نامزدی",tier:"🔵",note:"قفل‌کردن راه بازگشت فردمحوری"},
       {n:"دیاسپورا",z:"CI",f:"city",cnt:"بازگشت سرمایه، دانش و پیوند فنی (معادلهٔ ۵۰ هزار)",tier:"🔵",note:"تبدیل سرمایهٔ بیرونی به بازسازی"},
       {n:"سرمایه‌دار منتظر",z:"CI",f:"city",cnt:"تبدیل به سرمایه‌گذار فعال در فضای کم‌خشونت",tier:"🔵",note:"علامت اعتماد برای رفع سریع تحریم‌ها"},
       {n:"سلطنت‌طلب",z:"CI",f:"indie",cnt:"رقابت آزاد در همه‌پرسی پس از تعهد متقابل میثاق",tier:"🔵",note:"آزادی تبلیغ فرم پیشنهادی بدون مصادرهٔ گذار"},
       {n:"جمهوری‌خواه",z:"CI",f:"indie",cnt:"رقابت آزاد در همه‌پرسی و مجلس مؤسسان",tier:"🔵",note:"بازشدن فضای حزب‌سازی قانونی"},
       {n:"بازیگر خارجی",z:"I",f:"indie",cnt:"رفع تدریجی تحریم و تضمین ثالث بین‌المللی",tier:"🔵",note:"بازگشت به روابط عادی بدون مداخلهٔ نظامی"}
     ],
-    born:["نمادساز و فراخوان‌دهنده","نهاد شفافیت و آمار","صندوق اعتصاب و سپر حقوقی","نهاد حقیقت و آشتی","میثاق‌نویس و مؤسسان","سازمان‌دهندهٔ افقی و هدهد"],
+    born:["نمادساز و فراخوان‌دهنده","نهاد شفافیت و آمار","صندوق اعتصاب و سپر حقوقی","نهاد حقیقت و آشتی","میثاق‌نویس و مؤسسان","سازمان‌دهندهٔ افقی و دبیرخانه"],
     extinct:[
       {n:"پدرخوانده (انحصار فردمحور)",why:"جایگزینی با حاکمیت قانون، مجلس مؤسسان و تاریخ مشخص همه‌پرسی."},
       {n:"کاسب تحریم و دستگاه پرونده‌سازی امنیتی",why:"رفع تحریم و انحلال نهادهای غیرپاسخگو در چارچوب عدالت انتقالی."},
@@ -2334,8 +2443,8 @@ const ERA_CORPUS = {
   e13: { lineage:"میزِ امروز (آذر ۱۴۰۵ — پیوند ۱۰۱۴ ترنسکریپت و ۴۷ نقش): تقاطع بن‌بست پس از دی خونین ۱۴۰۴ و جنگ ۱۴۰۴–۱۴۰۵ با کارتل‌های موازی، گسل خلافت‌گرایی و شکافِ میان اکثریت ناراضی و قفل‌های هماهنگی (مهِ کوران، ترس/خشم انقباضی وکیلی، سم‌پاشی «این از ماستِ» صبوری).", srcIds:["im-war","im-5scen","vk-cartels","gn-mafia","gn-jeb","mk-nonviol","ds-civic","vk-mehr","sg-gametheory"], debateId:"transition-path" },
   f1:  { lineage:"سناریوی ۲ سجاد فتاحی (بازآرایی اقتدارگرایانه / خلافت‌گرایی): محتمل‌ترین مسیر کوتاه‌مدت اما ساختاری و اقتصادی ناپایدار — که در صورت ادامهٔ محاصره و ناترازی مستقیماً به سناریوی فرسایش می‌ریزد.", srcIds:["im-5scen","im-war","gn-mod"] },
   f2:  { lineage:"سناریوی ۳ فتاحی (بن‌بست و فرسایش هم‌زمان حکومت و دولت): خطرناک‌ترین سناریو در تحلیل ایران مانا — تورم ۲۰۰–۳۰۰٪ و فرسایش زیرساخت که بدون مدیریت گذار به فروپاشی هم‌زمان حکومت، دولت و جامعه می‌انجامد.", srcIds:["im-5scen","im-fail","vk-cartels"] },
-  f3:  { lineage:"گذار میثاقی + ۷ رکن «روز بعد» و «آزمون فریدون»: تفکیک حکومت از دولت، مرجع گذار متعهد به ۴ شرط (صبوری)، قضائیهٔ مستقل و مهستانِ غیرقابل عزل (فتاحی)، بانک مرکزی مستقل (کف بقا — ملکیان)، و مهار کَندرو و شکاف سلم و تور (سرگلزایی).", srcIds:["im-dayafter","sg-fereydun","ds-laicite","sg-gametheory","sg-korea","mk-nonviol"], debateId:"transition-path" },
-  f4:  { lineage:"خطر «بهار دروغین» (الگوی کرهٔ ۱۹۷۹ و ایران ۵۷): سقوط رأس بدون ۷ رکن نهادی ← نفوذ کَندروها، انشعاب سلم و تور میان برندگان، یا کودتای کارتل‌های موازی (وکیلی/سرگلزایی/فتاحی).", srcIds:["sg-fereydun","sg-korea","im-fail","vk-cartels","sr-khalkhali"], debateId:"transition-path" },
+  f3:  { lineage:"گذار میثاقی + ۷ رکن «روز بعد» و آزمونِ پس از گذار: تفکیک حکومت از دولت، مرجع گذار متعهد به ۴ شرط (صبوری)، قضائیهٔ مستقل و مجلس غیرقابل عزل (فتاحی)، بانک مرکزی مستقل (کف بقا — ملکیان)، و مهار انحصارگری اطرافیان و شکاف میان برندگان (سرگلزایی).", srcIds:["im-dayafter","sg-fereydun","ds-laicite","sg-gametheory","sg-korea","mk-nonviol"], debateId:"transition-path" },
+  f4:  { lineage:"خطر «بهار دروغین» (الگوی کرهٔ ۱۹۷۹ و ایران ۵۷): سقوط رأس بدون ۷ رکن نهادی ← نفوذ انحصارطلبان، شکاف و جنگ قدرت میان برندگان، یا کودتای کارتل‌های موازی (وکیلی/سرگلزایی/فتاحی).", srcIds:["sg-fereydun","sg-korea","im-fail","vk-cartels","sr-khalkhali"], debateId:"transition-path" },
   f5:  { lineage:"قانون «برندهٔ بی‌رحم‌ترین» (ملکیان و صبوری) و سناریوی ترکیبیِ بی‌نهاد: هر گاه تقابل به فاز مسلحانه و پاک‌سازی کور (درس عراق ۲۰۰۳) بلغزد، بی‌رحم‌ترین گروه مسلح برنده می‌شود و مافیا با لباس نو بازتولید می‌گردد.", srcIds:["mk-nonviol","ds-civic","im-5scen","im-fail"], debateId:"transition-path" }
 };
 
@@ -2699,7 +2808,7 @@ const GAME_MODELS = {
         { pc: -3, pm: 5, desc: "بازگشت به فرسایش" },
         { pc: 4, pm: 2, desc: "اصلاح ناکامل" }
       ],
-      eqNote: "با تغییر قواعد بازی (مهندسی مکانیزم)، سرکوب دیگر استراتژی غالب نیست؛ «پیمان گذار» (بر پایهٔ تعهد معتبر سیاوش) تعادل نش پایدار می‌شود."
+      eqNote: "با تغییر قواعد بازی (مهندسی مکانیزم)، سرکوب دیگر استراتژی غالب نیست؛ «پیمان گذار» (بر پایهٔ تعهد معتبر عدالت انتقالی) تعادل نش پایدار می‌شود."
     },
     signals: [
       "شکل‌گیری نهاد مستقل راستی‌آزمایی و پیمایش منظم با اعتبار فراجناحی و آمار",
@@ -2816,7 +2925,7 @@ const CLD_EDGES = [
 ];
 const CLD_INFO = {
   all: "<strong>نمای کل سیستم (۵ حلقه هم‌زمان):</strong> دو حلقهٔ تقویتی <b>R1</b> (تلهٔ سکوت کوران) و <b>R2</b> (رانت و تحریم) وضع موجود را قفل می‌کنند. حلقهٔ <b>B1</b> (فرسایش اقتصادی) به‌آرامی ظرفیت سرکوب را می‌خورد، اما تا زمانی که <b>R3</b> (مهندسی مکانیزم ۱۰ نقش نساخته) فعال نشود یا اگر خشونت حلقهٔ <b>B2</b> (زیان‌گریزی λ≈۲٫۲۵) را تحریک کند، سیستم دوباره به قفل بازمی‌گردد.",
-  R1: "<strong>حلقهٔ تقویتی R1 — تلهٔ سکوت و پنهان‌سازی ترجیح (تیمور کوران):</strong> ترس از هزینهٔ فردی باعث سکوت عمومی می‌شود ← هرکس سکوت دیگران را می‌بیند و گمان می‌کند در اقلیت است (جهل جمعی) ← حاکمیت بسیار قوی‌تر از واقعیت به چشم می‌آید ← ترس دوباره افزایش می‌یابد. پادزهر مستقیم: <b>آینهٔ جمشید (آمار مستقل)</b> و <b>زال/کاوه</b>.",
+  R1: "<strong>حلقهٔ تقویتی R1 — تلهٔ سکوت و پنهان‌سازی ترجیح (تیمور کوران):</strong> ترس از هزینهٔ فردی باعث سکوت عمومی می‌شود ← هرکس سکوت دیگران را می‌بیند و گمان می‌کند در اقلیت است (جهل جمعی) ← حاکمیت بسیار قوی‌تر از واقعیت به چشم می‌آید ← ترس دوباره افزایش می‌یابد. پادزهر مستقیم: <b>نهاد آمار و شفافیت مستقل</b> و <b>نمادساز و فراخوان‌دهندهٔ مدنی</b>.",
   R2: "<strong>حلقهٔ تقویتی R2 — چرخهٔ تحریم، رانت و انزوا:</strong> تنش خارجی و تحریم ← شکل‌گیری انحصار و ثروتِ «کاسبان تحریم» ← تأمین مالی دستگاه کنترل و مقاومت در برابر توافق شفاف ← تداوم تنش و محاصره.",
   B1: "<strong>حلقهٔ تعدیل‌کنندهٔ B1 — فرسایش اقتصادی و خستگی بدنهٔ میانی (MC):</strong> اقتصاد رانتی و ناترازی انرژی فشار سنگینی بر معیشت کارمندان و نیروهای رده‌پایین (ضابط خُرد) وارد می‌کند ← انگیزهٔ اجرای دستورات سخت کاهش می‌یابد ← قدرت واقعی هستهٔ سخت فرسوده می‌شود.",
   R3: "<strong>حلقهٔ تقویتی R3 — آبشارِ مهندسی مکانیزمِ سیمرغ (نقطهٔ اهرمی):</strong> ساخت هم‌زمان ۱۰ نهاد مدنی نساخته (دادهٔ معتبر + صندوق اعتصاب + تضمین عدالت انتقالی) هم هزینه/ترس فردی را کم می‌کند و هم آگاهی مشترک را می‌شکند ← اعتصاب کم‌خشونت گلوگاه‌ها ← ریزش خاموش لولای MC ← افت شدید قدرت ادراکی هسته و بسته شدن حلقه.",
@@ -2845,10 +2954,10 @@ const STRATEGIC_AUDIT = {
   ],
   batnaRows: [
     { bloc:"هستهٔ سخت (M: بیت + فرماندهی ارشد سپاه)", power:"۷۲٪ شپلی (امروز)", pos:"«مقاومت و حفظ کامل ساختار»", interest:"بقای حاکمیت، امنیت شخصی و مصونیت از پیگرد", batna:"تشدید حالت پادگانی (آیندهٔ الف) یا آتش‌بس فرسایشی (ب)", lever:"شکاف در رأس + بالا رفتن هزینهٔ سرکوب هم‌زمان با کاهش ترس از حذف فیزیکی" },
-    { bloc:"لولای امنیتی-اداری (MC: ضابط خُرد، کارمند، تکنوکرات)", power:"کلیدِ چرخش تعادل (Veto Pivot)", pos:"«اجرای دستور و حفظ نظم»", interest:"نان خانواده، امنیت شغلی، پرهیز از خون‌ریزی و عدم انتقام فردا", batna:"امروز: اطاعت اجباری · با سیاوش: ریزش خاموش و حفظ استمرار اداری", lever:"تضمین حقوقی مکتوبِ تفکیک آمر از مجری + حفظ ساختار اداری (نه الگوی عراق ۲۰۰۳)" },
+    { bloc:"لولای امنیتی-اداری (MC: ضابط خُرد، کارمند، تکنوکرات)", power:"کلیدِ چرخش تعادل (Veto Pivot)", pos:"«اجرای دستور و حفظ نظم»", interest:"نان خانواده، امنیت شغلی، پرهیز از خون‌ریزی و عدم انتقام فردا", batna:"امروز: اطاعت اجباری · با کمیتهٔ حقیقت و آشتی: ریزش خاموش و حفظ استمرار اداری", lever:"تضمین حقوقی مکتوبِ تفکیک آمر از مجری + حفظ ساختار اداری (نه الگوی عراق ۲۰۰۳)" },
     { bloc:"ذی‌نفعان رانت (MI: کاسب تحریم + رانت‌خوار)", power:"۱۲٪ شپلی مالی", pos:"«دفاع از اقتصاد مقاومتی»", interest:"حفاظت از ثروت و سودآوری", batna:"تداوم تحریم (کاسب تحریم) یا انتقال سرمایه و معامله (رانت‌خوار)", lever:"جداسازی بخش معامله‌گر از کاسبان تحریم از طریق قواعد شفاف مالکیت مشروع" },
     { bloc:"گلوگاه‌های رسمی اقتصاد (C: انرژی، حمل‌ونقل، معلم، بازار)", power:"بالقوه ۵۵٪+ در صورت هماهنگی", pos:"«مطالبات صنفی و معیشتی»", interest:"معیشت باثبات، حق تشکل و امنیت جانی", batna:"اعتراض‌های صنفی پراکنده (قابل مهار)", lever:"صندوق پشتیبانی اعتصاب + اتصال افقی میان کارگاه، بازار، مدرسه و جاده" },
-    { bloc:"اکثریت خاموش و طبقهٔ متوسط (C)", power:"۷۵٪ جمعیت · ۱۶٪ شپلی امروز", pos:"«صبر و بقا»", interest:"آیندهٔ قابل پیش‌بینی، آزادی روزمره و پرهیز از ویرانی سوریه/لیبی", batna:"نافرمانی خاموش روزمره یا مهاجرت", lever:"آینهٔ جمشید (اثبات اکثریت) + پیش‌نویس روشن فردا (کاهش زیان‌گریزی λ)" },
+    { bloc:"اکثریت خاموش و طبقهٔ متوسط (C)", power:"۷۵٪ جمعیت · ۱۶٪ شپلی امروز", pos:"«صبر و بقا»", interest:"آیندهٔ قابل پیش‌بینی، آزادی روزمره و پرهیز از ویرانی سوریه/لیبی", batna:"نافرمانی خاموش روزمره یا مهاجرت", lever:"نهاد آمار و شفافیت مستقل (اثبات اکثریت) + پیش‌نویس روشن فردا (کاهش زیان‌گریزی λ)" },
     { bloc:"نخبگان اپوزیسیون و دیاسپورا (CI)", power:"قدرت سیگنال‌دهی رسانه‌ای", pos:"«رقابت بر سر فرم حکومت (پادشاهی/جمهوری)»", interest:"نمایندگی، اعتبار تاریخی و امنیت کشور", batna:"تداوم جدال رسانه‌ای بی‌هزینه اما بی‌نتیجه", lever:"تعهد متقابل میثاق ۶بندی + واگذاری فرم حکومت به همه‌پرسی آزاد" }
   ],
   scorecard: [
@@ -2951,20 +3060,9 @@ function solveNash2x2(mx) {
   ];
 }
 
-function updateLayerSwitcherCounts(socLen, dramLen) {
-  const bDual = document.querySelector('#layerSwitcher [data-layer="dual"]');
-  const bSoc = document.querySelector('#layerSwitcher [data-layer="social"]');
-  const bDram = document.querySelector('#layerSwitcher [data-layer="dramatic"]');
-  if (bDual) bDual.textContent = `نمای دوگانهٔ هم‌زمان (${faN(dramLen)} ⇄ ${faN(socLen)})`;
-  if (bSoc) bSoc.textContent = `فقط لایهٔ اجتماعی (${faN(socLen)} نقش)`;
-  if (bDram) bDram.textContent = `فقط لایهٔ نمایشی (${faN(dramLen)} شخصیت)`;
-}
-
 function renderEraHeader() {
   const e = ERAS[currentEraIdx];
   const gm = GAME_MODELS[e.id];
-  const dList = getEraDramaticList(e);
-  updateLayerSwitcherCounts(e.roles.length, dList.length);
   const mCount = e.roles.filter(r => r.f === "mafia").length;
   const cCount = e.roles.filter(r => r.f === "city").length;
   const iCount = e.roles.filter(r => r.f === "indie").length;
@@ -2980,21 +3078,27 @@ function renderEraHeader() {
   const pillsHtml = (corp && SS) ? SS.renderPillList(corp.srcIds, "../") : "";
   const debateHtml = (corp && corp.debateId && SS) ? SS.renderDebateCard(corp.debateId, "../") : "";
 
+  /* 1. Compact Story Banner above the Venn Board (keeps Venn prominent near the fold) */
   document.getElementById("eraHeaderCard").innerHTML = `
     <div class="era-head-grid">
       <div>
         <div class="tag-list">
           <span class="etag ${e.isFuture ? "fut" : (e.isCurrent ? "hot" : "")}">${e.years}</span>
           <span class="etag hot">${gm.gameType}</span>
-          ${e.isShadowMafia ? `<span class="etag" style="border-color:var(--mafia);color:var(--mafia)">🔴 فاز ۱: مافیای در سایه (پیش از تسخیر ۵۷)</span>` : (e.isFuture ? `<span class="etag fut">🔮 فاز ۳: آینده و آزمون فریدون</span>` : `<span class="etag" style="border-color:var(--mafia);color:var(--mafia)">🔴 فاز ۲: مافیای حاکم (جمهوری اسلامی)</span>`)}
+          ${e.isShadowMafia ? `<span class="etag" style="border-color:var(--mafia);color:var(--mafia)">🔴 پردهٔ ۱: مافیای در سایه (پیش از ۵۷)</span>` : (e.isFuture ? `<span class="etag fut">🔮 پردهٔ ۳: سناریوی آینده</span>` : `<span class="etag" style="border-color:var(--mafia);color:var(--mafia)">🔴 پردهٔ ۲: مافیای حاکم (ج.ا)</span>`)}
           ${e.tags.map(t => `<span class="etag">${t}</span>`).join("")}
         </div>
-        <h2 style="font-size:clamp(1.45rem,3vw,2.05rem)">${e.title}</h2>
-        <p class="era-summary">${e.summary}</p>${ERA_WAR_CONTEXT[e.id] ? `<div class="era-war-strip"><strong>🌍 زمینهٔ جنگی ایران و جهان در این دوره:</strong> <span>${ERA_WAR_CONTEXT[e.id]}</span> <button type="button" class="chip" style="margin-inline-start:auto;padding:2px 10px;font-size:.74rem" data-open-wars>مقایسه در تب جنگ‌ها ←</button></div>` : ""}
+        <h2 style="font-size:clamp(1.4rem,2.8vw,1.95rem)">${e.title}</h2>
+        <p class="era-summary">${e.summary}</p>
+        ${ERA_WAR_CONTEXT[e.id] ? `<div class="era-war-strip"><strong>🌍 زمینهٔ جنگی این دوره:</strong> <span>${ERA_WAR_CONTEXT[e.id]}</span> <button type="button" class="chip" style="margin-inline-start:auto;padding:2px 10px;font-size:.74rem" data-open-wars>دیدن در فصل ۲ (جنگ‌ها) ←</button></div>` : ""}
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <a href="#eraDeepAnalysis" class="chip" style="text-decoration:none">↓ تبارشناسی منابع و تحلیل نظریهٔ بازی این دوره</a>
+          <span class="muted" style="font-size:.76rem">روی هر مستطیلِ نمودار زیر بزنید تا پرونده و BATNA آن نقش باز شود.</span>
+        </div>
       </div>
       <div class="share-box">
         <div class="share-row"><span class="muted">جمعیت ایران:</span><strong class="num">${e.popLabel}</strong></div>
-        <div class="share-row"><span class="muted">نقش‌های فعال (اجتماعی+نمایشی):</span><strong class="num">${faN(e.roles.length)} + ${faN(dList.length)}</strong></div>
+        <div class="share-row"><span class="muted">نقش‌های فعال این میز:</span><strong class="num">${faN(e.roles.length)} نقش</strong></div>
 
         <div class="share-row" style="margin:6px 0 2px;font-size:.73rem">
           <strong>سهم جمعیتی:</strong>
@@ -3031,56 +3135,70 @@ function renderEraHeader() {
     <div class="era-metrics">
       ${(e.metrics || []).map(m => `<div class="em-card"><div class="mk">${m.k}</div><div class="mv num">${m.v}</div></div>`).join("")}
     </div>
+  `;
 
-    ${corp ? `
-      <div class="lineage-box ${e.isFuture ? "fut" : ""}">
-        <div><strong>🧬 تبار و منشأ مافیا در این دوره (از دیتابیس ۱۰۱۴ ترنسکریپت):</strong> ${corp.lineage}</div>
-        ${pillsHtml ? `<div class="src-row">${pillsHtml}</div>` : ""}
+  /* 2. Deep Analysis cleanly below the Venn Board & Delta Ledger (Progressive Disclosure) */
+  const deepHost = document.getElementById("eraDeepAnalysis");
+  if (deepHost) {
+    deepHost.innerHTML = `
+      <div class="deep-head">
+        <div>
+          <span class="kicker">پشتِ صحنهٔ «${e.short}»</span>
+          <h3 style="font-size:1.35rem;margin-top:4px">تبارشناسی منابع، اختلاف‌نظرها و مدل نظریهٔ بازی این دوره</h3>
+        </div>
+        <span class="badge b-p">${gm.gameType}</span>
       </div>
-      ${debateHtml}
-    ` : ""}
 
-    <div class="gt-strip">
-      <div class="gt-card">
-        <h4><span>کانون راهبردی (The Crux) و معماری MDA</span><span class="badge b-p">Rumelt + MDA</span></h4>
-        <div style="margin-bottom:6px"><strong style="color:var(--city)">کانون اصلی (Crux):</strong> ${gm.crux}</div>
-        <div><strong style="color:var(--mafia)">تلهٔ «راهبرد بد» در این دوره:</strong> ${gm.badTrap}</div>
-        <div class="mda-grid">
-          <div class="mda-cell"><b>مکانیک (قواعد بازی)</b>${gm.mda.m}</div>
-          <div class="mda-cell"><b>پویایی (رفتار پدیدار)</b>${gm.mda.d}</div>
-          <div class="mda-cell"><b>زیبایی‌شناسی (تجربهٔ زیسته)</b>${gm.mda.a}</div>
+      ${corp ? `
+        <div class="lineage-box ${e.isFuture ? "fut" : ""}" style="margin-top:0">
+          <div><strong>🧬 تبار و منشأ مافیا در این دوره (از دیتابیس ۱۰۱۴ ترنسکریپت):</strong> ${corp.lineage}</div>
+          ${pillsHtml ? `<div class="src-row">${pillsHtml}</div>` : ""}
+        </div>
+        ${debateHtml}
+      ` : ""}
+
+      <div class="gt-strip">
+        <div class="gt-card">
+          <h4><span>کانون راهبردی (The Crux) و معماری MDA</span><span class="badge b-p">Rumelt + MDA</span></h4>
+          <div style="margin-bottom:6px"><strong style="color:var(--city)">کانون اصلی (Crux):</strong> ${gm.crux}</div>
+          <div><strong style="color:var(--mafia)">تلهٔ «راهبرد بد» در این دوره:</strong> ${gm.badTrap}</div>
+          <div class="mda-grid">
+            <div class="mda-cell"><b>مکانیک (قواعد بازی)</b>${gm.mda.m}</div>
+            <div class="mda-cell"><b>پویایی (رفتار پدیدار)</b>${gm.mda.d}</div>
+            <div class="mda-cell"><b>زیبایی‌شناسی (تجربهٔ زیسته)</b>${gm.mda.a}</div>
+          </div>
+        </div>
+        <div class="gt-card">
+          <h4><span>ماتریس بازدهٔ ۲×۲ و تعادل نش (🔵 مدل)</span><span class="badge b-i">${rowP} ، ${colP}</span></h4>
+          <div style="overflow-x:auto"><table class="payoff-tbl">
+            <thead>
+              <tr>
+                <th></th>
+                <th>${colP}: ${mx.colLabels[0]}</th>
+                <th>${colP}: ${mx.colLabels[1]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="row-h">${rowP}: ${mx.rowLabels[0]}</th>
+                ${[0, 1].map(ci => { const c = mx.cells[ci], isN = nashFlags[ci]; return `<td class="payoff-cell ${isN ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${isN ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`; }).join("")}
+              </tr>
+              <tr>
+                <th class="row-h">${rowP}: ${mx.rowLabels[1]}</th>
+                ${[2, 3].map(ci => { const c = mx.cells[ci], isN = nashFlags[ci]; return `<td class="payoff-cell ${isN ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${isN ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`; }).join("")}
+              </tr>
+            </tbody>
+          </table></div>
+          <div class="muted" style="font-size:.75rem;margin-top:6px;line-height:1.65"><strong>تحلیل تعادل:</strong> ${mx.eqNote}</div>
         </div>
       </div>
-      <div class="gt-card">
-        <h4><span>ماتریس بازدهٔ ۲×۲ و تعادل نش (🔵 مدل)</span><span class="badge b-i">${rowP} ، ${colP}</span></h4>
-        <div style="overflow-x:auto"><table class="payoff-tbl">
-          <thead>
-            <tr>
-              <th></th>
-              <th>${colP}: ${mx.colLabels[0]}</th>
-              <th>${colP}: ${mx.colLabels[1]}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th class="row-h">${rowP}: ${mx.rowLabels[0]}</th>
-              ${[0, 1].map(ci => { const c = mx.cells[ci], isN = nashFlags[ci]; return `<td class="payoff-cell ${isN ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${isN ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`; }).join("")}
-            </tr>
-            <tr>
-              <th class="row-h">${rowP}: ${mx.rowLabels[1]}</th>
-              ${[2, 3].map(ci => { const c = mx.cells[ci], isN = nashFlags[ci]; return `<td class="payoff-cell ${isN ? "nash" : ""}"><div class="payoff-vals num">(<span class="pc">${fmtSigned(c.pc)}</span> ، <span class="pm">${fmtSigned(c.pm)}</span>)</div><div class="muted" style="font-size:.73rem">${c.desc}</div>${isN ? `<span class="nash-tag">★ تعادل نش</span>` : ""}</td>`; }).join("")}
-            </tr>
-          </tbody>
-        </table></div>
-        <div class="muted" style="font-size:.75rem;margin-top:6px;line-height:1.65"><strong>تحلیل تعادل:</strong> ${mx.eqNote}</div>
-      </div>
-    </div>
 
-    <div class="era-foot">
-      <div><strong style="color:var(--text)">منابع این مقطع:</strong> ${e.sources}</div>
-      <div style="font-weight:700;color:${e.simorghState==="closed-united" ? "var(--city)" : (e.simorghState==="shattered" ? "var(--mafia)" : "var(--zar)")}">${e.simorghLabel}</div>
-    </div>
-  `;
+      <div class="era-foot">
+        <div><strong style="color:var(--text)">منابع این مقطع:</strong> ${e.sources}</div>
+        <div style="font-weight:700;color:${e.simorghState==="closed-united" ? "var(--city)" : (e.simorghState==="shattered" ? "var(--mafia)" : "var(--zar)")}">${e.simorghLabel}</div>
+      </div>
+    `;
+  }
 }
 
 /* ==================== RENDER SINGLE OR DUAL VENN BOARDS ==================== */
@@ -3363,7 +3481,12 @@ function renderDeltasAndFuture() {
   document.querySelectorAll("[data-pick-social]").forEach(b => {
     b.addEventListener("click", () => {
       const rn = b.dataset.pickSocial;
-      if (ROLE_META[rn]) { selectedKey = { layer: "social", name: rn }; renderBoardsAndDossier(); }
+      if (ROLE_META[rn] || e.roles.some(x => x.n === rn)) {
+        selectedKey = { layer: "social", name: rn };
+        renderBoardsAndDossier();
+        const st = document.getElementById("boardsStage");
+        if (st && st.scrollIntoView) st.scrollIntoView({ behavior:"smooth", block:"start" });
+      }
     });
   });
 }
@@ -3388,9 +3511,9 @@ function getAllSocialNames() { const s = new Set(); ERAS.forEach(e => e.roles.fo
 
 function renderLifecycleMatrix() {
   const allRoles = getAllSocialNames();
-  document.getElementById("kpiTotalRoles").textContent = faN(allRoles.length) + " + " + faN(DRAMATIC_CHARS.length);
+  document.getElementById("kpiTotalRoles").textContent = faN(allRoles.length) + " نقش";
   const histEras = ERAS.slice(0, HIST_COUNT);
-  const curSet = new Set(ERAS[13].roles.map(r => r.n));
+  const curSet = new Set(ERAS[TODAY_IDX].roles.map(r => r.n));
   const stats = { extinct:0, persistent:0, post88:0, futureOnly:0 };
 
   const rows = allRoles.map(name => {
@@ -3612,7 +3735,7 @@ function renderGameTree() {
 
   const expl = document.getElementById("treeExplain");
   expl.innerHTML = (isDes
-    ? `<strong>استقرای معکوس (Backward Induction) در قواعد بازطراحی‌شده:</strong> (گام ۳) چون <b>کمیتهٔ حقیقت و آشتی</b> تضمین معتبر داده و کنش کم‌خشونت است، لولای MC بین اطاعت (۴−) و ریزش خاموش (۵+)، <b>ریزش خاموش</b> را انتخاب می‌کند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با دانستن اینکه سرکوب شکست می‌خورد (۷−)، <b>پیمان گذار (+۲)</b> را بر سرکوب ترجیح می‌دهد. ← (گام ۱) جامعه با پشتوانهٔ <b>صندوق اعتصاب و آینهٔ جمشید</b> می‌داند هماهنگی به پیمان می‌رسد (+۹ در برابر ۳−)؛ پس <b>تعادل کامل زیربازی (SPE) از قفل به «گذار میثاقی» جابه‌جا می‌شود.</b>`
+    ? `<strong>استقرای معکوس (Backward Induction) در قواعد بازطراحی‌شده:</strong> (گام ۳) چون <b>کمیتهٔ حقیقت و آشتی</b> تضمین معتبر داده و کنش کم‌خشونت است، لولای MC بین اطاعت (۴−) و ریزش خاموش (۵+)، <b>ریزش خاموش</b> را انتخاب می‌کند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با دانستن اینکه سرکوب شکست می‌خورد (۷−)، <b>پیمان گذار (+۲)</b> را بر سرکوب ترجیح می‌دهد. ← (گام ۱) جامعه با پشتوانهٔ <b>صندوق اعتصاب و نهاد آمار و شفافیت مستقل</b> می‌داند هماهنگی به پیمان می‌رسد (+۹ در برابر ۳−)؛ پس <b>تعادل کامل زیربازی (SPE) از قفل به «گذار میثاقی» جابه‌جا می‌شود.</b>`
     : `<strong>استقرای معکوس (Backward Induction) در قواعد امروز (آذر ۱۴۰۵):</strong> (گام ۳) در نبود عدالت انتقالی معتبر و به‌دلیل ترس از انتقام، لولای MC بین اطاعت (+۲) و ریزش (۵−)، <b>اطاعت</b> را برمی‌گزیند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با اتکا به اطاعت MC، <b>سرکوب (+۴)</b> را بر مصالحه (۴−) ترجیح می‌دهد. ← (گام ۱) جامعه با پیش‌بینی سرکوب (۷− در برابر ۲−)، <b>صبر و سکوت</b> را انتخاب می‌کند؛ در نتیجه <b>تعادل کامل زیربازی (SPE) در «قفل و فرسایش» تثبیت می‌شود.</b>`)
     + ` <button type="button" class="btn primary" style="margin-inline-start:10px;padding:.24em .75em" id="btnTreeToAbm">شبیه‌سازی همین قواعد در ABM ←</button>`;
   document.getElementById("btnTreeToAbm").addEventListener("click", () => launchAbmPreset(isDes ? "simorgh" : "today"));
@@ -3623,7 +3746,7 @@ function renderSystemsTab() {
   renderGameTree();
 
   document.getElementById("mechanismTable").innerHTML = `
-    <thead><tr><th>نقش نساخته (شاهنامه)</th><th>شکست نظریهٔ بازی که حل می‌کند</th><th>سوگیری رفتاری هدف</th><th>اثر مهندسی مکانیزم (IC / IR)</th></tr></thead>
+    <thead><tr><th>نهاد / مکانیزمِ مدنیِ نساخته</th><th>شکست نظریهٔ بازی که حل می‌کند</th><th>سوگیری رفتاری هدف</th><th>اثر مهندسی مکانیزم (IC / IR)</th></tr></thead>
     <tbody>${MECHANISMS_10.map(m => `<tr><td><strong>${m.role}</strong></td><td><span class="badge b-p">${m.fail}</span></td><td class="muted">${m.bias}</td><td>${m.ic}</td></tr>`).join("")}</tbody>
   `;
 
@@ -3664,7 +3787,7 @@ function renderSystemsTab() {
   const SS = window.SimorghSources || null;
   if (tg) {
     const cards = [
-      { col:"var(--zar)", tag:"محمدرضا سرگلزایی (۵۲ ویدیو)", title:"ارزش‌شبکه (PARTS)، آزمون فریدون و هستهٔ ریزوماتیک", body:"«پس از سقوط ضحاک، خطر واقعی درونِ خودِ فریدون است»: کَندروِ دربار، توزیع ارث به سلم و تور، و دام ترومای جمعی (غزوهٔ اُحُد). پادزهر: شکستن قهرمان‌سازی و ساختن شبکه‌های ۳ تا ۵ نفرهٔ بی‌سر (ریزوماتیک) به‌جای یک دکل متمرکز.", refs:["sg-gametheory","sg-fereydun","sg-traps","sg-trauma","sg-korea"] },
+      { col:"var(--zar)", tag:"محمدرضا سرگلزایی (۵۲ ویدیو)", title:"ارزش‌شبکه (PARTS)، آزمونِ پس از گذار و هستهٔ ریزوماتیک", body:"«پس از سقوط استبداد، خطر واقعی بازتولید همان ساختار در درون پیروزمندان است»: انحصار اطرافیان، شکاف بر سر تقسیم قدرت و دام ترومای جمعی. پادزهر: شکستن قهرمان‌سازی و ساختن شبکه‌های ۳ تا ۵ نفرهٔ بی‌سر (ریزوماتیک) به‌جای یک دکل متمرکز.", refs:["sg-gametheory","sg-fereydun","sg-traps","sg-trauma","sg-korea"] },
       { col:"var(--city)", tag:"مصطفی ملکیان (۶۱ ویدیو)", title:"ترازوی قدرت و اقتدار، ۳ قفل گفتگو و ۵ دام اخلاق‌پرستی", body:"هرچه اقتدار اخلاقی فرو بریزد، حکومت برای جبران، قدرتِ عریان و سرکوب را بالا می‌برد. هشدار: خشونت‌پرستی مسابقه را به «بی‌رحم‌ترین» می‌سپارد و اخلاق‌پرستیِ مطلق‌گرا به اندازهٔ بی‌اخلاقی جامعه را قفل می‌کند.", refs:["mk-nonviol","mk-moral"] },
       { col:"var(--mafia)", tag:"داروین صبوری (۱۹۱ ویدیو در ۲ کانال)", title:"سم‌پاشی «این از ماست»، میز هانا آرنت و لائیسیتهٔ فعال", body:"بسیج‌شکننده‌ترین تاکتیک امنیتی بدنام‌سازی نیست، بلکه برچسبِ «او خودش از ماست» است که سرمایهٔ اجتماعی را از درون می‌سوزاند. آرنت می‌گوید تنها «میزِ مشترکِ قواعد مدنی» آدم‌ها را بی‌یکدست‌سازی کنار هم نگه می‌دارد.", refs:["ds-civic","ds-laicite","ds-redblack"] },
       { col:"var(--lajvard)", tag:"شروین وکیلی (۱۱۱ ویدیو) + سجاد فتاحی (ایران مانا)", title:"ترس/خشم در برابر مهر/شگفتی + ۷ رکن روزِ بعد", body:"وکیلی نشان می‌دهد ترس و خشم هر دو سیستم را منقبض و در وضع موجود قفل می‌کنند؛ فتاحی ۷ رکن روز بعد (پاد-جنگ داخلی، پرهیز از انحلال ناگهانی ارتش/بوروکراسی و ۵ کار که نباید کرد) را روی میز می‌گذارد.", refs:["vk-mehr","im-dayafter","im-5scen"] },
@@ -4111,7 +4234,7 @@ function renderPhaseSpace() {
 }
 
 /* ==================== TAB 5: POPULATION vs SHAPLEY POWER + COMPARE & CONDITIONS ==================== */
-const ERA_YEARS = ["مشروطه","۱۳۰۴","۱۳۲۰","۱۳۳۲","۱۳۵۷","۱۳۵۸","۱۳۶۰","۱۳۶۸","۱۳۷۶","۱۳۸۴","۱۳۹۲","۱۴۰۰","۱۴۰۳","۱۴۰۵"];
+const ERA_YEARS = ["مشروطه","۱۳۰۴","۱۳۲۰","۱۳۳۲","۱۳۵۷","۱۳۵۸","۱۳۶۰","۱۳۶۸","۱۳۷۶","۱۳۸۴","۱۳۹۲","آبان ۹۸","۱۴۰۰","۱۴۰۳","۱۴۰۵"];
 let demoEraIdx = TODAY_IDX;
 function renderPopChart() {
   const hist = ERAS.slice(0, HIST_COUNT);
@@ -4353,11 +4476,23 @@ function switchTab(tabId) {
 }
 
 function stopTour() {
-  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; document.getElementById("btnPlayTour").textContent = "▶ پخش سیر صدساله"; }
+  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; document.getElementById("btnPlayTour").textContent = "▶ پخش داستانِ تحول مافیا"; }
 }
 
 document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-document.addEventListener("click", ev => { if (ev.target.closest("[data-open-wars]")) switchTab("wars"); });
+document.addEventListener("click", ev => {
+  if (ev.target.closest("[data-open-wars]")) {
+    switchTab("wars");
+    const t = document.querySelector(".tabs");
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  const gt = ev.target.closest("[data-goto-tab]");
+  if (gt) {
+    switchTab(gt.dataset.gotoTab);
+    const t = document.querySelector(".tabs");
+    if (t && t.scrollIntoView) t.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+});
 
 function launchAbmPreset(presetKey) {
   const pr = ABM_PRESETS[presetKey];
@@ -4736,10 +4871,7 @@ renderMethodCorpus();
 initSelects();
 renderLifecycleMatrix();
 document.getElementById("eraSlider").max = String(ERAS.length - 1);
-setEra(TODAY_IDX); // Launch directly on Today (Azar 1405 — Continuous-Mafia Atlas v3.0)
+setEra(TODAY_IDX); // Launch directly on Today (Azar 1405 — Continuous-Mafia Atlas)
 </script>
-
-<link rel="stylesheet" href="assets/frag.css">
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="../sim.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">شهر: بازی سه‌حالته (مافیای پنهان / ۱۴۰۵ / فریدون)</a> <span style="opacity:.6">(تجربهٔ تعاملی)</span> · <a href="../birds.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">سی مرغ و بازی هستهٔ ریزوماتیک</a> · <a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">دفترچهٔ نقش‌ها</a> · <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کاملِ بازی</a><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · نسخهٔ ۳.۰: تبارشناسی پیوستهٔ مافیا و دیتابیس ۱۰۱۴ ترنسکریپت · آخرین بررسی: 2026-12-11</span></nav>
 </body>
 </html>
