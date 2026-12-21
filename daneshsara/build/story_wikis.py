@@ -81,7 +81,7 @@ STORIES = {
       <span>سطحِ ترس و هزینهٔ همبستگی: <b id="soc-fval" style="color:#9F1239">۷۰٪ (ترس بالا)</b></span>
       <input type="range" id="soc-fear" min="10" max="95" value="70" style="width:100%;accent-color:#2A6F7A">
     </label>
-    <div class="ds-dots" id="soc-dots" style="max-width:460px;grid-template-columns:repeat(20,1fr);gap:5px" role="img" aria-label="شبیه‌سازی ۴۰ شهروند بین سکوت و همبستگی"></div>
+    <div class="ds-dots" id="soc-dots" style="width:100%;max-width:520px;margin-inline-start:0;margin-inline-end:auto;grid-template-columns:repeat(20,1fr);gap:5px" role="img" aria-label="شبیه‌سازی ۴۰ شهروند بین سکوت و همبستگی"></div>
     <div class="ds-lab-out" id="soc-out"></div>
     <div><a class="ds-fbtn pri" href="stories/preference-falsification.html">خواندن داستان کامل «تلهٔ سکوت» ←</a> <a class="ds-fbtn" href="tools/games.html">آزمایشگاه نظریهٔ بازی ←</a></div>
   </div>

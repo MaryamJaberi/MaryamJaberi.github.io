@@ -22,12 +22,12 @@
   css.id = "ds-story-kit-css";
   css.textContent = `
   /* نوارِ فصل‌های داستان */
-  .ds-rail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-radius:14px;border:1px solid var(--line,#e5e1d8);background:color-mix(in srgb,var(--surface,#fff) 92%,var(--paper,#f7f4ef));margin:0 0 22px;position:sticky;top:52px;z-index:35;backdrop-filter:blur(8px)}
-  .ds-rail a{font:600 .8rem/1.4 inherit;min-height:34px;padding:5px 12px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-2,#5c574f);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;transition:background .15s,color .15s,border-color .15s}
-  .ds-rail a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;background:var(--surface-subtle,#f1ede6);color:var(--ink-2,#5c574f);flex:none}
-  .ds-rail a:hover{color:var(--primary,#0a6b60);background:color-mix(in srgb,var(--primary,#0a6b60) 7%,var(--surface,#fff))}
-  .ds-rail a.on{background:var(--primary,#0a6b60);color:#fff;border-color:var(--primary,#0a6b60)}
-  .ds-rail a.on i{background:rgba(255,255,255,.22);color:#fff}
+  .ds-rail{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:7px 9px;border-radius:14px;border:1px solid var(--line,#e5e1d8);background:color-mix(in srgb,var(--surface,#fff) 92%,var(--paper,#f7f4ef));margin:0 0 22px;position:sticky;top:52px;z-index:35;backdrop-filter:blur(8px)}
+  .ds-rail a{font:600 .78rem/1.4 inherit;min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-2,#5c574f);text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:background .15s,color .15s,border-color .15s}
+  .ds-rail a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.71rem;font-weight:800;background:var(--surface-subtle,#f1ede6);color:var(--ink-2,#5c574f);flex:none}
+  .ds-rail a:hover{color:var(--primary,#0a6b60);background:color-mix(in srgb,var(--primary,#0a6b60) 8%,var(--surface,#fff));text-decoration:none}
+  .ds-rail a.on,.ds-rail a.on:hover,.ds-rail a.on:focus-visible{background:var(--primary,#0a6b60)!important;color:#fff!important;border-color:var(--primary,#0a6b60)!important;text-decoration:none}
+  .ds-rail a.on i{background:rgba(255,255,255,.24)!important;color:#fff!important}
   @media (max-width:760px){
     .ds-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 8px;top:48px}
     .ds-rail::-webkit-scrollbar{display:none}
