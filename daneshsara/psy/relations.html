@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>روابط سالم، مرزها، سوگ و تاب‌آوری | ویکی روان‌شناسی | دانش‌سرا</title>
+<meta name="description" content="راهنمای داستانی و تعاملیِ مرزهای رابطه (قلمرو من و ما)، پنجرهٔ تحمل و تاب‌آوری، سوگ و عذاب وجدان بازماندگان، و مهار ولع و اعتیاد یقه‌سفید — همراه با ۴ آزمایشگاه زنده و منابع جافکری، دکتر ایمان فانی و پادکست فیوز.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.rel-hero{
+  background:
+    radial-gradient(90% 80% at 90% -10%, color-mix(in srgb,var(--fam-psy,#0a6b60) 16%,transparent), transparent 60%),
+    radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#b45309 12%,transparent), transparent 55%),
+    var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.rel-kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+  color:var(--primary);padding:3px 12px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 40%,var(--line));
+  background:color-mix(in srgb,var(--primary) 9%,var(--paper));margin-bottom:10px;
+}
+.rel-hero h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}
+.rel-hero p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+.rel-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rel-pill{font-size:.77rem;font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+
+/* Sticky Chapter Rail */
+.ch-rail{
+  display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);margin-bottom:22px;
+}
+.ch-rail a{
+  text-decoration:none;font-size:.82rem;font-weight:700;color:var(--ink-2);
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.ch-rail a:hover{border-color:var(--primary);color:var(--primary)}
+.ch-rail i{
+  font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  font-size:.72rem;background:color-mix(in srgb,var(--primary) 14%,var(--paper));color:var(--primary);
+}
+@media(max-width:720px){
+  .ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ch-rail::-webkit-scrollbar{display:none}
+  .ch-rail a{flex:none}
+}
+
+/* Story Chapters */
+.chapter{
+  background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,var(--primary));
+  border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:66px;
+}
+@media(max-width:640px){.chapter{padding:16px 15px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,var(--primary));display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.35}
+.story-card{
+  background:color-mix(in srgb,var(--cc,var(--primary)) 6%,var(--paper));
+  border:1px solid color-mix(in srgb,var(--cc,var(--primary)) 26%,var(--line));
+  border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2);
+}
+.story-card b{color:var(--ink)}
+
+/* Interactive Labs */
+.lab-box{
+  background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;
+  padding:16px 18px;margin-top:14px;
+}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,var(--primary)) 13%,var(--surface));color:var(--cc,var(--primary))}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+@media(max-width:780px){.lab-grid{grid-template-columns:1fr}}
+
+.sl-row{margin-bottom:11px}
+.sl-top{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:3px;gap:8px}
+.sl-top b{color:var(--ink)}
+.sl-row input[type=range]{width:100%;accent-color:var(--cc,var(--primary));cursor:pointer}
+.lab-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;direction:ltr}
+.out-box{
+  margin-top:12px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);font-size:.86rem;line-height:1.85;
+}
+.out-box strong{color:var(--ink)}
+
+/* Chips & Toggle Buttons */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tchip{
+  font:inherit;font-size:.82rem;font-weight:600;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s;
+}
+.tchip:hover{border-color:var(--cc,var(--primary));color:var(--ink)}
+.tchip[aria-pressed="true"]{background:var(--cc,var(--primary));border-color:var(--cc,var(--primary));color:#fff}
+
+/* Grief Say / Don't Say Cards */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;margin-top:12px}
+.flip-card{
+  text-align:right;font:inherit;cursor:pointer;padding:13px 15px;border-radius:13px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:.16s;
+  display:grid;gap:6px;align-content:start;
+}
+.flip-card:hover{border-color:var(--cc,var(--primary))}
+.flip-card.flipped{border-color:#15803d;background:color-mix(in srgb,#15803d 7%,var(--surface))}
+.flip-lbl{font-size:.73rem;font-weight:800;color:#b91c1c}
+.flip-card.flipped .flip-lbl{color:#15803d}
+.flip-card p{margin:0;font-size:.84rem;line-height:1.8;color:var(--ink-2)}
+
+/* Self-check questions */
+.q-list{display:grid;gap:8px;margin:10px 0}
+.q-item{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.86rem;line-height:1.75;
+}
+.q-item input{margin-top:5px;width:18px;height:18px;accent-color:var(--cc,var(--primary));flex:none;cursor:pointer}
+.src-strip{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+}
+.src-link{
+  font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none;
+}
+.src-link:hover{border-color:var(--primary)}
+
+/* Unified Finale */
+#ds-story-finale{margin-top:26px}
+.fin-card{
+  background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--primary);
+  border-radius:18px;padding:22px 24px;
+}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.fin-link{
+  display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);text-decoration:none;transition:.15s;
+}
+.fin-link:hover{border-color:var(--primary)}
+.fin-link small{font-size:.73rem;font-weight:700;color:var(--primary)}
+.fin-link b{font-size:.94rem}
+.fin-link span{font-size:.79rem;color:var(--ink-2);line-height:1.65}
+</style>
+</head>
+<body data-ds-disc="psy">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><a href="../psy/">ویکی روان‌شناسی</a><i>›</i><a href="../psy/#subs">کتاب‌ها و موضوع‌ها</a><i>›</i><b>روابط سالم، مرزها، سوگ و تاب‌آوری</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="rel-hero">
+    <span class="rel-kicker">پروندهٔ داستانیِ روان‌شناسی روزمره · ۴ آزمایشگاه زنده</span>
+    <h1>روابط سالم، مرزها، سوگ و تاب‌آوری</h1>
+    <p>
+      در ایرانِ امروز، فقط با بحران بیرونی روبه‌رو نیستیم؛ بسیاری از زخم‌های روزمره در <strong>مرزهای نامشخصِ رابطه</strong>، <strong>فشار عصبیِ مداوم</strong>، <strong>سوگ‌های ناتمام</strong> و <strong>فرار به اعتیادهای پنهان</strong> اتفاق می‌افتد. این پرونده — هم‌سو با فصل‌های پادکست جافکری، درس‌گفتارهای دکتر ایمان فانی و گفت‌وگوهای پادکست فیوز — چهار گرهٔ اصلی را با داستان و ابزار تعاملی باز می‌کند.
+    </p>
+    <div class="rel-meta">
+      <span class="rel-pill">۴ فصل داستانی + ۴ ابزار زنده</span>
+      <span class="rel-pill">کاملاً بی‌نام و محلی (هیچ داده‌ای ارسال نمی‌شود)</span>
+      <span class="rel-pill">مکمل پروندهٔ خودشیفتگی و کنترل</span>
+    </div>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های پرونده">
+    <a href="#ch-bounds"><i>۱</i>مرزهای رابطه (قلمرو من و ما)</a>
+    <a href="#ch-window"><i>۲</i>پنجرهٔ تحمل و تاب‌آوری</a>
+    <a href="#ch-grief"><i>۳</i>سوگ و عذاب وجدان بازماندگان</a>
+    <a href="#ch-craving"><i>۴</i>ولع، اعتیاد یقه‌سفید و ذهن‌آگاهی</a>
+    <a href="#ds-story-finale"><i>۵</i>منابع و قدم بعدی</a>
+  </nav>
+
+  <!-- ==================== CHAPTER 1: BOUNDARIES ==================== -->
+  <section class="chapter" id="ch-bounds" style="--cc:#0a6b60">
+    <span class="ch-kicker">فصل ۱ · قلمروِ من، قلمروِ ما و نفر سوم</span>
+    <h2>چرا صمیمیت بدون مرز به خفگی تبدیل می‌شود؟</h2>
+    <div class="story-card">
+      <b>داستان سارا و آرش:</b> اوایل آشنایی، هر دو خوشحال بودند که «هیچ رازی ندارند» و همه‌جا با هم می‌روند. یک سال بعد، وقتی سارا خواست یک عصر پنج‌شنبه با دوستان دانشگاهش بیرون برود یا در مورد مخارج خانواده‌اش خودش تصمیم بگیرد، آرش گفت: «اگر واقعاً دوستم داشتی، دلت نمی‌خواست از من جدا باشی!» در سوی دیگر، مادر آرش هم کلید خانه را داشت و دربارهٔ چیدمان تا فرزندآوری نظر قطعی می‌داد. مشکل سارا و آرش کمبود «عشق» نبود؛ نبودِ <b>مرزِ میانِ قلمرو من، قلمرو ما و نفر سوم</b> بود.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۱ · مرزسنجِ زندهٔ رابطه (قلمرو من و ما)</h3>
+        <span class="lab-tag">اسلایدرها را حرکت بده</span>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <div class="sl-row">
+            <div class="sl-top"><b>۱. حقِ زمان تنها و دوستانِ مستقل</b><span id="bv1">۷۰٪</span></div>
+            <input type="range" id="bs1" min="0" max="100" value="70">
+          </div>
+          <div class="sl-row">
+            <div class="sl-top"><b>۲. گفتگو دربارهٔ اختلاف بدون قهر یا تهدید</b><span id="bv2">۶۵٪</span></div>
+            <input type="range" id="bs2" min="0" max="100" value="65">
+          </div>
+          <div class="sl-row">
+            <div class="sl-top"><b>۳. حریم در برابر دخالتِ نفر سوم / خانواده</b><span id="bv3">۶۰٪</span></div>
+            <input type="range" id="bs3" min="0" max="100" value="60">
+          </div>
+          <div class="sl-row">
+            <div class="sl-top"><b>۴. شفافیتِ تصمیم‌های مالی و مسئولیت مشترک</b><span id="bv4">۷۰٪</span></div>
+            <input type="range" id="bs4" min="0" max="100" value="70">
+          </div>
+        </div>
+        <div>
+          <svg id="boundSvg" class="lab-svg" viewBox="0 0 420 220" role="img" aria-label="نمودار همپوشانی قلمرو من و تو در رابطه"></svg>
+        </div>
+      </div>
+      <div id="boundOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/@jafekri/playlists" target="_blank" rel="noopener noreferrer">▶ جافکری (فصل ۳۲): جایی میان من و ما · نفر سوم در رابطه ↗</a>
+      <a class="src-link" href="https://www.youtube.com/@DrImanFani/playlists" target="_blank" rel="noopener noreferrer">▶ دکتر ایمان فانی: پلی‌لیست عشق و ازدواج (۴۴ ویدیو) ↗</a>
+      <a class="src-link" href="narcissism.html">← اگر مرزهایت عمداً شکسته می‌شود: پروندهٔ کنترل و خودشیفتگی</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: WINDOW OF TOLERANCE ==================== -->
+  <section class="chapter" id="ch-window" style="--cc:#1d4ed8">
+    <span class="ch-kicker">فصل ۲ · پنجرهٔ تحمل و فیزیولوژی تاب‌آوری</span>
+    <h2>چرا گاهی از کوره درمی‌رویم و گاهی اصلاً حسِ هیچ‌چیز را نداریم؟</h2>
+    <div class="story-card">
+      <b>داستان مهران:</b> سه ماه است خبرهای اقتصادی و سیاسی پشت سر هم می‌آیند. مهران دو حالت بیشتر ندارد: یا تا سه صبح با تپش قلب اخبار را بالا و پایین می‌کند و سر یک موضوع کوچک با همکارش داد می‌زند، یا فردایش روی مبل میخکوب می‌شود و حتی جواب پیام مادرش را نمی‌تواند بدهد. مهران «تنبل» یا «ضعیف» نیست؛ سیستم عصبی او از <b>پنجرهٔ تحمل (Window of Tolerance — دن سیگل)</b> بیرون افتاده است: بالا رفتنِ بیش‌ازحد (برانگیختگی حاد) یا سقوطِ زیرِ خط (کرختی و یخ‌زدگی).
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۲ · نقشهٔ زندهٔ «پنجرهٔ تحمل» و پروتکل ۶۰ثانیه‌ای</h3>
+        <span class="lab-tag">حالت فعلی‌ات را انتخاب کن</span>
+      </div>
+      <div class="chip-row" id="winChips">
+        <button type="button" class="tchip" data-w="hyper" aria-pressed="false">🔥 تپش قلب، خشم سریع، بی‌خوابی و هجوم فکر</button>
+        <button type="button" class="tchip" data-w="optimal" aria-pressed="true">🌿 هشیار اما آرام؛ توانِ فکر و گفتگو دارم</button>
+        <button type="button" class="tchip" data-w="hypo" aria-pressed="false">🧊 بی‌حسی، خستگیِ عمیق، ناتوانی از شروع کار</button>
+        <button type="button" class="tchip" data-w="swing" aria-pressed="false">⚡ نوسان مدام میان اضطراب شدید و فرسودگی</button>
+      </div>
+      <svg id="winSvg" class="lab-svg" style="max-width:680px" viewBox="0 0 680 210" role="img" aria-label="نمودار پنجره تحمل سیستم عصبی"></svg>
+      <div id="winOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=ygLkGQaNpQA" target="_blank" rel="noopener noreferrer">▶ جافکری (فصل ۳۱): پنجرهٔ تحمل (Window of Tolerance) ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=wmG3XAnjGkg" target="_blank" rel="noopener noreferrer">▶ دکتر ایمان فانی: دورهٔ جامع تاب‌آوری و برانگیختگی مزمن ↗</a>
+      <a class="src-link" href="topics/crisis.html">← در فشار شدید یا فکر آسیب: صفحهٔ کمک فوری (۱۱۵ و ۱۲۳)</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: GRIEF & SURVIVOR GUILT ==================== -->
+  <section class="chapter" id="ch-grief" style="--cc:#7c3aed">
+    <span class="ch-kicker">فصل ۳ · زیستن با جای خالی و عذاب وجدانِ زنده ماندن</span>
+    <h2>سوگ فقط از دست دادن یک عزیز نیست؛ گاهی سوگِ یک «آیندهٔ ازدست‌رفته» است</h2>
+    <div class="story-card">
+      <b>داستان نگار:</b> پس از موج‌های تلخ اجتماعی و مهاجرتِ پشت‌سرهمِ دوستانش، نگار هر وقت یک عصرِ آرام قهوه می‌خورد یا می‌خندد، ناگهان تیری از شرم به دلش می‌نشیند: «چطور رویم می‌شود بخندم وقتی بقیه داغدارند؟» در روان‌شناسی سوگ (مدل دوفرایندی اشتروبه و شوت)، سلامت روان یعنی رفت‌وآمدِ مجاز میان <b>مواجهه با درد فقدان</b> و <b>استراحت و بازسازی زندگی</b>. «عذاب وجدانِ زنده بودن» نشانِ همدلی توست، اما ماندنِ همیشگی در شرم، تو را از عمل مؤثر برای زندگان ناتوان می‌کند.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۳ · چه بگوییم، چه نگوییم؟ (روی هر کارت بزن تا جایگزینِ همدلانه را ببینی)</h3>
+        <span class="lab-tag">۶ جملهٔ رایجِ آسیب‌زننده در فرهنگ ما</span>
+      </div>
+      <div class="flip-grid" id="griefGrid"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=DgLQT--4eJ0" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز ۵۶ (پگاه مدنی): عذاب وجدانِ زنده بودن پس از دی ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=c-4XE423mSA" target="_blank" rel="noopener noreferrer">▶ جافکری (فصل ۳۳): زیستن با جای خالی و سوگِ قارهٔ گمشده ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4: CRAVING, WHITE-COLLAR ADDICTION & MINDFULNESS ==================== -->
+  <section class="chapter" id="ch-craving" style="--cc:#b45309">
+    <span class="ch-kicker">فصل ۴ · آغوشی به نام ولع، اعتیاد یقه‌سفید و ترمز ذهن‌آگاهی</span>
+    <h2>اعتیاد فقط به مواد نیست؛ گاهی به «کارِ بی‌وقفه»، «اسکرول» یا «کمال‌گرایی» پناه می‌بریم</h2>
+    <div class="story-card">
+      <b>داستان کیوان:</b> کیوان سیگار نمی‌کشد و الکل نمی‌خورد؛ اما اگر ۱۰ دقیقه بیکار بماند یا گوشی‌اش دور باشد، اضطرابی گنگ سراغش می‌آید. شب‌ها با کارِ اضافه، خرید آنلاین یا دو ساعت ورق‌زدنِ ویدئوهای کوتاه خودش را بی‌حس می‌کند. این همان چیزی است که در پژوهش‌های مدرن به آن <b>اعتیاد رفتاری یا «اعتیاد یقه‌سفید»</b> می‌گویند: فرارِ تکراری از یک احساسِ ناخوشایندِ دیده‌نشده. ذهن‌آگاهیِ واقعی یعنی قبل از پریدن در فرارِ همیشگی، فقط ۳۰ ثانیه بایستی و بپرسی: «الان دقیقاً از چه احساسی دارم فرار می‌کنم؟»
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۴ · خودسنجیِ سریعِ «فرارِ بی‌حاصل و ولعِ روزمره»</h3>
+        <span class="lab-tag">محلی و خصوصی · ۵ نشانه</span>
+      </div>
+      <div class="q-list" id="craveList"></div>
+      <div id="craveOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=FsSPhWZz_EA" target="_blank" rel="noopener noreferrer">▶ جافکری (فصل ۳۱): اعتیاد یقه‌سفید و فرارهای بی‌حاصل ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=IvtCDJjlc64" target="_blank" rel="noopener noreferrer">▶ جافکری (فصل ۳۴): آغوشی به نام ولع ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=dazQ77iWrkw" target="_blank" rel="noopener noreferrer">▶ جافکری (فصل ۳۰): دروازه و محدودیت‌های ذهن‌آگاهی ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== UNIFIED STORY FINALE ==================== -->
+  <section id="ds-story-finale" aria-label="ادامه مسیر و کتابخانه روان‌شناسی">
+    <div class="fin-card">
+      <span class="rel-kicker">ادامهٔ مسیر در دانش‌سرا</span>
+      <h2 style="margin:6px 0 8px">از سلامتِ رابطه تا سلامتِ جامعه</h2>
+      <p style="margin:0;color:var(--ink-2);line-height:1.85;font-size:.92rem">
+        این صفحه بخش جدیدِ ویکی روان‌شناسی است که بر پایهٔ شکاف‌های کشف‌شده در سه کانال یوتیوب ساخته شد. برای ادامه، می‌توانید پروندهٔ کنترل و خودشیفتگی، سپر مالی و دیجیتال یا سرویس‌های همیاریِ امروز را ببینید:
+      </p>
+      <div class="fin-grid">
+        <a class="fin-link" href="narcissism.html">
+          <small>ویکی روان‌شناسی</small>
+          <b>پروندهٔ خودشیفتگی و کنترل</b>
+          <span>۲۰ پرسش، ۶ آزمایشگاه زنده و تفکیک مرز سالم از کنترل‌گریِ پنهان.</span>
+        </a>
+        <a class="fin-link" href="../core/literacy.html">
+          <small>همیاری و سواد امروز</small>
+          <b>سواد مالی، AI و سپر دیجیتال</b>
+          <span>تشخیص رویافروشی، تلهٔ ترید، پرونده‌سازی مجازی و امنیت دیجیتال.</span>
+        </a>
+        <a class="fin-link" href="../core/hamyari.html">
+          <small>زندگیِ امروز مردم</small>
+          <b>همیاری محله و سفرهٔ محله</b>
+          <span>کمک فوری (۱۱۵/۱۲۳)، نجات غذای مازاد و دست‌گیریِ همسایه‌ها.</span>
+        </a>
+        <a class="fin-link" href="index.html">
+          <small>بازگشت به خانه</small>
+          <b>ویکی کامل روان‌شناسی</b>
+          <span>۳۶۷ مدخل، ۸۵ درس‌نامه و ۲۱ ابزار تعاملی بر پایهٔ شواهد.</span>
+        </a>
+      </div>
+    </div>
+
+    <div data-ds-shelf data-scope="psy" data-title="کتابخانهٔ روان‌شناسی، منابع پیشنهادی و متخصصان این حوزه" style="margin-top:20px"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const FA = "۰۱۲۳۴۵۶۷۸۹";
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+
+/* === LAB 1: BOUNDARIES VENN === */
+const bInputs = ["bs1","bs2","bs3","bs4"].map(id => document.getElementById(id));
+function renderBounds() {
+  const vals = bInputs.map(el => Number(el.value));
+  vals.forEach((v, i) => { document.getElementById("bv" + (i + 1)).textContent = fa(v) + "٪"; });
+  const avg = Math.round(vals.reduce((a, b) => a + b, 0) / 4);
+  // Distance between circles: too low (<35) = enmeshed (circles stacked), optimal (55-85) = balanced overlap, too high = distant? Actually here high score = healthy boundaries!
+  // Let's visualize balance directly: score 0..100 maps separation from 24px (enmeshed) to 108px (healthy balanced overlap)
+  const sep = 26 + (avg / 100) * 86;
+  const cx1 = 210 - sep / 2, cx2 = 210 + sep / 2;
+  const col = avg >= 68 ? "#0a6b60" : (avg >= 42 ? "#b45309" : "#b91c1c");
+  document.getElementById("boundSvg").innerHTML = `
+    <circle cx="${cx1.toFixed(1)}" cy="108" r="76" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width="2.4"/>
+    <circle cx="${cx2.toFixed(1)}" cy="108" r="76" fill="#1d4ed8" fill-opacity=".14" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="${(cx1 - 24).toFixed(1)}" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink,#1c1915)">قلمروِ من</text>
+    <text x="${(cx2 + 24).toFixed(1)}" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink,#1c1915)">قلمروِ تو</text>
+    <text x="210" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">ما</text>
+    <text x="210" y="206" text-anchor="middle" font-size="12" fill="var(--ink-2,#5c574f)">شاخص سلامت مرزها: ${fa(avg)} از ۱۰۰</text>
+  `;
+  let verdict = "";
+  if (avg >= 70) {
+    verdict = `<strong>وضعیت: هم‌بستگی سالم و نفس‌کش (امتیاز ${fa(avg)}/۱۰۰)</strong><br>هر دو نفر هم «قلمروِ فردی» دارید و هم «قلمروِ مشترکِ ما». جملهٔ کلیدی برای حفظ این تعادل: <em>«اینکه گاهی زمانِ تنها می‌خواهم به معنی کم‌شدن علاقه‌ام نیست؛ کمک می‌کند با حالِ بهتر به «ما» برگردم.»</em>`;
+  } else if (avg >= 45) {
+    verdict = `<strong>وضعیت: مرزهای نیمه‌شفاف و در معرض فرسایش (امتیاز ${fa(avg)}/۱۰۰)</strong><br>نشانه‌های تنشِ پنهان یا دخالتِ نفر سوم وجود دارد. پیشنهاد عملی: روی پایین‌ترین اسلایدرِ بالا یک گفت‌وگوی آرام (بدون سرزنش و با «من احساس می‌کنم…») برگزار کنید و یک توافق مشخص بنویسید.`;
+  } else {
+    verdict = `<strong>وضعیت: درهم‌تنیدگی شدید یا نقضِ مرزها (امتیاز ${fa(avg)}/۱۰۰)</strong><br>وقتی دو دایره روی هم می‌افتند، فردیت یکی در دیگری حل می‌شود و خشمِ انباشته یا کنترل‌گری شکل می‌گیرد. اگر با گفت‌وگوی محترمانه طرف مقابل مرزها را با قهر، تهدید یا تحقیر پاسخ می‌دهد، حتماً <a href="narcissism.html">پروندهٔ کنترل و خودشیفتگی</a> را هم مرور کن.`;
+  }
+  document.getElementById("boundOut").innerHTML = verdict;
+}
+bInputs.forEach(el => el.addEventListener("input", renderBounds));
+renderBounds();
+
+/* === LAB 2: WINDOW OF TOLERANCE === */
+const WIN_DATA = {
+  hyper: {
+    yPath: "M20,105 Q100,25 180,38 T340,22 T500,45 T660,30",
+    dot: [430, 32], col: "#b91c1c", label: "خارج از پنجره (بالا) — برانگیختگی حاد",
+    html: "<strong>منطقهٔ قرمز (جنگ یا گریز / Hyperarousal):</strong> مغزِ خطرسنج (آمیگدالا) فرمانِ آمادهٔ باش داده و بخشِ منطقی موقتاً عقب نشسته است.<br><strong>پروتکل ۶۰ ثانیه‌ایِ بازگشت:</strong> ۱) بازدم را دو برابر دم طولانی کن (۴ ثانیه دم، ۸ ثانیه بازدم — ۵ بار) تا عصب واگ پیام امنیت بدهد؛ ۲) آب خنک به صورتت بزن؛ ۳) تا آرام‌شدن ضربان قلب، هیچ پیامِ تند نفرست و اخبار را ۳۰ دقیقه ببند."
+  },
+  optimal: {
+    yPath: "M20,105 Q110,88 200,112 T380,96 T540,114 T660,102",
+    dot: [380, 96], col: "#0a6b60", label: "درونِ پنجرهٔ تحمل — تنظیم و حضور",
+    html: "<strong>منطقهٔ سبز (پنجرهٔ تحمل):</strong> حتی اگر غمگین یا نگران باشی، هنوز می‌توانی احساس را ببینی، فکر کنی و تصمیم آگاهانه بگیری.<br><strong>بهترین کار در این لحظه:</strong> همین حالا که آرامی، برای روزهای طوفانی «برنامهٔ ساده» بچین (ساعت خواب مشخص، زمان محدود اخبار، یک دوست امن برای گفت‌وگو)."
+  },
+  hypo: {
+    yPath: "M20,105 Q110,165 200,176 T380,182 T540,174 T660,180",
+    dot: [380, 182], col: "#4338ca", label: "خارج از پنجره (پایین) — کرختی و یخ‌زدگی",
+    html: "<strong>منطقهٔ آبی (انجماد / Hypoarousal):</strong> سیستم عصبی پس از فشارِ طولانی دکمهٔ «خاموشِ اضطراری» را زده تا از فرسودگیِ بیشتر جلوگیری کند — این تنبلی نیست!<br><strong>پروتکل ۶۰ ثانیه‌ایِ بازگشت:</strong> ۱) به‌جای تنفسِ آرام‌کننده، حرکتِ بسیار ملایم لازم است: بایست، شانه‌ها را بچرخان و ۲ دقیقه راه برو؛ ۲) پنج چیزِ واقعی در اتاق را با صدای بلند نام ببر؛ ۳) کار امروز را به یک قدمِ ۵دقیقه‌ایِ بسیار کوچک بشکن."
+  },
+  swing: {
+    yPath: "M20,105 Q95,22 175,180 T345,26 T515,178 T660,42",
+    dot: [345, 26], col: "#b45309", label: "نوسان شدید — فرسودگی سیستم عصبی",
+    html: "<strong>الگوی نوسانی (ترنِ هواییِ استرس):</strong> رفت‌وآمدِ مدام میان خشم/اضطراب و کرختی، علامتِ استرس مزمن و کم‌خوابیِ انباشته است.<br><strong>اولویتِ این هفته:</strong> اولویت اول «خوابِ منظم» و قطعِ ورودیِ اخبارِ شبانه از ساعت ۱۰ شب است؛ سپس روزانه ۱۰ دقیقه فعالیت بدنیِ سبک (پیاده‌روی) برای تخلیهٔ کورتیزول."
+  }
+};
+function renderWin(key) {
+  const d = WIN_DATA[key] || WIN_DATA.optimal;
+  document.getElementById("winSvg").innerHTML = `
+    <rect x="14" y="10" width="652" height="58" rx="8" fill="#b91c1c" fill-opacity=".08"/>
+    <rect x="14" y="72" width="652" height="66" rx="8" fill="#0a6b60" fill-opacity=".12" stroke="#0a6b60" stroke-dasharray="6 4"/>
+    <rect x="14" y="142" width="652" height="58" rx="8" fill="#4338ca" fill-opacity=".08"/>
+    <text x="652" y="29" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">برانگیختگی بیش‌ازحد (خشم، وحشت، تپش قلب)</text>
+    <text x="652" y="92" text-anchor="end" font-size="12" font-weight="800" fill="#0a6b60">پنجرهٔ تحمل (تنظیم، حضور و توان تصمیم‌گیری)</text>
+    <text x="652" y="191" text-anchor="end" font-size="11.5" font-weight="700" fill="#4338ca">کرختی و یخ‌زدگی (بی‌حسی، فرسودگی، انزوا)</text>
+    <path d="${d.yPath}" fill="none" stroke="${d.col}" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="${d.dot[0]}" cy="${d.dot[1]}" r="7" fill="${d.col}" stroke="#fff" stroke-width="2.5"/>
+  `;
+  document.getElementById("winOut").innerHTML = d.html;
+}
+document.getElementById("winChips").addEventListener("click", ev => {
+  const b = ev.target.closest(".tchip"); if (!b) return;
+  document.querySelectorAll("#winChips .tchip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  renderWin(b.dataset.w);
+});
+renderWin("optimal");
+
+/* === LAB 3: GRIEF FLIP CARDS === */
+const GRIEF_CARDS = [
+  { bad: "«قوی باش، گریه نکن، باید به خودت مسلط باشی»", good: "«حق داری گریه کنی و خسته باشی؛ لازم نیست جلوی من قوی باشی. کنارتم.»" },
+  { bad: "«زمان همه‌چیز را حل می‌کند؛ به‌زودی یادت می‌رود»", good: "«جای خالی‌اش هیچ‌وقت کوچک نمی‌شود، اما کم‌کم یاد می‌گیریم کنارش نفس بکشیم.»" },
+  { bad: "«حداقل فلان چیز را هنوز داری / وضع بقیه بدتر است»", good: "«دردِ تو واقعی است و هیچ مقایسه‌ای آن را کوچک نمی‌کند.»" },
+  { bad: "«تو باید الان فقط به کار و آینده‌ات فکر کنی»", good: "«اگر امروز فقط توانستی یک کار کوچک انجام بدهی یا استراحت کنی، کاملاً کافی است.»" },
+  { bad: "«اگر کاری داشتی خودت حتماً زنگ بزن!»", good: "«پنج‌شنبه ساعت ۶ یک قابلمه غذا می‌آورم دم در؛ اگر حوصلهٔ صحبت نداشتی فقط می‌گذارم و می‌روم.»" },
+  { bad: "«الان وقت خندیدن نیست؛ همه عزادارند» (تشدید عذاب وجدان)", good: "«یک لحظه نفس‌کشیدن یا لبخندِ کوتاه خیانت به عزیزان نیست؛ سوختِ ادامه دادن است.»" }
+];
+const gGrid = document.getElementById("griefGrid");
+gGrid.innerHTML = GRIEF_CARDS.map((c, i) => `
+  <button type="button" class="flip-card" data-gi="${i}" aria-pressed="false">
+    <span class="flip-lbl">✕ جملهٔ رایج (بزن تا جایگزین را ببینی)</span>
+    <p>${c.bad}</p>
+  </button>
+`).join("");
+gGrid.addEventListener("click", ev => {
+  const card = ev.target.closest(".flip-card"); if (!card) return;
+  const idx = Number(card.dataset.gi);
+  const flipped = card.classList.toggle("flipped");
+  card.setAttribute("aria-pressed", String(flipped));
+  card.querySelector(".flip-lbl").textContent = flipped ? "✓ جایگزین همدلانه و علمی (دوباره بزن)" : "✕ جملهٔ رایج (بزن تا جایگزین را ببینی)";
+  card.querySelector("p").textContent = flipped ? GRIEF_CARDS[idx].good : GRIEF_CARDS[idx].bad;
+});
+
+/* === LAB 4: CRAVING & WHITE-COLLAR ADDICTION CHECK === */
+const CRAVE_QS = [
+  "وقتی استرس یا غم سراغم می‌آید، بی‌اختیار سراغ گوشی، اسکرول، خرید یا کارِ اضافه می‌روم تا آن حس را نخوانم.",
+  "اگر یک ساعت کاملاً بیکار و بدون صفحهٔ نمایش بمانم، احساس بی‌قراری یا گناه می‌کنم.",
+  "بارها به خودم قول داده‌ام شب‌ها زودتر گوشی یا کار را کنار بگذارم اما دوباره تا دیر وقت ادامه می‌دهم.",
+  "بعد از پایانِ کار یا سرگرمیِ تکراری، به‌جای حسِ رضایت، احساسِ خلأ و خستگی بیشتری دارم.",
+  "ارزشِ خودم را تقریباً فقط با «بهره‌وری، درآمد یا تأیید دیگران» می‌سنجم و استراحت برایم سخت است."
+];
+const cList = document.getElementById("craveList");
+cList.innerHTML = CRAVE_QS.map((q, i) => `
+  <label class="q-item"><input type="checkbox" data-cq="${i}"><span>${q}</span></label>
+`).join("");
+function renderCrave() {
+  const n = cList.querySelectorAll("input:checked").length;
+  let msg = "";
+  if (n === 0) {
+    msg = "<strong>نتیجه (۰ از ۵):</strong> نشانه‌های چرخهٔ فرار یا اعتیاد یقه‌سفید در پاسخ‌هایت دیده نشد. تیک زدن گزینه‌هایی که در زندگی روزمره‌ات هست، راهنمای دقیق‌تری می‌دهد.";
+  } else if (n <= 2) {
+    msg = `<strong>نتیجه (${fa(n)} از ۵ — هشدار ملایمِ فرار عادتی):</strong> گاهی از خستگی یا استرس به «بی‌حس‌کننده‌های روزمره» پناه می‌بری. تمرین این هفته: هر بار دستت ناخودآگاه سمت گوشی یا کارِ اضافه رفت، فقط <b>۳۰ ثانیه مکث کن</b> و یک کلمه اسمِ احساسِ آن لحظه را بگو (خسته‌ام / تنهام / مضطربم).`;
+  } else {
+    msg = `<strong>نتیجه (${fa(n)} از ۵ — الگوی فعالِ «فرارِ بی‌حاصل» یا اعتیاد یقه‌سفید):</strong> مغزت برای فرار از درد یا فشارِ دیده‌نشده، به چرخهٔ دوپامین سریع (کار افراطی، اسکرول یا ولع) عادت کرده است.<br><b>برنامهٔ ۳ گامی این هفته:</b> ۱) «پاک‌سازی محیط» به‌جای تکیه بر اراده (گوشی بیرون از اتاق خواب، بستن اعلان‌ها)؛ ۲) جایگزینی یک استراحتِ واقعیِ ۱۵دقیقه‌ای بدون احساس گناه؛ ۳) اگر این چرخه روی خواب و روابطت اثر گذاشته، گفت‌وگو با روان‌درمانگرِ مبتنی بر شواهد (CBT / ACT) را جدی بگیر.`;
+  }
+  document.getElementById("craveOut").innerHTML = msg;
+}
+cList.addEventListener("change", renderCrave);
+renderCrave();
+</script>
+</body>
+</html>

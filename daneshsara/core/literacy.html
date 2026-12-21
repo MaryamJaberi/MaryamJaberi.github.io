@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سواد مالی، هوش مصنوعی و سپر دیجیتالِ امروز | هستهٔ مشترک | دانش‌سرا</title>
+<meta name="description" content="راهنمای عملی و تعاملیِ امروز: رادار تشخیص رویافروشی و تلهٔ ترید/قمار، مهار پرونده‌سازی مجازی، سنجش اثر ۵سالهٔ هوش مصنوعی بر شغل تو، و چک‌لیست سپر امنیت دیجیتال در اینترنت محدود.">
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.lit-hero{
+  background:
+    radial-gradient(90% 80% at 88% -10%, color-mix(in srgb,#0f766e 16%,transparent), transparent 60%),
+    radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#b45309 14%,transparent), transparent 55%),
+    var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+  color:var(--primary);padding:3px 12px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 40%,var(--line));
+  background:color-mix(in srgb,var(--primary) 9%,var(--paper));margin-bottom:10px;
+}
+.lit-hero h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}
+.lit-hero p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+
+.ch-rail{
+  display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);margin-bottom:22px;
+}
+.ch-rail a{
+  text-decoration:none;font-size:.82rem;font-weight:700;color:var(--ink-2);
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.ch-rail a:hover{border-color:var(--primary);color:var(--primary)}
+.ch-rail i{
+  font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  font-size:.72rem;background:color-mix(in srgb,var(--primary) 14%,var(--paper));color:var(--primary);
+}
+@media(max-width:720px){
+  .ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ch-rail::-webkit-scrollbar{display:none}
+  .ch-rail a{flex:none}
+}
+
+.chapter{
+  background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,var(--primary));
+  border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:66px;
+}
+@media(max-width:640px){.chapter{padding:16px 15px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,var(--primary));display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.35}
+.story-card{
+  background:color-mix(in srgb,var(--cc,var(--primary)) 6%,var(--paper));
+  border:1px solid color-mix(in srgb,var(--cc,var(--primary)) 26%,var(--line));
+  border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2);
+}
+.story-card b{color:var(--ink)}
+
+.lab-box{
+  background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;
+  padding:16px 18px;margin-top:14px;
+}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,var(--primary)) 13%,var(--surface));color:var(--cc,var(--primary))}
+
+.flag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:10px 0}
+.flag-item{
+  display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.84rem;line-height:1.7;
+}
+.flag-item input{margin-top:4px;width:18px;height:18px;accent-color:var(--cc,var(--primary));flex:none;cursor:pointer}
+.gauge-track{height:14px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.gauge-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.out-box{
+  margin-top:10px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);font-size:.86rem;line-height:1.85;
+}
+.out-box strong{color:var(--ink)}
+
+.scen-card{padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:var(--surface);margin-bottom:10px}
+.scen-card p{margin:0 0 10px;font-size:.88rem;line-height:1.85}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px}
+.cbtn{
+  font:inherit;font-size:.81rem;font-weight:700;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:.15s;
+}
+.cbtn:hover{border-color:var(--cc,var(--primary));color:var(--cc,var(--primary))}
+.cbtn[aria-pressed="true"]{background:var(--cc,var(--primary));border-color:var(--cc,var(--primary));color:#fff}
+
+.ai-bars{display:grid;gap:10px;margin:12px 0}
+.ai-bar-row{display:grid;gap:4px;font-size:.83rem}
+.ai-bar-head{display:flex;justify-content:space-between;font-weight:700}
+
+.src-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.src-link{
+  font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none;
+}
+.src-link:hover{border-color:var(--primary)}
+
+#ds-story-finale{margin-top:26px}
+.fin-card{
+  background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--primary);
+  border-radius:18px;padding:22px 24px;
+}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.fin-link{
+  display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);text-decoration:none;transition:.15s;
+}
+.fin-link:hover{border-color:var(--primary)}
+.fin-link small{font-size:.73rem;font-weight:700;color:var(--primary)}
+.fin-link b{font-size:.94rem}
+.fin-link span{font-size:.79rem;color:var(--ink-2);line-height:1.65}
+</style>
+</head>
+<body data-ds-disc="tech">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../atlas/sitemap.html">هستهٔ مشترک</a><i>›</i><b>سواد مالی، هوش مصنوعی و سپر دیجیتالِ امروز</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="lit-hero">
+    <span class="kicker">سپرِ عملیِ زندگیِ امروز · بر پایهٔ ترنسکریپت‌های فیوز و مدرسه زندگی</span>
+    <h1>سواد مالی، هوش مصنوعی و سپر دیجیتالِ امروز</h1>
+    <p>
+      در تورم شدید و اینترنت محدود، میلیون‌ها نفر به‌طور هم‌زمان هدفِ سه دامِ روزمره قرار می‌گیرند: <strong>رویافروشی و قمارِ ترید</strong>، <strong>پرونده‌سازی مجازی و جنگِ اعصاب در شبکه‌ها</strong>، و <strong>تغییر شتابان بازار کار با هوش مصنوعی</strong>. اینجا چهار آزمایشگاه عملی و سریع داری تا قبل از ضررِ مالی، روانی یا امنیتی، تله را بشناسی.
+    </p>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های راهنما">
+    <a href="#ch-scam"><i>۱</i>رادار رویافروشی و ترید</a>
+    <a href="#ch-snitch"><i>۲</i>تلهٔ پرونده‌سازی مجازی</a>
+    <a href="#ch-ai"><i>۳</i>هوش مصنوعی و شغل ۵ سال دیگر</a>
+    <a href="#ch-shield"><i>۴</i>سپر امنیت دیجیتال و اینترنت</a>
+    <a href="#ds-story-finale"><i>۵</i>منابع و ادامه</a>
+  </nav>
+
+  <!-- ==================== CHAPTER 1: DREAM-SELLING & GAMBLING RADAR ==================== -->
+  <section class="chapter" id="ch-scam" style="--cc:#b45309">
+    <span class="ch-kicker">فصل ۱ · چرا در تورم شدید، نگه نداشتن پول آدم را هل می‌دهد سمتِ قمار؟</span>
+    <h2>رادار تشخیص «رویافروشی»، پکیجِ موفقیت و قمار به اسم ترید</h2>
+    <div class="story-card">
+      <b>داستان امیر:</b> وقتی قیمت دلار در چند سال ده‌ها برابر شد، امیر دید نگه داشتنِ پس‌اندازِ پنجاه‌میلیونی در بانک یعنی آب شدنِ قطعیِ زحمتش. دقیقاً همین‌جا یک صفحهٔ پرزرق‌وبرق با وعدهٔ «درآمد دلاری روزانه با سیگنال تضمینی» و عکسِ خودروی لوکس سراغش آمد. در ترنسکریپتِ اپیزود <i>«ترید یا قمار؟»</i>، نکتهٔ کلیدی روشن می‌شود: <b>در اقتصاد پرتورم، نگه داشتن پول هم ریسک است — و صنعت رویافروشی دقیقاً از همین اضطراب برای فروختنِ بلیط قمار سوءاستفاده می‌کند.</b>
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۱ · رادار ۶ پرچم قرمز (پیشنهاد، کانال یا دوره را بسنج)</h3>
+        <span class="lab-tag">تیک بزن تا ریسک حساب شود</span>
+      </div>
+      <div class="flag-grid" id="scamGrid"></div>
+      <div class="gauge-track"><div id="scamFill" class="gauge-fill" style="width:0%;background:#15803d"></div></div>
+      <div id="scamOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=xIjiCFIMJBk" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): ترید یا قمار؟ پشت‌پردهٔ رویای درآمد دلاری ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=mOssm-YJK-0" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): رویافروشی — صنعتی که از آرزوهایت پول درمی‌آورد ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=lBycMf7o10s" target="_blank" rel="noopener noreferrer">▶ فیوز ۲۸ (محمد جرجندی): مافیای مدرک جعلی، ترید و قمار غیرقانونی ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: VIRTUAL SNITCHING ==================== -->
+  <section class="chapter" id="ch-snitch" style="--cc:#b91c1c">
+    <span class="ch-kicker">فصل ۲ · پرونده‌سازی مجازی و سم‌پاشیِ «این از ماست»</span>
+    <h2>چگونه در بخش کامنت‌ها ناخواسته کارِ زندانبان را ارزان‌تر می‌کنیم؟</h2>
+    <div class="story-card">
+      <b>نکتهٔ کلیدی از ترنسکریپت «پرونده‌سازی مجازی»:</b> پلیس مخفیِ آلمان شرقی (اشتازی) برای تخریب اعتبار یک منتقد به شبکهٔ عظیم خبرچین نیاز داشت تا شایعه را یکی‌یکی به گوش مردم برساند. امروز بخش کامنت‌ها زیر یک ویدیو، برچسبِ بی‌سندِ «او خودش از ماست / مأمور است» و افشای اطلاعاتِ شخصیِ افرادِ داخل ایران همان کار را <b>بی‌سروصداتر، ارزان‌تر و با دستِ خودِ شهروندانِ خشمگین</b> انجام می‌دهد.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۲ · دو موقعیت واقعی در شبکه‌های اجتماعی (تو چه واکنشی نشان می‌دهی؟)</h3>
+        <span class="lab-tag">تمرین تصمیم‌گیری مدنی</span>
+      </div>
+      <div id="snitchScens"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=qkAa0L3QFt4" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): پرونده‌سازی مجازی — چگونه به زندانبان کمک می‌کنید؟ ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=DNjc0s_H1so" target="_blank" rel="noopener noreferrer">▶ فیوز ۶۲ (خشایار حاجی‌پور): در اقتصاد توجه، دیده شدن کافی نیست ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=B732wn9EXGg" target="_blank" rel="noopener noreferrer">▶ فیوز (رفلکس ۵): سوگیری تأییدی — چرا همیشه فکر می‌کنی حق با توست؟ ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: AI & WORK IN 5 YEARS ==================== -->
+  <section class="chapter" id="ch-ai" style="--cc:#1d4ed8">
+    <span class="ch-kicker">فصل ۳ · هوش مصنوعی و بازار کارِ ۵ سال آینده</span>
+    <h2>آیا تا ۵ سال دیگر هنوز به کارِ من نیاز هست؟</h2>
+    <div class="story-card">
+      <b>مسئلهٔ واقعیِ حذفِ پله‌های اول:</b> در گفت‌وگوی «هوش مصنوعی تا ۵ سال دیگر»، خطرِ اصلی فقط حذفِ یک‌شبهٔ همهٔ شغل‌ها نیست؛ خطرِ پنهان، <b>حذف شدنِ کارهای سادهٔ ورودی (Junior)</b> است که قبلاً افراد از طریق آن‌ها تجربه کسب می‌کردند تا متخصص شوند. مثل خلبانی که بدون تمرینِ پروازِ ساده، ناگهان در شرایط اضطراری قرار بگیرد! پس برنده کسی است که هوش مصنوعی را به «دستیارِ سرعت‌دهنده» تبدیل کند و روی داوریِ انسانی، مسئولیت‌پذیری و حلِ مسئلهٔ واقعی سرمایه‌گذاری کند.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۳ · سنجشِ تاب‌آوریِ شغلی در برابر هوش مصنوعی</h3>
+        <span class="lab-tag">حوزهٔ کارت را انتخاب کن</span>
+      </div>
+      <div class="btn-row" id="aiRoles"></div>
+      <div class="ai-bars" id="aiBars"></div>
+      <div id="aiOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=QjfNGrHtPDQ" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): هوش مصنوعی — تا ۵ سال دیگر هنوز به تو نیاز هست؟ ↗</a>
+      <a class="src-link" href="https://www.youtube.com/@DrImanFani/playlists" target="_blank" rel="noopener noreferrer">▶ مدرسه زندگی فارسی: پلی‌لیست هوش مصنوعی — AI (۱۵ ویدیو) ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4: DIGITAL SECURITY SHIELD ==================== -->
+  <section class="chapter" id="ch-shield" style="--cc:#0f766e">
+    <span class="ch-kicker">فصل ۴ · اینترنت طبقاتی و سپرِ حداقلیِ امنیت دیجیتال</span>
+    <h2>۶ قدمِ ساده که همین امروز حریم خصوصی‌ات را چند برابر امن‌تر می‌کند</h2>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۴ · چک‌لیست شخصیِ سپر دیجیتال (ذخیره‌سازی فقط روی دستگاهِ خودت)</h3>
+        <span class="lab-tag" id="secScore">۰ از ۶ انجام شده</span>
+      </div>
+      <div class="flag-grid" id="secGrid"></div>
+      <div id="secOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=g7wmof00XOQ" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (رفلکس ۱۷): اینترنت طبقاتی — مرگ باقی‌ماندهٔ اینترنت ↗</a>
+      <a class="src-link" href="../sakht/constitution.html">← اصل ۱۰ قانون اساسی: ممنوعیت قطع اینترنت و شنود بی‌حکم</a>
+    </div>
+  </section>
+
+  <!-- ==================== UNIFIED STORY FINALE ==================== -->
+  <section id="ds-story-finale" aria-label="ادامه مسیر در همیاری و کتابخانه">
+    <div class="fin-card">
+      <span class="kicker">بخشی از منظومهٔ همیاری امروز</span>
+      <h2 style="margin:6px 0 8px">سوادِ فردی + همیاریِ محلی = تاب‌آوری واقعی</h2>
+      <div class="fin-grid">
+        <a class="fin-link" href="sofreh.html">
+          <small>همیاریِ خوراک</small>
+          <b>سفرهٔ محله (Too Good To Go)</b>
+          <span>نجات غذای مازاد نانوایی و کافه‌های محله با ۵۰ تا ۷۰٪ تخفیف.</span>
+        </a>
+        <a class="fin-link" href="hamyari.html">
+          <small>بازگشت به همیاری</small>
+          <b>خانهٔ همیاری و کمک امروز</b>
+          <span>کمک فوری (۱۱۵/۱۲۳)، سرویس‌های جای خالی و ثبت نیازهای محله.</span>
+        </a>
+        <a class="fin-link" href="../psy/relations.html">
+          <small>ویکی روان‌شناسی</small>
+          <b>روابط سالم، مرزها، سوگ و تاب‌آوری</b>
+          <span>چهار آزمایشگاه زنده برای مرزهای رابطه، پنجرهٔ تحمل و مهار ولع.</span>
+        </a>
+        <a class="fin-link" href="../sakht/constitution.html">
+          <small>ساختِ فردا</small>
+          <b>کارگاه قانون اساسیِ ساده</b>
+          <span>اصل ۱۰ (حق اینترنت آزاد) و ۱۱ ویدیوی تحلیل نظام‌های حکمرانی.</span>
+        </a>
+      </div>
+    </div>
+
+    <div data-ds-shelf data-scope="tech" data-title="کتابخانهٔ فناوری، حقوق دیجیتال، منابع مورد نیاز و متخصصان" style="margin-top:20px"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const FA = "۰۱۲۳۴۵۶۷۸۹";
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+
+/* === LAB 1: SCAM & DREAM-SELLING RADAR === */
+const SCAM_FLAGS = [
+  "وعدهٔ «سود تضمینی ماهانه یا دلاری» بدون توضیحِ دقیقِ احتمالِ ضرر کامل",
+  "فروشنده بیش از آنکه از خودِ بازار سود ببرد، از «فروش دوره، سیگنال یا کانال VIP» درآمد دارد",
+  "ایجاد فوریت مصنوعی («فقط تا امشب ظرفیت داریم / از قطار ثروت جا می‌مانی!»)",
+  "نمایش سبک زندگی لوکس (ماشین، برج، استخر) به‌جای کارنامهٔ حسابرسی‌شده و قابل راستی‌آزمایی",
+  "قولِ «بی‌نیاز شدن از کار و مهارت در چند هفته» یا رازِ پنهانِ ثروتمندان",
+  "دعوت به استفاده از اهرم (Leverage) بالا یا پلتفرم‌های بی‌مجوز و ناشناس"
+];
+const sGrid = document.getElementById("scamGrid");
+sGrid.innerHTML = SCAM_FLAGS.map((txt, i) => `
+  <label class="flag-item"><input type="checkbox" data-sf="${i}"><span>${txt}</span></label>
+`).join("");
+function renderScam() {
+  const n = sGrid.querySelectorAll("input:checked").length;
+  const pct = Math.round((n / SCAM_FLAGS.length) * 100);
+  const fill = document.getElementById("scamFill");
+  fill.style.width = pct + "%";
+  fill.style.background = n >= 4 ? "#b91c1c" : (n >= 2 ? "#b45309" : "#15803d");
+  let msg = "";
+  if (n === 0) {
+    msg = "<strong>شاخص ریسک: ۰٪</strong> — هر پرچم قرمزی را که در یک پیشنهاد مالی، دورهٔ آموزشی یا کانال سیگنال می‌بینی تیک بزن تا تحلیلش را ببینی.";
+  } else if (n === 1) {
+    msg = `<strong>شاخص ریسک: ${fa(pct)}٪ (احتیاط!)</strong> — همین یک نشانه هم برای مکث ۴۸ساعته کافی است. قاعدهٔ طلایی: هیچ‌وقت پولی را وارد معامله نکن که از دست دادنش معیشتت را به خطر می‌اندازد.`;
+  } else if (n <= 3) {
+    msg = `<strong>شاخص ریسک: ${fa(pct)}٪ (هشدار جدیِ رویافروشی!)</strong> — احتمال بالا رفتن از روی احساسِ ترس از جا ماندن (FOMO) بسیار زیاد است. قبل از هر پرداختی، از یک فرد مستقلِ خارج از آن کانال مشورت بگیر و گزارش ضررها را بخواه.`;
+  } else {
+    msg = `<strong>شاخص ریسک: ${fa(pct)}٪ (تلهٔ قطعیِ رویافروشی یا قمار!)</strong> — هیچ بازار مالیِ واقعی در دنیا سودِ تضمینی و بدون ریسک ندارد. درآمدِ اصلیِ این مدل از جیبِ تازه‌واردهاست، نه از بازار. سرمایه و زمانت را صرفِ مهارت واقعی و حفظ ارزش دارایی با روش‌های شفاف کن.`;
+  }
+  document.getElementById("scamOut").innerHTML = msg;
+}
+sGrid.addEventListener("change", renderScam);
+renderScam();
+
+/* === LAB 2: VIRTUAL SNITCHING SCENARIOS === */
+const SNITCH_SCENS = [
+  {
+    q: "موقعیت ۱: زیر مصاحبهٔ یک پژوهشگرِ داخل ایران، چند حسابِ ناشناس کامنت می‌گذارند «این خودش مأمور است و از ماست!» بدون هیچ سند مشخصی. تو چه می‌کنی؟",
+    opts: [
+      { l: "من هم بازنشر می‌کنم که مردم گول نخورند", ok: false, f: "بازنشر برچسبِ بی‌سند دقیقاً همان مکانیزمی است که «داروین صبوری» و اپیزود «پرونده‌سازی مجازی» هشدارش را داده‌اند: سوزاندنِ سرمایهٔ اجتماعی با کمترین هزینه برای سرکوبگر." },
+      { l: "ایده‌اش را نقد می‌کنم اما بدون سند برچسب امنیتی نمی‌زنم", ok: true, f: "آفرین! تفکیک «نقد تندِ حرف و استدلال» از «پرونده‌سازی و برچسب‌زنی بی‌سند به شخص»، ستونِ سلامت فضای عمومی است." }
+    ]
+  },
+  {
+    q: "موقعیت ۲: عکسی از یک تجمع محلی دستت رسیده که چهرهٔ چند شهروندِ عادی و پلاک ماشین‌ها در آن واضح است. می‌خواهی منتشرش کنی:",
+    opts: [
+      { l: "سریع همان‌طور منتشر می‌کنم تا بیشتر دیده شود", ok: false, f: "انتشار چهره، پلاک یا اطلاعات شناساییِ شهروندانِ داخل ایران، عملاً کار شناسایی و پرونده‌سازیِ امنیتی را برای مأمور راحت می‌کند." },
+      { l: "اول چهره‌ها، پلاک‌ها و متادیتای عکس (EXIF) را کامل پاک/محو می‌کنم", ok: true, f: "دقیقاً درست! امنیتِ جان و آزادیِ آدم‌های واقعی همیشه از سرعتِ وایرال شدنِ یک پست مهم‌تر است." }
+    ]
+  }
+];
+const snWrap = document.getElementById("snitchScens");
+snWrap.innerHTML = SNITCH_SCENS.map((s, si) => `
+  <div class="scen-card">
+    <p><strong>${s.q}</strong></p>
+    <div class="btn-row">
+      ${s.opts.map((o, oi) => `<button type="button" class="cbtn" data-si="${si}" data-oi="${oi}" aria-pressed="false">${o.l}</button>`).join("")}
+    </div>
+    <div class="out-box" id="sn-out-${si}" style="display:none"></div>
+  </div>
+`).join("");
+snWrap.addEventListener("click", ev => {
+  const b = ev.target.closest(".cbtn"); if (!b) return;
+  const si = Number(b.dataset.si), oi = Number(b.dataset.oi);
+  b.parentElement.querySelectorAll(".cbtn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  const o = SNITCH_SCENS[si].opts[oi];
+  const out = document.getElementById("sn-out-" + si);
+  out.style.display = "block";
+  out.style.borderColor = o.ok ? "#15803d" : "#b91c1c";
+  out.innerHTML = (o.ok ? "<strong style='color:#15803d'>✓ تصمیم امن و مدنی:</strong> " : "<strong style='color:#b91c1c'>✕ تلهٔ پرونده‌سازی:</strong> ") + o.f;
+});
+
+/* === LAB 3: AI 5-YEAR WORK RESILIENCE === */
+const AI_ROLES = [
+  { id:"text", lbl:"تولید محتوا، ترجمه و کار اداری", auto:78, aug:90, tip:"کارهای تکراری (ترجمهٔ خام، خلاصه‌سازی، متن‌های کلیشه‌ای) سریع‌ترین جایگزینی را دارند. راه نجات در ۹۰ روز: تبدیل شدن از «نویسندهٔ متن خام» به «ویراستارِ پژوهش‌محور، راستی‌آزما و طراح روایتِ بومی» با کمک خود AI." },
+  { id:"code", lbl:"برنامه‌نویسی، داده و طراحی دیجیتال", auto:62, aug:95, tip:"کدنویسیِ ساده و تکراری خودکار می‌شود، اما معماری سیستم، امنیت، درک مسئلهٔ کاربر و عیب‌یابیِ دنیای واقعی ارزشمندتر می‌شوند. پلهٔ ورودی را با پروژه‌های واقعیِ کامل (از طراحی تا تست) پر کن، نه فقط نوشتن کدهای تمرینی." },
+  { id:"care", lbl:"پزشکی، روان‌درمانی، آموزش و مراقبت", auto:22, aug:82, tip:"ارتباط انسانی، همدلی، معاینهٔ بالینی و مسئولیت اخلاقی پایین‌ترین خطر جایگزینی را دارند. AI در اینجا بهترین ابزار برای مرور پژوهش‌ها و کاهش کاغذبازی است." },
+  { id:"craft", lbl:"کارهای فنی، مهندسی میدانی و خدمات محلی", auto:18, aug:65, tip:"تأسیسات، برق، تعمیر، آشپزی، کشاورزی هوشمند و کارهای فیزیکی در دنیای واقعی بسیار مقاوم در برابر اتوماسیون نرم‌افزاری‌اند؛ افزودن سواد دیجیتال و مدیریت مالیِ شفاف درآمدشان را جهش می‌دهد." },
+  { id:"biz", lbl:"کسب‌وکار کوچک، فروش و مدیریت", auto:45, aug:88, tip:"بخش‌های تکراری (پاسخ به سوالات متداول، حسابداری پایه، تبلیغات ساده) با AI ارزان‌تر می‌شود؛ اما اعتمادسازی محلی، مذاکرهٔ واقعی و کیفیت خدمات انسانی مزیتِ بی‌رقیب تو می‌ماند." }
+];
+const aiWrap = document.getElementById("aiRoles");
+aiWrap.innerHTML = AI_ROLES.map((r, i) => `<button type="button" class="cbtn" data-ai="${r.id}" aria-pressed="${i===0}">${r.lbl}</button>`).join("");
+function renderAI(id) {
+  const r = AI_ROLES.find(x => x.id === id) || AI_ROLES[0];
+  document.getElementById("aiBars").innerHTML = `
+    <div class="ai-bar-row">
+      <div class="ai-bar-head"><span>فشار اتوماسیون بر بخش‌های تکراریِ این شغل</span><span style="color:#b45309">${fa(r.auto)}٪</span></div>
+      <div class="gauge-track" style="margin:0"><div class="gauge-fill" style="width:${r.auto}%;background:#b45309"></div></div>
+    </div>
+    <div class="ai-bar-row">
+      <div class="ai-bar-head"><span>ظرفیتِ جهش درآمد/کیفیت با ترکیبِ مهارت انسانی + AI</span><span style="color:#0a6b60">${fa(r.aug)}٪</span></div>
+      <div class="gauge-track" style="margin:0"><div class="gauge-fill" style="width:${r.aug}%;background:#0a6b60"></div></div>
+    </div>
+  `;
+  document.getElementById("aiOut").innerHTML = `<strong>نقشهٔ انطباق برای «${r.lbl}»:</strong><br>${r.tip}`;
+}
+aiWrap.addEventListener("click", ev => {
+  const b = ev.target.closest(".cbtn"); if (!b) return;
+  aiWrap.querySelectorAll(".cbtn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  renderAI(b.dataset.ai);
+});
+renderAI(AI_ROLES[0].id);
+
+/* === LAB 4: DIGITAL SHIELD CHECKLIST === */
+const SEC_ITEMS = [
+  "تأیید دومرحله‌ای (2FA) با اپلیکیشن (نه پیامک!) روی ایمیل و پیام‌رسان‌های اصلی فعال است.",
+  "برای حساب‌های مهم رمزهای جداگانه و طولانی دارم (نه یک رمز تکراری همه‌جا).",
+  "از VPNهای ناشناسِ رایگان که داده می‌فروشند پرهیز می‌کنم و فقط ابزارهای متن‌باز و معتبر می‌شناسم.",
+  "هویت و شمارهٔ شخصیِ روزمره را از فعالیت‌های عمومی یا نقد اجتماعی جدا نگه می‌دارم.",
+  "قبل از ارسال عکس/ویدیو، اطلاعات مکان (GPS/EXIF) و چهرهٔ افرادِ بی‌رضایت را پاک می‌کنم.",
+  "شماره‌های ضروری (۱۱۵، ۱۲۳، آشنایان امن) و فایل‌های حیاتی را آفلاین هم نگه داشته‌ام."
+];
+const KEY_SEC = "ds_lit_sec_v1";
+let secSaved = {};
+try { secSaved = JSON.parse(localStorage.getItem(KEY_SEC) || "{}"); } catch (e) {}
+const secGrid = document.getElementById("secGrid");
+secGrid.innerHTML = SEC_ITEMS.map((txt, i) => `
+  <label class="flag-item"><input type="checkbox" data-sc="${i}" ${secSaved[i] ? "checked" : ""}><span>${txt}</span></label>
+`).join("");
+function renderSec() {
+  const n = secGrid.querySelectorAll("input:checked").length;
+  document.getElementById("secScore").textContent = `${fa(n)} از ${fa(SEC_ITEMS.length)} انجام شده`;
+  document.getElementById("secOut").innerHTML = n === SEC_ITEMS.length
+    ? "<strong style='color:#15803d'>عالی!</strong> هر ۶ پایهٔ سپر دیجیتال را رعایت می‌کنی. این چک‌لیست را برای یک عضو خانواده هم بفرست."
+    : `تا الان <strong>${fa(n)} مورد</strong> را انجام داده‌ای؛ همین امروز فقط <b>یک موردِ تیک‌نخورده</b> (به‌ویژه فعال‌کردن تأیید دومرحله‌ایِ غیرپیامکی) را انجام بده تا ریسک هک و شنودت به‌شدت افت کند.`;
+}
+secGrid.addEventListener("change", () => {
+  const st = {};
+  secGrid.querySelectorAll("input").forEach(inp => { if (inp.checked) st[inp.dataset.sc] = 1; });
+  try { localStorage.setItem(KEY_SEC, JSON.stringify(st)); } catch (e) {}
+  renderSec();
+});
+renderSec();
+</script>
+</body>
+</html>
