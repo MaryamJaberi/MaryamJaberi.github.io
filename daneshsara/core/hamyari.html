@@ -73,13 +73,26 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   <h1>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم</h1>
   <p class="lead">این بخش جدا از لایه‌های پژوهشی است و برای <b>زندگی همین امروزِ مردم ایران</b> ساخته شده: کمک فوری در بحران، راهنماهای کاربردی که همه باید بدانند، تصمیم‌ها و برنامه‌های همیاریِ بی‌واسطه، و مسیر مستقیم برای رساندن مشکل‌های واقعی مردم به اولویت‌های دانش‌سرا.</p>
 
-  <nav class="pill-bar" aria-label="بخش‌های همیاری">
-    <a href="#urgent">کمک فوری و تاب‌آوری</a>
-    <a href="#must-know">داده‌هایی که همه باید بدانند</a>
-    <a href="#mutual-aid">دستِ هم را بگیریم و تصمیم‌های مهم</a>
-    <a href="#intake">ثبت مشکل یا نیاز مردم ایران</a>
-    <a href="#library">کتابخانهٔ راهنماهای عملی</a>
+  <nav class="ds-rail" aria-label="فصل‌های همیاری">
+    <a href="#act-triage"><i>۱</i>الان چه نیازی داری؟</a>
+    <a href="#urgent"><i>۲</i>کمک فوری</a>
+    <a href="#must-know"><i>۳</i>دانستنی‌های بقا</a>
+    <a href="#mutual-aid"><i>۴</i>دستِ هم را بگیریم</a>
+    <a href="#intake"><i>۵</i>ثبت مشکل و همکاری</a>
   </nav>
+
+  <section class="ds-act" id="act-triage" style="--ac:#2F6B4F">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۱ · قطب‌نمای ۳۰ ثانیه‌ایِ همین لحظه</span>
+      <h2>همین الان در چه حالی هستی؟ بزن تا مستقیم راهِ مناسب باز شود</h2>
+    </div>
+    <div class="ds-lab-btns" id="tri-btns">
+      <button type="button" class="ds-lab-btn" data-tr="0" aria-pressed="true">🚨 فشار شدید، ترس یا خطر فوری هست</button>
+      <button type="button" class="ds-lab-btn" data-tr="1" aria-pressed="false">🌿 خسته‌ام یا وسط یک رابطه و فشارِ روزمره‌ام</button>
+      <button type="button" class="ds-lab-btn" data-tr="2" aria-pressed="false">🤝 می‌خواهم مشکلی از ایران برسانم یا همکاری کنم</button>
+    </div>
+    <div class="ds-lab-out" id="tri-out"></div>
+  </section>
 
   <section class="disc-sec" id="urgent" style="--dc:#2F6B4F">
     <div class="disc-h"><h2>۱ · کمک فوری در بحران و سلامت روزمره</h2><span class="badge">دسترسی فوری</span></div>
@@ -144,15 +157,29 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
     </div>
   </section>
 
-  <section class="disc-sec" id="library" style="--dc:#8A5A2B">
-    <div class="disc-h"><h2>۵ · کتابخانه و منابعِ همیاری و راهنماهای عملی</h2><span class="badge">کتاب، جزوه و درس‌نامه</span></div>
-    <div class="chip-links">
-      <a href="../psy/tools/library.html">کتابخانهٔ روان‌شناسی و تاب‌آوری ←</a>
-      <a href="../atlas/library-plan.html#hall-psy">جزوه‌های ۸۵ جلسه‌ای مهارت‌های زندگی ←</a>
-      <a href="library.html">کتابخانهٔ کامل دانش‌سرا ←</a>
-    </div>
+  <section class="disc-sec" id="library" style="--dc:#6b4a2f">
+    <div class="disc-h"><h2>۵ · کتابخانه، جاهای خالی و متخصصانِ همیاری و سلامت روزمره</h2><span class="badge">قفسهٔ یکپارچه + آپلود</span></div>
+    <div data-ds-shelf data-scope="psy" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ تاب‌آوری و همیاری"></div>
   </section>
 </main>
+<script>
+(()=>{
+  const TRI = [
+    "<b>اول ایمنی و آرام‌کردنِ لحظه:</b> اگر در ایران هستی: <b>اورژانس ۱۱۵</b>، <b>اورژانس اجتماعی ۱۲۳</b>، <b>پلیس ۱۱۰</b>. اگر نفس‌تنگ یا وحشت‌زده‌ای، اول راهنمای آرام و گام‌به‌گامِ <a href='../psy/topics/crisis.html'><b>کمک فوری در بحران روانی ←</b></a> را باز کن و خودت را به یک آدمِ امن برسان.",
+    "<b>اگر مدام احساسِ کوچکی، تقصیر یا فرسودگی می‌کنی:</b> <a href='../psy/narcissism.html'><b>داستان تعاملی خودشیفتگی و کنترل ←</b></a> را باز کن (۶۰ ثانیه نبض‌سنجِ دوطرفه + جمله‌های آمادهٔ مرزگذاری)، یا از <a href='../psy/tools/'>جعبهٔ ابزارهای روان‌شناسی</a> کمک بگیر.",
+    "<b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>فرم ثبت بی‌نام مشکل مردم ایران</b></a> بنویس چه گره‌ای در زندگی مردم هست، یا در <a href='library.html#needs'><b>کتابخانه</b></a> کتاب و سخنرانیِ خالی را آپلود کن و متخصص معرفی کن."
+  ];
+  const tb = document.getElementById("tri-btns"), to = document.getElementById("tri-out");
+  if (tb && to) {
+    const sh = i => {
+      tb.querySelectorAll("[data-tr]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.tr) === i)));
+      to.innerHTML = TRI[i] || TRI[0];
+    };
+    tb.addEventListener("click", e => { const b = e.target.closest("[data-tr]"); if (b) sh(Number(b.dataset.tr)); });
+    sh(0);
+  }
+})();
+</script>
 <script>
 (()=>{
   const KEY="ds-hamyari-intake-v1";

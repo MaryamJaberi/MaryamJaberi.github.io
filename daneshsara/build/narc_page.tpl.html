@@ -5,124 +5,164 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>پروندهٔ خودشیفتگی و کنترل | ویکی روان‌شناسی | دانش‌سرا</title>
-<meta name="description" content="راهنمای ساده، داستانی و علمی در __NQ__ پرسش و __N__ مدخل دربارهٔ خودشیفتگی و کنترل در رابطه، خانواده و کار: با مثال‌های واقعی، فرق دعوای عادی و قدم‌های عملی روزمره.">
+<meta name="description" content="روایت تعاملی، داستانی و علمی در __NQ__ پرسش، ۶ آزمایشگاه زنده و __N__ مدخل دربارهٔ خودشیفتگی و کنترل در رابطه، خانواده و کار: با آزمون فوری، نمودارها، داستان‌های واقعی و قدم‌های عملی.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <link rel="stylesheet" href="tools/narc-cite.css">
 <style>
 :root{--c:var(--fam-psy)}
-h1{font-size:clamp(2rem,5vw,3.1rem);margin:var(--s6) 0 var(--s3);line-height:1.3;text-wrap:balance}
-p.lead{color:var(--ink-2);max-width:48em;line-height:2.05;margin:0 0 var(--s4);font-size:1.06rem}
-.quick{padding:18px 20px;border-radius:var(--r-lg);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--surface));margin:0 0 var(--s5)}
-.quick h2{font-size:1.15rem;margin:0 0 6px;color:var(--ink)}
-.quick p{margin:0 0 12px;font-size:var(--small);color:var(--ink-2);line-height:1.85}
+h1{font-size:clamp(1.9rem,4.8vw,3rem);margin:var(--s5) 0 var(--s3);line-height:1.3;text-wrap:balance}
+p.lead{color:var(--ink-2);max-width:52em;line-height:2.02;margin:0 0 var(--s4);font-size:1.05rem}
+.story-hero{padding:22px 24px;border-radius:18px;border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--c) 8%,var(--surface)),var(--surface));margin:0 0 var(--s4);display:grid;gap:12px}
+.story-kicker{display:inline-flex;align-items:center;gap:6px;width:fit-content;font-size:.76rem;font-weight:800;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--c)}
+.quick{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);margin:0 0 var(--s4)}
+.quick h2{font-size:1.06rem;margin:0 0 6px;color:var(--ink)}
+.quick p{margin:0 0 10px;font-size:var(--small);color:var(--ink-2);line-height:1.85}
 .qdoors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
-.qdoor{display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-strong);border-inline-start:4px solid var(--dc,var(--c));background:var(--surface);text-decoration:none;color:var(--ink);line-height:1.7}
+.qdoor{display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line-strong);border-inline-start:4px solid var(--dc,var(--c));background:var(--paper);text-decoration:none;color:var(--ink);line-height:1.7}
 .qdoor:hover{border-color:var(--dc,var(--c))}
-.qdoor b{font-size:.94rem}.qdoor span{font-size:.82rem;color:var(--ink-2)}
-.cmp-box{margin:0 0 var(--s5);padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface)}
-.cmp-box h2{font-size:1.12rem;margin:0 0 6px}
-.cmp-box p{margin:0 0 12px;font-size:var(--small);color:var(--ink-2);line-height:1.85}
+.qdoor b{font-size:.92rem}.qdoor span{font-size:.8rem;color:var(--ink-2)}
+.cmp-box{margin:0 0 var(--s4);padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface)}
+.cmp-box h2{font-size:1.08rem;margin:0 0 6px}
+.cmp-box p{margin:0 0 10px;font-size:var(--small);color:var(--ink-2);line-height:1.85}
 .cmp-wrap{overflow-x:auto}
-table.cmp{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.85}
-table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+table.cmp{width:100%;border-collapse:collapse;font-size:.87rem;line-height:1.85}
+table.cmp th,table.cmp td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 table.cmp th{background:var(--paper);font-weight:700}
 table.cmp tr:last-child td{border-bottom:0}
-.note{padding:var(--s4);border-radius:var(--r-md);font-size:var(--small);line-height:1.95;color:var(--ink-2);max-width:60em;margin:0 0 var(--s3)}
+.note{padding:var(--s4);border-radius:var(--r-md);font-size:var(--small);line-height:1.95;color:var(--ink-2);max-width:64em;margin:0 0 var(--s3)}
 .note.w{background:color-mix(in srgb,var(--warn) 10%,var(--paper));border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line))}
 .note.r{background:color-mix(in srgb,#9a2f2f 9%,var(--paper));border:1px solid color-mix(in srgb,#9a2f2f 40%,var(--line))}
 .note.r a{color:#9a2f2f;font-weight:700}
-@media (prefers-color-scheme:dark){.note.r a{color:#f09595}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .note.r a{color:#f09595}}
+:root[data-theme=dark] .note.r a{color:#f09595}
 .note.g{background:var(--surface);border:1px solid var(--line)}
 .stats{display:flex;gap:22px;flex-wrap:wrap;margin:var(--s4) 0;padding:var(--s3) 0;border-block:1px solid var(--line)}
 .stats div b{display:block;font-size:1.45rem;color:var(--c);line-height:1.1;font-variant-numeric:tabular-nums}
 .stats div span{font-size:.82rem;color:var(--ink-3)}
-.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin:var(--s5) 0 var(--s7)}
-.mapgrid .m{display:block;padding:16px 18px;border:1px solid var(--line);border-top:4px solid var(--k);border-radius:var(--r-lg);text-decoration:none;color:inherit;background:var(--surface);transition:transform .15s}
-.mapgrid .m:hover{transform:translateY(-2px);border-color:var(--k);border-top-color:var(--k)}
-.mapgrid .m b{display:block;font-size:1.02rem;margin-bottom:5px;color:var(--k)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin:var(--s4) 0 var(--s5)}
+.mapgrid .m{display:block;padding:14px 16px;border:1px solid var(--line);border-top:4px solid var(--k);border-radius:var(--r-lg);text-decoration:none;color:inherit;background:var(--surface);transition:transform .15s}
+.mapgrid .m:hover{transform:translateY(-2px);border-color:var(--k)}
+.mapgrid .m b{display:block;font-size:.98rem;margin-bottom:4px;color:var(--k)}
 .mapgrid .m i{font-style:normal;font-size:var(--chip);color:var(--ink-3)}
-section.grp{padding-block:var(--s6);border-top:1px solid var(--line)}
-section.grp header{margin-bottom:var(--s4)}
+section.grp{padding-block:var(--s5);border-top:1px solid var(--line)}
+section.grp header{margin-bottom:var(--s3)}
 section.grp h2{font-size:var(--h2);margin:0 0 6px;color:var(--k)}
 section.grp header p{margin:0;color:var(--ink-2);max-width:48em;line-height:1.95}
-.ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.ent{display:block;padding:16px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:var(--r-lg);background:var(--surface);text-decoration:none;color:inherit}
+.ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.ent{display:block;padding:14px 16px;border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:var(--r-lg);background:var(--surface);text-decoration:none;color:inherit}
 .ent:hover{border-color:var(--k)}
-.ent b{display:block;font-size:1.04rem;margin-bottom:7px;line-height:1.55}
-.ent span{display:block;font-size:var(--small);color:var(--ink-2);line-height:1.9;margin-bottom:8px}
+.ent b{display:block;font-size:1rem;margin-bottom:6px;line-height:1.55}
+.ent span{display:block;font-size:var(--small);color:var(--ink-2);line-height:1.85;margin-bottom:7px}
 .ent i{font-style:normal;font-size:var(--chip);color:var(--ink-3)}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
-.tool{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-lg);background:color-mix(in srgb,var(--fam-psy) 7%,var(--paper));text-decoration:none;color:inherit}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tool{display:block;padding:15px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:color-mix(in srgb,var(--fam-psy) 7%,var(--paper));text-decoration:none;color:inherit}
 .tool:hover{border-color:var(--c)}
-.tool .ttag{display:inline-block;font-style:normal;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);margin-bottom:8px}
-.tool b{display:block;font-size:1.06rem;color:var(--c);margin-bottom:6px}
-.tool span{font-size:var(--small);color:var(--ink-2);line-height:1.9}
+.tool .ttag{display:inline-block;font-style:normal;font-size:.73rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink-2);margin-bottom:7px}
+.tool b{display:block;font-size:1.02rem;color:var(--c);margin-bottom:5px}
+.tool span{font-size:var(--small);color:var(--ink-2);line-height:1.85}
 ul.gaps{margin:10px 0 0;padding-inline-start:1.1em;display:grid;gap:9px;max-width:52em}
 ul.gaps li{font-size:var(--small);color:var(--ink-2);line-height:1.9}
-.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:0 0 var(--s4)}
+.myths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:0 0 var(--s4)}
 .myth{padding:13px 15px;border-radius:12px;border:1px solid var(--line);border-inline-start:4px solid #8a6d3b;background:var(--surface);font-size:var(--small);line-height:1.85;color:var(--ink-2)}
 .myth b{display:block;color:var(--ink);margin-bottom:4px}
-.spine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:var(--s4) 0 var(--s4)}
-.spine .sp{display:block;padding:14px 16px;border:1px solid var(--line);border-top:4px solid var(--k);border-radius:var(--r-lg);text-decoration:none;color:inherit;background:var(--surface);transition:transform .15s}
-.spine .sp:hover{transform:translateY(-2px);border-color:var(--k);border-top-color:var(--k)}
-.spine .sp i{font-style:normal;display:block;font-size:var(--chip);color:var(--k);font-weight:650;margin-bottom:4px}
-.spine .sp b{display:block;font-size:.97rem;line-height:1.6;margin-bottom:5px}
-.spine .sp span{font-size:var(--chip);color:var(--ink-3)}
 .qctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 var(--s3)}
-.qctrl button{font:inherit;font-size:.84rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.qctrl button{font:inherit;font-size:.83rem;min-height:36px;padding:5px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
 .qctrl button:hover{border-color:var(--c);color:var(--c)}
 .qctrl span{font-size:.82rem;color:var(--ink-3)}
-section.st{padding-block:var(--s6);border-top:1px solid var(--line)}
-section.st header{margin-bottom:var(--s4)}
-section.st .sn{display:inline-block;font-size:var(--chip);color:var(--k);font-weight:650;border:1px solid color-mix(in srgb,var(--k) 40%,var(--line));border-radius:var(--r-full);padding:2px 12px;margin-bottom:10px}
-section.st h2{font-size:var(--h2);margin:0;color:var(--k);line-height:1.4}
-details.q{border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:var(--r-lg);background:var(--surface);margin-bottom:14px;overflow:hidden}
-details.q>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:baseline}
+section.st{margin:0 0 var(--s6);padding:20px 22px;border-radius:18px;border:1px solid var(--line);border-top:4px solid var(--k);background:var(--surface);scroll-margin-top:110px;display:grid;gap:14px}
+section.st header{display:grid;gap:6px}
+section.st .sn{display:inline-flex;width:fit-content;font-size:var(--chip);color:var(--k);font-weight:700;background:color-mix(in srgb,var(--k) 11%,var(--paper));border-radius:var(--r-full);padding:2px 12px}
+section.st h2{font-size:clamp(1.2rem,2.6vw,1.5rem);margin:0;color:var(--ink);line-height:1.45}
+.st-intro{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.95;max-width:66ch}
+details.q{border:1px solid var(--line);border-inline-start:4px solid var(--k);border-radius:14px;background:var(--paper);overflow:hidden}
+details.q>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:baseline}
 details.q>summary::-webkit-details-marker{display:none}
 details.q>summary::after{content:"＋";margin-inline-start:auto;color:var(--ink-3);line-height:1;flex:0 0 auto;font-size:1.1rem}
 details.q[open]>summary::after{content:"−"}
 details.q>summary:hover{background:color-mix(in srgb,var(--k) 5%,var(--surface))}
-details.q .n{flex:0 0 auto;font-size:var(--chip);color:var(--k);font-weight:700;font-variant-numeric:tabular-nums}
-details.q>summary b{font-size:1.05rem;line-height:1.65}
-.qb{padding:0 18px 18px;display:grid;gap:14px}
-.qb .ans{display:grid;gap:10px;max-width:50em}
-.qb .ans p{margin:0;line-height:2.05;color:var(--ink-2)}
+details.q .n{flex:0 0 auto;font-size:var(--chip);color:var(--k);font-weight:800;font-variant-numeric:tabular-nums}
+details.q>summary b{font-size:1rem;line-height:1.65}
+.qb{padding:0 16px 16px;display:grid;gap:12px}
+.qb .ans{display:grid;gap:9px;max-width:54em}
+.qb .ans p{margin:0;line-height:2;color:var(--ink-2)}
 .qb .ans b{color:var(--ink)}
-.story-ex{background:color-mix(in srgb,#B4532A 8%,var(--paper));border:1px solid color-mix(in srgb,#B4532A 30%,var(--line));border-inline-start:4px solid #B4532A;border-radius:var(--r-md);padding:13px 15px;font-size:var(--small);line-height:1.95;color:var(--ink-2);max-width:50em}
-.story-ex>b{display:block;font-size:.82rem;color:#9A3F1A;font-weight:700;margin-bottom:6px}
-@media (prefers-color-scheme:dark){.story-ex>b{color:#F0A684}}
+.story-ex{background:color-mix(in srgb,#B4532A 8%,var(--surface));border:1px solid color-mix(in srgb,#B4532A 28%,var(--line));border-inline-start:4px solid #B4532A;border-radius:var(--r-md);padding:12px 14px;font-size:var(--small);line-height:1.95;color:var(--ink-2);max-width:54em}
+.story-ex>b{display:block;font-size:.8rem;color:#9A3F1A;font-weight:800;margin-bottom:5px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .story-ex>b{color:#F0A684}}
+:root[data-theme=dark] .story-ex>b{color:#F0A684}
 .story-ex a{color:var(--primary);font-weight:600}
-.today{background:color-mix(in srgb,var(--ok) 9%,var(--paper));border:1px solid color-mix(in srgb,var(--ok) 34%,var(--line));border-inline-start:4px solid var(--ok);border-radius:var(--r-md);padding:13px 15px;font-size:var(--small);line-height:1.95;color:var(--ink-2);max-width:50em}
-.today>b{display:block;font-size:.82rem;color:var(--ok);font-weight:700;margin-bottom:6px}
-.tcta{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ok);color:#fff;text-decoration:none;font-size:.84rem;font-weight:700}
-.qlinks{display:flex;gap:8px;flex-wrap:wrap}
-.qlinks a{font-size:var(--chip);padding:4px 12px;border-radius:var(--r-full);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink-2)}
+.today{background:color-mix(in srgb,var(--ok) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 34%,var(--line));border-inline-start:4px solid var(--ok);border-radius:var(--r-md);padding:12px 14px;font-size:var(--small);line-height:1.95;color:var(--ink-2);max-width:54em}
+.today>b{display:block;font-size:.8rem;color:var(--ok);font-weight:800;margin-bottom:5px}
+.tcta{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ok);color:#fff;text-decoration:none;font-size:.83rem;font-weight:700}
+.qlinks{display:flex;gap:7px;flex-wrap:wrap}
+.qlinks a{font-size:var(--chip);padding:3px 11px;border-radius:var(--r-full);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink-2);background:var(--surface)}
 .qlinks a:hover{border-color:var(--k);color:var(--k)}
 details.made{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:0;margin-top:var(--s3)}
-details.made>summary{cursor:pointer;padding:14px 18px;font-size:var(--small);color:var(--ink);font-weight:600}
-details.made .mb{padding:0 18px 18px;font-size:var(--small);line-height:1.95;color:var(--ink-2)}
+details.made>summary{cursor:pointer;padding:13px 16px;font-size:var(--small);color:var(--ink);font-weight:600}
+details.made .mb{padding:0 16px 16px;font-size:var(--small);line-height:1.95;color:var(--ink-2)}
 .tool.stories{border-inline-start:4px solid var(--story,#B4532A)}
 .pill{display:inline-block;font-size:var(--chip);padding:2px 10px;border-radius:var(--r-full);border:1px solid var(--line-strong);color:var(--ink-3);margin-inline-end:6px}
+/* آزمایشگاه‌های زندهٔ وسط داستان */
+.nlab{padding:16px 18px;border-radius:15px;border:1.5px solid color-mix(in srgb,var(--k) 35%,var(--line));background:color-mix(in srgb,var(--k) 5%,var(--paper));display:grid;gap:12px}
+.nlab-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.nlab-h h3{margin:0;font-size:1rem;color:var(--ink)}
+.nlab-tag{font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);color:var(--k)}
+.nlab-sub{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.8}
+.pulse-list{display:grid;gap:8px}
+.pulse-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:.86rem}
+.pulse-row .ptxt{flex:1 1 240px;line-height:1.7;color:var(--ink)}
+.pulse-btns{display:flex;gap:6px;flex:none}
+.pbtn{font:inherit;font-size:.77rem;font-weight:700;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.pbtn[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.pbtn.me[aria-pressed=true]{background:#7a5ea8;border-color:#7a5ea8;color:#fff}
+.pulse-res{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;gap:8px;font-size:.86rem;line-height:1.85}
+.wave-svg{width:100%;height:auto;max-height:175px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:block}
+.dec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px}
+.dec-card{text-align:start;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;gap:6px;line-height:1.75}
+.dec-card:hover,.dec-card[aria-expanded=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 6%,var(--surface))}
+.dec-card .dq{font-weight:700;font-size:.9rem}
+.dec-card .da{font-size:.82rem;color:var(--ink-2);padding-top:6px;border-top:1px dashed var(--line)}
+.tri-wrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:700px){.tri-wrap{grid-template-columns:1fr} section.st{padding:14px}}
+.script-box{padding:13px 15px;border-radius:12px;border:1.5px solid var(--ok);background:var(--surface);display:grid;gap:8px}
+.script-quote{font-size:1rem;font-weight:700;color:var(--ink);line-height:1.85;padding:8px 12px;border-radius:9px;background:color-mix(in srgb,var(--ok) 9%,var(--paper));border-inline-start:4px solid var(--ok)}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.ev-card{padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;gap:8px;align-content:start}
+.ev-card b{font-size:.9rem;color:var(--ink)}
+.ev-card p{margin:0;font-size:.81rem;color:var(--ink-2);line-height:1.8}
 </style>
 </head>
-<body>
+<body data-ds-disc="psy">
 <main class="wrap" id="main">
-<h1>پروندهٔ خودشیفتگی و کنترل</h1>
-<p class="lead">اگر وسط یک رابطه، خانواده یا محل کار گیر افتاده‌ای و مدام حس می‌کنی داری کوچک می‌شوی، همه‌اش تقصیر تو می‌افتد یا به حافظه و عقل خودت شک کرده‌ای — این صفحه برای توست، با <b>داستان‌های واقعی، مثال‌های ملموس و قدم‌های دقیق</b>. و از آن طرف هم کمک می‌کند ببینی نکند خودِ ما ناخواسته در یکی از نقش‌هایمان همین کار را می‌کنیم.</p>
+<div class="story-hero">
+  <span class="story-kicker">روایتِ تعاملی · ۶ فصل با ۶ آزمایشگاه زنده، نمودار و __NQ__ پرسش</span>
+  <h1>پروندهٔ خودشیفتگی و کنترل</h1>
+  <p class="lead">اگر وسط یک رابطه، خانواده یا محل کار گیر افتاده‌ای و مدام حس می‌کنی داری کوچک می‌شوی، همه‌اش تقصیر تو می‌افتد یا به حافظه و عقل خودت شک کرده‌ای — این صفحه مثل یک <b>داستانِ گام‌به‌گام با آزمایش‌های زنده وسط روایت</b> کنارت است تا ببینی دقیقاً چه اتفاقی دارد می‌افتد، چطور بیرون بیایی، و در پایان هم ببینی این الگو چطور به زخم‌های بزرگ‌تر ایران وصل می‌شود.</p>
+</div>
+
+<nav class="ds-rail" aria-label="فصل‌های داستان خودشیفتگی و کنترل">
+  <a href="#s1"><i>۱</i>من کجاشم؟</a>
+  <a href="#s2"><i>۲</i>قمار محبت و مثلث</a>
+  <a href="#s3"><i>۳</i>ریشه‌ها و شواهد</a>
+  <a href="#s4"><i>۴</i>گازلایتینگ و اثرش</a>
+  <a href="#s5"><i>۵</i>آینهٔ خودمان</a>
+  <a href="#s6"><i>۶</i>الان چه بگویم؟</a>
+  <a href="#ds-story-finale"><i>۷</i>گره‌های ایران و همکاری</a>
+</nav>
 
 <section class="quick" aria-label="شروع سریع در ۳۰ ثانیه">
-  <h2>اگر الان خسته یا گیجی و حوصلهٔ متن بلند نداری، از یکی از این ۴ دکمه شروع کن:</h2>
-  <p>لازم نیست همهٔ این صفحه را یک‌جا بخوانی. هر کدام که دقیقاً دردِ امروز توست را بزن:</p>
+  <h2>اگر الان خسته یا گیجی، مستقیم برو سرِ همان لحظه‌ای که در آنی:</h2>
+  <p>لازم نیست همهٔ صفحه را یک‌جا بخوانی. هر کدام که دقیقاً دردِ امروز توست را بزن:</p>
   <div class="qdoors">
-    <a class="qdoor" href="tools/control-check.html" style="--dc:#4867a8"><b>۱ · نمی‌دانم کنترل می‌شوم یا حساسم&nbsp;←</b><span>آزمون ۵ دقیقه‌ای و بی‌نام از دو طرف (نه برچسب، فقط رفتار)</span></a>
-    <a class="qdoor" href="tools/say.html" style="--dc:#2f6b4f"><b>۲ · وسط دعوا یا فشارم؛ چه بگویم؟&nbsp;←</b><span>جمله‌های کوتاه و آماده برای ۱۲ موقعیت سختِ روزمره</span></a>
-    <a class="qdoor" href="#s2" style="--dc:#8a4a6b"><b>۳ · چرا همه‌اش مقصر و گیج می‌شوم؟&nbsp;←</b><span>داستان و توضیح سادهٔ قمارِ محبت، گازلایتینگ و وارونه‌کردن تقصیر</span></a>
+    <a class="qdoor" href="#lab-pulse" style="--dc:#4867a8"><b>۱ · نبض‌سنجِ ۶۰ ثانیه‌ایِ همین صفحه&nbsp;←</b><span>۶ رفتار واقعی از دو طرف — همین‌جا بسنج</span></a>
+    <a class="qdoor" href="#lab-script" style="--dc:#2f6b4f"><b>۲ · وسط دعوا یا فشارم؛ چه بگویم؟&nbsp;←</b><span>کارگاه زندهٔ جملهٔ مرزگذاری با ۳ شدت</span></a>
+    <a class="qdoor" href="#lab-wave" style="--dc:#8a4a6b"><b>۳ · چرا همه‌اش گیج و مقصر می‌شوم؟&nbsp;←</b><span>شبیه‌ساز قمار محبت + رمزگشای گازلایتینگ</span></a>
     <a class="qdoor" href="topics/crisis.html" style="--dc:#9a2f2f"><b>۴ · ترس، تهدید یا خشونت هست&nbsp;←</b><span>راهنمای گام‌به‌گام ایمنی و کمک فوری (۱۱۵ و ۱۲۳)</span></a>
   </div>
 </section>
 
 <section class="cmp-box" aria-label="فرق دعوای عادی با الگوی کنترل">
-  <h2>به زبان خیلی ساده: فرق «دعوای عادیِ دو آدم خسته» با «الگوی کنترل و خودشیفتگی» چیست؟</h2>
+  <h2>قبل از شروع داستان: فرق «دعوای عادی دو آدم خسته» با «الگوی کنترل» چیست؟</h2>
   <p>همهٔ ما بعضی روزها بداخلاق و خسته‌ایم. این جدول ۴ سطری کمک می‌کند دعوای معمولی را با الگوی آسیب‌زننده قاطی نکنی:</p>
   <div class="cmp-wrap">
     <table class="cmp">
@@ -139,29 +179,26 @@ details.made .mb{padding:0 18px 18px;font-size:var(--small);line-height:1.95;col
 
 <div class="note r"><b>اگر در خطر هستید، ترتیب کارها فرق می‌کند.</b> جایی که ترس، تهدید، آسیب بدنی، کنترل پول و رفت‌وآمد یا تعقیب در کار است، موضوع ایمنی است نه مهارت گفت‌وگو؛ و دورهٔ جدا شدن، پرخطرترین دوره است. برنامه‌ریزی، آدم‌های مطمئن بیرون از رابطه و کمک حرفه‌ای، مقدم بر هر تمرین دیگری است. <a href="topics/crisis.html">باز کردن راهنمای کمک فوری و ایمنی (۱۱۵ و ۱۲۳) ←</a></div>
 
-<div class="note w"><b>سه قاعده که این پرونده بر آن‌ها ایستاده است:</b><br>
-۱. <b>رفتار، نه برچسب.</b> از راه دور نمی‌شود کسی را تشخیص داد، و برچسب هم چیزی را درست نمی‌کند. آنچه می‌شود دید و شمرد، رفتار است.<br>
-۲. <b>هر دو طرف.</b> هر ابزار این پرونده دو سو دارد: «با من چه می‌شود» و «من چه می‌کنم». اگر فقط یکی را نگاه کنید، نیمی از تصویر را دیده‌اید.<br>
-۳. <b>روراستی با شواهد.</b> هرجا ادعای اینترنتی پشتوانهٔ علمی ندارد، صریح نوشته‌ایم.</div>
+<div class="note w"><b>سه قاعده که این روایت بر آن‌ها ایستاده است:</b>
+۱. <b>رفتار، نه برچسب</b> (آنچه می‌شود دید و شمرد، رفتار است نه تشخیص از راه دور).
+۲. <b>هر دو طرف</b> («با من چه می‌شود» و «من چه می‌کنم»).
+۳. <b>روراستی با شواهد</b> (هرجا ادعای اینترنتی پشتوانهٔ علمی ندارد، صریح نوشته‌ایم).</div>
 
-<h2 style="font-size:var(--h3);margin:var(--s6) 0 var(--s2)">__NQ__ پرسشِ واقعی، در شش ایستگاه (هر کدام با داستان + قدمِ دقیق)</h2>
-<p class="lead" style="font-size:1rem">زیر هر سؤال سه بخشِ کامل هست: <b>توضیح روشن</b>، <b>یک داستان یا صحنهٔ واقعی</b>، و <b>قدمِ دقیق و آماده برای همین امروز</b>. دو پرسشِ اول و سوم برای نمونه باز گذاشته شده‌اند:</p>
-<div class="spine">__SPINE__</div>
 <div class="qctrl">
   <button type="button" id="openAllQ">باز کردن همهٔ ۲۰ پرسش</button>
   <button type="button" id="closeAllQ">بستن همه</button>
-  <span>یا روی هر پرسش جداگانه بزن تا باز و بسته شود.</span>
+  <span>وسط هر فصل، آزمایشگاهِ زنده و نمودارِ همان بخش را هم امتحان کن.</span>
 </div>
 
 __QUESTIONS__
 
 <section class="grp" style="--k:var(--fam-psy)" id="tools-sec">
-<header><h2>ابزارهای عملی و ۲۸ داستان واقعی (کاملاً بی‌نام و آفلاین)</h2><p>هیچ‌کدام تشخیص پزشکی نیستند و هیچ پاسخی ذخیره یا به جایی فرستاده نمی‌شود. روی هر کارت زمان و کاربردش نوشته شده است:</p></header>
+<header><h2>همهٔ ۱۰ ابزارِ کامل و ۲۸ داستان واقعی (کاملاً بی‌نام و آفلاین)</h2><p>اگر خواستی عمیق‌تر بروی، هر ابزار نسخهٔ کاملِ همان آزمایشگاه‌های وسط داستان است:</p></header>
 <div class="tools">__TOOLS__</div>
 </section>
 
 <section class="grp" style="--k:var(--ink-3)">
-<header><h2>پشتوانهٔ علمی و نقشهٔ __N__ مدخل</h2><p>اگر حوصلهٔ خواندن عمیق‌تر داری یا منبع علمی می‌خواهی، همهٔ مدخل‌ها بر پایهٔ موضوع اینجا دسته‌بندی شده‌اند.</p></header>
+<header><h2>پشتوانهٔ علمی: __N__ مدخل و __NSRC__ منبع داوری‌شده</h2><p>اگر منبع علمی یا جزئیات پژوهش می‌خواهی، همهٔ مدخل‌ها بر پایهٔ موضوع اینجا دسته‌بندی شده‌اند.</p></header>
 <div class="stats">
  <div><b>__N__</b><span>مدخل آموزشی</span></div>
  <div><b>__NSRC__</b><span>منبع علمی</span></div>
@@ -171,32 +208,56 @@ __QUESTIONS__
  <div><b>__T2__</b><span>مقالهٔ داوری‌شده</span></div>
 </div>
 <div class="mapgrid">__MAP__</div>
-</section>
-
-__GROUPS__
-
-<section class="grp" style="--k:#8a6d3b">
-<header><h2>۴ باورِ معروفِ اینترنتی که پژوهش علمی ردشان کرده (روراستی با شواهد)</h2><p>در اینستاگرام و یوتیوب دربارهٔ خودشیفتگی حرف‌های قطعی زیاد است؛ اینجا صریح می‌گوییم کدام‌ها پشتوانه ندارند:</p></header>
-<div class="myths">
-  <div class="myth"><b>۱ · «این نسل همه خودشیفته شده‌اند!»</b>در بزرگ‌ترین بررسی جهانی روی نیم‌میلیون نفر در ۴۰ سال، نمرهٔ خودشیفتگی نه تنها بالا نرفته بلکه کمی پایین هم آمده است.</div>
-  <div class="myth"><b>۲ · «۸۰٪ ارثی است و هیچ‌وقت عوض نمی‌شود!»</b>همان پژوهشگران در نمونهٔ بزرگ‌تر عدد را ۲۴٪ یافتند؛ و ارثی‌بودن اصلاً به معنای تغییرناپذیری نیست (مثل قد).</div>
-  <div class="myth"><b>۳ · «زن‌ها دقیقاً ۷ بار برمی‌گردند!»</b>این عدد هیچ منبع پژوهشی ندارد؛ رفت‌وبرگشت در جدایی واقعی است، اما عدد «۷ بار» فقط در بروشورها دست‌به‌دست شده.</div>
-  <div class="myth"><b>۴ · «همهٔ رابطه‌ها دقیقاً ۵ یا ۷ مرحله دارند!»</b>الگوهای تکراری (مثل قمار محبت و جداسازی) واقعی‌اند، اما هیچ عدد قطعی برای تعداد مراحل یا سال‌های رابطه ثابت نشده است.</div>
-</div>
+<details class="made"><summary>نمایش همهٔ __N__ مدخلِ علمی به تفکیک ۱۰ گروه ▾</summary><div class="mb">__GROUPS__</div></details>
 <details class="made"><summary>برای پژوهشگران: فهرست ۱۴ گزارهٔ «تکرارنشده» یا «محل بحث» در مدخل‌ها</summary>
 <div class="mb">
 <ul class="gaps">__GAPS__</ul>
-<p class="note g" style="margin-top:var(--s4)"><b>چیزهایی که این‌جا نیست:</b> آمار ایران در این صفحه نمی‌آید؛ جایش لایهٔ ایران است. برآوردهای قتل ناموسی در ایران برای دوره‌های هم‌پوشان بین ۲۹ تا ۴۵۰ در سال نوسان دارند و خودِ این پراکندگی یعنی شمار معتبری وجود ندارد. «فرزند طلایی / سپر بلا» در هیچ پژوهشی سنجیده نشده و برای خودِ رفتار کنترل‌گرانه هیچ‌کس وراثت‌پذیری را اندازه نگرفته است.</p>
+<p class="note g" style="margin-top:var(--s4)"><b>چیزهایی که این‌جا نیست:</b> آمار ایران در این صفحه نمی‌آید؛ جایش لایهٔ ایران است. برآوردهای قتل ناموسی در ایران برای دوره‌های هم‌پوشان بین ۲۹ تا ۴۵۰ در سال نوسان دارند و خودِ این پراکندگی یعنی شمار معتبری وجود ندارد. «فرزند طلایی / سپر بلا» در هیچ پژوهشی سنجیده نشده است.</p>
 </div></details>
-<details class="made"><summary>این پرونده چطور ساخته و بازنویسی شد</summary>
-<div class="mb">برنامهٔ اول نوشته شد، بعد صادقانه نقد شد و با افزودن داستان‌های ملموس، دیالوگ‌های روزمره، جدول فرق دعوای عادی با کنترل، قدم‌های عملی گام‌به‌گام، و بازبینی منابع علمی بازنویسی شد. متن کامل طرح اولیه در <a href="../data/psy/dossiers/narcissism.plan.html">پروندهٔ طرح</a> هست.</div></details>
 </section>
 
-<section class="grp" style="--k:var(--ink-3)">
-<header><h2>دربارهٔ این پرونده</h2></header>
-<p class="lead" style="font-size:1rem">متن‌ها خلاصه‌ای آموزشی از اجماع علمی و منابع نام‌برده‌اند، نه مشاوره یا درمان. <span class="pill">رفتار، نه برچسب</span><span class="pill">هر دو طرف</span><span class="pill">شواهد با درجه</span></p>
-<p class="lead" style="font-size:1rem">مثلث نمایشی © استیون کارپمن (۱۹۶۸)؛ «مثلث توانمندسازی» © دیوید امرالد. هیچ پرسشنامهٔ دارای حق نشر در ابزارها بازتولید نشده است؛ جمله‌های خودسنجی از روی تعریف سازه‌ها نوشته شده‌اند.</p>
+<section id="ds-story-finale" class="ds-finale" aria-label="گره‌های ایران، کتابخانه و دعوت به همکاری">
+  <div class="ds-finale-top">
+    <span class="ds-finale-kick">فصلِ پایانی · از خانه تا جامعهٔ ایران و دعوت به همکاری</span>
+    <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="../iran/problems.html#d-psy">آسیب‌های روان‌شناسی در ایران ←</a>
+  </div>
+  <h2>اما این داستان فقط توی چهاردیواری خانه نمی‌ماند؛ گره‌های باز و جای همکاریِ تو کجاست؟</h2>
+  <p class="ds-finale-lead">الگوی کنترل، قهرِ تنبیهی، ترس از «آبرو» و وارونه‌کردن تقصیر، همان چرخه‌ای است که در مقیاس بزرگ‌تر جامعه و ساختار قدرت ایران هم بازتولید می‌شود. برای تکمیل این پرونده هنوز به داده‌های بومی، کتاب‌های خالی و بازبینیِ متخصصان نیاز داریم:</p>
+  <div class="ds-finale-grid">
+    <div class="ds-fcard">
+      <h3>۱ · گره‌ها و مشکل‌های موجود در ایران</h3>
+      <ul>
+        <li>نبود آمار رسمی و مستقل برای خشونت خانگی، کنترل مالی و قتل‌های ناموسی در ایران</li>
+        <li>کمبود راهنماهای عملی و امن به زبان فارسی برای کسانی که امکان جدایی فوری ندارند</li>
+        <li>نبود دسترسی رایگان و بی‌خطر به روان‌درمانگرِ آگاه از تروما در شهرهای کوچک</li>
+      </ul>
+    </div>
+    <div class="ds-fcard is-gap">
+      <h3>۲ · چه منابعی در این حوزه هنوز خالی‌اند؟</h3>
+      <ul>
+        <li>پژوهش‌های میدانیِ فارسی دربارهٔ کنترلِ پنهان در خانواده و محیط کار ایران</li>
+        <li>کتاب‌های مرجعِ بالینی دربارهٔ تروما، مرزگذاری و پیوندِ «شخصیت اقتدارگرا» با سیاست</li>
+        <li>تجربه‌ها و داستان‌های واقعیِ بی‌نام برای غنی‌تر کردن بخش مثال‌ها</li>
+      </ul>
+    </div>
+    <div class="ds-fcard is-gap">
+      <h3>۳ · به چه متخصصانی نیاز داریم؟</h3>
+      <ul>
+        <li><b>روان‌شناس بالینی / درمانگر تروما:</b> بازبینی علمیِ متن‌ها و تمرین‌های ایمنی</li>
+        <li><b>حقوقدانِ خانواده (قوانین ایران):</b> افزودن راهنمای دقیقِ حقوقی در خشونت و جدایی</li>
+        <li><b>پژوهشگرِ آمارهای اجتماعی:</b> گردآوری شواهد معتبرِ بومی دربارهٔ خانواده در ایران</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ds-finale-cta">
+    <a class="ds-fbtn pri" href="../core/library.html?disc=psy#needs">📥 آپلود کتاب یا سخنرانیِ روان‌شناسی</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=psy#talent">👥 معرفی روان‌شناس یا اعلام همکاری</a>
+    <a class="ds-fbtn" href="../core/hamyari.html#intake">✍️ ارسال تجربه یا مشکل واقعی (بی‌نام)</a>
+  </div>
+  <div data-ds-shelf data-scope="psy" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ روان‌شناسی و روابط"></div>
+  <p class="ds-finale-safe">🔒 کاملاً بی‌نام و بدون ردیابی — لطفاً برای حفظ امنیت افراد داخل ایران، هرگز نام واقعی یا جزئیات شناسایی‌شان را ثبت نکنید.</p>
 </section>
+
 <section id="srcs"></section>
 <section id="nextnav"></section>
 </main>
@@ -205,11 +266,210 @@ __GROUPS__
 <script>
 NC.init(__QKEYS__);
 document.querySelectorAll(".qc").forEach(function(el){var k=(el.dataset.s||"").split(",").filter(Boolean);if(k.length)el.innerHTML=NC.mark(k);});
-NC.list("srcs",{title:"منبع‌های پاسخ‌ها"});
+NC.list("srcs",{title:"منبع‌های علمیِ پاسخ‌ها"});
 NC.nav("nextnav","narcissism.html",{base:"",title:"همهٔ بخش‌های این پرونده",note:"از هر صفحهٔ این پرونده می‌شود به همهٔ بخش‌های دیگرش رسید — هیچ‌جا بن‌بست نیست."});
 var oa=document.getElementById("openAllQ"),ca=document.getElementById("closeAllQ");
 if(oa)oa.onclick=function(){document.querySelectorAll("details.q").forEach(function(d){d.open=true;});};
 if(ca)ca.onclick=function(){document.querySelectorAll("details.q").forEach(function(d){d.open=false;});};
+
+/* ── ۶ آزمایشگاه زندهٔ وسط روایت ── */
+(function(){
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+  /* ۱. نبض‌سنجِ ۶۰ ثانیه‌ایِ دوطرفه */
+  const pulseHost = document.getElementById("lab-pulse");
+  if (pulseHost) {
+    const updatePulse = () => {
+      const them = pulseHost.querySelectorAll('.pbtn.them[aria-pressed="true"]').length;
+      const me = pulseHost.querySelectorAll('.pbtn.me[aria-pressed="true"]').length;
+      const out = pulseHost.querySelector(".pulse-res");
+      const barT = Math.round((them / 6) * 100), barM = Math.round((me / 6) * 100);
+      let msg = "روی دکمه‌های بالا بزن تا الگوی رفتاری دو طرف را همین‌جا ببینی (کاملاً بی‌نام و روی دستگاه خودت).";
+      if (them >= 4) msg = "<b>هشدارِ الگو:</b> دست‌کم " + fa(them) + " نشانهٔ تکرارشوندهٔ کنترل دیده می‌شود. فصل‌های ۲ (قمار محبت) و ۶ (جمله‌های مرزگذاری) را حتماً ببین — و اگر ترس یا تهدید هست، ایمنی مقدم است.";
+      else if (them >= 2) msg = "<b>الگوی قابل بررسی:</b> " + fa(them) + " رفتارِ تکرارشونده تیک خورد. دفترچهٔ ثبت رفتارِ بدون برچسب و «آزمون کامل ۲۵ جمله‌ای» کمک می‌کند تصویرت کاملاً شفاف شود.";
+      else if (them === 1) msg = "فقط ۱ مورد تیک خورد؛ اگر این رفتار تکرارشونده و یک‌طرفه است، با جدول بالای صفحه بسنج که آیا دعوای عادی است یا الگوی کنترل.";
+      if (me >= 2) msg += "<br><b>نگاه به آینهٔ خودت:</b> " + fa(me) + " مورد را در رفتارِ خودت هم تیک زدی — شجاعتِ دیدن این سمتِ سکه عالی است! فصل ۵ (آینهٔ نقش‌ها) دقیقاً برای شکستن این چرخه نوشته شده.";
+      out.innerHTML = `<div class="ds-bars">
+        <div class="ds-brow"><span>با من انجام می‌شود</span><span class="ds-btrack"><i class="ds-bfill" style="width:${barT}%;--bc:#8a4a6b"></i></span><span class="ds-bval">${fa(them)} از ۶</span></div>
+        <div class="ds-brow"><span>خودم گاهی انجام می‌دهم</span><span class="ds-btrack"><i class="ds-bfill" style="width:${barM}%;--bc:#7a5ea8"></i></span><span class="ds-bval">${fa(me)} از ۶</span></div>
+      </div><div>${msg}</div><div><a class="tcta" href="tools/control-check.html">باز کردن آزمونِ کامل ۲۵ جمله‌ای ←</a></div>`;
+    };
+    pulseHost.addEventListener("click", e => {
+      const b = e.target.closest(".pbtn");
+      if (!b) return;
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      updatePulse();
+    });
+    updatePulse();
+  }
+
+  /* ۲. شبیه‌سازِ موجِ قمارِ محبت */
+  const waveHost = document.getElementById("lab-wave");
+  if (waveHost) {
+    const MODES = {
+      gamble: {
+        path: "M10,35 C35,20 55,22 75,38 C95,95 120,128 155,125 C180,122 195,28 215,32 C235,36 250,132 290,130 C325,128 345,42 365,45 C385,48 410,135 455,132 C475,130 490,62 510,58",
+        col: "#9F1239",
+        txt: "<b>قمارِ محبت (بمباران عشق + سردی ناگهانی):</b> مغز دقیقاً مثل دستگاه اسلات قمار شرطی می‌شود! هر بار که می‌خواهی بروی، یک روز مهربانیِ شدید («گل و گریه و قول») برمی‌گردد و باعث می‌شود ۲۶ روز استرس را به امید آن ۴ روز تحمل کنی."
+      },
+      alwaysbad: {
+        path: "M10,122 C80,128 160,124 240,130 C320,133 410,128 510,132",
+        col: "#8a6d3b",
+        txt: "<b>رابطهٔ همیشه بد:</b> تلخ است اما مغزت گیج نمی‌شود! چون هیچ پاداشِ غیرقابل‌پیش‌بینی در کار نیست، واقعیت را واضح می‌بینی و خیلی سریع‌تر تصمیم به خروج می‌گیری."
+      },
+      healthy: {
+        path: "M10,48 C70,44 130,58 185,50 C240,42 295,60 350,48 C410,43 460,52 510,46",
+        col: "#2f6b4f",
+        txt: "<b>رابطهٔ امن و پایدار:</b> اختلاف و خستگی هست (افت‌های کوچک)، اما امنیت و احترامِ پایه ثابت می‌ماند؛ بعد از دلخوری گفت‌وگو و ترمیمِ واقعی رخ می‌دهد، نه قهر و قمارِ محبت."
+      }
+    };
+    const drawWave = key => {
+      const m = MODES[key] || MODES.gamble;
+      waveHost.querySelectorAll("[data-wmode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.wmode === key)));
+      const p = waveHost.querySelector("#wpath");
+      if (p) { p.setAttribute("d", m.path); p.setAttribute("stroke", m.col); }
+      const o = waveHost.querySelector("#wout");
+      if (o) o.innerHTML = m.txt;
+    };
+    waveHost.addEventListener("click", e => {
+      const b = e.target.closest("[data-wmode]");
+      if (b) drawWave(b.dataset.wmode);
+    });
+    drawWave("gamble");
+  }
+
+  /* ۳. مثلثِ چرخان کارپمن ↔ توانمندسازی */
+  const triHost = document.getElementById("lab-tri");
+  if (triHost) {
+    let healthy = false, node = "p";
+    const DATA = {
+      false: {
+        c: "#8a4a6b",
+        labels: { p: "ظالم (سرزنشگر)", v: "قربانی (درمانده)", r: "ناجی (توجیه‌گر)" },
+        desc: {
+          p: "<b>نقش ظالم:</b> «همه‌چیز تقصیر توست! تو بی‌عرضه‌ای!» — با خشم یا طعنه کنترل را می‌گیرد. اما تا طرف مقابل مقابله کند، خودش سریع می‌پرد توی نقش «قربانی»!",
+          v: "<b>نقش قربانی:</b> «من هیچ قدرتی ندارم، هر کاری بکنم فایده ندارد.» — در این نقش آدم به‌جای مرزگذاری، منتظر ناجی می‌ماند یا زیر فشار منفجر می‌شود و به «ظالم» تبدیل می‌شود.",
+          r: "<b>نقش ناجی:</b> «اشکال ندارد، خودش خسته بود؛ بگذار من جایش درست کنم.» — ناجی‌گریِ افراطی طرف مقابل را از مسئولیت معاف می‌کند و آخرش ناجی را فرسوده و خشمگین می‌کند."
+        }
+      },
+      true: {
+        c: "#2f6b4f",
+        labels: { p: "چالش‌گرِ محترمانه", v: "خالقِ انتخاب", r: "همراهِ همدل" },
+        desc: {
+          p: "<b>خروج از ظالم ← چالش‌گر:</b> بدون تحقیر و برچسب، روشن و صادقانه مرز می‌گذارد: «این رفتار برایم قابل قبول نیست و باید راه حل واقعی پیدا کنیم.»",
+          v: "<b>خروج از قربانی ← خالق:</b> می‌پرسد: «با وجود این شرایط سخت، اولین قدم کوچکِ دستِ خودم چیست؟» — عاملیت برمی‌گردد.",
+          r: "<b>خروج از ناجی ← همراه:</b> به‌جای اینکه بارِ خطای دیگران را به دوش بکشد، کنارشان می‌ایستد و مسئولیت انتخاب هر کس را به خودش برمی‌گرداند."
+        }
+      }
+    };
+    const renderTri = () => {
+      const d = DATA[String(healthy)];
+      ["p", "v", "r"].forEach(k => {
+        const g = triHost.querySelector('[data-tn="' + k + '"]');
+        if (!g) return;
+        g.querySelector("circle").setAttribute("fill", k === node ? d.c : (healthy ? "#e7f3ec" : "#f5eaf0"));
+        g.querySelector("circle").setAttribute("stroke", d.c);
+        g.querySelector("text").setAttribute("fill", k === node ? "#fff" : "#1c1915");
+        g.querySelector("text").textContent = d.labels[k];
+      });
+      triHost.querySelector("#tri-poly").setAttribute("stroke", d.c);
+      triHost.querySelector("#tri-out").innerHTML = d.desc[node];
+      const sw = triHost.querySelector("#tri-sw");
+      sw.textContent = healthy ? "برگشت به مثلثِ گیرِ دعوا (کارپمن)" : "شکستن مثلث ← مثلث توانمندسازی";
+      sw.setAttribute("aria-pressed", String(healthy));
+    };
+    triHost.addEventListener("click", e => {
+      if (e.target.closest("#tri-sw")) { healthy = !healthy; renderTri(); return; }
+      const n = e.target.closest("[data-tn]");
+      if (n) { node = n.dataset.tn; renderTri(); }
+    });
+    renderTri();
+  }
+
+  /* ۴. رمزگشای کارت‌های گازلایتینگ و DARVO */
+  const decHost = document.getElementById("lab-decode");
+  if (decHost) {
+    decHost.addEventListener("click", e => {
+      const card = e.target.closest(".dec-card");
+      if (!card) return;
+      const open = card.getAttribute("aria-expanded") === "true";
+      card.setAttribute("aria-expanded", String(!open));
+      const ans = card.querySelector(".da");
+      if (ans) ans.hidden = open;
+    });
+  }
+
+  /* ۵. آینهٔ نقش‌ها */
+  const roleHost = document.getElementById("lab-roles");
+  if (roleHost) {
+    const ROLES = {
+      parent: "<b>تلهٔ والدِ کنترل‌گر:</b> «بعد از همهٔ زحمت‌هایی که برات کشیدم، حق نداری این انتخاب رو بکنی!» (محبت شرطی و عذاب‌وجدان).<br><b>مرز سالم:</b> «نگران نتیجه‌اش هستم و نظرم این است، اما تصمیم و مسئولیتش با خودت است و دوستت دارم.»",
+      partner: "<b>تلهٔ شریکِ مضطرب:</b> چک‌کردن گوشی، قهر سه‌روزه یا شرط‌گذاشتن برای دیدن دوستان.<br><b>مرز سالم:</b> «امروز احساس ناامنی کردم و نیاز به گفت‌وگوی آرام دارم؛ به‌جای کنترل، صادقانه نیازم را می‌گویم.»",
+      boss: "<b>تلهٔ مدیرِ خودشیفته:</b> موفقیت تیم را به نام خودش می‌زند و خطا را جلوی جمع گردن زیردست می‌اندازد.<br><b>مرز سالم:</b> تحسین در جمع، بازخوردِ رفتاریِ دقیق در خلوت، و پذیرشِ خطای مدیریتی.",
+      helper: "<b>تلهٔ کمک‌کنندهٔ کنترل‌گر:</b> «من نجاتت دادم پس باید هر چی می‌گم گوش بدی!»<br><b>مرز سالم:</b> کمکِ واقعی قدرتِ انتخاب طرف مقابل را زیاد می‌کند، نه وابستگی‌اش به تو را."
+    };
+    const showRole = k => {
+      roleHost.querySelectorAll("[data-rk]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rk === k)));
+      roleHost.querySelector("#role-out").innerHTML = ROLES[k] || ROLES.parent;
+    };
+    roleHost.addEventListener("click", e => { const b = e.target.closest("[data-rk]"); if (b) showRole(b.dataset.rk); });
+    showRole("parent");
+  }
+
+  /* ۶. کارگاه زندهٔ جملهٔ مرزگذاری */
+  const scrHost = document.getElementById("lab-script");
+  if (scrHost) {
+    let sc = "silent", lv = 1;
+    const SCRIPTS = {
+      silent: [
+        "«می‌بینم الان ناراحتی. هر وقت آمادهٔ گفت‌وگوی آرام بودی، من اینجام تا بشنوم.»",
+        "«با سکوت و قهر مشکل حل نمی‌شود. من تا زمانی که آمادهٔ حرف‌زدن محترمانه باشی به کارهایم می‌رسم و دنبال التماس نمی‌آیم.»",
+        "«قهرِ تنبیهی را نمی‌پذیرم. امشب این موضوع را می‌بندیم و تا رفتار محترمانه نباشد، وارد این چرخه نمی‌شوم.»"
+      ],
+      mock: [
+        "«این شوخی برایم خنده‌دار نیست؛ لطفاً این‌طور دربارهٔ من صحبت نکن.»",
+        "«جلوی جمع مسخره‌کردن خط قرمز من است. اگر نکته‌ای هست بعداً محترمانه بگو.»",
+        "«اگر تحقیر ادامه پیدا کند، همین الان جمع را ترک می‌کنم.»"
+      ],
+      phone: [
+        "«گوشی و پیام‌هایم حریم شخصی من است؛ داشتن حریم به معنی پنهان‌کاری نیست.»",
+        "«رمز گوشی و کارت بانکی‌ام را نمی‌دهم. اگر نگرانی‌ای داری، دربارهٔ خودِ نگرانی حرف بزنیم نه کنترل.»",
+        "«کنترل پول و رفت‌وآمد قابل مذاکره نیست. اگر به حریم من احترام نگذاری، باید دربارهٔ ادامهٔ این رابطه جدی فکر کنیم.»"
+      ],
+      darvo: [
+        "«الان داریم دربارهٔ کارِ دیروز حرف می‌زنیم؛ بیا اول همین یک موضوع را حل کنیم.»",
+        "«من دربارهٔ یک رفتار مشخص حرف زدم، نه حمله به شخصیت تو. عوض کردن موضوع کمک نمی‌کند.»",
+        "«وارونه‌کردن تقصیر باعث نمی‌شود واقعیت عوض شود. تا وقتی روی موضوع اصلی برنگردیم، این بحث را ادامه نمی‌دهم.»"
+      ],
+      honour: [
+        "«حرف مردم را می‌فهمم، اما آرامش و سلامت من هم به همان اندازه مهم است.»",
+        "«تصمیم زندگی من بر اساس فشارِ «مردم چه می‌گویند» گرفته نمی‌شود.»",
+        "«ترس از آبرو دلیل قانع‌کننده‌ای برای تحمل آسیب نیست؛ این مرز من است و عوض نمی‌شود.»"
+      ]
+    };
+    const WHY = [
+      "شدت ملایم: برای زمانی که هنوز امید به گفت‌وگو هست و می‌خواهی آرام خط بکشی.",
+      "شدت قاطع: کوتاه، روی رفتارِ مشخص، بدون دفاعِ اضافی و بدون دادنِ سوخت به دعوا.",
+      "شدت خروج امن: وقتی طرف مقابل به مرز بی‌احترامی می‌کند؛ عمل پشتِ حرف است (فقط در شرایطی که خطر بدنی نباشد)."
+    ];
+    const renderScr = () => {
+      scrHost.querySelectorAll("[data-sc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sc === sc)));
+      scrHost.querySelectorAll("[data-lv]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.lv) === lv)));
+      scrHost.querySelector("#scr-q").textContent = (SCRIPTS[sc] || SCRIPTS.silent)[lv];
+      scrHost.querySelector("#scr-why").textContent = WHY[lv];
+    };
+    scrHost.addEventListener("click", async e => {
+      const sb = e.target.closest("[data-sc]"); if (sb) { sc = sb.dataset.sc; renderScr(); return; }
+      const lb = e.target.closest("[data-lv]"); if (lb) { lv = Number(lb.dataset.lv); renderScr(); return; }
+      if (e.target.closest("#scr-copy")) {
+        try { await navigator.clipboard.writeText(scrHost.querySelector("#scr-q").textContent); } catch (_) {}
+        scrHost.querySelector("#scr-msg").textContent = "✓ جمله کپی شد.";
+        setTimeout(() => { const m = scrHost.querySelector("#scr-msg"); if (m) m.textContent = ""; }, 2200);
+      }
+    });
+    renderScr();
+  }
+})();
 </script>
 </body>
 </html>

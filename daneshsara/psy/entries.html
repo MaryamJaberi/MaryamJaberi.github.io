@@ -20,8 +20,16 @@ main{padding-block:var(--s6) var(--s16)}
 .search{display:flex;gap:8px;margin:var(--s4) 0}
 .search input{font:inherit;flex:1;min-width:0;padding:10px 14px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
 .fields{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s6)}
-.fields button{font:inherit;font-size:var(--small);padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.fields button{font:inherit;font-size:var(--small);min-height:36px;padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
 .fields button[aria-pressed=true]{background:var(--primary);color:#fff;border-color:var(--primary)}
+@media (max-width:720px){
+  .fields{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:6px;margin-bottom:var(--s4);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fields::-webkit-scrollbar{display:none}
+}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:var(--s6) 0 var(--s2)}
+.pager button{font:inherit;font-size:.9rem;font-weight:700;min-height:42px;padding:8px 20px;border-radius:var(--r-full);border:1px solid var(--primary);background:var(--primary);color:var(--paper);cursor:pointer}
+.pager button:hover{opacity:.92}
+.pager span{font-size:.84rem;color:var(--ink-3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s4)}
 .grid .card{padding:var(--s5);display:grid;gap:8px;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .grid .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
@@ -66,7 +74,20 @@ ol.src a{color:var(--primary)}
 footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root:not([data-theme=light]) .flag.contested,:root:not([data-theme=light]) .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}}
 :root[data-theme=dark] .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root[data-theme=dark] .flag.contested,:root[data-theme=dark] .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}
-.nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}</style>
+.nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}
+.evbar-box{display:grid;gap:6px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.8rem}
+.evbar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:var(--surface-subtle,#eeeae2)}
+.evbar i{display:block;height:100%}
+.evbar-leg{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--ink-2)}
+.story-end-card{margin-top:var(--s5);padding:16px 18px;border-radius:15px;border:1.5px solid color-mix(in srgb,var(--primary) 34%,var(--line));border-top:4px solid var(--primary);background:color-mix(in srgb,var(--primary) 5%,var(--surface));display:grid;gap:10px}
+.story-end-card h3{margin:0;font-size:1.02rem;color:var(--ink)}
+.story-end-card p{margin:0;font-size:.86rem;line-height:1.85;color:var(--ink-2)}
+.story-end-btns{display:flex;flex-wrap:wrap;gap:8px}
+.story-end-btns a{font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none}
+.story-end-btns a.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.story-end-btns a:hover{border-color:var(--primary);color:var(--primary)}
+.story-end-btns a.pri:hover{color:#fff;opacity:.92}
+</style>
 </head>
 <body>
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><a href="../psy/">ویکی روان‌شناسی</a><i>›</i><a href="../psy/#subs">کتاب‌ها و موضوع‌ها</a><i>›</i><b>دنیای روان</b></span></nav><script src="../core/nav.js" defer></script>
@@ -92,17 +113,28 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const fa = s => L === "fa" ? String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(s);
 const BY = Object.fromEntries(D.concepts.map(c => [c.id, c]));
 const ROOT = D.concepts.find(c => c.kind === "root"), FIELDS = D.concepts.filter(c => c.kind === "field").sort((a, b) => (D.order || []).indexOf(a.id) - (D.order || []).indexOf(b.id)), ITEMS = D.concepts.filter(c => c.kind === "concept" || c.kind === "subfield");
-let fieldSel = null, q = "";
+let fieldSel = null, q = "", pageLimit = 30;
+const WIKI_FA = {psy:"روان‌شناسی",soc:"جامعه",phil:"فلسفه",tabar:"تبار و ژنتیک",tarikh:"تاریخ",zaban:"زبان و نشانه",iran:"ایران",miyan:"ارتباط رشته‌ها",sakht:"ساخت فردا",simorgh:"سیمرغ",atlas:"اطلس"};
+const wname = w => L === "fa" ? (WIKI_FA[w] || w) : w;
 const titleOf = id => BY[id] ? tx(BY[id].title) : (D.ext[id] ? tx(D.ext[id].title) : id);
 const urlOf = id => BY[id] ? "#" + id.split(":")[1] : (D.ext[id] ? D.ext[id].url : null);
 function list(){
   const items = ITEMS.filter(c => (!fieldSel || c.field === fieldSel || c.parent === fieldSel) && (!q || JSON.stringify([c.title, c.summary, c.aliases]).toLowerCase().includes(q.toLowerCase())));
-  const groups = FIELDS.filter(f => !fieldSel || f.id === fieldSel).map(f => ({f, items: items.filter(c => c.field === f.id || c.parent === f.id)})).filter(g => g.items.length);
+  const total = items.length;
+  const shownItems = items.slice(0, pageLimit);
+  const shownSet = new Set(shownItems.map(x => x.id));
+  const groups = FIELDS.filter(f => !fieldSel || f.id === fieldSel).map(f => ({f, items: shownItems.filter(c => c.field === f.id || c.parent === f.id)})).filter(g => g.items.length);
+  const ungrouped = shownItems.filter(c => !FIELDS.some(f => c.field === f.id || c.parent === f.id));
+  if (ungrouped.length) groups.push({f: {title: {fa: "سایر مدخل‌ها", en: "Other entries", nl: "Overige"}, summary: {fa: ""}}, items: ungrouped});
+  const remain = total - shownItems.length;
+  const moreTxt = L === "fa" ? `نمایش ${fa(Math.min(30, remain))} مدخل بیشتر (باقی‌مانده: ${fa(remain)})` : `Show ${Math.min(30, remain)} more (${remain} left)`;
+  const cntTxt = L === "fa" ? `نمایش ${fa(shownItems.length)} از ${fa(total)} مدخل` : `Showing ${shownItems.length} of ${total}`;
   return `<section class="hero"><h1>${esc(tx(ROOT.title))}</h1><p>${esc(tx(ROOT.summary))}</p><div><span class="draft">⚑ ${T("draft")} · ${fa(ITEMS.length)} ${T("concepts")}</span></div>
     ${ROOT.links && ROOT.links.length ? `<div class="ppl">${ROOT.links.map(l => `<a class="chip" style="text-decoration:none" href="${urlOf(l.to)}">${esc(tx(l.note))} ↗</a>`).join("")}</div>` : ""}</section>
    <div class="search"><input id="q" type="search" placeholder="${T("search")}" value="${esc(q)}" aria-label="${T("search")}"></div>
-   <div class="fields"><button data-f="" aria-pressed="${!fieldSel}">${T("all")}</button>${FIELDS.map(f => `<button data-f="${f.id}" aria-pressed="${fieldSel === f.id}">${esc(tx(f.title))}</button>`).join("")}</div>
-   ${groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2><p>${esc(tx(g.f.summary))}</p><div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("")}`;
+   <div class="fields"><button data-f="" aria-pressed="${!fieldSel}">${T("all")} (${fa(ITEMS.length)})</button>${FIELDS.map(f => `<button data-f="${f.id}" aria-pressed="${fieldSel === f.id}">${esc(tx(f.title))}</button>`).join("")}</div>
+   ${groups.length ? groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2>${tx(g.f.summary) ? `<p>${esc(tx(g.f.summary))}</p>` : ""}<div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("") : `<div class="nf"><b>${L==="fa"?"مدخلی با این جست‌وجو پیدا نشد":"No matching entries"}</b></div>`}
+   <div class="pager"><span>${cntTxt}</span>${remain > 0 ? `<button type="button" data-more>${moreTxt}</button>` : ""}</div>`;
 }
 function detail(c){
   c = FULL[c.id] || c;
@@ -111,9 +143,9 @@ function detail(c){
   const evOf = p => { const t = (p.sources || []).map(id => D.sources[id] && D.sources[id].tier).filter(Boolean); return t.length ? Math.min(...t) : 0; };
   const pts = (c.points || []).map(p => { const refs = (p.sources || []).map(sref); const ev = evOf(p); return `<li>${esc(tx(p.text))}<div class="ref"><span class="ev t${ev}" title="${esc(T("evl"))}">${esc(T("ev")[ev])}</span>${(p.flags || []).map(fl => `<span class="flag ${fl}">${esc(T("flag")[fl] || fl)}</span>`).join("")}${(p.sources || []).map(id => { const s = D.sources[id]; if (!s) return ""; const n = sref(id); const m = String(s.cite || "").match(/^(.{2,60}?)[\.،,]?\s*\((\d{4}|n\.d\.|بی‌تا)/); const lab = m ? `${m[1].split(/[,،]/)[0]}، ${m[2] === "n.d." ? "بی‌تا" : fa(m[2])}` : String(s.cite || "").slice(0, 40); return `<a class="sl" role="button" tabindex="0" data-src="${n}" title="${esc(s.cite)}">[${fa(n)}] ${esc(lab)}</a>`; }).join("")}</div></li>`; }).join("");
   (c.sources || []).forEach(sref);
-  const links = (c.links || []).map(l => { const u = urlOf(l.to); if (!u) return ""; const extW = !BY[l.to] ? l.to.split(":")[0] : ""; return `<a href="${u}"><span class="rel">${esc(T("rel")[l.rel] || l.rel)}</span><span><b>${esc(titleOf(l.to))}</b>${extW ? ` <span class="ext">(${T("inwiki")} ${extW})</span>` : ""}<div class="nt">${esc(tx(l.note))}</div></span></a>`; }).join("");
+  const links = (c.links || []).map(l => { const u = urlOf(l.to); if (!u) return ""; const extW = !BY[l.to] ? l.to.split(":")[0] : ""; return `<a href="${u}"><span class="rel">${esc(T("rel")[l.rel] || l.rel)}</span><span><b>${esc(titleOf(l.to))}</b>${extW ? ` <span class="ext">(${T("inwiki")} ${esc(wname(extW))})</span>` : ""}<div class="nt">${esc(tx(l.note))}</div></span></a>`; }).join("");
   const slug = c.id.split(":")[1];
-  const chipOf = id => { const u = urlOf(id); if (!u) return ""; const w = !BY[id] ? id.split(":")[0] : ""; return `<a href="${u}">${esc(titleOf(id))}${w ? ` <span class="ext">(${T("inwiki")} ${w})</span>` : ""}</a>`; };
+  const chipOf = id => { const u = urlOf(id); if (!u) return ""; const w = !BY[id] ? id.split(":")[0] : ""; return `<a href="${u}">${esc(titleOf(id))}${w ? ` <span class="ext">(${T("inwiki")} ${esc(wname(w))})</span>` : ""}</a>`; };
   const back = ((D.back || {})[slug] || []).map(chipOf).join("");
   const same = ((D.same || {})[slug] || []).map(chipOf).join("");
   const LB = {fa: ["به این مدخل پیوند داده‌اند", "از همین منبع"], en: ["Linked from", "From the same source"], nl: ["Verwezen vanuit", "Uit dezelfde bron"]}[L] || ["Linked from", "From the same source"];
@@ -127,9 +159,29 @@ function detail(c){
   const tr = c.try && tx(c.try.text || {}) ? `<h2 class="sec">${XL.tryit}</h2><div class="tryit">${esc(tx(c.try.text))}${c.try.tool && /^[a-z]/.test(c.try.tool) && c.try.tool.includes(".html") ? ` <div><a href="../${esc(c.try.tool)}">${XL.tool} ←</a></div>` : ""}</div>` : "";
   const cf = (c.confusions || []).map(x => tx(x)).filter(Boolean); const conf = cf.length ? `<h2 class="sec">${XL.conf}</h2><ul class="conf">${cf.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const srcs = srcIds.map((id, i) => { const s = D.sources[id]; if (!s) return ""; return `<li id="src-${i + 1}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)} <small>(${T("tier")} ${fa(s.tier)})</small></li>`; }).join("");
+  const tc = {1:0,2:0,3:0,4:0};
+  srcIds.forEach(id => { const t = D.sources[id] && D.sources[id].tier; if (tc[t] != null) tc[t]++; });
+  const tTot = tc[1] + tc[2] + tc[3] + tc[4];
+  const evBar = tTot ? `<div class="evbar-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>نمای سریعِ قدرتِ شواهد این مدخل</b><span style="color:var(--ink-3)">${fa(tTot)} منبع مستند · ${fa((c.points || []).length)} گزاره</span></div>
+    <div class="evbar">${tc[1] ? `<i style="width:${(tc[1]/tTot)*100}%;background:#2F6B4F"></i>` : ""}${tc[2] ? `<i style="width:${(tc[2]/tTot)*100}%;background:#0A6B60"></i>` : ""}${tc[3] ? `<i style="width:${(tc[3]/tTot)*100}%;background:#B45309"></i>` : ""}${tc[4] ? `<i style="width:${(tc[4]/tTot)*100}%;background:#9F1239"></i>` : ""}</div>
+    <div class="evbar-leg">${tc[1] ? `<span>● ردهٔ ۱ (فراتحلیل): ${fa(tc[1])}</span>` : ""}${tc[2] ? `<span>● ردهٔ ۲ (داوری‌شده/رسمی): ${fa(tc[2])}</span>` : ""}${tc[3] ? `<span>● ردهٔ ۳ (کتاب/سخنرانی): ${fa(tc[3])}</span>` : ""}${tc[4] ? `<span>● ردهٔ ۴ (سرنخ): ${fa(tc[4])}</span>` : ""}</div>
+  </div>` : "";
+  const wDisc = D.wiki || "soc";
+  const storyEnd = L === "fa" ? `<section class="story-end-card" id="ds-story-finale" aria-label="گره‌های مرتبط در ایران و دعوت به همکاری">
+    <h3>این مفهوم در ایرانِ امروز چه گره‌ای دارد؟ (دعوت به تکمیل و همکاری)</h3>
+    <p>اگر مثالِ ملموس‌تری از زندگی در ایران می‌شناسی، کتاب یا سخنرانیِ معتبری برای این موضوع داری، یا متخصصی می‌شناسی که می‌تواند این مدخل را بازبینی کند، همین‌جا همراه شو:</p>
+    <div class="story-end-btns">
+      <a class="pri" href="../iran/problems.html#d-${esc(wDisc)}">گره‌های مرتبط در ایران ←</a>
+      <a href="../core/library.html?disc=${esc(wDisc)}#needs">📥 آپلود منبع یا سخنرانیِ خالی</a>
+      <a href="../core/library.html?disc=${esc(wDisc)}#talent">👥 معرفی متخصص برای بازبینی</a>
+      <a href="../core/hamyari.html#intake">✍️ پیشنهاد مثال یا گزارش مشکل</a>
+    </div>
+  </section>` : "";
   return `<article class="detail"><button class="back" data-back>${T("back")}</button>
    <div><div class="kick">${f ? esc(tx(f.title)) : ""}</div><h1>${esc(tx(c.title))}</h1></div>
    <p class="lead">${esc(tx(c.summary))}</p>
+   ${evBar}
    ${xp}${exs ? `<h2 class="sec">${XL.ex}</h2><div class="exs">${exs}</div>` : ""}${why}${tr}${conf}
    ${pts ? `<h2 class="sec">${T("points")}</h2><ol class="pts">${pts}</ol>` : ""}
    ${iran}
@@ -138,6 +190,7 @@ function detail(c){
    ${same ? `<h2 class="sec">${LB[1]}</h2><div class="rels">${same}</div>` : ""}
    ${ppl ? `<h2 class="sec">${T("people")}</h2><div class="ppl">${ppl}</div>` : ""}
    ${srcs ? `<h2 class="sec">${T("sources")}</h2><ol class="src">${srcs}</ol>` : ""}
+   ${storyEnd}
    ${nextBlock(c, f)}
    <div class="status"><span class="draft">⚑ ${T(c.status)}</span>${c.origin ? `<span>${esc(c.origin)}</span>` : ""}</div></article>`;
 }
@@ -161,7 +214,7 @@ function nextBlock(c, f){
   const up = c.parent && c.parent !== (ROOT && ROOT.id) && urlOf(c.parent) ? `<a href="${urlOf(c.parent)}">${esc(N[1])} ${esc(titleOf(c.parent))}</a>` : "";
   const tool = c.try && c.try.tool && /^[a-z]/.test(c.try.tool) && c.try.tool.includes(".html") ? `<a href="../${esc(c.try.tool)}">${esc(N[2])} ←</a>` : "";
   const rel = (c.links || []).filter(l => l.to !== c.parent && urlOf(l.to)).slice(0, 3).map(l => `<a href="${urlOf(l.to)}">${esc(titleOf(l.to))}</a>`).join("");
-  return `<nav class="nextb" aria-label="${esc(N[0])}"><h2 class="sec">${esc(N[0])}</h2><div class="rels">${up}${tool}${rel}<a href="./" data-back>${esc(N[6])}</a></div><p class="nx"><button type="button" class="back" data-share data-done="${esc(N[5])}">${esc(N[4])}</button> <a href="../core/contribute.html">${esc(N[7])}</a></p></nav>`;
+  return `<nav class="nextb" aria-label="${esc(N[0])}"><h2 class="sec">${esc(N[0])}</h2><div class="rels">${up}${tool}${rel}<a href="#" data-back>${esc(N[6])}</a><a href="./">${esc(T("home"))} ←</a></div><p class="nx"><button type="button" class="back" data-share data-done="${esc(N[5])}">${esc(N[4])}</button> <a href="../core/contribute.html">${esc(N[7])}</a></p></nav>`;
 }
 function render(){
   let h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith(D.wiki + ":")) h = h.slice(D.wiki.length + 1);   /* پیوندهای «wiki:slug» هم کار کنند */
@@ -179,11 +232,12 @@ document.addEventListener("click", ev => {
   { const sl = ev.target.closest("[data-src]"); if (sl) { const t = document.getElementById("src-" + sl.dataset.src); if (t) { t.scrollIntoView({behavior: "smooth", block: "center"}); t.style.outline = "2px solid var(--primary)"; setTimeout(() => t.style.outline = "", 1600); } return; } }
   if (ev.target.closest("[data-retry]")) { render(); return; }
   { const sh = ev.target.closest("[data-share]"); if (sh) { const u = location.href.split("?")[0]; if (navigator.share) navigator.share({title: document.title, url: u}).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => { sh.textContent = sh.dataset.done; }); return; } }
-  if (ev.target.closest("[data-back]")) { history.pushState(null, "", location.pathname); render(); return; }
-  const f = ev.target.closest("[data-f]"); if (f) { fieldSel = f.dataset.f || null; render(); }
+  if (ev.target.closest("[data-more]")) { pageLimit += 30; render(); return; }
+  if (ev.target.closest("[data-back]")) { ev.preventDefault(); history.pushState(null, "", location.pathname + location.search); render(); return; }
+  const f = ev.target.closest("[data-f]"); if (f) { fieldSel = f.dataset.f || null; pageLimit = 30; render(); }
 });
 document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("[data-go]")) { ev.preventDefault(); ev.target.click(); } });
-document.addEventListener("input", ev => { if (ev.target.id === "q") { q = ev.target.value; render(); } });
+document.addEventListener("input", ev => { if (ev.target.id === "q") { q = ev.target.value; pageLimit = 30; render(); } });
 window.addEventListener("hashchange", render);
 function i18n(){ document.documentElement.lang = L; document.documentElement.dir = L === "fa" ? "rtl" : "ltr"; document.querySelectorAll("[data-i]").forEach(el => el.textContent = T(el.dataset.i)); const _wn = document.getElementById("wname"); if (_wn) _wn.textContent = tx(ROOT.title); document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L)); document.title = (L === "fa" ? "همهٔ مدخل‌ها | ویکی " + tx(ROOT.title) + " | دانش‌سرا" : "All entries | " + tx(ROOT.title) + " | Daneshsara"); render(); }
 const _langEl = document.querySelector(".lang"); if (_langEl) _langEl.addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });

@@ -73,7 +73,20 @@ ol.src a{color:var(--primary)}
 footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root:not([data-theme=light]) .flag.contested,:root:not([data-theme=light]) .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}}
 :root[data-theme=dark] .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root[data-theme=dark] .flag.contested,:root[data-theme=dark] .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}
-.nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}</style>
+.nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}
+.evbar-box{display:grid;gap:6px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.8rem}
+.evbar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:var(--surface-subtle,#eeeae2)}
+.evbar i{display:block;height:100%}
+.evbar-leg{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--ink-2)}
+.story-end-card{margin-top:var(--s5);padding:16px 18px;border-radius:15px;border:1.5px solid color-mix(in srgb,var(--primary) 34%,var(--line));border-top:4px solid var(--primary);background:color-mix(in srgb,var(--primary) 5%,var(--surface));display:grid;gap:10px}
+.story-end-card h3{margin:0;font-size:1.02rem;color:var(--ink)}
+.story-end-card p{margin:0;font-size:.86rem;line-height:1.85;color:var(--ink-2)}
+.story-end-btns{display:flex;flex-wrap:wrap;gap:8px}
+.story-end-btns a{font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none}
+.story-end-btns a.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.story-end-btns a:hover{border-color:var(--primary);color:var(--primary)}
+.story-end-btns a.pri:hover{color:#fff;opacity:.92}
+</style>
 </head>
 <body>
 <main class="wrap" id="main"></main>
@@ -144,9 +157,29 @@ function detail(c){
   const tr = c.try && tx(c.try.text || {}) ? `<h2 class="sec">${XL.tryit}</h2><div class="tryit">${esc(tx(c.try.text))}${c.try.tool && /^[a-z]/.test(c.try.tool) && c.try.tool.includes(".html") ? ` <div><a href="../${esc(c.try.tool)}">${XL.tool} ←</a></div>` : ""}</div>` : "";
   const cf = (c.confusions || []).map(x => tx(x)).filter(Boolean); const conf = cf.length ? `<h2 class="sec">${XL.conf}</h2><ul class="conf">${cf.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const srcs = srcIds.map((id, i) => { const s = D.sources[id]; if (!s) return ""; return `<li id="src-${i + 1}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.cite)}</a>` : esc(s.cite)} <small>(${T("tier")} ${fa(s.tier)})</small></li>`; }).join("");
+  const tc = {1:0,2:0,3:0,4:0};
+  srcIds.forEach(id => { const t = D.sources[id] && D.sources[id].tier; if (tc[t] != null) tc[t]++; });
+  const tTot = tc[1] + tc[2] + tc[3] + tc[4];
+  const evBar = tTot ? `<div class="evbar-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>نمای سریعِ قدرتِ شواهد این مدخل</b><span style="color:var(--ink-3)">${fa(tTot)} منبع مستند · ${fa((c.points || []).length)} گزاره</span></div>
+    <div class="evbar">${tc[1] ? `<i style="width:${(tc[1]/tTot)*100}%;background:#2F6B4F"></i>` : ""}${tc[2] ? `<i style="width:${(tc[2]/tTot)*100}%;background:#0A6B60"></i>` : ""}${tc[3] ? `<i style="width:${(tc[3]/tTot)*100}%;background:#B45309"></i>` : ""}${tc[4] ? `<i style="width:${(tc[4]/tTot)*100}%;background:#9F1239"></i>` : ""}</div>
+    <div class="evbar-leg">${tc[1] ? `<span>● ردهٔ ۱ (فراتحلیل): ${fa(tc[1])}</span>` : ""}${tc[2] ? `<span>● ردهٔ ۲ (داوری‌شده/رسمی): ${fa(tc[2])}</span>` : ""}${tc[3] ? `<span>● ردهٔ ۳ (کتاب/سخنرانی): ${fa(tc[3])}</span>` : ""}${tc[4] ? `<span>● ردهٔ ۴ (سرنخ): ${fa(tc[4])}</span>` : ""}</div>
+  </div>` : "";
+  const wDisc = D.wiki || "soc";
+  const storyEnd = L === "fa" ? `<section class="story-end-card" id="ds-story-finale" aria-label="گره‌های مرتبط در ایران و دعوت به همکاری">
+    <h3>این مفهوم در ایرانِ امروز چه گره‌ای دارد؟ (دعوت به تکمیل و همکاری)</h3>
+    <p>اگر مثالِ ملموس‌تری از زندگی در ایران می‌شناسی، کتاب یا سخنرانیِ معتبری برای این موضوع داری، یا متخصصی می‌شناسی که می‌تواند این مدخل را بازبینی کند، همین‌جا همراه شو:</p>
+    <div class="story-end-btns">
+      <a class="pri" href="../iran/problems.html#d-${esc(wDisc)}">گره‌های مرتبط در ایران ←</a>
+      <a href="../core/library.html?disc=${esc(wDisc)}#needs">📥 آپلود منبع یا سخنرانیِ خالی</a>
+      <a href="../core/library.html?disc=${esc(wDisc)}#talent">👥 معرفی متخصص برای بازبینی</a>
+      <a href="../core/hamyari.html#intake">✍️ پیشنهاد مثال یا گزارش مشکل</a>
+    </div>
+  </section>` : "";
   return `<article class="detail"><button class="back" data-back>${T("back")}</button>
    <div><div class="kick">${f ? esc(tx(f.title)) : ""}</div><h1>${esc(tx(c.title))}</h1></div>
    <p class="lead">${esc(tx(c.summary))}</p>
+   ${evBar}
    ${xp}${exs ? `<h2 class="sec">${XL.ex}</h2><div class="exs">${exs}</div>` : ""}${why}${tr}${conf}
    ${pts ? `<h2 class="sec">${T("points")}</h2><ol class="pts">${pts}</ol>` : ""}
    ${iran}
@@ -155,6 +188,7 @@ function detail(c){
    ${same ? `<h2 class="sec">${LB[1]}</h2><div class="rels">${same}</div>` : ""}
    ${ppl ? `<h2 class="sec">${T("people")}</h2><div class="ppl">${ppl}</div>` : ""}
    ${srcs ? `<h2 class="sec">${T("sources")}</h2><ol class="src">${srcs}</ol>` : ""}
+   ${storyEnd}
    ${nextBlock(c, f)}
    <div class="status"><span class="draft">⚑ ${T(c.status)}</span>${c.origin ? `<span>${esc(c.origin)}</span>` : ""}</div></article>`;
 }

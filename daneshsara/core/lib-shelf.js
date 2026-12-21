@@ -198,7 +198,7 @@
                 <h4>${esc(m.t)}</h4>
                 <p><b>نویسنده / سخنران:</b> ${esc(m.a)}</p>
                 <p>${esc(m.why)}</p>
-                ${up ? `<p style="color:var(--ok);font-weight:700">📎 ثبت‌شده: ${esc(up.fileName || up.url || up.t)}${up.sizeKB ? ` (${fa(up.sizeKB)} کیلوبایت)` : ""}</p>` : ""}
+                ${up ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="color:var(--ok);font-weight:700;font-size:.82rem">📎 ثبت‌شده: ${esc(up.fileName || up.url || up.t)}${up.sizeKB ? ` (${fa(up.sizeKB)} کیلوبایت)` : ""}</span><button type="button" class="dsl-btn" style="min-height:30px;padding:2px 10px;font-size:.74rem" data-del-up="${esc(up.id)}">✕ حذف از صف</button></div>` : ""}
                 <div class="dsl-upbox" data-slot="${esc(m.id)}" data-disc="${esc(m.disc)}" data-title="${esc(m.t)}" data-author="${esc(m.a)}">
                   <label class="dsl-file">📎 انتخاب فایل (PDF / EPUB / صوت / متن)<input type="file" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
                   <div style="display:flex;gap:6px">
@@ -251,7 +251,7 @@
               <p><b>چرا برای این بخش کلیدی است:</b> ${esc(e.why)}</p>
             </div>`).join("")}
             ${scopedNoms.map(n => `<div class="dsl-card is-done">
-              <div class="dsl-tags"><span class="dsl-tag ok">✓ معرفی‌شده توسط تو (در صف پروفایل)</span><span class="dsl-tag">${esc(discFa[n.disc] || n.disc)}</span></div>
+              <div class="dsl-tags" style="justify-content:space-between"><span style="display:flex;gap:5px;flex-wrap:wrap"><span class="dsl-tag ok">✓ معرفی‌شده توسط تو (در صف پروفایل)</span><span class="dsl-tag">${esc(discFa[n.disc] || n.disc)}</span></span><button type="button" class="dsl-btn" style="min-height:28px;padding:1px 9px;font-size:.72rem" data-del-nom="${esc(n.id)}">✕ حذف</button></div>
               <h4>${esc(n.name)}</h4>
               <p><b>تخصص و رزومه:</b> ${esc(n.cv)}</p>
               ${n.works ? `<p><b>آثار / لینک‌ها:</b> ${esc(n.works)}</p>` : ""}
@@ -310,7 +310,8 @@
             ${item.a ? `<div style="font-size:.8rem;color:var(--ink-3)">${esc(item.a)}</div>` : ""}
             ${item.fileName ? `<p style="margin:0"><b>فایل انتخاب‌شده:</b> ${esc(item.fileName)} (${fa(item.sizeKB || 0)} کیلوبایت)</p>` : ""}
             ${item.url ? `<p style="margin:0"><b>لینک ثبت‌شده:</b> <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></p>` : ""}
-            <p style="margin:0;font-size:.8rem;color:var(--ink-3)">برای ثبت دائمی در دیتابیس سایت، از تب «جاهای خالی و آپلود» دکمهٔ «کپی فهرست آپلودها» را بزن و برایم بفرست.</p>`;
+            <p style="margin:0;font-size:.8rem;color:var(--ink-3)">برای ثبت دائمی در دیتابیس سایت، از تب «جاهای خالی و آپلود» دکمهٔ «کپی فهرست آپلودها» را بزن و برایم بفرست.</p>
+            <div><button type="button" class="dsl-btn" style="min-height:32px;padding:3px 12px;font-size:.76rem" data-del-up="${esc(item.id)}">✕ حذف این مورد از صف آپلود</button></div>`;
           return;
         }
         const c = TIER_C[item.tr] || "#0A6B60";
@@ -466,6 +467,20 @@
         const txt = "=== متخصصان معرفی‌شده برای ساخت پروفایل در دانش‌سرا ===\n" + (noms.length ? noms.map((n, i) => `${i + 1}. [${n.disc}] ${n.name}\n   رزومه/نقش: ${n.cv}${n.works ? "\n   آثار/لینک: " + n.works : ""}`).join("\n") : "هنوز متخصصی معرفی نشده.");
         try { await navigator.clipboard.writeText(txt); } catch (_) {}
         const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ فهرست متخصصان کپی شد؛ در چت بفرست تا پروفایل دائمی بسازم.";
+        return;
+      }
+      const du = ev.target.closest("[data-del-up]");
+      if (du) {
+        const id = du.dataset.delUp;
+        jSave(UP_KEY, jLoad(UP_KEY, []).filter(u => u.id !== id));
+        sel = null; renderAll();
+        return;
+      }
+      const dn = ev.target.closest("[data-del-nom]");
+      if (dn) {
+        const id = dn.dataset.delNom;
+        jSave(NOM_KEY, jLoad(NOM_KEY, []).filter(n => n.id !== id));
+        renderAll();
         return;
       }
       if (ev.target.closest("[data-dl-noms]")) {

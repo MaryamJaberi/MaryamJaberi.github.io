@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""صفحهٔ «پروندهٔ خودشیفتگی و کنترل»: python3 build/narc_page.py → psy/narcissism.html"""
+"""صفحهٔ «پروندهٔ خودشیفتگی و کنترل» (نسخهٔ رواییِ تعاملی با ۶ آزمایشگاه زنده وسط داستان):
+python build/narc_page.py → psy/narcissism.html"""
 import os, json, glob, html, sys
 R = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/..')
 E = html.escape
@@ -48,6 +49,145 @@ TOOLS = [
  ("roles", "آینهٔ نقش‌ها: چطور خودم آن آدم نباشم", "۳ دقیقه · خودارزیابی", "شش نقش زندگی (والد، شریک، رئیس، دوست، کمک‌کننده، فرزند بزرگسال) با تله‌های هر کدام و یک تمرین کوچک."),
  ("analogies", "این مثل چیست؟ شش مثالِ شبیه‌سازی‌شده", "۳ دقیقه · فهم عمیق", "شش مثال ملموس از دنیای واقعی (مثل هزینهٔ تعویض در اقتصاد) تا ساختار این الگو را یک‌بار برای همیشه ساده بفهمی."),
 ]
+
+# روایتِ معرفی برای هر ۶ فصل داستان
+STATION_INTROS = [
+    "داستان معمولاً نه با فریاد و دعوای بزرگ، بلکه با یک حسِ گنگ شروع می‌شود: «چرا هر بار بعد از حرف‌زدن با این آدم، احساس کوچکی و تقصیر می‌کنم؟» قبل از هر برچسبی، همین‌جا در ۶۰ ثانیه رفتارهای قابلِ دیدن را بسنج:",
+    "اگر این رابطه فقط بد بود، همان ماهِ اول تمام می‌شد. رازِ گیر افتادن در «بالا و پایینِ ناگهانی» و «چرخش نقش‌ها»ست. دو شبیه‌سازِ زندهٔ زیر دقیقاً نشان می‌دهند چطور مغز در این تله قفل می‌شود:",
+    "در اینستاگرام و یوتیوب پر است از جمله‌های قطعی مثل «این نسل همه خودشیفته شده‌اند» یا «۸۰٪ ژنتیکی است و درست نمی‌شود». اینجا با نمودار و عددِ پژوهش‌های واقعی ببینیم ریشهٔ این رفتار کجاست و چه چیزی افسانه است:",
+    "وقتی ماه‌ها زیر انکار و وارونه‌کردن تقصیر زندگی کنی، کم‌کم به چشم و گوشِ خودت هم شک می‌کنی. روی جمله‌های آشنای زیر بزن تا ببینی پشتِ هر جمله چه ترفندی قایم شده:",
+    "شجاعانه‌ترین بخشِ داستان اینجاست: هیچ‌کس فقط یک طرفِ سکه نیست. گاهی ما زیر فشار، در نقش پدر و مادر، همسر یا مدیر ناخواسته همان ابزارهای کنترل را تکرار می‌کنیم. آینهٔ زیر را امتحان کن:",
+    "دانستنِ مشکل بدون دانستنِ «جملهٔ فردا صبح» کافی نیست. کارگاه زندهٔ زیر را برای یک موقعیت واقعی تنظیم کن، جملهٔ آماده را بردار و بعد قدم‌به‌گام مسیرِ بیرون‌آمدن یا مرزگذاری را ببین:"
+]
+
+# ۶ آزمایشگاه و نمودارِ زنده که درست وسط هر فصل داستان می‌نشینند
+STATION_LABS = {
+    0: '''<div class="nlab" id="lab-pulse">
+      <div class="nlab-h"><h3>🧪 آزمایشگاه زندهٔ فصل ۱ · نبض‌سنجِ ۶۰ ثانیه‌ایِ کنترل (دوطرفه)</h3><span class="nlab-tag">آفلاین و بی‌نام</span></div>
+      <p class="nlab-sub">هر رفتاری که در ماه‌های اخیر بارها تکرار شده را تیک بزن — هم سمت «با من می‌شود» و هم صادقانه سمت «خودم گاهی می‌کنم»:</p>
+      <div class="pulse-list">
+        <div class="pulse-row"><span class="ptxt">۱ · وقتی «نه» می‌گویم، با قهر طولانی، داد، تحقیر یا عذاب‌وجدان تنبیه می‌شوم.</span><div class="pulse-btns"><button type="button" class="pbtn them" aria-pressed="false">با من می‌شود</button><button type="button" class="pbtn me" aria-pressed="false">خودم هم گاهی</button></div></div>
+        <div class="pulse-row"><span class="ptxt">۲ · گوشی، رفت‌وآمد، لباس یا پولم با لحنِ «نگرانتم / بین ما راز نیست» کنترل می‌شود.</span><div class="pulse-btns"><button type="button" class="pbtn them" aria-pressed="false">با من می‌شود</button><button type="button" class="pbtn me" aria-pressed="false">خودم هم گاهی</button></div></div>
+        <div class="pulse-row"><span class="ptxt">۳ · هر وقت از رفتارش گله می‌کنم، بحث می‌چرخد و آخرش من عذرخواهی می‌کنم.</span><div class="pulse-btns"><button type="button" class="pbtn them" aria-pressed="false">با من می‌شود</button><button type="button" class="pbtn me" aria-pressed="false">خودم هم گاهی</button></div></div>
+        <div class="pulse-row"><span class="ptxt">۴ · کم‌کم از دوستان و خانواده‌ام فاصله گرفته‌ام تا دعوا یا دلخوری پیش نیاید.</span><div class="pulse-btns"><button type="button" class="pbtn them" aria-pressed="false">با من می‌شود</button><button type="button" class="pbtn me" aria-pressed="false">خودم هم گاهی</button></div></div>
+        <div class="pulse-row"><span class="ptxt">۵ · همیشه قبل از حرف‌زدن حساب‌وکتاب می‌کنم («روی پوست تخم‌مرغ راه می‌روم»).</span><div class="pulse-btns"><button type="button" class="pbtn them" aria-pressed="false">با من می‌شود</button><button type="button" class="pbtn me" aria-pressed="false">خودم هم گاهی</button></div></div>
+        <div class="pulse-row"><span class="ptxt">۶ · جلوی دیگران مهربان و بی‌نقص است، اما پشت درِ بسته سرد، طعنه‌زن یا تحقیرگر.</span><div class="pulse-btns"><button type="button" class="pbtn them" aria-pressed="false">با من می‌شود</button><button type="button" class="pbtn me" aria-pressed="false">خودم هم گاهی</button></div></div>
+      </div>
+      <div class="pulse-res"></div>
+    </div>''',
+
+    1: '''<div class="nlab" id="lab-wave">
+      <div class="nlab-h"><h3>📈 شبیه‌سازِ زندهٔ فصل ۲ · چرا «قمارِ محبت» از رابطهٔ همیشه بد گیراندازتر است؟</h3><span class="nlab-tag">مقایسهٔ ۳ الگو</span></div>
+      <p class="nlab-sub">روی هر الگو بزن و ببین نمودارِ «امنیت و محبت در طول زمان» چطور مغز را قفل می‌کند:</p>
+      <div class="ds-lab-btns">
+        <button type="button" class="ds-lab-btn" data-wmode="gamble" aria-pressed="true">قمار محبت (بمباران عشق + سردی)</button>
+        <button type="button" class="ds-lab-btn" data-wmode="alwaysbad" aria-pressed="false">رابطهٔ همیشه بد (آسان برای ترک)</button>
+        <button type="button" class="ds-lab-btn" data-wmode="healthy" aria-pressed="false">رابطهٔ امن و پایدار</button>
+      </div>
+      <svg class="wave-svg" viewBox="0 0 520 155" role="img" aria-label="نمودار نوسان محبت و امنیت در رابطه">
+        <line x1="10" y1="30" x2="510" y2="30" stroke="var(--line,#e5e1d8)" stroke-dasharray="4 4"/>
+        <line x1="10" y1="82" x2="510" y2="82" stroke="var(--line,#e5e1d8)" stroke-dasharray="4 4"/>
+        <line x1="10" y1="132" x2="510" y2="132" stroke="var(--line,#e5e1d8)" stroke-dasharray="4 4"/>
+        <text x="504" y="24" text-anchor="end" font-size="11" fill="var(--ink-3,#6b655b)">عالی / بمباران عشق ↑</text>
+        <text x="504" y="148" text-anchor="end" font-size="11" fill="var(--ink-3,#6b655b)">سردی، قهر و تحقیر ↓</text>
+        <path id="wpath" d="" fill="none" stroke="#9F1239" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="ds-lab-out" id="wout"></div>
+    </div>
+    <div class="nlab" id="lab-tri" style="margin-top:4px">
+      <div class="nlab-h"><h3>🔺 مثلثِ چرخانِ نقش‌ها (کارپمن ↔ توانمندسازی)</h3><span class="nlab-tag">روی هر گوشه بزن</span></div>
+      <div class="tri-wrap">
+        <svg viewBox="0 0 260 210" style="width:100%;max-width:260px;margin:auto;display:block">
+          <polygon id="tri-poly" points="130,36 46,168 214,168" fill="none" stroke="#8a4a6b" stroke-width="3" stroke-dasharray="6 4"/>
+          <g data-tn="p" style="cursor:pointer"><circle cx="130" cy="36" r="30" fill="#8a4a6b" stroke="#8a4a6b" stroke-width="2"/><text x="130" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">ظالم</text></g>
+          <g data-tn="v" style="cursor:pointer"><circle cx="46" cy="168" r="30" fill="#f5eaf0" stroke="#8a4a6b" stroke-width="2"/><text x="46" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c1915">قربانی</text></g>
+          <g data-tn="r" style="cursor:pointer"><circle cx="214" cy="168" r="30" fill="#f5eaf0" stroke="#8a4a6b" stroke-width="2"/><text x="214" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1c1915">ناجی</text></g>
+        </svg>
+        <div style="display:grid;gap:10px">
+          <div class="ds-lab-out" id="tri-out"></div>
+          <div><button type="button" class="ds-lab-btn" id="tri-sw" aria-pressed="false">شکستن مثلث ← مثلث توانمندسازی</button></div>
+        </div>
+      </div>
+    </div>''',
+
+    2: '''<div class="nlab" id="lab-ev">
+      <div class="nlab-h"><h3>📊 شواهد علمی در برابر افسانه‌های اینستاگرامی (۳ نمودار واقعی)</h3><span class="nlab-tag">فراتحلیل و پژوهش فارسی</span></div>
+      <div class="ev-grid">
+        <div class="ev-card">
+          <b>۱ · آیا «۸۰٪ ارثی و غیرقابل‌تغییر» است؟</b>
+          <div class="ds-bars">
+            <div class="ds-brow"><span>ادعای اینترنتی (نمونهٔ کوچک)</span><span class="ds-btrack"><i class="ds-bfill" style="width:80%;--bc:#9F1239"></i></span><span class="ds-bval">۷۹٪</span></div>
+            <div class="ds-brow"><span>نمونهٔ بزرگ‌تر همان محققان</span><span class="ds-btrack"><i class="ds-bfill" style="width:24%;--bc:#2f6b4f"></i></span><span class="ds-bval">۲۴٪</span></div>
+          </div>
+          <p>حتی سهم ژنتیک به معنای تغییرناپذیری نیست (مثل قد که ژنتیکی است اما تغذیه عوضش می‌کند). محیط و یادگیری نقش اصلی را دارند.</p>
+        </div>
+        <div class="ev-card">
+          <b>۲ · آیا این نسل «همه خودشیفته شده‌اند»؟</b>
+          <div class="ds-dots" role="img" aria-label="در مطالعه ۴۰ ساله نیم میلیون نفر خودشیفتگی بالا نرفته بلکه کمی پایین آمده">
+            ''' + ''.join(f'<i class="{"on" if i < 14 else ""}" style="--dc:#2f6b4f"></i>' for i in range(40)) + '''
+          </div>
+          <p>در بزرگ‌ترین فراتحلیل جهانی (نیم‌میلیون نفر در ۴۰ سال، Wetzel 2017)، نمرهٔ خودشیفتگی نسل جدید نه تنها بالا نرفته بلکه <b>کمی پایین هم آمده است</b>.</p>
+        </div>
+        <div class="ev-card">
+          <b>۳ · پژوهش فارسی ملک‌پور (۲۰۲۳): دو چهرهٔ کنترل</b>
+          <div class="ds-bars">
+            <div class="ds-brow"><span>چهرهٔ ۱: پرخاش و فشارِ آشکار</span><span class="ds-btrack"><i class="ds-bfill" style="width:100%;--bc:#9F1239"></i></span><span class="ds-bval">داد / تحقیر</span></div>
+            <div class="ds-brow"><span>چهرهٔ ۲: نظارتِ آرام و دلسوزنما</span><span class="ds-btrack"><i class="ds-bfill" style="width:100%;--bc:#b0652a"></i></span><span class="ds-bval">گوشی / پول / رفت‌وآمد</span></div>
+          </div>
+          <p>یک نفر می‌تواند سال‌ها یک بار هم داد نزند، اما آزادی و تصمیم‌های تو را با لبخند و بهانهٔ «آبرو و نگرانی» قفل کرده باشد.</p>
+        </div>
+      </div>
+    </div>''',
+
+    3: '''<div class="nlab" id="lab-decode">
+      <div class="nlab-h"><h3>🔍 رمزگشای زندهٔ فصل ۴ · روی جملهٔ آشنا بزن تا ترفندِ پنهانش رو شود</h3><span class="nlab-tag">۵ صحنهٔ واقعی</span></div>
+      <div class="dec-grid">
+        <button type="button" class="dec-card" aria-expanded="false"><span class="dq">«تو زیادی حساسی و شلوغش می‌کنی!»</span><span class="da" hidden><b>ترفند: بی‌اعتبارسازی و گازلایتینگ.</b> به‌جای پاسخ به رفتار خودش، احساس و قضاوتِ تو را زیر سؤال می‌برد.<br><b>پاسخ آرام:</b> «این موضوع برای من مهم است؛ بیا به‌جای برچسبِ حساس‌بودن دربارهٔ خودِ رفتار حرف بزنیم.»</span></button>
+        <button type="button" class="dec-card" aria-expanded="false"><span class="dq">«اصلاً همچین حرفی نزدم! حافظه‌ات قاطی کرده!»</span><span class="da" hidden><b>ترفند: انکارِ واقعیت.</b> تو را به حافظه و عقلت مشکوک می‌کند تا مرجع واقعیت فقط خودش باشد.<br><b>پاسخ آرام:</b> «من دقیق یادم هست چه شنیدم و یادداشتش کرده‌ام؛ سرِ حافظه‌ام چانه نمی‌زنم.»</span></button>
+        <button type="button" class="dec-card" aria-expanded="false"><span class="dq">«ببین با من چیکار کردی که مجبور شدم داد بزنم!»</span><span class="da" hidden><b>ترفند: DARVO (وارونه‌کردن تقصیر).</b> آزارگر ناگهان لباس قربانی می‌پوشد و مسئولیت خشمش را گردن تو می‌اندازد.<br><b>پاسخ آرام:</b> «هر کس مسئول کنترل رفتار خودش است؛ داد زدن انتخاب تو بود، نه کار من.»</span></button>
+        <button type="button" class="dec-card" aria-expanded="false"><span class="dq">«به‌خاطر خودت و آبروی خانواده می‌گم نرو!»</span><span class="da" hidden><b>ترفند: کنترل در لباسِ خیرخواهی و آبرو.</b> آزادی تو را با چماقِ گناه و آبرو محدود می‌کند.<br><b>پاسخ آرام:</b> «نگرانی‌ات را می‌شنوم، اما تصمیم رفت‌وآمدم را خودم می‌گیرم.»</span></button>
+        <button type="button" class="dec-card" aria-expanded="false"><span class="dq">«بین ما نباید راز باشه؛ رمز گوشیت رو بده!»</span><span class="da" hidden><b>ترفند: قاطی‌کردنِ صمیمیت با نبودِ حریم.</b> اعتماد از احترام به حریم می‌آید، نه از بازرسی.<br><b>پاسخ آرام:</b> «صمیمیت یعنی اعتماد، نه تفتیش. حریم شخصی من قابل معامله نیست.»</span></button>
+      </div>
+    </div>''',
+
+    4: '''<div class="nlab" id="lab-roles">
+      <div class="nlab-h"><h3>🪞 آینهٔ زندهٔ فصل ۵ · در کدام نقش ممکن است خودم کنترل‌گر شوم؟</h3><span class="nlab-tag">خودارزیابی صادقانه</span></div>
+      <div class="ds-lab-btns">
+        <button type="button" class="ds-lab-btn" data-rk="parent" aria-pressed="true">والد</button>
+        <button type="button" class="ds-lab-btn" data-rk="partner" aria-pressed="false">شریک عاطفی</button>
+        <button type="button" class="ds-lab-btn" data-rk="boss" aria-pressed="false">مدیر / همکار</button>
+        <button type="button" class="ds-lab-btn" data-rk="helper" aria-pressed="false">دوست و کمک‌کننده</button>
+      </div>
+      <div class="ds-lab-out" id="role-out"></div>
+    </div>''',
+
+    5: '''<div class="nlab" id="lab-script">
+      <div class="nlab-h"><h3>💬 کارگاه زندهٔ فصل ۶ · همین امروز در لحظهٔ سخت دقیقاً چه بگویم؟</h3><span class="nlab-tag">آماده برای کپی</span></div>
+      <p class="nlab-sub">۱) موقعیتِ واقعی را انتخاب کن و ۲) شدتِ جمله را تنظیم کن:</p>
+      <div class="ds-lab-btns">
+        <button type="button" class="ds-lab-btn" data-sc="silent" aria-pressed="true">قهر و سکوت تنبیهی</button>
+        <button type="button" class="ds-lab-btn" data-sc="mock" aria-pressed="false">طعنه جلوی جمع</button>
+        <button type="button" class="ds-lab-btn" data-sc="phone" aria-pressed="false">چک‌کردن گوشی و پول</button>
+        <button type="button" class="ds-lab-btn" data-sc="darvo" aria-pressed="false">وارونه‌کردن تقصیر</button>
+        <button type="button" class="ds-lab-btn" data-sc="honour" aria-pressed="false">فشار با چماقِ آبرو</button>
+      </div>
+      <div class="ds-lab-btns">
+        <button type="button" class="ds-lab-btn" data-lv="0" aria-pressed="false">شدت ۱ · ملایم</button>
+        <button type="button" class="ds-lab-btn" data-lv="1" aria-pressed="true">شدت ۲ · قاطع و روشن</button>
+        <button type="button" class="ds-lab-btn" data-lv="2" aria-pressed="false">شدت ۳ · مرز و خروج امن</button>
+      </div>
+      <div class="script-box">
+        <div class="script-quote" id="scr-q"></div>
+        <div id="scr-why" style="font-size:.82rem;color:var(--ink-2)"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="ds-lab-btn on" id="scr-copy">📋 کپی این جمله</button>
+          <a class="tcta" href="tools/say.html">دیدن هر ۱۲ موقعیتِ کامل ←</a>
+          <span id="scr-msg" style="font-size:.8rem;font-weight:700;color:var(--ok)"></span>
+        </div>
+      </div>
+    </div>'''
+}
+
 gaps = []
 for g in GROUPS:
     for s in g[3]:
@@ -122,9 +262,12 @@ for si, st in enumerate(STATIONS):
          f'<div class="qlinks">{qlinks(q["slugs"])}</div>'
          f'</div></details>'
         )
+    intro_p = f'<p class="st-intro">{E(STATION_INTROS[si])}</p>' if si < len(STATION_INTROS) else ''
+    lab_html = STATION_LABS.get(si, '')
     st_html.append(
      f'<section class="st" id="s{si+1}" style="--k:{st[2]}">'
-     f'<header><span class="sn">{E(st[0])}</span><h2>{E(st[1])}</h2></header>'
+     f'<header><span class="sn">فصل {fa(si+1)} از ۶ · {E(st[0])}</span><h2>{E(st[1])}</h2>{intro_p}</header>'
+     f'{lab_html}'
      f'{"".join(qs)}</section>'
     )
 questions_html = ''.join(st_html)
@@ -133,9 +276,6 @@ for st in STATIONS:
     for q in st[3]:
         for k in q["srcs"]:
             if k not in qkeys: qkeys.append(k)
-spine_html = ''.join(
- f'<a class="sp" href="#s{i+1}" style="--k:{st[2]}"><i>{E(st[0])}</i><b>{E(st[1])}</b>'
- f'<span>{fa(len(st[3]))} پرسش با داستان و مثال</span></a>' for i, st in enumerate(STATIONS))
 
 TPL = open(f'{os.path.dirname(os.path.abspath(__file__))}/narc_page.tpl.html', encoding='utf-8').read()
 out = (TPL.replace('__MAP__', map_html).replace('__GROUPS__', groups_html)
@@ -143,8 +283,8 @@ out = (TPL.replace('__MAP__', map_html).replace('__GROUPS__', groups_html)
           .replace('__N__', fa(n_entries)).replace('__NSRC__', fa(len(allsrc)))
           .replace('__T1__', fa(tiers.get(1, 0))).replace('__T2__', fa(tiers.get(2, 0)))
           .replace('__T34__', fa(tiers.get(3, 0) + tiers.get(4, 0)))
-          .replace('__QUESTIONS__', questions_html).replace('__SPINE__', spine_html)
+          .replace('__QUESTIONS__', questions_html)
           .replace('__NQ__', fa(nq)).replace('__NTOOLS__', fa(len(TOOLS)))
           .replace('__QKEYS__', json.dumps(qkeys, ensure_ascii=False)))
 open(f'{R}/psy/narcissism.html', 'w', encoding='utf-8').write(out)
-print('narcissism.html', nq, 'questions,', n_entries, 'entries', len(allsrc), 'sources', len(gaps), 'flagged points')
+print('narcissism.html (100x interactive story)', nq, 'questions,', n_entries, 'entries', len(allsrc), 'sources, 6 inline labs')

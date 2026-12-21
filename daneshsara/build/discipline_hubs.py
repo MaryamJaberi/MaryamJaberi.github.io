@@ -259,11 +259,35 @@ def build_iran_layer2():
         + '</small></div>'
         for it in iran_lib[:18]
     )
+    # Build coverage bar chart rows dynamically for all 15 disciplines
+    cov_rows = []
+    max_cov = max([len(iran_notes_by_disc[d['id']]) + len(iran_concepts_by_disc[d['id']]) for d in DISCIPLINES] + [1])
+    for d in DISCIPLINES:
+        did = d['id']
+        tot = len(iran_notes_by_disc[did]) + len(iran_concepts_by_disc[did])
+        pct = min(100, max(5 if tot else 2, round((tot / max_cov) * 100)))
+        bc = d['color'] if tot >= 2 else '#B45309'
+        lbl = f'{fa(tot)} مورد' if tot else 'جای خالی'
+        cov_rows.append(
+            f'<div class="ds-brow"><a href="#d-{did}" style="color:var(--ink);text-decoration:none;font-weight:600">{E(d["name"])}</a>'
+            f'<span class="ds-btrack"><i class="ds-bfill" style="width:{pct}%;--bc:{bc}"></i></span>'
+            f'<span class="ds-bval">{lbl}</span></div>'
+        )
+
     lib_sec = f'''
-<section class="disc-sec" id="d-library" style="--dc:#6b4a2f">
-  <div class="disc-h"><h2>کتابخانهٔ ایران (قفسهٔ یکپارچهٔ کتاب‌ها و سخنرانی‌ها)</h2><span class="badge">{fa(len(iran_lib))} اثر دربارهٔ ایران</span></div>
-  <p class="disc-sub">دقیقاً با همان الگوی کتابخانهٔ علم دانش‌سرا: هر عطف کتاب بر اساس ردهٔ اعتبار رنگ‌آمیزی شده و با کلیک روی هر کتاب، نمرهٔ اعتبار، سنجش و پیوندهایش باز می‌شود.</p>
-  <div data-ds-shelf data-scope="iran" data-title="قفسهٔ کتاب‌ها و سخنرانی‌های ایران"></div>
+<section id="ds-story-finale" class="ds-finale" aria-label="کتابخانه و دعوت به همکاری برای داده‌های ایران">
+  <div class="ds-finale-top">
+    <span class="ds-finale-kick">فصلِ پایانی · از داده‌های ایران تا حلِ گره‌ها و همکاری</span>
+    <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="problems.html">فصل بعد: لایهٔ ۳ (مشکل‌های امروز ما) ←</a>
+  </div>
+  <h2>کدام عددهای ایران هنوز خالی‌اند و چطور با هم کاملشان کنیم؟</h2>
+  <p class="ds-finale-lead">همانطور که در نمودار بالا دیدی، در ۸ رشتهٔ کلیدی (حقوق، اقتصاد، محیط‌زیست، سلامت، آموزش، فناوری، سیاست‌گذاری و روابط بین‌الملل) هنوز آمار و پژوهشِ کافی دربارهٔ ایران نداریم. هر گزارش رسمی، مقاله یا سخنرانیِ معتبری داری همین‌جا به قفسه اضافه کن:</p>
+  <div class="ds-finale-cta">
+    <a class="ds-fbtn pri" href="../core/library.html?disc=econ#needs">📥 آپلود گزارش، کتاب یا سخنرانی دربارهٔ ایران</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=econ#talent">👥 معرفی پژوهشگر و متخصصِ داده‌های ایران</a>
+    <a class="ds-fbtn" href="problems.html">ادامهٔ داستان: لایهٔ ۳ (مشکل‌های امروز ایران) ←</a>
+  </div>
+  <div id="d-library" data-ds-shelf data-scope="iran" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ ایران"></div>
 </section>'''
 
     page = f'''<!doctype html>
@@ -271,32 +295,121 @@ def build_iran_layer2():
 <meta charset="utf-8">
 {CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>علم دربارهٔ ایران (به تفکیک رشته‌های علمی) | دانش‌سرا</title>
-<meta name="description" content="همهٔ آمارها، پژوهش‌ها، داده‌های ایران و کتابخانهٔ ایران دسته‌بندی‌شده بر اساس همان رشته‌های علمی لایهٔ یکم همراه با نمایش جاهای خالی.">
+<title>علم دربارهٔ ایران (روایت داده‌ها به تفکیک ۱۵ رشتهٔ علمی) | دانش‌سرا</title>
+<meta name="description" content="روایت تعاملی داده‌ها و پژوهش‌های ایران: آزمون زندهٔ حدس بزن، نمودار پوشش ۱۵ علم، آمارهای کیفی‌سنجی‌شده (A تا D)، کتابخانه و دعوت به همکاری.">
 <link rel="stylesheet" href="../core/design/tokens.css">
-<style>{SHARED_CSS}</style>
-</head><body>
+<style>{SHARED_CSS}
+.story-hero{{padding:20px 22px;border-radius:18px;border:1px solid color-mix(in srgb,#A8481A 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#A8481A 7%,var(--surface)),var(--surface));margin:0 0 var(--s4);display:grid;gap:10px}}
+.guess-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}}
+.gcard{{padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:var(--surface);display:grid;gap:8px;align-content:start}}
+.gcard h4{{margin:0;font-size:.92rem;line-height:1.55;color:var(--ink)}}
+.gcard input[type=range]{{width:100%;accent-color:#A8481A}}
+.gcard .gval{{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--ink-2)}}
+.gcard .grev{{padding:9px 11px;border-radius:9px;background:color-mix(in srgb,#0A6B60 8%,var(--paper));border-inline-start:3px solid #0A6B60;font-size:.81rem;line-height:1.8;color:var(--ink-2)}}
+</style>
+</head><body data-ds-disc="iran">
 <main class="wrap">
-  <h1>لایهٔ ۲ · علم دربارهٔ ایران</h1>
-  <p class="lead">هر آنچه دربارهٔ ایران داریم — از آمارهای کیفی‌سنجی‌شده (A تا D) تا مدخل‌های علمی، کتاب‌ها و سخنرانی‌ها — دقیقاً بر پایهٔ <b>همان رشته‌های علمیِ لایهٔ اول</b> چیده شده تا هم تصویر ایران در هر علم روشن باشد و هم دقیقاً ببینیم کجاها هنوز خالی است و به داده نیاز داریم.</p>
-  <nav class="pill-bar" aria-label="رشته‌های علمی در ایران">
-    {"".join(pills)}
-    <a href="#d-links">ارتباط علم‌ها در ایران</a>
-    <a href="#d-library">کتابخانهٔ ایران<b>{fa(len(iran_lib))}</b></a>
-  </nav>
-  <div class="tool-strip">
-    <span>ابزارهای سنجش و آزمون:</span>
-    <a href="entries.html">فهرست همهٔ {fa(len(iran_notes))} پروندهٔ آماری</a>
-    <a href="tools/guess.html">اول حدس بزن: ایران در عدد</a>
-    <a href="tools/check.html">راستی‌آزمای ادعا</a>
-    <a href="tools/media-mirror.html">آینهٔ رسانه‌ها</a>
-    <a href="../core/seen.html">دیده‌ها در شبکه‌ها</a>
-    <span style="margin-inline-start:auto;font-weight:400;color:var(--ink-3)">کیفیت شواهد: A عالی · B خوب · C متوسط · D ضعیف</span>
+  <div class="story-hero">
+    <span class="ds-act-kicker" style="--ac:#A8481A">لایهٔ ۲ · روایتِ تعاملیِ داده‌های ایران</span>
+    <h1>علم دربارهٔ ایران: بینِ دو روایتِ افراطی، عددِ واقعی کجاست؟</h1>
+    <p class="lead" style="margin:0">دربارهٔ ایران دو روایتِ پرسر‌وصدا در هواست: یکی همه‌چیز را بی‌عدد سیاه می‌کند و دیگری بحران‌ها را انکار می‌کند. اینجا به‌جای شعار، داستانِ ایران را از زبان <b>عددهای مستند با ردهٔ کیفیت (A تا D)</b> در ۱۵ رشتهٔ علمی می‌خوانی — و اول خودت حدس می‌زنی!</p>
   </div>
-  {"".join(secs)}
+
+  <nav class="ds-rail" aria-label="فصل‌های لایهٔ علم دربارهٔ ایران">
+    <a href="#act-guess"><i>۱</i>اول حدس بزن!</a>
+    <a href="#act-cov"><i>۲</i>نقشهٔ پر و خالیِ ۱۵ علم</a>
+    <a href="#act-discs"><i>۳</i>داده‌ها در ۱۵ رشته</a>
+    <a href="#d-links"><i>۴</i>پیوند رشته‌ها</a>
+    <a href="#ds-story-finale"><i>۵</i>جاهای خالی و همکاری</a>
+  </nav>
+
+  <section class="ds-act" id="act-guess" style="--ac:#A8481A">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۱ · آزمونِ زنده وسط روایت</span>
+      <h2>اول حدس بزن: تصورت از ایرانِ امروز با عددِ واقعی چقدر فاصله دارد؟</h2>
+      <p class="ds-act-lead">لغزندهٔ هر پرسش را روی حدس خودت بگذار و بعد «ببین عدد واقعی چیست» را بزن تا واقعیتِ مستند را کنار حدست ببینی:</p>
+    </div>
+    <div class="guess-grid" id="iran-guess-lab">
+      <div class="gcard" data-real="52" data-unit="٪" data-note="بیش از نیمی از دانشجویان و پذیرفته‌شدگان دانشگاه‌های ایران زنان هستند؛ شکاف بزرگ نه در ورود به دانشگاه بلکه در نرخ مشارکت اقتصادی زنان (حدود ۱۴٪) است." data-src="مرکز آمار ایران / یونسکو (کیفیت A)">
+        <h4>۱ · از هر ۱۰۰ دانشجوی دانشگاه در ایران، چند نفر زن هستند؟</h4>
+        <input type="range" min="0" max="100" value="40" aria-label="حدس سهم زنان در دانشگاه">
+        <div class="gval"><span>حدس تو:</span><b class="gv">۴۰٪</b></div>
+        <button type="button" class="ds-lab-btn" data-rev="1">ببین عدد واقعی چیست</button>
+        <div class="grev" hidden></div>
+      </div>
+      <div class="gcard" data-real="15" data-unit="٪" data-note="در پیمایش ارزش‌های جهانی (WVS موج ۷)، تنها حدود ۱۵٪ پاسخ‌دهندگان در ایران گفتند «به بیشتر مردم می‌شود اعتماد کرد» — یکی از پایین‌ترین نرخ‌های اعتمادِ تعمیم‌یافته." data-src="پیمایش ارزش‌های جهانی WVS (کیفیت A)">
+        <h4>۲ · از هر ۱۰۰ نفر در ایران، چند نفر گفته‌اند «به بیشتر مردم می‌شود اعتماد کرد»؟</h4>
+        <input type="range" min="0" max="100" value="35" aria-label="حدس اعتماد اجتماعی">
+        <div class="gval"><span>حدس تو:</span><b class="gv">۳۵٪</b></div>
+        <button type="button" class="ds-lab-btn" data-rev="1">ببین عدد واقعی چیست</button>
+        <div class="grev" hidden></div>
+      </div>
+      <div class="gcard" data-real="82" data-unit="٪" data-note="برآورد فائو (AQUASTAT) نشان می‌دهد ایران بیش از ۸۰٪ آب تجدیدپذیرش را برداشت می‌کند؛ در حالی که مرزِ ایمن جهانی ۴۰٪ است — به همین دلیل فرونشست دشت‌ها به بحران حیاتی رسیده." data-src="FAO AQUASTAT (کیفیت A)">
+        <h4>۳ · ایران چند درصد از کل آبِ تجدیدپذیر خود را هر سال برداشت می‌کند؟ (مرز ایمن ۴۰٪ است)</h4>
+        <input type="range" min="0" max="100" value="55" aria-label="حدس برداشت آب">
+        <div class="gval"><span>حدس تو:</span><b class="gv">۵۵٪</b></div>
+        <button type="button" class="ds-lab-btn" data-rev="1">ببین عدد واقعی چیست</button>
+        <div class="grev" hidden></div>
+      </div>
+    </div>
+    <div class="tool-strip" style="margin:0">
+      <span>ابزارهای کامل‌ترِ راستی‌آزمایی:</span>
+      <a href="tools/guess.html">آزمونِ کامل ۲۳ عددیِ ایران ←</a>
+      <a href="tools/check.html">راستی‌آزمای ادعا</a>
+      <a href="tools/media-mirror.html">آینهٔ رسانه‌ها</a>
+      <a href="entries.html">فهرست همهٔ {fa(len(iran_notes))} پروندهٔ آماری</a>
+    </div>
+  </section>
+
+  <section class="ds-act" id="act-cov" style="--ac:#0A6B60">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۲ · نمودارِ پوشش و جاهای خالی</span>
+      <h2>کدام علم‌ها در ایران داده دارند و کجاها هنوز کور و خالی است؟</h2>
+      <p class="ds-act-lead">هر میله نشان می‌دهد در آن رشتهٔ علمی چقدر آمار و مدخل دربارهٔ ایران داریم. میله‌های نارنجی همان جاهای خالی‌اند که برای تکمیلشان به همکاری و منبع نیاز داریم (روی هر نام بزن تا مستقیم بپری سر بخشش):</p>
+    </div>
+    <div class="ds-viz"><div class="ds-bars">{"".join(cov_rows)}</div></div>
+  </section>
+
+  <div id="act-discs" style="scroll-margin-top:110px">
+    <nav class="pill-bar" aria-label="رشته‌های علمی در ایران">
+      {"".join(pills)}
+      <a href="#d-links">ارتباط علم‌ها در ایران</a>
+      <a href="#ds-story-finale">کتابخانه و همکاری<b>{fa(len(iran_lib))}</b></a>
+    </nav>
+    {"".join(secs)}
+  </div>
   {links_sec}
   {lib_sec}
 </main>
+<script>
+(()=>{{
+  const fa = n => String(n).replace(/\\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const host = document.getElementById("iran-guess-lab");
+  if (!host) return;
+  host.addEventListener("input", e => {{
+    const r = e.target.closest('input[type="range"]');
+    if (!r) return;
+    const c = r.closest(".gcard");
+    c.querySelector(".gv").textContent = fa(r.value) + (c.dataset.unit || "");
+  }});
+  host.addEventListener("click", e => {{
+    const b = e.target.closest("[data-rev]");
+    if (!b) return;
+    const c = b.closest(".gcard");
+    const g = Number(c.querySelector('input[type="range"]').value);
+    const real = Number(c.dataset.real);
+    const u = c.dataset.unit || "";
+    const diff = Math.abs(g - real);
+    const rev = c.querySelector(".grev");
+    rev.hidden = false;
+    rev.innerHTML = `<div class="ds-bars" style="margin-bottom:6px">
+      <div class="ds-brow"><span>حدس تو</span><span class="ds-btrack"><i class="ds-bfill" style="width:${{g}}%;--bc:#8a6d3b"></i></span><span class="ds-bval">${{fa(g)}}${{u}}</span></div>
+      <div class="ds-brow"><span>عدد واقعی</span><span class="ds-btrack"><i class="ds-bfill" style="width:${{real}}%;--bc:#0A6B60"></i></span><span class="ds-bval">${{fa(real)}}${{u}}</span></div>
+    </div><b>فاصلهٔ حدس تو: ${{fa(diff)}} واحد.</b> ${{c.dataset.note}}<br><small style="color:var(--ink-3)">منبع: ${{c.dataset.src}}</small>`;
+    b.textContent = "عدد واقعی نمایش داده شد ✓";
+  }});
+}})();
+</script>
 </body></html>'''
     open(f'{R}/iran/index.html', 'w', encoding='utf-8').write(page)
     print(f'Built iran/index.html: {len(iran_notes)} notes, {sum(len(v) for v in iran_concepts_by_disc.values())} iran concepts, {len(iran_lib)} iran library items')
@@ -445,8 +558,9 @@ def build_problems_layer3():
 
         disc_actions = (
             f'<div class="chip-links" style="margin-top:10px">'
-            f'<a href="../core/library.html?disc={did}#needs">📥 جاهای خالی و آپلود منابعِ {E(d["name"])} ←</a>'
-            f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان مورد نیاز و معرفیِ {E(d["name"])} ←</a>'
+            f'<a href="../sakht/fields.html#d-{did}">🛠️ راه‌حل و صندلیِ {E(d["name"])} در لایهٔ ۴ ←</a>'
+            f'<a href="../core/library.html?disc={did}#needs">📥 آپلود منابعِ خالی ({E(d["name"])}) ←</a>'
+            f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان مورد نیاز ({E(d["name"])}) ←</a>'
             f'</div>'
         )
         badge = '<span class="badge gap">نیاز به ساخت ویکیِ پایه در لایهٔ ۱ و ۲</span>' if not d['has_l1'] else f'<a class="tag" href="index.html#d-{did}" style="text-decoration:none">داده‌های ایران در این رشته ←</a>'
@@ -458,11 +572,36 @@ def build_problems_layer3():
             + gap_html + disc_actions + '</section>'
         )
 
+    # Gap priority bar chart rows for Layer 3
+    p_rows = []
+    max_p = max([len(probs_by_disc[d['id']]) + len(flows_by_disc[d['id']]) + len(extra_dossiers.get(d['id'], [])) for d in DISCIPLINES] + [1])
+    for d in DISCIPLINES:
+        did = d['id']
+        cnt = len(probs_by_disc[did]) + len(flows_by_disc[did]) + len(extra_dossiers.get(did, []))
+        pct = min(100, max(6 if cnt else 3, round((cnt / max_p) * 100)))
+        bc = '#B45309' if not d['has_l1'] else d['color']
+        st_lbl = f'{fa(cnt)} گره · ویکی غایب!' if not d['has_l1'] else f'{fa(cnt)} گره'
+        p_rows.append(
+            f'<div class="ds-brow"><a href="#d-{did}" style="color:var(--ink);text-decoration:none;font-weight:600">{E(d["name"])}</a>'
+            f'<span class="ds-btrack"><i class="ds-bfill" style="width:{pct}%;--bc:{bc}"></i></span>'
+            f'<span class="ds-bval">{st_lbl}</span></div>'
+        )
+
     lib_sec = f'''
-<section class="disc-sec" id="d-library" style="--dc:#6b4a2f">
-  <div class="disc-h"><h2>کتابخانه و منابعِ آسیب‌ها و مشکل‌های ایران</h2><span class="badge">قفسهٔ یکپارچه · کتاب، گزارش و سخنرانی</span></div>
-  <p class="disc-sub">همهٔ منابع مستند، کتاب‌ها و سخنرانی‌های مرتبط با بحران‌ها، اقتصاد، حقوق، محیط‌زیست و تاریخ معاصر ایران — با همان قفسهٔ کتابخانهٔ علم:</p>
-  <div data-ds-shelf data-scope="problems" data-title="قفسهٔ منابع آسیب‌ها و بحران‌های ایران"></div>
+<section id="ds-story-finale" class="ds-finale" aria-label="ثبت مشکل مردم ایران و دعوت به همکاری">
+  <div class="ds-finale-top">
+    <span class="ds-finale-kick">فصلِ پایانی · صدای مردم ایران، منابع خالی و رفتن به راه‌حل</span>
+    <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="../sakht/fields.html">فصل بعد: لایهٔ ۴ (راه‌حل و ساخت فردا) ←</a>
+  </div>
+  <h2>کدام گرهِ واقعیِ زندگی در ایران هنوز در این صفحه نیست؟ تو بنویس تا به نقشه اضافه شود</h2>
+  <p class="ds-finale-lead">مشکل‌هایی که مردم همین امروز در کوچه، خانه، مدرسه، بیمارستان و بازار تجربه می‌کنند، اولویتِ ساخت علم و قانون در دانش‌سرا را تعیین می‌کنند. هم می‌توانی همین‌جا کتاب/گزارش آپلود کنی و هم یک گرهِ جدید را بی‌نام ثبت کنی:</p>
+  <div class="ds-finale-cta">
+    <a class="ds-fbtn pri" href="../core/hamyari.html#intake">✍️ ثبت مشکل یا دردِ واقعی از ایران (بی‌نام)</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=law#needs">📥 آپلود منبع برای علم‌های غایب</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=law#talent">👥 معرفی متخصص برای حل این گره‌ها</a>
+    <a class="ds-fbtn" href="../sakht/fields.html">ادامهٔ داستان: لایهٔ ۴ (راه‌حل و ساخت فردا) ←</a>
+  </div>
+  <div id="d-library" data-ds-shelf data-scope="problems" data-title="قفسهٔ منابع، جاهای خالی و متخصصانِ آسیب‌ها و بحران‌های ایران"></div>
 </section>'''
 
     page = f'''<!doctype html>
@@ -470,28 +609,111 @@ def build_problems_layer3():
 <meta charset="utf-8">
 {CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مشکل‌ها و آسیب‌های امروز ایران (به تفکیک رشته‌های علمی) | دانش‌سرا</title>
-<meta name="description" content="دسته‌بندی ۲۴ گرهٔ اصلی، زنجیره‌های علّی آسیب، موج‌های اعتراضی و جنگ‌های ایران بر اساس رشته‌های علمی همراه با نمایش علم‌های غایب در اولویت ساخت.">
+<title>مشکل‌ها و آسیب‌های امروز ایران (روایت زنجیرهٔ گره‌ها در ۱۵ رشته) | دانش‌سرا</title>
+<meta name="description" content="روایت تعاملی بحران‌ها و گره‌های امروز ایران: ماشین دومینوی علّی، نمودار شکاف علم‌های غایب، ۲۴ مشکل اصلی در ۱۵ رشته و دعوت به همکاری.">
 <link rel="stylesheet" href="../core/design/tokens.css">
-<style>{SHARED_CSS}</style>
-</head><body>
+<style>{SHARED_CSS}
+.story-hero{{padding:20px 22px;border-radius:18px;border:1px solid color-mix(in srgb,#2A6F7A 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#2A6F7A 8%,var(--surface)),var(--surface));margin:0 0 var(--s4);display:grid;gap:10px}}
+.domino-steps{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}}
+.dstep{{padding:13px 14px;border-radius:13px;border:1px solid var(--line);border-top:4px solid var(--sc,#2A6F7A);background:var(--surface);display:grid;gap:5px;align-content:start}}
+.dstep span.dk{{font-size:.73rem;font-weight:800;color:var(--sc,#2A6F7A)}}
+.dstep b{{font-size:.92rem;color:var(--ink);line-height:1.5}}
+.dstep p{{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.8}}
+</style>
+</head><body data-ds-disc="iran">
 <main class="wrap">
-  <h1>لایهٔ ۳ · مشکل‌ها و آسیب‌های امروز ما</h1>
-  <p class="lead">همهٔ آسیب‌ها، ۲۴ گرهٔ اصلی، زنجیره‌های علّی و پرونده‌های بحران ایران اینجا بر اساس <b>{fa(len(DISCIPLINES))} رشتهٔ علمیِ مشترک</b> چیده شده‌اند. هرجا مشکلی داریم که هنوز علمِ پایه‌اش در لایهٔ ۱ و ۲ کامل نیست ({'، '.join(f'<b>{E(d["name"])}</b>' for d in DISCIPLINES if not d['has_l1'])})، جای خالی‌اش مشخص شده تا دقیقاً همین آسیب‌ها اولویتِ ساخت علم را تعیین کنند.</p>
-  <nav class="pill-bar" aria-label="رشته‌های علمی آسیب‌ها">
-    {"".join(pills)}
-    <a href="#d-library">کتابخانهٔ آسیب‌ها</a>
-  </nav>
-  <div class="tool-strip">
-    <span>ابزارهای کلان:</span>
-    <a href="../naghshe.html">نقشهٔ مسئلهٔ ایران</a>
-    <a href="../miyan/roots.html">ریشه‌یابی آسیب‌ها</a>
-    <a href="../simorgh/par/problems.html">۲۴ مشکل اصلی کشور</a>
-    <a href="../core/hamyari.html#intake">ثبت مشکل جدید از مردم ایران ←</a>
+  <div class="story-hero">
+    <span class="ds-act-kicker" style="--ac:#2A6F7A">لایهٔ ۳ · روایتِ تعاملیِ گره‌های به‌هم‌قفل‌شدهٔ امروز ایران</span>
+    <h1>مشکل‌ها و آسیب‌های امروز ما: چرا هیچ بحرانی در ایران تنها نیست؟</h1>
+    <p class="lead" style="margin:0">تورم، بحران آب، فرسودگی روان و انسداد قانون چهار پروندهٔ جداگانه نیستند؛ مثل مهره‌های دومینو به هم قفل شده‌اند. این صفحه اول به تو نشان می‌دهد این زنجیره چطور می‌چرخد، بعد با نمودار نشان می‌دهد کدام علم‌ها برای حلش هنوز خالی‌اند، و در پایان از تو می‌خواهد گره‌ها و منابعِ جاافتاده را کامل کنی.</p>
   </div>
-  {"".join(secs)}
+
+  <nav class="ds-rail" aria-label="فصل‌های لایهٔ مشکل‌های امروز">
+    <a href="#act-domino"><i>۱</i>ماشینِ دومینوی بحران‌ها</a>
+    <a href="#act-gapchart"><i>۲</i>کجا علم غایب است؟</a>
+    <a href="#act-discs"><i>۳</i>همهٔ گره‌ها در ۱۵ رشته</a>
+    <a href="#ds-story-finale"><i>۴</i>ثبت مشکل و همکاری</a>
+  </nav>
+
+  <section class="ds-act" id="act-domino" style="--ac:#2A6F7A">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۱ · شبیه‌سازِ زندهٔ زنجیرهٔ علّی</span>
+      <h2>یک گرهِ روزمره را انتخاب کن و ببین دومینویش چطور در کل ایران می‌چرخد</h2>
+      <p class="ds-act-lead">روی هر کدام از این ۴ دردِ ملموس بزن تا ببینی از زندگی روزمره تا علمِ غایب و کلیدِ شکستن چرخه در لایهٔ ۴ چه مسیری طی می‌شود:</p>
+    </div>
+    <div class="ds-lab-btns" id="dom-btns">
+      <button type="button" class="ds-lab-btn" data-dk="econ" aria-pressed="true">💸 تورم و بحران مسکن</button>
+      <button type="button" class="ds-lab-btn" data-dk="env" aria-pressed="false">💧 بحران آب و فرونشست</button>
+      <button type="button" class="ds-lab-btn" data-dk="psy" aria-pressed="false">🧠 فرسودگی روان و تروما</button>
+      <button type="button" class="ds-lab-btn" data-dk="law" aria-pressed="false">⚖️ انسداد قانون و بی‌اعتمادی</button>
+    </div>
+    <div class="domino-steps" id="dom-out"></div>
+    <div class="tool-strip" style="margin:0">
+      <span>نقشه‌های عمیق‌ترِ این فصل:</span>
+      <a href="../naghshe.html">نقشهٔ پیوند ۲۴ مسئلهٔ ایران ←</a>
+      <a href="../miyan/roots.html">زنجیره‌های ریشه‌یابی آسیب‌ها</a>
+      <a href="../simorgh/par/problems.html">پروندهٔ تفصیلی ۲۴ مشکل</a>
+    </div>
+  </section>
+
+  <section class="ds-act" id="act-gapchart" style="--ac:#B45309">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۲ · نمودارِ اولویتِ علم‌های غایب</span>
+      <h2>کدام مشکل‌ها بیشترین فشار را دارند اما ویکیِ علمی‌شان هنوز ساخته نشده؟</h2>
+      <p class="ds-act-lead">میله‌های نارنجی نشان‌دهندهٔ ۸ رشتهٔ علمی هستند که آسیب‌هایشان هر روز زندگی مردم ایران را می‌سوزاند اما ویکیِ پایهٔ آن‌ها هنوز در اولویت ساخت است:</p>
+    </div>
+    <div class="ds-viz"><div class="ds-bars">{"".join(p_rows)}</div></div>
+  </section>
+
+  <div id="act-discs" style="scroll-margin-top:110px">
+    <nav class="pill-bar" aria-label="رشته‌های علمی آسیب‌ها">
+      {"".join(pills)}
+      <a href="#ds-story-finale">کتابخانه و همکاری</a>
+    </nav>
+    {"".join(secs)}
+  </div>
   {lib_sec}
 </main>
+<script>
+(()=>{{
+  const DOM = {{
+    econ: [
+      ["پلهٔ ۱ · دردِ ملموس امروز", "#B45309", "تورمِ مزمن، جهش اجاره‌خانه و آب‌رفتنِ پس‌انداز", "خانواده بیشترِ درآمدش را صرفِ اجاره و خوراک پایه می‌کند و توان برنامه‌ریزی برای یک سال آینده از بین می‌رود."],
+      ["پلهٔ ۲ · دومینو به روان و جامعه", "#8a4a6b", "تنش خانوادگی، فرسودگی، مهاجرت و سقوط اعتماد", "فشار معیشتیِ مداوم، استرس مزمن و آسیب‌های کودکی (ACEs) را بالا می‌برد و سرمایهٔ اجتماعی محله و شهر را فرسوده می‌کند."],
+      ["پلهٔ ۳ · علمِ غایبِ اولویت‌دار", "#9F1239", "اقتصادِ سیاسی، بودجهٔ شفاف و استقلال بانک مرکزی", "هنوز ویکیِ پایهٔ «اقتصاد و معیشت» در لایهٔ ۱ خالی است و باید با منابع ردهٔ ۱ (بانک جهانی، WID و بودجهٔ باز) کامل شود."],
+      ["پلهٔ ۴ · کلید شکستن چرخه", "#2F6B4F", "شفافیت مالی + استقلال بانک مرکزی در قانون اساسی", "<a href='../sakht/constitution.html#L4'>دیدن اصلِ شفافیت بودجه در کارگاه قانون اساسی ←</a> · <a href='../sakht/fields.html#d-econ'>صندلی‌های اقتصادیِ روز بعد ←</a>"]
+    ],
+    env: [
+      ["پلهٔ ۱ · دردِ ملموس امروز", "#2B6E5C", "خشک‌شدنِ تالاب‌ها، فرونشست دشت‌ها و ناترازی برق و گاز", "برداشتِ بیش از ۸۰٪ آب تجدیدپذیر، کشاورزیِ پرمصرف و آلودگی هوا جان و سرزمینِ نسل‌های آینده را می‌خورد."],
+      ["پلهٔ ۲ · دومینو به اقتصاد و مهاجرت", "#B45309", "مهاجرت اقلیمی به حاشیهٔ شهرها و تنشِ محلی بر سر آب", "روستاها خالی می‌شوند، حاشیه‌نشینی و بیکاری اوج می‌گیرد و خطر تنش‌های محلی و منطقه‌ای بالا می‌رود."],
+      ["پلهٔ ۳ · علمِ غایبِ اولویت‌دار", "#9F1239", "حکمرانی آب، محیط‌زیست و عدالت بین‌نسلی", "ویکی پایهٔ محیط‌زیست در لایهٔ ۱ هنوز جای خالی دارد و نیازمند متخصصان آب، اقلیم و انرژی پاک است."],
+      ["پلهٔ ۴ · کلید شکستن چرخه", "#2F6B4F", "حقِ نسل‌های آینده در قانون اساسی + نقشهٔ احیای آب", "<a href='../sakht/constitution.html#L5'>دیدن اصلِ محیط‌زیست در قانون اساسی ←</a> · <a href='../sakht/fields.html#d-env'>صندلی‌های آب و انرژیِ روز بعد ←</a>"]
+    ],
+    psy: [
+      ["پلهٔ ۱ · دردِ ملموس امروز", "#0A6B60", "اضطرابِ مزمن، افسردگی، تروما و کنترل‌گری در روابط", "فشار اقتصادی، ناامنی اجتماعی و سرکوبِ مداوم، ذهن و خوابِ میلیون‌ها انسان را در وضعیت «آماده‌باش دائم» قفل کرده."],
+      ["پلهٔ ۲ · دومینو به نسل بعد و سیاست", "#5B4B8A", "بازتولیدِ شخصیتِ اقتدارگرا و بی‌اعتمادی در خانه و شهر", "آسیب‌های درمان‌نشده از خانه به مدرسه و محیط کار سرایت می‌کنند و جامعه را در چرخهٔ سکوت و خشم نگه می‌دارند."],
+      ["پلهٔ ۳ · شکافِ داده در ایران", "#B45309", "نبود آمار مستقل سلامت روان و دسترسی رایگان به درمان", "ویکی روان‌شناسی قوی است اما داده‌های بومیِ ایران و راهنماهای رایگانِ تروما هنوز جای خالی بزرگ دارند."],
+      ["پلهٔ ۴ · کلید شکستن چرخه", "#2F6B4F", "درمانِ همگانی + آموزش مهارت و شکستن چرخهٔ کنترل", "<a href='../psy/narcissism.html'>داستان تعاملی خودشیفتگی و کنترل ←</a> · <a href='../core/hamyari.html'>کمک فوری و همیاری امروز ←</a>"]
+    ],
+    law: [
+      ["پلهٔ ۱ · دردِ ملموس امروز", "#7B341E", "قوانینِ مبهم، دادرسی ناعادلانه، تبعیض و فیلترینگ", "وقتی قانون به‌جای مهارِ قدرت، ابزارِ قدرت باشد، هیچ شهروندی احساس امنیتِ شغلی، مدنی یا قضایی نمی‌کند."],
+      ["پلهٔ ۲ · دومینو به فرار سرمایه و نخبگان", "#B45309", "خروجِ سرمایه و متخصصان و قفل‌شدنِ کنشِ جمعی", "بی‌قانونی هم سرمایه‌گذاری اقتصادی را فراری می‌دهد و هم هزینهٔ اعتراضِ مسالمت‌آمیز را سنگین می‌کند."],
+      ["پلهٔ ۳ · علمِ غایبِ اولویت‌دار", "#9F1239", "حقوق اساسیِ تطبیقی، عدالت انتقالی و سنجش عواقب قانون", "هر سه رشتهٔ حقوق، فناوری دیجیتال و سیاست‌گذاری علمی هنوز ویکیِ پایهٔ کامل در لایهٔ ۱ ندارند."],
+      ["پلهٔ ۴ · کلید شکستن چرخه", "#2F6B4F", "نوشتن قانون اساسی به زبان ساده + نظارت مدنی", "<a href='../sakht/constitution.html'>ورود به کارگاه قانون اساسی ایران ←</a> · <a href='../simorgh/par/evolution.html'>اطلس تحول میز مافیا ←</a>"]
+    ]
+  }};
+  const btns = document.getElementById("dom-btns"), out = document.getElementById("dom-out");
+  if (!btns || !out) return;
+  const draw = k => {{
+    btns.querySelectorAll("[data-dk]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.dk === k)));
+    out.innerHTML = (DOM[k] || DOM.econ).map(([tag, c, h, p]) =>
+      `<div class="dstep" style="--sc:${{c}}"><span class="dk">${{tag}}</span><b>${{h}}</b><p>${{p}}</p></div>`
+    ).join("");
+  }};
+  btns.addEventListener("click", e => {{ const b = e.target.closest("[data-dk]"); if (b) draw(b.dataset.dk); }});
+  draw("econ");
+}})();
+</script>
 </body></html>'''
     open(f'{R}/iran/problems.html', 'w', encoding='utf-8').write(page)
     print(f'Built iran/problems.html: {len(problems_data)} problems, {len(flows)} causal flows')
@@ -639,17 +861,37 @@ def build_sakht_layer4():
         f'<small>سال: {fa_year(s["year"]) if s.get("year") else "—"} · ردهٔ {fa(s.get("tier", 2))}</small></div>'
         for s in sakht_srcs[:16]
     )
+    # Readiness bar chart rows for Layer 4
+    s_rows = []
+    max_s = max([len(seats_by_disc[d['id']]) + len(organs_by_disc[d['id']]) + len(lanes_by_disc[d['id']]) for d in DISCIPLINES] + [1])
+    for d in DISCIPLINES:
+        did = d['id']
+        cnt = len(seats_by_disc[did]) + len(organs_by_disc[did]) + len(lanes_by_disc[did])
+        pct = min(100, max(6 if cnt else 3, round((cnt / max_s) * 100)))
+        bc = d['color'] if cnt >= 2 else '#B45309'
+        lbl = f'{fa(cnt)} مورد آماده' if cnt else 'صندلی خالی!'
+        s_rows.append(
+            f'<div class="ds-brow"><a href="#d-{did}" style="color:var(--ink);text-decoration:none;font-weight:600">{E(d["name"])}</a>'
+            f'<span class="ds-btrack"><i class="ds-bfill" style="width:{pct}%;--bc:{bc}"></i></span>'
+            f'<span class="ds-bval">{lbl}</span></div>'
+        )
+
     lib_sec = f'''
-<section class="disc-sec" id="d-library" style="--dc:#6b4a2f">
-  <div class="disc-h"><h2>کتابخانه و منابعِ راه‌حل، قانون اساسی و ساختِ فردا</h2><span class="badge">{fa(len(sakht_srcs))} سند گذار + قفسهٔ کتابخانه</span></div>
-  <p class="disc-sub">گزارش‌های بین‌المللی تثبیت و بازسازی (بانک جهانی، USIP، RAND) در کنار قفسهٔ یکپارچهٔ کتاب‌ها و سخنرانی‌های گذار، اقتصاد و حقوق اساسی:</p>
-  <div data-ds-shelf data-scope="sakht" data-title="قفسهٔ کتاب‌ها و سخنرانی‌های ساخت فردا و گذار"></div>
-  <details class="more" style="margin-top:12px"><summary>نمایش {fa(len(sakht_srcs))} سند و گزارش فنیِ ساخت ایران ▾</summary><div class="lib-list" style="margin-top:8px">{lib_cards}</div></details>
-  <div class="chip-links" style="margin-top:12px">
-    <a href="index.html">نمای کامل ساخت ایران ←</a>
-    <a href="day.html">جدول زمانی روزِ بعد ←</a>
-    <a href="work.html">همهٔ صندلی‌های تخصصی ←</a>
+<section id="ds-story-finale" class="ds-finale" aria-label="صندلی‌های خالی، منابع گذار و دعوت به همکاری">
+  <div class="ds-finale-top">
+    <span class="ds-finale-kick">فصلِ پایانی · کدام صندلی هنوز خالی است؟ دعوت به همکاری متخصصان</span>
+    <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="../simorgh/">فصل بعد: لایهٔ ۵ (سیمرغ و کنش جمعی) ←</a>
   </div>
+  <h2>نقشهٔ فردا بدون متخصصِ داوطلب و منابعِ معتبر روی کاغذ می‌ماند</h2>
+  <p class="ds-finale-lead">اینجا می‌توانی مستقیم روی تبِ «متخصصان و منابع انسانی» بروی تا رزومهٔ لازمِ هر صندلی را ببینی، متخصصان شناخته‌شده را معرفی کنی، یا کتاب‌ها و گزارش‌های گذار را به قفسه اضافه کنی:</p>
+  <div class="ds-finale-cta">
+    <a class="ds-fbtn pri" href="../core/library.html?disc=law#talent">👥 دیدن صندلی‌های خالی و معرفی متخصص</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=law#needs">📥 آپلود سند و کتابِ گذار و قانون اساسی</a>
+    <a class="ds-fbtn" href="constitution.html">⚖️ رأی و مشارکت در قانون اساسی</a>
+    <a class="ds-fbtn" href="../simorgh/">ادامهٔ داستان: لایهٔ ۵ (سیمرغ) ←</a>
+  </div>
+  <div id="d-library" data-ds-shelf data-scope="sakht" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ ساخت فردا و گذار"></div>
+  <details class="more" style="margin-top:8px"><summary>نمایش {fa(len(sakht_srcs))} سند و گزارش فنیِ ساخت ایران ▾</summary><div class="lib-list" style="margin-top:8px">{lib_cards}</div></details>
 </section>'''
 
     page = f'''<!doctype html>
@@ -657,16 +899,54 @@ def build_sakht_layer4():
 <meta charset="utf-8">
 {CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>راه‌حل، متخصصان و ساختِ فردا (به تفکیک رشته‌های علمی) | دانش‌سرا</title>
-<meta name="description" content="نهادهای ضروری ساخت ایران، نقشهٔ روزِ بعد و صندلی‌های تخصصی چیده‌شده بر اساس رشته‌های علمی همراه با کتابخانهٔ منابع گذار.">
+<title>راه‌حل، قانون اساسی و ساختِ فردا (روایت گذار در ۱۵ رشته) | دانش‌سرا</title>
+<meta name="description" content="روایت تعاملی ساخت فردا و نقشهٔ روز بعد: خط زمان زندهٔ گذار، کارگاه قانون اساسی به زبان ساده، نمودار صندلی‌های تخصصی در ۱۵ رشته و دعوت به همکاری.">
 <link rel="stylesheet" href="../core/design/tokens.css">
-<style>{SHARED_CSS}</style>
-</head><body>
+<style>{SHARED_CSS}
+.story-hero{{padding:20px 22px;border-radius:18px;border:1px solid color-mix(in srgb,#2F6B4F 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#2F6B4F 8%,var(--surface)),var(--surface));margin:0 0 var(--s4);display:grid;gap:10px}}
+.tgrid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}}
+.tcard{{padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;gap:6px}}
+.tcard b{{color:var(--ink);font-size:.93rem}}.tcard p{{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.8}}
+</style>
+</head><body data-ds-disc="sakht">
 <main class="wrap">
-  <h1>لایهٔ ۴ · راه‌حل، قانون اساسی و ساختِ فردا</h1>
-  <p class="lead">به‌جای پراکندگی میان «قانون اساسی»، «ساخت ایران»، «روزِ بعد» و «صندلی‌های تخصصی»، همه‌چیز اینجا دقیقاً روی <b>همان {fa(len(DISCIPLINES))} رشتهٔ علمیِ لایه‌های ۱ تا ۳</b> چیده شده است تا برای هر مشکل در لایهٔ ۳، دقیقاً ببینیم چه اصل قانونی، چه نهاد و چه تخصصی در لایهٔ ۴ پاسخ آن است.</p>
+  <div class="story-hero">
+    <span class="ds-act-kicker" style="--ac:#2F6B4F">لایهٔ ۴ · روایتِ تعاملیِ راه‌حل، قانون اساسی و روزِ بعد</span>
+    <h1>راه‌حل و ساختِ فردا: کشور در روزِ گذار چطور سر پا می‌ماند؟</h1>
+    <p class="lead" style="margin:0">فروپاشیِ بی‌نقشه فاجعه می‌سازد و خلأ قدرت، استبداد تازه می‌آورد. این صفحه داستانِ گذارِ امن را گام‌به‌گام روایت می‌کند: اول روی خطِ زمانِ زنده ببین در ۷۲ ساعتِ اول تا سالِ اول دقیقاً چه کاری واجب است، بعد وارد کارگاه قانون اساسی شو، و آخرش ببین کدام صندلی‌های تخصصی در ۱۵ رشته هنوز خالی‌اند.</p>
+  </div>
+
+  <nav class="ds-rail" aria-label="فصل‌های لایهٔ ساخت فردا">
+    <a href="#act-timeline"><i>۱</i>خطِ زمانِ زندهٔ گذار</a>
+    <a href="#constitution-box"><i>۲</i>کارگاه قانون اساسی</a>
+    <a href="#act-ready"><i>۳</i>نمودارِ صندلی‌ها</a>
+    <a href="#act-discs"><i>۴</i>نهادها در ۱۵ رشته</a>
+    <a href="#ds-story-finale"><i>۵</i>صندلی خالی و همکاری</a>
+  </nav>
+
+  <section class="ds-act" id="act-timeline" style="--ac:#2F6B4F">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۱ · خطِ زمانِ زندهٔ روزِ بعد</span>
+      <h2>از ساعتِ اول تا سالِ اول: چه چیزی کشور را سر پا نگه می‌دارد؟</h2>
+      <p class="ds-act-lead">روی هر بازهٔ زمانی بزن تا اولویتِ حیاتی، خطرِ غفلت و رشته‌های فعال را ببینی:</p>
+    </div>
+    <div class="ds-lab-btns" id="tl-btns">
+      <button type="button" class="ds-lab-btn" data-ph="0" aria-pressed="true">۱ · ۷۲ ساعتِ اول (بقا و خدمات)</button>
+      <button type="button" class="ds-lab-btn" data-ph="1" aria-pressed="false">۲ · هفتهٔ ۱ تا ماهِ ۱ (شفافیت و آرامش)</button>
+      <button type="button" class="ds-lab-btn" data-ph="2" aria-pressed="false">۳ · ماهِ ۲ تا ۶ (قانون اساسی و دادرسی)</button>
+      <button type="button" class="ds-lab-btn" data-ph="3" aria-pressed="false">۴ · سالِ اول (بازسازی و بازگشت نخبگان)</button>
+    </div>
+    <div class="tgrid" id="tl-out"></div>
+    <div class="tool-strip" style="margin:0">
+      <span>نماهای تخصصیِ گذار:</span>
+      <a href="day.html">جدول کاملِ روزِ بعد ←</a>
+      <a href="index.html">نهادهای ضروری ساخت ایران</a>
+      <a href="work.html">فهرست همهٔ صندلی‌های تخصصی</a>
+    </div>
+  </section>
+
   <section class="disc-sec" id="constitution-box" style="--dc:#0A6B60">
-    <div class="disc-h"><h2>کارگاه نوشتن قانون اساسی ایران به زبان ساده</h2><span class="badge">مشارکت شهروندی · رأی و کمیتهٔ علمی</span></div>
+    <div class="disc-h"><h2>فصل ۲ · کارگاه نوشتن قانون اساسی ایران به زبان ساده</h2><span class="badge">مشارکت شهروندی · رأی و کمیتهٔ علمی</span></div>
     <p class="disc-sub">همهٔ لایه‌ها، اصل‌ها و تبصره‌های قانون اساسی با داستان‌های واقعی، تلهٔ واژه‌های مبهم، نقشهٔ ۱۲ علم لازم، رأی ۴گانه (موافق/مخالف/ممتنع/کمیتهٔ علمی) و پیشنهاد اصل جدید.</p>
     <div class="grid">
       <a class="card" href="constitution.html"><h3>ورود به کارگاه قانون اساسی (۶ لایه + ۱۲ اصل) ←</h3><p>خواندن هر اصل به زبان ساده و داستان، رأی دادن و دیدن شواهد علمی.</p></a>
@@ -674,21 +954,59 @@ def build_sakht_layer4():
       <a class="card" href="constitution.html#propose"><h3>پیشنهاد اصل یا تبصرهٔ جدید ←</h3><p>ثبت اصل تازه با داستان واقعی زندگی روزمره روی دستگاه خودت.</p></a>
     </div>
   </section>
-  <nav class="pill-bar" aria-label="رشته‌های علمی ساخت فردا">
-    {"".join(pills)}
-    <a href="#d-library">کتابخانهٔ ساخت فردا<b>{fa(len(sakht_srcs))}</b></a>
-  </nav>
-  <div class="tool-strip">
-    <span>نماهای تخصصی:</span>
-    <a href="constitution.html"><b>کارگاه نوشتن قانون اساسی به زبان ساده ←</b></a>
-    <a href="index.html">نهادهای ساخت ایران</a>
-    <a href="day.html">نقشهٔ زمانی روزِ بعد</a>
-    <a href="work.html">صندلی‌های تخصصی و کارها</a>
-    <a href="../core/contribute.html">اعلام آمادگی تخصصی (بی‌نام)</a>
+
+  <section class="ds-act" id="act-ready" style="--ac:#0A6B60">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۳ · نمودارِ آمادگیِ صندلی‌ها و نهادها</span>
+      <h2>در کدام رشته‌ها نقشه داریم و کدام صندلی‌ها هنوز خالی‌اند؟</h2>
+      <p class="ds-act-lead">میله‌های نارنجی نشان‌دهندهٔ رشته‌هایی است که هنوز صندلی تخصصی و برنامهٔ روزِ بعدشان کم یا خالی است:</p>
+    </div>
+    <div class="ds-viz"><div class="ds-bars">{"".join(s_rows)}</div></div>
+  </section>
+
+  <div id="act-discs" style="scroll-margin-top:110px">
+    <nav class="pill-bar" aria-label="رشته‌های علمی ساخت فردا">
+      {"".join(pills)}
+      <a href="#ds-story-finale">کتابخانه و صندلی خالی<b>{fa(len(sakht_srcs))}</b></a>
+    </nav>
+    {"".join(secs)}
   </div>
-  {"".join(secs)}
   {lib_sec}
 </main>
+<script>
+(()=>{{
+  const PH = [
+    [
+      ["اولویتِ مطلق ۷۲ ساعت اول", "آب، برق، گاز، داروخانه، بیمارستان، نان، اینترنت آزاد و پرداختِ حقوق کارمندان فنی بدون وقفه ادامه پیدا کند."],
+      ["خطرِ بزرگِ این ساعت‌ها", "انتقام‌جوییِ خیابانی، غارت، یا توقف شبکهٔ بانکی و سوخت — به همین دلیل کنترلِ مدنیِ پلیس و حفظ کارمندانِ عادی حیاتی است."],
+      ["رشته‌های درگیرِ خطِ مقدم", "سلامت و درمان · محیط‌زیست و آب‌وبرق · فناوری و اینترنت · امنیت مدنی و حقوق دادرسی."]
+    ],
+    [
+      ["اولویتِ ماهِ اول", "آزادی زندانیان سیاسی، لغو سانسور و فیلترینگ، قفل‌کردنِ حساب‌های رانتی زیر نظر هیئت مستقل و اعلامِ شفافِ بودجهٔ کشور."],
+      ["خطرِ بزرگِ ماهِ اول", "شوکِ قیمتیِ فقرزا یا مصادرهٔ قدرت توسط یک گروهِ مسلحِ تازه («بهارِ دروغین»)."],
+      ["رشته‌های درگیر", "اقتصاد و بانک مرکزی · حقوق و عدالت انتقالی · رسانهٔ آزاد و شفافیت داده."]
+    ],
+    [
+      ["اولویتِ ماه‌های ۲ تا ۶", "تشکیلِ مجلسِ مؤسسانِ آزاد، بررسی علمی عواقب هر اصل قانون اساسی با مشارکت عمومی و همه‌پرسی شفاف زیر نظر ناظران مستقل."],
+      ["خطرِ بزرگِ این دوره", "نوشتن قانونِ پُر از واژه‌های کش‌دار و استثنا («مگر به تشخیص…») که راه را برای دیکتاتوری جدید باز بگذارد."],
+      ["رشته‌های درگیر", "حقوق اساسی تطبیقی · سیاست‌گذاری و سنجش عواقب · فلسفهٔ سیاسی و جامعه‌شناسی."]
+    ],
+    [
+      ["اولویتِ سالِ اول", "برگزاری انتخابات آزاد و چندحزبی، آغاز برنامهٔ احیای آب و انرژی، اصلاح نظام آموزش و ایجاد سازوکارِ بازگشتِ نخبگان و سرمایه."],
+      ["خطرِ بزرگِ سالِ اول", "خستگیِ شهروندان از مشارکت و بازگشتِ فسادِ آرام در نبودِ رسانهٔ مستقل و دیوان محاسبات شفاف."],
+      ["رشته‌های درگیر", "همهٔ ۱۵ رشتهٔ علمی در هماهنگیِ پیوسته با شورای محله‌ها و نهادهای مستقل."]
+    ]
+  ];
+  const btns = document.getElementById("tl-btns"), out = document.getElementById("tl-out");
+  if (!btns || !out) return;
+  const draw = i => {{
+    btns.querySelectorAll("[data-ph]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.ph) === i)));
+    out.innerHTML = (PH[i] || PH[0]).map(([h, p]) => `<div class="tcard"><b>${{h}}</b><p>${{p}}</p></div>`).join("");
+  }};
+  btns.addEventListener("click", e => {{ const b = e.target.closest("[data-ph]"); if (b) draw(Number(b.dataset.ph)); }});
+  draw(0);
+}})();
+</script>
 </body></html>'''
     open(f'{R}/sakht/fields.html', 'w', encoding='utf-8').write(page)
     print(f'Built sakht/fields.html: {len(sakht_data.get("organs", []))} organs, {len(work_data.get("seats", []))} seats, {len(day_data.get("lanes", []))} day lanes')
@@ -725,13 +1043,26 @@ def build_hamyari_page():
   <h1>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم</h1>
   <p class="lead">این بخش جدا از لایه‌های پژوهشی است و برای <b>زندگی همین امروزِ مردم ایران</b> ساخته شده: کمک فوری در بحران، راهنماهای کاربردی که همه باید بدانند، تصمیم‌ها و برنامه‌های همیاریِ بی‌واسطه، و مسیر مستقیم برای رساندن مشکل‌های واقعی مردم به اولویت‌های دانش‌سرا.</p>
 
-  <nav class="pill-bar" aria-label="بخش‌های همیاری">
-    <a href="#urgent">کمک فوری و تاب‌آوری</a>
-    <a href="#must-know">داده‌هایی که همه باید بدانند</a>
-    <a href="#mutual-aid">دستِ هم را بگیریم و تصمیم‌های مهم</a>
-    <a href="#intake">ثبت مشکل یا نیاز مردم ایران</a>
-    <a href="#library">کتابخانهٔ راهنماهای عملی</a>
+  <nav class="ds-rail" aria-label="فصل‌های همیاری">
+    <a href="#act-triage"><i>۱</i>الان چه نیازی داری؟</a>
+    <a href="#urgent"><i>۲</i>کمک فوری</a>
+    <a href="#must-know"><i>۳</i>دانستنی‌های بقا</a>
+    <a href="#mutual-aid"><i>۴</i>دستِ هم را بگیریم</a>
+    <a href="#intake"><i>۵</i>ثبت مشکل و همکاری</a>
   </nav>
+
+  <section class="ds-act" id="act-triage" style="--ac:#2F6B4F">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۱ · قطب‌نمای ۳۰ ثانیه‌ایِ همین لحظه</span>
+      <h2>همین الان در چه حالی هستی؟ بزن تا مستقیم راهِ مناسب باز شود</h2>
+    </div>
+    <div class="ds-lab-btns" id="tri-btns">
+      <button type="button" class="ds-lab-btn" data-tr="0" aria-pressed="true">🚨 فشار شدید، ترس یا خطر فوری هست</button>
+      <button type="button" class="ds-lab-btn" data-tr="1" aria-pressed="false">🌿 خسته‌ام یا وسط یک رابطه و فشارِ روزمره‌ام</button>
+      <button type="button" class="ds-lab-btn" data-tr="2" aria-pressed="false">🤝 می‌خواهم مشکلی از ایران برسانم یا همکاری کنم</button>
+    </div>
+    <div class="ds-lab-out" id="tri-out"></div>
+  </section>
 
   <section class="disc-sec" id="urgent" style="--dc:#2F6B4F">
     <div class="disc-h"><h2>۱ · کمک فوری در بحران و سلامت روزمره</h2><span class="badge">دسترسی فوری</span></div>
@@ -796,15 +1127,29 @@ def build_hamyari_page():
     </div>
   </section>
 
-  <section class="disc-sec" id="library" style="--dc:#8A5A2B">
-    <div class="disc-h"><h2>۵ · کتابخانه و منابعِ همیاری و راهنماهای عملی</h2><span class="badge">کتاب، جزوه و درس‌نامه</span></div>
-    <div class="chip-links">
-      <a href="../psy/tools/library.html">کتابخانهٔ روان‌شناسی و تاب‌آوری ←</a>
-      <a href="../atlas/library-plan.html#hall-psy">جزوه‌های ۸۵ جلسه‌ای مهارت‌های زندگی ←</a>
-      <a href="library.html">کتابخانهٔ کامل دانش‌سرا ←</a>
-    </div>
+  <section class="disc-sec" id="library" style="--dc:#6b4a2f">
+    <div class="disc-h"><h2>۵ · کتابخانه، جاهای خالی و متخصصانِ همیاری و سلامت روزمره</h2><span class="badge">قفسهٔ یکپارچه + آپلود</span></div>
+    <div data-ds-shelf data-scope="psy" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ تاب‌آوری و همیاری"></div>
   </section>
 </main>
+<script>
+(()=>{{
+  const TRI = [
+    "<b>اول ایمنی و آرام‌کردنِ لحظه:</b> اگر در ایران هستی: <b>اورژانس ۱۱۵</b>، <b>اورژانس اجتماعی ۱۲۳</b>، <b>پلیس ۱۱۰</b>. اگر نفس‌تنگ یا وحشت‌زده‌ای، اول راهنمای آرام و گام‌به‌گامِ <a href='../psy/topics/crisis.html'><b>کمک فوری در بحران روانی ←</b></a> را باز کن و خودت را به یک آدمِ امن برسان.",
+    "<b>اگر مدام احساسِ کوچکی، تقصیر یا فرسودگی می‌کنی:</b> <a href='../psy/narcissism.html'><b>داستان تعاملی خودشیفتگی و کنترل ←</b></a> را باز کن (۶۰ ثانیه نبض‌سنجِ دوطرفه + جمله‌های آمادهٔ مرزگذاری)، یا از <a href='../psy/tools/'>جعبهٔ ابزارهای روان‌شناسی</a> کمک بگیر.",
+    "<b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>فرم ثبت بی‌نام مشکل مردم ایران</b></a> بنویس چه گره‌ای در زندگی مردم هست، یا در <a href='library.html#needs'><b>کتابخانه</b></a> کتاب و سخنرانیِ خالی را آپلود کن و متخصص معرفی کن."
+  ];
+  const tb = document.getElementById("tri-btns"), to = document.getElementById("tri-out");
+  if (tb && to) {{
+    const sh = i => {{
+      tb.querySelectorAll("[data-tr]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.tr) === i)));
+      to.innerHTML = TRI[i] || TRI[0];
+    }};
+    tb.addEventListener("click", e => {{ const b = e.target.closest("[data-tr]"); if (b) sh(Number(b.dataset.tr)); }});
+    sh(0);
+  }}
+}})();
+</script>
 <script>
 (()=>{{
   const KEY="ds-hamyari-intake-v1";

@@ -304,11 +304,20 @@ out = f"""<!doctype html>
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>{CSS}</style>
 </head>
-<body>
+<body data-ds-disc="psy">
 <main class="wrap">
 <h1>پروندهٔ خشونت</h1>
-<p class="lead">این پرونده از سیزده پرسش شروع شد: چرا انتظار داریم آدم‌ها به هم خشونت نکنند، خشونت از کجا آمد، چه چیزی خشونت است، با آدم‌ها چه می‌کند، چطور یک آدم در یک نقش خشن است و در نقش دیگر نه، و چطور به همه‌گیری و آپارتاید می‌رسد.</p>
-<h2 class="sec" id="map" style="margin-top:var(--s5)">نقشهٔ کل: از ریشه تا راه بیرون</h2>
+<p class="lead">این پرونده مثل یک داستانِ پنج‌فصلی با نمودارهای واقعی و آزمایش‌های زنده کنارت است: چرا انتظار داریم آدم‌ها به هم خشونت نکنند، خشونت از کجا آمد، چه چیزی خشونت است، چطور یک آدم معمولی در یک نقش خشن می‌شود، و چطور می‌شود زنجیره‌اش را برید.</p>
+<nav class="ds-rail" aria-label="فصل‌های داستان خشونت">
+  <a href="#map"><i>۱</i>نقشهٔ ۵ ایستگاه</a>
+  <a href="#vlab"><i>۲</i>آزمایش مرز خشونت</a>
+  <a href="#answers"><i>۳</i>۱۳ پرسش کلیدی</a>
+  <a href="#data"><i>۴</i>۹ نمودارِ مستند</a>
+  <a href="#quad"><i>۵</i>پیدا و پنهان</a>
+  <a href="#tools"><i>۶</i>ابزارها و بازی‌ها</a>
+  <a href="#ds-story-finale"><i>۷</i>گره‌های ایران و همکاری</a>
+</nav>
+<h2 class="sec" id="map" style="margin-top:var(--s4)">فصل ۱ · نقشهٔ کل: از ریشه تا راه بیرون</h2>
 <p class="sub">سیزده پرسش در پنج ایستگاه. از راست بخوانید: خشونت از کجا آمد، مرزش کجاست، در ذهن و نقش چه می‌گذرد، چطور پخش می‌شود، و چه می‌کند و چه چیزی کمش می‌کند. روی هر پرسش بزنید تا به پاسخ کوتاهش بروید.</p>
 <div class="map">{map_html}</div>
 
@@ -326,7 +335,20 @@ out = f"""<!doctype html>
  <div><b>{fa(tiers.get(1, 0) + tiers.get(2, 0))}</b><span>منبع داوری‌شده یا رسمی</span></div>
 </div>
 
-<h2 class="sec" id="answers">سیزده پرسش، سیزده پاسخ کوتاه</h2>
+<section class="ds-lab" id="vlab" style="--ac:#5B4B8A;margin:20px 0 8px">
+  <div class="ds-lab-h"><h3>🧪 آزمایش زنده وسط داستان · خطِ خشونت را تو کجا می‌کشی؟</h3><span class="ds-lab-badge">۴ موقعیت روزمره</span></div>
+  <p class="ds-lab-sub">قبل از خواندن تعریف‌های دانشگاهی، روی هر موقعیت بزن و ببین «تعریف باریکِ قانونی»، «سازمان جهانی بهداشت (WHO)» و «گالتونگ (خشونت ساختاری)» هر کدام را چه می‌نامند:</p>
+  <div class="ds-lab-btns">
+    <button type="button" class="ds-lab-btn" data-vc="0" aria-pressed="true">۱ · کتک‌زدن کودک برای «تربیت»</button>
+    <button type="button" class="ds-lab-btn" data-vc="1" aria-pressed="false">۲ · ممنوع‌کردن کار و رفت‌وآمدِ همسر بدون کتک</button>
+    <button type="button" class="ds-lab-btn" data-vc="2" aria-pressed="false">۳ · تحقیرِ روزمرهٔ همکار در محیط کار</button>
+    <button type="button" class="ds-lab-btn" data-vc="3" aria-pressed="false">۴ · محروم‌کردن یک استان از آب و درمان با قانون ناعادلانه</button>
+  </div>
+  <div class="ds-lab-out" id="vlab-out"></div>
+  <div><a class="ds-fbtn pri" href="tools/violence-line.html">آزمون کاملِ ۱۴ موقعیت («خط را کجا می‌کشی؟») ←</a></div>
+</section>
+
+<h2 class="sec" id="answers">فصل ۳ · سیزده پرسش، سیزده پاسخ کوتاه</h2>
 <p class="sub">هر پاسخ دو سه جمله است و زیرش مدخل‌هایی که همان را با منبع باز می‌کنند.</p>
 <div class="qs13">{q_html}</div>
 
@@ -338,14 +360,11 @@ out = f"""<!doctype html>
 <p class="sub">این یک نمودار عددی نیست؛ نقشهٔ یک سازوکار است. خط‌چین یعنی خشونتی که ضربه ندارد و برای همین کمتر شمرده شده است.</p>
 {QUAD}
 <p class="cap" style="max-width:900px">الگو از گالتونگ (۱۹۶۹)، بوردیو (۱۹۹۸)، نیسبت و کوهن (۱۹۹۶) و مدخل «جنسیت و خشونت در طول تاریخ» همین پرونده. برای کسانی که در قالب دو جنس نمی‌گنجند داده بسیار کم است؛ همان اندک در مدخل آمده.</p>
-</main>
-
-<main class="wrap" style="padding-top:0">
-<section class="grp" style="--k:var(--fam-psy)">
+<section class="grp" id="tools" style="--k:var(--fam-psy)">
 <header><h2>ابزارها و بازی‌ها</h2></header>
 <div class="tools">{tools_html}<a class="tool st2" href="stories/violence.html"><b>داستان‌های واقعی</b><span>نُه روایت مستند، از یوزفوف تا گلاسگو، هر کدام با «چرا این داستان؟» و منبع.</span></a></div>
 </section>
-{groups_html}
+<details class="plan" style="margin:18px 0"><summary>نمایش همهٔ {fa(len(slugs))} مدخل علمیِ پروندهٔ خشونت در ۵ گروه ▾</summary><div style="margin-top:12px">{groups_html}</div></details>
 <section class="grp" style="--k:#8a6d3b">
 <header><h2>جاهای نازک</h2></header>
 <p class="sub">گزاره‌هایی که در خود مدخل‌ها نشان «محل بحث»، «تکرارنشده» یا «قدیمی» دارند.</p>
@@ -357,7 +376,65 @@ out = f"""<!doctype html>
 <details class="plan"><summary>برنامه، نقد برنامه و بازبینی پس از هر مرحله</summary>{plan}</details>
 <p class="lead" style="font-size:1rem;margin-top:var(--s4)">متن‌ها خلاصه‌ای آموزشی از منابع نام‌برده‌اند، نه مشاوره، درمان یا نظر حقوقی. پیوندهای این پرونده به ویکی جامعه، فلسفه و تبار در خود مدخل‌ها آمده است.</p>
 </section>
+
+<section id="ds-story-finale" class="ds-finale" aria-label="گره‌های ایران و دعوت به همکاری">
+  <div class="ds-finale-top">
+    <span class="ds-finale-kick">فصلِ پایانی · گره‌های خشونت در ایران و دعوت به همکاری</span>
+    <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="../iran/problems.html#d-psy">مشکل‌های ایران در این حوزه ←</a>
+  </div>
+  <h2>چطور زنجیرهٔ خشونت را در ایران بشناسیم و ببُریم؟</h2>
+  <p class="ds-finale-lead">پژوهش‌ها نشان می‌دهند خشونت «سرنوشتِ زیستی» نیست و زنجیره‌اش با داده‌های روشن، قانونِ عادلانه و آموزشِ تماشاگران بریده می‌شود. این‌ها جاهای خالی همین پرونده در ایران‌اند:</p>
+  <div class="ds-finale-grid">
+    <div class="ds-fcard">
+      <h3>۱ · گره‌های موجود در ایران</h3>
+      <ul>
+        <li>نبود آمار مستقل و پیوسته از خشونت خانگی، کودک‌آزاری و خشونت ساختاری در ایران</li>
+        <li>خلأ قانون‌های بازدارندهٔ شفاف و نبود پناهگاه‌ها و خط‌های حمایتیِ کافی و امن</li>
+        <li>عادی‌سازیِ خشونت در هنجارهای «تربیت»، «غیرت» و «سرکوبِ معترضان»</li>
+      </ul>
+    </div>
+    <div class="ds-fcard is-gap">
+      <h3>۲ · منابع و پژوهش‌های خالی</h3>
+      <ul>
+        <li>مطالعات طولیِ بومی دربارهٔ اثرِ خشونتِ خانگی و اجتماعی بر نسل جوان ایران</li>
+        <li>تجربه‌های موفقِ کاهشِ خشونت شهری (مثل مدل کاردیف و گلاسگو) ترجمه‌شده برای ایران</li>
+      </ul>
+    </div>
+    <div class="ds-fcard is-gap">
+      <h3>۳ · متخصصانِ مورد نیاز</h3>
+      <ul>
+        <li><b>جرم‌شناس و حقوقدانِ کیفری:</b> طراحیِ سازوکارهای پیشگیری و عدالت ترمیمی</li>
+        <li><b>مددکار اجتماعی و درمانگر تروما:</b> تدوین راهنماهای امن برای تماشاگران و آسیب‌دیدگان</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ds-finale-cta">
+    <a class="ds-fbtn pri" href="../core/library.html?disc=psy#needs">📥 آپلود کتاب یا پژوهش در کتابخانهٔ روان</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=psy#talent">👥 معرفی متخصص یا اعلام همکاری</a>
+    <a class="ds-fbtn" href="../core/hamyari.html#intake">✍️ گزارش مشکل یا نیاز واقعی از ایران</a>
+  </div>
+  <div data-ds-shelf data-scope="psy" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ روان‌شناسی و خشونت"></div>
+</section>
 </main>
+<script>
+(()=>{{
+  const V = [
+    "<b>تعریف باریک (قانون قدیم):</b> گاهی زیر نام «تأدیب والدین» توجیه می‌شد.<br><b>سازمان جهانی بهداشت (WHO):</b> قطعاً خشونت بدنی و آسیب‌زا بر رشد مغز کودک.<br><b>واقعیت علمی:</b> تا امروز بیش از ۶۵ کشور تنبیه بدنی کودک را حتی در خانه ممنوع کرده‌اند؛ آنچه «همیشه همین بوده» قابل تغییر است.",
+    "<b>تعریف باریک:</b> چون کبودی ندارد، خیلی وقت‌ها دیده نمی‌شود.<br><b>سازمان جهانی بهداشت (WHO) و قوانین مدرن (کنترل اجباری):</b> خشونتِ روانی و اقتصادی — از سال ۲۰۱۵ در بریتانیا و چند کشور دیگر جرم مستقل است.<br><b>در زندگی واقعی:</b> این دقیقاً همان نقطه‌ای است که پروندهٔ خشونت به <a href='narcissism.html'>پروندهٔ خودشیفتگی و کنترل</a> وصل می‌شود.",
+    "<b>تعریف باریک:</b> ضربه‌ای در کار نیست.<br><b>سازمان جهانی بهداشت:</b> خشونت روانیِ تکرارشونده که به فرسودگی، اضطراب و بیماری جسمی منجر می‌شود.<br><b>راه بریدن زنجیره:</b> قوانین ضدآزار شغلی + نقشِ فعال همکارانِ تماشاگر.",
+    "<b>تعریف باریک:</b> کسی با چماق بالای سر کسی نایستاده است.<br><b>یوهان گالتونگ (خشونت ساختاری):</b> وقتی قانون یا توزیع ناعادلانهٔ منابع باعث می‌شود مردم یک منطقه زودتر بمیرند یا از حقِ اولیه محروم بمانند، خودِ ساختار در حالِ خشونت است."
+  ];
+  const host = document.getElementById("vlab");
+  if (!host) return;
+  const out = document.getElementById("vlab-out");
+  const show = i => {{
+    host.querySelectorAll("[data-vc]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.vc) === i)));
+    out.innerHTML = V[i] || V[0];
+  }};
+  host.addEventListener("click", e => {{ const b = e.target.closest("[data-vc]"); if (b) show(Number(b.dataset.vc)); }});
+  show(0);
+}})();
+</script>
 </body>
 </html>
 """

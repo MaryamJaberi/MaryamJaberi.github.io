@@ -93,7 +93,7 @@ details.more-fld .more-lst small{color:var(--ink-3);font-size:.7rem;margin-inlin
 
 </style>
 </head>
-<body>
+<body data-ds-disc="soc">
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><b>ویکی جامعه</b></span></nav><script src="../core/nav.js" defer></script>
 <main class="wrap">
  <section class="hero">
@@ -107,6 +107,61 @@ details.more-fld .more-lst small{color:var(--ink-3);font-size:.7rem;margin-inlin
     <a class="hero-cta" href="entries.html">مرور همهٔ مدخل‌ها ←</a>
   </div>
  </section>
+<!-- DS_STORY_START -->
+<nav class="ds-rail" aria-label="فصل‌های داستان جامعه">
+  <a href="#ds-wstory"><i>۱</i>شبیه‌سازِ تلهٔ سکوت</a>
+  <a href="#subs"><i>۲</i>۹ شهرِ جامعه‌شناسی</a>
+  <a href="#tools"><i>۳</i>آزمایشگاه‌ها</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
+</nav>
+<section class="ds-act" id="ds-wstory" style="--ac:#2A6F7A">
+  <div class="ds-act-head">
+    <span class="ds-act-kicker">فصل ۱ · شبیه‌سازِ زنده وسط روایت</span>
+    <h2>چرا وقتی ۸۵٪ یک شهر ناراضی‌اند، باز هم همه ساکت می‌مانند؟</h2>
+    <p class="ds-act-lead">در جامعه‌شناسی به این قفل می‌گویند <b>«ترجیح‌دروغ‌سازی» (Preference Falsification)</b>: هر کس فکر می‌کند «فقط من ناراضی‌ام و اگر حرف بزنم تنها می‌مانم». لغزندهٔ زیر را تکان بده و ببین در یک محلهٔ ۴۰ نفره (که ۳۴ نفرشان قلباً تغییر می‌خواهند!) با کم‌شدنِ ترس یا پیداکردنِ چند همراهِ اولیه، چطور کل شهر ناگهان از سکوت بیرون می‌آید:</p>
+  </div>
+  <div class="ds-lab" id="soc-mini-lab">
+    <div class="ds-lab-h"><h3>🧪 شبیه‌سازِ زندهٔ آستانهٔ کنشِ جمعی (۴۰ شهروند)</h3><span class="ds-lab-badge">مدل گرانووتر و تیمور کوران</span></div>
+    <label style="display:grid;gap:6px;font-size:.86rem;font-weight:700">
+      <span>سطحِ ترس و هزینهٔ همبستگی: <b id="soc-fval" style="color:#9F1239">۷۰٪ (ترس بالا)</b></span>
+      <input type="range" id="soc-fear" min="10" max="95" value="70" style="width:100%;accent-color:#2A6F7A">
+    </label>
+    <div class="ds-dots" id="soc-dots" style="max-width:460px;grid-template-columns:repeat(20,1fr);gap:5px" role="img" aria-label="شبیه‌سازی ۴۰ شهروند بین سکوت و همبستگی"></div>
+    <div class="ds-lab-out" id="soc-out"></div>
+    <div><a class="ds-fbtn pri" href="stories/preference-falsification.html">خواندن داستان کامل «تلهٔ سکوت» ←</a> <a class="ds-fbtn" href="tools/games.html">آزمایشگاه نظریهٔ بازی ←</a></div>
+  </div>
+</section>
+<script>
+(()=>{
+  const sl = document.getElementById("soc-fear"), dots = document.getElementById("soc-dots"), out = document.getElementById("soc-out"), fv = document.getElementById("soc-fval");
+  if (!sl || !dots || !out) return;
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  // آستانهٔ شجاعت ۳۴ شهروندِ ناراضی (۶ نفر موافق وضع موجودند)
+  const TH = [12,18,22,25,28,31,34,36,38,40,42,44,46,48,50,52,53,55,56,58,60,61,63,65,67,69,71,73,75,78,80,83,86,90];
+  const sim = () => {
+    const fear = Number(sl.value);
+    fv.textContent = fa(fear) + "٪ (" + (fear > 65 ? "ترس بالا" : fear > 42 ? "مرزِ شکننده" : "همبستگی و هزینهٔ پایین") + ")";
+    // آبشار آستانه‌ای: کسی بیرون می‌آید که ترس - (همراهان_دیده_شده * ۲.۳) <= آستانه‌اش باشد
+    let active = 0;
+    for (let step = 0; step < 8; step++) {
+      const eff = fear - active * 2.1;
+      active = TH.filter(t => eff <= (100 - t)).length;
+    }
+    dots.innerHTML = Array.from({length: 40}, (_, i) => {
+      if (i < active) return '<i class="on" style="--dc:#0A6B60" title="صدای آشکار و همراه"></i>';
+      if (i < 34) return '<i class="hi" title="ناراضی اما در تلهٔ سکوت"></i>';
+      return '<i title="طرفدار وضع موجود"></i>';
+    }).join("");
+    const pct = Math.round((active / 40) * 100);
+    out.innerHTML = `<b>نتیجهٔ زنده:</b> از ۴۰ شهروند (۳۴ نفر قلباً ناراضی)، با این سطح از ترس، <b>${fa(active)} نفر (${fa(pct)}٪)</b> آشکارا همبستگی نشان می‌دهند و <b>${fa(34 - active)} نفرِ ناراضیِ دیگر</b> هنوز در سکوت مانده‌اند. ` +
+      (active >= 26 ? "<b>نقطهٔ عطف (Tipping Point) رد شد!</b> به محض آنکه ترس از مرزِ بحرانی پایین‌تر می‌آید یا هسته‌های ۵ نفرهٔ امن شکل می‌گیرند، سکوت ناگهان می‌شکند."
+       : "لغزنده را به سمتِ چپ (کم‌شدن ترس / افزایش امنیت همبستگی) بکش تا لحظهٔ شکستنِ ناگهانیِ تلهٔ سکوت را ببینی!");
+  };
+  sl.addEventListener("input", sim);
+  sim();
+})();
+</script><!-- DS_STORY_END -->
 
  <section class="sec" id="subs">
   <h2 class="sh">۹ زیرمجموعهٔ این ویکی</h2>
