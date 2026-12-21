@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سفرهٔ محله — نجات غذای مازاد با الگوی Too Good To Go | هستهٔ مشترک | دانش‌سرا</title>
+<meta name="description" content="طراحی و پایلوت سرویس ایرانیِ هم‌الگوی Too Good To Go در بخش همیاری دانش‌سرا: نجات غذای سالم و مازادِ نانوایی‌ها، کترینگ‌ها و تره‌بار با ۶۵٪ تخفیف در بستهٔ غافلگیری محله.">
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{padding-block:var(--s6) var(--s16)}
+.hero-box{padding:24px 26px;border-radius:20px;border:1.5px solid color-mix(in srgb,#2F6B4F 36%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#2F6B4F 9%,var(--surface)),var(--surface));margin:0 0 var(--s5);display:grid;gap:10px}
+.hero-box h1{margin:0;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}
+.hero-box p{margin:0;color:var(--ink-2);max-width:68ch;line-height:1.95;font-size:1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;margin-top:6px}
+.kpi{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:grid;gap:2px}
+.kpi b{font-size:1.35rem;color:#2F6B4F;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.78rem;color:var(--ink-2)}
+.loop-svg{width:100%;max-width:780px;height:auto;display:block;margin:4px auto;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.scard{padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:var(--surface);display:grid;gap:6px;align-content:start}
+.scard b{font-size:1rem;color:var(--ink)}
+.scard .big{font-size:1.4rem;font-weight:800;color:#2F6B4F;font-variant-numeric:tabular-nums}
+.scard p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.8}
+.adapt-tbl{width:100%;border-collapse:collapse;font-size:.86rem;line-height:1.85}
+.adapt-tbl th,.adapt-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.adapt-tbl th{background:var(--paper);font-weight:700;color:var(--ink)}
+.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
+.rstep{padding:13px 15px;border-radius:13px;border:1px solid var(--line);border-top:4px solid var(--rc,#2F6B4F);background:var(--paper);display:grid;gap:5px;align-content:start}
+.rstep span{font-size:.73rem;font-weight:800;color:var(--rc,#2F6B4F)}
+.rstep b{font-size:.93rem;color:var(--ink)}
+.rstep p{margin:0;font-size:.81rem;color:var(--ink-2);line-height:1.8}
+.sform{display:grid;gap:10px;padding:16px 18px;border-radius:14px;border:1.5px solid color-mix(in srgb,#2F6B4F 38%,var(--line));background:var(--paper)}
+.sform .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.sform label{display:grid;gap:4px;font-size:.82rem;font-weight:700;color:var(--ink)}
+.sform input,.sform select,.sform textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);width:100%}
+.slist{display:grid;gap:8px;margin-top:4px}
+.sitem{padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-size:.83rem;line-height:1.8;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.delb{font:inherit;font-size:.74rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.delb:hover{border-color:#9F1239;color:#9F1239}
+@media (max-width:720px){.hero-box{padding:16px 14px}}
+</style>
+</head>
+<body data-ds-disc="econ">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../atlas/sitemap.html">هستهٔ مشترک</a><i>›</i><b>سفرهٔ محله — نجات غذای مازاد با الگوی Too Good To Go</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <div class="hero-box">
+    <span class="ds-act-kicker" style="--ac:#2F6B4F">همیاریِ امروز · طرح سرویسِ هم‌الگوی Too Good To Go برای محله‌های ایران</span>
+    <h1>سفرهٔ محله: نجاتِ غذای سالمِ مازاد با تخفیف ۶۵٪</h1>
+    <p>هر شب در پایان ساعت کاری، هزاران نانوایی، شیرینی‌پزی، کترینگ، رستوران و میوه‌فروشی غذای کاملاً سالم و تازه‌ای دارند که چون فروخته نشده دور ریخته می‌شود — درست در همان محله‌ای که خانواده‌ها و دانشجویان زیر فشار معیشت‌اند. «سفرهٔ محله» با الهام از سرویس موفق <b>Too Good To Go</b> این دو طرف را بی‌واسطه به هم وصل می‌کند: <b>بستهٔ غافلگیری (Surprise Bag)</b> با یک‌سوم قیمت!</p>
+    <div class="kpis">
+      <div class="kpi"><b>تا ۶۵٪</b><span>صرفه‌جویی در هزینهٔ غذای روزمرهٔ خانوار و دانشجو</span></div>
+      <div class="kpi"><b>درآمد به‌جای دورریز</b><span>جبران هزینهٔ مواد اولیه برای مغازه‌دار و نانوا</span></div>
+      <div class="kpi"><b>۳ سرِ بُرد</b><span>همسایه + کسب‌وکار محلی + صرفه‌جویی آب و خاک</span></div>
+    </div>
+  </div>
+
+  <nav class="ds-rail" aria-label="فصل‌های طرح سفرهٔ محله">
+    <a href="#act-loop"><i>۱</i>چرخهٔ سه‌سرِ بُرد</a>
+    <a href="#act-sim"><i>۲</i>شبیه‌ساز بستهٔ غافلگیری</a>
+    <a href="#act-iran"><i>۳</i>بومی‌سازی برای ایران</a>
+    <a href="#act-pilot"><i>۴</i>نقشهٔ پایلوت ۴ هفته‌ای</a>
+    <a href="#act-join"><i>۵</i>راه‌اندازی و همکاری</a>
+  </nav>
+
+  <section class="ds-act" id="act-loop" style="--ac:#2F6B4F">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۱ · داستانِ سه‌سرِ بُرد</span>
+      <h2>چطور «بستهٔ غافلگیری» هم کرامتِ همسایه را حفظ می‌کند و هم مغازه‌دار را همراه؟</h2>
+      <p class="ds-act-lead">راز موفقیت Too Good To Go در اروپا و کانادا این است که «صدقه و ترحم» نیست؛ یک خرید هوشمندانه، آبرومند و محیط‌زیستی است که همه از آن سود می‌برند:</p>
+    </div>
+    <svg class="loop-svg" viewBox="0 0 760 225" role="img" aria-label="چرخهٔ سه‌سر برد سفرهٔ محله: کسب‌وکار محلی، همسایه و شهر">
+      <defs>
+        <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2F6B4F"/></marker>
+      </defs>
+      <path d="M565,86 C485,36 425,36 392,70" fill="none" stroke="#2F6B4F" stroke-width="2.5" marker-end="url(#arG)"/>
+      <path d="M352,135 C305,180 230,180 190,140" fill="none" stroke="#0A6B60" stroke-width="2.5" marker-end="url(#arG)"/>
+      <path d="M205,74 C310,16 460,16 555,68" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arG)"/>
+      <g>
+        <rect x="550" y="65" width="185" height="92" rx="14" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2"/>
+        <text x="642" y="95" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink,#1c1915)">۱ · نانوایی و کترینگ محله</text>
+        <text x="642" y="118" text-anchor="middle" font-size="11" fill="var(--ink-2,#5c574f)">مازاد سالمِ ساعت ۲۰–۲۲ را در</text>
+        <text x="642" y="136" text-anchor="middle" font-size="11" fill="var(--ink-2,#5c574f)">بستهٔ غافلگیری ثبت می‌کند</text>
+      </g>
+      <g>
+        <rect x="290" y="65" width="185" height="92" rx="14" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/>
+        <text x="382" y="95" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink,#1c1915)">۲ · همسایه و دانشجو</text>
+        <text x="382" y="118" text-anchor="middle" font-size="11" fill="var(--ink-2,#5c574f)">با یک‌سوم قیمت رزرو می‌کند</text>
+        <text x="382" y="136" text-anchor="middle" font-size="11" fill="var(--ink-2,#5c574f)">و آبرومندانه حضوری تحویل می‌گیرد</text>
+      </g>
+      <g>
+        <rect x="25" y="65" width="185" height="92" rx="14" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="2"/>
+        <text x="117" y="95" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink,#1c1915)">۳ · شهر و «بستهٔ مهربانی»</text>
+        <text x="117" y="118" text-anchor="middle" font-size="11" fill="var(--ink-2,#5c574f)">کاهش دورریز نان و آبِ هدررفته +</text>
+        <text x="117" y="136" text-anchor="middle" font-size="11" fill="var(--ink-2,#5c574f)">امکان رزرو بی‌نام برای همسایه</text>
+      </g>
+      <text x="382" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">مشتری‌های جدید برای مغازه + حفظ اعتماد و سرمایهٔ اجتماعی محله</text>
+    </svg>
+  </section>
+
+  <section class="ds-act" id="act-sim" style="--ac:#0A6B60">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۲ · شبیه‌سازِ زنده وسط روایت</span>
+      <h2>یک نوع فروشگاه محلی انتخاب کن و ببین اقتصادِ بستهٔ غافلگیری چطور می‌چرخد</h2>
+      <p class="ds-act-lead">نوع مغازه و تعداد بسته‌های ماهانه را تغییر بده تا عددهای واقعیِ صرفه‌جویی خانوار، درآمد نجات‌یافتهٔ مغازه‌دار و کاهش پسماند را ببینی:</p>
+    </div>
+    <div class="ds-lab" id="sof-sim">
+      <div class="ds-lab-btns">
+        <button type="button" class="ds-lab-btn" data-sk="bakery" aria-pressed="true">🥖 نانوایی و شیرینی‌پزی</button>
+        <button type="button" class="ds-lab-btn" data-sk="catering" aria-pressed="false">🍲 رستوران و کترینگ محله</button>
+        <button type="button" class="ds-lab-btn" data-sk="produce" aria-pressed="false">🍎 میوه‌فروشی و تره‌بار</button>
+        <button type="button" class="ds-lab-btn" data-sk="dairy" aria-pressed="false">🥛 سوپرمارکت و لبنیات</button>
+      </div>
+      <label style="display:grid;gap:6px;font-size:.86rem;font-weight:700">
+        <span>تعداد بسته‌های نجات‌یافته در ماه برای یک خانوار: <b id="sof-cnt-lbl" style="color:#0A6B60">۱۲ بسته در ماه</b></span>
+        <input type="range" id="sof-cnt" min="2" max="30" value="12" style="width:100%;accent-color:#0A6B60">
+      </label>
+      <div class="sim-grid" id="sof-out"></div>
+    </div>
+  </section>
+
+  <section class="ds-act" id="act-iran" style="--ac:#B45309">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۳ · بومی‌سازی برای واقعیت ایران</span>
+      <h2>برای اینکه این سرویس واقعاً در ایران کار کند، چه تفاوت‌هایی با نسخهٔ کانادا و اروپا دارد؟</h2>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="adapt-tbl">
+        <thead><tr><th>چالش در ایران</th><th>راه‌حلِ طراحی در «سفرهٔ محله»</th></tr></thead>
+        <tbody>
+          <tr><td><b>اینترنت کند و فیلترینگ</b></td><td>صفحهٔ وبِ فوق‌سبک (PWA) زیر ۲۰۰ کیلوبایت + هماهنگی پایلوتِ اولیه در یک کانال محله‌ای، بی‌نیاز از اپِ سنگین.</td></tr>
+          <tr><td><b>حساسیتِ «آبرو» و پرهیز از حسِ صدقه</b></td><td>دقیقاً مثل Too Good To Go با برچسب <b>«ضد دورریز و خرید هوشمند»</b> عرضه می‌شود تا همه (دانشجو، کارمند، خانواده) با افتخار بخرند؛ کنار آن گزینهٔ بی‌نام <b>«بستهٔ مهربانی»</b> قرار می‌گیرد.</td></tr>
+          <tr><td><b>اعتماد و سلامتِ غذا</b></td><td>بازهٔ تحویل مشخص پایان‌روز (مثلاً ۲۰ تا ۲۲)، رتبه‌بندیِ شفافِ تازگیِ هر مغازه و قانون روشن: «فقط غذای سالمِ همان روز یا نزدیکِ تاریخِ مصرفِ سالم، نه غذای فاسد».</td></tr>
+          <tr><td><b>حریم خصوصی و امنیت</b></td><td>بدون جمع‌آوری اطلاعات حساس؛ شروع از مدل کاملاً غیرمتمرکزِ محله‌به‌محله (هر محله با ۳ تا ۱۰ مغازهٔ معتمد).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ds-act" id="act-pilot" style="--ac:#5B4B8A">
+    <div class="ds-act-head">
+      <span class="ds-act-kicker">فصل ۴ · نقشهٔ اجرای واقعی (از ایده تا پایلوت)</span>
+      <h2>چطور در ۴ هفته اولین محله را زنده کنیم؟</h2>
+    </div>
+    <div class="road-grid">
+      <div class="rstep" style="--rc:#2F6B4F"><span>هفتهٔ ۱ · جذبِ ۵ همراه</span><b>صحبت با ۵ نانوایی، قنادی و کترینگِ یک محله</b><p>توضیح سادهٔ معامله: «به‌جای دورریختن غذای آخر شب، با قیمتِ یک‌سوم بفروش و مشتریِ ثابتِ محله پیدا کن».</p></div>
+      <div class="rstep" style="--rc:#0A6B60"><span>هفتهٔ ۲ · پنجرهٔ رزرو سبک</span><b>ساخت صفحهٔ سادهٔ موجودیِ شبانه</b><p>هر مغازه ساعت ۱۸ فقط یک عدد می‌زند: «امشب ۴ بسته موجود است، تحویل ۲۱ تا ۲۲».</p></div>
+      <div class="rstep" style="--rc:#B45309"><span>هفتهٔ ۳ · اولین ۵۰ بسته</span><b>آزمونِ واقعی و سنجشِ کیفیت</b><p>ثبت بازخورد خریداران، حل گره‌های تحویل حضوری و انتشار آمارِ شفافِ کیلوگرمِ غذای نجات‌یافته.</p></div>
+      <div class="rstep" style="--rc:#5B4B8A"><span>هفتهٔ ۴ · بستهٔ مهربانی و تکثیر</span><b>انتشارِ کیتِ آزاد برای محله‌های دیگر</b><p>هر محلهٔ دیگر در هر شهر ایران می‌تواند با همان دستورالعملِ آزاد، سفرهٔ محلهٔ خودش را بالا بیاورد.</p></div>
+    </div>
+  </section>
+
+  <section id="ds-story-finale" class="ds-finale" aria-label="ثبت آمادگی و همکاری برای راه‌اندازی سفرهٔ محله">
+    <div class="ds-finale-top">
+      <span class="ds-finale-kick">فصل ۵ · راه‌اندازیِ مشترکِ «سفرهٔ محله»</span>
+      <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="hamyari.html">بازگشت به درگاه همیاری ←</a>
+    </div>
+    <h2 id="act-join">می‌خواهی در راه‌اندازیِ این سرویس همراه شوی؟ نقشت را انتخاب کن</h2>
+    <p class="ds-finale-lead">این طرح برای راه‌اندازی به ۳ گروه نیاز دارد: <b>صاحبان نانوایی/کترینگ/تره‌بار</b>، <b>طراحان و برنامه‌نویسان داوطلب</b> و <b>هماهنگ‌کنندگان محلی</b>. اطلاعات روی مرورگر خودت ذخیره می‌شود و با یک کلیک می‌توانی متن آماده را کپی یا دانلود کنی:</p>
+    <div class="sform">
+      <div class="row2">
+        <label>نقشِ همکاری
+          <select id="sf-role">
+            <option value="توسعه‌دهنده / طراح محصول">💻 برنامه‌نویس، طراح یا متخصص محصول</option>
+            <option value="کسب‌وکار غذایی (نانوایی / کترینگ / تره‌بار)">🏪 صاحب نانوایی، قنادی، رستوران یا میوه‌فروشی</option>
+            <option value="هماهنگ‌کنندهٔ پایلوت محله">🤝 هماهنگ‌کنندهٔ محلی یا داوطلب پایلوت</option>
+            <option value="ایده یا نقد برای بهترشدن طرح">💡 ایده، نقد یا تجربهٔ مشابه</option>
+          </select>
+        </label>
+        <label>نام یا نام مستعار (برای امنیت داخل ایران نام واقعی ننویسید)<input id="sf-name" placeholder="مثلاً: داوطلب طراحی وب / نام مستعار"></label>
+      </div>
+      <label>چه کمکی از دستت برمی‌آید یا چه ایده‌ای برای پایلوت داری؟
+        <textarea id="sf-note" rows="2" placeholder="مثلاً: می‌توانم نسخهٔ سبکِ رزرو با PWA بسازم / تجربهٔ کار با قنادی‌ها دارم…"></textarea>
+      </label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button type="button" class="ds-lab-btn on" id="sf-add">ثبت آمادگی / ایده</button>
+        <button type="button" class="ds-lab-btn" id="sf-copy">📋 کپی فهرست ثبت‌شده</button>
+        <button type="button" class="ds-lab-btn" id="sf-dl">دانلود JSON</button>
+        <span id="sf-msg" style="font-size:.82rem;font-weight:700;color:#2F6B4F"></span>
+      </div>
+      <div class="slist" id="sf-list"></div>
+    </div>
+    <p class="ds-finale-safe">🔒 کاملاً بی‌نام و بدون ردیابی — لطفاً برای امنیت افراد داخل ایران، شماره تلفن، نشانی دقیق منزل یا نام واقعی‌شان را اینجا وارد نکنید.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const fa = n => Number(n).toLocaleString("fa-IR");
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  /* شبیه‌ساز زندهٔ بستهٔ غافلگیری */
+  const SHOPS = {
+    bakery:   { name: "نانوایی و شیرینی‌پزی", items: "نان تازهٔ عصر، کیک، پیراشکی و شیرینیِ همان روز", normal: 240, bag: 85, kg: 1.2 },
+    catering: { name: "رستوران و کترینگ محله", items: "۲ پرس غذای گرمِ پختِ همان روز (بسته‌بندی بهداشتی)", normal: 420, bag: 145, kg: 1.0 },
+    produce:  { name: "میوه‌فروشی و تره‌بار", items: "سبد ۳ کیلویی میوه و سبزیِ سالم و رسیده برای مصرفِ همین دو روز", normal: 300, bag: 105, kg: 3.0 },
+    dairy:    { name: "سوپرمارکت و لبنیات", items: "لبنیات، ماست و محصولاتِ سالمِ نزدیک به تاریخ مصرف (۲ تا ۴ روز مانده)", normal: 360, bag: 125, kg: 1.8 }
+  };
+  let cur = "bakery";
+  const simHost = document.getElementById("sof-sim"), out = document.getElementById("sof-out"), sl = document.getElementById("sof-cnt"), lbl = document.getElementById("sof-cnt-lbl");
+  const renderSim = () => {
+    const s = SHOPS[cur] || SHOPS.bakery;
+    const n = Number(sl.value);
+    lbl.textContent = fa(n) + " بسته در ماه";
+    simHost.querySelectorAll("[data-sk]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sk === cur)));
+    const savePer = s.normal - s.bag;
+    const saveMonth = savePer * n;
+    const shopRev = s.bag * 60; // فرض ۶۰ بسته در ماه برای یک مغازه (۲ بسته در شب)
+    const kgMonth = (s.kg * n).toFixed(1).replace(".", "٫").replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    out.innerHTML = `
+      <div class="scard"><b>محتوای بستهٔ ${esc(s.name)}</b><span class="big">${fa(s.bag)} هزار تومان</span><p>به‌جای قیمت عادی <s>${fa(s.normal)} هزار تومان</s> (حدود ۶۵٪ تخفیف).<br>${esc(s.items)}.</p></div>
+      <div class="scard"><b>صرفه‌جویی ماهانهٔ خانوار</b><span class="big">${fa(saveMonth)} هزار تومان</span><p>با خرید ${fa(n)} بسته در ماه، این مبلغ مستقیم در جیب خانواده یا دانشجو می‌ماند.</p></div>
+      <div class="scard"><b>درآمدِ نجات‌یافتهٔ مغازه‌دار</b><span class="big">${fa(shopRev)} هزار تومان</span><p>برآورد ماهانه برای مغازه‌ای که فقط شبی ۲ بسته را به‌جای دورریز می‌فروشد + مشتری جدید محله.</p></div>
+      <div class="scard"><b>غذای نجات‌یافته از دورریز</b><span class="big">${kgMonth} کیلوگرم</span><p>در ماه فقط توسط یک خانوار — یعنی نجات هزاران لیتر آبِ مجازیِ مصرف‌شده در تولید غذا.</p></div>`;
+  };
+  simHost.addEventListener("click", e => { const b = e.target.closest("[data-sk]"); if (b) { cur = b.dataset.sk; renderSim(); } });
+  sl.addEventListener("input", renderSim);
+  renderSim();
+
+  /* صف محلی ثبت آمادگی و ایده */
+  const KEY = "ds-sofreh-v1";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return []; } };
+  const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (_) {} };
+  const $ = id => document.getElementById(id);
+  const drawList = () => {
+    const a = load();
+    $("sf-list").innerHTML = a.length ? a.map(x => `<div class="sitem"><div><b>${esc(x.name)}</b> · <small style="color:var(--primary)">${esc(x.role)}</small><div>${esc(x.note)}</div></div><button type="button" class="delb" data-del="${esc(x.id)}">✕ حذف</button></div>`).join("") : '<p style="margin:0;font-size:.82rem;color:var(--ink-3)">هنوز موردی در این مرورگر ثبت نشده است.</p>';
+  };
+  $("sf-add").onclick = () => {
+    const name = $("sf-name").value.trim(), note = $("sf-note").value.trim(), role = $("sf-role").value;
+    if (!name && !note) { $("sf-msg").textContent = "نام مستعار یا توضیح را بنویس."; return; }
+    const a = load(); a.unshift({ id: "sf-" + Date.now(), role, name: name || "داوطلب بی‌نام", note });
+    save(a); $("sf-name").value = ""; $("sf-note").value = "";
+    $("sf-msg").textContent = "✓ ثبت شد."; drawList();
+  };
+  $("sf-list").onclick = e => {
+    const d = e.target.closest("[data-del]"); if (!d) return;
+    save(load().filter(x => x.id !== d.dataset.del)); drawList();
+  };
+  $("sf-copy").onclick = async () => {
+    const a = load(); if (!a.length) { $("sf-msg").textContent = "فهرست خالی است."; return; }
+    const txt = "=== همکاری و پایلوت سفرهٔ محله (Too Good To Go ایران) ===\n" + a.map((x, i) => `${i + 1}. [${x.role}] ${x.name}: ${x.note}`).join("\n");
+    try { await navigator.clipboard.writeText(txt); $("sf-msg").textContent = "✓ کپی شد."; } catch (_) {}
+  };
+  $("sf-dl").onclick = () => {
+    const b = new Blob([JSON.stringify(load(), null, 2)], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "sofreh-mahalleh.json"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  };
+  drawList();
+})();
+</script>
+</body>
+</html>

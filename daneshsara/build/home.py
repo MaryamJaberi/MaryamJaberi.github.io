@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
-"""صفحهٔ اول دانش‌سرا (index.html): پنج لایهٔ هم‌تراز بر پایهٔ ستون فقرات ۱۳ رشتهٔ علمی + بخش مستقل همیاری.
-python build/home.py"""
+"""صفحهٔ اول دانش‌سرا (index.html):
+  - منظومهٔ زنده و رواییِ کل پروژه (به‌جای فهرست سادهٔ ۱-۲-۳) با حلقه‌های بازخورد و کلیک تعاملی
+  - نمودار روایی و ارتباطی اختصاصی درون هر ۵ لایه و بخش همیاری
+  - ممیزی کامل جاهای خالیِ محتوایی در همهٔ بخش‌ها (حداقل عنوانِ هر محتوای غایب با کادر خط‌چین)
+  - بخش مستقل همیاری با سرویس جدید «سفرهٔ محله» (الگوی Too Good To Go) و بدون پروندهٔ خودشیفتگی
+Run: python build/home.py"""
 import os, json, html, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +15,6 @@ fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789',
 reg = json.load(open(f'{R}/core/registry.json', encoding='utf-8'))['entries']
 spine = json.load(open(f'{R}/data/spine-counts.json', encoding='utf-8'))
 
-# عددهای ویکی روان از همان جایی خوانده می‌شوند که صفحهٔ خود ویکی نشان می‌دهد (مسیر مطلق، بی‌وابستگی به CWD).
 def _psy_counts():
     s = open(f'{R}/psy/index.html', encoding='utf-8').read()
     i = s.find('const W = '); j = s.find('\n', i)
@@ -28,7 +31,7 @@ for k, v in reg.items():
         myth_cnt += 1
 
 def ex(p):
-    clean = p.split('#')[0]
+    clean = p.split('#')[0].split('?')[0]
     return os.path.exists(f'{R}/' + (clean + 'index.html' if clean.endswith('/') else clean))
 
 def l2_tag(did):
@@ -63,7 +66,6 @@ def l4_tag(did):
         return 'جای خالی · در نوبت تکمیل', True
     return ' · '.join(parts), False
 
-# ستون فقرات ۱۳ رشتهٔ علمیِ مشترک میان لایه‌های ۱ تا ۴ (۷ فعال + ۶ جای خالی در اولویت)
 L2_SPECS = [
     ('psy',    'روان‌شناسی در ایران',               'آمار سلامت روان، آسیب کودکی (ACE)، استرس خانواده و تاب‌آوری در ایران'),
     ('soc',    'جامعه در ایران',                    'اعتماد عمومی، سرمایهٔ اجتماعی، مهاجرت، نسل‌ها و نهادها در ایران'),
@@ -111,6 +113,15 @@ for did, has_l1, title, desc in L3_SPECS:
     item = (f'iran/problems.html#d-{did}', title, desc, tag, is_gap)
     (l3_gaps if is_gap else l3_active).append(item)
 
+# پرونده‌های مشکلِ غایب که در ممیزی محتوا شناسایی شدند (حداقل عنوانشان با کادر خط‌چین می‌آید)
+L3_MISSING_DOSSIERS = [
+    ('core/hamyari.html#intake', 'بحران صندوق‌های بازنشستگی و سالمندی', 'کسری مزمن صندوق‌ها و خطر فقر میلیونی بازنشستگان در دههٔ آینده', 'جای خالی · پروندهٔ جدید', True),
+    ('core/hamyari.html#intake', 'کودکان کار، ترک‌تحصیل و حاشیه‌نشینی', 'افزایش ترک‌تحصیل در استان‌های کم‌برخوردار و چرخهٔ فقر نسلی', 'جای خالی · پروندهٔ جدید', True),
+    ('core/hamyari.html#intake', 'مهاجرت کادر درمان و فرسودگی معلمان', 'خروج پرستاران و پزشکان جوان و افت انگیزه و معیشت معلمان مدارس', 'جای خالی · پروندهٔ جدید', True),
+    ('core/hamyari.html#intake', 'خشونت خانگی و بی‌خانمانی در استان‌ها', 'نبود آمار مستقل، پناهگاه امن و پروتکل حمایتی بیرون از کلان‌شهرها', 'جای خالی · پروندهٔ جدید', True),
+    ('core/hamyari.html#intake', 'ناترازی برق و گاز و ورشکستگی کارگاه‌های کوچک', 'قطعی برق و گاز صنایع خرد و از دست رفتن شغل‌های محلی', 'جای خالی · پروندهٔ جدید', True),
+]
+
 L4_SPECS = [
     ('law',    'حقوق، قانون موقت و عدالت انتقالی',    'صندلی حقوق‌دانان، اصول دولت موقت، دادرسی و امنیت بدون انتقام'),
     ('econ',   'اقتصاد، بانک مرکزی و معیشت روز بعد',  'تثبیت ارز، بودجهٔ شفاف، صندوق ثروت ملی و حمایت از اقشار آسیب‌پذیر'),
@@ -134,6 +145,83 @@ for did, title, desc in L4_SPECS:
     item = (f'sakht/fields.html#d-{did}', title, desc, tag, is_gap)
     (l4_gaps if is_gap else l4_active).append(item)
 
+L4_MISSING_BLUEPRINTS = [
+    ('core/library.html?disc=econ#needs', 'نقشهٔ مهار تورم بدون شوکِ فقرزا', 'برنامهٔ مرحله‌ای مهار نقدینگی، استقلال بانک مرکزی و حمایت از دهک‌های پایین', 'جای خالی · طرح اجرایی', True),
+    ('core/library.html?disc=econ#needs', 'طرح اصلاح صندوق‌های بازنشستگی و یارانه', 'بازطراحی پایدار بیمه‌ها و جایگزینی یارانهٔ پنهان انرژی با حمایت شفاف', 'جای خالی · طرح اجرایی', True),
+    ('core/library.html?disc=env#needs', 'برنامهٔ احیای آب، کشاورزی کم‌آب‌بر و انرژی خورشیدی', 'بازگرداندن تعادل سفره‌های آب و انتقال سریع به انرژی تجدیدپذیر', 'جای خالی · طرح اجرایی', True),
+    ('core/library.html?disc=law#needs', 'نقشهٔ عدالت انتقالی و اصلاح پلیس و قضا', 'دادرسی عادلانه، حقیقت‌یابی و بازسازی اعتماد بدون چرخهٔ انتقام', 'جای خالی · طرح اجرایی', True),
+    ('core/library.html?disc=edu#needs', 'طرح بازسازی مدارس و بازگشت نخبگان', 'برنامهٔ عملی تجهیز مدارس مناطق محروم و پیوند شبکهٔ نخبگان خارج و داخل', 'جای خالی · طرح اجرایی', True),
+]
+
+# ── نمودارهای روایی و ارتباطی اختصاصی برای درونِ هر لایه (نه لیست ۱، ۲، ۳!) ──
+LAYER_DIAGRAMS = {
+    'layer-1': '''
+<div class="lmap" aria-label="درختِ دانش و پل‌های میان‌رشته‌ای">
+  <div class="lmap-cap"><b>نقشهٔ ارتباطِ شاخه‌های علم:</b> علم‌ها جزایر جدا نیستند — ۳ خوشهٔ علم از راه «پل‌های میان‌رشته‌ای» و «کتابخانه» به هم می‌رسند (خط‌چین = جای خالی در اولویت ساخت).</div>
+  <svg viewBox="0 0 820 195" role="img" aria-label="درخت سه شاخه علم: ذهن و زیست، جامعه و معنا، و هشت علم غایب قانون اساسی">
+    <path d="M410,96 C495,96 540,46 600,46" fill="none" stroke="#0A6B60" stroke-width="2.2"/>
+    <path d="M410,96 C495,96 540,146 600,146" fill="none" stroke="#1F5E78" stroke-width="2.2"/>
+    <path d="M410,96 C325,96 280,96 220,96" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/>
+    <a href="miyan/"><rect x="330" y="62" width="160" height="68" rx="14" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2.2"/><text x="410" y="90" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0A6B60">پلِ رشته‌ها و کتابخانه</text><text x="410" y="110" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">۲۵ پل علمی + ۱٬۹۱۹ منبع</text></a>
+    <a href="psy/"><rect x="598" y="16" width="204" height="62" rx="12" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/><text x="700" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink,#1c1915)">شاخهٔ ذهن، روابط و زیست</text><text x="700" y="61" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">روان‌شناسی (خودشیفتگی، خشونت) ↔ تبار</text></a>
+    <a href="soc/"><rect x="598" y="114" width="204" height="62" rx="12" fill="var(--surface,#fff)" stroke="#1F5E78" stroke-width="2"/><text x="700" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink,#1c1915)">شاخهٔ جامعه، تاریخ و معنا</text><text x="700" y="159" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">جامعه ↔ فلسفه ↔ تاریخ ↔ زبان ↔ اسطوره</text></a>
+    <a href="core/library.html?disc=law#needs"><rect x="18" y="54" width="204" height="84" rx="12" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 4"/><text x="120" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">۸ علمِ غایب (جای خالی)</text><text x="120" y="101" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">حقوق · اقتصاد · آب‌وهوا · سلامت</text><text x="120" y="119" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">آموزش · فناوری · دیپلماسی · سیاست‌گذاری</text></a>
+  </svg>
+</div>''',
+
+    'layer-2': '''
+<div class="lmap" aria-label="آینه ایران: داده‌های روشن در برابر جاهای تاریک">
+  <div class="lmap-cap"><b>آینهٔ واقعیت ایران:</b> داده‌های علمی از راست وارد «آزمون حدس و راستی‌آزمایی» می‌شوند و هم‌زمان رشته‌های تاریک و بی‌عدد را برای تکمیل رو می‌کنند.</div>
+  <svg viewBox="0 0 820 165" role="img" aria-label="جریان داده‌های ایران به ابزارهای راستی‌آزمایی و شکاف‌های آماری">
+    <path d="M585,82 L495,82" fill="none" stroke="#A8481A" stroke-width="2.2"/>
+    <path d="M325,82 L235,82" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/>
+    <a href="iran/"><rect x="585" y="34" width="215" height="96" rx="13" fill="var(--surface,#fff)" stroke="#A8481A" stroke-width="2"/><text x="692" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#A8481A">نیمهٔ روشن (داده‌های ثبت‌شده)</text><text x="692" y="86" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">آمارهای کیفیت A–D + مدخل‌های ایران</text><text x="692" y="106" text-anchor="middle" font-size="10" fill="var(--ink-3,#6b655b)">روان · جامعه · تاریخ · تبار · زبان</text></a>
+    <a href="iran/tools/guess.html"><rect x="325" y="34" width="170" height="96" rx="13" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/><text x="410" y="66" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0A6B60">آینهٔ راستی‌آزمایی</text><text x="410" y="88" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">اول حدس بزن · سنجش ادعا</text><text x="410" y="108" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">آینهٔ رسانه‌ها + کتابخانهٔ ایران</text></a>
+    <a href="iran/index.html#act-cov"><rect x="20" y="34" width="215" height="96" rx="13" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 4"/><text x="127" y="64" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">نیمهٔ تاریک (جای خالی آمار)</text><text x="127" y="86" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">تورم مستقل · اطلس آب استان‌ها</text><text x="127" y="106" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">دارو و درمان · عدالت قضایی · اینترنت</text></a>
+  </svg>
+</div>''',
+
+    'layer-3': '''
+<div class="lmap" aria-label="شبکه دومینوی بحران‌های ایران">
+  <div class="lmap-cap"><b>شبکهٔ دومینوی گره‌های امروز:</b> بحران‌ها خطی و جدا نیستند؛ هر گره بعدی را تشدید می‌کند و همه با هم اولویت ساخت علم و راه‌حل را مشخص می‌کنند.</div>
+  <svg viewBox="0 0 820 175" role="img" aria-label="زنجیره علّی تورم، فرسودگی روان، بی‌اعتمادی، بحران آب و انسداد قانون">
+    <path d="M655,66 C590,34 555,34 505,60" fill="none" stroke="#B45309" stroke-width="2"/>
+    <path d="M475,112 C425,142 385,142 335,114" fill="none" stroke="#8a4a6b" stroke-width="2"/>
+    <path d="M315,62 C265,34 220,34 175,62" fill="none" stroke="#2A6F7A" stroke-width="2"/>
+    <path d="M165,120 C320,168 520,168 670,120" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <a href="iran/problems.html#d-econ"><rect x="640" y="54" width="162" height="62" rx="12" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="2"/><text x="721" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink,#1c1915)">تورم، مسکن و رانت</text><text x="721" y="100" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">فشار معیشت + بازنشستگی</text></a>
+    <a href="iran/problems.html#d-psy"><rect x="435" y="54" width="162" height="62" rx="12" fill="var(--surface,#fff)" stroke="#8a4a6b" stroke-width="2"/><text x="516" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink,#1c1915)">فرسودگی روان و تروما</text><text x="516" y="100" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">آسیب کودکی + مهاجرت</text></a>
+    <a href="iran/problems.html#d-env"><rect x="230" y="54" width="162" height="62" rx="12" fill="var(--surface,#fff)" stroke="#2A6F7A" stroke-width="2"/><text x="311" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink,#1c1915)">آب، هوا و ناترازی</text><text x="311" y="100" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">فرونشست + بحران کارگاه‌ها</text></a>
+    <a href="iran/problems.html#d-law"><rect x="20" y="54" width="166" height="62" rx="12" fill="var(--surface,#fff)" stroke="#9F1239" stroke-width="2"/><text x="103" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink,#1c1915)">انسداد قانون و سانسور</text><text x="103" y="100" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">بی‌اعتمادی + سرکوب</text></a>
+    <text x="415" y="164" text-anchor="middle" font-size="10.2" font-weight="700" fill="#9F1239">بازتولید چرخه: بی‌قانونی و رانت دوباره تورم و فرسودگی می‌سازند — کلید شکستن آن در لایهٔ ۴ است</text>
+  </svg>
+</div>''',
+
+    'layer-4': '''
+<div class="lmap" aria-label="معماری پل سه پایه گذار">
+  <div class="lmap-cap"><b>معماریِ پُلِ گذار:</b> برای عبور بدون فروپاشی و بدون استبدادِ تازه، هر سه پایه باید هم‌زمان ساخته شوند (خط‌چین = طرح‌های اجرایی در نوبت تکمیل).</div>
+  <svg viewBox="0 0 820 175" role="img" aria-label="پل سه پایه ساخت فردا: بقای ۹۰ روز اول، کارگاه قانون اساسی و ۱۵ صندلی تخصصی">
+    <path d="M56,42 Q410,8 764,42" fill="none" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round"/>
+    <text x="410" y="23" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2F6B4F">پُلِ عبورِ امن به ایرانِ پایدار و آزاد</text>
+    <a href="sakht/fields.html#act-timeline"><rect x="560" y="56" width="225" height="96" rx="13" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2"/><text x="672" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F6B4F">پایهٔ ۱ · بقای ۹۰ روزِ اول</text><text x="672" y="106" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">آب، برق، دارو، نان و اینترنت آزاد</text><text x="672" y="126" text-anchor="middle" font-size="10" fill="var(--ink-3,#6b655b)">خط زمان زندهٔ روزِ بعد</text></a>
+    <a href="sakht/constitution.html"><rect x="297" y="56" width="225" height="96" rx="13" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2.2"/><text x="410" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0A6B60">پایهٔ ۲ · قانون اساسی ساده</text><text x="410" y="106" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۶ لایه + ۱۲ اصل داستانی + رأی ۴گانه</text><text x="410" y="126" text-anchor="middle" font-size="10" fill="var(--ink-3,#6b655b)">کمیتهٔ بررسی علمیِ عواقب قانون</text></a>
+    <a href="sakht/fields.html#act-ready"><rect x="35" y="56" width="225" height="96" rx="13" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 4"/><text x="147" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">پایهٔ ۳ · صندلی‌ها و ۵ طرح خالی</text><text x="147" y="106" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">مهار تورم · آب · بازنشستگی</text><text x="147" y="126" text-anchor="middle" font-size="10" fill="var(--ink-3,#6b655b)">عدالت انتقالی · بازسازی مدارس</text></a>
+  </svg>
+</div>''',
+
+    'layer-5': '''
+<div class="lmap" aria-label="قوس پرواز سیمرغ از شناخت مافیا تا هسته ۵ نفره">
+  <div class="lmap-cap"><b>قوسِ پروازِ سیمرغ:</b> از شناختِ قواعد میز مافیا ← تجربهٔ بازی ← آزمونِ گذار ← شکل‌دهی هسته‌های افقی ۵ نفره (بخش‌های خط‌چین در نوبت تکمیل‌اند).</div>
+  <svg viewBox="0 0 820 165" role="img" aria-label="مسیر قوسی سیمرغ از اطلس مافیا و بازی شهر تا هسته‌های پنج نفره و راهنماهای غایب">
+    <path d="M710,115 Q520,18 330,72 T90,112" fill="none" stroke="#5B4B8A" stroke-width="2.6" stroke-linecap="round"/>
+    <a href="simorgh/par/evolution.html"><rect x="625" y="76" width="175" height="68" rx="12" fill="var(--surface,#fff)" stroke="#5B4B8A" stroke-width="2"/><text x="712" y="104" text-anchor="middle" font-size="11.8" font-weight="800" fill="#5B4B8A">۱ · شناخت میز مافیا</text><text x="712" y="124" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">۲۰ ایستگاه + ۲۸ جنگ + ۴۷ نقش</text></a>
+    <a href="simorgh/sim.html"><rect x="425" y="28" width="175" height="68" rx="12" fill="var(--surface,#fff)" stroke="#5B4B8A" stroke-width="2"/><text x="512" y="56" text-anchor="middle" font-size="11.8" font-weight="800" fill="#5B4B8A">۲ · تجربهٔ بازی شهر</text><text x="512" y="76" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">بازی سه‌حالته + تحلیل گذارها</text></a>
+    <a href="simorgh/birds.html"><rect x="225" y="54" width="175" height="68" rx="12" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/><text x="312" y="82" text-anchor="middle" font-size="11.8" font-weight="800" fill="#0A6B60">۳ · هستهٔ ۵ نفره</text><text x="312" y="102" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">همبستگی افقی بی‌فردمحوری</text></a>
+    <a href="core/hamyari.html#intake"><rect x="20" y="76" width="180" height="68" rx="12" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 4"/><text x="110" y="102" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">جای خالی · ۳ راهنمای عمل</text><text x="110" y="122" text-anchor="middle" font-size="9.5" fill="var(--ink-2,#5c574f)">هماهنگی صنفی · ائتلاف · ضدمعملیات روانی</text></a>
+  </svg>
+</div>'''
+}
+
 LAYERS = [
     {
         'num': '۱',
@@ -148,15 +236,15 @@ LAYERS = [
         'open': True,
         'groups': [
             (
-                'هفت ویکیِ علم (فعال)',
+                'هفت ویکیِ علم (فعال — هر کدام با آزمایشگاه زنده وسط روایت)',
                 False,
                 [
-                    ('psy/', 'روان‌شناسی و اقتصاد رفتاری', f'ذهن، هیجان، عادت، تروما، روان‌شناسی سیاسی و روابط انسانی (با {fa(PSY_TOOLS)} ابزار تعاملی)', f'{fa(PSY_CONCEPTS)} مفهوم + {fa(PSY_PAGES)} صفحه', False),
-                    ('soc/', 'جامعه، سیاست و نظریهٔ بازی', 'اعتماد اجتماعی، نظام‌های انتخاباتی، کنش جمعی، نهادها و طراحی مکانیزم', f'{fa(cnt.get("soc", 0))} مدخل', False),
-                    ('phil/', 'فلسفه و اخلاق سیاسی', 'حقیقت، آزادی، کرامت انسانی، عدالت، بی‌طرفی دولت و نقد ایدئولوژی', f'{fa(cnt.get("phil", 0))} مدخل', False),
+                    ('psy/', 'روان‌شناسی و روابط انسانی', f'ذهن، هیجان، عادت، تروما، پروندهٔ تعاملی خودشیفتگی، خشونت و {fa(PSY_TOOLS)} ابزار', f'{fa(PSY_CONCEPTS)} مفهوم + {fa(PSY_PAGES)} صفحه', False),
+                    ('soc/', 'جامعه، سیاست و نظریهٔ بازی', 'اعتماد اجتماعی، تلهٔ سکوت، کنش جمعی، نهادها و طراحی مکانیزم', f'{fa(cnt.get("soc", 0))} مدخل', False),
+                    ('phil/', 'فلسفه و اخلاق سیاسی', 'حجاب جهل رالز، آزادی، کرامت انسانی، بی‌طرفی دولت و نقد ایدئولوژی', f'{fa(cnt.get("phil", 0))} مدخل', False),
                     ('tarikh/', 'تاریخ و ایران‌شناسی حقوقی', 'از ایران باستان و مشروطهٔ ۱۲۸۵ تا آبان ۱۳۹۸، جنگ‌ها و تبارشناسی قدرت', f'{fa(cnt.get("tarikh", 0))} مدخل', False),
-                    ('tabar/', 'تبار و ژنتیک', 'وراثت، تکامل انسان، کوچ‌های تاریخی و نسبت زیست و فرهنگ', f'{fa(cnt.get("tabar", 0))} مدخل', False),
-                    ('zaban/', 'زبان، نشانه و نگارش سادهٔ قانون', 'نشانه‌شناسی، قدرت واژه، زبان‌شناسی حقوقی و حذف واژه‌های مبهم', 'ویکی و یادداشت', False),
+                    ('tabar/', 'تبار و ژنتیک', 'وراثت، افسانه‌زدایی نژادی، کوچ‌های تاریخی و سلامت جمعیت', f'{fa(cnt.get("tabar", 0))} مدخل', False),
+                    ('zaban/', 'زبان، نشانه و نگارش سادهٔ قانون', 'نشانه‌شناسی، رمزگشایی قاب‌بندی رسانه‌ای و حذف واژه‌های کش‌دار', 'ویکی و یادداشت', False),
                     ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', f'{fa(myth_cnt)} مدخل در ویکی‌ها', False),
                 ],
             ),
@@ -169,17 +257,17 @@ LAYERS = [
                 ],
             ),
             (
-                f'{fa(DISC_COUNT - 7)} جای خالیِ علمی (ببین چرا در اولویت‌اند ← لایهٔ ۳)',
+                f'{fa(DISC_COUNT - 7)} جای خالیِ علمی (در نوبت ساخت و آپلود منبع)',
                 True,
                 [
-                    ('iran/problems.html#d-law', 'حقوق اساسی، قضا و قانون‌گذاری تطبیقی', 'تفکیک قوا، دادگاه قانون اساسی، حقوق بنیادین و تجربهٔ ۲۰۰+ قانون اساسی جهان', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-econ', 'اقتصاد سیاسی، مالیه و معیشت', 'استقلال بانک مرکزی، شفافیت بودجه، صندوق ثروت ملی، تورم و منع رانت', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-env', 'محیط‌زیست، آب و عدالت بین‌نسلی', 'حق آب، فرونشست، آلودگی هوا، ناترازی انرژی و حق نسل‌های آینده', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-intl', 'روابط بین‌الملل، دفاع و امنیت مدنی', 'سیاست خارجی، رفع تحریم، پیشگیری از جنگ و کنترل مدنی بر نیروهای مسلح', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-tech', 'فناوری، حریم خصوصی و حقوق دیجیتال', 'ممنوعیت قطع اینترنت و شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال', 'جای خالی · قانون اساسی', True),
-                    ('iran/problems.html#d-policy', 'سیاست‌گذاری و سنجش پیشینی عواقب قانون', 'ارزیابی علمی عواقب اقتصادی، اجتماعی و روانیِ هر قانون پیش از تصویب', 'جای خالی · کمیتهٔ علمی', True),
-                    ('iran/problems.html#d-health', 'سلامت و درمان', 'نظام درمان، دارو، بیمارستان و بهداشت عمومی', 'جای خالی · اولویت', True),
-                    ('iran/problems.html#d-edu', 'آموزش، دانشگاه و پژوهش', 'مدارس، استقلال دانشگاه، سواد علمی و بازگشت نخبگان', 'جای خالی · اولویت', True),
+                    ('core/library.html?disc=law#needs', 'حقوق اساسی، قضا و قانون‌گذاری تطبیقی', 'تفکیک قوا، دادگاه قانون اساسی، حقوق بنیادین و تجربهٔ ۲۰۰+ قانون اساسی جهان', 'جای خالی · قانون اساسی', True),
+                    ('core/library.html?disc=econ#needs', 'اقتصاد سیاسی، مالیه و معیشت', 'استقلال بانک مرکزی، شفافیت بودجه، صندوق ثروت ملی، تورم و منع رانت', 'جای خالی · قانون اساسی', True),
+                    ('core/library.html?disc=env#needs', 'محیط‌زیست، آب و عدالت بین‌نسلی', 'حق آب، فرونشست، آلودگی هوا، ناترازی انرژی و حق نسل‌های آینده', 'جای خالی · قانون اساسی', True),
+                    ('core/library.html?disc=intl#needs', 'روابط بین‌الملل، دفاع و امنیت مدنی', 'سیاست خارجی، رفع تحریم، پیشگیری از جنگ و کنترل مدنی بر نیروهای مسلح', 'جای خالی · قانون اساسی', True),
+                    ('core/library.html?disc=tech#needs', 'فناوری، حریم خصوصی و حقوق دیجیتال', 'ممنوعیت قطع اینترنت و شنود بی‌حکم، شفافیت داده‌های دولتی و امنیت دیجیتال', 'جای خالی · قانون اساسی', True),
+                    ('core/library.html?disc=policy#needs', 'سیاست‌گذاری و سنجش پیشینی عواقب قانون', 'ارزیابی علمی عواقب اقتصادی، اجتماعی و روانیِ هر قانون پیش از تصویب', 'جای خالی · کمیتهٔ علمی', True),
+                    ('core/library.html?disc=health#needs', 'سلامت و درمان', 'نظام درمان، دارو، بیمارستان و بهداشت عمومی', 'جای خالی · اولویت', True),
+                    ('core/library.html?disc=edu#needs', 'آموزش، دانشگاه و پژوهش', 'مدارس، استقلال دانشگاه، سواد علمی و بازگشت نخبگان', 'جای خالی · اولویت', True),
                 ],
             ),
         ],
@@ -189,7 +277,7 @@ LAYERS = [
         'id': 'layer-2',
         'color': 'var(--fam-bio)',
         'title': 'علم دربارهٔ ایران',
-        'subtitle': f'آمارها، پژوهش‌ها و کتابخانهٔ ایران به تفکیک {fa(DISC_COUNT)} رشتهٔ علمی',
+        'subtitle': f'روایتِ داده‌ها، آزمونِ «اول حدس بزن» و کتابخانهٔ ایران در {fa(DISC_COUNT)} رشته',
         'desc': (
             'همهٔ آمارهای کیفیت‌سنجی‌شده (A تا D) و مدخل‌های علمی ایران دقیقاً بر اساس رشته‌های لایهٔ اول چیده شده‌اند '
             'تا در هر علم ببینیم دربارهٔ ایران چه می‌دانیم، چطور به هم وصل‌اند و کدام رشته‌ها هنوز به داده نیاز دارند.'
@@ -201,11 +289,11 @@ LAYERS = [
                 'ارتباط علم‌ها در ایران و کتابخانهٔ ایران',
                 False,
                 [
-                    ('iran/index.html#d-links', 'ارتباط علم‌ها در ایران و ابزارهای سنجش', 'پیوند آمارهای روان، اقتصاد، جامعه و تاریخ ایران + «اول حدس بزن» و راستی‌آزمایی', 'پیوند + ابزارها', False),
-                    ('iran/index.html#d-library', 'کتابخانه و منابعِ ایران', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و گزارش‌های دربارهٔ ایران در یک قفسه', f'{fa(spine["iran_library"])} اثر دربارهٔ ایران', False),
+                    ('iran/index.html#act-guess', 'آزمون زندهٔ «اول حدس بزن» و راستی‌آزمایی', 'مقایسهٔ تصورت از ایران با عدد واقعی + آینهٔ رسانه‌ها و سنجش ادعا', 'آزمون زنده + ابزارها', False),
+                    ('iran/index.html#ds-story-finale', 'کتابخانه و منابعِ ایران', 'همهٔ کتاب‌ها، سخنرانی‌ها، مقالات و گزارش‌های دربارهٔ ایران در یک قفسه', f'{fa(spine["iran_library"])} اثر دربارهٔ ایران', False),
                 ],
             ),
-            ('جاهای خالیِ داده در لایهٔ ایران', True, l2_gaps),
+            ('جاهای خالیِ آمار و داده در لایهٔ ایران', True, l2_gaps),
         ],
     },
     {
@@ -213,7 +301,7 @@ LAYERS = [
         'id': 'layer-3',
         'color': 'var(--fam-soc)',
         'title': 'مشکل‌ها و آسیب‌های امروز ما',
-        'subtitle': f'۲۴ گره، زنجیره‌های علّی، آبان ۹۸ و جنگ‌ها بر اساس {fa(DISC_COUNT)} رشته',
+        'subtitle': f'دومینوی ۲۴ گره، زنجیره‌های علّی، آبان ۹۸ و ۵ پروندهٔ جای خالی در {fa(DISC_COUNT)} رشته',
         'desc': (
             'این لایه موتورِ اولویت‌بندیِ کل دانش‌سراست: همهٔ آسیب‌ها و بحران‌های ایران بر پایهٔ رشته‌های علمی چیده شده‌اند '
             'تا هرجا آسیبی هست که علمِ پایه‌اش در لایهٔ ۱ و ۲ غایب است، دقیقاً اولویتِ ساخت مشخص شود.'
@@ -222,12 +310,13 @@ LAYERS = [
         'groups': [
             ('آسیب‌ها در رشته‌های دارای ویکیِ پایه', False, l3_active),
             ('آسیب‌هایی که نیاز به ساخت ویکیِ پایه در لایهٔ ۱ دارند', True, l3_gaps),
+            ('۵ پروندهٔ آسیبِ غایب (جای خالیِ محتوایی در نوبت نگارش)', True, L3_MISSING_DOSSIERS),
             (
                 'پیوند آسیب‌ها و کتابخانهٔ مشکل‌های ایران',
                 False,
                 [
                     ('naghshe.html', 'نقشهٔ پیوند آسیب‌ها و ریشه‌یابی', 'تصویر به‌هم‌پیوستهٔ بحران‌ها و ۷ زنجیرهٔ علّی میان رشته‌ها', 'نقشهٔ کلان', False),
-                    ('iran/problems.html#d-library', 'کتابخانه و منابعِ آسیب‌ها و بحران‌ها', 'همهٔ کتاب‌ها، گزارش‌ها، سخنرانی‌ها و پرونده‌های مستندِ مشکل‌های ایران', 'کتابخانهٔ لایهٔ ۳', False),
+                    ('iran/problems.html#ds-story-finale', 'کتابخانه و منابعِ آسیب‌ها و بحران‌ها', 'همهٔ کتاب‌ها، گزارش‌ها، سخنرانی‌ها و پرونده‌های مستندِ مشکل‌های ایران', 'کتابخانهٔ لایهٔ ۳', False),
                 ],
             ),
         ],
@@ -237,7 +326,7 @@ LAYERS = [
         'id': 'layer-4',
         'color': 'var(--ok)',
         'title': 'راه‌حل، قانون اساسی و ساختِ فردا',
-        'subtitle': 'کارگاه قانون اساسی به زبان ساده + نهادها، متخصصان و نقشهٔ روزِ بعد',
+        'subtitle': 'خط زمان ۹۰ روز اول + کارگاه قانون اساسی + ۱۵ صندلی و ۵ طرح اجراییِ جای خالی',
         'desc': (
             'در این لایه دو کارِ اصلیِ ساخت فردا کنار هم آمده‌اند: نخست «کارگاه نوشتن قانون اساسی ایران به زبان ساده» با داستان‌های واقعی، رأی ۴گانه و کمیتهٔ بررسی علمی عواقب؛ '
             f'و سپس همهٔ نهادهای «ساخت ایران»، «نقشهٔ روزِ بعد» و «صندلی‌های تخصصی» روی همان {fa(DISC_COUNT)} رشتهٔ علمی.'
@@ -255,11 +344,12 @@ LAYERS = [
             ),
             (f'نهادها، متخصصان و نقشهٔ روزِ بعد — {fa(len(l4_active))} رشتهٔ فعال از {fa(DISC_COUNT)} رشته', False, l4_active),
             (f'{fa(len(l4_gaps))} رشتهٔ در نوبت تکمیلِ صندلی و نهاد', True, l4_gaps),
+            ('۵ طرح اجراییِ غایب (جای خالیِ محتواییِ لایهٔ راه‌حل)', True, L4_MISSING_BLUEPRINTS),
             (
                 'کتابخانه و منابعِ راه‌حل، قانون اساسی و ساخت فردا',
                 False,
                 [
-                    ('sakht/fields.html#d-library', 'کتابخانه و منابعِ راه‌حل، قانون اساسی و گذار', 'گزارش‌های بانک جهانی، USIP، RAND، قوانین اساسی تطبیقی و سندهای نهادسازی', f'{fa(spine["sakht_sources"])} منبع گذار', False),
+                    ('sakht/fields.html#ds-story-finale', 'کتابخانه و منابعِ راه‌حل، قانون اساسی و گذار', 'گزارش‌های بانک جهانی، USIP، RAND، قوانین اساسی تطبیقی و سندهای نهادسازی', f'{fa(spine["sakht_sources"])} منبع گذار', False),
                 ],
             ),
         ],
@@ -269,7 +359,7 @@ LAYERS = [
         'id': 'layer-5',
         'color': 'var(--fam-hum)',
         'title': 'سیمرغ و بازی مافیای وارونه',
-        'subtitle': 'پُل عبور از قفل لایهٔ ۳ به ساخت فردا (لایهٔ ۴) بدون فردمحوری',
+        'subtitle': 'پُل عبور از قفل لایهٔ ۳ به ساخت فردا (لایهٔ ۴) بدون فردمحوری + ۳ جای خالی',
         'desc': (
             'در قلهٔ پنج لایه، دانشِ لایه‌های ۱ تا ۴ به «موتورِ کنش جمعی و تغییر قواعد بازی» تبدیل می‌شود: '
             'تبارشناسی مافیای پیوستهٔ ایران (از صفویه و مشروطه تا آبان ۹۸، جنگ‌ها و ۱۴۰۵)، ۵ آیندهٔ احتمالی، بازی سه‌حالتهٔ شهر و الگوی هسته‌های ۵ نفره.'
@@ -289,17 +379,44 @@ LAYERS = [
                     ('core/archive.html', 'کتابخانه و بایگانی منابعِ سیمرغ', 'کتاب‌ها، سخنرانی‌ها، ۱٬۰۱۴ ترنسکریپت و منابع پژوهشی ۱۲ حوزه', 'کتابخانهٔ لایهٔ ۵', False),
                 ],
             ),
+            (
+                '۳ جای خالیِ محتوایی در لایهٔ سیمرغ (در نوبت نگارش)',
+                True,
+                [
+                    ('core/hamyari.html#intake', 'راهنمای امنِ هماهنگیِ صنفی و محله‌ای', 'چطور معلمان، کسبه، پرستاران و همسایه‌ها بدون ساختار متمرکزِ آسیب‌پذیر هم‌صدا شوند', 'جای خالی · راهنمای عمل', True),
+                    ('core/hamyari.html#intake', 'شبیه‌ساز ائتلاف‌سازی بدون فردمحوری', 'آزمون تعاملیِ تعارض منافع میان گروه‌های مختلف جامعه و پیدا کردن خط‌های مشترک', 'جای خالی · بازی جدید', True),
+                    ('core/hamyari.html#intake', 'چک‌لیست مقابله با تفرقه‌افکنی و عملیات روانی', 'شناخت الگوهای نفوذ، برچسب‌زنی و جنگِ روانیِ طراحی‌شده برای پراکنده کردن اکثریت', 'جای خالی · ایمنی جمعی', True),
+                ],
+            ),
         ],
     },
 ]
 
-HAMYARI_CARDS = [
-    ('psy/topics/crisis.html', 'کمک فوری در بحران روانی (۱۱۵ و ۱۲۳)', 'راهنمای آرام، گام‌به‌گام و عملی برای لحظه‌های فشار شدید، اضطراب یا خطر', 'کمک فوری'),
-    ('psy/narcissism.html', 'پروندهٔ خودشیفتگی و روابط کنترل‌گرانه', 'راهنمای داستانی و عملی در ۲۰ پرسش + ۱۰ ابزار برای شکستن روابط کنترل‌گرانه', '۲۰ پرسش + ۱۰ ابزار'),
-    ('core/hamyari.html#must-know', 'داده‌ها و راهنماهایی که همه باید بدانند', 'سنجش شایعه، آمادگی خانگی در بحران، سواد عمومی و راهنماهای بقا', 'سواد عمومی'),
-    ('core/hamyari.html#mutual-aid', 'دستِ هم را بگیریم: همیاریِ محلی و تصمیم‌ها', 'الگوی حلقه‌های ۵ نفرهٔ حمایت، تابلوی تصمیم‌ها و فراخوان همکاری بی‌نام', 'همیاری محلی'),
-    ('core/hamyari.html#intake', 'ثبت بی‌نام مشکلات و نیازهای مردم ایران', 'فرم آفلاین روی دستگاه خودت برای رساندن مشکلات واقعی مردم به اولویت‌های لایهٔ ۱ تا ۳', 'ثبت مشکل مردم'),
+# بخش مستقل همیاری — بدون پروندهٔ خودشیفتگی! با سرویس جدید «سفرهٔ محله» (Too Good To Go) + ۵ جای خالی
+HAMYARI_ACTIVE = [
+    ('core/sofreh.html', 'سفرهٔ محله (هم‌الگوی Too Good To Go)', 'نجاتِ غذای سالمِ مازادِ نانوایی‌ها، کترینگ‌ها و تره‌بار با بستهٔ غافلگیری ۶۵٪ ارزان‌تر + بستهٔ مهربانی و نقشهٔ پایلوت', 'سرویس جدید · پایلوت', False),
+    ('psy/topics/crisis.html', 'کمک فوری در بحران روانی (۱۱۵ و ۱۲۳)', 'راهنمای آرام، گام‌به‌گام و عملی برای لحظه‌های فشار شدید، اضطراب یا خطر', 'کمک فوری', False),
+    ('core/hamyari.html#urgent', 'داده‌ها و راهنماهایی که همه باید بدانند', 'سنجش شایعه پیش از بازنشر، آمادگی خانگی در بحران و ۲۳ عدد واقعی ایران', 'سواد بقا', False),
+    ('simorgh/birds.html', 'دستِ هم را بگیریم: هسته‌های ۵ نفرهٔ همیاری', 'الگوی حلقه‌های کوچک، افقی و امن برای حمایت عاطفی، مالیِ خرد و هم‌فکری در محله', 'همیاری محلی', False),
+    ('core/hamyari.html#intake', 'ثبت بی‌نام مشکلات و نیازهای مردم ایران', 'فرم آفلاین روی دستگاه خودت برای رساندن مشکلات واقعی مردم به اولویت‌های لایهٔ ۱ تا ۳', 'ثبت مشکل مردم', False),
 ]
+
+HAMYARI_GAPS = [
+    ('core/hamyari.html#gaps-sec', 'بانک دارو و تجهیزات پزشکیِ محله', 'اتصال امنِ تجهیزات توانبخشی (ویلچر، عصا، اکسیژن‌ساز) و داروهای کمیاب با نظارت داروساز داوطلب', 'جای خالی · سلامت', True),
+    ('core/hamyari.html#gaps-sec', 'کتابخانهٔ اشیا و ابزارِ محله (Library of Things)', 'قرض‌گرفتن ابزار فنی و وسایل کم‌مصرف میان همسایه‌ها به‌جای خرید پرهزینهٔ تکراری', 'جای خالی · صرفه‌جویی', True),
+    ('core/hamyari.html#gaps-sec', 'تعاونیِ خریدِ مستقیمِ محله‌ای', 'خرید گروهیِ اقلام پایه مستقیم از تولیدکننده و کشاورز برای کاهش هزینهٔ سبد خانوار', 'جای خالی · معیشت', True),
+    ('core/hamyari.html#gaps-sec', 'راهنمای امنیت دیجیتال و حقوق در بحران', 'حفاظت ساده از گوشی و حریم خصوصی + حقوق قانونی پایه در اضطرار', 'جای خالی · ایمنی', True),
+    ('core/hamyari.html#gaps-sec', 'شبکهٔ همیاریِ اجاره، کارآموزی و مهارت', 'معرفی بی‌واسطهٔ کارآموزی، آموزش مهارت درآمدزا و هم‌خانه‌شدن امن برای جوانان', 'جای خالی · کار و مسکن', True),
+]
+
+def render_cards(items):
+    return ''.join(
+        f'<a class="subcard{" is-gap" if is_gap else ""}" href="{E(u)}" data-nopv>'
+        f'<div class="sc-top"><b>{E(t)}</b>'
+        + (f'<span class="sc-tag{" gap" if is_gap else ""}">{E(tag)}</span>' if tag else '')
+        + f'</div><p>{E(d)}</p></a>'
+        for u, t, d, tag, is_gap in items if ex(u)
+    )
 
 def render_layer(layer):
     active_cnt = 0
@@ -312,13 +429,7 @@ def render_layer(layer):
         for it in valid:
             if it[4]: gap_cnt += 1
             else: active_cnt += 1
-        cards = ''.join(
-            f'<a class="subcard{" is-gap" if is_gap else ""}" href="{E(u)}" data-nopv>'
-            f'<div class="sc-top"><b>{E(t)}</b>'
-            + (f'<span class="sc-tag{" gap" if is_gap else ""}">{E(tag)}</span>' if tag else '')
-            + f'</div><p>{E(d)}</p></a>'
-            for u, t, d, tag, is_gap in valid
-        )
+        cards = render_cards(valid)
         gcls = 'lgrp lgrp-gaps' if is_gap_grp else 'lgrp'
         scls = 'subgrid is-gap-grid' if is_gap_grp else ('subgrid is-single' if len(valid) == 1 else 'subgrid')
         groups_html.append(
@@ -328,6 +439,7 @@ def render_layer(layer):
         )
     open_attr = ' open' if layer.get('open') else ''
     cnt_txt = f'{fa(active_cnt)} فعال · {fa(gap_cnt)} جای خالی' if gap_cnt else f'{fa(active_cnt)} بخش'
+    diag = LAYER_DIAGRAMS.get(layer['id'], '')
     return (
         f'<details class="layer" id="{layer["id"]}" style="--lc:{layer["color"]}"{open_attr}>'
         f'<summary class="lhead">'
@@ -338,16 +450,12 @@ def render_layer(layer):
         f'</div>'
         f'<span class="ltog"><span class="lcnt">{cnt_txt}</span><i class="chev" aria-hidden="true">▾</i></span>'
         f'</summary>'
-        f'<div class="lbody"><p class="ldesc">{E(layer["desc"])}</p>{"".join(groups_html)}</div>'
+        f'<div class="lbody"><p class="ldesc">{E(layer["desc"])}</p>{diag}{"".join(groups_html)}</div>'
         f'</details>'
     )
 
-hamyari_html = ''.join(
-    f'<a class="subcard" href="{E(u)}" data-nopv>'
-    f'<div class="sc-top"><b>{E(t)}</b><span class="sc-tag">{E(tag)}</span></div>'
-    f'<p>{E(d)}</p></a>'
-    for u, t, d, tag in HAMYARI_CARDS if ex(u)
-)
+hamyari_active_html = render_cards(HAMYARI_ACTIVE)
+hamyari_gaps_html = render_cards(HAMYARI_GAPS)
 
 PAGE = r'''<!doctype html>
 <html lang="fa" dir="rtl">
@@ -356,7 +464,7 @@ PAGE = r'''<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دانش‌سرا — شناخت علمی ایران، حل بحران‌ها و ساختن فردا</title>
-<meta name="description" content="دانش‌سرا: پنج لایهٔ به‌هم‌پیوسته از شناخت علمی و آمار واقعی ایران تا ریشه‌یابی بحران‌ها، نوشتن قانون اساسی به زبان ساده، ساخت فردا و سیمرغ، همراه با درگاه همیاری.">
+<meta name="description" content="دانش‌سرا: منظومهٔ به‌هم‌پیوستهٔ پنج لایه از علم ساده و آمار ایران تا دومینوی بحران‌ها، قانون اساسی و سیمرغ — همراه با درگاه همیاری و سفرهٔ محله (Too Good To Go).">
 <link rel="stylesheet" href="core/design/tokens.css">
 <style>
 *{box-sizing:border-box}
@@ -374,28 +482,49 @@ header.top .wrap{display:flex;align-items:center;gap:10px;min-height:var(--heade
 .theme-btn:hover{border-color:var(--primary);color:var(--primary)}
 
 /* Welcome hero */
-.welcome{padding:var(--s5,24px) 0 var(--s1,4px);max-width:52em}
+.welcome{padding:var(--s5,24px) 0 var(--s2,8px);max-width:56em}
 .welcome h1{font-size:clamp(1.55rem,4vw,2.2rem);margin:0 0 8px;line-height:1.32}
-.welcome p{margin:0;font-size:.98rem;line-height:1.9;color:var(--ink-2)}
+.welcome p{margin:0;font-size:.97rem;line-height:1.9;color:var(--ink-2)}
 
-/* 5-layer header & causal thread */
-.page-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:var(--s5) 0 var(--s2)}
-.page-top .pt-h{font-size:clamp(1.32rem,3.2vw,1.75rem);margin:0;line-height:1.3}
-.flow-thread{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:.79rem;color:var(--ink-3);margin:0 0 var(--s3);padding:0;list-style:none}
-.flow-thread li{display:inline-flex;align-items:center;gap:6px}
-.flow-thread li+li::before{content:"←";opacity:.5}
-.flow-thread a{color:var(--ink-2);text-decoration:none;font-weight:600}
-.flow-thread a:hover{color:var(--primary);text-decoration:underline}
+/* Macro Interactive Storytelling Ecosystem Map (replaces plain 1-2-3 list!) */
+.eco-stage{margin:14px 0 22px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 5%,var(--surface)),var(--surface));display:grid;gap:12px}
+.eco-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.eco-head h2{margin:0;font-size:1.08rem;color:var(--ink)}
+.eco-head span{font-size:.78rem;color:var(--ink-3)}
+.eco-canvas{width:100%;height:auto;display:block;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.eco-node{cursor:pointer;transition:transform .16s}
+.eco-node rect{transition:stroke-width .15s,fill .15s}
+.eco-node.on rect{stroke-width:3.2!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.12))}
+.eco-edge{transition:opacity .18s,stroke-width .18s}
+.eco-canvas.has-sel .eco-edge{opacity:.22}
+.eco-canvas.has-sel .eco-edge.lit{opacity:1;stroke-width:3.2}
+.eco-detail{padding:12px 15px;border-radius:13px;border:1px solid var(--line-strong);border-inline-start:4px solid var(--ec,var(--primary));background:var(--paper);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.eco-detail .ed-txt{display:grid;gap:3px;min-width:0;flex:1 1 320px}
+.eco-detail b{font-size:.94rem;color:var(--ink)}
+.eco-detail p{margin:0;font-size:.82rem;line-height:1.8;color:var(--ink-2)}
+.eco-detail .ed-go{font:inherit;font-size:.82rem;font-weight:700;min-height:36px;padding:6px 15px;border-radius:999px;border:0;background:var(--ec,var(--primary));color:#fff;cursor:pointer;white-space:nowrap}
+.eco-detail .ed-go:hover{opacity:.92}
 
+/* Layer controls */
+.page-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 10px}
+.page-top .pt-h{font-size:clamp(1.25rem,3vw,1.62rem);margin:0;line-height:1.3}
 .layer-ctrls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .layer-ctrls button{font:inherit;font-size:.8rem;min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
 .layer-ctrls button:hover:not(:disabled){border-color:var(--primary);color:var(--primary)}
 .layer-ctrls button:disabled{opacity:.45;cursor:default}
 .layer-ctrls button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
+/* Per-layer bespoke SVG story diagram */
+.lmap{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;gap:8px}
+.lmap-cap{font-size:.8rem;line-height:1.75;color:var(--ink-2)}
+.lmap-cap b{color:var(--ink)}
+.lmap svg{width:100%;height:auto;display:block;border-radius:10px;background:var(--paper)}
+.lmap svg a{text-decoration:none}
+.lmap svg a:hover rect{stroke-width:2.8}
+
 /* 5 Expandable Layers */
 .layers-list{display:grid;gap:12px}
-.layers-list.hide-gaps .lgrp-gaps,.layers-list.hide-gaps .subcard.is-gap{display:none}
+body.hide-gaps .lgrp-gaps,body.hide-gaps .subcard.is-gap{display:none}
 details.layer{border:1px solid var(--line);border-inline-start:5px solid var(--lc);border-radius:16px;background:var(--surface);transition:border-color .18s,box-shadow .18s}
 details.layer[open]{border-color:color-mix(in srgb,var(--lc) 45%,var(--line));border-inline-start-color:var(--lc);box-shadow:0 8px 26px rgba(0,0,0,.05)}
 summary.lhead{list-style:none;cursor:pointer;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;user-select:none;border-radius:14px}
@@ -433,7 +562,7 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 .subcard.is-gap p{font-size:.77rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Standalone People's Help & Mutual Aid Section */
-.hamyari-sec{--lc:var(--ok);margin-top:var(--s8);padding:18px 20px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--ok) 42%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--surface));display:grid;gap:12px}
+.hamyari-sec{--lc:var(--ok);margin-top:var(--s8);padding:18px 20px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--ok) 42%,var(--line));background:color-mix(in srgb,var(--ok) 6%,var(--surface));display:grid;gap:14px}
 .hamyari-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .hamyari-head h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.38rem);color:var(--ink)}
 .hamyari-head a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:999px;font-size:.84rem;font-weight:700;color:var(--ok);text-decoration:none;border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
@@ -455,9 +584,9 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
   .welcome{padding:14px 0 4px}
   .welcome h1{font-size:1.35rem;margin-bottom:5px}
   .welcome p{font-size:.88rem;line-height:1.75}
-  .page-top{padding:12px 0 6px;gap:6px}
-  .page-top .pt-h{font-size:1.2rem}
-  .flow-thread{font-size:.73rem;margin-bottom:8px;gap:2px 6px}
+  .eco-stage{padding:12px;margin:10px 0 16px}
+  .page-top{padding:8px 0 6px;gap:6px}
+  .page-top .pt-h{font-size:1.18rem}
   .ds-sb,.ds-mapb,.theme-btn,.layer-ctrls button{min-height:36px;padding:4px 10px;font-size:.77rem;display:inline-flex;align-items:center}
   .ds-sb kbd{display:none}
   summary.lhead{grid-template-columns:30px minmax(0,1fr) auto;padding:10px 12px;gap:8px;align-items:center}
@@ -467,7 +596,7 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
   .ltog{padding:3px 8px;font-size:.69rem;gap:4px}
   .lbody{padding:10px 12px 12px;gap:10px}
   .ldesc{font-size:.82rem;line-height:1.7}
-  .hamyari-sec{padding:15px}
+  .hamyari-sec{padding:14px}
   .promise{grid-template-columns:1fr}
 }
 </style>
@@ -492,24 +621,85 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
 <main class="wrap">
  <section class="welcome" aria-labelledby="w-h">
   <h1 id="w-h">شناخت علمی ایران، حل بحران‌ها و ساختن فردا</h1>
-  <p>پنج لایهٔ به‌هم‌پیوسته برای عبور از تاریکی و تکرار خطا: از علم پایه و داده‌های واقعی ایران تا ریشه‌یابی بحران‌های امروز، نوشتن قانون اساسی به زبان ساده و همبستگی جمعیِ بی‌چهره — در کنار درگاه همیاری همین امروز.</p>
+  <p>بخش‌های دانش‌سرا یک فهرستِ سادهٔ ۱ و ۲ و ۳ نیستند؛ یک <b>چرخهٔ زنده</b> هستند که همدیگر را تغذیه می‌کنند: گره‌های واقعیِ مردم اولویتِ علم را تعیین می‌کنند، علم و عدد تصویر ایران را روشن می‌کنند، و از دلش قانون اساسی، همیاری امروز (از جمله «سفرهٔ محله») و کنش جمعیِ سیمرغ بیرون می‌آید.</p>
+ </section>
+
+ <section class="eco-stage" id="story-constellation" aria-label="نقشهٔ زندهٔ پیوند بخش‌های دانش‌سرا">
+  <div class="eco-head">
+   <h2>نقشهٔ زندهٔ داستانِ دانش‌سرا (روی هر بخش بزن تا پیوندها و جاهای خالی‌اش را ببینی)</h2>
+   <span>پُررنگ = مسیر اصلی · خط‌چین = حلقهٔ بازخورد و اولویت‌دهی</span>
+  </div>
+  <svg class="eco-canvas" id="ecoSvg" viewBox="0 0 920 315" role="img" aria-label="منظومهٔ پیوند ۵ لایهٔ دانش‌سرا و بخش همیاری امروز">
+   <defs>
+    <marker id="arM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink-3,#6b655b)"/></marker>
+    <marker id="arW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#B45309"/></marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2F6B4F"/></marker>
+   </defs>
+   <!-- پیوندهای روایی بین بخش‌ها -->
+   <path class="eco-edge" data-from="layer-1" data-to="layer-2" d="M726,92 C672,92 652,92 612,92" fill="none" stroke="#0A6B60" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-2" data-to="layer-3" d="M446,92 C412,92 396,92 362,92" fill="none" stroke="#A8481A" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-3" data-to="layer-1" d="M292,52 C425,4 645,4 785,52" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arW)"/>
+   <text x="540" y="19" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">حلقهٔ بازخورد: دردهای امروز تعیین می‌کنند کدام ۸ علمِ غایب در اولویت ساخت باشند ⤴</text>
+   <path class="eco-edge" data-from="layer-3" data-to="layer-4" d="M222,128 C195,156 205,180 250,185" fill="none" stroke="#2A6F7A" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-4" data-to="layer-5" d="M250,192 C195,192 175,150 155,128" fill="none" stroke="#2F6B4F" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-3" data-to="layer-5" d="M196,92 L176,92" fill="none" stroke="#5B4B8A" stroke-width="2.2" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="hamyari" data-to="layer-3" d="M510,248 C410,232 325,185 288,132" fill="none" stroke="#2F6B4F" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arG)"/>
+   <path class="eco-edge" data-from="layer-1" data-to="hamyari" d="M788,132 C780,210 730,248 670,256" fill="none" stroke="#0A6B60" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arG)"/>
+
+   <!-- گره‌های منظومه -->
+   <g class="eco-node on" data-target="layer-1" tabindex="0" role="button" aria-label="لایه ۱: علم به زبان ساده">
+    <rect x="726" y="54" width="174" height="76" rx="14" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2.2"/>
+    <text x="813" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#0A6B60">ریشه‌های علم</text>
+    <text x="813" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۷ ویکی فعال + ۸ جای خالی</text>
+    <text x="813" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">کتابخانه ۱٬۹۱۹ اثر</text>
+   </g>
+   <g class="eco-node" data-target="layer-2" tabindex="0" role="button" aria-label="لایه ۲: علم درباره ایران">
+    <rect x="446" y="54" width="166" height="76" rx="14" fill="var(--surface,#fff)" stroke="#A8481A" stroke-width="2"/>
+    <text x="529" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#A8481A">آینهٔ واقعیت ایران</text>
+    <text x="529" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">عددهای A–D + حدس بزن</text>
+    <text x="529" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">روشن در برابر تاریک</text>
+   </g>
+   <g class="eco-node" data-target="layer-3" tabindex="0" role="button" aria-label="لایه ۳: مشکل‌ها و آسیب‌های امروز">
+    <rect x="196" y="54" width="166" height="76" rx="14" fill="var(--surface,#fff)" stroke="#2A6F7A" stroke-width="2"/>
+    <text x="279" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#2A6F7A">دومینوی گره‌ها</text>
+    <text x="279" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۲۴ بحران + آبان ۹۸ و جنگ‌ها</text>
+    <text x="279" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ پروندهٔ جای خالی</text>
+   </g>
+   <g class="eco-node" data-target="layer-4" tabindex="0" role="button" aria-label="لایه ۴: قانون اساسی و ساخت فردا">
+    <rect x="252" y="160" width="210" height="72" rx="14" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2"/>
+    <text x="357" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#2F6B4F">پُلِ فردا و قانون اساسی</text>
+    <text x="357" y="205" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۹۰ روز اول + ۱۲ اصل + ۱۵ صندلی</text>
+    <text x="357" y="222" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ طرح اجراییِ جای خالی</text>
+   </g>
+   <g class="eco-node" data-target="layer-5" tabindex="0" role="button" aria-label="لایه ۵: سیمرغ و کنش جمعی">
+    <rect x="18" y="54" width="158" height="76" rx="14" fill="var(--surface,#fff)" stroke="#5B4B8A" stroke-width="2"/>
+    <text x="97" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#5B4B8A">پروازِ سیمرغ</text>
+    <text x="97" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">میز مافیا · بازی · هستهٔ ۵ نفره</text>
+    <text x="97" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۳ راهنمای جای خالی</text>
+   </g>
+   <g class="eco-node" data-target="hamyari" tabindex="0" role="button" aria-label="همیاری امروز و سفره محله">
+    <rect x="492" y="242" width="388" height="60" rx="14" fill="color-mix(in srgb,#2F6B4F 9%,var(--surface,#fff))" stroke="#2F6B4F" stroke-width="2.2"/>
+    <text x="686" y="267" text-anchor="middle" font-size="13" font-weight="800" fill="#2F6B4F">همیاریِ همین امروز · سفرهٔ محله (Too Good To Go) + بحران</text>
+    <text x="686" y="287" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">کمک مستقیم به زندگی امروز مردم + ۵ سرویسِ محله‌ایِ جای خالی (ارسال دردها به لایهٔ ۳ ⤴)</text>
+   </g>
+  </svg>
+  <div class="eco-detail" id="ecoDetail" style="--ec:#0A6B60">
+   <div class="ed-txt">
+    <b id="edTitle">ریشه‌های علم (لایهٔ ۱) — نقطهٔ شروع فهمِ بی‌تعصب</b>
+    <p id="edDesc">ورودی از بازخوردِ «گره‌های امروز» می‌گیرد تا ۸ علمِ غایب (حقوق، اقتصاد، آب، فناوری…) را بسازد و شواهد معتبر را به «آینهٔ ایران» و «همیاری امروز» می‌رساند.</p>
+   </div>
+   <button type="button" class="ed-go" id="edGo" data-go="layer-1">باز کردن این بخش ←</button>
+  </div>
  </section>
 
  <div class="page-top" id="rings">
-  <h2 class="pt-h">پنج لایهٔ دانش‌سرا</h2>
+  <h2 class="pt-h">پنج لایهٔ به‌هم‌پیوستهٔ دانش‌سرا</h2>
   <div class="layer-ctrls">
    <button type="button" id="btnToggleGaps" aria-pressed="false">پنهان کردن جاهای خالی</button>
    <button type="button" id="btnExpandAll">باز کردن همه</button>
    <button type="button" id="btnCollapseAll">بستن همه</button>
   </div>
  </div>
- <ol class="flow-thread" aria-label="مسیر پیوستهٔ پنج لایه">
-  <li><a href="#layer-1">۱. علم پایه</a></li>
-  <li><a href="#layer-2">۲. تصویر ایران</a></li>
-  <li><a href="#layer-3">۳. گره‌های امروز</a></li>
-  <li><a href="#layer-4">۴. قانون اساسی و ساخت فردا</a></li>
-  <li><a href="#layer-5">۵. سیمرغ (کنش جمعی)</a></li>
- </ol>
 
  <div class="layers-list" id="layersList">
 __LAYERS__
@@ -520,9 +710,31 @@ __LAYERS__
    <h2>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم</h2>
    <a href="core/hamyari.html">ورود به درگاه کامل همیاری ←</a>
   </div>
-  <p class="hamyari-lead">بخشِ جداگانه برای کمک مستقیم به مردم همین امروز: کمک فوری در بحران، راهنماها و داده‌هایی که همه باید بدانند، همیاریِ محلی و مسیر بی‌ردیابی برای رساندن مشکلات مردم ایران به اولویت‌های دانش‌سرا.</p>
+  <p class="hamyari-lead">بخشِ جداگانه برای سرویس‌های عملیِ زندگیِ همین امروزِ مردم ایران: از راه‌اندازی <b>«سفرهٔ محله» (هم‌الگوی Too Good To Go برای نجات غذای مازاد)</b> تا کمک فوری در بحران (۱۱۵/۱۲۳)، دانستنی‌های بقا، همیاری محلی و ۵ سرویسِ بعدی که جایشان خالی است.</p>
+  <div class="lmap" aria-label="منظومه همیاری امروز">
+   <div class="lmap-cap"><b>نقشهٔ همیاریِ محله:</b> مرکزِ همهٔ این سرویس‌ها زندگی امروزِ مردم است — سمت چپ فعال و سمت راست ۵ سرویسِ جای خالی برای راه‌اندازیِ مشترک.</div>
+   <svg viewBox="0 0 820 170" role="img" aria-label="نقشه سرویس‌های فعال و جای خالی همیاری امروز">
+    <path d="M410,85 L580,45" fill="none" stroke="#2F6B4F" stroke-width="2.2"/>
+    <path d="M410,85 L580,125" fill="none" stroke="#0A6B60" stroke-width="2"/>
+    <path d="M410,85 L240,45" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M410,85 L240,125" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <circle cx="410" cy="85" r="48" fill="#2F6B4F"/>
+    <text x="410" y="81" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">همیاری امروز</text>
+    <text x="410" y="99" text-anchor="middle" font-size="9.5" fill="#e9f5ee">دستِ هم را بگیریم</text>
+    <a href="core/sofreh.html"><rect x="576" y="14" width="224" height="62" rx="12" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2.2"/><text x="688" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#2F6B4F">سفرهٔ محله (Too Good To Go)</text><text x="688" y="59" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">بستهٔ غافلگیری ۶۵٪ ارزان‌تر + پایلوت</text></a>
+    <a href="psy/topics/crisis.html"><rect x="576" y="94" width="224" height="62" rx="12" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/><text x="688" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#0A6B60">بحران (۱۱۵/۱۲۳) + بقا + هستهٔ ۵ نفره</text><text x="688" y="139" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">سنجش شایعه و ثبت بی‌نام مشکلات</text></a>
+    <a href="core/hamyari.html#gaps-sec"><rect x="20" y="14" width="224" height="62" rx="12" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 4"/><text x="132" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">جای خالی: دارو، اشیا و تعاونی</text><text x="132" y="59" text-anchor="middle" font-size="9.6" fill="var(--ink-2,#5c574f)">بانک دارو · کتابخانهٔ اشیا · خرید مستقیم</text></a>
+    <a href="core/hamyari.html#gaps-sec"><rect x="20" y="94" width="224" height="62" rx="12" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.8" stroke-dasharray="6 4"/><text x="132" y="120" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B45309">جای خالی: ایمنی دیجیتال و مسکن</text><text x="132" y="139" text-anchor="middle" font-size="9.6" fill="var(--ink-2,#5c574f)">حقوق در بحران · همیاری اجاره و مهارت</text></a>
+   </svg>
+  </div>
   <div class="subgrid hamyari-grid">
-__HAMYARI__
+__HAMYARI_ACTIVE__
+  </div>
+  <div class="lgrp lgrp-gaps">
+   <h4 class="lgrp-h">۵ سرویسِ جای خالی در همیاریِ امروز (در نوبت طراحی و راه‌اندازی با مشارکت مردم)</h4>
+   <div class="subgrid is-gap-grid">
+__HAMYARI_GAPS__
+   </div>
   </div>
  </section>
 
@@ -530,7 +742,7 @@ __HAMYARI__
   <ul class="promise">
    <li><b>کاملاً بی‌نام و امن</b>نه حساب کاربری، نه ایمیل، نه ردیاب؛ همه‌چیز روی دستگاه خودت کار می‌کند.</li>
    <li><b>هر حرف با منبع و اعتبار</b>کنار هر ادعا منبع و درجهٔ اطمینانش هست تا مجبور نباشی حرف کسی را چشم‌بسته باور کنی.</li>
-   <li><b>روراست با نادانسته‌ها</b>هرجا داده نداریم یا علمِ پایه‌اش خالی است، صریح نشانش داده‌ایم تا با هم کاملش کنیم.</li>
+   <li><b>روراست با نادانسته‌ها</b>هرجا داده نداریم، علمِ پایه‌اش خالی است یا سرویسی هنوز ساخته نشده، عنوانش را صریح گذاشته‌ایم تا با هم کاملش کنیم.</li>
   </ul>
  </section>
 </main>
@@ -549,7 +761,52 @@ __HAMYARI__
     try { localStorage.setItem("ds-theme", next); } catch(_) {}
   });
 
-  const list = document.getElementById("layersList");
+  /* منظومهٔ زندهٔ کل پروژه */
+  const ECO = {
+    "layer-1": ["#0A6B60", "ریشه‌های علم (لایهٔ ۱) — ۷ ویکی فعال + ۸ علمِ غایب", "ورودی از بازخوردِ «گره‌های امروز» می‌گیرد تا ۸ علمِ غایب (حقوق، اقتصاد، آب، فناوری…) را بسازد و شواهد معتبر را به «آینهٔ ایران» و «همیاری امروز» می‌رساند."],
+    "layer-2": ["#A8481A", "آینهٔ واقعیت ایران (لایهٔ ۲) — داده‌های روشن در برابر تاریک", "علمِ پایه را روی واقعیت ایران می‌آورد؛ با «اول حدس بزن» و آمارهای A–D نشان می‌دهد کجا عدد داریم و در کدام رشته‌ها هنوز کور و خالی هستیم."],
+    "layer-3": ["#2A6F7A", "دومینوی گره‌های امروز (لایهٔ ۳) — موتورِ اولویت‌بندی کل پروژه", "همهٔ بحران‌ها را به‌شکل زنجیرهٔ علّی وصل می‌کند، ۵ پروندهٔ آسیبِ غایب را مشخص می‌کند و هم به لایهٔ ۱ اولویت می‌دهد و هم به لایهٔ ۴ دستور کار می‌فرستد."],
+    "layer-4": ["#2F6B4F", "پُلِ فردا و قانون اساسی (لایهٔ ۴) — عبورِ امن بدون فروپاشی", "پاسخِ عملیِ گره‌های لایهٔ ۳ است: خط زمان ۹۰ روز اول، کارگاه قانون اساسی به زبان ساده، ۱۵ صندلی تخصصی و ۵ طرح اجراییِ جای خالی."],
+    "layer-5": ["#5B4B8A", "پروازِ سیمرغ (لایهٔ ۵) — شکستنِ تلهٔ سکوت و مافیا", "شناختِ تاریخی میز مافیا و ۲۸ جنگ را به بازی سه‌حالته، تحلیل گذار و هسته‌های افقی ۵ نفره تبدیل می‌کند (+ ۳ راهنمای عملی در جای خالی)."],
+    "hamyari": ["#2F6B4F", "همیاریِ همین امروز — سفرهٔ محله (Too Good To Go) و کمک فوری", "مستقیم برای زندگیِ امروز مردم است: نجات غذای مازاد با ۶۵٪ تخفیف، کمک فوری ۱۱۵/۱۲۳، ۵ سرویسِ محله‌ایِ جای خالی و ارسال دردهای واقعی به لایهٔ ۳."]
+  };
+  const svg = document.getElementById("ecoSvg");
+  const det = document.getElementById("ecoDetail");
+  const edT = document.getElementById("edTitle"), edD = document.getElementById("edDesc"), edGo = document.getElementById("edGo");
+  function selectEco(id) {
+    const info = ECO[id]; if (!info || !svg) return;
+    svg.classList.add("has-sel");
+    svg.querySelectorAll(".eco-node").forEach(n => n.classList.toggle("on", n.dataset.target === id));
+    svg.querySelectorAll(".eco-edge").forEach(e => e.classList.toggle("lit", e.dataset.from === id || e.dataset.to === id));
+    det.style.setProperty("--ec", info[0]);
+    edT.textContent = info[1];
+    edD.textContent = info[2];
+    edGo.dataset.go = id;
+  }
+  function jumpTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === "DETAILS") { el.open = true; syncBtns(); }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if (svg) {
+    svg.addEventListener("click", e => {
+      const n = e.target.closest(".eco-node");
+      if (!n) return;
+      const id = n.dataset.target;
+      if (edGo.dataset.go === id && svg.classList.contains("has-sel")) jumpTo(id);
+      else selectEco(id);
+    });
+    svg.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const n = e.target.closest(".eco-node");
+      if (!n) return;
+      e.preventDefault(); selectEco(n.dataset.target);
+    });
+  }
+  if (edGo) edGo.addEventListener("click", () => jumpTo(edGo.dataset.go));
+  selectEco("layer-1");
+
   const all = () => [...document.querySelectorAll("details.layer")];
   const bOpen = document.getElementById("btnExpandAll");
   const bClose = document.getElementById("btnCollapseAll");
@@ -563,8 +820,8 @@ __HAMYARI__
   all().forEach(d => d.addEventListener("toggle", syncBtns));
   if (bOpen) bOpen.addEventListener("click", () => { all().forEach(d => { d.open = true; }); syncBtns(); });
   if (bClose) bClose.addEventListener("click", () => { all().forEach(d => { d.open = false; }); syncBtns(); });
-  if (bGaps && list) bGaps.addEventListener("click", () => {
-    const hide = list.classList.toggle("hide-gaps");
+  if (bGaps) bGaps.addEventListener("click", () => {
+    const hide = document.body.classList.toggle("hide-gaps");
     bGaps.setAttribute("aria-pressed", String(hide));
     bGaps.textContent = hide ? "نمایش جاهای خالی" : "پنهان کردن جاهای خالی";
   });
@@ -584,6 +841,8 @@ __HAMYARI__
 </html>
 '''
 
-out = PAGE.replace('__LAYERS__', '\n'.join(render_layer(l) for l in LAYERS)).replace('__HAMYARI__', hamyari_html)
+out = (PAGE.replace('__LAYERS__', '\n'.join(render_layer(l) for l in LAYERS))
+           .replace('__HAMYARI_ACTIVE__', hamyari_active_html)
+           .replace('__HAMYARI_GAPS__', hamyari_gaps_html))
 open(f'{R}/index.html', 'w', encoding='utf-8').write(out)
-print('index.html rebuilt:', len(out) // 1024, 'KB;', len(LAYERS), 'expandable layers + standalone hamyari section')
+print('index.html rebuilt:', len(out) // 1024, 'KB; macro constellation + 6 creative SVG diagrams + full gap audit + Sofreh Mahalleh')

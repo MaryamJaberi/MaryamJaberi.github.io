@@ -1023,10 +1023,13 @@ def build_hamyari_page():
 {CSP}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم | دانش‌سرا</title>
-<meta name="description" content="کمک فوری در بحران، راهنماهای روزمره، داده‌هایی که همه باید بدانند، همیاریِ مردمی و ثبت مستقیم مشکلات مردم ایران برای اولویت‌بندی دانش‌سرا.">
+<meta name="description" content="سرویس‌های عملی همیاری همین امروز: سفرهٔ محله (الگوی Too Good To Go برای نجات غذای مازاد)، کمک فوری در بحران (۱۱۵/۱۲۳)، دانستنی‌های بقا، همیاری محلی و جاهای خالی سرویس‌های بعدی.">
 <link rel="stylesheet" href="design/tokens.css">
 <style>
 {SHARED_CSS}
+.eco-svg{{width:100%;max-width:860px;height:auto;display:block;margin:4px auto;background:var(--paper);border:1px solid var(--line);border-radius:16px}}
+.eco-svg a{{text-decoration:none}}
+.eco-svg a:hover rect{{stroke-width:2.8}}
 .intake-box{{padding:var(--s5);border-radius:16px;border:1.5px solid var(--primary);background:var(--surface);display:grid;gap:12px}}
 .intake-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}}
 .intake-box label{{display:grid;gap:4px;font-size:.84rem;font-weight:600;color:var(--ink)}}
@@ -1037,67 +1040,98 @@ def build_hamyari_page():
 .btn-g{{font:inherit;font-size:.85rem;padding:8px 15px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer}}
 .saved-list{{display:grid;gap:8px;margin-top:6px}}
 .saved-item{{padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:.84rem;line-height:1.75}}
+.spot-card{{padding:16px 18px;border-radius:14px;border:1.5px solid #2F6B4F;background:color-mix(in srgb,#2F6B4F 7%,var(--surface));display:grid;gap:8px;text-decoration:none;color:var(--ink)}}
+.spot-card:hover{{border-color:var(--primary)}}
+.spot-card h3{{margin:0;font-size:1.08rem;color:#2F6B4F}}
+.spot-card p{{margin:0;font-size:.86rem;line-height:1.85;color:var(--ink-2)}}
 </style>
-</head><body>
+</head><body data-ds-disc="econ">
 <main class="wrap">
   <h1>همیاری و کمک عملیِ امروز — دستِ هم را بگیریم</h1>
-  <p class="lead">این بخش جدا از لایه‌های پژوهشی است و برای <b>زندگی همین امروزِ مردم ایران</b> ساخته شده: کمک فوری در بحران، راهنماهای کاربردی که همه باید بدانند، تصمیم‌ها و برنامه‌های همیاریِ بی‌واسطه، و مسیر مستقیم برای رساندن مشکل‌های واقعی مردم به اولویت‌های دانش‌سرا.</p>
+  <p class="lead">این بخش جدا از لایه‌های پژوهشی است و برای <b>سرویس‌های عملیِ زندگیِ همین امروزِ مردم ایران</b> ساخته شده: نجات غذای مازاد محله (هم‌الگوی Too Good To Go)، کمک فوری در بحران، سواد بقا، همیاری محلی و سرویس‌های بعدی که جایشان خالی است و با هم می‌سازیمشان.</p>
 
   <nav class="ds-rail" aria-label="فصل‌های همیاری">
-    <a href="#act-triage"><i>۱</i>الان چه نیازی داری؟</a>
-    <a href="#urgent"><i>۲</i>کمک فوری</a>
-    <a href="#must-know"><i>۳</i>دانستنی‌های بقا</a>
-    <a href="#mutual-aid"><i>۴</i>دستِ هم را بگیریم</a>
+    <a href="#act-eco"><i>۱</i>نقشهٔ همیاری محله</a>
+    <a href="#sofreh-sec"><i>۲</i>سفرهٔ محله (Too Good To Go)</a>
+    <a href="#urgent"><i>۳</i>کمک فوری و بقا</a>
+    <a href="#gaps-sec"><i>۴</i>۵ سرویسِ جای خالی</a>
     <a href="#intake"><i>۵</i>ثبت مشکل و همکاری</a>
   </nav>
 
-  <section class="ds-act" id="act-triage" style="--ac:#2F6B4F">
+  <section class="ds-act" id="act-eco" style="--ac:#2F6B4F">
     <div class="ds-act-head">
-      <span class="ds-act-kicker">فصل ۱ · قطب‌نمای ۳۰ ثانیه‌ایِ همین لحظه</span>
-      <h2>همین الان در چه حالی هستی؟ بزن تا مستقیم راهِ مناسب باز شود</h2>
+      <span class="ds-act-kicker">فصل ۱ · نقشهٔ زندهٔ سرویس‌های همیاری (فعال در برابر جای خالی)</span>
+      <h2>چطور در محله دستِ هم را بگیریم؟ تصویر یکپارچهٔ سرویس‌های امروز و فردا</h2>
+      <p class="ds-act-lead">کادرهای پُررنگ همین حالا فعال‌اند و کادرهای خط‌چین سرویس‌های ضروریِ بعدی هستند که جایشان خالی است — روی هر کدام بزن:</p>
     </div>
+    <svg class="eco-svg" viewBox="0 0 820 300" role="img" aria-label="نقشهٔ منظومهٔ همیاری محله: سرویس‌های فعال و ۵ جای خالی بعدی">
+      <!-- خطوط اتصال از مرکز (مردم همین امروز) به سرویس‌ها -->
+      <path d="M410,150 C310,150 245,75 185,68" fill="none" stroke="#2F6B4F" stroke-width="2.4"/>
+      <path d="M410,150 C310,150 245,150 185,150" fill="none" stroke="#9F1239" stroke-width="2.2"/>
+      <path d="M410,150 C310,150 245,225 185,232" fill="none" stroke="#0A6B60" stroke-width="2"/>
+      <path d="M410,150 C510,150 575,65 635,58" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <path d="M410,150 C510,150 575,120 635,118" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <path d="M410,150 C510,150 575,180 635,180" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <path d="M410,150 C510,150 575,240 635,242" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <!-- مرکز -->
+      <circle cx="410" cy="150" r="64" fill="#2F6B4F"/>
+      <text x="410" y="143" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">زندگیِ امروز</text>
+      <text x="410" y="164" text-anchor="middle" font-size="11.5" fill="#e9f5ee">دستِ هم را بگیریم</text>
+      <!-- سمت چپ (سرویس‌های فعال) -->
+      <a href="sofreh.html"><rect x="18" y="34" width="188" height="66" rx="13" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2.2"/><text x="112" y="61" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F6B4F">سفرهٔ محله (جدید)</text><text x="112" y="81" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">الگوی Too Good To Go · ۶۵٪ تخفیف</text></a>
+      <a href="../psy/topics/crisis.html"><rect x="18" y="117" width="188" height="66" rx="13" fill="var(--surface,#fff)" stroke="#9F1239" stroke-width="2"/><text x="112" y="144" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9F1239">کمک فوری بحران</text><text x="112" y="164" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۱۱۵ و ۱۲۳ · آرام‌سازی و ایمنی</text></a>
+      <a href="#intake"><rect x="18" y="200" width="188" height="66" rx="13" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/><text x="112" y="227" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0A6B60">هستهٔ ۵ نفره + ثبت مشکل</text><text x="112" y="247" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">دانستنی بقا و گزارش بی‌نام دردها</text></a>
+      <!-- سمت راست (سرویس‌های جای خالی) -->
+      <a href="#gaps-sec"><rect x="614" y="28" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">بانک دارو و تجهیزات محله</text><text x="708" y="69" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · در نوبت ساخت</text></a>
+      <a href="#gaps-sec"><rect x="614" y="90" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="113" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">کتابخانهٔ اشیا و ابزار</text><text x="708" y="131" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · قرض‌دادن در محله</text></a>
+      <a href="#gaps-sec"><rect x="614" y="152" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">تعاونی خرید مستقیم محله</text><text x="708" y="193" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · خرید گروهی ارزان‌تر</text></a>
+      <a href="#gaps-sec"><rect x="614" y="214" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="237" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">امنیت دیجیتال و همیاری اجاره</text><text x="708" y="255" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · حقوق و مهارت‌آموزی</text></a>
+    </svg>
     <div class="ds-lab-btns" id="tri-btns">
-      <button type="button" class="ds-lab-btn" data-tr="0" aria-pressed="true">🚨 فشار شدید، ترس یا خطر فوری هست</button>
-      <button type="button" class="ds-lab-btn" data-tr="1" aria-pressed="false">🌿 خسته‌ام یا وسط یک رابطه و فشارِ روزمره‌ام</button>
+      <button type="button" class="ds-lab-btn" data-tr="0" aria-pressed="true">🥖 دنبال صرفه‌جویی غذا و راه‌اندازی «سفرهٔ محله»ام</button>
+      <button type="button" class="ds-lab-btn" data-tr="1" aria-pressed="false">🚨 فشار شدید، ترس یا خطر فوری هست (۱۱۵/۱۲۳)</button>
       <button type="button" class="ds-lab-btn" data-tr="2" aria-pressed="false">🤝 می‌خواهم مشکلی از ایران برسانم یا همکاری کنم</button>
     </div>
     <div class="ds-lab-out" id="tri-out"></div>
   </section>
 
-  <section class="disc-sec" id="urgent" style="--dc:#2F6B4F">
-    <div class="disc-h"><h2>۱ · کمک فوری در بحران و سلامت روزمره</h2><span class="badge">دسترسی فوری</span></div>
-    <p class="disc-sub">وقتی فشار روانی، خشونت خانگی یا کنترل‌گری به اوج می‌رسد، اولین نیاز راهنمای آرام، روشن و قابل اجراست.</p>
+  <section class="disc-sec" id="sofreh-sec" style="--dc:#2F6B4F">
+    <div class="disc-h"><h2>۲ · سرویسِ پیشنهادیِ همیاری: «سفرهٔ محله» (هم‌الگوی Too Good To Go)</h2><span class="badge">پایلوت جدید · سه‌سر بُرد</span></div>
+    <p class="disc-sub">نجاتِ غذای سالم و تازه‌ای که آخر شب در نانوایی‌ها، شیرینی‌پزی‌ها، کترینگ‌ها و میوه‌فروشی‌ها فروخته نشده — با <b>بستهٔ غافلگیری ۶۵٪ ارزان‌تر</b> برای همسایه‌ها و دانشجویان + امکان رزرو بی‌نامِ «بستهٔ مهربانی».</p>
+    <a class="spot-card" href="sofreh.html">
+      <h3>ورود به صفحهٔ «سفرهٔ محله»: شبیه‌ساز اقتصاد بستهٔ غافلگیری + نقشهٔ پایلوت ۴ هفته‌ای ←</h3>
+      <p>ببین یک نانوایی یا کترینگ محلی چطور به‌جای دورریز درآمد دارد، خانوار چقدر در ماه صرفه‌جویی می‌کند، چالش‌های ایرانش چطور حل می‌شود و چطور در راه‌اندازی اولین محله همراه شویم.</p>
+    </a>
+  </section>
+
+  <section class="disc-sec" id="urgent" style="--dc:#A8481A">
+    <div class="disc-h"><h2>۳ · کمک فوری در بحران، دانستنی‌های بقا و همیاریِ محلی</h2><span class="badge">فعال و آماده</span></div>
+    <p class="disc-sub">فشردهٔ ابزارهایی که جان، امنیت، معیشت و همبستگیِ روزمره را حفظ می‌کنند (پرونده‌های تخصصیِ روان‌شناسی مانند خودشیفتگی در لایهٔ ۱ ویکی روان‌شناسی قرار دارند).</p>
     <div class="grid">
       <a class="card" href="../psy/topics/crisis.html"><h3>کمک فوری در بحران روانی (۱۱۵ و ۱۲۳) ←</h3><p>راهنمای گام‌به‌گام و آرام برای لحظه‌های بحران، اضطراب شدید، افکار آسیب و خشونت.</p></a>
-      <a class="card" href="../psy/narcissism.html"><h3>پروندهٔ خودشیفتگی و روابط کنترل‌گرانه ←</h3><p>راهنمای داستانی و عملی در ۲۰ پرسش + ۱۰ ابزار برای شناخت و شکستن چرخهٔ کنترل.</p></a>
-      <a class="card" href="../psy/tools/"><h3>جعبهٔ ابزارهای روان‌شناسی روزمره ←</h3><p>ابزارهای تعاملی تنظیم هیجان، سوگیری‌ها، عادت‌ها و ارتباط سالم.</p></a>
-    </div>
-  </section>
-
-  <section class="disc-sec" id="must-know" style="--dc:#A8481A">
-    <div class="disc-h"><h2>۲ · داده‌ها و راهنماهایی که همه باید بدانند</h2><span class="badge">سواد عمومی و بقا</span></div>
-    <p class="disc-sub">فشردهٔ حیاتی‌ترین دانستنی‌هایی که دانستنشان جان، مال، روان و امنیت خانواده‌ها را حفظ می‌کند.</p>
-    <div class="grid">
       <a class="card" href="../iran/tools/check.html"><h3>سنجش شایعه و پروپاگاندا پیش از بازنشر ←</h3><p>چطور ادعاهای وایرال‌شده و خبرهای بحران را سریع راستی‌آزمایی کنیم تا ابزار ترس نشویم.</p></a>
       <a class="card" href="../iran/tools/guess.html"><h3>تصویر واقعی ایران در عدد ←</h3><p>۲۳ عدد کلیدی با منبع که شکاف میان تصور و واقعیت را نشان می‌دهد.</p></a>
-      <a class="card" href="../sakht/day.html"><h3>آمادگی خانگی و محلی برای روزهای بحران ←</h3><p>چک‌لیست عملی هر شهروند: شماره‌های ضروری، آب و دارو، خبرگیری از همسایهٔ سالمند و پرهیز از خشونت.</p></a>
-      <div class="card" style="border-style:dashed"><div class="meta"><span class="badge gap">در نوبت تکمیل</span></div><h3>امنیت دیجیتال و حقوق شهروندی در بحران</h3><p>راهنمای سادهٔ حفاظت از گوشی و حریم خصوصی + حقوق قانونی در بازداشت و اضطرار (به‌زودی تکمیل می‌شود).</p></div>
+      <a class="card" href="../sakht/day.html"><h3>آمادگی خانگی و محلی برای روزهای بحران ←</h3><p>چک‌لیست عملی هر شهروند: شماره‌های ضروری، آب و دارو، خبرگیری از همسایهٔ سالمند.</p></a>
+      <a class="card" href="../simorgh/birds.html"><h3>الگوی هسته‌های ۵ نفرهٔ همیاری ←</h3><p>ساخت حلقه‌های کوچک، افقی و امن برای حمایت عاطفی، مالیِ خرد و هم‌فکری در محله.</p></a>
+      <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های بی‌نام برای کمک به راستی‌آزمایی، ترجمه و تکمیل جاهای خالی.</p></a>
     </div>
   </section>
 
-  <section class="disc-sec" id="mutual-aid" style="--dc:#5B4B8A">
-    <div class="disc-h"><h2>۳ · دستِ هم را بگیریم: همیاریِ محلی و تصمیم‌های مهم</h2><span class="badge">شبکهٔ حمایتی</span></div>
-    <p class="disc-sub">چطور از تنهایی دربیاییم و بی‌نیاز از ساختارهای پرخطر، در مقیاس خانواده، محله و صنف پشت هم بایستیم؟</p>
+  <section class="disc-sec is-gap" id="gaps-sec" style="--dc:#B45309">
+    <div class="disc-h"><h2>۴ · جای خالیِ سرویس‌های بعدیِ همیاری (در نوبت طراحی و راه‌اندازی)</h2><span class="badge gap">۵ جای خالیِ همیاری</span></div>
+    <p class="disc-sub">کنار «سفرهٔ محله»، این ۵ سرویسِ عملیِ روزمره هنوز جای خالی دارند؛ هر کس ایده، تجربه یا توان اجرایی برای یکی از آن‌ها دارد می‌تواند پایین همین صفحه ثبت کند:</p>
     <div class="grid">
-      <a class="card" href="../simorgh/birds.html"><h3>الگوی هسته‌های ۵ نفرهٔ همیاری ←</h3><p>ساخت حلقه‌های کوچک، افقی و امن برای حمایت عاطفی، مالیِ خرد و هم‌فکری.</p></a>
-      <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های بی‌نام برای کمک به راستی‌آزمایی، ترجمه، تکمیل جاهای خالی و همکاری تخصصی.</p></a>
-      <a class="card" href="../call.html"><h3>فراخوان باز همکاری ←</h3><p>کدام صندلی‌ها خالی است و چطور می‌توانی با تخصص یا وقت کم سهم مشخصی برداری.</p></a>
+      <div class="card" style="border-style:dashed"><div class="meta"><span class="badge gap">جای خالی · سلامت محله</span></div><h3>بانک دارو و تجهیزات پزشکیِ محله</h3><p>اتصالِ امن و با نظارت داروسازِ داوطلب برای تجهیزات توانبخشی (ویلچر، عصا، اکسیژن‌ساز) و داروهای کمیاب.</p></div>
+      <div class="card" style="border-style:dashed"><div class="meta"><span class="badge gap">جای خالی · صرفه‌جویی</span></div><h3>کتابخانهٔ اشیا و ابزارِ محله (Library of Things)</h3><p>قرض‌گرفتنِ ابزار فنی، لوازم کودک و وسایل کم‌مصرف میان همسایه‌ها به‌جای خرید پرهزینهٔ تکراری.</p></div>
+      <div class="card" style="border-style:dashed"><div class="meta"><span class="badge gap">جای خالی · معیشت</span></div><h3>تعاونیِ خریدِ مستقیمِ محله‌ای</h3><p>خرید گروهیِ اقلام پایه مستقیم از کشاورز و تولیدکننده بدون دلال برای پایین آوردن هزینهٔ سبد خانوار.</p></div>
+      <div class="card" style="border-style:dashed"><div class="meta"><span class="badge gap">جای خالی · ایمنی</span></div><h3>راهنمای امنیت دیجیتال و حقوق شهروندی در بحران</h3><p>راهنمای سادهٔ حفاظت از گوشی و حریم خصوصی + حقوق قانونی پایه در اضطرار و بازداشت.</p></div>
+      <div class="card" style="border-style:dashed"><div class="meta"><span class="badge gap">جای خالی · کار و مسکن</span></div><h3>شبکهٔ همیاریِ اجاره، کارآموزی و مهارت‌آموزی</h3><p>معرفی بی‌واسطهٔ کارآموزی، آموزش مهارت درآمدزا و هم‌خانه‌شدن امن برای دانشجویان و جوانان.</p></div>
     </div>
   </section>
 
   <section class="disc-sec" id="intake" style="--dc:#0A6B60">
-    <div class="disc-h"><h2>۴ · رساندن مشکل‌ها و نیازهای مردم ایران به دانش‌سرا</h2><span class="badge">بی‌ردیابی · فقط روی دستگاه خودت</span></div>
-    <p class="disc-sub">اولویتِ علم‌ها در لایهٔ ۱ و ۲ از دلِ مشکل‌های واقعی مردم در لایهٔ ۳ بیرون می‌آید. هر مشکل، نیاز روزمره یا دادهٔ مهمی را که از زندگی مردم می‌بینی اینجا بنویس (بدون نام و اطلاعات شخصیِ افراد داخل ایران)، بعد با یک کلیک کپی کن و برای ویراستار بفرست تا مستقیم در لایهٔ ۳ و برنامهٔ ساخت علم‌ها ثبت شود.</p>
+    <div class="disc-h"><h2>۵ · رساندن مشکل‌ها و نیازهای مردم ایران به دانش‌سرا</h2><span class="badge">بی‌ردیابی · فقط روی دستگاه خودت</span></div>
+    <p class="disc-sub">اولویتِ علم‌ها در لایهٔ ۱ و ۲ از دلِ مشکل‌های واقعی مردم در لایهٔ ۳ بیرون می‌آید. هر مشکل، نیاز روزمره یا ایدهٔ سرویسِ همیاری را اینجا بنویس (بدون نام و اطلاعات شخصیِ افراد داخل ایران)، بعد با یک کلیک کپی کن و بفرست:</p>
     <div class="intake-box">
       <div class="intake-grid">
         <label>رشتهٔ علمیِ مرتبط
@@ -1112,10 +1146,10 @@ def build_hamyari_page():
         </label>
       </div>
       <label>عنوان کوتاه مشکل یا نیاز مردم
-        <input id="inTitle" type="text" placeholder="مثلاً: نبود راهنمای ساده برای خانواده‌های دارای عضو مبتلا به افسردگی یا فشار اجاره‌خانه در شهرهای کوچک">
+        <input id="inTitle" type="text" placeholder="مثلاً: نبود دسترسی به داروهای خاص در شهرهای کوچک یا فشار اجاره‌خانه">
       </label>
       <label>توضیح، عدد، شاهد یا منبع (بدون نام افراد داخل ایران)
-        <textarea id="inBody" placeholder="چه اتفاقی می‌افتد؟ چه کسانی بیشتر آسیب می‌بینند؟ چه داده‌ای یا چه راهنمای عملی‌ای الان کم است؟"></textarea>
+        <textarea id="inBody" placeholder="چه اتفاقی می‌افتد؟ چه کسانی بیشتر آسیب می‌بینند؟ چه سرویسی یا چه داده‌ای الان کم است؟"></textarea>
       </label>
       <div class="btn-row">
         <button type="button" class="btn-p" id="btnAddProb">افزودن به فهرست من + کپی متن</button>
@@ -1128,16 +1162,16 @@ def build_hamyari_page():
   </section>
 
   <section class="disc-sec" id="library" style="--dc:#6b4a2f">
-    <div class="disc-h"><h2>۵ · کتابخانه، جاهای خالی و متخصصانِ همیاری و سلامت روزمره</h2><span class="badge">قفسهٔ یکپارچه + آپلود</span></div>
-    <div data-ds-shelf data-scope="psy" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ تاب‌آوری و همیاری"></div>
+    <div class="disc-h"><h2>۶ · کتابخانه، جاهای خالی و متخصصانِ همیاری و معیشت</h2><span class="badge">قفسهٔ یکپارچه + آپلود</span></div>
+    <div data-ds-shelf data-scope="econ" data-title="قفسهٔ منابع، جاهای خالی و متخصصانِ همیاری، اقتصاد محلی و معیشت"></div>
   </section>
 </main>
 <script>
 (()=>{{
   const TRI = [
+    "<b>سفرهٔ محله (هم‌الگوی Too Good To Go):</b> <a href='sofreh.html'><b>ورود به شبیه‌ساز بستهٔ غافلگیری و نقشهٔ پایلوت ۴ هفته‌ای ←</b></a> — ببین چطور غذای سالمِ آخر شب با ۶۵٪ تخفیف هم به نفع خانوار است و هم به نفع نانوایی و کترینگ محله.",
     "<b>اول ایمنی و آرام‌کردنِ لحظه:</b> اگر در ایران هستی: <b>اورژانس ۱۱۵</b>، <b>اورژانس اجتماعی ۱۲۳</b>، <b>پلیس ۱۱۰</b>. اگر نفس‌تنگ یا وحشت‌زده‌ای، اول راهنمای آرام و گام‌به‌گامِ <a href='../psy/topics/crisis.html'><b>کمک فوری در بحران روانی ←</b></a> را باز کن و خودت را به یک آدمِ امن برسان.",
-    "<b>اگر مدام احساسِ کوچکی، تقصیر یا فرسودگی می‌کنی:</b> <a href='../psy/narcissism.html'><b>داستان تعاملی خودشیفتگی و کنترل ←</b></a> را باز کن (۶۰ ثانیه نبض‌سنجِ دوطرفه + جمله‌های آمادهٔ مرزگذاری)، یا از <a href='../psy/tools/'>جعبهٔ ابزارهای روان‌شناسی</a> کمک بگیر.",
-    "<b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>فرم ثبت بی‌نام مشکل مردم ایران</b></a> بنویس چه گره‌ای در زندگی مردم هست، یا در <a href='library.html#needs'><b>کتابخانه</b></a> کتاب و سخنرانیِ خالی را آپلود کن و متخصص معرفی کن."
+    "<b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>فرم ثبت بی‌نام مشکل مردم ایران</b></a> بنویس چه گره‌ای در زندگی مردم هست، یا برای یکی از <a href='#gaps-sec'><b>۵ سرویسِ جای خالی همیاری</b></a> همراه شو."
   ];
   const tb = document.getElementById("tri-btns"), to = document.getElementById("tri-out");
   if (tb && to) {{
