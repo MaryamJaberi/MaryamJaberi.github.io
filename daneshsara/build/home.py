@@ -629,58 +629,59 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
    <h2>نقشهٔ زندهٔ داستانِ دانش‌سرا (روی هر بخش بزن تا پیوندها و جاهای خالی‌اش را ببینی)</h2>
    <span>پُررنگ = مسیر اصلی · خط‌چین = حلقهٔ بازخورد و اولویت‌دهی</span>
   </div>
-  <svg class="eco-canvas" id="ecoSvg" viewBox="0 0 920 315" role="img" aria-label="منظومهٔ پیوند ۵ لایهٔ دانش‌سرا و بخش همیاری امروز">
+  <svg class="eco-canvas" id="ecoSvg" viewBox="0 0 920 332" role="img" aria-label="منظومهٔ پیوند ۵ لایهٔ دانش‌سرا و بخش همیاری امروز">
    <defs>
     <marker id="arM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--ink-3,#6b655b)"/></marker>
     <marker id="arW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#B45309"/></marker>
     <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2F6B4F"/></marker>
    </defs>
    <!-- پیوندهای روایی بین بخش‌ها -->
-   <path class="eco-edge" data-from="layer-1" data-to="layer-2" d="M726,92 C672,92 652,92 612,92" fill="none" stroke="#0A6B60" stroke-width="2.4" marker-end="url(#arM)"/>
-   <path class="eco-edge" data-from="layer-2" data-to="layer-3" d="M446,92 C412,92 396,92 362,92" fill="none" stroke="#A8481A" stroke-width="2.4" marker-end="url(#arM)"/>
-   <path class="eco-edge" data-from="layer-3" data-to="layer-1" d="M292,52 C425,4 645,4 785,52" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arW)"/>
-   <text x="540" y="19" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">حلقهٔ بازخورد: دردهای امروز تعیین می‌کنند کدام ۸ علمِ غایب در اولویت ساخت باشند ⤴</text>
-   <path class="eco-edge" data-from="layer-3" data-to="layer-4" d="M222,128 C195,156 205,180 250,185" fill="none" stroke="#2A6F7A" stroke-width="2.4" marker-end="url(#arM)"/>
-   <path class="eco-edge" data-from="layer-4" data-to="layer-5" d="M250,192 C195,192 175,150 155,128" fill="none" stroke="#2F6B4F" stroke-width="2.4" marker-end="url(#arM)"/>
-   <path class="eco-edge" data-from="layer-3" data-to="layer-5" d="M196,92 L176,92" fill="none" stroke="#5B4B8A" stroke-width="2.2" marker-end="url(#arM)"/>
-   <path class="eco-edge" data-from="hamyari" data-to="layer-3" d="M510,248 C410,232 325,185 288,132" fill="none" stroke="#2F6B4F" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arG)"/>
-   <path class="eco-edge" data-from="layer-1" data-to="hamyari" d="M788,132 C780,210 730,248 670,256" fill="none" stroke="#0A6B60" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arG)"/>
+   <path class="eco-edge" data-from="layer-1" data-to="layer-2" d="M726,108 C672,108 652,108 612,108" fill="none" stroke="#0A6B60" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-2" data-to="layer-3" d="M446,108 C412,108 396,108 362,108" fill="none" stroke="#A8481A" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-3" data-to="layer-1" d="M292,68 C425,22 645,22 785,68" fill="none" stroke="#B45309" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arW)"/>
+   <rect x="335" y="10" width="405" height="22" rx="11" fill="var(--paper,#f7f4ef)"/>
+   <text x="537" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">حلقهٔ بازخورد: دردهای امروز تعیین می‌کنند کدام ۸ علمِ غایب اولویت دارند ⤴</text>
+   <path class="eco-edge" data-from="layer-3" data-to="layer-4" d="M222,144 C195,172 205,196 250,201" fill="none" stroke="#2A6F7A" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-4" data-to="layer-5" d="M250,208 C195,208 175,166 155,144" fill="none" stroke="#2F6B4F" stroke-width="2.4" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="layer-3" data-to="layer-5" d="M196,108 L176,108" fill="none" stroke="#5B4B8A" stroke-width="2.2" marker-end="url(#arM)"/>
+   <path class="eco-edge" data-from="hamyari" data-to="layer-3" d="M495,264 C405,248 325,201 288,148" fill="none" stroke="#2F6B4F" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arG)"/>
+   <path class="eco-edge" data-from="layer-1" data-to="hamyari" d="M788,148 C780,226 735,262 675,270" fill="none" stroke="#0A6B60" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arG)"/>
 
    <!-- گره‌های منظومه -->
    <g class="eco-node on" data-target="layer-1" tabindex="0" role="button" aria-label="لایه ۱: علم به زبان ساده">
-    <rect x="726" y="54" width="174" height="76" rx="14" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2.2"/>
-    <text x="813" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#0A6B60">ریشه‌های علم</text>
-    <text x="813" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۷ ویکی فعال + ۸ جای خالی</text>
-    <text x="813" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">کتابخانه ۱٬۹۱۹ اثر</text>
+    <rect x="726" y="70" width="174" height="76" rx="14" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2.2"/>
+    <text x="813" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="#0A6B60">ریشه‌های علم</text>
+    <text x="813" y="117" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۷ ویکی فعال + ۸ جای خالی</text>
+    <text x="813" y="134" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">کتابخانه ۱٬۹۱۹ اثر</text>
    </g>
    <g class="eco-node" data-target="layer-2" tabindex="0" role="button" aria-label="لایه ۲: علم درباره ایران">
-    <rect x="446" y="54" width="166" height="76" rx="14" fill="var(--surface,#fff)" stroke="#A8481A" stroke-width="2"/>
-    <text x="529" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#A8481A">آینهٔ واقعیت ایران</text>
-    <text x="529" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">عددهای A–D + حدس بزن</text>
-    <text x="529" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">روشن در برابر تاریک</text>
+    <rect x="446" y="70" width="166" height="76" rx="14" fill="var(--surface,#fff)" stroke="#A8481A" stroke-width="2"/>
+    <text x="529" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="#A8481A">آینهٔ واقعیت ایران</text>
+    <text x="529" y="117" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">عددهای A–D + حدس بزن</text>
+    <text x="529" y="134" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">روشن در برابر تاریک</text>
    </g>
    <g class="eco-node" data-target="layer-3" tabindex="0" role="button" aria-label="لایه ۳: مشکل‌ها و آسیب‌های امروز">
-    <rect x="196" y="54" width="166" height="76" rx="14" fill="var(--surface,#fff)" stroke="#2A6F7A" stroke-width="2"/>
-    <text x="279" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#2A6F7A">دومینوی گره‌ها</text>
-    <text x="279" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۲۴ بحران + آبان ۹۸ و جنگ‌ها</text>
-    <text x="279" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ پروندهٔ جای خالی</text>
+    <rect x="196" y="70" width="166" height="76" rx="14" fill="var(--surface,#fff)" stroke="#2A6F7A" stroke-width="2"/>
+    <text x="279" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="#2A6F7A">دومینوی گره‌ها</text>
+    <text x="279" y="117" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۲۴ بحران + آبان ۹۸ و جنگ‌ها</text>
+    <text x="279" y="134" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ پروندهٔ جای خالی</text>
    </g>
    <g class="eco-node" data-target="layer-4" tabindex="0" role="button" aria-label="لایه ۴: قانون اساسی و ساخت فردا">
-    <rect x="252" y="160" width="210" height="72" rx="14" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2"/>
-    <text x="357" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#2F6B4F">پُلِ فردا و قانون اساسی</text>
-    <text x="357" y="205" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۹۰ روز اول + ۱۲ اصل + ۱۵ صندلی</text>
-    <text x="357" y="222" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ طرح اجراییِ جای خالی</text>
+    <rect x="252" y="176" width="210" height="72" rx="14" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2"/>
+    <text x="357" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#2F6B4F">پُلِ فردا و قانون اساسی</text>
+    <text x="357" y="221" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۹۰ روز اول + ۱۲ اصل + ۱۵ صندلی</text>
+    <text x="357" y="238" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ طرح اجراییِ جای خالی</text>
    </g>
    <g class="eco-node" data-target="layer-5" tabindex="0" role="button" aria-label="لایه ۵: سیمرغ و کنش جمعی">
-    <rect x="18" y="54" width="158" height="76" rx="14" fill="var(--surface,#fff)" stroke="#5B4B8A" stroke-width="2"/>
-    <text x="97" y="81" text-anchor="middle" font-size="13" font-weight="800" fill="#5B4B8A">پروازِ سیمرغ</text>
-    <text x="97" y="101" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">میز مافیا · بازی · هستهٔ ۵ نفره</text>
-    <text x="97" y="118" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۳ راهنمای جای خالی</text>
+    <rect x="18" y="70" width="158" height="76" rx="14" fill="var(--surface,#fff)" stroke="#5B4B8A" stroke-width="2"/>
+    <text x="97" y="97" text-anchor="middle" font-size="13" font-weight="800" fill="#5B4B8A">پروازِ سیمرغ</text>
+    <text x="97" y="117" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">میز مافیا · بازی · هستهٔ ۵ نفره</text>
+    <text x="97" y="134" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۳ راهنمای جای خالی</text>
    </g>
    <g class="eco-node" data-target="hamyari" tabindex="0" role="button" aria-label="همیاری امروز و سفره محله">
-    <rect x="492" y="242" width="388" height="60" rx="14" fill="color-mix(in srgb,#2F6B4F 9%,var(--surface,#fff))" stroke="#2F6B4F" stroke-width="2.2"/>
-    <text x="686" y="267" text-anchor="middle" font-size="13" font-weight="800" fill="#2F6B4F">همیاریِ همین امروز · سفرهٔ محله (Too Good To Go) + بحران</text>
-    <text x="686" y="287" text-anchor="middle" font-size="10" fill="var(--ink-2,#5c574f)">کمک مستقیم به زندگی امروز مردم + ۵ سرویسِ محله‌ایِ جای خالی (ارسال دردها به لایهٔ ۳ ⤴)</text>
+    <rect x="470" y="258" width="430" height="60" rx="14" fill="color-mix(in srgb,#2F6B4F 9%,var(--surface,#fff))" stroke="#2F6B4F" stroke-width="2.2"/>
+    <text x="685" y="283" text-anchor="middle" font-size="12.8" font-weight="800" fill="#2F6B4F">همیاریِ همین امروز · سفرهٔ محله (Too Good To Go) + بحران</text>
+    <text x="685" y="303" text-anchor="middle" font-size="9.8" fill="var(--ink-2,#5c574f)">کمک به زندگی امروز + ۵ سرویسِ محله‌ای جای خالی (ارسال دردها به لایهٔ ۳ ⤴)</text>
    </g>
   </svg>
   <div class="eco-detail" id="ecoDetail" style="--ec:#0A6B60">
