@@ -1,9 +1,9 @@
 // =========================================================================
-// ابزار جریان تاریخی و فانل انتقال قصه‌ها (Story Funnel & Macro Civilizations Flow)
+// ابزار جریان تاریخی و فانل انتقال قصه‌ها (v4.1 — Pixel-Perfect RTL SVG)
 // =========================================================================
 
 let funnelMode = 'story'; // 'story' | 'macro'
-let funnelStoryId = 'MYTH-0002'; // Default flagship: Flood / Noah / Varjamkard
+let funnelStoryId = 'MYTH-0002';
 let selectedMacroCulture = 'ایران باستان';
 
 const ERA_BUCKETS = [
@@ -28,8 +28,13 @@ function formatYearShort(y) {
   return `${y.toLocaleString('fa-IR')} م.`;
 }
 
+function shortCultureName(name, maxLen = 19) {
+  const clean = (name || '').split('(')[0].trim();
+  return clean.length > maxLen ? clean.slice(0, maxLen - 1) + '…' : clean;
+}
+
 // =========================================================================
-// 1. SINGLE-STORY FUNNEL & FLOW DIAGRAM (Reusable in #funnel AND #story)
+// 1. SINGLE-STORY FUNNEL & FLOW DIAGRAM
 // =========================================================================
 function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector) {
   const svgEl = document.querySelector(svgSelector);
@@ -42,8 +47,7 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
   const sorted = [...vars].sort((a, b) => (a.estimated_composition_year ?? 9999) - (b.estimated_composition_year ?? 9999));
   const origin = sorted[0];
 
-  // Group variants into chronological funnel tiers (only non-empty eras, or chronological chunks if all in 1 era)
-  let tiers = [];
+  // Group variants into chronological funnel tiers
   const bucketMap = new Map();
   sorted.forEach(v => {
     const bi = getEraBucketIndex(v.estimated_composition_year);
@@ -52,6 +56,7 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
   });
   const usedBuckets = [...bucketMap.keys()].sort((a, b) => a - b);
 
+  let tiers = [];
   if (usedBuckets.length >= 2) {
     tiers = usedBuckets.map(bi => ({
       label: ERA_BUCKETS[bi].label,
@@ -59,7 +64,6 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
       items: bucketMap.get(bi)
     }));
   } else {
-    // Split chronologically into individual steps if all fall in the same era
     tiers = sorted.map((v, idx) => ({
       label: formatYearShort(v.estimated_composition_year),
       sub: idx === 0 ? 'سرچشمه نخستین' : `گام ${(idx + 1).toLocaleString('fa-IR')}`,
@@ -67,47 +71,67 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
     }));
   }
 
-  const W = 920;
-  const tierH = 112;
-  const topPad = 48;
-  const H = Math.max(290, topPad + tiers.length * tierH + 30);
-  svg.attr('viewBox', `0 0 ${W} ${H}`);
+  // Split any tier with > 4 items into 2 sub-rows so cards NEVER collide
+  const layoutRows = [];
+  tiers.forEach((t, ti) => {
+    if (t.items.length <= 4) {
+      layoutRows.push({ label: t.label, sub: ti === 0 ? '★ سرچشمه کهن‌ترین گواه' : t.sub, isOriginTier: ti === 0, items: t.items });
+    } else {
+      const mid = Math.ceil(t.items.length / 2);
+      layoutRows.push({ label: t.label, sub: ti === 0 ? '★ سرچشمه کهن‌ترین گواه' : t.sub, isOriginTier: ti === 0, items: t.items.slice(0, mid) });
+      layoutRows.push({ label: '', sub: '', isOriginTier: false, items: t.items.slice(mid) });
+    }
+  });
 
-  // Defs for gradients & directional arrowheads
+  const W = 1040;
+  const tierH = 114;
+  const topPad = 54;
+  const H = Math.max(300, topPad + layoutRows.length * tierH + 28);
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('direction', 'rtl');
+
+  // Defs with markerUnits="userSpaceOnUse" so arrowheads stay crisp & never bloat!
   const defs = svg.append('defs');
   [
     ['f-arr-orig', '#2dd4bf'],
     ['f-arr-diff', '#f59e0b'],
-    ['f-arr-ind', '#818cf8'],
+    ['f-arr-ind', '#a78bfa'],
     ['f-arr-seq', '#94a3b8']
   ].forEach(([id, col]) => {
-    defs.append('marker').attr('id', id).attr('viewBox', '0 0 10 10')
-      .attr('refX', 8).attr('refY', 5).attr('markerWidth', 6).attr('markerHeight', 6)
+    defs.append('marker')
+      .attr('id', id)
+      .attr('viewBox', '0 0 10 10')
+      .attr('refX', 8).attr('refY', 5)
+      .attr('markerWidth', 9).attr('markerHeight', 9)
+      .attr('markerUnits', 'userSpaceOnUse')
       .attr('orient', 'auto')
-      .append('path').attr('d', 'M 0 1 L 10 5 L 0 9 z').attr('fill', col);
+      .append('path').attr('d', 'M 0 1.2 L 9.5 5 L 0 8.8 z').attr('fill', col);
   });
 
-  // Funnel backdrop silhouette (wide at origin or expanding downward to show cultural spread!)
-  const funnelPolyPoints = [];
-  const leftMargin = 168; // Reserve right/left space for era labels (RTL-friendly: put era labels on right)
-  const plotLeft = 36;
-  const plotRight = W - 178;
+  const grad = defs.append('linearGradient').attr('id', 'funnel-bg-grad').attr('x1', '0%').attr('y1', '0%').attr('x2', '0%').attr('y2', '100%');
+  grad.append('stop').attr('offset', '0%').attr('stop-color', '#f59e0b').attr('stop-opacity', 0.13);
+  grad.append('stop').attr('offset', '50%').attr('stop-color', '#2dd4bf').attr('stop-opacity', 0.06);
+  grad.append('stop').attr('offset', '100%').attr('stop-color', '#a78bfa').attr('stop-opacity', 0.08);
+
+  // Reserve right column [845..1026] for RTL Era Labels (anchored at x=1022 with text-anchor="start" in RTL -> grows leftward!)
+  const plotLeft = 24;
+  const plotRight = 830;
   const plotMid = (plotLeft + plotRight) / 2;
+  const availW = plotRight - plotLeft;
 
-  tiers.forEach((t, i) => {
+  // Expanding funnel backdrop silhouette
+  const funnelPoly = layoutRows.map((r, i) => {
     const y = topPad + i * tierH + 34;
-    const halfSpan = Math.min((plotRight - plotLeft) / 2 - 12, 130 + (i / Math.max(1, tiers.length - 1)) * ((plotRight - plotLeft) / 2 - 150));
-    funnelPolyPoints.push({ y, xL: plotMid - halfSpan, xR: plotMid + halfSpan });
+    const halfSpan = Math.min(availW / 2 - 8, 170 + (i / Math.max(1, layoutRows.length - 1)) * (availW / 2 - 185));
+    return { y, xL: plotMid - halfSpan, xR: plotMid + halfSpan };
   });
-
-  if (funnelPolyPoints.length >= 2) {
-    const first = funnelPolyPoints[0], last = funnelPolyPoints[funnelPolyPoints.length - 1];
+  if (funnelPoly.length >= 2) {
+    const first = funnelPoly[0], last = funnelPoly[funnelPoly.length - 1];
     const polyPath = [
       `M ${first.xL} ${first.y - 30}`,
       `L ${first.xR} ${first.y - 30}`,
-      ...funnelPolyPoints.map(p => `L ${p.xR} ${p.y + 24}`),
-      `L ${last.xL} ${last.y + 24}`,
-      ...[...funnelPolyPoints].reverse().map(p => `L ${p.xL} ${p.y - 30}`),
+      ...funnelPoly.map(p => `L ${p.xR} ${p.y + 26}`),
+      `L ${last.xL} ${last.y + 26}`,
+      ...[...funnelPoly].reverse().map(p => `L ${p.xL} ${p.y - 30}`),
       'Z'
     ].join(' ');
     svg.append('path')
@@ -116,74 +140,72 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
       .attr('stroke', 'rgba(245, 158, 11, 0.22)')
       .attr('stroke-dasharray', '4,4')
       .attr('stroke-width', 1.2);
-
-    const grad = defs.append('linearGradient').attr('id', 'funnel-bg-grad').attr('x1', '0%').attr('y1', '0%').attr('x2', '0%').attr('y2', '100%');
-    grad.append('stop').attr('offset', '0%').attr('stop-color', '#f59e0b').attr('stop-opacity', 0.14);
-    grad.append('stop').attr('offset', '50%').attr('stop-color', '#2dd4bf').attr('stop-opacity', 0.06);
-    grad.append('stop').attr('offset', '100%').attr('stop-color', '#818cf8').attr('stop-opacity', 0.09);
   }
 
-  // Compute node positions
+  // Compute guaranteed non-overlapping node positions
   const nodePos = new Map();
-  const nodeW = 192;
-  const nodeH = 54;
+  const nodeH = 58;
+  const gapX = 16;
 
-  tiers.forEach((tier, ti) => {
-    const cy = topPad + ti * tierH + 34;
+  layoutRows.forEach((row, ri) => {
+    const cy = topPad + ri * tierH + 34;
 
-    // Horizontal era guide line
     svg.append('line')
-      .attr('x1', plotLeft).attr('x2', plotRight + 8)
+      .attr('x1', plotLeft).attr('x2', W - 18)
       .attr('y1', cy).attr('y2', cy)
-      .attr('stroke', 'rgba(148,163,184,0.14)').attr('stroke-width', 1);
+      .attr('stroke', 'rgba(148,163,184,0.12)').attr('stroke-width', 1);
 
-    // Era label on the right side (RTL reading start)
-    svg.append('text')
-      .attr('x', W - 18).attr('y', cy - 4)
-      .attr('text-anchor', 'end').attr('fill', ti === 0 ? '#f59e0b' : 'var(--text)')
-      .attr('font-size', 12).attr('font-weight', 800)
-      .text(tier.label);
-    svg.append('text')
-      .attr('x', W - 18).attr('y', cy + 13)
-      .attr('text-anchor', 'end').attr('fill', 'var(--muted)')
-      .attr('font-size', 10.5)
-      .text(ti === 0 ? '★ سرچشمه کهن‌ترین گواه' : tier.sub);
+    // RTL Era Label on the right column: direction="rtl" + text-anchor="start" places the right edge at x=W-18 and grows LEFTWARD!
+    if (row.label) {
+      svg.append('text')
+        .attr('x', W - 18).attr('y', cy - 5)
+        .attr('direction', 'rtl').attr('text-anchor', 'start')
+        .attr('fill', row.isOriginTier ? '#f59e0b' : 'var(--text)')
+        .attr('font-size', 12.5).attr('font-weight', 800)
+        .text(row.label);
+      svg.append('text')
+        .attr('x', W - 18).attr('y', cy + 14)
+        .attr('direction', 'rtl').attr('text-anchor', 'start')
+        .attr('fill', 'var(--muted)')
+        .attr('font-size', 10.5)
+        .text(row.sub);
+    }
 
-    const n = tier.items.length;
-    const availW = plotRight - plotLeft;
-    const stepX = availW / (n + 1);
-    tier.items.forEach((v, idx) => {
-      const cx = plotLeft + stepX * (idx + 1);
-      nodePos.set(v.variant_id, { x: cx, y: cy, tier: ti, v });
+    const n = row.items.length;
+    const nodeW = Math.min(200, Math.floor((availW - (n - 1) * gapX) / n));
+    const totalRowW = n * nodeW + (n - 1) * gapX;
+    const startX = plotMid - totalRowW / 2;
+
+    row.items.forEach((v, idx) => {
+      const cx = startX + idx * (nodeW + gapX) + nodeW / 2;
+      nodePos.set(v.variant_id, { x: cx, y: cy, w: nodeW, tier: ri, v });
     });
   });
 
-  // Draw directional flow ribbons:
-  // 1) Explicit scientific connections from DB
+  // Draw directional flow ribbons
   const connectedPairs = new Set();
   const drawRibbon = (p1, p2, type, desc, conf) => {
-    const color = type === 'common_origin' ? '#2dd4bf' : type === 'diffusion' ? '#f59e0b' : type === 'independent' ? '#818cf8' : '#94a3b8';
+    const color = type === 'common_origin' ? '#2dd4bf' : type === 'diffusion' ? '#f59e0b' : type === 'independent' ? '#a78bfa' : '#94a3b8';
     const marker = type === 'common_origin' ? 'url(#f-arr-orig)' : type === 'diffusion' ? 'url(#f-arr-diff)' : type === 'independent' ? 'url(#f-arr-ind)' : 'url(#f-arr-seq)';
     const dash = type === 'diffusion' ? '7,4' : type === 'independent' ? '2,4' : 'none';
 
-    const y1 = p1.y + (p1.tier === p2.tier ? 0 : nodeH / 2);
-    const y2 = p2.y - (p1.tier === p2.tier ? 0 : nodeH / 2 + 4);
-    const x1 = p1.x + (p1.tier === p2.tier ? (p2.x > p1.x ? nodeW / 2 : -nodeW / 2) : 0);
-    const x2 = p2.x - (p1.tier === p2.tier ? (p2.x > p1.x ? nodeW / 2 + 4 : -nodeW / 2 - 4) : 0);
+    const sameRow = p1.tier === p2.tier;
+    const y1 = sameRow ? p1.y - nodeH / 2 : p1.y + nodeH / 2;
+    const y2 = sameRow ? p2.y - nodeH / 2 - 3 : p2.y - nodeH / 2 - 4;
+    const x1 = p1.x;
+    const x2 = p2.x;
     const my = (y1 + y2) / 2;
-    const d = p1.tier === p2.tier
-      ? `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${y1 - 36} ${x2} ${y2}`
+    const d = sameRow
+      ? `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${y1 - 30} ${x2} ${y2}`
       : `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
 
-    // Soft glowing ribbon
     svg.append('path')
       .attr('d', d).attr('fill', 'none')
-      .attr('stroke', color).attr('stroke-width', 9).attr('opacity', 0.14);
+      .attr('stroke', color).attr('stroke-width', 8).attr('opacity', 0.13);
 
-    // Crisp directional flow line
     svg.append('path')
       .attr('d', d).attr('fill', 'none')
-      .attr('stroke', color).attr('stroke-width', 2.4)
+      .attr('stroke', color).attr('stroke-width', 2.2)
       .attr('stroke-dasharray', dash)
       .attr('marker-end', marker)
       .style('cursor', 'pointer')
@@ -200,13 +222,11 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
     const pA = nodePos.get(c.source_variant_id);
     const pB = nodePos.get(c.target_variant_id);
     if (!pA || !pB) return;
-    // Always flow from older -> newer visually
     const [src, dst] = (pA.v.estimated_composition_year ?? 0) <= (pB.v.estimated_composition_year ?? 0) ? [pA, pB] : [pB, pA];
     connectedPairs.add(`${src.v.variant_id}->${dst.v.variant_id}`);
     drawRibbon(src, dst, c.relationship_type, c.connection_description, c.confidence_level);
   });
 
-  // 2) If any variant has no incoming connection from an earlier tier, connect it softly from the origin or previous tier
   sorted.forEach((v, idx) => {
     if (idx === 0) return;
     const hasIncoming = [...connectedPairs].some(k => k.endsWith(`->${v.variant_id}`));
@@ -217,7 +237,7 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
     }
   });
 
-  // Draw Culture Nodes
+  // Detail inspector below funnel
   const updateDetailBox = (v) => {
     if (!detailBoxSelector) return;
     const box = document.querySelector(detailBoxSelector);
@@ -241,18 +261,18 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
     box.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          ${isOrigin ? `<span class="chip chip-iran">★ سرچشمه کهن‌ترین گواه</span>` : ''}
+          ${isOrigin ? `<span class="chip chip-origin">★ سرچشمه کهن‌ترین گواه</span>` : ''}
           <span class="chip ${v.is_iran ? 'chip-iran' : ''}">${v.culture_name}</span>
           ${v.place_name ? `<span class="chip">📍 ${v.place_name}</span>` : ''}
         </div>
         <span class="chip" style="font-weight:700;">⏱ ${v.estimated_composition_date || formatYearShort(v.estimated_composition_year)}</span>
       </div>
-      <h3 style="margin:6px 0 4px; font-size:15.5px;">${v.translated_title}</h3>
-      <p class="variant-text" style="margin:0 0 8px;">${v.documented_level_1}</p>
+      <h3 style="margin:8px 0 4px; font-size:15.5px;">${v.translated_title}</h3>
+      <p class="variant-text" style="margin:0 0 10px;">${v.documented_level_1}</p>
       <div class="grid-2 text-xs">
         <div class="subcard">
           <strong style="color:var(--diffusion);">⬅ از کدام اقوام قبلی گرفته یا هم‌ریشه است؟</strong>
-          <div class="muted" style="margin-top:4px;">
+          <div class="muted" style="margin-top:4px; line-height:1.8;">
             ${incoming.length ? incoming.map(c => {
               const otherId = c.source_variant_id === v.variant_id ? c.target_variant_id : c.source_variant_id;
               const ov = DATA.myth.variants.find(x => x.variant_id === otherId);
@@ -262,7 +282,7 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
         </div>
         <div class="subcard">
           <strong style="color:var(--origin);">➡ به کدام اقوام بعدی منتقل شده است؟</strong>
-          <div class="muted" style="margin-top:4px;">
+          <div class="muted" style="margin-top:4px; line-height:1.8;">
             ${outgoing.length ? outgoing.map(c => {
               const otherId = c.source_variant_id === v.variant_id ? c.target_variant_id : c.source_variant_id;
               const ov = DATA.myth.variants.find(x => x.variant_id === otherId);
@@ -274,52 +294,58 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
     `;
   };
 
+  // Draw Culture Nodes with PERFECT centered text inside each box (zero overflow!)
   sorted.forEach((v, idx) => {
     const pos = nodePos.get(v.variant_id);
     if (!pos) return;
     const isOrigin = idx === 0;
+    const nw = pos.w;
+
     const g = svg.append('g')
-      .attr('transform', `translate(${pos.x - nodeW / 2}, ${pos.y - nodeH / 2})`)
+      .attr('transform', `translate(${pos.x - nw / 2}, ${pos.y - nodeH / 2})`)
       .style('cursor', 'pointer')
       .on('click', () => updateDetailBox(v))
       .on('mouseenter', evt => showTip(evt, `<strong>${v.culture_name}</strong> (${v.place_name || ''})<br>${v.translated_title}<br><span style="color:#f59e0b;">برای دیدن ورودی و خروجی کلیک کن</span>`))
       .on('mouseleave', hideTip);
 
     g.append('rect')
-      .attr('width', nodeW).attr('height', nodeH).attr('rx', 12)
+      .attr('width', nw).attr('height', nodeH).attr('rx', 12)
       .attr('fill', v.is_iran ? 'rgba(245, 158, 11, 0.16)' : (isOrigin ? 'rgba(45, 212, 191, 0.14)' : 'var(--surface-2)'))
       .attr('stroke', v.is_iran ? '#f59e0b' : (isOrigin ? '#2dd4bf' : 'var(--border)'))
       .attr('stroke-width', (v.is_iran || isOrigin) ? 2 : 1.2);
 
-    // Step number badge
-    g.append('circle').attr('cx', nodeW - 14).attr('cy', 14).attr('r', 9)
+    // Small step badge cleanly tucked in top-right inside card
+    g.append('circle').attr('cx', nw - 13).attr('cy', 13).attr('r', 8.5)
       .attr('fill', v.is_iran ? '#f59e0b' : '#2dd4bf');
-    g.append('text').attr('x', nodeW - 14).attr('y', 17.5).attr('text-anchor', 'middle')
-      .attr('fill', '#070d19').attr('font-size', 10).attr('font-weight', 900)
+    g.append('text').attr('x', nw - 13).attr('y', 16.5).attr('text-anchor', 'middle')
+      .attr('fill', '#060a13').attr('font-size', 9.5).attr('font-weight', 900)
       .text((idx + 1).toLocaleString('fa-IR'));
 
-    // Culture name
+    // Centered Culture Name (100% inside rect in RTL & LTR!)
     g.append('text')
-      .attr('x', nodeW - 28).attr('y', 18).attr('text-anchor', 'end')
+      .attr('x', (nw - 16) / 2).attr('y', 23)
+      .attr('text-anchor', 'middle')
       .attr('fill', v.is_iran ? '#fbbf24' : 'var(--text)')
       .attr('font-size', 11.5).attr('font-weight', 800)
-      .text(v.culture_name.length > 22 ? v.culture_name.slice(0, 21) + '…' : v.culture_name);
+      .text(shortCultureName(v.culture_name, 19));
 
-    // Place + Date
-    const subLine = `${formatYearShort(v.estimated_composition_year)}${v.place_name ? ' · ' + v.place_name.split('(')[0].trim() : ''}`;
+    // Centered Date + Place subtitle
+    const placeShort = v.place_name ? v.place_name.split('(')[0].trim() : '';
+    const subText = `${formatYearShort(v.estimated_composition_year)}${placeShort ? ' · ' + placeShort : ''}`;
     g.append('text')
-      .attr('x', nodeW - 12).attr('y', 37).attr('text-anchor', 'end')
+      .attr('x', nw / 2).attr('y', 43)
+      .attr('text-anchor', 'middle')
       .attr('fill', 'var(--muted)').attr('font-size', 10)
-      .text(subLine.length > 29 ? subLine.slice(0, 28) + '…' : subLine);
+      .text(subText.length > 25 ? subText.slice(0, 24) + '…' : subText);
   });
 
-  // Top summary header inside SVG
+  // Top centered summary title
   svg.append('text')
-    .attr('x', plotMid).attr('y', 22).attr('text-anchor', 'middle')
-    .attr('fill', 'var(--iran)').attr('font-size', 13).attr('font-weight', 800)
-    .text(`آغاز از ${origin.culture_name} (${formatYearShort(origin.estimated_composition_year)} · ${origin.place_name || '—'}) ← گسترش در ${sorted.length.toLocaleString('fa-IR')} روایت`);
+    .attr('x', plotMid).attr('y', 24)
+    .attr('text-anchor', 'middle')
+    .attr('fill', 'var(--iran)').attr('font-size', 13.5).attr('font-weight', 800)
+    .text(`آغاز از ${shortCultureName(origin.culture_name, 22)} (${formatYearShort(origin.estimated_composition_year)}) ← گسترش در ${sorted.length.toLocaleString('fa-IR')} روایت`);
 
-  // Initialize detail box with the oldest origin
   updateDetailBox(origin);
 }
 
@@ -351,7 +377,7 @@ function renderFunnelPage() {
 
   container.innerHTML = `
     <div class="section-card">
-      <div class="section-title" style="margin-bottom:8px;">
+      <div class="section-title" style="margin-bottom:10px;">
         <div>
           <span style="font-size:18px;">🔻 ابزار جریان تاریخی و فانل انتقال قصه‌ها در میان اقوام</span>
           <div class="text-xs muted" style="font-weight:400; margin-top:4px;">
@@ -381,14 +407,14 @@ function renderFunnelPage() {
           <span><strong style="color:#f59e0b;">■</strong> ایران‌زمین</span>
           <span><strong style="color:#2dd4bf;">━━</strong> ریشه مشترک (ارثی)</span>
           <span><strong style="color:#f59e0b;">┅┅</strong> انتقال فرهنگی (گرفته از قوم قبلی)</span>
-          <span><strong style="color:#818cf8;">···</strong> پیدایش مستقل</span>
+          <span><strong style="color:#a78bfa;">···</strong> پیدایش مستقل</span>
           <span>(روی هر قوم کلیک کن تا ورودی و خروجی‌هایش را ببینی)</span>
         </div>
 
         <div class="map-stage" style="padding:8px;">
           <svg id="funnel-main-svg" style="width:100%; height:auto; display:block;"></svg>
         </div>
-        <div id="funnel-node-detail" class="subcard" style="margin-top:12px; border-color:var(--iran);"></div>
+        <div id="funnel-node-detail" class="subcard" style="margin-top:12px; border-color:var(--border-strong);"></div>
       ` : `
         <div class="text-xs muted" style="margin-bottom:12px;">
           در این نمودار کلان، تمام <strong>${DATA.myth.connections.length.toLocaleString('fa-IR')} پیوند علمی</strong> میان اقوام از کهن‌ترین تمدن‌ها (بالا) تا سنت‌های متأخرتر (پایین) تجمیع شده است. روی هر قوم کلیک کن تا دقیقاً ببینی <strong>چه قصه‌هایی از اقوام قبلی گرفته</strong> و <strong>چه قصه‌هایی به اقوام بعدی داده است</strong>!
@@ -396,7 +422,7 @@ function renderFunnelPage() {
         <div class="map-stage" style="padding:8px;">
           <svg id="macro-funnel-svg" style="width:100%; height:auto; display:block;"></svg>
         </div>
-        <div id="macro-culture-detail" class="subcard" style="margin-top:12px; border-color:var(--iran);"></div>
+        <div id="macro-culture-detail" class="subcard" style="margin-top:12px; border-color:var(--border-strong);"></div>
       `}
     </div>
   `;
@@ -421,7 +447,7 @@ function renderFunnelPage() {
 }
 
 // =========================================================================
-// 3. MACRO CIVILIZATIONAL FLOW (WHICH CULTURE INHERITED FROM WHICH?)
+// 3. MACRO CIVILIZATIONAL FLOW (PIXEL-PERFECT RTL + NO OVERLAPS + CRISP ARROWS)
 // =========================================================================
 function renderMacroCivilizationalFlow() {
   const svgEl = document.getElementById('macro-funnel-svg');
@@ -432,21 +458,16 @@ function renderMacroCivilizationalFlow() {
   const vMap = new Map(DATA.myth.variants.map(v => [v.variant_id, v]));
   const sMap = new Map(DATA.myth.stories.map(s => [s.story_id, s]));
 
-  // Aggregate directed edges: older culture -> newer culture across all connections
   const edgeMap = new Map();
   const cultureEarliest = new Map();
-  const cultureStories = new Map();
+  const incomingByCulture = new Map();
+  const outgoingByCulture = new Map();
 
   DATA.myth.variants.forEach(v => {
     const c = v.culture_name;
     const y = v.estimated_composition_year ?? 1000;
     if (!cultureEarliest.has(c) || y < cultureEarliest.get(c)) cultureEarliest.set(c, y);
-    if (!cultureStories.has(c)) cultureStories.set(c, new Set());
-    cultureStories.get(c).add(v.story_id);
   });
-
-  const incomingByCulture = new Map();
-  const outgoingByCulture = new Map();
 
   DATA.myth.connections.forEach(conn => {
     const v1 = vMap.get(conn.source_variant_id);
@@ -466,67 +487,94 @@ function renderMacroCivilizationalFlow() {
     outgoingByCulture.get(srcV.culture_name).push({ to: dstV.culture_name, srcV, dstV, conn, story: sMap.get(conn.story_id) });
   });
 
-  // Select top connected cultures (sorted chronologically by earliest attestation)
   const activeCultures = [...new Set([...incomingByCulture.keys(), ...outgoingByCulture.keys()])]
     .sort((a, b) => (cultureEarliest.get(a) ?? 0) - (cultureEarliest.get(b) ?? 0));
 
-  // Arrange into 4 chronological horizontal tiers (Funnel of Civilizations)
-  const tiers = [
+  const rawTiers = [
     { label: 'لایه ۱: کهن‌ترین سرچشمه‌ها (پیش از ۱۵۰۰ پ.م.)', items: [] },
-    { label: 'لایه ۲: تمدن‌های عصر آهن و هندوایرانی (۱۵۰۰ تا ۵۰۰ پ.م.)', items: [] },
+    { label: 'لایه ۲: عصر آهن و هندوایرانی (۱۵۰۰ تا ۵۰۰ پ.م.)', items: [] },
     { label: 'لایه ۳: عصر کلاسیک، ابراهیمی و آسیا (۵۰۰ پ.م. تا ۵۰۰ م.)', items: [] },
     { label: 'لایه ۴: سده‌های میانه و سنت‌های جهانی (پس از ۵۰۰ م.)', items: [] }
   ];
   activeCultures.forEach(c => {
     const y = cultureEarliest.get(c) ?? 1000;
-    if (y < -1500) tiers[0].items.push(c);
-    else if (y < -500) tiers[1].items.push(c);
-    else if (y < 500) tiers[2].items.push(c);
-    else tiers[3].items.push(c);
+    if (y < -1500) rawTiers[0].items.push(c);
+    else if (y < -500) rawTiers[1].items.push(c);
+    else if (y < 500) rawTiers[2].items.push(c);
+    else rawTiers[3].items.push(c);
   });
-  const nonEmptyTiers = tiers.filter(t => t.items.length > 0);
 
-  const W = 940;
-  const tierH = 118;
-  const H = 40 + nonEmptyTiers.length * tierH + 24;
-  svg.attr('viewBox', `0 0 ${W} ${H}`);
+  // Wrap any tier with > 6 cultures into 2 clean rows so ZERO pills overlap!
+  const rows = [];
+  rawTiers.filter(t => t.items.length > 0).forEach(t => {
+    if (t.items.length <= 6) {
+      rows.push({ label: t.label, items: t.items });
+    } else {
+      const mid = Math.ceil(t.items.length / 2);
+      rows.push({ label: t.label, items: t.items.slice(0, mid) });
+      rows.push({ label: '', items: t.items.slice(mid) });
+    }
+  });
+
+  const W = 1080;
+  const rowH = 112;
+  const H = 34 + rows.length * rowH + 22;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('direction', 'rtl');
 
   const defs = svg.append('defs');
-  defs.append('marker').attr('id', 'm-arr').attr('viewBox', '0 0 10 10')
-    .attr('refX', 8).attr('refY', 5).attr('markerWidth', 5).attr('markerHeight', 5).attr('orient', 'auto')
-    .append('path').attr('d', 'M 0 1 L 10 5 L 0 9 z').attr('fill', '#f59e0b');
+  defs.append('marker')
+    .attr('id', 'm-arr')
+    .attr('viewBox', '0 0 10 10')
+    .attr('refX', 8).attr('refY', 5)
+    .attr('markerWidth', 9).attr('markerHeight', 9)
+    .attr('markerUnits', 'userSpaceOnUse')
+    .attr('orient', 'auto')
+    .append('path').attr('d', 'M 0 1.2 L 9.5 5 L 0 8.8 z').attr('fill', '#f59e0b');
 
   const posMap = new Map();
-  nonEmptyTiers.forEach((t, ti) => {
-    const cy = 48 + ti * tierH;
-    svg.append('text').attr('x', W - 14).attr('y', cy - 28).attr('text-anchor', 'end')
-      .attr('fill', 'var(--muted)').attr('font-size', 11).attr('font-weight', 700).text(t.label);
-    svg.append('line').attr('x1', 16).attr('x2', W - 16).attr('y1', cy).attr('y2', cy)
-      .attr('stroke', 'rgba(148,163,184,0.12)');
+  const pillW = 148;
+  const pillH = 40;
+  const pillGap = 16;
 
-    const step = (W - 40) / (t.items.length + 1);
-    t.items.forEach((c, idx) => {
-      posMap.set(c, { x: 20 + step * (idx + 1), y: cy, tier: ti });
+  rows.forEach((r, ri) => {
+    const cy = 54 + ri * rowH;
+
+    // RTL Layer label anchored cleanly at right edge (direction="rtl" + text-anchor="start" grows LEFTWARD inside SVG!)
+    if (r.label) {
+      svg.append('text')
+        .attr('x', W - 20).attr('y', cy - 30)
+        .attr('direction', 'rtl').attr('text-anchor', 'start')
+        .attr('fill', 'var(--muted)').attr('font-size', 11.5).attr('font-weight', 700)
+        .text(r.label);
+    }
+    svg.append('line').attr('x1', 20).attr('x2', W - 20).attr('y1', cy).attr('y2', cy)
+      .attr('stroke', 'rgba(148,163,184,0.11)');
+
+    const n = r.items.length;
+    const totalW = n * pillW + (n - 1) * pillGap;
+    const startX = (W - totalW) / 2;
+    r.items.forEach((c, idx) => {
+      posMap.set(c, { x: startX + idx * (pillW + pillGap) + pillW / 2, y: cy, tier: ri });
     });
   });
 
-  // Draw aggregated Sankey/Funnel flow ribbons between cultures
+  // Draw aggregated Sankey/Funnel flow ribbons (crisp userSpaceOnUse arrows!)
   const allEdges = [...edgeMap.values()].sort((a, b) => a.items.length - b.items.length);
   allEdges.forEach(e => {
     const p1 = posMap.get(e.src), p2 = posMap.get(e.dst);
     if (!p1 || !p2) return;
     const isSelected = e.src === selectedMacroCulture || e.dst === selectedMacroCulture;
-    const strokeW = Math.min(14, 1.5 + e.items.length * 1.35);
+    const strokeW = Math.min(8, 1.4 + e.items.length * 0.85);
     const my = (p1.y + p2.y) / 2;
     const d = p1.tier === p2.tier
-      ? `M ${p1.x} ${p1.y - 18} Q ${(p1.x + p2.x) / 2} ${p1.y - 52} ${p2.x} ${p2.y - 18}`
-      : `M ${p1.x} ${p1.y + 18} C ${p1.x} ${my}, ${p2.x} ${my}, ${p2.x} ${p2.y - 20}`;
+      ? `M ${p1.x} ${p1.y - pillH / 2} Q ${(p1.x + p2.x) / 2} ${p1.y - 54} ${p2.x} ${p2.y - pillH / 2 - 2}`
+      : `M ${p1.x} ${p1.y + pillH / 2} C ${p1.x} ${my}, ${p2.x} ${my}, ${p2.x} ${p2.y - pillH / 2 - 3}`;
 
     svg.append('path')
       .attr('d', d).attr('fill', 'none')
       .attr('stroke', isSelected ? '#f59e0b' : '#2dd4bf')
       .attr('stroke-width', strokeW)
-      .attr('opacity', isSelected ? 0.65 : 0.16)
+      .attr('opacity', isSelected ? 0.65 : 0.14)
       .attr('marker-end', isSelected ? 'url(#m-arr)' : null)
       .style('cursor', 'pointer')
       .on('click', () => { selectedMacroCulture = e.dst; renderMacroCivilizationalFlow(); })
@@ -542,27 +590,28 @@ function renderMacroCivilizationalFlow() {
     const isSel = c === selectedMacroCulture;
     const inCnt = (incomingByCulture.get(c) || []).length;
     const outCnt = (outgoingByCulture.get(c) || []).length;
-    const w = Math.min(144, Math.max(96, c.length * 6.5 + 24));
 
     const g = svg.append('g')
-      .attr('transform', `translate(${p.x - w / 2}, ${p.y - 18})`)
+      .attr('transform', `translate(${p.x - pillW / 2}, ${p.y - pillH / 2})`)
       .style('cursor', 'pointer')
-      .on('click', () => { selectedMacroCulture = c; renderMacroCivilizationalFlow(); });
+      .on('click', () => { selectedMacroCulture = c; renderMacroCivilizationalFlow(); })
+      .on('mouseenter', evt => showTip(evt, `<strong>${c}</strong><br>⬅ ${inCnt.toLocaleString('fa-IR')} ورودی · ➡ ${outCnt.toLocaleString('fa-IR')} خروجی`))
+      .on('mouseleave', hideTip);
 
     g.append('rect')
-      .attr('width', w).attr('height', 36).attr('rx', 10)
+      .attr('width', pillW).attr('height', pillH).attr('rx', 11)
       .attr('fill', isSel ? '#f59e0b' : (isIran ? 'rgba(245,158,11,0.2)' : 'var(--surface-2)'))
       .attr('stroke', isSel ? '#fff' : (isIran ? '#f59e0b' : 'var(--border)'))
       .attr('stroke-width', isSel ? 2.2 : 1.2);
 
     g.append('text')
-      .attr('x', w / 2).attr('y', 15).attr('text-anchor', 'middle')
-      .attr('fill', isSel ? '#070d19' : (isIran ? '#fbbf24' : 'var(--text)'))
-      .attr('font-size', 10.5).attr('font-weight', 800)
-      .text(c.length > 18 ? c.slice(0, 17) + '…' : c);
+      .attr('x', pillW / 2).attr('y', 17).attr('text-anchor', 'middle')
+      .attr('fill', isSel ? '#060a13' : (isIran ? '#fbbf24' : 'var(--text)'))
+      .attr('font-size', 11).attr('font-weight', 800)
+      .text(shortCultureName(c, 18));
 
     g.append('text')
-      .attr('x', w / 2).attr('y', 29).attr('text-anchor', 'middle')
+      .attr('x', pillW / 2).attr('y', 32).attr('text-anchor', 'middle')
       .attr('fill', isSel ? '#1e293b' : 'var(--muted)')
       .attr('font-size', 9.5)
       .text(`⬅${inCnt.toLocaleString('fa-IR')} · ➡${outCnt.toLocaleString('fa-IR')}`);
@@ -590,8 +639,8 @@ function renderMacroCivilizationalFlow() {
         <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
           ${inc.length ? inc.map(x => {
             const m = STORY_META[x.story?.story_id] || { title: x.story?.canonical_title };
-            return `<div style="padding:6px 8px; border-radius:8px; background:var(--surface); border:1px solid var(--border); cursor:pointer;" onclick="openFunnelForStory('${x.story?.story_id}')">
-              <div><strong>${m.title}</strong> <span class="chip" style="font-size:10px;">از ${x.from} (${formatYearShort(x.srcV.estimated_composition_year)})</span></div>
+            return `<div style="padding:7px 9px; border-radius:8px; background:var(--surface); border:1px solid var(--border); cursor:pointer;" onclick="openFunnelForStory('${x.story?.story_id}')">
+              <div><strong>${m.title}</strong> <span class="chip" style="font-size:10px;">از ${shortCultureName(x.from, 16)} (${formatYearShort(x.srcV.estimated_composition_year)})</span></div>
               <div class="muted" style="margin-top:2px;">${x.conn.connection_description}</div>
             </div>`;
           }).join('') : '<div class="muted">در این پایگاه داده، این تمدن خود از سرچشمه‌های آغازین قصه‌هاست!</div>'}
@@ -602,8 +651,8 @@ function renderMacroCivilizationalFlow() {
         <div style="margin-top:8px; display:flex; flex-direction:column; gap:7px;">
           ${out.length ? out.map(x => {
             const m = STORY_META[x.story?.story_id] || { title: x.story?.canonical_title };
-            return `<div style="padding:6px 8px; border-radius:8px; background:var(--surface); border:1px solid var(--border); cursor:pointer;" onclick="openFunnelForStory('${x.story?.story_id}')">
-              <div><strong>${m.title}</strong> <span class="chip chip-iran" style="font-size:10px;">به ${x.to} (${formatYearShort(x.dstV.estimated_composition_year)})</span></div>
+            return `<div style="padding:7px 9px; border-radius:8px; background:var(--surface); border:1px solid var(--border); cursor:pointer;" onclick="openFunnelForStory('${x.story?.story_id}')">
+              <div><strong>${m.title}</strong> <span class="chip chip-iran" style="font-size:10px;">به ${shortCultureName(x.to, 16)} (${formatYearShort(x.dstV.estimated_composition_year)})</span></div>
               <div class="muted" style="margin-top:2px;">${x.conn.connection_description}</div>
             </div>`;
           }).join('') : '<div class="muted">از جدیدترین حلقه‌های ثبت‌شده در این شبکه است.</div>'}

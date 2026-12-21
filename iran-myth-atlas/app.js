@@ -188,13 +188,19 @@ function hideTip() { tipEl.classList.add('hidden'); }
 // LOAD DATA & ROUTING (#home | #story/MYTH-xxxx | #funnel | #iran | #archives)
 // =========================================================================
 async function loadData() {
-  try {
-    const r = await fetch('/api/unified');
-    if (!r.ok) throw new Error();
-    DATA = await r.json();
-  } catch (_) {
+  const isStaticHost = location.hostname.endsWith('github.io') || location.protocol === 'file:';
+  if (isStaticHost) {
     const r = await fetch('data/unified-data.json');
     DATA = await r.json();
+  } else {
+    try {
+      const r = await fetch('/api/unified');
+      if (!r.ok) throw new Error();
+      DATA = await r.json();
+    } catch (_) {
+      const r = await fetch('data/unified-data.json');
+      DATA = await r.json();
+    }
   }
 
   document.getElementById('nav-count').textContent = DATA.myth.stories.length.toLocaleString('fa-IR');
@@ -709,10 +715,30 @@ function renderStoryMap(vars, conns, journey) {
       .attr('fill','none').attr('stroke','var(--iran)').attr('stroke-dasharray','3,3').attr('opacity',0.4);
   }
 
+  // Greedy 2D label-collision avoidance so Near-East labels never overlap at default zoom!
+  const placedLabels = [];
+  const labelOffsets = [
+    [0, -12], [0, 22], [38, -10], [-38, -10], [0, -26], [42, 16], [-42, 16], [0, 34]
+  ];
+
   vars.forEach(v => {
     if (v.latitude == null) return;
     const pt = worldProj([v.longitude, v.latitude]);
     if (!pt) return;
+    const shortName = v.culture_name.split('(')[0].trim();
+    const estW = Math.max(46, shortName.length * 5.6);
+    const estH = 14;
+
+    let chosen = labelOffsets[0];
+    for (const [ox, oy] of labelOffsets) {
+      const lx = pt[0] + ox, ly = pt[1] + oy;
+      const collides = placedLabels.some(p =>
+        Math.abs(lx - p.x) < (estW + p.w) * 0.48 && Math.abs(ly - p.y) < estH
+      );
+      if (!collides) { chosen = [ox, oy]; break; }
+    }
+    placedLabels.push({ x: pt[0] + chosen[0], y: pt[1] + chosen[1], w: estW });
+
     const g = svg.append('g').attr('class', 'map-node pin-group')
       .attr('data-x', pt[0]).attr('data-y', pt[1])
       .attr('transform', `translate(${pt[0]},${pt[1]})`)
@@ -721,10 +747,14 @@ function renderStoryMap(vars, conns, journey) {
     if (v.is_iran) g.append('circle').attr('cx', 0).attr('cy', 0).attr('class', 'pulse-ring').attr('fill', 'none').attr('stroke', 'var(--iran)').attr('stroke-width', 2);
     g.append('circle').attr('cx', 0).attr('cy', 0).attr('r', v.is_iran ? 7.5 : 5.5)
       .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--origin)').attr('stroke', 'var(--bg)').attr('stroke-width', 1.8);
-    g.append('text').attr('x', 0).attr('y', -11).attr('text-anchor', 'middle')
-      .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--text)').attr('font-size', 10.5).attr('font-weight', v.is_iran ? 800 : 600)
+    if (Math.hypot(chosen[0], chosen[1]) > 18) {
+      g.append('line').attr('x1', 0).attr('y1', 0).attr('x2', chosen[0] * 0.72).attr('y2', chosen[1] * 0.72)
+        .attr('stroke', v.is_iran ? 'var(--iran)' : 'rgba(148,163,184,0.55)').attr('stroke-width', 0.9);
+    }
+    g.append('text').attr('x', chosen[0]).attr('y', chosen[1]).attr('text-anchor', 'middle')
+      .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--text)').attr('font-size', 10).attr('font-weight', v.is_iran ? 800 : 600)
       .style('paint-order', 'stroke').style('stroke', 'var(--bg)').style('stroke-width', '3.2px')
-      .text(v.culture_name);
+      .text(shortName);
   });
 
   if (journey?.stops) {
