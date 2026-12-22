@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سلامت جسم، خواب، استرس مزمن و بهداشت روزمره | ویکی روان‌شناسی | دانش‌سرا</title>
+<meta name="description" content="راهنمای داستانی و تعاملیِ خواب و ساعت زیستی، نقشهٔ اثر استرس مزمن بر بدن، باورهای غلط دربارهٔ یائسگی و سلامت جسم، و ۵ فیلتر تشخیص شبه‌علم پزشکی — هم‌سو با پلی‌لیست طب و سلامت دکتر ایمان فانی و پادکست فیوز.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.hero-box{
+  background:
+    radial-gradient(90% 80% at 88% -10%, color-mix(in srgb,#0f766e 16%,transparent), transparent 60%),
+    radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#9f1239 12%,transparent), transparent 55%),
+    var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+  color:var(--primary);padding:3px 12px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 40%,var(--line));
+  background:color-mix(in srgb,var(--primary) 9%,var(--paper));margin-bottom:10px;
+}
+.hero-box h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}
+.hero-box p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+.med-note{
+  margin-top:12px;padding:9px 13px;border-radius:11px;font-size:.8rem;line-height:1.75;
+  background:color-mix(in srgb,#b45309 8%,var(--paper));border:1px solid color-mix(in srgb,#b45309 30%,var(--line));color:var(--ink-2);
+}
+
+.ch-rail{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:22px}
+.ch-rail a{text-decoration:none;font-size:.82rem;font-weight:700;color:var(--ink-2);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.ch-rail a:hover{border-color:var(--primary);color:var(--primary)}
+.ch-rail i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:color-mix(in srgb,var(--primary) 14%,var(--paper));color:var(--primary)}
+@media(max-width:720px){.ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ch-rail::-webkit-scrollbar{display:none}.ch-rail a{flex:none}}
+
+.chapter{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,var(--primary));border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:66px}
+@media(max-width:640px){.chapter{padding:16px 15px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,var(--primary));display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.35}
+.story-card{background:color-mix(in srgb,var(--cc,var(--primary)) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--cc,var(--primary)) 26%,var(--line));border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2)}
+.story-card b{color:var(--ink)}
+
+.lab-box{background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;margin-top:14px}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,var(--primary)) 13%,var(--surface));color:var(--cc,var(--primary))}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+@media(max-width:780px){.lab-grid{grid-template-columns:1fr}}
+
+.sl-row{margin-bottom:11px}
+.sl-top{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:3px;gap:8px}
+.sl-row input[type=range]{width:100%;accent-color:var(--cc,var(--primary));cursor:pointer}
+.lab-svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;direction:ltr}
+.out-box{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;line-height:1.85}
+.out-box strong{color:var(--ink)}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tchip{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.tchip:hover{border-color:var(--cc,var(--primary));color:var(--ink)}
+.tchip[aria-pressed="true"]{background:var(--cc,var(--primary));border-color:var(--cc,var(--primary));color:#fff}
+
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;margin-top:12px}
+.flip-card{text-align:right;font:inherit;cursor:pointer;padding:13px 15px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:.16s;display:grid;gap:6px;align-content:start}
+.flip-card:hover{border-color:var(--cc,var(--primary))}
+.flip-card.flipped{border-color:#15803d;background:color-mix(in srgb,#15803d 7%,var(--surface))}
+.flip-lbl{font-size:.73rem;font-weight:800;color:#b91c1c}
+.flip-card.flipped .flip-lbl{color:#15803d}
+.flip-card p{margin:0;font-size:.84rem;line-height:1.8;color:var(--ink-2)}
+
+.q-list{display:grid;gap:8px;margin:10px 0}
+.q-item{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.86rem;line-height:1.75}
+.q-item input{margin-top:5px;width:18px;height:18px;accent-color:var(--cc,var(--primary));flex:none;cursor:pointer}
+
+.src-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.src-link{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none}
+.src-link:hover{border-color:var(--primary)}
+
+#ds-story-finale{margin-top:26px}
+.fin-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:18px;padding:22px 24px}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.fin-link{display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;transition:.15s}
+.fin-link:hover{border-color:var(--primary)}
+.fin-link small{font-size:.73rem;font-weight:700;color:var(--primary)}
+.fin-link b{font-size:.94rem}
+.fin-link span{font-size:.79rem;color:var(--ink-2);line-height:1.65}
+</style>
+</head>
+<body data-ds-disc="health">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><a href="../psy/">ویکی روان‌شناسی</a><i>›</i><a href="../psy/#subs">کتاب‌ها و موضوع‌ها</a><i>›</i><b>سلامت جسم، خواب، استرس مزمن و بهداشت روزمره</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="hero-box">
+    <span class="kicker">پروندهٔ تازهٔ لایهٔ علم · طب، خواب و مغز (۱۰۰+ منبع ویدیویی و WHO)</span>
+    <h1>سلامت جسم، خواب، استرس مزمن و بهداشت روزمره</h1>
+    <p>
+      روان و بدن از هم جدا نیستند: بخش بزرگی از اضطراب، خستگیِ بی‌پایان، دردهای مزمن و تصمیم‌های شتاب‌زده، ریشه در <strong>بی‌خوابی انباشته</strong>، <strong>فشار عصبی طولانی</strong> و <strong>تابوها و باورهای غلط پزشکی</strong> دارد. اینجا با چهار ابزار ساده و مبتنی بر شواهد (و بدون نسخهٔ جایگزین پزشک) زبانِ بدنت را دقیق‌تر می‌شناسی.
+    </p>
+    <div class="med-note">
+      <strong>تذکر شفاف:</strong> این صفحه صرفاً برای ارتقای «سواد سلامت مبتنی بر شواهد» است و جایگزین معاینه یا تشخیص پزشک نیست. در درد قفسهٔ سینه، تنگی نفس یا فوریت پزشکی بلافاصله با <b>۱۱۵</b> تماس بگیر.
+    </div>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های سلامت">
+    <a href="#ch-sleep"><i>۱</i>ساعت زیستی و بی‌خوابی</a>
+    <a href="#ch-body"><i>۲</i>استرس مزمن و زبان بدن</a>
+    <a href="#ch-myths"><i>۳</i>یائسگی و باورهای غلط پزشکی</a>
+    <a href="#ch-pseudo"><i>۴</i>۵ فیلتر علیه شبه‌علم پزشکی</a>
+    <a href="#ds-story-finale"><i>۵</i>منابع و کتابخانهٔ سلامت</a>
+  </nav>
+
+  <!-- ==================== CHAPTER 1: SLEEP & CIRCADIAN ==================== -->
+  <section class="chapter" id="ch-sleep" style="--cc:#1d4ed8">
+    <span class="ch-kicker">فصل ۱ · خواب و ساعت زیستی (مبتنی بر CBT-I و نوروبیولوژی)</span>
+    <h2>چرا ساعتِ ۲ شب خسته‌ای ولی مغزت خاموش نمی‌شود؟</h2>
+    <div class="story-card">
+      <b>داستان نادر:</b> نادر هر شب ساعت ۱۱ به تخت می‌رود اما تا ۲ صبح با گوشی در رختخواب می‌چرخد و بعد برای جبران تا ۱۰ صبح می‌خوابد و ساعت ۵ عصر یک قهوهٔ غلیظ می‌خورد. در علم خواب، این سه کار (بیدار ماندن در تخت، کافئینِ دیرهنگام و ساعت بیداریِ نامنظم) مغز را شرطی می‌کند که <b>«تختخواب یعنی محل نگرانی و اسکرول، نه خواب!»</b>. اولین درمانِ خطِ اولِ بی‌خوابی مزمن در جهان قرص نیست، بلکه <b>CBT-I (اصلاح عادت و ساعت زیستی)</b> است.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۱ · محاسبه‌گرِ ساعت زیستی و کیفیتِ بهداشت خواب</h3>
+        <span class="lab-tag">عددهای روزمره‌ات را تنظیم کن</span>
+      </div>
+      <div class="lab-grid">
+        <div>
+          <div class="sl-row">
+            <div class="sl-top"><b>ساعتِ بیداریِ ثابت صبح</b><span id="sv1">۷:۰۰ صبح</span></div>
+            <input type="range" id="sl1" min="5" max="11" value="7">
+          </div>
+          <div class="sl-row">
+            <div class="sl-top"><b>فاصلهٔ آخرین چای پُررنگ/قهوه تا خواب</b><span id="sv2">۸ ساعت</span></div>
+            <input type="range" id="sl2" min="1" max="12" value="8">
+          </div>
+          <div class="sl-row">
+            <div class="sl-top"><b>دقیقهٔ صفحهٔ گوشی در تخت پیش از خواب</b><span id="sv3">۳۰ دقیقه</span></div>
+            <input type="range" id="sl3" min="0" max="120" step="10" value="30">
+          </div>
+          <div class="sl-row">
+            <div class="sl-top"><b>نور طبیعی صبح (بیرون یا کنار پنجره)</b><span id="sv4">۱۵ دقیقه</span></div>
+            <input type="range" id="sl4" min="0" max="60" step="5" value="15">
+          </div>
+        </div>
+        <div>
+          <svg id="sleepSvg" class="lab-svg" viewBox="0 0 260 260" role="img" aria-label="ساعت زیستی ۲۴ ساعته"></svg>
+        </div>
+      </div>
+      <div id="sleepOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/@DrImanFani/playlists" target="_blank" rel="noopener noreferrer">▶ دکتر ایمان فانی: پلی‌لیست خواب و بی‌خوابی (۲۰ ویدیو) ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: CHRONIC STRESS BODY MAP ==================== -->
+  <section class="chapter" id="ch-body" style="--cc:#9f1239">
+    <span class="ch-kicker">فصل ۲ · پیوندِ مغز و بدن در فشارهای مزمن</span>
+    <h2>وقتی فشارِ روانی را نادیده می‌گیری، بدن با کدام علامت‌ها زنگ خطر می‌زند؟</h2>
+    <div class="story-card">
+      <b>مکانیزمِ علمی:</b> واکنشِ استرس (ترشح آدرنالین و کورتیزول) برای ۵ دقیقه فرار از خطرِ فوری تکامل یافته است؛ اما وقتی خبرهای نگران‌کننده، فشار معیشتی و ناامنی ماه‌ها ادامه پیدا کند، سیستمِ سمپاتیک روی «حالتِ آمادهٔ باشِ دائم» قفل می‌شود. نتیجه؟ دردهای واقعیِ بدنی که آزمایش‌های معمول گاهی علتِ مشخصی برایش پیدا نمی‌کنند، ولی کاملاً واقعی و قابل‌مدیریت‌اند.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۲ · نقشهٔ تعاملیِ اثر استرس مزمن روی ۵ سامانهٔ بدن</h3>
+        <span class="lab-tag">روی هر سامانه بزن</span>
+      </div>
+      <div class="chip-row" id="bodyChips">
+        <button type="button" class="tchip" data-b="gut" aria-pressed="true">🫄 معده و گوارش (محور مغز–روده)</button>
+        <button type="button" class="tchip" data-b="heart" aria-pressed="false">❤️ قلب، فشار خون و تنفس</button>
+        <button type="button" class="tchip" data-b="muscle" aria-pressed="false">💪 گردن، فک و سردرد تنشی</button>
+        <button type="button" class="tchip" data-b="immune" aria-pressed="false">🛡️ ایمنی و التهاب مزمن</button>
+        <button type="button" class="tchip" data-b="brain" aria-pressed="false">🧠 حافظه، تمرکز و مهِ مغزی</button>
+      </div>
+      <div id="bodyOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/@DrImanFani/playlists" target="_blank" rel="noopener noreferrer">▶ دکتر ایمان فانی: پلی‌لیست طب و سلامت (۹۹ ویدیو) ↗</a>
+      <a class="src-link" href="relations.html#ch-window">← تمرین ۶۰ثانیه‌ایِ بازگشت به پنجرهٔ تحمل</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: MENOPAUSE & HEALTH MYTHS ==================== -->
+  <section class="chapter" id="ch-myths" style="--cc:#0f766e">
+    <span class="ch-kicker">فصل ۳ · شکستنِ تابوها و باورهای غلط دربارهٔ بدن</span>
+    <h2>از یائسگی تا قرص خواب: ۶ باورِ رایج که باید با شواهد علمی جایگزین شوند</h2>
+    <div class="story-card">
+      در ترنسکریپتِ اپیزود <b>فیوز ۶۵ با دکتر فرهاد زهی‌بخش</b>، یکی از پُرسکوت‌ترین تابوهای سلامت در ایران باز می‌شود: میلیون‌ها زن ایرانی پس از ۴۵ سالگی به‌دلیل نبودِ آموزش علمی دربارهٔ یائسگی و تغییرات هورمونی، دچار شرم، دردِ قابل‌درمان یا کناره‌گیری از زندگی زناشویی می‌شوند؛ در حالی که علم پزشکی مدرن راهکارهای ایمن، شفاف و مؤثر برای کیفیتِ زندگی در میانسالی دارد.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۳ · کارت‌های باورِ غلط ← واقعیتِ علمی (روی هر کارت بزن)</h3>
+        <span class="lab-tag">۶ باور رایج در سلامت ایران</span>
+      </div>
+      <div class="flip-grid" id="mythGrid"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=au86Ku7Tvt8" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز ۶۵ (دکتر فرهاد زهی‌بخش — ترنسکریپت کامل): یائسگی، پایان زندگی جنسی زن‌ها نیست ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4: PSEUDOSCIENCE FILTER ==================== -->
+  <section class="chapter" id="ch-pseudo" style="--cc:#b45309">
+    <span class="ch-kicker">فصل ۴ · سپر در برابر شبه‌علم پزشکی و نسخه‌های وایرال</span>
+    <h2>قبل از باور کردن یک نسخهٔ اینستاگرامی یا تلگرامی، این ۵ سؤال را بپرس</h2>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۴ · غربالِ سریعِ ادعای پزشکی (تیک بزن تا اعتبارش مشخص شود)</h3>
+        <span class="lab-tag">سواد سلامت</span>
+      </div>
+      <div class="q-list" id="pseudoList"></div>
+      <div id="pseudoOut" class="out-box"></div>
+    </div>
+  </section>
+
+  <!-- ==================== UNIFIED FINALE ==================== -->
+  <section id="ds-story-finale" aria-label="ادامه مسیر و کتابخانه سلامت">
+    <div class="fin-card">
+      <span class="kicker">ادامهٔ مسیر سلامت و علم در دانش‌سرا</span>
+      <h2 style="margin:6px 0 8px">سلامت فردی، سواد علمی و همیاری روزمره</h2>
+      <div class="fin-grid">
+        <a class="fin-link" href="relations.html">
+          <small>روان‌شناسی روزمره</small>
+          <b>روابط سالم، مرزها، سوگ و تاب‌آوری</b>
+          <span>پنجرهٔ تحمل، مرزسنج رابطه و مهار ولع و اعتیاد یقه‌سفید.</span>
+        </a>
+        <a class="fin-link" href="../iran/climate.html">
+          <small>محیط‌زیست و سلامت</small>
+          <b>طبیعت، اقلیم و بحران آب ایران</b>
+          <span>آلودگی هوا (PM2.5)، ورشکستگی آبی و راهکارهای زیست‌پذیری.</span>
+        </a>
+        <a class="fin-link" href="../core/hamyari.html">
+          <small>زندگی امروز</small>
+          <b>همیاری و کمک فوری (۱۱۵ و ۱۲۳)</b>
+          <span>سفرهٔ محله، سپر دیجیتال و کمک فوری در بحران.</span>
+        </a>
+        <a class="fin-link" href="../iran/problems.html#d-health">
+          <small>لایهٔ ۳ · آسیب‌شناسی</small>
+          <b>بحران نظام درمان و دارو در ایران</b>
+          <span>دادهٔ پرداخت از جیب، کمبود دارو و نقشهٔ اصلاح نظام سلامت.</span>
+        </a>
+      </div>
+    </div>
+
+    <div data-ds-shelf data-scope="health" data-title="کتابخانهٔ سلامت و پزشکی، منابع مورد نیاز و متخصصان" style="margin-top:20px"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const FA = "۰۱۲۳۴۵۶۷۸۹";
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+
+/* === LAB 1: SLEEP CALCULATOR === */
+const sEls = ["sl1","sl2","sl3","sl4"].map(id => document.getElementById(id));
+function renderSleep() {
+  const wake = Number(sEls[0].value), caf = Number(sEls[1].value), scr = Number(sEls[2].value), sun = Number(sEls[3].value);
+  document.getElementById("sv1").textContent = fa(wake) + ":۰۰ صبح";
+  document.getElementById("sv2").textContent = fa(caf) + " ساعت";
+  document.getElementById("sv3").textContent = fa(scr) + " دقیقه";
+  document.getElementById("sv4").textContent = fa(sun) + " دقیقه";
+
+  const bedHour = (wake - 8 + 24) % 24;
+  const cafCut = (bedHour - 8 + 24) % 24;
+  let score = 40;
+  score += Math.min(20, caf * 2.2);
+  score += Math.max(0, 22 - scr * 0.28);
+  score += Math.min(18, sun * 0.6);
+  score = Math.round(Math.min(100, Math.max(10, score)));
+  const col = score >= 75 ? "#0f766e" : (score >= 52 ? "#b45309" : "#b91c1c");
+
+  // 24h dial SVG
+  const ang = h => ((h / 24) * 360 - 90) * Math.PI / 180;
+  const pt = (h, r) => [130 + r * Math.cos(ang(h)), 130 + r * Math.sin(ang(h))];
+  const [bx, by] = pt(bedHour, 86), [wx, wy] = pt(wake, 86), [cx, cy] = pt(cafCut, 86);
+  document.getElementById("sleepSvg").innerHTML = `
+    <circle cx="130" cy="130" r="96" fill="var(--surface,#fff)" stroke="var(--line,#d4cfc5)" stroke-width="10"/>
+    <circle cx="130" cy="130" r="96" fill="none" stroke="${col}" stroke-width="10" stroke-dasharray="${(score*6.03).toFixed(1)} 603" transform="rotate(-90 130 130)"/>
+    <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="#1d4ed8"/>
+    <circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="7" fill="#d97706"/>
+    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#9f1239"/>
+    <text x="130" y="118" text-anchor="middle" font-size="26" font-weight="800" fill="${col}">${fa(score)}/۱۰۰</text>
+    <text x="130" y="142" text-anchor="middle" font-size="11.5" fill="var(--ink-2,#5c574f)">شاخص بهداشت خواب</text>
+    <text x="130" y="164" text-anchor="middle" font-size="10.5" fill="#1d4ed8">خواب پیشنهادی: ${fa(bedHour)}:۰۰</text>
+    <text x="130" y="180" text-anchor="middle" font-size="10" fill="#9f1239">مرز کافئین: ${fa(cafCut)}:۰۰</text>
+  `;
+  const tips = [];
+  if (caf < 7) tips.push(`کافئین تا ۸ ساعت در خون می‌ماند؛ آخرین قهوه یا چای پُررنگ را به پیش از ساعت <b>${fa(cafCut)}:۰۰</b> بیاور.`);
+  if (scr > 20) tips.push("نور آبی و محتوای هیجانیِ گوشی در تخت، ترشح ملاتونین را عقب می‌اندازد؛ گوشی را ۳۰ دقیقه پیش از خواب کنار بگذار.");
+  if (sun < 15) tips.push("۱۵ دقیقه نورِ طبیعیِ صبحِ زود (کنار پنجرهٔ باز یا پیاده‌روی کوتاه) ساعتِ خواب شبانه‌ات را ۱۴–۱۶ ساعت بعد تنظیم می‌کند.");
+  if (!tips.length) tips.push("عادت‌هایت با استانداردهای CBT-I هم‌راستاست! مهم‌ترین اصلِ حفظ آن، ثابت نگه داشتن ساعت بیداری حتی در آخر هفته است.");
+  document.getElementById("sleepOut").innerHTML = `<strong>برنامهٔ شخصیِ امشب (خواب هدف: ساعت ${fa(bedHour)}:۰۰):</strong><br>• ${tips.join("<br>• ")}`;
+}
+sEls.forEach(el => el.addEventListener("input", renderSleep));
+renderSleep();
+
+/* === LAB 2: BODY STRESS MAP === */
+const BODY_INFO = {
+  gut: "<strong>محورِ مغز–روده:</strong> بیش از ۹۰٪ سروتونین بدن در دستگاه گوارش تولید می‌شود. در استرس مزمن، خون از معده به عضلات هدایت می‌شود و علامت‌هایی مثل ریفلاکس، نفخ، گرفتگی شکم یا سندرم رودهٔ تحریک‌پذیر (IBS) تشدید می‌شوند.<br><b>اقدام عملی:</b> وعده‌های آرامِ بدون اسکرولِ خبر، فیبر و آب کافی، و بررسی پزشکی اگر درد شبانه یا کاهش وزن ناگهانی داری.",
+  heart: "<strong>قلب و تنفس:</strong> آدرنالینِ تکراری ضربان قلب و فشار خون را بالا نگه می‌دارد و نفس را سطحی (سینه‌ای) می‌کند، که خودِ نفسِ سطحی دوباره به مغز سیگنالِ خطر می‌فرستد!<br><b>اقدام عملی:</b> پیاده‌روی تندِ روزانه ۲۰ دقیقه + تنفسِ بازدم‌طولانی؛ و پایشِ دوره‌ایِ فشار خون (به‌ویژه بالای ۴۰ سال).",
+  muscle: "<strong>تنش عضلانی و سردرد:</strong> قفل کردن ناخودآگاهِ فک (دندان‌قروچهٔ شبانه)، بالا بردن شانه‌ها و سردردِ تنشیِ پسِ سر از رایج‌ترین نشانه‌های فشار عصبی‌اند.<br><b>اقدام عملی:</b> هر ۲ ساعت زنگ یادآوری بگذار: فک را رها کن، زبان را از سقف دهان پایین بیاور و شانه‌ها را ۳ بار آرام بچرخان.",
+  immune: "<strong>ایمنی و التهاب مزمن:</strong> استرسِ کوتاه‌مدت ایمنی را تیز می‌کند، اما کورتیزولِ بالای چندماهه پاسخ ایمنی را فرسوده کرده و التهابِ زمینه‌ای و دیر خوب‌شدنِ سرماخوردگی را بالا می‌برد.<br><b>اقدام عملی:</b> اولویتِ اول برای ایمنی «۷ تا ۸ ساعت خواب واقعی» است، نه خرید مکمل‌های گرانِ تبلیغاتی.",
+  brain: "<strong>حافظه و مهِ مغزی:</strong> استرس مزمن عملکردِ هیپوکامپ (حافظه) و قشر پیش‌پیشانی (تصمیم‌گیری) را موقتاً کند می‌کند و حسِ «فراموشی و ناتوانی در تمرکز» می‌دهد.<br><b>اقدام عملی:</b> فهرست‌نویسیِ کارها روی کاغذ به‌جای نگه داشتن در ذهن + استراحت‌های ۱۰دقیقه‌ای بدون صفحهٔ نمایش."
+};
+document.getElementById("bodyChips").addEventListener("click", ev => {
+  const b = ev.target.closest(".tchip"); if (!b) return;
+  document.querySelectorAll("#bodyChips .tchip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.getElementById("bodyOut").innerHTML = BODY_INFO[b.dataset.b];
+});
+document.getElementById("bodyOut").innerHTML = BODY_INFO.gut;
+
+/* === LAB 3: HEALTH MYTH FLIP CARDS === */
+const MYTHS = [
+  { bad: "«یائسگی پایانِ میل و زندگی جنسی زن است و باید با دردش کنار آمد»", good: "نادرست! (فیوز ۶۵ — دکتر زهی‌بخش و منابع پزشکی): تغییرات هورمونی و خشکی مخاطی کاملاً قابل‌مدیریت و درمان‌اند و میل و رضایت جنسی می‌تواند تا دهه‌ها با سلامت کامل ادامه یابد." },
+  { bad: "«بهترین راه حلِ بی‌خوابی، خوردنِ قرص خوابِ قوی است»", good: "نادرست! بسیاری از قرص‌های خواب معماری خواب عمیق را به‌هم می‌زنند و وابستگی می‌سازند. درمان خط اول علمی جهان «CBT-I» (اصلاح ساعت زیستی و عادت خواب) است." },
+  { bad: "«داروی گیاهی و عرقیات چون طبیعی‌اند، هیچ عارضه‌ای ندارند»", good: "نادرست! بسیاری از ترکیبات گیاهی تداخلِ جدی با داروهای قلبی/کبدی/اعصاب دارند و دوزِ غیراستانداردشان می‌تواند به کبد و کلیه آسیب بزند." },
+  { bad: "«اگر علائم واضحی ندارم، لازم نیست فشار خون یا قند را چک کنم»", good: "نادرست! فشار خون بالا و دیابت نوع ۲ «بیماری‌های خاموش» هستند و سال‌ها بی‌علامت به رگ‌ها و کلیه آسیب می‌زنند؛ چک‌آپ ساده سالانه جان نجات می‌دهد." },
+  { bad: "«اضطراب و درد معدهٔ عصبی یعنی داری تمارض می‌کنی یا تلقین است»", good: "نادرست! دردهای سایکوسوماتیک (روان‌تنی) از طریق مسیرهای واقعیِ عصبی و هورمونی رخ می‌دهند و به همان اندازهٔ دردهای جسمی واقعی‌اند و درمان مشخص دارند." },
+  { bad: "«باید هر روز مکمل‌ها و ویتامین‌های گران خورد تا سالم ماند»", good: "نادرست! به‌جز کمبودهای ثابت‌شده در آزمایش خون (مثل ویتامین D یا B12 و آهن با تجویز پزشک)، مصرف بی‌حساب مکمل‌ها نه فایده دارد و نه بی‌خطر است." }
+];
+const mGrid = document.getElementById("mythGrid");
+mGrid.innerHTML = MYTHS.map((m, i) => `
+  <button type="button" class="flip-card" data-mi="${i}" aria-pressed="false">
+    <span class="flip-lbl">✕ باورِ رایج (بزن تا واقعیت علمی را ببینی)</span>
+    <p>${m.bad}</p>
+  </button>
+`).join("");
+mGrid.addEventListener("click", ev => {
+  const c = ev.target.closest(".flip-card"); if (!c) return;
+  const i = Number(c.dataset.mi);
+  const fl = c.classList.toggle("flipped");
+  c.setAttribute("aria-pressed", String(fl));
+  c.querySelector(".flip-lbl").textContent = fl ? "✓ واقعیتِ مبتنی بر شواهد (دوباره بزن)" : "✕ باورِ رایج (بزن تا واقعیت علمی را ببینی)";
+  c.querySelector("p").textContent = fl ? MYTHS[i].good : MYTHS[i].bad;
+});
+
+/* === LAB 4: PSEUDOSCIENCE FILTER === */
+const PSEUDO_QS = [
+  "ادعا می‌کند یک روش یا معجونِ واحد «همهٔ بیماری‌ها» (از سرطان تا افسردگی) را درمان می‌کند.",
+  "می‌گوید «پزشکان و مافیای دارو نمی‌خواهند تو این راز را بدانی!» (تکیه بر تئوری توطئه به‌جای کارآزمایی بالینی).",
+  "به‌جای پژوهشِ داوری‌شده (PubMed / WHO / Cochrane)، فقط به «تجربهٔ شخصیِ چند نفر در کامنت‌ها» استناد می‌کند.",
+  "هم‌زمان یک محصول، پکیج یا دورهٔ گران می‌فروشد و می‌گوید داروهای پزشکت را قطع کن.",
+  "از واژه‌های شبه‌علمیِ مبهم مثل «پاک‌سازی سموم، انرژی کوانتومی بدن یا اصلاح مزاجِ همه‌چیز» بدون تعریف قابل اندازه‌گیری استفاده می‌کند."
+];
+const pList = document.getElementById("pseudoList");
+pList.innerHTML = PSEUDO_QS.map((q, i) => `<label class="q-item"><input type="checkbox" data-pq="${i}"><span>${q}</span></label>`).join("");
+function renderPseudo() {
+  const n = pList.querySelectorAll("input:checked").length;
+  document.getElementById("pseudoOut").innerHTML = n === 0
+    ? "<strong>تیک بزن:</strong> اگر توصیه‌ای در شبکه‌های اجتماعی دیدی، نشانه‌هایش را اینجا بسنج."
+    : (n === 1
+      ? "<strong>هشدارِ احتیاط (۱ نشانه):</strong> پیش از عمل کردن، منبع اصلی را در پایگاه‌های معتبر (WHO، MedlinePlus یا پزشک متخصص) راستی‌آزمایی کن."
+      : `<strong style="color:#b91c1c">هشدارِ قویِ شبه‌علم پزشکی (${fa(n)} از ۵ نشانه):</strong> این ادعا ویژگی‌های کلاسیکِ شبه‌علم و فروشِ امیدِ کاذب را دارد. هرگز داروی تجویزشدهٔ پزشکت را بر پایهٔ چنین محتوایی قطع نکن.`);
+}
+pList.addEventListener("change", renderPseudo);
+renderPseudo();
+</script>
+</body>
+</html>

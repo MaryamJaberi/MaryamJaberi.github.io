@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اخلاق زیستی و حقوق فردی مدرن: اعدام، اختیار بدن و آزادی بیان | ویکی فلسفه | دانش‌سرا</title>
+<meta name="description" content="بررسی فلسفی و مبتنی بر شواهدِ سه دوراهیِ بزرگِ حقوق فردی: مجازات اعدام، حق بدن و سقط جنین، و مرز آزادی بیان در برابر احترام به عقاید — همراه با ترنسکریپت‌های کامل پادکست فیوز و دکتر محسن برهانی.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.hero-box{
+  background:
+    radial-gradient(90% 80% at 88% -10%, color-mix(in srgb,#6d28d9 15%,transparent), transparent 60%),
+    radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#b45309 12%,transparent), transparent 55%),
+    var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+  color:#6d28d9;padding:3px 12px;border-radius:999px;
+  border:1px solid color-mix(in srgb,#6d28d9 40%,var(--line));
+  background:color-mix(in srgb,#6d28d9 9%,var(--paper));margin-bottom:10px;
+}
+.hero-box h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}
+.hero-box p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+
+.ch-rail{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:22px}
+.ch-rail a{text-decoration:none;font-size:.82rem;font-weight:700;color:var(--ink-2);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.ch-rail a:hover{border-color:var(--primary);color:var(--primary)}
+.ch-rail i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:color-mix(in srgb,#6d28d9 14%,var(--paper));color:#6d28d9}
+@media(max-width:720px){.ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ch-rail::-webkit-scrollbar{display:none}.ch-rail a{flex:none}}
+
+.chapter{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,#6d28d9);border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:66px}
+@media(max-width:640px){.chapter{padding:16px 15px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,#6d28d9);display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.35}
+.story-card{background:color-mix(in srgb,var(--cc,#6d28d9) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--cc,#6d28d9) 26%,var(--line));border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2)}
+.story-card b{color:var(--ink)}
+
+.lab-box{background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;margin-top:14px}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,#6d28d9) 13%,var(--surface));color:var(--cc,#6d28d9)}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tchip{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.tchip:hover{border-color:var(--cc,#6d28d9);color:var(--ink)}
+.tchip[aria-pressed="true"]{background:var(--cc,#6d28d9);border-color:var(--cc,#6d28d9);color:#fff}
+.out-box{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;line-height:1.85}
+.out-box strong{color:var(--ink)}
+
+.scen-card{padding:14px 16px;border-radius:13px;border:1px solid var(--line);background:var(--surface);margin-bottom:10px}
+.scen-card p{margin:0 0 10px;font-size:.88rem;line-height:1.85}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px}
+.cbtn{font:inherit;font-size:.81rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;transition:.15s}
+.cbtn:hover{border-color:var(--cc,#6d28d9);color:var(--cc,#6d28d9)}
+.cbtn[aria-pressed="true"]{background:var(--cc,#6d28d9);border-color:var(--cc,#6d28d9);color:#fff}
+
+.src-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.src-link{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none}
+.src-link:hover{border-color:var(--primary)}
+
+#ds-story-finale{margin-top:26px}
+.fin-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid #6d28d9;border-radius:18px;padding:22px 24px}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.fin-link{display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;transition:.15s}
+.fin-link:hover{border-color:#6d28d9}
+.fin-link small{font-size:.73rem;font-weight:700;color:#6d28d9}
+.fin-link b{font-size:.94rem}
+.fin-link span{font-size:.79rem;color:var(--ink-2);line-height:1.65}
+</style>
+</head>
+<body data-ds-disc="phil">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ علم</a><i>›</i><a href="../phil/">ویکی فلسفه</a><i>›</i><b>اخلاق زیستی و حقوق فردی مدرن: اعدام، اختیار بدن و آزادی بیان</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="hero-box">
+    <span class="kicker">فصل تازهٔ ویکی فلسفه · بر پایهٔ ترنسکریپت‌های کامل پادکست فیوز و اخلاق تطبیقی</span>
+    <h1>اخلاق زیستی و حقوق فردی مدرن: اعدام، اختیار بدن و آزادی بیان</h1>
+    <p>
+      وقتی قرار است جامعه‌ای آزاد و قانون اساسیِ مدرن بسازیم، فقط بحثِ تفکیک قوا کافی نیست؛ باید با سه دوراهیِ اخلاقیِ بسیار حساس — <strong>مجازات اعدام</strong>، <strong>سقط جنین و اختیار بدن</strong>، و <strong>مرز آزادی بیان و نقد عقیده</strong> — نه با هیجان و فحاشی، بلکه با شواهد علمی و چارچوب‌های فلسفی روبه‌رو شویم.
+    </p>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های اخلاق زیستی">
+    <a href="#ch-death"><i>۱</i>اعدام: عدالت یا جنایت؟</a>
+    <a href="#ch-body"><i>۲</i>اختیار بدن و دوراهی سقط جنین</a>
+    <a href="#ch-speech"><i>۳</i>آدم‌ها محترمند، عقاید نه</a>
+    <a href="#ds-story-finale"><i>۴</i>منابع و کتابخانهٔ فلسفه</a>
+  </nav>
+
+  <!-- ==================== CHAPTER 1: DEATH PENALTY ==================== -->
+  <section class="chapter" id="ch-death" style="--cc:#b91c1c">
+    <span class="ch-kicker">فصل ۱ · فلسفهٔ مجازات و شواهدِ جرم‌شناسی</span>
+    <h2>آیا مجازاتِ اعدام واقعاً جرم را کم می‌کند یا «اعدام‌درمانی» یک توهم است؟</h2>
+    <div class="story-card">
+      <b>خلاصهٔ شواهد از ترنسکریپت‌های فیوز (`No5yIHInhO4` و گفت‌وگو با دکتر محسن برهانی `bFyjTGjv8x4`):</b> در گفتمان رسمی ایران سال‌ها از اعدام به‌عنوان «داروی همه‌کاره» (برای مواد مخدر، فساد اقتصادی و حتی اعتراض) استفاده شده؛ چیزی که حقوقدانان به آن <b>«اعدام‌درمانی»</b> می‌گویند. اما در پژوهش‌های تطبیقیِ جرم‌شناسی، دو پرسشِ محوری کل بحث را عوض می‌کند: ۱) آیا اعدام بازدارنده‌تر از حبسِ طولانی است؟ ۲) آیا هیچ دستگاه قضاییِ انسانی در تاریخ توانسته خطای غیرقابل‌جبران (اعدام بی‌گناه) را به صفر برساند؟
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۱ · چهار محورِ سنجشِ مجازات اعدام (روی هر محور بزن)</h3>
+        <span class="lab-tag">شواهدِ جرم‌شناسی + فلسفهٔ حقوق</span>
+      </div>
+      <div class="chip-row" id="dpChips">
+        <button type="button" class="tchip" data-d="deter" aria-pressed="true">📊 آیا واقعاً بازدارنده است؟</button>
+        <button type="button" class="tchip" data-d="error" aria-pressed="false">⚖️ خطای غیرقابل‌جبران قضایی</button>
+        <button type="button" class="tchip" data-d="state" aria-pressed="false">🏛️ انحصار حقِ جان در دست دولت</button>
+        <button type="button" class="tchip" data-d="alt" aria-pressed="false">🔄 جایگزین‌های کارآمد چیست؟</button>
+      </div>
+      <div id="dpOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=No5yIHInhO4" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): اعدام — عدالت یا جنایت قانونی؟ ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=bFyjTGjv8x4" target="_blank" rel="noopener noreferrer">▶ فیوز ۵۳ (دکتر محسن برهانی — ترنسکریپت کامل): ما اعدام‌درمانی می‌کنیم ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: BODILY AUTONOMY & ABORTION ==================== -->
+  <section class="chapter" id="ch-body" style="--cc:#6d28d9">
+    <span class="ch-kicker">فصل ۲ · اخلاق زیستی و چندصداییِ چارچوب‌های فلسفی</span>
+    <h2>دوراهیِ سقط جنین: سه عینکِ فلسفی که هر کدام بخشی از مسئله را می‌بینند</h2>
+    <div class="story-card">
+      موضوع سقط جنین از معدود بحث‌های اخلاقی است که در خودِ دموکراسی‌های پیشرفته هم محل گفت‌وگو بوده است. به‌جای شعارِ یک‌طرفه، در اخلاق زیستی سه عینکِ اصلی را کنار هم می‌گذارند و سپس به <b>شواهدِ سلامت عمومی</b> (اثر ممنوعیتِ مطلق بر سقطِ غیرایمن و مرگ مادران) نگاه می‌کنند:
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۲ · موضوع را از پشتِ ۳ عینکِ فلسفی و ۱ عینکِ شواهد ببین</h3>
+        <span class="lab-tag">چندصدایی اخلاقی</span>
+      </div>
+      <div class="chip-row" id="abChips">
+        <button type="button" class="tchip" data-a="auto" aria-pressed="true">🧭 حقوقِ مالکیت بر بدن (استقلال فردی)</button>
+        <button type="button" class="tchip" data-a="util" aria-pressed="false">📈 فایده‌گرایی و سلامت عمومی (شواهد WHO)</button>
+        <button type="button" class="tchip" data-a="deon" aria-pressed="false">📜 اخلاقِ وظیفه‌گرا و جایگاهِ جنین</button>
+        <button type="button" class="tchip" data-a="law" aria-pressed="false">⚖️ راه‌حلِ حقوقیِ رایج در جهان چیست؟</button>
+      </div>
+      <div id="abOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=hamWuOZXBQE" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): سقط جنین — حق زن بر بدن یا قتل قانونی؟ ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: FREE SPEECH vs RESPECT ==================== -->
+  <section class="chapter" id="ch-speech" style="--cc:#0a6b60">
+    <span class="ch-kicker">فصل ۳ · اصلِ ضررِ جان استوارت میل و تفکیک «انسان» از «عقیده»</span>
+    <h2>«آدم‌ها محترمند، عقایدشان نه»: مرز آزادی بیان کجاست؟</h2>
+    <div class="story-card">
+      <b>نکتهٔ محوری از ترنسکریپت فیوز ۶۱ (`ivcDRLicDJE` — امیررضا پورسیفی):</b> در جامعه‌ای که «نقدِ باور» با «توهین به انسان» یکی گرفته شود، نه علم رشد می‌کند و نه همزیستیِ صلح‌آمیز شکل می‌گیرد. اصلِ طلاییِ فلسفهٔ سیاسیِ مدرن این است: <b>انسان‌ها به‌خاطر کرامت انسانی حقِ امنیت و برابری دارند، اما هیچ ایدئولوژی، مذهب، حزب یا نظریه‌ای حقِ مصونیت از نقد ندارد.</b>
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۳ · تفکیکِ «نقدِ آزادِ عقیده» از «آسیب و دعوت به خشونت»</h3>
+        <span class="lab-tag">۳ موقعیت تمرینی</span>
+      </div>
+      <div id="spScens"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/watch?v=ivcDRLicDJE" target="_blank" rel="noopener noreferrer">▶ فیوز ۶۱ (امیررضا پورسیفی — ترنسکریپت کامل): آدم‌ها محترمند، عقایدشون نه ↗</a>
+      <a class="src-link" href="https://www.youtube.com/watch?v=DfKHwoATdKo" target="_blank" rel="noopener noreferrer">▶ پادکست فیوز (ترنسکریپت کامل): تئوکراسی — وقتی قدرت لباس خدا می‌پوشد ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== UNIFIED FINALE ==================== -->
+  <section id="ds-story-finale" aria-label="ادامه مسیر و کتابخانه فلسفه">
+    <div class="fin-card">
+      <span class="kicker">اتصالِ فلسفه به قانون اساسی و زندگی امروز</span>
+      <h2 style="margin:6px 0 8px">از استدلالِ اخلاقی تا اصل‌های قانون اساسی</h2>
+      <div class="fin-grid">
+        <a class="fin-link" href="../sakht/constitution.html">
+          <small>لایهٔ ۴ · کارگاه قانون اساسی</small>
+          <b>اصل ۱، ۲ و ۳ (برابری، بیان و منع شکنجه)</b>
+          <span>این بحث‌های اخلاقی را مستقیم در متن سادهٔ قانون اساسی بسنج و رأی بده.</span>
+        </a>
+        <a class="fin-link" href="index.html">
+          <small>بازگشت به خانه</small>
+          <b>ویکی کامل فلسفه (۵۱۰ مدخل)</b>
+          <span>اخلاق، معرفت‌شناسی، فلسفهٔ سیاسی و نقد ایدئولوژی به زبان ساده.</span>
+        </a>
+        <a class="fin-link" href="../core/literacy.html">
+          <small>همیاری امروز</small>
+          <b>پرونده‌سازی مجازی و سواد دیجیتال</b>
+          <span>چطور نقدِ تندِ عقیده را از برچسب‌زنی و پرونده‌سازی علیه افراد جدا کنیم.</span>
+        </a>
+        <a class="fin-link" href="../psy/body-sleep.html">
+          <small>سلامت و علم</small>
+          <b>سلامت جسم، خواب و باورهای غلط پزشکی</b>
+          <span>پشتوانهٔ علمیِ سلامت فردی، یائسگی و تشخیص شبه‌علم.</span>
+        </a>
+      </div>
+    </div>
+
+    <div data-ds-shelf data-scope="phil" data-title="کتابخانهٔ فلسفه و اخلاق، منابع مورد نیاز و متخصصان" style="margin-top:20px"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* === LAB 1: DEATH PENALTY === */
+const DP_INFO = {
+  deter: "<strong>یافتهٔ جرم‌شناسی (آکادمی ملی علوم آمریکا — NRC 2012):</strong> بررسی ده‌ها سال دادهٔ آماری هیچ شاهد علمیِ معتبری نشان نداده که مجازات اعدام نسبت به حبس طولانی، نرخ قتل یا قاچاق را بیشتر کاهش دهد. عاملِ واقعیِ بازدارندگی <b>«قطعیت و سرعتِ کشف جرم»</b> است، نه شدتِ خشونتِ مجازات.",
+  error: "<strong>خطای غیرقابل‌جبران:</strong> حتی در پیشرفته‌ترین نظام‌های قضایی با وکیل مستقل و آزمایش DNA، درصد قابل‌توجهی از محکومان به اعدام بعدها بی‌گناه شناخته شده‌اند (پروژهٔ Innocence). در نظام‌های بدون دادرسی مستقل، این خطر چندبرابر است و با اجرای حکم هیچ راهِ جبرانی باقی نمی‌ماند.",
+  state: "<strong>خطرِ سیاسیِ دادنِ «حقِ کشتن» به دولت:</strong> تاریخ معاصر نشان داده هر دولتی که مجوزِ قانونیِ گرفتنِ جانِ شهروند را در دست داشته باشد، در بحران‌های سیاسی وسوسه می‌شود همان ابزار را علیه منتقدان و مخالفان به‌کار گیرد.",
+  alt: "<strong>جایگزین‌های کارآمدتر:</strong> اصلاح ریشه‌های اقتصادی جرم، پلیس و دادرسی شفاف و علمی، حبسِ متناسب با جرم، برنامه‌های بازتوانی و حمایتِ مالی و روانی از خانوادهٔ قربانیان (عدالت ترمیمی)."
+};
+document.getElementById("dpChips").addEventListener("click", ev => {
+  const b = ev.target.closest(".tchip"); if (!b) return;
+  document.querySelectorAll("#dpChips .tchip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.getElementById("dpOut").innerHTML = DP_INFO[b.dataset.d];
+});
+document.getElementById("dpOut").innerHTML = DP_INFO.deter;
+
+/* === LAB 2: ABORTION LENSES === */
+const AB_INFO = {
+  auto: "<strong>عینکِ استقلال و مالکیت بر بدن (جودیت جارویس تامسون):</strong> هیچ انسانی را نمی‌توان به اجبار قانون وادار کرد بدن و جان خود را ماه‌ها در اختیار موجودِ دیگری قرار دهد؛ تصمیم دربارهٔ ادامه یا پایانِ بارداریِ ناخواسته یا پُرخطر باید پیش از همه در اختیار خودِ زن و پزشک باشد.",
+  util: "<strong>عینکِ سلامت عمومی و شواهد WHO:</strong> پژوهش‌های جهانیِ سازمان بهداشت جهانی و مؤسسهٔ گوتماخر نشان می‌دهد <b>ممنوعیتِ قانونیِ سقط جنین تعداد سقط‌ها را به‌طور معناداری کم نمی‌کند</b>؛ بلکه فقط سقطِ ایمنِ پزشکی را به «سقطِ زیرزمینیِ خطرناک» تبدیل می‌کند و آمار مرگ و آسیبِ مادرانِ کم‌درآمد را بالا می‌برد. راهِ واقعیِ کاهش سقط: آموزشِ علمی و دسترسی آزاد به پیشگیری.",
+  deon: "<strong>عینکِ جایگاهِ اخلاقی جنین:</strong> مخالفانِ سقطِ آزاد استدلال می‌کنند جنین دارای «بالقوگیِ حیاتِ انسانی» است و جامعه در قبال آن مسئولیت اخلاقی دارد؛ بسیاری از فلاسفه میان هفته‌های نخست (پیش از شکل‌گیریِ سامانهٔ عصبیِ درک درد) و ماه‌های پایانیِ بارداری تفاوتِ اخلاقیِ مهمی قائل می‌شوند.",
+  law: "<strong>الگوی حقوقیِ رایج در اغلب دموکراسی‌های جهان:</strong> ترکیبِ هر دو ملاحظه — آزادیِ تصمیمِ زن در سه‌ماههٔ نخست (مثلاً تا هفتهٔ ۱۲ تا ۱۴) با خدماتِ ایمنِ پزشکی + اجازه در ماه‌های بالاتر در مواردِ خطرِ جانی/روانیِ مادر یا ناهنجاریِ شدیدِ جنین."
+};
+document.getElementById("abChips").addEventListener("click", ev => {
+  const b = ev.target.closest(".tchip"); if (!b) return;
+  document.querySelectorAll("#abChips .tchip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.getElementById("abOut").innerHTML = AB_INFO[b.dataset.a];
+});
+document.getElementById("abOut").innerHTML = AB_INFO.auto;
+
+/* === LAB 3: FREE SPEECH BOUNDARY === */
+const SP_SCENS = [
+  {
+    q: "۱. نویسنده‌ای مقاله‌ای تند در نقدِ یک نظریهٔ سیاسی یا یک باور مذهبیِ تاریخی منتشر می‌کند که احساساتِ پیروان آن را ناراحت می‌کند.",
+    opts: [
+      { l: "نقدِ آزادِ عقیده (باید مجاز باشد)", ok: true, f: "درست! ناراحت شدن از نقدِ یک ایده یا باور، «آسیبِ قانونی» محسوب نمی‌شود. پاسخِ درست به نقد، نقدِ متقابل است نه سانسور." },
+      { l: "باید به جرمِ توهین به مقدسات توقیف شود", ok: false, f: "تجربهٔ تاریخ نشان داده قانونِ «توهین به مقدسات» در نهایت به ابزارِ خاموش کردنِ هر پرسشِ علمی، فلسفی و سیاسی تبدیل می‌شود." }
+    ]
+  },
+  {
+    q: "۲. گوینده‌ای در یک برنامهٔ زنده آدرسِ خانهٔ یک اقلیت مذهبی یا منتقد را اعلام می‌کند و از مخاطبان می‌خواهد به او حمله کنند.",
+    opts: [
+      { l: "بخشی از آزادی بیان است", ok: false, f: "نادرست! بر پایهٔ «اصلِ ضرر» (جان استوارت میل) و استانداردهای بین‌المللی، دعوت مستقیم و فوری به خشونت فیزیکی علیه انسان‌ها بیرون از آزادی بیان است." },
+      { l: "دعوت مستقیم به خشونت (محدودیتِ قانونی با حکم دادگاه)", ok: true, f: "دقیقاً! آزادی بیان از «عقیده» محافظت می‌کند، اما اجازهٔ تحریکِ مستقیم به خشونتِ فیزیکی علیه جانِ انسان‌ها را نمی‌دهد." }
+    ]
+  },
+  {
+    q: "۳. پزشکی با انتشار آمار رسمی نشان می‌دهد یک سیاستِ دولتی شکست خورده و جانِ بیماران را به خطر انداخته است.",
+    opts: [
+      { l: "تشویشِ اذهان عمومی است و باید سانسور شود", ok: false, f: "عبارتِ کش‌دارِ «تشویش اذهان» دقیقاً همان تله‌ای است که افشاگرانِ فساد و پژوهشگران را خاموش و بحران‌ها را پنهان می‌کند." },
+      { l: "حقِ بنیادینِ افشاگری و شفافیتِ عمومی است", ok: true, f: "آفرین! همان‌طور که آمارتیا سن نشان داد، آزادی مطبوعات و افشاگریِ علمی، قوی‌ترین سیستمِ هشدارِ زودهنگامِ یک جامعه در برابر فاجعه است." }
+    ]
+  }
+];
+const spWrap = document.getElementById("spScens");
+spWrap.innerHTML = SP_SCENS.map((s, si) => `
+  <div class="scen-card">
+    <p><strong>${s.q}</strong></p>
+    <div class="btn-row">
+      ${s.opts.map((o, oi) => `<button type="button" class="cbtn" data-si="${si}" data-oi="${oi}" aria-pressed="false">${o.l}</button>`).join("")}
+    </div>
+    <div class="out-box" id="sp-out-${si}" style="display:none"></div>
+  </div>
+`).join("");
+spWrap.addEventListener("click", ev => {
+  const b = ev.target.closest(".cbtn"); if (!b) return;
+  const si = Number(b.dataset.si), oi = Number(b.dataset.oi);
+  b.parentElement.querySelectorAll(".cbtn").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  const o = SP_SCENS[si].opts[oi];
+  const out = document.getElementById("sp-out-" + si);
+  out.style.display = "block";
+  out.style.borderColor = o.ok ? "#0a6b60" : "#b91c1c";
+  out.innerHTML = (o.ok ? "<strong style='color:#0a6b60'>✓ تحلیل هم‌راستا با فلسفهٔ حقوق:</strong> " : "<strong style='color:#b91c1c'>✕ تلهٔ سانسور یا آسیب:</strong> ") + o.f;
+});
+</script>
+</body>
+</html>

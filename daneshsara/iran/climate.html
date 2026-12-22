@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طبیعت، اقلیم، بحران آب و آیندهٔ زیست‌پذیری ایران | ویکی ایران | دانش‌سرا</title>
+<meta name="description" content="اطلس داستانی و تعاملیِ ورشکستگی آبی ایران، فرونشست دشت‌ها، آلودگی هوا و شبیه‌ساز سیاست‌های احیای آب و انرژی — بر پایهٔ FAO AQUASTAT، کاوه مدنی، IHME GBD و پلی‌لیست طبیعت و اقلیم مدرسه زندگی فارسی.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.hero-box{
+  background:
+    radial-gradient(90% 80% at 88% -10%, color-mix(in srgb,#0e7490 16%,transparent), transparent 60%),
+    radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#2f6b4f 14%,transparent), transparent 55%),
+    var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;
+  color:#0e7490;padding:3px 12px;border-radius:999px;
+  border:1px solid color-mix(in srgb,#0e7490 40%,var(--line));
+  background:color-mix(in srgb,#0e7490 9%,var(--paper));margin-bottom:10px;
+}
+.hero-box h1{margin:0 0 10px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3}
+.hero-box p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+
+.ch-rail{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:22px}
+.ch-rail a{text-decoration:none;font-size:.82rem;font-weight:700;color:var(--ink-2);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.ch-rail a:hover{border-color:var(--primary);color:var(--primary)}
+.ch-rail i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:color-mix(in srgb,var(--primary) 14%,var(--paper));color:var(--primary)}
+@media(max-width:720px){.ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ch-rail::-webkit-scrollbar{display:none}.ch-rail a{flex:none}}
+
+.chapter{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,#0e7490);border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:66px}
+@media(max-width:640px){.chapter{padding:16px 15px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,#0e7490);display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.35}
+.story-card{background:color-mix(in srgb,var(--cc,#0e7490) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--cc,#0e7490) 26%,var(--line));border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2)}
+.story-card b{color:var(--ink)}
+
+.lab-box{background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;margin-top:14px}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.05rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,#0e7490) 13%,var(--surface));color:var(--cc,#0e7490)}
+
+.sl-row{margin-bottom:11px}
+.sl-top{display:flex;justify-content:space-between;font-size:.83rem;margin-bottom:3px;gap:8px}
+.sl-row input[type=range]{width:100%;accent-color:var(--cc,#0e7490);cursor:pointer}
+.btn-p{font:inherit;font-size:.86rem;font-weight:700;padding:8px 18px;border-radius:999px;border:0;background:var(--cc,#0e7490);color:#fff;cursor:pointer}
+.bar-pair{display:grid;gap:8px;margin:12px 0}
+.bar-track{height:18px;border-radius:999px;overflow:hidden;display:flex;border:1px solid var(--line)}
+.out-box{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.86rem;line-height:1.85}
+.out-box strong{color:var(--ink)}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tchip{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;transition:.15s}
+.tchip:hover{border-color:var(--cc,#0e7490);color:var(--ink)}
+.tchip[aria-pressed="true"]{background:var(--cc,#0e7490);border-color:var(--cc,#0e7490);color:#fff}
+
+.q-list{display:grid;gap:8px;margin:10px 0}
+.q-item{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.86rem;line-height:1.75}
+.q-item input{margin-top:5px;width:18px;height:18px;accent-color:var(--cc,#0e7490);flex:none;cursor:pointer}
+.gauge-track{height:14px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--line);overflow:hidden;margin:8px 0}
+.gauge-fill{height:100%;border-radius:999px;transition:width .25s ease}
+
+.src-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.src-link{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none}
+.src-link:hover{border-color:var(--primary)}
+
+#ds-story-finale{margin-top:26px}
+.fin-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid #0e7490;border-radius:18px;padding:22px 24px}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:14px}
+.fin-link{display:grid;gap:4px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;transition:.15s}
+.fin-link:hover{border-color:#0e7490}
+.fin-link small{font-size:.73rem;font-weight:700;color:#0e7490}
+.fin-link b{font-size:.94rem}
+.fin-link span{font-size:.79rem;color:var(--ink-2);line-height:1.65}
+</style>
+</head>
+<body data-ds-disc="env">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ ایران</a><i>›</i><a href="../iran/">ویکی ایران</a><i>›</i><b>طبیعت، اقلیم، بحران آب و آیندهٔ زیست‌پذیری ایران</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="hero-box">
+    <span class="kicker">پروندهٔ تازهٔ محیط‌زیست، آب و اقلیم · FAO / کاوه مدنی / مدرسه زندگی فارسی</span>
+    <h1>طبیعت، اقلیم، بحران آب و آیندهٔ زیست‌پذیری ایران</h1>
+    <p>
+      ایران دچار «کم‌آبیِ ساده» نیست؛ پژوهشگران به وضع امروز می‌گویند <strong>«ورشکستگی آبی»</strong>: وقتی سال‌ها بیشتر از درآمدِ بارش، از حسابِ پس‌اندازِ سفره‌های زیرزمینی برداشت می‌کنیم تا جایی که خودِ زمین (دشت‌ها) نشست می‌کند و دیگر آب در آن جا نمی‌گیرد. اینجا با سه ابزار تعاملی می‌بینیم آبِ ایران واقعاً کجا می‌رود، پنج زخمِ اصلیِ طبیعت ایران کدام‌اند و چطور می‌شود بدون ویران کردنِ معیشتِ کشاورز مسیر را برگرداند.
+    </p>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های اقلیم و آب">
+    <a href="#ch-guess"><i>۱</i>آب ایران کجا می‌رود؟ (حدس بزن)</a>
+    <a href="#ch-five"><i>۲</i>۵ زخم اصلیِ اقلیم ایران</a>
+    <a href="#ch-sim"><i>۳</i>شبیه‌سازِ نجاتِ آب و معیشت</a>
+    <a href="#ds-story-finale"><i>۴</i>منابع و کتابخانهٔ اقلیم</a>
+  </nav>
+
+  <!-- ==================== CHAPTER 1: GUESS WATER SHARE ==================== -->
+  <section class="chapter" id="ch-guess" style="--cc:#0e7490">
+    <span class="ch-kicker">فصل ۱ · اول حدس بزن (شکستنِ خطای «مقصر، دوش حمامِ توست!»)</span>
+    <h2>چند درصد از آبِ ایران در خانه‌ها مصرف می‌شود و چند درصد در کشاورزی؟</h2>
+    <div class="story-card">
+      <b>خطای قاب‌بندیِ رسمی:</b> سال‌ها در تبلیغات تلویزیونی به شهروندِ شهری گفته شد «اگر شیر آب را ببندی، بحران آب حل می‌شود». صرفه‌جویی خانگی کارِ اخلاقی و خوبی است، اما تا ندانی سهمِ واقعیِ هر بخش در داده‌های سازمان خواربار و کشاورزی ملل متحد (FAO AQUASTAT) چقدر است، راه‌حلِ واقعی پنهان می‌ماند. اول حدسِ خودت را بزن:
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۱ · اول حدس بزن، بعد عدد واقعی (FAO AQUASTAT) را ببین</h3>
+        <span class="lab-tag">مقایسهٔ تصور و واقعیت</span>
+      </div>
+      <div class="sl-row">
+        <div class="sl-top"><b>حدسِ تو از سهمِ «کشاورزی» در مصرف کل آب ایران:</b><span id="wgVal">۵۵٪</span></div>
+        <input type="range" id="wgRange" min="10" max="95" value="55">
+      </div>
+      <button type="button" id="btnRevealWater" class="btn-p">مقایسه با عددِ واقعی (FAO) ←</button>
+      <div id="waterComp" style="display:none" class="bar-pair">
+        <div style="font-size:.82rem;font-weight:700">حدس تو (کشاورزی در برابر خانه و صنعت):</div>
+        <div class="bar-track" id="barGuess"></div>
+        <div style="font-size:.82rem;font-weight:700">واقعیت مستند (FAO AQUASTAT — ایران): ≈۹۰٪ کشاورزی · ≈۷–۸٪ شرب و خانگی · ≈۲–۳٪ صنعت</div>
+        <div class="bar-track">
+          <div style="width:90%;background:#b45309" title="کشاورزی ≈۹۰٪"></div>
+          <div style="width:7.5%;background:#0e7490" title="خانگی ≈۷٫۵٪"></div>
+          <div style="width:2.5%;background:#475569" title="صنعت ≈۲٫۵٪"></div>
+        </div>
+        <div id="waterNote" class="out-box"></div>
+      </div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.fao.org/aquastat/" target="_blank" rel="noopener noreferrer">🟢 پایگاه دادهٔ آب FAO AQUASTAT ↗</a>
+      <a class="src-link" href="https://doi.org/10.1007/s11269-014-0595-2" target="_blank" rel="noopener noreferrer">🟢 مقالهٔ مرجع کاوه مدنی و آقاکوچک: ورشکستگی آبی ایران ↗</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 2: FIVE CRISIS ZONES ==================== -->
+  <section class="chapter" id="ch-five" style="--cc:#b45309">
+    <span class="ch-kicker">فصل ۲ · پنج جبههٔ بحران زیست‌محیطی در ایران</span>
+    <h2>چرا فرونشست از خشکسالی خطرناک‌تر است؟</h2>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۲ · پروندهٔ پنج زخمِ بزرگِ سرزمین (روی هر کدام بزن)</h3>
+        <span class="lab-tag">🟢/🟡 داده‌های مستند</span>
+      </div>
+      <div class="chip-row" id="envChips">
+        <button type="button" class="tchip" data-e="sub" aria-pressed="true">🕳️ فرونشست دشت‌ها</button>
+        <button type="button" class="tchip" data-e="lakes" aria-pressed="false">🏜️ مرگ تالاب‌ها و ارومیه</button>
+        <button type="button" class="tchip" data-e="air" aria-pressed="false">🌫️ آلودگی هوا و مازوت</button>
+        <button type="button" class="tchip" data-e="forest" aria-pressed="false">🌲 زاگرس و هیرکانی</button>
+        <button type="button" class="tchip" data-e="energy" aria-pressed="false">⚡ ناترازی برق و گاز</button>
+      </div>
+      <div id="envOut" class="out-box"></div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 3: POLICY SIMULATOR ==================== -->
+  <section class="chapter" id="ch-sim" style="--cc:#2f6b4f">
+    <span class="ch-kicker">فصل ۳ · شبیه‌ساز سیاست‌گذاری آب و اقلیم (تعادلِ طبیعت و معیشت)</span>
+    <h2>اگر قرار باشد بحران آب را بدون بیکار کردن کشاورزان حل کنیم، چه بسته‌ای جواب می‌دهد؟</h2>
+    <div class="story-card">
+      <b>تلهٔ سیاستِ یک‌جانبه:</b> بستنِ اجباریِ چاه‌ها بدون شغل جایگزین، کشاورز را به فقر و شورش می‌کشاند؛ ادامهٔ وضع فعلی هم طی ۱۰–۱۵ سال کل دشت را غیرقابلِ سکونت می‌کند. بستهٔ علمیِ برون‌رفت باید هم‌زمان <b>پایداری آب</b> و <b>معیشت کشاورز</b> را بالا ببرد.
+    </div>
+
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>آزمایشگاه ۳ · سیاست‌های نجاتِ آب و اقلیم را انتخاب کن</h3>
+        <span class="lab-tag">شبیه‌ساز تعاملی</span>
+      </div>
+      <div class="q-list" id="polList"></div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700"><span>شاخصِ احیای پایدارِ آب و اقلیم</span><span id="pWater">۱۵٪</span></div>
+        <div class="gauge-track"><div id="pWaterBar" class="gauge-fill" style="width:15%;background:#0e7490"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700"><span>امنیتِ معیشتِ کشاورز و جامعهٔ محلی</span><span id="pFarm">۲۵٪</span></div>
+        <div class="gauge-track"><div id="pFarmBar" class="gauge-fill" style="width:25%;background:#2f6b4f"></div></div>
+      </div>
+      <div id="polOut" class="out-box"></div>
+    </div>
+
+    <div class="src-strip">
+      <a class="src-link" href="https://www.youtube.com/@DrImanFani/playlists" target="_blank" rel="noopener noreferrer">▶ مدرسه زندگی فارسی: پلی‌لیست طبیعت و اقلیم (۵۲ ویدیو) ↗</a>
+      <a class="src-link" href="../sakht/constitution.html">← اصل ۹ قانون اساسی: حق آب و محیط‌زیست و دعوای نفع عمومی</a>
+    </div>
+  </section>
+
+  <!-- ==================== UNIFIED FINALE ==================== -->
+  <section id="ds-story-finale" aria-label="ادامه مسیر و کتابخانه محیط‌زیست">
+    <div class="fin-card">
+      <span class="kicker">اتصال به لایهٔ ۳ و ۴ دانش‌سرا</span>
+      <h2 style="margin:6px 0 8px">از شناختنِ زخمِ سرزمین تا نوشتنِ قانونِ حفاظت از آن</h2>
+      <div class="fin-grid">
+        <a class="fin-link" href="../sakht/constitution.html">
+          <small>لایهٔ ۴ · قانون اساسی</small>
+          <b>اصل ۹: حق آب و هوای پاک</b>
+          <span>اولویت حقابهٔ تالاب‌ها و حق شکایت هر شهروند علیه تخریب طبیعت.</span>
+        </a>
+        <a class="fin-link" href="problems.html#d-env">
+          <small>لایهٔ ۳ · نقشهٔ آسیب‌ها</small>
+          <b>زنجیرهٔ علّی بحران آب و انرژی</b>
+          <span>پیوند فرونشست، مهاجرت اقلیمی و ناترازی انرژی با اقتصاد و حکمرانی.</span>
+        </a>
+        <a class="fin-link" href="../psy/body-sleep.html">
+          <small>سلامت جسم و روان</small>
+          <b>سلامت جسم، خواب و استرس مزمن</b>
+          <span>اثر آلودگی هوا و فشار مزمن بر سلامت روزمرهٔ خانواده‌ها.</span>
+        </a>
+        <a class="fin-link" href="../core/sofreh.html">
+          <small>همیاری امروز</small>
+          <b>سفرهٔ محله (ضد اسراف غذا)</b>
+          <span>هر کیلو غذای هدررفته یعنی هزاران لیتر آبِ مجازیِ ازدست‌رفته!</span>
+        </a>
+      </div>
+    </div>
+
+    <div data-ds-shelf data-scope="env" data-title="کتابخانهٔ محیط‌زیست، آب و اقلیم، منابع مورد نیاز و متخصصان" style="margin-top:20px"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const FA = "۰۱۲۳۴۵۶۷۸۹";
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+
+/* === LAB 1: WATER SHARE GUESS === */
+const wg = document.getElementById("wgRange");
+wg.addEventListener("input", () => { document.getElementById("wgVal").textContent = fa(wg.value) + "٪"; });
+document.getElementById("btnRevealWater").addEventListener("click", () => {
+  const g = Number(wg.value);
+  const rem = 100 - g;
+  document.getElementById("barGuess").innerHTML = `
+    <div style="width:${g}%;background:#b45309"></div>
+    <div style="width:${rem}%;background:#0e7490"></div>
+  `;
+  const diff = Math.abs(90 - g);
+  document.getElementById("waterNote").innerHTML = diff <= 10
+    ? `<strong>حدست بسیار نزدیک بود (${fa(g)}٪ در برابر ≈۹۰٪)!</strong> کل مصرف شرب و خانگیِ ۸۷ میلیون ایرانی کمتر از ۸٪ کل آب مصرفی است. بنابراین بدون اصلاح الگوی کشت، قیمت‌گذاری واقعیِ آب در مزارعِ پرمصرف و تغییرِ حکمرانیِ آب، بحران صرفاً با توصیه به شهروندان خانگی حل نمی‌شود.`
+    : `<strong>فاصلهٔ تصور و واقعیت: ${fa(diff)} واحد درصد!</strong> تو سهم کشاورزی را ${fa(g)}٪ حدس زدی، اما طبق داده‌های FAO AQUASTAT حدود <b>۹۰٪</b> کل آب تجدیدپذیرِ برداشت‌شدهٔ ایران در کشاورزی (عمدتاً با راندمانِ پایینِ آبیاری و محصولاتِ آب‌بر در اقلیم خشک) مصرف می‌شود.`;
+  document.getElementById("waterComp").style.display = "grid";
+});
+
+/* === LAB 2: 5 CRISIS ZONES === */
+const ENV_INFO = {
+  sub: "<strong>فرونشست دشت‌ها (زخمِ برگشت‌ناپذیر):</strong> در بخش‌هایی از دشت‌های تهران، ورامین، اصفهان، مشهد و رفسنجان نرخ فرونشست به ۱۵ تا ۳۰ سانتی‌متر در سال رسیده (استاندارد بحران جهانی: ۴ میلی‌متر!). وقتی سفرهٔ زیرزمینی خالی و فشرده شود، حتی اگر صد سال باران ببارد، دیگر آب در لایه‌های خاک ذخیره نمی‌شود — و زیرساخت‌های تاریخی، ریل و ساختمان‌ها ترک می‌خورند.",
+  lakes: "<strong>مرگ تالاب‌ها (ارومیه، هامون، گاوخونی، بختگان):</strong> سدسازیِ بی‌رویه، برداشت غیرمجاز و کشت محصولاتِ آب‌بر، حقابهٔ تالاب‌ها را قطع کرده است. نتیجه فقط از بین رفتن زیبایی طبیعت نیست: بسترِ خشک‌شدهٔ تالاب به کانونِ ریزگردِ نمکی و سمی تبدیل می‌شود که سلامت و کشاورزیِ میلیون‌ها نفر را تهدید می‌کند.",
+  air: "<strong>آلودگی هوا و مازوت‌سوزی (IHME GBD):</strong> طبق برآوردهای بارِ جهانی بیماری‌ها (GBD) و وزارت بهداشت، ذرات معلق (PM2.5) هر سال عامل ده‌ها هزار مرگِ زودرس و میلیاردها دلار هزینهٔ درمانی در کلان‌شهرهای ایران است. ریشه: ناوگان فرسوده، سوختِ بی‌کیفیت و مازوت‌سوزیِ نیروگاه‌ها در کمبودِ گازِ زمستانی.",
+  forest: "<strong>جنگل‌های زاگرس و هیرکانی:</strong> جنگل‌های بلوط زاگرس منبع اصلی ذخیرهٔ آبِ غرب و جنوب‌غرب کشورند که درگیر خشکیدگی، آتش‌سوزی‌های تکرارشونده و تغییر کاربری شده‌اند؛ جنگل‌های باستانی هیرکانی (میراث جهانی) نیز زیر فشار ویلاسازی، جاده‌کشی و قاچاق چوب‌اند.",
+  energy: "<strong>ناترازی برق و گاز در کشورِ دومین دارندهٔ گاز جهان:</strong> سرمایه‌گذاریِ ناکافی در نیروگاه‌ها، اتلافِ شدید در شبکه و ساختمان‌های بدون عایق، و مزارعِ استخراج رمزارزِ رانتی باعث قطعیِ مکرر برق در تابستان و گاز در زمستان شده — در حالی که ایران یکی از بهترین پتانسیل‌های انرژی خورشیدی جهان را دارد."
+};
+document.getElementById("envChips").addEventListener("click", ev => {
+  const b = ev.target.closest(".tchip"); if (!b) return;
+  document.querySelectorAll("#envChips .tchip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.getElementById("envOut").innerHTML = ENV_INFO[b.dataset.e];
+});
+document.getElementById("envOut").innerHTML = ENV_INFO.sub;
+
+/* === LAB 3: POLICY SIMULATOR === */
+const POLS = [
+  { t: "۱. تضمین حقابهٔ زیست‌محیطی تالاب‌ها و ارزیابی مستقل (EIA) در سطح قانون اساسی (اصل ۹)", w: 22, f: 5 },
+  { t: "۲. خرید تضمینیِ تغییر الگوی کشت (کشتِ کم‌آب و گلخانه‌ای) + صندوق حمایتِ معیشتیِ کشاورز در دورهٔ گذار", w: 28, f: 35 },
+  { t: "۳. ممنوعیتِ صنایعِ آب‌بر (فولاد و پتروشیمی) در فلاتِ مرکزیِ خشک و هدایتشان به سواحل جنوب با آب‌شیرین‌کنِ استاندارد", w: 18, f: 15 },
+  { t: "۴. سرمایه‌گذاریِ گسترده در انرژی خورشیدی، عایق‌سازیِ ساختمان و جایگزینیِ کامل مازوت", w: 17, f: 20 }
+];
+const pl = document.getElementById("polList");
+pl.innerHTML = POLS.map((p, i) => `<label class="q-item"><input type="checkbox" data-pi="${i}"><span>${p.t}</span></label>`).join("");
+function renderPol() {
+  let w = 15, f = 25;
+  pl.querySelectorAll("input:checked").forEach(inp => {
+    const p = POLS[Number(inp.dataset.pi)]; w += p.w; f += p.f;
+  });
+  w = Math.min(100, w); f = Math.min(100, f);
+  document.getElementById("pWater").textContent = fa(w) + "٪";
+  document.getElementById("pWaterBar").style.width = w + "%";
+  document.getElementById("pFarm").textContent = fa(f) + "٪";
+  document.getElementById("pFarmBar").style.width = f + "%";
+  document.getElementById("polOut").innerHTML = w >= 75 && f >= 75
+    ? "<strong style='color:#2f6b4f'>بستهٔ متوازن و شدنی!</strong> هم جلوی فرونشست و مرگ تالاب‌ها گرفته می‌شود و هم کشاورز به‌جای فقیر شدن، شریکِ گذار به کشتِ پُربازده و انرژی پاک می‌شود."
+    : "چند سیاست را هم‌زمان تیک بزن تا ببینی چرا راه‌حلِ محیط‌زیستی بدون «بستهٔ معیشتِ کشاورز» و «توقف صنایعِ آب‌بر در کویر» ناقص می‌ماند.";
+}
+pl.addEventListener("change", renderPol);
+renderPol();
+</script>
+</body>
+</html>
