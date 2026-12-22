@@ -65,14 +65,12 @@ details{border:1px solid var(--line);border-radius:var(--r-md);background:var(--
 <a class="go" href="../iran/tools/media-mirror.html">باز کردن آینهٔ رسانه‌ها ←</a></div>
 
 <div class="card way" style="--c:#0A6B60" id="report"><h2><span class="n">۴</span>اشتباه دیدی یا منبع تازه‌ای پیشنهاد می‌دهی؟</h2>
-<p>این قالب کوتاه را پر کن، کپی بزن و برای کسی که تو را به دانش‌سرا معرفی کرده بفرست تا وارد <strong>صف ممیزی منابع</strong> شود (و اگر با گیت‌هاب آشنایی، می‌توانی مستقیم در <a href="https://github.com/maryamjaberi/maryamjaberi.github.io/issues/new" target="_blank" rel="noopener">صفحهٔ گزارش‌های گیت‌هاب ↗</a> ثبت کنی):</p>
-<textarea id="t1" aria-label="متن آمادهٔ گزارش ایراد یا پیشنهاد منبع">نوع درخواست: (گزارش ایراد / پیشنهاد منبع علمی / پیشنهاد منبع رسانه‌ای)
-نشانی صفحه (اگر دربارهٔ صفحهٔ مشخصی است):
-نام منبع یا جمله‌ای که باید بررسی شود:
-لینک مستقیم، سال انتشار و نام نویسنده/ناشر:
-چرا مهم است یا چه خطایی دارد (۱ تا ۳ جمله):
-شاهدِ متقاطع دوم (در صورت وجود):
-</textarea><button class="cp" data-c="t1" type="button">کپی متن گزارش 📋</button></div>
+<p>خیلی ساده هر اسم، لینک، کتاب، متخصص یا اشتباهی به ذهنت می‌رسد همین‌جا بنویس یا با میکروفون بگو، کپی بزن و بفرست (یا مستقیم در <a href="https://github.com/maryamjaberi/maryamjaberi.github.io/issues/new" target="_blank" rel="noopener">گیت‌هاب ↗</a> ثبت کن):</p>
+<textarea id="t1" aria-label="پیشنهاد یا گزارش ساده" placeholder="لینک، اسم کتاب، نام متخصص عمومی یا هر توضیحی دوست داری خیلی ساده اینجا بنویس یا دکمهٔ «بگو» را بزن…"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+  <button class="cp" data-c="t1" type="button">کپی متن 📋</button>
+  <button class="cp" id="btnMicT1" type="button" hidden>🎙️ بگو (صوتی)</button>
+</div></div>
 
 <h2 id="audit">ممیزی ۶ مرحله‌ای منابع (پیش از ورود به پایگاه دانش)</h2>
 <p style="color:var(--ink-2);font-size:var(--small);max-width:66ch;line-height:1.9">منابع علمی و داده‌ای با معیار روش‌شناسی و ردهٔ اعتبار (`۱ تا ۴` و `A تا D`) سنجیده می‌شوند؛ منابع رسانه‌ای، تحلیلی و شبکه‌های اجتماعی علاوه بر آن، از ۶ گیت زیر می‌گذرند:</p>
@@ -101,7 +99,23 @@ details{border:1px solid var(--line);border-radius:var(--r-md);background:var(--
 <li>هیچ برچسب، فهرست یا پرونده‌ای علیه آدم‌های واقعی در بخش عمومی منتشر نمی‌شود.</li>
 <li>متن‌ها با مجوز آزاد CC BY-SA 4.0 و کدها با MIT منتشر می‌شوند.</li></ul></div></details>
 </main>
-<script>document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const t = document.getElementById(b.dataset.c); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = "کپی شد ✓"; }).catch(() => { document.execCommand && document.execCommand("copy"); b.textContent = "کپی شد ✓"; }); });</script>
+<script>
+document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const t = document.getElementById(b.dataset.c); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => { b.textContent = "کپی شد ✓"; }).catch(() => { document.execCommand && document.execCommand("copy"); b.textContent = "کپی شد ✓"; }); });
+(() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mb = document.getElementById("btnMicT1");
+  if (!SR || !mb) return;
+  mb.hidden = false;
+  mb.addEventListener("click", () => {
+    if (mb._r) { mb._r.stop(); return; }
+    const r = new SR(); r.lang = "fa-IR"; r.interimResults = false; mb._r = r;
+    mb.textContent = "⏹ گوش می‌دهم…";
+    r.onresult = e => { const s = Array.from(e.results).map(x => x[0].transcript).join(" ").trim(); const ta = document.getElementById("t1"); if (s && ta) ta.value = (ta.value ? ta.value + " " : "") + s; };
+    const done = () => { mb._r = null; mb.textContent = "🎙️ بگو (صوتی)"; };
+    r.onend = done; r.onerror = done; try { r.start(); } catch (_) { done(); }
+  });
+})();
+</script>
 </body></html>'''
 open(f'{R}/core/contribute.html', 'w', encoding='utf-8').write(PAGE.replace('__SEATS__', seats))
 print('core/contribute.html:', seats)

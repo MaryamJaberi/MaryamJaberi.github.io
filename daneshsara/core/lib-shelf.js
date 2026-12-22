@@ -53,8 +53,8 @@
   .dsl-chip[aria-pressed=true]{background:var(--ink,#1c1915);color:var(--paper,#f7f4ef);border-color:var(--ink,#1c1915)}
   .dsl-lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
   .dsl-case{background:var(--wood);border-radius:14px;padding:10px 10px 14px;box-shadow:inset 0 0 0 3px var(--wood-2);min-width:0}
-  .dsl-case-h{margin:2px 6px 8px;color:#f6efe4;font-size:.93rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .dsl-case-h small{font-weight:400;opacity:.85;font-size:.77rem}
+  .dsl-case-h{margin:2px 6px 8px;color:#fff;font-size:.93rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .dsl-case-h small{font-weight:500;color:#fff;opacity:.95;font-size:.77rem}
   .dsl-shelf{background:var(--wood-in);border-radius:6px;padding:10px 10px 0;box-shadow:inset 0 -10px 0 var(--plank)}
   .dsl-row{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;padding-bottom:10px;min-height:134px}
   .dsl-sp{font:inherit;position:relative;border:0;cursor:pointer;padding:7px 0;border-radius:3px 3px 1px 1px;writing-mode:vertical-rl;text-orientation:mixed;font-size:.72rem;line-height:1.2;color:#fff;background:var(--c,#0A6B60);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:30px;box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.12);transition:transform .12s}
@@ -99,6 +99,10 @@
   .dsl-note{padding:10px 13px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--ok,#2f6b4f) 45%,var(--line,#e8e4dc));background:color-mix(in srgb,var(--ok,#2f6b4f) 6%,var(--paper,#f7f4ef));font-size:.8rem;line-height:1.8;color:var(--ink-2,#5c574f)}
   .dsl-subh{margin:6px 0 0;font-size:.96rem;color:var(--ink,#1c1915);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .dsl-msg{font-size:.8rem;font-weight:700;color:var(--ok,#2f6b4f)}
+  .dsl-mic{font:inherit;font-size:.8rem;font-weight:700;min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid var(--line-strong,#d4cfc5);background:var(--paper,#f7f4ef);color:var(--ink,#1c1915);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .dsl-mic.on{background:#9F1239;border-color:#9F1239;color:#fff}
+  .dsl-quick{width:100%;min-height:74px;font:inherit;font-size:.9rem;line-height:1.8;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line-strong,#d4cfc5);background:var(--paper,#f7f4ef);color:var(--ink,#1c1915);resize:vertical}
+  .dsl-quick:focus{outline:none;border-color:var(--primary,#0a6b60)}
   @media (max-width:900px){
     .dsl-lay{grid-template-columns:minmax(0,1fr)}
     .dsl-side{position:static;max-height:none}
@@ -202,7 +206,7 @@
                 <div class="dsl-upbox" data-slot="${esc(m.id)}" data-disc="${esc(m.disc)}" data-title="${esc(m.t)}" data-author="${esc(m.a)}">
                   <label class="dsl-file">📎 انتخاب فایل (PDF / EPUB / صوت / متن)<input type="file" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
                   <div style="display:flex;gap:6px">
-                    <input type="url" placeholder="یا لینک یوتیوب / مقاله / درایو را اینجا بگذار…">
+                    <input type="text" placeholder="لینک، اسم یا هر توضیحی دربارهٔ این منبع…">
                     <button type="button" class="dsl-btn pri" data-save-link="1">ثبت</button>
                   </div>
                 </div>
@@ -211,20 +215,13 @@
           </div>
 
           <div class="dsl-form">
-            <h4>+ آپلود یا افزودن منبع جدید دلخواه به این کتابخانه</h4>
-            <div class="row2">
-              <label>عنوان کتاب، مقاله یا سخنرانی<input class="dsl-nt" placeholder="مثلاً: درس‌گفتارهای اقتصاد سیاسی ایران"></label>
-              <label>نویسنده یا سخنران<input class="dsl-na" placeholder="مثلاً: نام نویسنده یا کانال"></label>
-              <label>رشتهٔ علمی<select class="dsl-nd">${discIds.map(d => `<option value="${d}">${esc(discFa[d] || d)}</option>`).join("")}</select></label>
-            </div>
-            <div class="row2">
-              <label>لینک (اختیاری)<input class="dsl-nu" type="url" placeholder="https://..."></label>
-              <label>یا انتخاب فایل از کامپیوتر<label class="dsl-file" style="margin-top:2px">📎 انتخاب فایل<input type="file" class="dsl-nf" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label></label>
-            </div>
+            <h4>+ معرفی کتاب، سخنرانی یا لینک جدید (خیلی ساده بنویس یا بگو)</h4>
+            <textarea class="dsl-quick dsl-nt" rows="2" placeholder="اسم کتاب، سخنرانی، لینک یوتیوب یا هرچی دوست داری ساده اینجا بنویس یا با میکروفون بگو…"></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="dsl-btn pri" data-add-custom="1">ثبت در قفسه و صف آپلود</button>
-              <button type="button" class="dsl-btn" data-copy-ups="1">کپی فهرست کل آپلودها (${fa(uploads.length)})</button>
-              <button type="button" class="dsl-btn" data-dl-ups="1">دانلود فایل JSON صف آپلود</button>
+              <button type="button" class="dsl-btn pri" data-add-custom="1">ثبت منبع</button>
+              <button type="button" class="dsl-mic" data-mic=".dsl-nt" ${("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "" : "hidden"}>🎙️ بگو (صوتی)</button>
+              <label class="dsl-file">📎 فایل (اختیاری)<input type="file" class="dsl-nf" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
+              ${uploads.length ? `<button type="button" class="dsl-btn" data-copy-ups="1">کپی فهرست (${fa(uploads.length)})</button><button type="button" class="dsl-btn" data-dl-ups="1">دانلود JSON</button>` : ""}
               <span class="dsl-msg dsl-up-msg"></span>
             </div>
           </div>
@@ -259,19 +256,13 @@
           </div>
 
           <div class="dsl-form">
-            <h4>+ معرفی متخصص جدید برای ساخت پروفایل در این بخش</h4>
-            <div class="dsl-note"><b>نکتهٔ امنیتی:</b> برای حفظ امنیت افراد داخل ایران، نام واقعی یا اطلاعات شناسایی شخصی‌شان را اینجا وارد نکنید؛ فقط متخصصان شناخته‌شدهٔ عمومی/بیرون از ایران یا عنوان تخصصی و نام مستعار را ثبت کنید.</div>
-            <div class="row2">
-              <label>نام متخصص (یا نام مستعار)<input class="dsl-en" placeholder="مثلاً: نام پژوهشگر یا استاد"></label>
-              <label>رشتهٔ علمی<select class="dsl-ed">${discIds.map(d => `<option value="${d}">${esc(discFa[d] || d)}</option>`).join("")}</select></label>
-              <label>نقش / تخصص اصلی<input class="dsl-er" placeholder="مثلاً: اقتصاددان سیاست پولی / حقوقدان قانون اساسی"></label>
-            </div>
-            <label>رزومه، پیشینه و دلیل معرفی<textarea class="dsl-ecv" rows="2" placeholder="چه تجربه یا پژوهشی دارد و در کدام بخش از دانش‌سرا می‌تواند کمک کند؟"></textarea></label>
-            <label>آثار، سخنرانی‌ها یا لینک پروفایل عمومی (اختیاری)<input class="dsl-ew" placeholder="لینک صفحهٔ دانشگاهی، کتاب‌ها یا کانال سخنرانی"></label>
+            <h4>+ معرفی متخصص جدید (خیلی ساده بنویس یا بگو)</h4>
+            <div class="dsl-note"><b>نکتهٔ امنیتی:</b> نام واقعیِ افرادِ داخل ایران را ننویسید؛ فقط چهره‌های عمومی، متخصصانِ خارج از ایران یا عنوانِ تخصصی را بنویسید.</div>
+            <textarea class="dsl-quick dsl-en" rows="2" placeholder="اسم، لینک پروفایل، کانال یوتیوب یا هرچی دربارهٔ این متخصص به ذهنت می‌رسد ساده همین‌جا بنویس یا با میکروفون بگو…"></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="dsl-btn pri" data-add-nom="1">ثبت و ساخت پیش‌نمایش پروفایل</button>
-              <button type="button" class="dsl-btn" data-copy-noms="1">کپی فهرست معرفی‌شده‌ها برای ساخت پروفایل دائمی (${fa(nominees.length)})</button>
-              <button type="button" class="dsl-btn" data-dl-noms="1">دانلود JSON متخصصان</button>
+              <button type="button" class="dsl-btn pri" data-add-nom="1">ثبت معرفی</button>
+              <button type="button" class="dsl-mic" data-mic=".dsl-en" ${("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "" : "hidden"}>🎙️ بگو (صوتی)</button>
+              ${nominees.length ? `<button type="button" class="dsl-btn" data-copy-noms="1">کپی فهرست (${fa(nominees.length)})</button><button type="button" class="dsl-btn" data-dl-noms="1">دانلود JSON</button>` : ""}
               <span class="dsl-msg dsl-nom-msg"></span>
             </div>
           </div>
@@ -297,7 +288,7 @@
             <div class="dsl-upbox" data-slot="${esc(item.id)}" data-disc="${esc(item.disc)}" data-title="${esc(item.t)}" data-author="${esc(item.a)}">
               <label class="dsl-file">📎 آپلود مستقیم فایل در این جای خالی<input type="file" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
               <div style="display:flex;gap:6px">
-                <input type="url" placeholder="یا لینک منبع را وارد کن…">
+                <input type="text" placeholder="لینک، اسم یا هر یادداشتی…">
                 <button type="button" class="dsl-btn pri" data-save-link="1">ثبت</button>
               </div>
             </div>`;
@@ -410,38 +401,61 @@
       if (sp) { sel = sp.dataset.id; renderAll(); return; }
       if (ev.target.closest(".dsl-more")) { limit += 36; renderAll(); return; }
 
+      const micBtn = ev.target.closest(".dsl-mic[data-mic]");
+      if (micBtn) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+        const target = host.querySelector(micBtn.dataset.mic);
+        if (!target) return;
+        if (micBtn._rec) { micBtn._rec.stop(); return; }
+        const rec = new SR();
+        rec.lang = "fa-IR"; rec.interimResults = false; rec.continuous = false;
+        micBtn._rec = rec; micBtn.classList.add("on"); micBtn.textContent = "⏹ گوش می‌دهم…";
+        rec.onresult = e => {
+          const spoken = Array.from(e.results).map(r => r[0].transcript).join(" ").trim();
+          if (spoken) target.value = (target.value ? target.value + " " : "") + spoken;
+        };
+        const stopUi = () => { micBtn._rec = null; micBtn.classList.remove("on"); micBtn.textContent = "🎙️ بگو (صوتی)"; };
+        rec.onend = stopUi; rec.onerror = stopUi;
+        try { rec.start(); } catch (_) { stopUi(); }
+        return;
+      }
+
       const slBtn = ev.target.closest("[data-save-link]");
       if (slBtn) {
         const box = slBtn.closest(".dsl-upbox");
-        const url = (box.querySelector('input[type="url"]')?.value || "").trim();
-        if (!url) return;
+        const val = (box.querySelector('input[type="text"], input[type="url"]')?.value || "").trim();
+        if (!val) return;
+        const urlM = val.match(/https?:\/\/\S+/i);
         recordUpload({
           slotId: box.dataset.slot || "",
           disc: box.dataset.disc || getDiscIds(scope)[0] || "soc",
-          t: box.dataset.title || url,
+          t: box.dataset.title || val.slice(0, 90),
           a: box.dataset.author || "",
-          url,
+          url: urlM ? urlM[0] : "",
+          note: val
         });
         return;
       }
       if (ev.target.closest("[data-add-custom]")) {
-        const t = (host.querySelector(".dsl-nt")?.value || "").trim();
-        const a = (host.querySelector(".dsl-na")?.value || "").trim();
-        const d = host.querySelector(".dsl-nd")?.value || getDiscIds(scope)[0] || "soc";
-        const u = (host.querySelector(".dsl-nu")?.value || "").trim();
+        const raw = (host.querySelector(".dsl-nt")?.value || "").trim();
         const nf = host.querySelector(".dsl-nf")?.files?.[0];
-        if (!t && !nf) { const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "عنوان یا فایل را انتخاب کن."; return; }
+        if (!raw && !nf) { const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "یک خط بنویس، لینک بگذار، یا فایل انتخاب کن."; return; }
+        const urlM = raw.match(/https?:\/\/\S+/i);
+        const firstLine = raw.split(/\n/)[0].replace(/https?:\/\/\S+/gi, "").trim();
         recordUpload({
-          slotId: "", disc: d, t: t || nf.name, a, url: u,
+          slotId: "", disc: getDiscIds(scope)[0] || "soc",
+          t: (firstLine || (urlM ? urlM[0] : "") || (nf ? nf.name : "منبع پیشنهادی")).slice(0, 120),
+          a: "", url: urlM ? urlM[0] : "", note: raw,
           fileName: nf ? nf.name : "", sizeKB: nf ? Math.max(1, Math.round(nf.size / 1024)) : 0
         });
         return;
       }
       if (ev.target.closest("[data-copy-ups]")) {
         const ups = jLoad(UP_KEY, []);
-        const txt = "=== صف آپلود منابع برای ثبت در دانش‌سرا ===\n" + (ups.length ? ups.map((u, i) => `${i + 1}. [${u.disc}] ${u.t}${u.a ? " — " + u.a : ""}${u.fileName ? " | فایل: " + u.fileName : ""}${u.url ? " | لینک: " + u.url : ""}`).join("\n") : "هنوز موردی ثبت نشده.");
+        const txt = "=== صف آپلود منابع برای ثبت در دانش‌سرا ===\n" + (ups.length ? ups.map((u, i) => `${i + 1}. [${u.disc}] ${u.note || u.t}${u.fileName ? " | فایل: " + u.fileName : ""}${u.url && !(u.note || "").includes(u.url) ? " | لینک: " + u.url : ""}`).join("\n") : "هنوز موردی ثبت نشده.");
         try { await navigator.clipboard.writeText(txt); } catch (_) {}
-        const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "✓ فهرست آپلودها کپی شد؛ می‌توانی همین‌جا در چت بفرستی.";
+        const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "✓ فهرست کپی شد؛ می‌توانی همین‌جا در چت بفرستی.";
         return;
       }
       if (ev.target.closest("[data-dl-ups]")) {
@@ -449,17 +463,16 @@
         return;
       }
       if (ev.target.closest("[data-add-nom]")) {
-        const name = (host.querySelector(".dsl-en")?.value || "").trim();
-        const disc = host.querySelector(".dsl-ed")?.value || getDiscIds(scope)[0] || "soc";
-        const role = (host.querySelector(".dsl-er")?.value || "").trim();
-        const cv = (host.querySelector(".dsl-ecv")?.value || "").trim();
-        const works = (host.querySelector(".dsl-ew")?.value || "").trim();
-        if (!name) { const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "نام متخصص یا نام مستعار را بنویس."; return; }
+        const raw = (host.querySelector(".dsl-en")?.value || "").trim();
+        if (!raw) { const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "اسم، لینک یا هر توضیحی دربارهٔ متخصص بنویس یا بگو."; return; }
+        const urlM = raw.match(/https?:\/\/\S+/i);
+        const cleanFirst = raw.split(/\n/)[0].replace(/https?:\/\/\S+/gi, "").trim();
+        const name = (cleanFirst || (urlM ? "پیشنهاد از روی لینک" : raw)).slice(0, 75);
         const noms = jLoad(NOM_KEY, []);
-        noms.unshift({ id: "nom-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, name, disc, cv: (role ? role + " — " : "") + cv, works });
+        noms.unshift({ id: "nom-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, name, disc: getDiscIds(scope)[0] || "soc", cv: raw, works: urlM ? urlM[0] : "" });
         jSave(NOM_KEY, noms);
         renderAll();
-        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ پروفایل موقت ساخته شد؛ با دکمهٔ کپی می‌توانی برای ساخت پروفایل دائمی بفرستی.";
+        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ ثبت شد! می‌توانی مورد بعدی را هم اضافه کنی یا فهرست را کپی کنی.";
         return;
       }
       if (ev.target.closest("[data-copy-noms]")) {

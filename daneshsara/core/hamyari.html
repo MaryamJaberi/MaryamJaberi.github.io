@@ -136,31 +136,15 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   </section>
 
   <section class="disc-sec" id="intake" style="--dc:#0A6B60">
-    <div class="disc-h"><h2>۵ · رساندن مشکل‌ها و نیازهای مردم ایران به دانش‌سرا</h2><span class="badge">بی‌ردیابی · فقط روی دستگاه خودت</span></div>
-    <p class="disc-sub">اولویتِ علم‌ها در لایهٔ ۱ و ۲ از دلِ مشکل‌های واقعی مردم در لایهٔ ۳ بیرون می‌آید. هر مشکل، نیاز روزمره یا ایدهٔ سرویسِ همیاری را اینجا بنویس (بدون نام و اطلاعات شخصیِ افراد داخل ایران)، بعد با یک کلیک کپی کن و بفرست:</p>
+    <div class="disc-h"><h2>۵ · رساندن مشکل‌ها و نیازهای مردم ایران به دانش‌سرا</h2><span class="badge">بی‌ردیابی · خیلی ساده بنویس یا بگو</span></div>
+    <p class="disc-sub">اولویتِ علم‌ها از دلِ دردهای واقعی مردم بیرون می‌آید. هر مشکل، نیاز روزمره، لینک یا ایده‌ای داری خیلی ساده همین‌جا بنویس یا با میکروفون بگو (بدون نام واقعیِ افراد داخل ایران):</p>
     <div class="intake-box">
-      <div class="intake-grid">
-        <label>رشتهٔ علمیِ مرتبط
-          <select id="inDisc"><option value="psy">روان‌شناسی</option><option value="soc">جامعه</option><option value="phil">فلسفه</option><option value="tarikh">تاریخ و ایران‌شناسی</option><option value="tabar">تبار و ژنتیک</option><option value="zaban">زبان و نشانه</option><option value="myth">اسطوره‌ها و الگوهای کهن</option><option value="econ">اقتصاد، مالیه و معیشت (جای خالی در لایهٔ ۱)</option><option value="env">محیط‌زیست، آب و عدالت بین‌نسلی (جای خالی در لایهٔ ۱)</option><option value="law">حقوق، قضا و قانون اساسی (جای خالی در لایهٔ ۱)</option><option value="health">سلامت و درمان (جای خالی در لایهٔ ۱)</option><option value="edu">آموزش، دانشگاه و پژوهش (جای خالی در لایهٔ ۱)</option><option value="intl">روابط بین‌الملل، دفاع و امنیت مدنی (جای خالی در لایهٔ ۱)</option><option value="tech">فناوری، حریم خصوصی و حقوق دیجیتال (جای خالی در لایهٔ ۱)</option><option value="policy">سیاست‌گذاری و سنجش عواقب قانون (جای خالی در لایهٔ ۱)</option></select>
-        </label>
-        <label>سطح فوریت
-          <select id="inPrio">
-            <option value="فوری (زندگی روزمره و بقا)">فوری (زندگی روزمره و بقا)</option>
-            <option value="مهم (ساختاری و تکرارشونده)">مهم (ساختاری و تکرارشونده)</option>
-            <option value="بلندمدت (زیرساخت و آینده)">بلندمدت (زیرساخت و آینده)</option>
-          </select>
-        </label>
-      </div>
-      <label>عنوان کوتاه مشکل یا نیاز مردم
-        <input id="inTitle" type="text" placeholder="مثلاً: نبود دسترسی به داروهای خاص در شهرهای کوچک یا فشار اجاره‌خانه">
-      </label>
-      <label>توضیح، عدد، شاهد یا منبع (بدون نام افراد داخل ایران)
-        <textarea id="inBody" placeholder="چه اتفاقی می‌افتد؟ چه کسانی بیشتر آسیب می‌بینند؟ چه سرویسی یا چه داده‌ای الان کم است؟"></textarea>
-      </label>
+      <textarea id="inBody" placeholder="هر مشکل، نیاز، لینک یا پیشنهادی به ذهنت می‌رسد خیلی ساده بنویس یا دکمهٔ «بگو» را بزن…"></textarea>
       <div class="btn-row">
-        <button type="button" class="btn-p" id="btnAddProb">افزودن به فهرست من + کپی متن</button>
-        <button type="button" class="btn-g" id="btnCopyAll">کپی کل فهرست ثبت‌شده</button>
-        <button type="button" class="btn-g" id="btnClearAll">پاک کردن فهرست این مرورگر</button>
+        <button type="button" class="btn-p" id="btnAddProb">ثبت و کپی</button>
+        <button type="button" class="btn-g" id="btnMicProb" hidden>🎙️ بگو (صوتی)</button>
+        <button type="button" class="btn-g" id="btnCopyAll">کپی کل فهرست</button>
+        <button type="button" class="btn-g" id="btnClearAll">پاک کردن</button>
         <span id="inMsg" style="font-size:.82rem;color:var(--primary)"></span>
       </div>
       <div id="savedList" class="saved-list"></div>
@@ -177,7 +161,7 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   const TRI = [
     "<b>سفرهٔ محله (هم‌الگوی Too Good To Go):</b> <a href='sofreh.html'><b>ورود به شبیه‌ساز بستهٔ غافلگیری و نقشهٔ پایلوت ۴ هفته‌ای ←</b></a> — ببین چطور غذای سالمِ آخر شب با ۶۵٪ تخفیف هم به نفع خانوار است و هم به نفع نانوایی و کترینگ محله.",
     "<b>اول ایمنی و آرام‌کردنِ لحظه:</b> اگر در ایران هستی: <b>اورژانس ۱۱۵</b>، <b>اورژانس اجتماعی ۱۲۳</b>، <b>پلیس ۱۱۰</b>. اگر نفس‌تنگ یا وحشت‌زده‌ای، اول راهنمای آرام و گام‌به‌گامِ <a href='../psy/topics/crisis.html'><b>کمک فوری در بحران روانی ←</b></a> را باز کن و خودت را به یک آدمِ امن برسان.",
-    "<b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>فرم ثبت بی‌نام مشکل مردم ایران</b></a> بنویس چه گره‌ای در زندگی مردم هست، یا برای یکی از <a href='#gaps-sec'><b>۵ سرویسِ جای خالی همیاری</b></a> همراه شو."
+    "<b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>ثبت بی‌نام مشکل مردم ایران</b></a> ساده بنویس یا بگو چه گره‌ای در زندگی مردم هست، یا برای یکی از <a href='#gaps-sec'><b>۴ سرویسِ جای خالی همیاری</b></a> همراه شو."
   ];
   const tb = document.getElementById("tri-btns"), to = document.getElementById("tri-out");
   if (tb && to) {
@@ -197,20 +181,31 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(_){return [];}};
   const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));}catch(_){}};
   const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const fmt=a=>a.map((x,i)=>`${i+1}. [${x.discName} | ${x.prio}] ${x.title}\n   ${x.body}`).join("\n\n");
+  const fmt=a=>a.map((x,i)=>`${i+1}. ${x.body || x.title}`).join("\n\n");
   function render(){
     const a=load();
-    $("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><b>${i+1}. ${esc(x.title)}</b> <span class="tag">${esc(x.discName)}</span> <span class="tag">${esc(x.prio)}</span><div style="margin-top:4px;color:var(--ink-2)">${esc(x.body)}</div></div>`).join(""):'<p class="disc-sub" style="margin:0">هنوز موردی روی این دستگاه ثبت نکرده‌ای.</p>';
+    $("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><b>${i+1}.</b> ${esc(x.body || x.title)}</div>`).join(""):'<p class="disc-sub" style="margin:0">هنوز موردی روی این دستگاه ثبت نکرده‌ای.</p>';
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mb = $("btnMicProb");
+  if (SR && mb) {
+    mb.hidden = false;
+    mb.onclick = () => {
+      if (mb._r) { mb._r.stop(); return; }
+      const r = new SR(); r.lang = "fa-IR"; r.interimResults = false; mb._r = r;
+      mb.textContent = "⏹ گوش می‌دهم…";
+      r.onresult = e => { const t = Array.from(e.results).map(x=>x[0].transcript).join(" ").trim(); if (t) $("inBody").value = ($("inBody").value ? $("inBody").value + " " : "") + t; };
+      const done = () => { mb._r = null; mb.textContent = "🎙️ بگو (صوتی)"; };
+      r.onend = done; r.onerror = done; try { r.start(); } catch(_) { done(); }
+    };
   }
   $("btnAddProb").onclick=async()=>{
-    const title=$("inTitle").value.trim(), body=$("inBody").value.trim();
-    if(!title){$("inMsg").textContent="اول یک عنوان کوتاه بنویس.";return;}
-    const sel=$("inDisc");
-    const item={disc:sel.value, discName:sel.options[sel.selectedIndex].text, prio:$("inPrio").value, title, body};
-    const a=load(); a.unshift(item); save(a); render();
-    $("inTitle").value=""; $("inBody").value="";
-    try{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="ذخیره شد و متن آماده در کلیپ‌بورد کپی شد.";}
-    catch(_){$("inMsg").textContent="در فهرست ذخیره شد (دکمهٔ کپی را بزن).";}
+    const body=$("inBody").value.trim();
+    if(!body){$("inMsg").textContent="اول یک جمله بنویس یا با میکروفون بگو.";return;}
+    const a=load(); a.unshift({title: body.slice(0, 70), body}); save(a); render();
+    $("inBody").value="";
+    try{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="✓ ذخیره و کپی شد.";}
+    catch(_){$("inMsg").textContent="✓ ذخیره شد (دکمهٔ کپی را بزن).";}
   };
   $("btnCopyAll").onclick=async()=>{
     const a=load(); if(!a.length){$("inMsg").textContent="فهرست خالی است.";return;}

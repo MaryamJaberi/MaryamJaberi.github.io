@@ -284,26 +284,12 @@ main.wrap{padding-block:var(--s5) var(--s16);max-width:1040px}
 
     <div class="sec-card" id="propose">
       <h2>✍️ پیشنهاد اصل، تبصره یا داستان جدید</h2>
-      <p class="sec-sub">اگر اصل مهمی جا افتاده یا مثال ملموس‌تری از زندگی روزمرهٔ مردم ایران داری، اینجا ثبت کن (بی‌ردیابی روی دستگاه خودت ذخیره می‌شود):</p>
+      <p class="sec-sub">خیلی ساده هر ایده، اصل، داستان واقعی یا لینکی که به ذهنت می‌رسد همین‌جا بنویس یا بگو (بی‌ردیابی روی دستگاه خودت ذخیره می‌شود):</p>
       <div class="form-grid">
-        <label>مربوط به کدام لایه؟
-          <select id="pLayer">
-            <option>لایهٔ ۱ · حقوق بنیادین</option>
-            <option>لایهٔ ۲ · تقسیم قدرت</option>
-            <option>لایهٔ ۳ · بی‌طرفی دولت و تنوع</option>
-            <option>لایهٔ ۴ · اقتصاد، نفت و محیط‌زیست</option>
-            <option>لایهٔ ۵ · حقوق دیجیتال و وضعیت اضطراری</option>
-            <option>لایهٔ ۶ · اصلاح قانون اساسی</option>
-          </select>
-        </label>
-        <label>عنوان اصل یا تبصره به زبان ساده
-          <input id="pTitle" placeholder="مثلاً: منع کامل زندانی کردن به دلیل بدهی غیرکلاهبرداری یا مهریه">
-        </label>
-        <label>داستان واقعی و توضیح (چرا نبودنش به مردم آسیب می‌زند؟)
-          <textarea id="pBody" placeholder="یک مثال کوتاه از زندگی روزمره بنویس که نشان دهد این قانون دقیقاً چه مشکلی را حل می‌کند و چه عواقبی باید سنجیده شود..."></textarea>
-        </label>
+        <textarea id="pBody" placeholder="اصل، تبصره، داستان روزمره یا لینک پیشنهادی‌ات را خیلی ساده اینجا بنویس یا با میکروفون بگو…"></textarea>
         <div class="btn-row">
           <button type="button" class="step-btn pri" id="btnAddProp">ثبت در کارنامهٔ من</button>
+          <button type="button" class="step-btn" id="btnMicProp" hidden>🎙️ بگو (صوتی)</button>
         </div>
       </div>
       <div class="q-list" id="propList"></div>
@@ -659,16 +645,29 @@ addEventListener("keydown", ev => {
   if (ev.key === "ArrowRight" && curIdx > 0) { curIdx--; renderFocus(); }
 });
 
+const _SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const _mp = document.getElementById("btnMicProp");
+if (_SR && _mp) {
+  _mp.hidden = false;
+  _mp.addEventListener("click", () => {
+    if (_mp._r) { _mp._r.stop(); return; }
+    const r = new _SR(); r.lang = "fa-IR"; r.interimResults = false; _mp._r = r;
+    _mp.textContent = "⏹ گوش می‌دهم…";
+    r.onresult = e => { const t = Array.from(e.results).map(x => x[0].transcript).join(" ").trim(); const ta = document.getElementById("pBody"); if (t && ta) ta.value = (ta.value ? ta.value + " " : "") + t; };
+    const done = () => { _mp._r = null; _mp.textContent = "🎙️ بگو (صوتی)"; };
+    r.onend = done; r.onerror = done; try { r.start(); } catch (_) { done(); }
+  });
+}
+
 document.getElementById("btnAddProp").addEventListener("click", () => {
-  const title = document.getElementById("pTitle").value.trim();
   const body = document.getElementById("pBody").value.trim();
-  const layer = document.getElementById("pLayer").value;
-  if (!title) { toast("اول یک عنوان برای اصل پیشنهادی بنویس"); return; }
-  props.unshift({ layer, title, body });
+  if (!body) { toast("اول یک جمله بنویس یا با میکروفون بگو"); return; }
+  const title = body.split("\n")[0].slice(0, 80);
+  props.unshift({ layer: "پیشنهاد شهروندی", title, body });
   save(PKEY, props);
-  document.getElementById("pTitle").value = ""; document.getElementById("pBody").value = "";
+  document.getElementById("pBody").value = "";
   renderProgress(); renderBlueprint();
-  toast("پیشنهاد تو در کارنامه ثبت شد");
+  toast("پیشنهاد تو در کارنامه ثبت شد ✓");
 });
 
 document.getElementById("btnCopyReport").addEventListener("click", async () => {
