@@ -111,12 +111,12 @@ EN = dict(
     ],
     open_ganjoor="Open Ganjoor No", open_danesh="Open Daneshsara", open_simorgh="Simorgh",
     more_h="Product lab",
-    more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and federated matching.",
+    more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and neighbourly parking.",
     more=[
         ("night", "Miz Khoda", "The Mafia narrator's assistant: deal roles, run the night, count the votes. Rules are data, so a new scenario needs no developer."),
         ("side", "Hamrah", "Find someone to work, learn or go out with — body doubling, language exchange and mentorship. Live MVP built with Next.js and Supabase; the next six releases are specified."),
         ("darang", "Darang", "Paste one short Persian sentence, see every unintended reading with its ambiguity type, pick what you meant, and get two clean rewrites. Runs in the browser with your own API key."),
-        ("park", "ParkShare", "A federated network for sharing parking between neighbours and buildings. Residents book and release spaces, building managers set the rules, and seven matching engines pair requests with what is free. Each community keeps control of its own data."),
+        ("park", "ParkShare", "A simple web app for one residential building: neighbours lend each other a parking spot for a few hours or days, for example for a guest. Booking is instant, with no approval step; owners set the limits, and a spot can be released early with one tap. A first version is built; next come the first residents."),
     ],
     how_h="How I work",
     how_p="The same five steps for a team of twenty or a team of one. AI writes most of my code now; the judgement is in the framing, the spec and the testing.",
@@ -220,12 +220,12 @@ FA = dict(
     ],
     open_ganjoor="باز کردن گنجور نو", open_danesh="باز کردن دانش‌سرا", open_simorgh="ویکی سیمرغ",
     more_h="آزمایشگاه محصول",
-    more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و شبکهٔ فدرال.",
+    more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و پارکینگ همسایگی.",
     more=[
         ("night", "میز خدا", "دستیار گردانندهٔ مافیا: پخش نقش، اجرای شب، شمارش رأی. قانون‌ها داده‌اند، پس سناریوی تازه برنامه‌نویس لازم ندارد."),
         ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، زبان تمرین کنید یا منتور بگیرید. نسخهٔ اول زنده با Next.js و Supabase ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
         ("darang", "درنگ", "یک جملهٔ کوتاه فارسی بنویسید تا خوانش‌های پنهان و نوع ابهام آن را نشان دهد؛ منظورتان را انتخاب کنید و دو بازنویسی روشن بگیرید. مستقیم در مرورگر و با کلید خودتان."),
-        ("park", "ParkShare", "شبکه‌ای فدرال برای به‌اشتراک‌گذاشتن پارکینگ میان همسایه‌ها و ساختمان‌ها. ساکنان جا رزرو و آزاد می‌کنند، مدیر ساختمان قانون‌ها را می‌گذارد و هفت موتور تطبیق، درخواست‌ها را با جاهای خالی جور می‌کنند. هر جامعه اختیار داده‌های خودش را دارد."),
+        ("park", "ParkShare", "وب‌اپی ساده برای یک ساختمان مسکونی: همسایه‌ها جای پارکشان را برای چند ساعت یا چند روز، مثلاً برای مهمان، به هم قرض می‌دهند. رزرو فوری است و تأیید کسی لازم ندارد؛ صاحب جا محدودیت‌ها را تعیین می‌کند و اگر کار زودتر تمام شود، جا با یک ضربه آزاد می‌شود. نسخهٔ اول ساخته شده و قدم بعدی، اولین ساکنان است."),
     ],
     how_h="روش کار من",
     how_p="همین پنج قدم، چه تیم بیست نفر باشد چه یک نفر. این روزها بیشتر کد را هوش مصنوعی می‌نویسد؛ قضاوت در تعریف مسئله، مستندات و تست است.",
@@ -345,10 +345,12 @@ def mix(a, b, k):
     return "#" + "".join(f"{round(x + (y - x) * k):02X}" for x, y in zip(a, b))
 
 
-def pulse_line(t, k):
-    r = PULSE["rows"].get(k)
-    if not r or not r.get("last"):
+def pulse_line(t, *keys):
+    # A card that covers two products shows the newer of their two dates.
+    dated = [r for r in (PULSE["rows"].get(k) for k in keys) if r and r.get("last")]
+    if not dated:
         return ""
+    r = max(dated, key=lambda x: datetime.fromisoformat(x["last"]))
     d = datetime.fromisoformat(r["last"]).date()
     return f'<p class="pulse"><span>{t["last_change"]}: </span><time datetime="{r["last"]}" data-rel>{day_label(t, d)} {num(t, d.year)}</time></p>'
 
@@ -573,6 +575,7 @@ def home_page(t):
     lab = t["labels"]
     for f in t["features"]:
         k = f["key"]
+        covers = {"tik": ("tik", "poly"), "verse": ("verse", "bazaar")}.get(k, (k,))
         if f.get("phones"):
             shot = f'<div class="shot phones"><img src="{img}dour.webp" alt="{names["tik"]}" loading="lazy" width="390" height="780"><img src="{img}lang.webp" alt="{names["poly"]}" loading="lazy" width="390" height="780"></div>'
             title = f'{names["tik"]} & {names["poly"]}' if L == "en" else f'{names["tik"]} و {names["poly"]}'
@@ -612,7 +615,7 @@ def home_page(t):
 <div>
 <div class="meta">{pills}</div>
 <div class="title-row">{icons}<h3>{title}</h3></div>
-<p class="aka">{t["aka"]}: <span class="ltr">{f["aka"]}</span></p>{pulse_line(t, k)}
+<p class="aka">{t["aka"]}: <span class="ltr">{f["aka"]}</span></p>{pulse_line(t, *covers)}
 <p>{f["p"]}</p>
 <ul class="facts">{facts}</ul>
 {beta}
