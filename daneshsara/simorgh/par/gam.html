@@ -11,13 +11,66 @@
 <meta property="og:description" content="پژوهش دربارهٔ ۳۲۳ خیزشِ تاریخ چه می‌گوید — و برای هر جور آدمی، قدمِ ممکن چیست.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
-<link rel="stylesheet" href="assets/shell.css">
-<link rel="stylesheet" href="assets/page.css">
-<link rel="stylesheet" href="assets/tools.css">
-<script>window.SHELL_BASE="";window.SHELL_ASSETS="assets/";window.SHELL_OTHER="en/gam.html";</script>
-<script defer src="assets/art.js"></script>
-<script defer src="assets/shell.js"></script>
-<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style></head>
+<style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}</style><link rel="stylesheet" href="../../core/design/tokens.css">
+<style data-ds="par-unified">
+:root{
+  --lajvard:#1B3A6B;--firuze:var(--primary,#0A6B60);--shangarf:var(--err,#9F1239);--zar:#B07A22;
+  --ground:var(--paper);--surface-2:var(--surface-subtle);--text:var(--ink);--muted:var(--ink-2);
+  --shadow:0 2px 14px rgba(0,0,0,.06);--max:1060px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.85;overflow-x:clip}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+h1,h2,h3,h4{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-height:1.3;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+h2{font-size:clamp(1.4rem,3.1vw,2rem);margin-top:1.4em}
+a{color:var(--primary,#0A6B60)}
+.hero{padding:30px 0 22px;border-bottom:1px solid var(--line);background:var(--surface)}
+.hero .dek,.lede{color:var(--ink-2);max-width:70ch;line-height:1.9;margin:.4em 0 1em}
+.eyebrow,.kick{font-size:.78rem;font-weight:800;color:var(--primary,#0A6B60);margin:0 0 6px}
+.blk,section{padding:32px 0;border-bottom:1px solid var(--line)}
+.cta,.chips,.filters,.readbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.cta a,.chip,.readbar button{
+  font:inherit;font-size:.84rem;font-weight:700;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+  text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+}
+.cta a.main,.chip.on,.chip[aria-pressed="true"],.readbar button[aria-pressed="true"]{background:var(--primary,#0A6B60);border-color:var(--primary,#0A6B60);color:#fff}
+.filters input[type="search"]{flex:1 1 220px;font:inherit;font-size:.9rem;padding:8px 12px;border-radius:11px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.finds,.cards,.figs,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0}
+article,.card,.fig,.box,details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+article.cav,.warn{border-inline-start:4px solid var(--warn,#B45309);background:color-mix(in srgb,var(--warn,#B45309) 6%,var(--surface));padding:13px 16px;border-radius:12px}
+.src{font-size:.8rem;color:var(--ink-3);margin-top:8px}
+.art{display:none}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:var(--surface-subtle);font-weight:700}
+.pmap{position:relative;margin:18px 0 28px;padding:28px 34px 36px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.pmap .plane{position:relative;height:420px;border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(to right,transparent 49.8%,var(--line) 49.8%,var(--line) 50.2%,transparent 50.2%),linear-gradient(to bottom,transparent 49.8%,var(--line) 49.8%,var(--line) 50.2%,transparent 50.2%),var(--paper)}
+.pmap .ax{position:absolute;font-size:.75rem;font-weight:700;color:var(--ink-3)}
+.pmap .ay{top:6px;inset-inline-start:14px}.pmap .ax2{bottom:8px;inset-inline-end:14px}
+.pmap .end,.pmap .qq{position:absolute;font-size:.71rem;color:var(--ink-3);pointer-events:none}
+.pmap .q1{top:8px;right:10px;font-weight:700;color:var(--err,#9F1239)}.pmap .q2{top:8px;left:10px;font-weight:700;color:var(--warn,#B45309)}
+.pmap .q3{bottom:8px;right:10px}.pmap .q4{bottom:8px;left:10px}
+.pmap .e-tl,.pmap .e-bl,.pmap .e-lo,.pmap .e-hi{display:none}
+.pmap .dot{position:absolute;transform:translate(-50%,-50%);text-decoration:none;display:inline-flex;align-items:center;gap:4px;z-index:2}
+.pmap .dot i{width:13px;height:13px;border-radius:50%;background:var(--primary,#0A6B60);border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.22);display:block;flex:none}
+.pmap .dot.d-eco i{background:#B45309}.pmap .dot.d-health i{background:#0A6B60}.pmap .dot.d-housing i{background:#2A6F7A}.pmap .dot.d-psych i{background:#5B4B8A}.pmap .dot.d-safety i{background:#9F1239}.pmap .dot.d-edu i{background:#2F6B4F}
+.pmap .dot.hid i{outline:2px dashed var(--err,#9F1239);outline-offset:2px}
+.pmap .dot b{font-size:.69rem;background:color-mix(in srgb,var(--surface) 92%,transparent);padding:1px 5px;border-radius:6px;color:var(--ink);white-space:nowrap;border:1px solid var(--line)}
+.pmap .dot:hover{z-index:8}.pmap .dot.off{opacity:.12;pointer-events:none}
+.pmap .dot:hover b{border-color:var(--primary,#0A6B60);color:var(--primary,#0A6B60)}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pcard{scroll-margin-top:72px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--primary,#0A6B60);background:var(--surface)}
+.pcard.off{display:none}
+.pcard.hi{box-shadow:0 0 0 2.5px var(--zar)}
+.cbar{display:grid;gap:8px;margin:8px 0}
+.cbar .row{display:grid;grid-template-columns:110px 1fr 48px;gap:8px;align-items:center;font-size:.82rem}
+.cbar .trk{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.cbar .trk i{display:block;height:100%;border-radius:999px}
+footer.site{display:none!important}
+</style>
+</head>
 <body>
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>کارتِ تو — پَرِ سیمرغ</b></span></nav><script src="../../core/nav.js" defer></script>
 <div class="hero"><div class="wrap"><div class="grid">
@@ -115,7 +168,7 @@
 
   <div class="figs">
     <figure class="fig">
-      <div class="plot" data-art="chartSuccess"></div>
+      <div class="cbar"><div class="row"><b>خشونت‌پرهیز</b><div class="trk"><i style="width:53%;background:#0A6B60"></i></div><b>۵۳٪</b></div><div class="row"><b>مسلحانه</b><div class="trk"><i style="width:26%;background:#9F1239"></i></div><b>۲۶٪</b></div></div>
       <figcaption>
         از ۳۲۳ خیزشِ ثبت‌شده میانِ ۱۹۰۰ و ۲۰۰۶، خیزش‌های <b>خشونت‌پرهیز ۵۳٪</b> و
         خیزش‌های <b>مسلحانه ۲۶٪</b> به هدفِ اعلام‌شده‌شان رسیدند.
@@ -127,7 +180,7 @@
     </figure>
 
     <figure class="fig">
-      <div class="plot" data-art="dots35"></div>
+      <div class="cbar"><div class="row"><b>آستانهٔ مشاهده‌شده</b><div class="trk"><i style="width:35%;background:#B07A22"></i></div><b>۳٫۵٪</b></div></div>
       <figcaption>
         هزار نقطه؛ <b>۳۵ تای آن پررنگ است</b>. این یعنی سه و نیم درصد.
         در تاریخِ ثبت‌شده، هیچ خیزشی که این نسبت از جمعیت را به‌طور فعال و پیوسته به میدان آورده
@@ -145,7 +198,7 @@
     </div>
 
     <figure class="fig">
-      <div class="plot" data-art="waves"></div>
+      <div class="cbar"><div class="row"><b>آستانهٔ مشاهده‌شده</b><div class="trk"><i style="width:35%;background:#B07A22"></i></div><b>۳٫۵٪</b></div></div>
       <figcaption>
         از مشروطه تا امروز، <b>فاصلهٔ میانِ موج‌های اعتراضی کوتاه‌تر شده</b> — از ۷۲ سال به دو تا چهار سال.
         این خودش یک داده است: چیزی در حال انباشته‌شدن است، حتی وقتی هر موج «شکست» می‌خورد.
@@ -667,16 +720,40 @@
 })();
 </script>
 
-<footer class="site"><div class="wrap">
-  <p><b>پَرِ سیمرغ</b> — مجموعه‌ای دربارهٔ وضعیتِ امروزِ ایران، به زبانِ یک بازی و یک اسطوره.</p>
-  <p>هیچ نمادِ حزبی، دولتی یا دینی در این مجموعه به کار نرفته؛ همهٔ نمادها از شاهنامه و اسطوره‌های ایرانی‌اند. هیچ نقلِ‌قولی به شخصِ واقعی نسبت داده نشده مگر با منبع. برآوردهای هزینه <b>مدل</b> هستند، نه پیش‌بینی.</p>
-  <p>برای جست‌وجو در همهٔ مطالب، کلیدِ <code>/</code> را بزنید یا دکمهٔ «همهٔ مطالب» را.</p>
-</div></footer>
+
 <script>
 document.addEventListener("click",function(e){
   var a=e.target.closest("[data-open-shell]");
   if(a){e.preventDefault();var b=document.getElementById("tb-menu");if(b)b.click();}
 });
 </script>
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران</a> <span style="opacity:.6">(بعدی در همین بخش)</span> <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کامل بازی</a> <span style="opacity:.6">(قبلی)</span><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · متن اصلی · آخرین بررسی: 2026-11-24</span></nav></body>
+<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران</a> <span style="opacity:.6">(بعدی در همین بخش)</span> <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کامل بازی</a> <span style="opacity:.6">(قبلی)</span><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · متن اصلی · آخرین بررسی: 2026-11-24</span></nav>
+<section class="wrap" id="ds-story-finale" style="padding:26px 0 42px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+    <a class="chip on" href="../../sakht/fields.html">۱۵ صندلی تخصصی روز بعد (لایهٔ ۴) ←</a>
+    <a class="chip" href="../../core/hamyari.html">همیاری امروز و سفرهٔ محله ←</a>
+    <a class="chip" href="../birds.html">سازندهٔ هستهٔ ۵ نفره ←</a>
+    <a class="chip" href="en/gam.html">English Version</a>
+  </div>
+  <div data-ds-shelf data-scope="soc" data-title="منابع و متخصصانِ کنش مدنی و ایمنی شهروندی"></div>
+</section>
+<script src="../../core/lib-shelf.js" defer></script>
+<script>
+(function(){
+  const who = document.getElementById("who");
+  if (!who) return;
+  const bar = document.createElement("div");
+  bar.className = "filters";
+  bar.innerHTML = '<input type="search" id="gamSearch" placeholder="جست‌وجوی شغل یا قشر (مثلاً معلم، کاسب، دانشجو، مهاجر، پزشک…)" aria-label="جست‌وجوی کارت">';
+  who.insertBefore(bar, who.children[2] || who.firstChild);
+  const inp = document.getElementById("gamSearch");
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    who.querySelectorAll("article[id], .card[id], details[id]").forEach(el => {
+      el.style.display = (!q || el.textContent.toLowerCase().includes(q)) ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
 </html>

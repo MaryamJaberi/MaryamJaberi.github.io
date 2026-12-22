@@ -4,28 +4,32 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>بازی شهر، مافیای پیوسته و آزمون فریدون | ویکی سیمرغ | دانش‌سرا</title>
-<meta name="description" content="بازی راهبردی سه‌حالته بر پایهٔ ۱۰۱۴ ترنسکریپت سیمرغ: رویارویی با مافیای در سایه (۱۳۲۰–۱۳۵۷)، شکستن قفل مافیای حاکم (۱۴۰۵) و پردهٔ دوم «آزمون فریدون» در ۱۰۰ روز پس از تغییر.">
+<title>آزمایشگاه بازی‌های سیمرغ (تک‌نفره، شبیه‌ساز ۴۰۰ عامل و میز گروهی) | ویکی سیمرغ | دانش‌سرا</title>
+<meta name="description" content="سه ابزار زنده در یک آزمایشگاه: بازی سه‌حالتهٔ شهر (۱۳۲۰–۵۷، ۱۴۰۵ و ۱۰۰ روز اول)، شبیه‌ساز ۴۰۰ عاملِ شکستن تلهٔ سکوت (گرانووتر/کوران) و دروازهٔ میز بازی گروهی ۹۰ دقیقه‌ای.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <link rel="stylesheet" href="../core/fonts/fonts.css">
 <style>
 :root{--w:#5B4B8A;--gold:#B47A16;--ok:#2F6B4F;--err:#9F1239;--teal:#0A6B60}
+*{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);overflow-x:clip}
 main{padding-block:var(--s5) var(--s12)}
-h1{font-family:"Markazi Text",var(--font);font-size:clamp(1.9rem,4.6vw,3rem);margin:var(--s2) 0 var(--s2);line-height:1.25}
-h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);margin:var(--s6) 0 var(--s2);line-height:1.3}
-.lead{color:var(--ink-2);max-width:68ch;line-height:1.95;margin:0 0 var(--s4);font-size:.98rem}
-.ds-crumbs{align-items:center!important}
-@media(max-width:720px){
-  .ds-crumbs{gap:4px 6px!important;padding-block:5px!important}
-  .ds-crumbs .ds-layer,.ds-crumbs .ds-here,
-  .ds-crumbs>a:not(:last-of-type),.ds-crumbs>i:not(:last-of-type){display:none!important}
-  .ds-crumbs .ds-sb{margin-inline-start:auto!important}
-  .ds-crumbs .ds-mapb{margin-inline-start:0!important}
-}
+h1,h2,h3{font-family:"Markazi Text",var(--font);line-height:1.28}
+h1{font-size:clamp(1.9rem,4.5vw,2.9rem);margin:var(--s2) 0 var(--s2)}
+h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
+.lead{color:var(--ink-2);max-width:70ch;line-height:1.9;margin:0 0 var(--s4);font-size:.96rem}
 
-/* Scenario Mode Selector (narcissism.html quick-door clarity) */
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;margin:0 0 18px}
+/* Top Studio Tabs */
+.studio-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.stab{
+  font:inherit;font-size:.88rem;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-2);transition:.14s;
+}
+.stab:hover{border-color:var(--w);color:var(--ink)}
+.stab[aria-selected="true"]{background:var(--w);border-color:var(--w);color:#fff}
+.panel[hidden]{display:none}
+
+/* Scenario Mode Selector */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:10px;margin:0 0 16px}
 .mode{
   font:inherit;text-align:start;padding:13px 15px;border-radius:15px;cursor:pointer;
   border:1.5px solid var(--line-strong);border-inline-start:5px solid var(--mc,var(--w));
@@ -34,23 +38,23 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
 .mode:hover{transform:translateY(-1px);border-color:var(--mc,var(--w))}
 .mode[aria-pressed=true]{background:color-mix(in srgb,var(--mc,var(--w)) 11%,var(--surface));border-color:var(--mc,var(--w));box-shadow:var(--shadow-sm)}
 .mode small{font-size:.74rem;font-weight:700;color:var(--mc,var(--w))}
-.mode b{font-size:.98rem;line-height:1.45}
+.mode b{font-size:.96rem;line-height:1.45}
 .mode span{font-size:.8rem;color:var(--ink-2);line-height:1.65}
 
 .simorgh-top{
-  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
   padding:14px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;
   align-items:center;justify-content:space-between;gap:14px;
 }
-.simorgh-top svg{width:min(100%,300px);height:76px;display:block}
-.fstat{display:grid;gap:3px}
-.fstat b{font-size:1.45rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.simorgh-top svg{width:min(100%,280px);height:72px;display:block}
+.fstat{display:grid;gap:2px}
+.fstat b{font-size:1.4rem;color:var(--gold);font-variant-numeric:tabular-nums}
 .fstat span{font-size:.8rem;color:var(--ink-2)}
 .top-btns{display:flex;flex-wrap:wrap;gap:8px}
 
-.lay{display:grid;grid-template-columns:minmax(0,375px) minmax(0,1fr);gap:18px;align-items:start}
+.lay{display:grid;grid-template-columns:minmax(0,365px) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:880px){.lay{grid-template-columns:minmax(0,1fr)}}
-.hud{padding:16px;border-radius:18px;border:1px solid var(--line-strong);background:var(--surface);display:grid;gap:10px;position:sticky;top:54px}
+.hud{padding:16px;border-radius:16px;border:1px solid var(--line-strong);background:var(--surface);display:grid;gap:10px;position:sticky;top:56px}
 @media(max-width:880px){.hud{position:static}}
 .rd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.92rem}
 .dots{display:flex;gap:4px;direction:ltr}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}.dots i.on{background:var(--gold)}
@@ -61,19 +65,17 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
 .m b{font-weight:700;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.76rem}
 .sep{height:1px;background:var(--line)}
 
-/* Event Log & Alert */
-.ev{padding:11px 13px;border-radius:12px;background:var(--surface-subtle);font-size:.85rem;line-height:1.85;min-height:5.5em}
+.ev{padding:11px 13px;border-radius:12px;background:var(--surface-subtle);font-size:.85rem;line-height:1.85;min-height:5.2em}
 .ev .you{color:var(--teal);font-weight:700}
 .ev .foe{color:var(--err);font-weight:700}
 .ev .tip{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-strong);font-size:.78rem;color:var(--ink-2)}
 .shock-banner{
-  padding:12px 15px;border-radius:14px;margin-bottom:12px;
-  border:1.5px solid var(--err);background:color-mix(in srgb,var(--err) 9%,var(--surface));
-  font-size:.86rem;line-height:1.8;
+  padding:11px 14px;border-radius:14px;margin-bottom:12px;
+  border:1.5px solid var(--err);background:color-mix(in srgb,var(--err) 8%,var(--surface));
+  font-size:.85rem;line-height:1.8;
 }
 .shock-banner b{color:var(--err)}
 
-/* Action Cards */
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .acts[hidden]{display:none}
 @media(max-width:580px){.acts{grid-template-columns:1fr}}
@@ -81,36 +83,56 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
   font:inherit;text-align:start;padding:13px 14px;border-radius:14px;
   border:1px solid var(--line-strong);border-inline-start:5px solid var(--c,var(--teal));
   background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.68;
-  display:grid;gap:5px;min-height:112px;align-content:space-between;transition:.15s;
+  display:grid;gap:5px;min-height:108px;align-content:space-between;transition:.14s;
 }
 .a:hover:not([disabled]){border-color:var(--c,var(--teal));transform:translateY(-1px)}
 .a[disabled]{opacity:.52;cursor:not-allowed}
-.a b{font-size:.94rem;line-height:1.45}
-.a span{font-size:.8rem;color:var(--ink-2)}
+.a b{font-size:.93rem;line-height:1.45}
+.a span{font-size:.79rem;color:var(--ink-2)}
 .a small{font-size:.73rem;color:var(--c,var(--teal));font-weight:700}
 .a.locked small{color:var(--ink-3)}
-.a .tag-src{font-size:.7rem;color:var(--ink-3);font-weight:500}
+.a .tag-src{font-size:.7rem;color:var(--ink-3)}
 
-/* End Screen & Act II Bridge */
-.end{padding:20px;border-radius:18px;border:2px solid var(--k,var(--gold));background:var(--surface);line-height:1.95;display:grid;gap:12px}
+.end{padding:20px;border-radius:16px;border:2px solid var(--k,var(--gold));background:var(--surface);line-height:1.9;display:grid;gap:12px}
 .end h2{margin:0;color:var(--k,var(--gold))}
 .btn{
-  font:inherit;font-size:.86rem;font-weight:700;padding:9px 18px;border-radius:999px;
+  font:inherit;font-size:.84rem;font-weight:700;padding:8px 16px;border-radius:999px;
   border:0;background:var(--w);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
 }
-.btn.gold{background:var(--gold)} .btn.ok{background:var(--ok)}
+.btn.ok{background:var(--ok)} .btn.teal{background:var(--teal)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong)}
-.btn.ghost:hover{border-color:var(--w);color:var(--w)}
+.btn.ghost:hover{border-color:var(--w);color:var(--w);text-decoration:none}
 
-/* Source Pills & Simple Explanation Table */
 .src-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .src-pill{
-  display:inline-flex;align-items:center;gap:5px;font-size:.74rem;padding:3px 10px;
+  display:inline-flex;align-items:center;gap:5px;font-size:.73rem;padding:3px 10px;
   border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);
-  color:var(--ink-2);text-decoration:none;transition:.14s;
+  color:var(--ink-2);text-decoration:none;transition:.13s;
 }
 .src-pill:hover{border-color:var(--teal);color:var(--teal)}
 .src-pill b{color:var(--ink);font-weight:650}
+
+/* Tab 2: Granovetter 400-Agent Canvas Lab */
+.gran-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.gran-grid{grid-template-columns:1fr}}
+.card-box{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:grid;gap:12px}
+.sl-row{display:grid;gap:4px;font-size:.88rem}
+.sl-row div{display:flex;justify-content:space-between;font-weight:700}
+.sl-row output{color:var(--teal)}
+.sl-row input{width:100%;direction:ltr;accent-color:var(--teal)}
+#granCanvas{width:100%;height:300px;display:block;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kpi{padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:.78rem}
+.kpi b{display:block;font-size:1.25rem;color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* Tab 3: Meet Launchpad & Metaphor Limits */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.lim-card{padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--teal);background:var(--surface);display:grid;gap:6px;font-size:.86rem;line-height:1.8}
+.lim-card.brk{border-inline-start-color:var(--err)}
+.lim-card b{font-size:.95rem;color:var(--ink)}
+.lim-card small{font-size:.75rem;font-weight:700;color:var(--teal)}
+.lim-card.brk small{color:var(--err)}
+
 .cmp-box{margin-top:24px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
 .cmp-box table{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.8}
 .cmp-box th,.cmp-box td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
@@ -118,81 +140,151 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
 .red{padding:12px 16px;border-radius:14px;border:1.5px dashed var(--warn);font-size:.84rem;line-height:1.9;margin-top:18px;background:var(--surface)}
 </style>
 </head>
-<body>
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>بازی شهر، مافیای پیوسته و آزمون فریدون</b></span></nav><script src="../core/nav.js" defer></script>
+<body data-ds-disc="soc">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>آزمایشگاه بازی‌های سیمرغ (تک‌نفره، شبیه‌ساز ۴۰۰ عامل و میز گروهی)</b></span></nav><script src="../core/nav.js" defer></script>
 <main class="wrap" id="main">
-  <h1>بازی «شهر، مافیای پیوسته و آزمون فریدون»</h1>
-  <p class="lead">در روایت تازهٔ سیمرغ (بر پایهٔ <strong>۱۰۱۴ ترنسکریپت</strong>)، مافیا نه یک حادثهٔ ناگهانی در ۱۳۵۷، بلکه شبکه‌ای پیوسته است: پیش از ۵۷ <strong>مافیای در سایه</strong> بود، پس از ۵۷ <strong>مافیای حاکم</strong> شد، و فردای تغییر هم در <strong>آزمون فریدون</strong> (کَندرو، شکاف سلم و تور، و بهار دروغین) می‌تواند برگردد. یکی از ۳ سناریوی زیر را بازی کن:</p>
+  <h1>آزمایشگاه بازی‌های سیمرغ</h1>
+  <p class="lead">به‌جای خواندنِ مقاله‌های طولانی دربارهٔ نظریهٔ بازی، سه تجربهٔ تعاملی زیر را امتحان کن: <strong>بازی سه‌حالتهٔ شهر</strong> (بر پایهٔ ۱٬۱۴۰ ترنسکریپت)، <strong>شبیه‌ساز ۴۰۰ عاملِ شکستن تلهٔ سکوت</strong> و <strong>میز گروهی ۹۰ دقیقه‌ای</strong> به‌همراه نقدِ صادقانهٔ جاهایی که استعارهٔ مافیا می‌شکند.</p>
 
-  <div class="modes" role="group" aria-label="انتخاب سناریوی بازی">
-    <button type="button" class="mode" data-mode="shadow57" aria-pressed="false" style="--mc:#B45309">
-      <small>فصل ۰ · تاریخ زنده (۱۳۲۰–۱۳۵۷)</small>
-      <b>۱ · رویارویی با «مافیای در سایه»</b>
-      <span>۶ نوبت: ببین چرا بستن احزاب سکولار، مصونیت ترور فداییان اسلام و اتحاد سرخ‌وسیاه در ۵۷ دولت را به شبکهٔ پنهان داد.</span>
-    </button>
-    <button type="button" class="mode" data-mode="act1" aria-pressed="true" style="--mc:#5B4B8A">
-      <small>پردهٔ اول · ایران ۱۴۰۵ (۱۰ نوبت)</small>
-      <b>۲ · شکستن قفلِ مافیای حاکم</b>
-      <span>با الاکلنگ قدرت/اقتدار (ملکیان)، مهر در برابر ترس (وکیلی) و هسته‌های ریزوماتیک (سرگلزایی) در برابر سم‌پاشی «این از ماست» بازی کن.</span>
-    </button>
-    <button type="button" class="mode" data-mode="act2" aria-pressed="false" style="--mc:#0A6B60">
-      <small>پردهٔ دوم · ۱۰۰ روز پس از سقوط ضحاک (۶ نوبت)</small>
-      <b>۳ · آزمون فریدون و ۷ رکن «روز بعد»</b>
-      <span>سقوط ضحاک پایان کار نیست! جلوی چاپلوسی کَندرو، برادرکشی سلم و تور، ابرتورم و بهار دروغین کرهٔ جنوبی را بگیر.</span>
-    </button>
+  <div class="studio-tabs" role="tablist" aria-label="بخش‌های آزمایشگاه بازی">
+    <button type="button" class="stab" role="tab" aria-selected="true" data-tab="city">۱ · بازی سه‌حالتهٔ شهر (تک‌نفره)</button>
+    <button type="button" class="stab" role="tab" aria-selected="false" data-tab="gran">۲ · شبیه‌ساز ۴۰۰ عاملِ شکستن سکوت</button>
+    <button type="button" class="stab" role="tab" aria-selected="false" data-tab="group">۳ · میز گروهی ۹۰ دقیقه‌ای و حدود استعاره</button>
   </div>
 
-  <div class="simorgh-top">
-    <svg id="simSvg" viewBox="0 0 340 84" role="img" aria-label="سی پر سیمرغ"></svg>
-    <div class="fstat">
-      <span id="topTitle">پرهای روشن‌شدهٔ سیمرغ</span>
-      <b id="fCount">۴ از ۳۰</b>
-      <span id="fogTxt">مهِ تنهایی: ۶۰٪</span>
+  <!-- TAB 1: 3-MODE CITY GAME -->
+  <section class="panel" id="panel-city">
+    <div class="modes" role="group" aria-label="انتخاب سناریوی بازی">
+      <button type="button" class="mode" data-mode="shadow57" aria-pressed="false" style="--mc:#B45309">
+        <small>فصل ۰ · تاریخ زنده (۱۳۲۰–۱۳۵۷)</small>
+        <b>۱ · رویارویی با «مافیای در سایه»</b>
+        <span>۶ نوبت: ببین چرا بستن احزاب سکولار، مصونیت ترور و اتحاد سرخ‌وسیاه در ۵۷ دولت را به شبکهٔ پنهان داد.</span>
+      </button>
+      <button type="button" class="mode" data-mode="act1" aria-pressed="true" style="--mc:#5B4B8A">
+        <small>پردهٔ اول · ایران ۱۴۰۵ (۱۰ نوبت)</small>
+        <b>۲ · شکستن قفلِ مافیای حاکم</b>
+        <span>با ترازوی قدرت/اقتدار (ملکیان)، همبستگی در برابر ترس (وکیلی) و هسته‌های افقی ۵ نفره قفل امروز را بشکن.</span>
+      </button>
+      <button type="button" class="mode" data-mode="act2" aria-pressed="false" style="--mc:#0A6B60">
+        <small>پردهٔ دوم · ۱۰۰ روز اول پس از تغییر (۶ نوبت)</small>
+        <b>۳ · آزمون ۱۰۰ روزِ اول و ۷ رکن «روز بعد»</b>
+        <span>تغییر حاکم پایان کار نیست! جلوی بازگشت کارگزاران قدیم (بهار دروغین کرهٔ ۱۹۷۹)، شکاف برندگان و شوک ابرتورم را بگیر.</span>
+      </button>
     </div>
-    <div class="top-btns">
-      <button type="button" class="btn ghost" id="btnReset">شروع دوباره ↻</button>
-      <a class="btn" href="par/evolution.html">اطلس تحول مافیای پیوسته ←</a>
-    </div>
-  </div>
 
-  <div class="lay">
-    <aside class="hud" aria-live="polite">
-      <div class="rd"><span id="rd"></span><span class="dots" id="dots"></span></div>
-      <div class="grp"><span id="grpA">وضعیت جامعه و سرمایهٔ مدنی</span><span id="fogBadge"></span></div>
-      <div id="cMeters"></div>
-      <div class="sep"></div>
-      <div class="grp"><span id="grpB">ساختار شبکهٔ مافیا / خطر بازگشت</span></div>
-      <div id="rMeters"></div>
-      <div class="sep"></div>
-      <div class="ev" id="ev"></div>
-    </aside>
-    <div>
-      <div id="shockHost"></div>
-      <div class="acts" id="acts"></div>
-      <div id="end"></div>
+    <div class="simorgh-top">
+      <svg id="simSvg" viewBox="0 0 340 84" role="img" aria-label="سی پَرِ همبستگی"></svg>
+      <div class="fstat">
+        <span id="topTitle">سطح همبستگیِ روشن‌شده</span>
+        <b id="fCount">۴ از ۳۰</b>
+        <span id="fogTxt">مهِ تنهایی: ۶۰٪</span>
+      </div>
+      <div class="top-btns">
+        <button type="button" class="btn ghost" id="btnReset">شروع دوباره ↻</button>
+        <a class="btn teal" href="par/evolution.html">اطلس تحول ۲۰ ایستگاه ←</a>
+      </div>
     </div>
-  </div>
 
-  <section class="cmp-box" aria-label="منطق علمی بازی به زبان ساده">
-    <h2 style="margin-top:0">به زبان خیلی ساده: چه قوانینی از دل ۱۰۱۴ ترنسکریپت در این بازی چیده شده؟</h2>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th>مفهوم در بازی</th><th>تلهٔ رایج (چرا می‌بازیم؟)</th><th>پادزهر علمی در ترنسکریپت‌ها</th></tr></thead>
-        <tbody>
-          <tr><td><b>الاکلنگ قدرت و اقتدار</b></td><td>تصور اینکه هرچه خشونت و سلاح بیشتر شود، پیروزی سریع‌تر است.</td><td>به بیان <b>مصطفی ملکیان</b>، هر بار مافیا از قدرت مادی (سرکوب) استفاده کند، اقتدار معنوی‌اش سقوط می‌کند؛ اما اگر میدان مسلحانه شود، «بی‌رحم‌ترین جناح» برنده می‌شود و فردا سلاح را به سوی مردم می‌گیرد.</td></tr>
-          <tr><td><b>مهر در برابر ترس و خشم</b></td><td>سیاستِ صرفاً خشمگینانه و دوقطبی‌ساز میان مخالفان.</td><td>به بیان <b>شروین وکیلی</b>، ترس و خشم هر دو روی سکهٔ «انقباض»اند و انرژی را در وضع موجود قفل می‌کنند؛ «مهرِ دروغ‌شکن» و «شگفتی» موتور گشایش‌اند.</td></tr>
-          <tr><td><b>سم‌پاشی «این از ماست»</b></td><td>پارانویای داخلی، خالص‌سازی و تهمت به کنشگران دیگر.</td><td><b>داروین صبوری</b> نشان می‌دهد آخرین سلاح توتالیتاریسم علیه کنشگران خوش‌نام، زمزمهٔ «این از خودمونه» است تا حمایت اجتماعی‌شان را بخشکاند (هم‌راستا با مثلث کارپمن در پروندهٔ خودشیفتگی).</td></tr>
-          <tr><td><b>ارزش‌شبکه و آزمون فریدون</b></td><td>دعوای شکل حکومت پیش از پیروزی (تلهٔ اُحُد) یا بی‌نهادی پس از سقوط ضحاک.</td><td><b>محمدرضا سرگلزایی</b> و <b>سجاد فتاحی</b>: پیش از صندوق رأی رقبا «مکمل» هم‌اند؛ و فردای تغییر بدون ۷ رکن نهادی (قضائیهٔ مستقل، بانک مرکزی مستقل، مهستان و قفل ضدعزل)، کَندرو و شکاف سلم و تور مافیای تازه می‌سازند.</td></tr>
-        </tbody>
-      </table>
+    <div class="lay">
+      <aside class="hud" aria-live="polite">
+        <div class="rd"><span id="rd"></span><span class="dots" id="dots"></span></div>
+        <div class="grp"><span id="grpA">وضعیت جامعه و سرمایهٔ مدنی</span><span id="fogBadge"></span></div>
+        <div id="cMeters"></div>
+        <div class="sep"></div>
+        <div class="grp"><span id="grpB">ساختار شبکهٔ مافیا / خطر بازگشت</span></div>
+        <div id="rMeters"></div>
+        <div class="sep"></div>
+        <div class="ev" id="ev"></div>
+      </aside>
+      <div>
+        <div id="shockHost"></div>
+        <div class="acts" id="acts"></div>
+        <div id="end"></div>
+      </div>
     </div>
-    <div id="pageSources" class="src-row" style="margin-top:12px"></div>
+
+    <section class="cmp-box" aria-label="منطق علمی بازی به زبان ساده">
+      <h2 style="margin-top:0">به زبان ساده: ۴ قانونِ علمی پشتِ این بازی (با پیوند به لایهٔ ۱ و ۴)</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>قانون علمی</th><th>تلهٔ رایج (چرا قفل می‌مانیم؟)</th><th>پادزهر در لایه‌های ۱ تا ۴ دانش‌سرا</th></tr></thead>
+          <tbody>
+            <tr><td><b>ترازوی قدرت و اقتدار</b></td><td>تصور اینکه هرچه خشونت و سلاح بیشتر شود، پیروزی سریع‌تر است.</td><td>به بیان <b>مصطفی ملکیان</b>، سرکوب اقتدار اخلاقی مافیا را می‌ریزد؛ اما مسلح‌شدن میدان «بی‌رحم‌ترین جناح» را برنده می‌کند ← <a href="../soc/">ویکی جامعه (مقاومت مدنی)</a></td></tr>
+            <tr><td><b>تلهٔ سکوت و همبستگی</b></td><td>سیاستِ صرفاً خشمگینانه و بی‌اعتمادیِ پنهان میان اکثریت.</td><td><b>تیمور کوران</b> و <b>شروین وکیلی</b>: ترس و خشم هر دو انقباض می‌آورند؛ هم‌صدایی کم‌خطر مهِ اتاق تاریک را می‌شکند ← <a href="../psy/relations.html">تاب‌آوری و مرزها (لایهٔ ۱)</a></td></tr>
+            <tr><td><b>عملیات سم‌پاشی «این از ماست»</b></td><td>پارانویای داخلی، خالص‌سازی و برچسب‌زدن به کنشگران دیگر.</td><td><b>داروین صبوری</b> و <b>دکتر مکری</b>: «نقد رفتار به‌جای برچسب زدن به آدم‌ها» پادزهر مشترک خانواده و سیاست است ← <a href="../psy/narcissism.html">پروندهٔ کنترل (لایهٔ ۱)</a></td></tr>
+            <tr><td><b>آزمون ۱۰۰ روزِ اول (مانعِ بهار دروغین)</b></td><td>دعوای شکل حکومت پیش از پیروزی یا بی‌نهادی پس از تغییر.</td><td>تجربهٔ <b>کرهٔ جنوبی ۱۹۷۹</b> و <b>۷ رکن روز بعد</b>: استقلال قضائیه، بانک مرکزی و قانون اساسی ساده پیش از گذار ← <a href="../sakht/constitution.html">کارگاه قانون اساسی (لایهٔ ۴)</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="pageSources" class="src-row" style="margin-top:12px"></div>
+    </section>
   </section>
 
-  <div class="red"><b>این یک مدل آموزشی–تحلیلی (🔵) است، نه پیش‌بینی آینده یا دستور کار.</b> هدفش لمس کردنِ مکانیزم‌های واقعی از دل ۱۰۱۴ ترنسکریپت است: چرا مافیای در سایه در ۵۷ پیروز شد، چرا امروز با اکثریت ناراضی میز قفل است، و چرا بدون نهادسازیِ «روز بعد»، پیروزی شب به شکست صبح می‌انجامد.</div>
+  <!-- TAB 2: 400-AGENT GRANOVETTER / KURAN THRESHOLD SIMULATOR -->
+  <section class="panel" id="panel-gran" hidden>
+    <div class="gran-grid">
+      <div class="card-box">
+        <h2 style="margin:0">شبیه‌ساز ۴۰۰ شهروند (مدل آستانهٔ گرانووتر و کوران)</h2>
+        <p style="margin:0;font-size:.86rem;color:var(--ink-2);line-height:1.8">هر نقطه یکی از ۴۰۰ شهروند است که «آستانهٔ همراهی» خودش را دارد (مثلاً فقط وقتی حاضر است حرکت کند که ببیند حداقل ۳۰٪ دیگران هم همراهند). سه لغزنده را تکان بده تا ببینی چرا گاهی با کوچک‌ترین تغییرِ شفافیت، کل شهر ناگهان از سکوت به هم‌صدایی می‌رسد — یا برعکس!</p>
+        <div class="sl-row">
+          <div><label for="slFear">میانگین ترس و هزینهٔ فردی</label><output id="outFear">۵۲٪</output></div>
+          <input type="range" id="slFear" min="15" max="85" value="52">
+        </div>
+        <div class="sl-row">
+          <div><label for="slSpread">تنوع آستانه‌ها در جامعه</label><output id="outSpread">۲۴</output></div>
+          <input type="range" id="slSpread" min="5" max="45" value="24">
+        </div>
+        <div class="sl-row">
+          <div><label for="slVis">شفافیت و شکستن سانسور (ضدِ مه)</label><output id="outVis">۳۵٪</output></div>
+          <input type="range" id="slVis" min="5" max="100" value="35">
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn teal" id="btnGranRun">بازتولید جمعیت جدید ↻</button>
+          <button type="button" class="btn ghost" id="btnGranCascade">تستِ «شکستن مه» (شفافیت ۸۵٪)</button>
+        </div>
+        <div class="kpi-strip" id="granKpis"></div>
+        <p style="margin:0;font-size:.8rem;color:var(--ink-3)">پیوند علمی در لایهٔ ۱: <a href="../soc/#threshold-models-of-collective-behaviour">مدل آستانهٔ گرانووتر</a> · <a href="../soc/#preference-falsification">تحریف ترجیحات کوران</a> · <a href="poll.html">نبض میز (سنجش انتظار جمعی)</a></p>
+      </div>
+      <div class="card-box">
+        <canvas id="granCanvas" width="760" height="320" aria-label="شبیه‌سازی ۴۰۰ شهروند در برابر آستانه کنش جمعی"></canvas>
+        <div id="granExplain" style="font-size:.88rem;line-height:1.85;color:var(--ink-2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 90-MIN GOOGLE MEET GAME + WHERE THE METAPHOR BREAKS -->
+  <section class="panel" id="panel-group" hidden>
+    <div class="card-box" style="border-inline-start:5px solid var(--teal);margin-bottom:18px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <span style="font-size:.75rem;font-weight:800;color:var(--teal)">بازیِ گروهیِ آمادهٔ اجرا · ۶ تا ۱۲ نفر · ۹۰ دقیقه روی گوگل‌میت یا حضوری</span>
+          <h2 style="margin:4px 0">میز «مافیای وارونه» — بازیِ واقعی برای دوستان، خانواده یا منتقدان</h2>
+          <p style="margin:0;font-size:.88rem;color:var(--ink-2);max-width:68ch">در مافیای عادی مافیا پنهان است؛ اما در «مافیای وارونه» همه از دقیقهٔ اول می‌دانند دو کارتِ مافیا کیستند، ولی چراغِ شهر خاموش است! کنسول گردانندهٔ آماده شامل توزیع نقشِ خودکار، متنِ خواندنیِ گرداننده، «آینهٔ تفرقه در برابر پل‌سازی»، ۵ کارت رویدادِ غافلگیرکننده و تایمر است.</p>
+        </div>
+        <a class="btn teal" href="meet.html" style="padding:11px 22px;font-size:.94rem">ورود به کنسول میز گروهی (گوگل‌میت) ←</a>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi"><b>۷ نقش آماده</b>توزیع خودکار و کپیِ کارت برای هر بازیکن</div>
+        <div class="kpi"><b>آینهٔ دقیقهٔ ۵۵</b>شمارشگر زندهٔ تهمت در برابر پل‌سازی</div>
+        <div class="kpi"><b>۵ کارت غافلگیری</b>قطعی اینترنت، شایعه، تهدید انتقام…</div>
+        <div class="kpi"><b>۱۰۰٪ محلی</b>هیچ اسم و داده‌ای به سرور نمی‌رود</div>
+      </div>
+    </div>
+
+    <h2>صداقتِ علمی: ۸ جایی که استعارهٔ «بازی مافیا» با واقعیت فرق دارد و می‌شکند</h2>
+    <p class="lead">بازی برای <em>فهمیدنِ مکانیزم‌ها</em> ساخته شده، نه برای ساده کردنِ واقعیتِ تلخِ ایران. این ۸ تفاوت کلیدی را همیشه کنار بازی نگه دار (برگرفته از پروندهٔ نقادانهٔ سیمرغ):</p>
+    <div class="grid-2" id="limitsGrid"></div>
+  </section>
+
+  <div class="red"><b>مدل آموزشی–تحلیلی (🔵) — نه پیش‌بینی و نه نسخهٔ پرخطر:</b> همهٔ ابزارهای این صفحه کاملاً آفلاین روی دستگاه خودت کار می‌کنند و هدفشان درک سازوکارهای علمیِ قفل و گذار (بر پایهٔ ۱٬۱۴۰ ترنسکریپت و لایه‌های ۱ تا ۴) است.</div>
+
+  <section id="ds-story-finale" style="margin-top:26px">
+    <div data-ds-shelf data-scope="soc" data-title="منابع، کتاب‌ها و متخصصانِ نظریهٔ بازی و کنش جمعی"></div>
+  </section>
 </main>
 
 <script src="assets/simorgh-sources.js"></script>
+<script src="../core/lib-shelf.js" defer></script>
 <script>
 (() => {
   "use strict";
@@ -202,19 +294,24 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
   const fuzzy = (val, fog) => fog <= 16 ? fa(val) + "٪" : `${fa(clamp(val - Math.round(fog * .28)))} تا ${fa(clamp(val + Math.round(fog * .28)))}؟`;
   const srcPills = ids => window.SimorghSources ? window.SimorghSources.renderPillList(ids, "") : "";
 
-  let mode = "act1", s = {}, round = 1, maxRounds = 10, over = false, retreatStreak = 0, lastShock = null;
+  /* ── TOP STUDIO TABS ── */
+  function openTab(name) {
+    document.querySelectorAll(".stab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+    document.querySelectorAll(".panel").forEach(p => { p.hidden = (p.id !== "panel-" + name); });
+    if (name === "gran") drawGran();
+  }
+  document.querySelectorAll(".stab").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
 
-  /* ── 3 SCENARIO CONFIGS ── */
+  /* ── TAB 1: 3-MODE CITY GAME (ZERO SHAHNAMEH CLUTTER) ── */
+  let mode = "act1", s = {}, round = 1, maxRounds = 10, over = false, lastShock = null;
+
   const CONFIGS = {
     shadow57: {
       maxRounds: 6,
       title: "توانِ بازدارندگی مدنی در برابر مافیای در سایه",
       grpA: "ستون‌های جامعهٔ باز (۱۳۲۰–۱۳۵۷)",
       grpB: "رشد مافیای در سایه (هدف: مهار شبکه زیر ۵۵٪)",
-      init: () => ({
-        K: 42, T: 38, O: 32, G: 36, F: 35, fog: 25,
-        H: 22, R: 28, E: 25, won: false
-      }),
+      init: () => ({ K: 42, T: 38, O: 32, G: 36, F: 35, fog: 25, H: 22, R: 28, E: 25, won: false }),
       cMeters: [
         ["K", "احزاب و رسانهٔ آزاد", "#5B4B8A"],
         ["T", "اعتماد بازار و شهر به دولت", "#0A6B60"],
@@ -227,9 +324,9 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
         ["R", "شبکهٔ مسجد–بازار–خمس", "#A8481A"],
         ["E", "اتحاد سرخ‌وسیاه (چپ+اسلام‌گرا)", "#7A4B2A"]
       ],
-      intro: "سال ۱۳۳۰ است. مافیای عقیدتی هنوز دولت را ندارد اما در ۳ بال فعال است (بروجردی خاموش، کاشانی سیاسی، فداییان اسلام مسلح). ببین آیا می‌توانی در ۶ نوبت از تسخیر ۵۷ جلوگیری کنی، یا خطاهای تاریخی تکرار می‌شود!",
+      intro: "سال ۱۳۳۰ است. مافیای عقیدتی هنوز دولت را ندارد اما در ۳ بال فعال است (حوزهٔ خاموش، منبر سیاسی، فداییان اسلام مسلح). ببین آیا می‌توانی در ۶ نوبت از تسخیر ۵۷ جلوگیری کنی، یا خطاهای تاریخی تکرار می‌شود!",
       acts: [
-        { t: "گشودن فضای احزاب سکولار و آشتی ایران‌گرایان", d: "ممانعت از حذف دوحزبی و ترمیم شکاف میان دولت نوساز و ملی‌گرایان (جلوگیری از انحصار شبکهٔ مسجد).", c: "#0A6B60", src: ["ft-sr-57", "sr-triangle"],
+        { t: "گشودن فضای احزاب سکولار و آشتی ملی‌گرایان", d: "ممانعت از حذف دوحزبی و ترمیم شکاف میان دولت نوساز و نیروهای قانونی (جلوگیری از انحصار شبکهٔ مسجد).", c: "#0A6B60", src: ["ft-sr-57", "sr-triangle"],
           ok: () => true, req: () => "آماده — پادزهر خلأ حزبی",
           run: () => { s.K += 18; s.O += 16; s.E -= 12; s.R -= 6; return "احزاب مدنیِ مستقل جان گرفتند؛ شبکهٔ مسجد دیگر تنها بلندگوی جامعه نیست."; } },
         { t: "برخورد قاطعِ قضایی با ترور (نه عفو و وثیقه)", d: "پرهیز از عادی‌سازی ترور کسروی و رزم‌آرا و بستن مصونیتِ «یک گونی سند» در دادگاه قانونی.", c: "#2F6B4F", src: ["et-navab", "pr-guni"],
@@ -238,7 +335,7 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
         { t: "نوسازی تدریجی با گفت‌وگو و احترام به بازار", d: "پرهیز از یورش «مبارزه با گران‌فروشی» و شتاب‌زدگیِ فرهنگی که بازار سنتی را به دامن مؤتلفه می‌راند.", c: "#2A6F7A", src: ["gn-mosques", "ft-hijab"],
           ok: () => true, req: () => "آماده — جداسازی بازار از مافیا",
           run: () => { s.T += 18; s.R -= 16; s.F -= 8; return "بازار سنتی از شبکهٔ تندرو جدا شد و منبع مالی مؤتلفه خشک‌تر شد."; } },
-        { t: "گفت‌وگوی آزادِ فلسفی به‌جای سانسور و میدان دادن به رادیکالیسم", d: "به جای تساهل تاکتیکی ساواک با ایدئولوژی‌های تند برای مهار چپ، اجازهٔ نقد آزاد فکری بده.", c: "#5B4B8A", src: ["ds-shariati", "ds-redblack"],
+        { t: "گفت‌وگوی آزادِ فلسفی به‌جای سانسور و میدان دادن به رادیکالیسم", d: "به‌جای تساهل تاکتیکی ساواک با ایدئولوژی‌های تند برای مهار چپ، اجازهٔ نقد آزاد فکری بده.", c: "#5B4B8A", src: ["ds-shariati", "ds-redblack"],
           ok: () => s.K >= 40, req: () => s.K >= 40 ? "آماده — شکستن اتحاد سرخ‌وسیاه" : "قفل: نیاز به احزاب و رسانهٔ آزاد ≥ ۴۰",
           run: () => { s.E -= 22; s.O += 10; s.F -= 10; return "نقد آزادِ روشنفکری مانع جوش‌خوردنِ مارکسیسم و اسلام سیاسی (اتحاد سرخ‌وسیاه) شد."; } },
         { t: "تک‌حزبی کردن نظام (حزب رستاخیز ۱۳۵۳)!", d: "خطای واقعی ۱۳۵۳: همه را زیر یک حزب ببند و بازار را با برچسب گران‌فروشی بکوب — ببین چه می‌شود!", c: "#9F1239", src: ["sr-triangle", "gn-mosques"],
@@ -258,7 +355,7 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
         const threat = Math.round((s.H + s.R + s.E) / 3);
         if (threat >= 68 || s.T <= 10 || s.K <= 10) {
           return { done: true, win: false, col: "#9F1239", h: "بهمن ۱۳۵۷: مافیای در سایه دولت را تسخیر کرد!",
-            p: "دقیقاً به همان دلیل که ترنسکریپت‌ها نشان می‌دهند: بستن احزاب سکولار، ناراضی کردن بازار، عادی‌سازی ترور و اتحاد سرخ‌وسیاه باعث شد منسجم‌ترین شبکهٔ غیررسمی در لحظهٔ بحران همه‌چیز را ببلعد.",
+            p: "بستن احزاب سکولار، ناراضی کردن بازار، عادی‌سازی ترور و اتحاد سرخ‌وسیاه باعث شد منسجم‌ترین شبکهٔ غیررسمی در لحظهٔ بحران همه‌چیز را ببلعد.",
             refs: ["sr-triangle", "gn-mosques", "ds-redblack", "sr-khalkhali"] };
         }
         if (round > maxRounds) {
@@ -275,17 +372,14 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
 
     act1: {
       maxRounds: 10,
-      title: "پرهای روشن‌شدهٔ سیمرغ (پردهٔ اول: شکستن قفل)",
+      title: "پیشرفتِ همبستگیِ مدنی (پردهٔ اول: شکستن قفل)",
       grpA: "وضعیت شهر و سرمایهٔ مدنی",
       grpB: "سه‌لایهٔ مافیای حاکم (هدف: ریزش خصولتی و بدنه ≤ ۴۰٪)",
-      init: () => ({
-        K: 26, T: 30, O: 16, G: 14, F: 70, fog: 62,
-        H: 95, R: 84, E: 74, won: false
-      }),
+      init: () => ({ K: 26, T: 30, O: 16, G: 14, F: 70, fog: 62, H: 95, R: 84, E: 74, won: false }),
       cMeters: [
         ["K", "هم‌صدایی و شفافیت (ضدِ مه)", "#5B4B8A"],
-        ["T", "مهر و هم‌رقابتی (ضدِ دوئل)", "#0A6B60"],
-        ["O", "هسته‌های ریزوماتیک", "#2A6F7A"],
+        ["T", "همبستگی و هم‌رقابتی (ضدِ دوئل)", "#0A6B60"],
+        ["O", "هسته‌های افقی ۵ نفره", "#2A6F7A"],
         ["G", "اقتدار اخلاقی و تضمین فردا", "#2F6B4F"],
         ["F", "ترس، خشم و پارانویا (انقباض)", "#9F1239"]
       ],
@@ -294,37 +388,37 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
         ["R", "کارتل‌های خصولتی–رانتی", "#A8481A"],
         ["E", "بدنهٔ اداری و مأمورِ ناچار", "#7A4B2A"]
       ],
-      intro: "ایران ۱۴۰۵: اکثریت ناراضی‌اند اما «مهِ تنهایی»، ترس/خشم انقباضی و سم‌پاشی «این از ماست» میز را قفل کرده. با ابزارهای علمیِ ترنسکریپت‌ها قفل را بشکن تا وارد پردهٔ دوم (آزمون فریدون) شوی!",
+      intro: "ایران ۱۴۰۵: اکثریت ناراضی‌اند اما «مهِ تنهایی»، ترس/خشم انقباضی و سم‌پاشی «این از ماست» میز را قفل کرده. با ابزارهای علمیِ بازی قفل را بشکن تا وارد پردهٔ دوم (آزمون ۱۰۰ روز اول) شوی!",
       acts: [
-        { t: "هم‌صدایی کم‌خطر و آیینِ مهر (ساعت ۶ کره)", d: "نشانهٔ ساده و روزمره که همه ببینند تنها نیستند؛ هم مهِ کوران را می‌شکند و هم از انقباضِ ترس به «مهر» (وکیلی) می‌برد.", c: "#5B4B8A", src: ["vk-mehr", "sg-korea"],
+        { t: "هم‌صدایی کم‌خطر و آیینِ همبستگی (ساعت ۶ کره)", d: "نشانهٔ ساده و روزمره که همه ببینند تنها نیستند؛ هم مهِ کوران را می‌شکند و هم از انقباضِ ترس به گشایش و هم‌دلی (وکیلی) می‌برد.", c: "#5B4B8A", src: ["vk-mehr", "sg-korea"],
           ok: () => true, req: () => "آماده — پاک‌کنندهٔ مه و ترس",
-          run: () => { s.fog = clamp(s.fog - 20, 6, 90); s.K += 16; s.T += 8; s.F -= 8; return "هم‌صداییِ آرام و شادی‌بخش مهِ اتاق تاریک را شکست و انقباض ترس را به گشایش «مهر» تبدیل کرد."; } },
-        { t: "ساخت هسته‌های ریزوماتیک ۵ تا ۱۵ نفره", d: "حلقه‌های کوچکِ خودمختار (سرگلزایی) با «میز آرنت» (صبوری)؛ به سرکوب حساس نیستند و خودشان تکثیر می‌شوند.", c: "#0A6B60", src: ["sg-traps", "ds-civic"],
+          run: () => { s.fog = clamp(s.fog - 20, 6, 90); s.K += 16; s.T += 8; s.F -= 8; return "هم‌صداییِ آرام و کم‌خطر مهِ اتاق تاریک را شکست و انقباض ترس را به اعتماد تبدیل کرد."; } },
+        { t: "ساخت هسته‌های افقی ۵ تا ۱۵ نفره (بدون فردمحوری)", d: "حلقه‌های کوچکِ خودمختار با گفت‌وگوی برابر؛ به بازداشت یک نفر حساس نیستند و خودشان تکثیر می‌شوند.", c: "#0A6B60", src: ["sg-traps", "ds-civic"],
           ok: () => true, req: () => "آماده — پایهٔ شبکهٔ ضدِ سرکوب",
-          run: () => { s.O += 15; s.T += 10; s.F -= 4; return "هسته‌های کوچک و بی‌سرِ ریزوماتیک ریشه دواندند؛ حالا بازداشت یک نفر شبکه را خاموش نمی‌کند."; } },
-        { t: "توافق «ارزش‌شبکه و هم‌رقابتی» میان مخالفان", d: "تبدیل استعارهٔ دوئل به «مکملِ پیش از صندوق رأی» (سرگلزایی) + خطوط قرمز حداقلی برای خنثی کردن سم‌پاشی «این از ماست».", c: "#2A6F7A", src: ["sg-gametheory", "sg-trauma", "ds-civic"],
-          ok: () => s.O >= 22, req: () => s.O >= 22 ? "آماده — پادزهر پارانویا و تفرقه" : `قفل: نیاز به هسته‌های ریزوماتیک ≥ ۲۲ (فعلی ${fa(s.O)})`,
+          run: () => { s.O += 15; s.T += 10; s.F -= 4; return "هسته‌های کوچک و افقی ریشه دواندند؛ حالا حذف یک فرد شبکه را خاموش نمی‌کند."; } },
+        { t: "توافق «مکملِ پیش از صندوق رأی» میان گروه‌ها", d: "تبدیل دوئلِ فرسایشی به خطوط قرمزِ حداقلیِ مشترک برای خنثی کردن سم‌پاشی «این از ماست».", c: "#2A6F7A", src: ["sg-gametheory", "sg-trauma", "ds-civic"],
+          ok: () => s.O >= 22, req: () => s.O >= 22 ? "آماده — پادزهر پارانویا و تفرقه" : `قفل: نیاز به هسته‌های افقی ≥ ۲۲ (فعلی ${fa(s.O)})`,
           run: () => { s.T += 16; s.O += 12; s.K += 8; s.F -= 10; s.R -= 6; return "رقبای دیروز روی قواعد مشترک هم‌تراز شدند؛ ترفند سم‌پاشی «این از ماست» بی‌اثر شد."; } },
-        { t: "انتشار نقشهٔ ۷ رکن «روز بعد» + تضمین بدنهٔ بی‌جنایت", d: "تفکیک حکومت از دولت (فتاحی) + عدالت بدون انتقام (سروشِ فریدون) تا ترسِ بدنهٔ اداری و مأموران ناچار بشکند.", c: "#2F6B4F", src: ["im-dayafter", "sg-fereydun", "mk-nonviol"],
-          ok: () => s.T >= 36, req: () => s.T >= 36 ? "آماده — اهرم ریزش بدنه و رانت" : `قفل: نیاز به مهر و هم‌رقابتی ≥ ۳۶ (فعلی ${fa(s.T)})`,
+        { t: "انتشار نقشهٔ ۷ رکن «روز بعد» + تضمین بدنهٔ بی‌جنایت", d: "تفکیک حکومت از دولت + عدالت در دادگاه (بدون انتقام) تا ترسِ کارمند و مأمورِ ناچار بشکند.", c: "#2F6B4F", src: ["im-dayafter", "mk-nonviol"],
+          ok: () => s.T >= 36, req: () => s.T >= 36 ? "آماده — اهرم ریزش بدنه و رانت" : `قفل: نیاز به همبستگی و هم‌رقابتی ≥ ۳۶ (فعلی ${fa(s.T)})`,
           run: () => { s.G += 24; s.E -= 18; s.R -= 14; s.F -= 6; return "با روشن شدن امنیتِ کارمند و مأمور بی‌جنایت و قفل‌های ضداستبداد، ترک جدی در بدنهٔ قدرت افتاد."; } },
-        { t: "اعتصاب هماهنگ با صندوق پشتیبانی (کف بقا)", d: "پشتیبانی مالیِ اصناف و کارگران تا گرسنگی اخلاق و کنش را تعلیق نکند (ملکیان) و به رانتِ خصولتی ضربه بزند.", c: "#A8481A", src: ["mk-moral", "gn-jeb"],
+        { t: "اعتصاب هماهنگ با صندوق پشتیبانی (کف بقا)", d: "پشتیبانی مالیِ اصناف و کارگران تا فشار معیشت کنش را متوقف نکند (ملکیان) و به رانتِ خصولتی ضربه بزند.", c: "#A8481A", src: ["mk-moral", "gn-jeb"],
           ok: () => s.O >= 34 && s.K >= 40, req: () => (s.O >= 34 && s.K >= 40) ? "آماده — فشار واقعی روی کارتل خصولتی" : "قفل: هسته ≥ ۳۴ و هم‌صدایی ≥ ۴۰",
           run: () => { s.R -= 24; s.E -= 15; s.H -= 6; s.F -= 6; s.O -= 3; return "اعتصاب هماهنگ دوام آورد؛ هزینهٔ ماندن برای کارتل‌های خصولتی از هزینهٔ عقب‌نشینی بیشتر شد."; } },
-        { t: "موج بزرگ خشونت‌پرهیز (الاکلنگ قدرت/اقتدار)", d: "حضور هم‌زمان در روشنایی وقتی مه، شبکه و تضمین آماده است؛ الاکلنگ اقتدار حاکمیت را به صفر می‌رساند.", c: "#B47A16", src: ["mk-nonviol", "sg-korea"],
+        { t: "موج بزرگ خشونت‌پرهیز (ترازوی قدرت/اقتدار)", d: "حضور هم‌زمان در روشنایی وقتی مه، شبکه و تضمین آماده است؛ اقتدار اخلاقی حاکمیت را به صفر می‌رساند.", c: "#B47A16", src: ["mk-nonviol", "sg-korea"],
           ok: () => s.O >= 36 && s.fog <= 44 && s.G >= 30, req: () => (s.O >= 36 && s.fog <= 44 && s.G >= 30) ? "آماده — گشودن پردهٔ دوم!" : "قفل: هسته ≥ ۳۶، مه ≤ ۴۴٪، اقتدار/تضمین ≥ ۳۰",
           run: () => { s.F -= 24; s.E -= 28; s.R -= 20; s.K += 16; s.G += 10; s.fog = clamp(s.fog - 24, 5, 90); return "موج بزرگ و خشونت‌پرهیز کلید خورد؛ بدنهٔ ناچار از شلیک سر باز زد و قفل پردهٔ اول شکست!"; } },
         { t: "تلهٔ «قهرمان مسلح» و فراخوان هیجانی زودرس", d: "میان‌بُرِ خشونت یا خیابانِ بی‌شبکه — امتحان کن قانون ملکیان و صبوری چه پاسخی می‌دهد!", c: "#9F1239", src: ["mk-nonviol", "ds-civic"],
           ok: () => true, req: () => "تست تلهٔ مرگبار — خطر بازتولید مافیا",
           run: () => { s.F += 26; s.O -= 18; s.G -= 16; s.E += 14; s.R += 10; return "خشونتِ زودرس هم بهانهٔ سرکوب سنگین داد، هم بدنهٔ میانی را از ترس به هستهٔ سخت چسباند و هم اقتدار اخلاقی شهر را سوزاند!"; } },
-        { t: "تلهٔ «اخلاق‌پرستی و اُحُد» (دعوای پرچم و خالص‌سازی)", d: "به‌جای تمرکز بر مافیا، به کنشگرانِ دیگر برچسب بزن و بر سر غنیمتِ فردا دعوا کن — ببین چه می‌شود!", c: "#7A4B2A", src: ["mk-moral", "sg-trauma", "psy-narc"],
+        { t: "تلهٔ «خالص‌سازی و دعوای پرچم پیش از پیروزی»", d: "به‌جای تمرکز بر قفل اصلی، به کنشگرانِ دیگر برچسب بزن و بر سر سهم فردا دعوا کن — ببین چه می‌شود!", c: "#7A4B2A", src: ["mk-moral", "sg-trauma", "psy-narc"],
           ok: () => true, req: () => "تست دام درونی — پارانویا و انقباض",
-          run: () => { s.T -= 22; s.K -= 14; s.F += 16; s.fog = clamp(s.fog + 12, 5, 90); return "تلهٔ اُحُد و اخلاق‌پرستیِ سیاه‌وسفید جبههٔ دفاعی را از هم پاشید و کارِ سانسورچی را مجانی انجام داد!"; } }
+          run: () => { s.T -= 22; s.K -= 14; s.F += 16; s.fog = clamp(s.fog + 12, 5, 90); return "دعوای پرچم و اخلاق‌پرستیِ سیاه‌وسفید جبههٔ مدنی را از هم پاشید و کارِ سانسورچی را مجانی انجام داد!"; } }
       ],
       enemyMove: () => {
         if (s.fog < 32 && s.K > 44) { s.fog = clamp(s.fog + 14, 5, 90); return { txt: "پاسخ مافیا: قطع اینترنت و سانسور فراگیر — مهِ تنهایی غلیظ‌تر شد (+۱۴٪).", src: ["im-war"] }; }
-        if (s.T >= 32 && s.G < 28) { s.T -= 8; s.F += 7; return { txt: "پاسخ مافیا: عملیات سم‌پاشی «این از خودمونه» (دام صبوری) برای کاشت پارانویا میان کنشگران!", src: ["ds-civic", "sg-trauma"] }; }
-        if (s.O < 22 && s.F > 62) { s.F += 7; s.O -= 4; return { txt: "پاسخ مافیا: برخورد هدفمند با پیشگامانِ تنها و تشدید ترس (در الاکلنگ ملکیان، اقتدارش بیشتر ریخت).", src: ["mk-nonviol"] }; }
+        if (s.T >= 32 && s.G < 28) { s.T -= 8; s.F += 7; return { txt: "پاسخ مافیا: عملیات سم‌پاشی «این از خودمونه» برای کاشت پارانویا میان کنشگران!", src: ["ds-civic", "sg-trauma"] }; }
+        if (s.O < 22 && s.F > 62) { s.F += 7; s.O -= 4; return { txt: "پاسخ مافیا: برخورد هدفمند با پیشگامانِ تنها و تشدید ترس (در ترازوی ملکیان، اقتدارش بیشتر ریخت).", src: ["mk-nonviol"] }; }
         s.F += 4;
         return { txt: "پاسخ مافیا: فشار معیشتی و نمایش قدرتِ کارتل‌های موازی برای عادی‌سازی ناامیدی.", src: ["gn-mafia", "vk-cartels"] };
       },
@@ -332,14 +426,14 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
         if (s.R <= 40 && s.E <= 40 && s.G >= 30) {
           s.won = true;
           return { done: true, win: true, col: "#2F6B4F", goAct2: true,
-            h: "پردهٔ اول پیروز شد — اما بازی تمام نشده! آمادهٔ «آزمون فریدون» هستی؟",
-            p: "قفل مافیای حاکم شکست و بدنهٔ میانی از هستهٔ سخت جدا شد. اما همان‌طور که سرگلزایی در اسطورهٔ فریدون و تاریخ کرهٔ جنوبی نشان می‌دهد، ۵۰٪ فاجعه‌ها تازه از فردای سقوط ضحاک شروع می‌شود! همین الان وارد پردهٔ دوم شو.",
-            refs: ["sg-fereydun", "sg-korea", "im-dayafter"] };
+            h: "پردهٔ اول پیروز شد — اما بازی تمام نشده! آمادهٔ «آزمون ۱۰۰ روزِ اول» هستی؟",
+            p: "قفل مافیای حاکم شکست و بدنهٔ میانی از هستهٔ سخت جدا شد. اما تجربهٔ کرهٔ جنوبی ۱۹۷۹ و انقلاب ۱۳۵۷ نشان می‌دهد ۵۰٪ فاجعه‌ها تازه از صبحِ روز بعد شروع می‌شود! همین الان وارد پردهٔ دوم شو.",
+            refs: ["sg-korea", "im-dayafter"] };
         }
         if (round > maxRounds) {
           return { done: true, win: false, col: "#9F1239",
             h: "مهلت ۱۰ نوبته تمام شد و قفل هنوز نشکست",
-            p: "یا مهِ تنهایی باز نشده، یا هسته‌های ریزوماتیک و هم‌رقابتی به حد نصاب نرسیده، یا تلهٔ خشونت/اخلاق‌پرستی بدنه را به هستهٔ سخت چسباند. دوباره با ترتیب درست (مه ← هسته ← هم‌رقابتی ← تضمین ← اعتصاب ← موج) امتحان کن.",
+            p: "یا مهِ تنهایی باز نشده، یا هسته‌های افقی و هم‌رقابتی به حد نصاب نرسیده، یا تلهٔ خشونت/خالص‌سازی بدنه را به هستهٔ سخت چسباند. دوباره با ترتیب درست (مه ← هسته ← هم‌رقابتی ← تضمین ← اعتصاب ← موج) امتحان کن.",
             refs: ["sg-gametheory", "mk-nonviol", "ds-civic"] };
         }
         return { done: false };
@@ -348,49 +442,46 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
 
     act2: {
       maxRounds: 6,
-      title: "ثبات دموکراتیکِ ۱۰۰ روز اول (آزمون فریدون)",
-      grpA: "ستون‌های ۷ رکن «روز بعد» (فتاحی و صبوری)",
-      grpB: "خطر بازگشت مافیا (هدف: مهار همهٔ خطرها ≤ ۳۵٪)",
-      init: () => ({
-        K: 42, T: 40, O: 38, G: 36, F: 48, fog: 14,
-        H: 58, R: 62, E: 56, won: false
-      }),
+      title: "ثبات دموکراتیکِ ۱۰۰ روزِ اول (مانعِ بازگشتِ استبداد)",
+      grpA: "ستون‌های ۷ رکن «روز بعد» (نهادهای مستقل)",
+      grpB: "خطر بازگشت استبداد (هدف: مهار همهٔ خطرها ≤ ۳۵٪)",
+      init: () => ({ K: 42, T: 40, O: 38, G: 36, F: 48, fog: 14, H: 58, R: 62, E: 56, won: false }),
       cMeters: [
-        ["K", "نهادهای مستقل (قضائیه و مهستان)", "#5B4B8A"],
-        ["T", "همبستگیِ بدون سلم‌وتور", "#0A6B60"],
+        ["K", "قوه قضائیه و نهادهای مستقل", "#5B4B8A"],
+        ["T", "همبستگی و قواعد منصفانه", "#0A6B60"],
         ["O", "سلامت اداری و کف بقا (نان/برق)", "#2A6F7A"],
-        ["G", "قفل‌های ضداستبداد و تقویم انتخابات", "#2F6B4F"],
+        ["G", "قفل‌های قانون اساسی و تقویم رأی", "#2F6B4F"],
         ["F", "التهاب خیابانی و انتقام‌جویی", "#9F1239"]
       ],
       rMeters: [
-        ["H", "نفوذ کَندرو و کودتای «بهار دروغین»", "#9F1239"],
+        ["H", "نفوذ کارگزاران قدیم و کودتای بهار دروغین", "#9F1239"],
         ["R", "شوک ابرتورم و فروپاشی معیشت", "#A8481A"],
-        ["E", "شکاف سلم و تور (دعوای قدرت بی‌نهاد)", "#7A4B2A"]
+        ["E", "جنگِ قدرتِ برندگان در خلأ نهاد", "#7A4B2A"]
       ],
-      intro: "صبحِ روز بعد از سقوط ضحاک! چهار خطر واقعی در کمین است: چاپلوسیِ «کَندرو» برای بازگشت، شکاف «سلم و تور» میان برندگان، شوک نان و ابرتورم، و کودتای «بهار دروغین» (کرهٔ جنوبی ۱۹۷۹). در ۶ نوبت دموکراسی را قفل کن!",
+      intro: "صبحِ روزِ بعد از تغییر! چهار خطر واقعی در کمین است: تغییر رنگِ کارگزارانِ فرصت‌طلب نظام قدیم، جنگ قدرت میان برندگان، شوک نان و ابرتورم، و کودتای «بهار دروغین» (کرهٔ جنوبی ۱۹۷۹). در ۶ نوبت دموکراسی را قفل کن!",
       acts: [
-        { t: "تفکیک «حکومت» از «دولت» + مهار پاک‌سازی کور", d: "درس عراق ۲۰۰۳ و فتاحی: فقط آمران جنایت در دادگاه مستقل؛ کارمندان و بدنهٔ متخصص سر کار می‌مانند تا آب و برق نخوابد.", c: "#2A6F7A", src: ["im-dayafter", "im-fail"],
+        { t: "تفکیک «حکومت» از «دولت» + مهار پاک‌سازی کور", d: "درس عراق ۲۰۰۳: فقط آمران جنایت در دادگاه مستقل؛ کارمندان و بدنهٔ متخصص سر کار می‌مانند تا آب و برق نخوابد.", c: "#2A6F7A", src: ["im-dayafter", "im-fail"],
           ok: () => true, req: () => "آماده — جلوگیری از فروپاشی اداری",
           run: () => { s.O += 20; s.R -= 16; s.H -= 10; s.F -= 8; return "خدمات حیاتی سرپا ماند و از شورشِ کارمندان و سربازانِ اخراج‌شده (فاجعهٔ عراق) جلوگیری شد."; } },
-        { t: "قفل کردن استقلال قوه قضائیه، مهستان و نهاد دیدبانی", d: "قانون طلایی فتاحی و سروشِ فریدون: مرجع گذار حق عزل قضات و مهستان را ندارد؛ دادخواهی فقط در دادگاه، نه خیابان.", c: "#5B4B8A", src: ["im-dayafter", "sg-fereydun"],
-          ok: () => true, req: () => "آماده — قفل ضداستبداد و ضدِ کَندرو",
-          run: () => { s.K += 22; s.G += 16; s.H -= 18; s.F -= 10; return "قفل ضداستبداد بسته شد؛ نه کَندرو می‌تواند کودتا کند و نه مرجع گذار می‌تواند به ضحاکِ تازه تبدیل شود."; } },
-        { t: "استقلال بانک مرکزی و تضمین «کف بقا» (نان و دارو)", d: "پرهیز از جراحی اقتصادی شتاب‌زده (فتاحی) و تأمین کف بقای ملکیان تا گرسنگی و ابرتورم مردم را پشیمان نکند.", c: "#0A6B60", src: ["im-dayafter", "mk-moral"],
+        { t: "قفل کردن استقلال قوه قضائیه و نهادهای دیدبانی", d: "مرجع گذار حق عزل قضات و نهادهای ناظر را ندارد؛ دادخواهی فقط در دادگاهِ علنی، نه خیابان.", c: "#5B4B8A", src: ["im-dayafter", "sg-korea"],
+          ok: () => true, req: () => "آماده — قفل ضداستبداد و ضدِ کودتا",
+          run: () => { s.K += 22; s.G += 16; s.H -= 18; s.F -= 10; return "قفل ضداستبداد بسته شد؛ نه کارگزارانِ قدیم می‌توانند کودتا کنند و نه دولت موقت می‌تواند مادام‌العمر شود."; } },
+        { t: "استقلال بانک مرکزی و تضمین «کف بقا» (نان و دارو)", d: "پرهیز از جراحی اقتصادی شتاب‌زده و تأمین کف بقای مردم تا گرسنگی و ابرتورم جامعه را پشیمان نکند.", c: "#0A6B60", src: ["im-dayafter", "mk-moral"],
           ok: () => true, req: () => "آماده — مهار شوک ابرتورم",
           run: () => { s.O += 16; s.R -= 24; s.F -= 8; return "بانک مرکزی مستقل شد، حقوق‌ها پرداخت شد و موج ابرتورم و غارت مهار گردید."; } },
-        { t: "قواعد منصفانهٔ تقسیم قدرت (ضدِ فاجعهٔ سلم و تور)", d: "به تعبیر سرگلزایی و ۴ شرط صبوری: هیچ جناحی شکل حکومت را پیش از رأی تحمیل نمی‌کند؛ تاریخ ثابت انتخابات و آزادی رسانه قفل می‌شود.", c: "#2F6B4F", src: ["sg-fereydun", "ds-laicite", "im-fail"],
-          ok: () => s.K >= 48, req: () => s.K >= 48 ? "آماده — خنثی‌سازی برادرکشی سلم و تور" : `قفل: نیاز به نهادهای مستقل ≥ ۴۸ (فعلی ${fa(s.K)})`,
-          run: () => { s.T += 24; s.G += 20; s.E -= 26; return "توافق بر قواعد منصفانه و تقویم ثابت انتخابات، آتش حسد و شکاف سلم و تور را خاموش کرد!"; } },
-        { t: "تلهٔ «همه‌پرسی ۴۰ روزه و تسویه‌حسابِ خلخالی»!", d: "خطای واقعی ۱۳۵۷: رفراندوم شتاب‌زده، اعدام بدون دادگاه و حذف شرکای ائتلاف — ببین چه بر سر فریدون می‌آید!", c: "#9F1239", src: ["sr-khalkhali", "im-fail"],
-          ok: () => true, req: () => "تست بازگشت مافیا — خطر سقوط",
-          run: () => { s.K -= 24; s.G -= 22; s.H += 26; s.E += 24; s.F += 22; return "حذف شرکا و دادگاه‌های انتقامی دقیقاً چرخهٔ ۵۷ را تکرار کرد؛ مافیا با پرچم تازه برگشت!"; } },
-        { t: "سپردن کار به چاپلوسانِ «کَندرو» و تعلیق انتخابات", d: "به بهانهٔ «امنیت»، انتخابات را نامحدود عقب بینداز و به چاپلوسانِ نظام پیشین تکیه کن!", c: "#B45309", src: ["sg-fereydun", "sg-korea"],
+        { t: "قواعد منصفانهٔ تقسیم قدرت و تاریخ ثابت انتخابات", d: "هیچ جناحی شکل حکومت را پیش از رأی آزاد تحمیل نمی‌کند؛ تاریخ ثابت انتخابات و آزادی رسانه قفل می‌شود.", c: "#2F6B4F", src: ["ds-laicite", "im-fail"],
+          ok: () => s.K >= 48, req: () => s.K >= 48 ? "آماده — مهار جنگ قدرتِ برندگان" : `قفل: نیاز به نهادهای مستقل ≥ ۴۸ (فعلی ${fa(s.K)})`,
+          run: () => { s.T += 24; s.G += 20; s.E -= 26; return "توافق بر قواعد منصفانه و تقویم ثابت انتخابات، آتش جنگ قدرتِ پس از تغییر را خاموش کرد!"; } },
+        { t: "تلهٔ «همه‌پرسی ۴۰ روزه و تسویه‌حسابِ شتاب‌زده»!", d: "خطای واقعی ۱۳۵۷: رفراندوم شتاب‌زده، اعدام بدون دادگاه و حذف شرکای ائتلاف — ببین چه می‌شود!", c: "#9F1239", src: ["sr-khalkhali", "im-fail"],
+          ok: () => true, req: () => "تست بازگشت استبداد — خطر سقوط",
+          run: () => { s.K -= 24; s.G -= 22; s.H += 26; s.E += 24; s.F += 22; return "حذف شرکا و دادگاه‌های انتقامی دقیقاً چرخهٔ ۵۷ را تکرار کرد؛ استبداد با پرچم تازه برگشت!"; } },
+        { t: "تکیه بر کارگزارانِ چاپلوسِ قدیم و تعلیق انتخابات", d: "به بهانهٔ «امنیت»، انتخابات را نامحدود عقب بینداز و پست‌های امنیتی را به فرصت‌طلبان نظام قدیم بسپار!", c: "#B45309", src: ["sg-korea", "vk-cartels"],
           ok: () => true, req: () => "تست بهار دروغین — الگوی ۱۹۷۹ کره",
-          run: () => { s.H += 28; s.G -= 24; s.T -= 18; return "کَندروها اطلاعات را جمع کردند و در سایهٔ خلأ نهادی، «بهار دروغین» با کودتای جدید سرکوب شد!"; } }
+          run: () => { s.H += 28; s.G -= 24; s.T -= 18; return "کارگزارانِ قدیم اطلاعات را جمع کردند و در سایهٔ خلأ نهادی، «بهار دروغین» با کودتای جدید سرکوب شد!"; } }
       ],
       enemyMove: () => {
-        if (s.H > 45 && s.K < 55) { s.H += 8; s.F += 6; return { txt: "خطر کَندرو: کارتل‌های باقی‌مانده از نظام قدیم با چاپلوسی در پی تصاحب پست‌های امنیتی‌اند!", src: ["sg-fereydun", "vk-cartels"] }; }
-        if (s.E > 45 && s.T < 55) { s.E += 9; s.T -= 5; return { txt: "خطر سلم و تور: جناح‌های پیروز پیش از انتخابات بر سر سهم قدرت و نمادها به جان هم افتادند!", src: ["sg-fereydun", "im-fail"] }; }
+        if (s.H > 45 && s.K < 55) { s.H += 8; s.F += 6; return { txt: "خطر بهار دروغین: کارتل‌های باقی‌مانده از نظام قدیم با تغییر رنگ در پی تصاحب پست‌های امنیتی‌اند!", src: ["vk-cartels"] }; }
+        if (s.E > 45 && s.T < 55) { s.E += 9; s.T -= 5; return { txt: "جنگ قدرت: جناح‌های پیروز پیش از انتخابات بر سر سهم قدرت و نمادها به جان هم افتادند!", src: ["im-fail"] }; }
         if (s.R > 42) { s.R += 7; s.F += 7; return { txt: "فشار معیشتی: شایعهٔ کمبود نان و جهش ارز التهاب خیابانی را بالا برد.", src: ["im-fail"] }; }
         s.F += 3;
         return { txt: "فشار رسانه‌ای و انتظارات انباشتهٔ مردم برای معجزهٔ فوری در هفتهٔ اول.", src: ["im-fail"] };
@@ -398,21 +489,21 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
       checkEnd: () => {
         if (s.H >= 82 || s.E >= 82 || s.R >= 84) {
           return { done: true, win: false, col: "#9F1239",
-            h: "بازگشت مافیا! پیروزیِ شب در صبحِ بی‌نهاد از دست رفت",
-            p: "همان‌طور که سرگلزایی در تراژدی فریدون و کرهٔ ۱۹۷۹ و فتاحی در خطاهای تاریخی ایران هشدار داده‌اند، بدون استقلال قضائیه، بانک مرکزی و تقسیم منصفانهٔ قدرت، مافیا با چهره‌ای تازه برمی‌گردد.",
-            refs: ["sg-fereydun", "sg-korea", "im-fail"] };
+            h: "بازگشت استبداد! پیروزیِ شب در صبحِ بی‌نهاد از دست رفت",
+            p: "تجربهٔ کرهٔ ۱۹۷۹ و خطاهای ۵۷ نشان می‌دهد بدون استقلال قضائیه، بانک مرکزی و تقسیم منصفانهٔ قدرت، مافیا با چهره‌ای تازه برمی‌گردد.",
+            refs: ["sg-korea", "im-fail"] };
         }
         if (s.H <= 35 && s.R <= 35 && s.E <= 35 && s.G >= 55 && s.K >= 55) {
           s.won = true;
           return { done: true, win: true, col: "#2F6B4F",
-            h: "سیمرغ واقعی پرواز کرد! هر ۳۰ پَر روشن شد و مافیا بازنگشت",
-            p: "تبریک! نه فقط قفل استبداد را شکستی، بلکه از «آزمون فریدون» هم سربلند بیرون آمدی: دولت از حکومت تفکیک شد، کَندروها مهار شدند، سلم و تور به قواعد دموکراتیک تن دادند و چرخهٔ صدسالهٔ استبداد شکست.",
-            refs: ["im-dayafter", "sg-fereydun", "ds-laicite", "mk-moral"] };
+            h: "گذارِ پایدار قفل شد! چرخهٔ صدسالهٔ استبداد شکست",
+            p: "تبریک! نه فقط قفل استبداد را شکستی، بلکه از «آزمون ۱۰۰ روز اول» هم سربلند بیرون آمدی: دولت از حکومت تفکیک شد، نهادهای مستقل مهارِ کودتا شدند و قواعد دموکراتیک تثبیت گردید.",
+            refs: ["im-dayafter", "ds-laicite", "mk-moral"] };
         }
         if (round > maxRounds) {
           return { done: true, win: false, col: "#B45309",
             h: "۱۰۰ روز اول با بحرانِ باز تمام شد",
-            p: "برخی نهادها ساخته شدند اما حداقل یکی از سه خطر (کَندرو، ابرتورم یا شکاف سلم و تور) هنوز بالای ۳۵٪ است. دوباره با توازن هر ۴ ستون بازی کن.",
+            p: "برخی نهادها ساخته شدند اما حداقل یکی از سه خطر (نفوذ کارگزاران قدیم، ابرتورم یا جنگ قدرت) هنوز بالای ۳۵٪ است. دوباره با توازن هر ۴ ستون بازی کن.",
             refs: ["im-dayafter", "im-fail"] };
         }
         return { done: false };
@@ -429,7 +520,6 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
         : (s.K * .24 + s.T * .22 + s.O * .24 + s.G * .20 + (100 - s.fog) * .10);
     return clamp(Math.round(sc / 72 * 30), 3, 30);
   }
-
   function drawSimorgh(lit) {
     let out = `<circle cx="170" cy="72" r="13" fill="${lit >= 24 ? '#C59B27' : '#5B4B8A'}" opacity="${(.28 + lit / 30 * .72).toFixed(2)}"/>`;
     for (let i = 0; i < 30; i++) {
@@ -440,7 +530,6 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
     }
     $("simSvg").innerHTML = out;
   }
-
   function clampAll() { for (const k of ["K", "T", "O", "G", "F", "H", "R", "E"]) s[k] = clamp(s[k]); }
 
   function render() {
@@ -451,14 +540,12 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
     $("fCount").textContent = `${fa(lit)} از ۳۰ پَر`;
     $("fogTxt").textContent = mode === "act1"
       ? (s.fog > 16 ? `مهِ تنهایی (کوران): ${fa(s.fog)}٪ — عددهای شهر زیر مه تقریبی‌اند` : `چراغ شهر روشن شد! مهِ تنهایی: ${fa(s.fog)}٪`)
-      : (mode === "shadow57" ? `شاخص رشد مافیای در سایه: ${fa(Math.round((s.H + s.R + s.E) / 3))}٪` : `بیشینهٔ خطر بازگشت مافیا: ${fa(Math.max(s.H, s.R, s.E))}٪`);
-
+      : (mode === "shadow57" ? `شاخص رشد مافیای در سایه: ${fa(Math.round((s.H + s.R + s.E) / 3))}٪` : `بیشینهٔ خطر بازگشت استبداد: ${fa(Math.max(s.H, s.R, s.E))}٪`);
     $("rd").textContent = `نوبت ${fa(Math.min(round, maxRounds))} از ${fa(maxRounds)}`;
     $("dots").innerHTML = Array.from({ length: maxRounds }, (_, i) => `<i class="${i < round ? "on" : ""}"></i>`).join("");
     $("grpA").textContent = cfg.grpA;
     $("grpB").textContent = cfg.grpB;
     $("fogBadge").textContent = mode === "act1" ? `مه: ${fa(s.fog)}٪` : "";
-
     const useFuzzy = mode === "act1" && s.fog > 16;
     $("cMeters").innerHTML = cfg.cMeters.map(([k, lbl, col]) =>
       `<div class="m"><span>${lbl}</span><div class="bar"><i style="width:${s[k]}%;--k:${col}"></i></div><b>${useFuzzy && k !== "F" ? fuzzy(s[k], s.fog) : fa(s[k]) + "٪"}</b></div>`
@@ -466,11 +553,9 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
     $("rMeters").innerHTML = cfg.rMeters.map(([k, lbl, col]) =>
       `<div class="m"><span>${lbl}</span><div class="bar"><i style="width:${s[k]}%;--k:${col}"></i></div><b>${fa(s[k])}٪</b></div>`
     ).join("");
-
     $("shockHost").innerHTML = lastShock
       ? `<div class="shock-banner"><b>⚡ واکنش سیستم در نوبت قبل:</b> ${lastShock.txt}<div class="src-row">${srcPills(lastShock.src)}</div></div>`
       : "";
-
     $("acts").hidden = over;
     if (!over) {
       $("acts").innerHTML = cfg.acts.map((a, i) => {
@@ -485,18 +570,12 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
 
   function step(i) {
     if (over) return;
-    const cfg = CONFIGS[mode];
-    const a = cfg.acts[i];
+    const cfg = CONFIGS[mode], a = cfg.acts[i];
     if (!a || !a.ok()) return;
-    const youMsg = a.run();
-    clampAll();
-    const foe = cfg.enemyMove();
-    clampAll();
-    lastShock = foe;
-    round++;
-
+    const youMsg = a.run(); clampAll();
+    const foe = cfg.enemyMove(); clampAll();
+    lastShock = foe; round++;
     $("ev").innerHTML = `<div class="you">حرکت تو: ${youMsg}</div><div class="foe" style="margin-top:5px">${foe.txt}</div><span class="tip">${srcPills(a.src)}</span>`;
-
     const res = cfg.checkEnd();
     if (res.done) {
       over = true;
@@ -506,10 +585,10 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
           <p style="margin:0">${res.p}</p>
           <div class="src-row">${srcPills(res.refs)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
-            ${res.goAct2 ? `<button type="button" class="btn ok" id="goAct2Btn">ورود به پردهٔ دوم: آزمون فریدون ←</button>` : ""}
+            ${res.goAct2 ? `<button type="button" class="btn ok" id="goAct2Btn">ورود به پردهٔ دوم: آزمون ۱۰۰ روزِ اول ←</button>` : ""}
             <button type="button" class="btn" id="replayBtn">بازی دوباره ↻</button>
-            <a class="btn ghost" href="par/evolution.html">دیدن روی اطلس تحول میز ←</a>
-            <a class="btn ghost" href="birds.html">ساخت هستهٔ ۵ نفرهٔ سی مرغ ←</a>
+            <a class="btn ghost" href="../sakht/constitution.html">کارگاه قانون اساسی (لایهٔ ۴) ←</a>
+            <a class="btn ghost" href="birds.html">ساخت هستهٔ ۵ نفره ←</a>
           </div>
         </div>`;
       const b2 = $("goAct2Btn"); if (b2) b2.onclick = () => switchMode("act2");
@@ -517,36 +596,105 @@ h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.35rem,3vw,1.85rem);m
     }
     render();
   }
-
   function start() {
     const cfg = CONFIGS[mode];
-    s = cfg.init();
-    round = 1; maxRounds = cfg.maxRounds; over = false; retreatStreak = 0; lastShock = null;
+    s = cfg.init(); round = 1; maxRounds = cfg.maxRounds; over = false; lastShock = null;
     $("end").innerHTML = "";
     $("ev").innerHTML = `<div>${cfg.intro}</div>`;
     render();
   }
-
   function switchMode(m) {
     mode = m;
     document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
     start();
   }
-
   document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => switchMode(b.dataset.mode)));
   $("acts").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b && !b.disabled) step(+b.dataset.i); });
   $("btnReset").addEventListener("click", start);
-
   if ($("pageSources")) {
-    $("pageSources").innerHTML = srcPills(["sg-gametheory", "sg-fereydun", "sg-traps", "sg-trauma", "sg-korea", "mk-nonviol", "mk-moral", "ds-civic", "vk-mehr", "im-dayafter", "psy-narc"]);
+    $("pageSources").innerHTML = srcPills(["sg-gametheory", "sg-traps", "sg-trauma", "sg-korea", "mk-nonviol", "mk-moral", "ds-civic", "vk-mehr", "im-dayafter", "psy-narc"]);
   }
 
-  /* Support deep links #shadow57 / #act2 */
+  /* ── TAB 2: 400-AGENT GRANOVETTER THRESHOLD CANVAS SIMULATOR ── */
+  const N = 400;
+  let seeds = [];
+  function genSeeds() {
+    seeds = Array.from({ length: N }, (_, i) => {
+      const u1 = Math.max(1e-6, Math.random()), u2 = Math.random();
+      const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      return { z, x: (i % 25) + 0.5, y: Math.floor(i / 25) + 0.5 };
+    });
+  }
+  genSeeds();
+
+  function drawGran() {
+    const fear = +$("slFear").value, spread = +$("slSpread").value, vis = +$("slVis").value;
+    $("outFear").textContent = fa(fear) + "٪";
+    $("outSpread").textContent = fa(spread);
+    $("outVis").textContent = fa(vis) + "٪";
+
+    const th = seeds.map(p => clamp(fear + p.z * spread, 0, 100));
+    let active = new Array(N).fill(false);
+    let steps = 0;
+    for (let k = 0; k < 25; k++) {
+      const realPct = (active.filter(Boolean).length / N) * 100;
+      const perceived = Math.max(2, realPct * (vis / 100) + (vis > 75 ? 4 : 0));
+      let changed = false;
+      for (let i = 0; i < N; i++) {
+        if (!active[i] && th[i] <= perceived) { active[i] = true; changed = true; }
+      }
+      if (!changed) break;
+      steps++;
+    }
+    const cnt = active.filter(Boolean).length;
+    const pct = Math.round((cnt / N) * 100);
+
+    const cv = $("granCanvas");
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    const dx = W / 25, dy = H / 16;
+    for (let i = 0; i < N; i++) {
+      const cx = seeds[i].x * dx, cy = seeds[i].y * dy;
+      ctx.beginPath();
+      ctx.arc(cx, cy, active[i] ? 6.2 : 4.6, 0, Math.PI * 2);
+      ctx.fillStyle = active[i] ? "#0A6B60" : (th[i] < 35 ? "#C59B27" : "#C8C1B4");
+      ctx.fill();
+    }
+
+    $("granKpis").innerHTML = `
+      <div class="kpi"><b>${fa(pct)}٪</b>شهروندِ همراه (${fa(cnt)} از ۴۰۰)</div>
+      <div class="kpi"><b>${fa(steps)} موج</b>تعداد گام‌های آبشار</div>
+      <div class="kpi"><b>${pct >= 60 ? "آبشار باز شد ✓" : (pct >= 20 ? "مرزِ شکننده" : "قفلِ سکوت")}</b>وضعیت تعادل</div>`;
+    $("granExplain").innerHTML = pct >= 60
+      ? `<strong>آبشارِ هم‌صدایی رخ داد!</strong> با شفافیت ${fa(vis)}٪ و میانگین ترس ${fa(fear)}٪، پیشگامانِ کم‌ترس (نقاط طلایی) دیده شدند و آستانهٔ بقیه را پشت سر هم شکستند.`
+      : `<strong>شهر هنوز در تلهٔ سکوت (کوران) است.</strong> حتی اگر بسیاری از نقطه‌های خاکستری در دلشان موافق باشند، چون فقط ${fa(vis)}٪ از همراهیِ بقیه را می‌بینند، حرکت به نقطهٔ بحرانی نمی‌رسد. لغزندهٔ «شفافیت» را بالا ببر و لحظهٔ پرش ناگهانی را ببین!`;
+  }
+  ["slFear", "slSpread", "slVis"].forEach(id => $(id).addEventListener("input", drawGran));
+  $("btnGranRun").addEventListener("click", () => { genSeeds(); drawGran(); });
+  $("btnGranCascade").addEventListener("click", () => { $("slFear").value = 46; $("slSpread").value = 26; $("slVis").value = 85; drawGran(); });
+
+  /* ── TAB 3: WHERE THE MAFIA METAPHOR BREAKS (FROM game-reality-map.json) ── */
+  const LIMITS = [
+    ["۱ · مافیا یک نفر یا یک کلِ یکپارچه نیست", "در بازی مافیا یک تیم هم‌فکر است؛ اما در ایران، کارتل‌های امنیتی، اقتصادی، اداری و مذهبی منافعِ متعارض دارند — و دقیقاً همین شکاف‌ها نقطهٔ تغییرند."],
+    ["۲ · در بازی آدم‌ها «حذف» می‌شوند؛ در واقعیت ستون‌ها می‌چرخند", "هیچ قشری را نمی‌شود از کشور حذف کرد. گذارِ موفق یعنی «تغییر محاسبهٔ منفعت و چرخش ستون‌های حمایت»، نه تسویه‌حسابِ جمعی."],
+    ["۳ · شبِ بازی کوتاه است؛ سانسور و قطع اینترنتِ واقعی شبانه‌روزی است", "قطع ۸۸روزهٔ اینترنت در ۱۴۰۴ نشان داد سانسور دیجیتال می‌تواند آبشارهای کوتاه‌مدت را خاموش کند؛ پس شبکه‌های محلی و آفلاین ضروری‌اند."],
+    ["۴ · یک انسان واقعی هم‌زمان چند نقش دارد", "یک کارمند هم می‌تواند زیر فشارِ معیشت در اداره بماند، هم در خانه منتقد باشد و هم همسایه‌یار باشد. نقش = جایگاه ساختاری، نه برچسبِ انسان."],
+    ["۵ · بازیگر خارجی می‌تواند کلِ میز را برهم بزند", "در بازی مافیا بازیکنِ بیرونی نداریم؛ اما جنگ خارجی و تحریم می‌تواند میز را ناگهان تغییر دهد (آمار ۴۲٪ موافق / ۴۲٪ مخالف در پیمایش ۱۴۰۵)."],
+    ["۶ · در بازی «خروج» نداریم؛ در ایران مهاجرت هست", "نظریهٔ هیرشمن: مهاجرت و «خروجِ مسدود» (۳۲٪ خواهان مهاجرت بی‌امکان) دینامیکِ فشار درونی را تغییر می‌دهد."],
+    ["۷ · قانون اساسی و گرداننده خودش «بازیکن» است", "در مافیا گرداننده بی‌طرف است؛ اما در سیاستِ ایران، قانون و قوهٔ قضائیه در دستِ یکی از طرف‌هاست — پس ساختنِ قواعدِ مستقل بخشی از خود بازی است."],
+    ["۸ · باختن در بازی با «شروع دوباره» جبران می‌شود؛ در واقعیت جانِ آدم‌هاست", "مهم‌ترین تفاوت: هر خطای راهبردی در دنیای واقعی هزینهٔ جانی و معیشتی دارد. به همین دلیل اصل اولِ سیمرغ ایمنیِ بی‌خطر برای داخل ایران است."]
+  ];
+  $("limitsGrid").innerHTML = LIMITS.map(([t, d], i) =>
+    `<div class="lim-card${i % 2 ? " brk" : ""}"><small>${i % 2 ? "جایی که استعاره می‌شکند" : "پیوند با واقعیت علمی"}</small><b>${t}</b><span>${d}</span></div>`
+  ).join("");
+
+  /* Support deep links #shadow57 / #act2 / #gran / #group */
   const h = (location.hash || "").slice(1);
-  if (CONFIGS[h]) switchMode(h);
+  if (h === "gran" || h === "group") { openTab(h); start(); }
+  else if (CONFIGS[h]) switchMode(h);
   else start();
 })();
 </script>
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="par/evolution.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">اطلس تحول میز مافیا (صفویه تا ۱۴۰۵)</a> <span style="opacity:.6">(بعدی)</span> · <a href="birds.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">کارت‌های سی مرغ و هستهٔ ۵ نفره</a><br><span style="opacity:.6;font-size:.85em">بخش: سیمرغ · بازی‌های بازسازی‌شده بر پایهٔ ۱۰۱۴ ترنسکریپت · آذر ۱۴۰۵</span></nav>
 </body>
 </html>

@@ -1051,42 +1051,19 @@ def build_hamyari_page():
   <p class="lead">این بخش جدا از لایه‌های پژوهشی است و برای <b>سرویس‌های عملیِ زندگیِ همین امروزِ مردم ایران</b> ساخته شده: نجات غذای مازاد محله (هم‌الگوی Too Good To Go)، کمک فوری در بحران، سواد بقا، همیاری محلی و سرویس‌های بعدی که جایشان خالی است و با هم می‌سازیمشان.</p>
 
   <nav class="ds-rail" aria-label="فصل‌های همیاری">
-    <a href="#act-eco"><i>۱</i>نقشهٔ همیاری محله</a>
+    <a href="#act-eco"><i>۱</i>از کجا شروع کنم؟</a>
     <a href="#sofreh-sec"><i>۲</i>سفرهٔ محله (Too Good To Go)</a>
-    <a href="#urgent"><i>۳</i>کمک فوری و بقا</a>
-    <a href="#gaps-sec"><i>۴</i>۵ سرویسِ جای خالی</a>
+    <a href="#urgent"><i>۳</i>کمک فوری و سپر امروز</a>
+    <a href="#gaps-sec"><i>۴</i>۴ سرویسِ جای خالی</a>
     <a href="#intake"><i>۵</i>ثبت مشکل و همکاری</a>
   </nav>
 
   <section class="ds-act" id="act-eco" style="--ac:#2F6B4F">
     <div class="ds-act-head">
-      <span class="ds-act-kicker">فصل ۱ · نقشهٔ زندهٔ سرویس‌های همیاری (فعال در برابر جای خالی)</span>
-      <h2>چطور در محله دستِ هم را بگیریم؟ تصویر یکپارچهٔ سرویس‌های امروز و فردا</h2>
-      <p class="ds-act-lead">کادرهای پُررنگ همین حالا فعال‌اند و کادرهای خط‌چین سرویس‌های ضروریِ بعدی هستند که جایشان خالی است — روی هر کدام بزن:</p>
+      <span class="ds-act-kicker">فصل ۱ · انتخابِ سریعِ نیازِ همین الان</span>
+      <h2>امروز دقیقاً به چه کمکی نیاز داری؟</h2>
+      <p class="ds-act-lead">یکی از سه مسیر زیر را بزن تا مستقیم به ابزارِ درست برسی:</p>
     </div>
-    <svg class="eco-svg" viewBox="0 0 820 300" role="img" aria-label="نقشهٔ منظومهٔ همیاری محله: سرویس‌های فعال و ۵ جای خالی بعدی">
-      <!-- خطوط اتصال از مرکز (مردم همین امروز) به سرویس‌ها -->
-      <path d="M410,150 C310,150 245,75 185,68" fill="none" stroke="#2F6B4F" stroke-width="2.4"/>
-      <path d="M410,150 C310,150 245,150 185,150" fill="none" stroke="#9F1239" stroke-width="2.2"/>
-      <path d="M410,150 C310,150 245,225 185,232" fill="none" stroke="#0A6B60" stroke-width="2"/>
-      <path d="M410,150 C510,150 575,65 635,58" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-      <path d="M410,150 C510,150 575,120 635,118" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-      <path d="M410,150 C510,150 575,180 635,180" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-      <path d="M410,150 C510,150 575,240 635,242" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4"/>
-      <!-- مرکز -->
-      <circle cx="410" cy="150" r="64" fill="#2F6B4F"/>
-      <text x="410" y="143" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">زندگیِ امروز</text>
-      <text x="410" y="164" text-anchor="middle" font-size="11.5" fill="#e9f5ee">دستِ هم را بگیریم</text>
-      <!-- سمت چپ (سرویس‌های فعال) -->
-      <a href="sofreh.html"><rect x="18" y="34" width="188" height="66" rx="13" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2.2"/><text x="112" y="61" text-anchor="middle" font-size="12.5" font-weight="800" fill="#2F6B4F">سفرهٔ محله (جدید)</text><text x="112" y="81" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">الگوی Too Good To Go · ۶۵٪ تخفیف</text></a>
-      <a href="../psy/topics/crisis.html"><rect x="18" y="117" width="188" height="66" rx="13" fill="var(--surface,#fff)" stroke="#9F1239" stroke-width="2"/><text x="112" y="144" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9F1239">کمک فوری بحران</text><text x="112" y="164" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۱۱۵ و ۱۲۳ · آرام‌سازی و ایمنی</text></a>
-      <a href="#intake"><rect x="18" y="200" width="188" height="66" rx="13" fill="var(--surface,#fff)" stroke="#0A6B60" stroke-width="2"/><text x="112" y="227" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0A6B60">هستهٔ ۵ نفره + ثبت مشکل</text><text x="112" y="247" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">دانستنی بقا و گزارش بی‌نام دردها</text></a>
-      <!-- سمت راست (سرویس‌های جای خالی) -->
-      <a href="#gaps-sec"><rect x="614" y="28" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">بانک دارو و تجهیزات محله</text><text x="708" y="69" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · در نوبت ساخت</text></a>
-      <a href="#gaps-sec"><rect x="614" y="90" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="113" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">کتابخانهٔ اشیا و ابزار</text><text x="708" y="131" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · قرض‌دادن در محله</text></a>
-      <a href="#gaps-sec"><rect x="614" y="152" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">تعاونی خرید مستقیم محله</text><text x="708" y="193" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · خرید گروهی ارزان‌تر</text></a>
-      <a href="#gaps-sec"><rect x="614" y="214" width="188" height="52" rx="11" fill="var(--surface,#fff)" stroke="#B45309" stroke-width="1.6" stroke-dasharray="5 4"/><text x="708" y="237" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink,#1c1915)">امنیت دیجیتال و همیاری اجاره</text><text x="708" y="255" text-anchor="middle" font-size="9.5" fill="#B45309">جای خالی · حقوق و مهارت‌آموزی</text></a>
-    </svg>
     <div class="ds-lab-btns" id="tri-btns">
       <button type="button" class="ds-lab-btn" data-tr="0" aria-pressed="true">🥖 دنبال صرفه‌جویی غذا و راه‌اندازی «سفرهٔ محله»ام</button>
       <button type="button" class="ds-lab-btn" data-tr="1" aria-pressed="false">🚨 فشار شدید، ترس یا خطر فوری هست (۱۱۵/۱۲۳)</button>
@@ -1113,7 +1090,6 @@ def build_hamyari_page():
       <a class="card" href="../iran/tools/check.html"><h3>سنجش شایعه و پروپاگاندا پیش از بازنشر ←</h3><p>چطور ادعاهای وایرال‌شده و خبرهای بحران را سریع راستی‌آزمایی کنیم تا ابزار ترس نشویم.</p></a>
       <a class="card" href="../iran/tools/guess.html"><h3>تصویر واقعی ایران در عدد ←</h3><p>۲۳ عدد کلیدی با منبع که شکاف میان تصور و واقعیت را نشان می‌دهد.</p></a>
       <a class="card" href="../sakht/day.html"><h3>آمادگی خانگی و محلی برای روزهای بحران ←</h3><p>چک‌لیست عملی هر شهروند: شماره‌های ضروری، آب و دارو، خبرگیری از همسایهٔ سالمند.</p></a>
-      <a class="card" href="../simorgh/birds.html"><h3>الگوی هسته‌های ۵ نفرهٔ همیاری ←</h3><p>ساخت حلقه‌های کوچک، افقی و امن برای حمایت عاطفی، مالیِ خرد و هم‌فکری در محله.</p></a>
       <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های بی‌نام برای کمک به راستی‌آزمایی، ترجمه و تکمیل جاهای خالی.</p></a>
     </div>
   </section>

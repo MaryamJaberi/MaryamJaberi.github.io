@@ -95,8 +95,12 @@ td:first-child{font-weight:700;white-space:nowrap}
 </tbody></table></div></div>
 <p class="muted">پشتوانهٔ نظری: سازوکارهایی که راستگویی را «سازگار با انگیزه» می‌کنند، مثل قاعده‌های امتیازدهیِ درست برای پیش‌بینی و «سرمِ حقیقتِ بیزی» پرلک (۲۰۰۴). نسخهٔ ما ساده‌ترین شکل است: امتیاز در برابرِ یک عددِ مستقل که رأی‌ها آن را نمی‌سازند.</p>
 
-<h2 id="ds-s3">نتیجه: هر کانال یک ایالت</h2>
-<p class="lead">هر کانال یا حسابی که پرسش را اجرا می‌کند یک «ایالت» است و جدا شمرده می‌شود. رنگِ هر خانه پرطرفدارترین گزینهٔ آن ایالت است و کم‌رنگی یعنی اعتبارِ کمتر. جمعِ کل با فرمولی ساخته می‌شود که همین‌جا نوشته شده.</p>
+<h2 id="ds-s3">نتیجه: هر کانال یک ایالت (همراه با حالتِ شبیه‌سازیِ زنده)</h2>
+<p class="lead">هر کانال یا حسابی که پرسش را اجرا می‌کند یک «ایالت» است و جدا شمرده می‌شود. رنگِ هر خانه پرطرفدارترین گزینهٔ آن ایالت است و کم‌رنگی یعنی اعتبارِ کمتر (تقلبی که موجِ ساعتی >۳۵٪ یا اختلافِ غیرعادی بسازد خودکار پرچم می‌خورد).</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px">
+  <button type="button" id="btnDemoPoll" style="font:inherit;font-size:.86rem;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid var(--primary);background:var(--primary);color:#fff;cursor:pointer">▶ آزمایشِ موتور ضدتقلب با یک ماهِ شبیه‌سازی‌شده</button>
+  <a href="sim.html#gran" style="font:inherit;font-size:.84rem;font-weight:700;padding:8px 15px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none">شبیه‌ساز ۴۰۰ عاملِ شکستن سکوت ←</a>
+</div>
 <div class="res" id="res"></div>
 <h2 id="ds-s4">دفترِ تقلب: حرکتِ بعدیِ تقلب چیست و چطور خنثی می‌شود</h2>
 <p class="lead">این یک بازی است: هر بار حرکتِ بعدیِ تقلب را پیدا می‌کنیم و با داده خنثی‌اش می‌کنیم. همهٔ قاعده‌ها علنی است، چون تقلبی که دیده شود دیگر کار نمی‌کند.</p>
@@ -126,8 +130,8 @@ const B = ["کمتر از ۲۵٪", "۲۵ تا ۵۰٪", "۵۰ تا ۷۵٪", "بی
 const ROWS = [
  ["۵۰ تا ۷۵٪", "تخمینِ مردم به واقعیت نزدیک است و می‌دانند اکثریت‌اند. ترس از تنهایی دیگر مانعِ اصلی نیست.", "—", "کارِ بعدی صندوق و ضمانت است، نه قانع‌کردن."],
  ["بیشتر از ۷۵٪", "خواهانِ تغییر خودشان را بزرگ‌تر از واقع می‌بینند.", "طرفدارانِ حکومت گروهِ خودشان را بزرگ می‌بینند.", "خطرِ خوش‌بینی؛ هنوز یک‌سوم همراه نیستند."],
- ["۲۵ تا ۵۰٪", "خواهانِ تغییر خودشان را نزدیکِ نصف ولی نه اکثریت می‌بینند؛ نادانیِ جمعیِ ملایم.", "مرددها و اصلاح‌طلبان.", "پَرِ یکم نیمه‌سوخته."],
- ["کمتر از ۲۵٪", "خواهانِ تغییر خودشان را اقلیتِ کوچک می‌بینند؛ نادانیِ جمعیِ کامل. سکوت از همین‌جا می‌آید.", "طرفدارانِ حکومت تخمینِ واقع‌بینانه زده‌اند.", "پَرِ یکم خیس؛ افشای فاصله بیشترین اثر را دارد."],
+ ["۲۵ تا ۵۰٪", "خواهانِ تغییر خودشان را نزدیکِ نصف ولی نه اکثریت می‌بینند؛ نادانیِ جمعیِ ملایم.", "مرددها و اصلاح‌طلبان.", "نیاز به شفافیت بیشتر و عددهای مستقل."],
+ ["کمتر از ۲۵٪", "خواهانِ تغییر خودشان را اقلیتِ کوچک می‌بینند؛ نادانیِ جمعیِ کامل. سکوت از همین‌جا می‌آید.", "طرفدارانِ حکومت تخمینِ واقع‌بینانه زده‌اند.", "تلهٔ سکوت کامل؛ افشای فاصله بیشترین اثر را دارد."],
  ["دو قله (کمتر از ۲۵٪ و بیشتر از ۷۵٪)", "دو جمعیت با دو تصویرِ کاملاً متفاوت از جامعه.", "رأیِ سازمان‌یافته یا ربات.", "بررسیِ بازنشرها و مقایسهٔ تلگرام و X."],
  ["پخش و تقریباً برابر", "هیچ تصویرِ مشترکی از جامعه نیست؛ خودِ این خلأ یافته است.", "—", "بیشترین نیاز به عددِ مستقل و منظم."],
  ["رأیِ کم (کمتر از ۳۰۰)", "نمونه برای نتیجه کافی نیست.", "ترس یا بی‌اعتمادی.", "منتشر نمی‌شود؛ ماهِ بعد تکرار."],
@@ -162,22 +166,43 @@ function combine(st) {
 }
 document.getElementById("ledger").innerHTML = LEDGER.map(r => `<tr><td>${esc(r.move)}</td><td>${esc(r.trace)}</td><td>${esc(r.counter)}</td><td>${esc(r.status)}${r.severity ? `<br><small class="muted">شدت ${esc(r.severity)} · شدنی ${esc(r.feasibility)}</small>` : ""}</td></tr>`).join("");
 const res = document.getElementById("res");
-if (!MONTHS.length) {
-  res.innerHTML = `<p class="muted">نظرسنجی هنوز باز نشده؛ با انتشارِ سیمرغ شروع می‌شود. نقشهٔ ایالت‌ها، جمعِ وزن‌دار، پرچم‌های تقلب و معنای هر ماه همین‌جا می‌آید.</p>`;
-} else {
-  const M = MONTHS[MONTHS.length - 1], st = audit(M.states), c = combine(st), N = st.reduce((x, s) => x + s.n, 0), m = read({n: N, pct: c});
-  const prev = MONTHS.length > 1 ? combine(audit(MONTHS[MONTHS.length - 2].states)) : null;
-  res.innerHTML = `<b>${esc(M.month)} · ${fa(st.length)} ایالت · ${fa(N.toLocaleString("en"))} رأی</b>
+const DEMO_MONTH = {
+  month: "ماه نمونه (شبیه‌سازیِ آموزشیِ موتور ضدتقلب)",
+  states: [
+    { name: "کانال علمیِ عمومی", platform: "تلگرام", n: 4820, pct: [12, 24, 52, 12], hourly: [410, 620, 740, 580, 490, 420], early: [13, 24, 51, 12], late: [11, 24, 53, 12] },
+    { name: "انجمنِ صنفیِ معلمان", platform: "تلگرام", n: 2150, pct: [10, 20, 56, 14], hourly: [280, 390, 410, 320, 290, 240], early: [11, 21, 55, 13], late: [9, 19, 57, 15] },
+    { name: "حسابِ X (عمومی)", platform: "X", n: 3410, pct: [14, 22, 48, 16], hourly: [510, 640, 610, 520, 460, 400], early: [14, 23, 47, 16], late: [14, 21, 49, 16] },
+    { name: "کانالِ مشکوک به ربات!", platform: "تلگرام", n: 6200, pct: [78, 12, 6, 4], hourly: [180, 210, 240, 4900, 360, 310], early: [15, 25, 48, 12], late: [82, 10, 5, 3] },
+    { name: "فرمِ CryptPad", platform: "وب", n: 980, pct: [11, 23, 54, 12], hourly: [140, 190, 210, 160, 150, 130], early: [11, 24, 53, 12], late: [11, 22, 55, 12] }
+  ]
+};
+function renderPoll(list, isDemo) {
+  if (!list.length) {
+    res.innerHTML = `<p class="muted">نظرسنجی واقعی هنوز باز نشده. برای دیدنِ کارکرد واقعیِ نقشهٔ ایالت‌ها، وزن‌دهیِ <span class="formula">cred × √n</span> و شکارِ خودکارِ ربات‌ها، دکمهٔ <b>«آزمایشِ موتور ضدتقلب»</b> را بالا بزن.</p>`;
+    return;
+  }
+  const M = list[list.length - 1], st = audit(M.states), c = combine(st), N = st.reduce((x, s) => x + s.n, 0), m = read({n: N, pct: c});
+  const prev = list.length > 1 ? combine(audit(list[list.length - 2].states)) : null;
+  res.innerHTML = (isDemo ? `<div style="padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,var(--paper));border:1px dashed var(--warn);font-size:.83rem;margin-bottom:10px"><b>حالتِ شبیه‌سازیِ آموزشی:</b> این عددها ساختگی هستند تا ببینی چطور کانالِ چهارم (با هجومِ ساعتی و تغییر ناگهانی) خودکار پرچم می‌خورد و وزنش به ۱۰٪ سقوط می‌کند.</div>` : "") +
+  `<b>${esc(M.month)} · ${fa(st.length)} ایالت · ${fa(N.toLocaleString("en"))} رأی</b>
   <div class="states">${st.map(s => `<div class="st k${s.pct.indexOf(Math.max(...s.pct))}" style="opacity:${(.35 + .65 * s.cred).toFixed(2)}"><b>${esc(s.name)}</b><small>${esc(s.platform)} · ${fa(s.n.toLocaleString("en"))} رأی${s.flags.length ? " · ⚑" + fa(s.flags.length) : ""}</small></div>`).join("")}</div>
   <p class="muted">رنگ: <span style="color:#8a3b2e">■</span> کمتر از ۲۵٪ <span style="color:#b8792a">■</span> ۲۵ تا ۵۰٪ <span style="color:#2e7d6b">■</span> ۵۰ تا ۷۵٪ <span style="color:#3b5f9e">■</span> بیشتر از ۷۵٪</p>
   <h3>جمعِ وزن‌دار</h3>
   <div class="bars">${B.map((b, i) => `<div class="bar"><span>${b}</span><span class="t"><i style="width:${c[i]}%"></i></span><span>${fa(c[i])}٪</span></div>`).join("")}</div>
-  <p class="muted">وزنِ هر ایالت = اعتبار × رادیکالِ شمارِ رأی. <span class="formula">w = cred × √n ; cred = 1 − 0.3 × flags (min 0.1; n&lt;300 → 0)</span> رادیکال نمی‌گذارد یک ایالتِ خیلی بزرگ بقیه را ببلعد.</p>
+  <p class="muted">وزنِ هر ایالت = اعتبار × رادیکالِ شمارِ رأی. <span class="formula">w = cred × √n ; cred = 1 − 0.3 × flags (min 0.1; n&lt;300 → 0)</span> رادیکال نمی‌گذارد یک ایالتِ خیلی بزرگ یا ربات‌زده بقیه را ببلعد.</p>
   <div class="meaning"><b>پیامِ ثابت:</b> این حدسِ شما بود؛ عددِ مستقل ${esc(TRUTH.text)} است. <b>${fa(c[TRUTH.band])}٪ درست حدس زدند.</b><br><span class="muted">تحلیل از روی جدول: ${esc(m[0])}، ${esc(m[1])}</span></div>
   ${prev ? `<p class="muted">ماهِ پیش سهمِ «۵۰٪ به بالا» ${fa(prev[2] + prev[3])}٪ بود؛ این ماه ${fa(c[2] + c[3])}٪.</p>` : ""}
   <h3>پرچم‌های تقلب در این ماه</h3>
   <ul class="flags">${st.filter(s => s.flags.length).map(s => `<li><b>${esc(s.name)}:</b> ${s.flags.map(esc).join("، ")} (اعتبار ${fa(Math.round(s.cred * 100))}٪)</li>`).join("") || "<li>هیچ پرچمی نیامد.</li>"}</ul>`;
 }
+let demoOn = false;
+const bDemo = document.getElementById("btnDemoPoll");
+if (bDemo) bDemo.addEventListener("click", () => {
+  demoOn = !demoOn;
+  bDemo.textContent = demoOn ? "✕ بستن شبیه‌سازی" : "▶ آزمایشِ موتور ضدتقلب با یک ماهِ شبیه‌سازی‌شده";
+  renderPoll(demoOn ? [DEMO_MONTH] : MONTHS, demoOn);
+});
+renderPoll(MONTHS, false);
 </script>
 <nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="transitions.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">گذار در کشورهای دیگر</a> <span style="opacity:.6">(قبلی)</span> <a href="birds.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">کارت‌های سی مرغ</a> <span style="opacity:.6">(اول این بخش)</span><br><span style="opacity:.6;font-size:.85em">بخش: سیمرغ · بازی و سنجش · آخرین بررسی: 2026-11-24</span></nav></body>
 </html>
