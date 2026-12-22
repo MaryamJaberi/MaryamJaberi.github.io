@@ -576,7 +576,9 @@ function renderStoryPage() {
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span class="chip ${v.is_iran ? 'chip-iran' : (i === 0 ? 'chip-origin' : '')}">${(i + 1).toLocaleString('fa-IR')}. ${v.culture_name}</span>
                   ${i === 0 ? `<span class="chip chip-origin">★ کهن‌ترین گواه</span>` : ''}
-                  ${v.place_name ? `<span class="chip">📍 ${v.place_name}</span>` : ''}
+                  ${v.place_name ? (v.pleiades_uri
+                    ? `<a class="chip" href="${v.pleiades_uri}" target="_blank" rel="noopener" style="text-decoration:none;">📍 ${v.place_name} (Pleiades ↗)</a>`
+                    : `<span class="chip">📍 ${v.place_name}</span>`) : ''}
                 </div>
                 <span class="chip" style="font-weight:700;">${v.estimated_composition_date || fmtYr(v.estimated_composition_year)}</span>
               </div>
@@ -619,7 +621,39 @@ function renderStoryPage() {
         ${story.thompson_motifs && story.thompson_motifs !== '—' ? `<span class="sci-code-pill"><strong>موتیف تامپسون:</strong> ${story.thompson_motifs}</span>` : ''}
         ${story.berezkin_codes && story.berezkin_codes !== '—' ? `<span class="sci-code-pill"><strong>کاتالوگ برزکین:</strong> ${story.berezkin_codes}</span>` : ''}
         ${story.marzolph_code && story.marzolph_code !== '—' ? `<span class="sci-code-pill" style="border-color:var(--iran);"><strong>رده‌بندی مارزلف (ایران):</strong> ${story.marzolph_code}</span>` : ''}
+        ${story.sefaria_url ? `<a class="sci-code-pill" href="${story.sefaria_url}" target="_blank" rel="noopener" style="border-color:var(--origin); text-decoration:none;"><strong>متن منبع Sefaria:</strong> ${story.sefaria_ref || 'مشاهده'} ↗</a>` : ''}
       </div>
+      ${(() => {
+        const mg = DATA.myth.motifGraph;
+        if (!mg?.bridges?.length) return '';
+        const relatedMap = new Map();
+        const catMap = new Map((mg.catalog || []).map(m => [m.motif_code, m]));
+        mg.bridges.forEach(b => {
+          const other = b.story_a === story.story_id ? b.story_b : (b.story_b === story.story_id ? b.story_a : null);
+          if (!other) return;
+          if (!relatedMap.has(other)) relatedMap.set(other, []);
+          relatedMap.get(other).push(catMap.get(b.motif_code) || { motif_code: b.motif_code, title_fa: b.motif_code });
+        });
+        if (!relatedMap.size) return '';
+        return `
+          <div class="subcard" style="border-color:var(--border-strong);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <strong style="color:var(--iran); font-size:14px;">🕸 قصه‌های هم‌موتیف (کشف خودکار توسط موتور Motif-Graph)</strong>
+              <button onclick="openMotifGraphView('${[...relatedMap.values()][0][0].motif_code}')" style="font-size:11.5px; padding:4px 10px;">باز کردن گراف کامل موتیف‌ها ↗</button>
+            </div>
+            <div class="grid-3">
+              ${[...relatedMap.entries()].map(([osid, mlist]) => {
+                const om = STORY_META[osid] || { title: osid, icon: '📖' };
+                return `<div style="padding:10px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--border); cursor:pointer; display:flex; flex-direction:column; gap:6px;" onclick="openStory('${osid}', true)">
+                  <div style="font-weight:800; font-size:13px;">${om.icon || '📖'} ${om.title}</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                    ${mlist.map(m => `<span class="chip chip-origin" style="font-size:10.5px;">${m.motif_code}: ${m.title_fa.slice(0, 26)}${m.title_fa.length > 26 ? '…' : ''}</span>`).join('')}
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      })()}
       ${hyps.length ? `
         <div class="grid-2">
           ${hyps.map(h => {

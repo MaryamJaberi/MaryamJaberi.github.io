@@ -2,9 +2,10 @@
 // ابزار جریان تاریخی و فانل انتقال قصه‌ها (v4.1 — Pixel-Perfect RTL SVG)
 // =========================================================================
 
-let funnelMode = 'story'; // 'story' | 'macro'
+let funnelMode = 'story'; // 'story' | 'macro' | 'motif'
 let funnelStoryId = 'MYTH-0002';
 let selectedMacroCulture = 'ایران باستان';
+let selectedMotifCode = 'M375';
 
 const ERA_BUCKETS = [
   { id: 'era0', label: 'پیش از ۱۵۰۰ پ.م.', sub: 'سرچشمه‌های آغازین', min: -100000, max: -1500 },
@@ -360,6 +361,14 @@ function openFunnelForStory(sid) {
   renderFunnelPage();
 }
 
+function openMotifGraphView(mcode) {
+  funnelMode = 'motif';
+  if (mcode) selectedMotifCode = mcode;
+  history.pushState(null, '', '#funnel');
+  showPage('funnel');
+  renderFunnelPage();
+}
+
 function setFunnelMode(mode) {
   funnelMode = mode;
   renderFunnelPage();
@@ -386,7 +395,8 @@ function renderFunnelPage() {
         </div>
         <div class="stage-tabs">
           <button class="${funnelMode === 'story' ? 'active' : ''}" onclick="setFunnelMode('story')">🔻 فانل زمانی یک قصه</button>
-          <button class="${funnelMode === 'macro' ? 'active' : ''}" onclick="setFunnelMode('macro')">🌐 شبکه کلان اقوام (کی از کی گرفت؟)</button>
+          <button class="${funnelMode === 'macro' ? 'active' : ''}" onclick="setFunnelMode('macro')">🌐 شبکه کلان اقوام</button>
+          <button class="${funnelMode === 'motif' ? 'active' : ''}" onclick="setFunnelMode('motif')">🕸 گراف خودکار موتیف‌ها</button>
         </div>
       </div>
 
@@ -415,7 +425,7 @@ function renderFunnelPage() {
           <svg id="funnel-main-svg" style="width:100%; height:auto; display:block;"></svg>
         </div>
         <div id="funnel-node-detail" class="subcard" style="margin-top:12px; border-color:var(--border-strong);"></div>
-      ` : `
+      ` : funnelMode === 'macro' ? `
         <div class="text-xs muted" style="margin-bottom:12px;">
           در این نمودار کلان، تمام <strong>${DATA.myth.connections.length.toLocaleString('fa-IR')} پیوند علمی</strong> میان اقوام از کهن‌ترین تمدن‌ها (بالا) تا سنت‌های متأخرتر (پایین) تجمیع شده است. روی هر قوم کلیک کن تا دقیقاً ببینی <strong>چه قصه‌هایی از اقوام قبلی گرفته</strong> و <strong>چه قصه‌هایی به اقوام بعدی داده است</strong>!
         </div>
@@ -423,6 +433,15 @@ function renderFunnelPage() {
           <svg id="macro-funnel-svg" style="width:100%; height:auto; display:block;"></svg>
         </div>
         <div id="macro-culture-detail" class="subcard" style="margin-top:12px; border-color:var(--border-strong);"></div>
+      ` : `
+        <div class="text-xs muted" style="margin-bottom:12px;">
+          موتور <strong>اتصال خودکار موتیف (Motif-Graph)</strong> بر پایه نمایه تامپسون و کاتالوگ برزکین: روی هر موتیف کلیک کن تا تمام قصه‌هایی را که در سراسر جهان و ادیان دقیقاً همین بن‌مایه را دارند به‌طور خودکار متصل ببینی!
+        </div>
+        <div id="motif-pills-bar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
+        <div class="map-stage" style="padding:8px;">
+          <svg id="motif-graph-svg" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+        <div id="motif-graph-detail" class="subcard" style="margin-top:12px; border-color:var(--border-strong);"></div>
       `}
     </div>
   `;
@@ -441,9 +460,112 @@ function renderFunnelPage() {
     const vs = DATA.myth.variants.filter(v => v.story_id === funnelStoryId);
     const cs = DATA.myth.connections.filter(c => c.story_id === funnelStoryId);
     renderStoryFunnelSvg('#funnel-main-svg', st, vs, cs, '#funnel-node-detail');
-  } else {
+  } else if (funnelMode === 'macro') {
     renderMacroCivilizationalFlow();
+  } else {
+    renderMotifGraphTab();
   }
+}
+
+// =========================================================================
+// 4. INTERACTIVE MOTIF-GRAPH EXPLORER (AUTO-DISCOVERED CROSS-STORY BRIDGES)
+// =========================================================================
+function renderMotifGraphTab() {
+  const mg = DATA?.myth?.motifGraph;
+  if (!mg?.catalog?.length) return;
+
+  const linksByMotif = new Map();
+  mg.links.forEach(l => {
+    if (!linksByMotif.has(l.motif_code)) linksByMotif.set(l.motif_code, []);
+    linksByMotif.get(l.motif_code).push(l.story_id);
+  });
+
+  const pillsBar = document.getElementById('motif-pills-bar');
+  pillsBar.innerHTML = mg.catalog.map(m => {
+    const cnt = (linksByMotif.get(m.motif_code) || []).length;
+    const isAct = m.motif_code === selectedMotifCode;
+    return `<button class="cat-pill ${isAct ? 'active' : ''}" onclick="selectedMotifCode='${m.motif_code}'; renderMotifGraphTab();">
+      <span>${m.motif_code}</span> · <span>${m.title_fa.slice(0, 26)}${m.title_fa.length > 26 ? '…' : ''}</span>
+      <span style="opacity:0.75;">(${cnt.toLocaleString('fa-IR')})</span>
+    </button>`;
+  }).join('');
+
+  const motif = mg.catalog.find(m => m.motif_code === selectedMotifCode) || mg.catalog[0];
+  const sids = linksByMotif.get(motif.motif_code) || [];
+
+  const svg = d3.select('#motif-graph-svg');
+  svg.selectAll('*').remove();
+  const W = 980, H = 370;
+  svg.attr('viewBox', `0 0 ${W} ${H}`).attr('direction', 'rtl');
+
+  const cx = W / 2, cy = H / 2;
+  const rx = Math.min(340, 210 + sids.length * 22);
+  const ry = 128;
+
+  // Draw glowing spokes from center Motif to each connected story
+  const nodes = sids.map((sid, i) => {
+    const angle = (2 * Math.PI * i) / Math.max(1, sids.length) - Math.PI / 2;
+    return { sid, x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
+  });
+
+  nodes.forEach(n => {
+    svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', n.x).attr('y2', n.y)
+      .attr('stroke', '#2dd4bf').attr('stroke-width', 2.2).attr('stroke-dasharray', '6,4').attr('opacity', 0.75);
+  });
+
+  // Center Motif Hub
+  const hubW = 240, hubH = 66;
+  const hub = svg.append('g').attr('transform', `translate(${cx - hubW / 2}, ${cy - hubH / 2})`);
+  hub.append('rect').attr('width', hubW).attr('height', hubH).attr('rx', 16)
+    .attr('fill', 'rgba(245, 158, 11, 0.22)').attr('stroke', '#f59e0b').attr('stroke-width', 2.4);
+  hub.append('text').attr('x', hubW / 2).attr('y', 24).attr('text-anchor', 'middle')
+    .attr('fill', '#fbbf24').attr('font-size', 13).attr('font-weight', 900).text(`${motif.motif_code} · ${motif.system}`);
+  hub.append('text').attr('x', hubW / 2).attr('y', 46).attr('text-anchor', 'middle')
+    .attr('fill', 'var(--text)').attr('font-size', 11).attr('font-weight', 700)
+    .text(motif.title_fa.length > 34 ? motif.title_fa.slice(0, 33) + '…' : motif.title_fa);
+
+  // Story Satellite Nodes
+  const nw = 196, nh = 48;
+  nodes.forEach(n => {
+    const m = STORY_META[n.sid] || { title: n.sid, icon: '📖' };
+    const vars = DATA.myth.variants.filter(v => v.story_id === n.sid);
+    const hasIran = vars.some(v => v.is_iran);
+    const g = svg.append('g')
+      .attr('transform', `translate(${n.x - nw / 2}, ${n.y - nh / 2})`)
+      .style('cursor', 'pointer')
+      .on('click', () => openStory(n.sid, true));
+    g.append('rect').attr('width', nw).attr('height', nh).attr('rx', 12)
+      .attr('fill', hasIran ? 'rgba(245, 158, 11, 0.14)' : 'var(--surface-2)')
+      .attr('stroke', hasIran ? '#f59e0b' : '#2dd4bf').attr('stroke-width', 1.6);
+    g.append('text').attr('x', nw / 2).attr('y', 21).attr('text-anchor', 'middle')
+      .attr('fill', 'var(--text)').attr('font-size', 11).attr('font-weight', 800)
+      .text(`${m.icon || '📖'} ${m.title.length > 22 ? m.title.slice(0, 21) + '…' : m.title}`);
+    g.append('text').attr('x', nw / 2).attr('y', 38).attr('text-anchor', 'middle')
+      .attr('fill', 'var(--muted)').attr('font-size', 9.5)
+      .text(`${vars.length.toLocaleString('fa-IR')} روایت در تمدن‌ها · کلیک برای ورود ←`);
+  });
+
+  // Detail card below Motif Graph
+  document.getElementById('motif-graph-detail').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+      <strong style="color:var(--iran); font-size:15.5px;">🕸 ${motif.motif_code} — ${motif.title_fa}</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <span class="chip">${motif.system}</span>
+        ${motif.reference_url ? `<a class="chip chip-origin" href="${motif.reference_url}" target="_blank" rel="noopener" style="text-decoration:none;">مرجع برزکین / تامپسون ↗</a>` : ''}
+      </div>
+    </div>
+    <p class="text-xs muted" style="margin:0 0 10px;">${motif.description_fa}</p>
+    <div class="grid-3">
+      ${sids.map(sid => {
+        const st = DATA.myth.stories.find(s => s.story_id === sid);
+        const m = STORY_META[sid] || { title: st?.canonical_title || sid, icon: '📖' };
+        return `<div style="padding:10px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--border); cursor:pointer;" onclick="openStory('${sid}', true)">
+          <div style="font-weight:800; font-size:13px; margin-bottom:4px;">${m.icon || '📖'} ${m.title}</div>
+          <div class="text-xs muted">${m.hook || ''}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
 }
 
 // =========================================================================
