@@ -84,9 +84,9 @@ button.ghost{font:inherit;font-size:.84rem;padding:7px 14px;border-radius:999px;
     <div class="bstep"><small>فاز ۳ · عقل جمعی عمومی</small><b>الگوریتم هم‌گرایی (Bridging)</b>یادداشت یک کاربر فقط وقتی منتشر می‌شود که داوران با دیدگاه‌های متفاوت روی «مستند بودن شاهد» به توافق برسند، نه صرفاً رأی یک طیف.</div>
   </div>
 
-  <h2 id="submit">۴ · ثبت شاهدِ پوشش رسانه‌ای (کاملاً محلی، بی‌نام و آمادهٔ ارسال به صف ممیزی)</h2>
+  <h2 id="submit">۴ · ثبت شاهدِ پوشش رسانه‌ای (فقط روی دستگاه خودت؛ هنوز فرستاده نمی‌شود)</h2>
   <div class="form-card">
-    <div class="safe-note"><b>ایمنی و دقت:</b> این صفحه هیچ اطلاعاتی به هیچ سروری نمی‌فرستد؛ فهرست شاهدهایت فقط روی مرورگر خودت ذخیره می‌شود تا پس از جمع‌آوری، متن تمیزش را کپی کنی و به صف ممیزی بفرستی. هرگز نام یا نشانی افراد داخل ایران را وارد نکن.</div>
+    <div class="safe-note"><b>ایمنی و دقت:</b> این صفحه هیچ اطلاعاتی به هیچ سروری نمی‌فرستد؛ فهرست شاهدهایت فقط روی مرورگر خودت ذخیره می‌شود و می‌توانی متن تمیزش را کپی کنی. هنوز راهی برای فرستادن به صف ممیزی نداریم. هرگز نام یا نشانی افراد داخل ایران را وارد نکن.</div>
     <div class="fgrid">
       <label class="fl">نام رویداد یا خبر
         <input type="text" id="evName" placeholder="مثلاً: قطعی گستردهٔ اینترنت در … یا آمار تورم …">
@@ -115,7 +115,7 @@ button.ghost{font:inherit;font-size:.84rem;padding:7px 14px;border-radius:999px;
     <p class="err-msg" id="evErr" hidden></p>
     <div class="row">
       <button type="button" class="btn" id="addObs">افزودن به فهرست شاهدها +</button>
-      <button type="button" class="ghost" id="copyObs">کپی همهٔ شاهدها برای صف ممیزی 📋</button>
+      <button type="button" class="ghost" id="copyObs">کپی همهٔ شاهدها 📋</button>
       <button type="button" class="ghost" id="clearObs">پاک کردن فهرست محلی</button>
     </div>
     <div id="obsList" class="log-list"></div>
@@ -284,7 +284,7 @@ button.ghost{font:inherit;font-size:.84rem;padding:7px 14px;border-radius:999px;
   try { obs = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(obs)) obs = []; } catch { obs = []; }
   function saveObs() { try { localStorage.setItem(KEY, JSON.stringify(obs)); } catch {} }
   function drawObs() {
-    if (!obs.length) { $("obsList").innerHTML = `<p style="font-size:.84rem;color:var(--ink-3);margin:0">هنوز شاهدی در مرورگر خودت ثبت نکرده‌ای. هر موردی که اضافه کنی اینجا جمع می‌شود تا یکجا برای صف ممیزی کپی کنی.</p>`; return; }
+    if (!obs.length) { $("obsList").innerHTML = `<p style="font-size:.84rem;color:var(--ink-3);margin:0">هنوز شاهدی در مرورگر خودت ثبت نکرده‌ای. هر موردی که اضافه کنی اینجا جمع می‌شود تا یکجا کپی کنی.</p>`; return; }
     $("obsList").innerHTML = obs.map((o, i) => `
       <div class="log-item">
         <b>${fa(i + 1)}. ${esc(o.media)} — ${esc(o.type)}</b> <span style="color:var(--ink-3)">(${esc(o.ev)})</span><br>

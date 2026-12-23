@@ -21,7 +21,7 @@ STORIES = {
   <a href="#ds-wstory"><i>۱</i>آزمایشِ زندهٔ ذهن</a>
   <a href="#narc-spot"><i>۲</i>پروندهٔ خودشیفتگی</a>
   <a href="#tools"><i>۳</i>ابزارهای تعاملی</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#0A6B60">
@@ -66,7 +66,7 @@ STORIES = {
   <a href="#ds-wstory"><i>۱</i>شبیه‌سازِ تلهٔ سکوت</a>
   <a href="#subs"><i>۲</i>۹ شهرِ جامعه‌شناسی</a>
   <a href="#tools"><i>۳</i>آزمایشگاه‌ها</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#2A6F7A">
@@ -125,7 +125,7 @@ STORIES = {
   <a href="#ds-wstory"><i>۱</i>آزمایشِ حجابِ جهل</a>
   <a href="#subs"><i>۲</i>۷ قلمروِ فلسفه</a>
   <a href="#tools"><i>۳</i>آزمایشگاه اندیشه</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#5B4B8A">
@@ -176,7 +176,7 @@ STORIES = {
   <a href="#ds-wstory"><i>۱</i>خطِ زمانِ چرخش قدرت</a>
   <a href="#subs"><i>۲</i>۵ دورهٔ تاریخ</a>
   <a href="#tools"><i>۳</i>ابزارهای تاریخ</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#8A5A2B">
@@ -223,7 +223,7 @@ STORIES = {
   <a href="#ds-wstory"><i>۱</i>افسانه‌زداییِ ژنتیک</a>
   <a href="#subs"><i>۲</i>۸ حوزهٔ تبار</a>
   <a href="#tools"><i>۳</i>ابزارها</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#2E7D5B">
@@ -263,7 +263,7 @@ STORIES = {
         'html': '''
 <nav class="ds-rail" aria-label="فصل‌های داستان زبان و نشانه">
   <a href="#ds-wstory"><i>۱</i>رمزگشای قاب‌بندی</a>
-  <a href="#wiki-library"><i>۲</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۲</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۳</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#4F776A">
@@ -307,7 +307,7 @@ STORIES = {
   <a href="#ds-wstory"><i>۱</i>کاوشگرِ زنجیرهٔ علم‌ها</a>
   <a href="#subs"><i>۲</i>۹ پلِ میان‌رشته‌ای</a>
   <a href="#tools"><i>۳</i>نقشهٔ جهان دانش</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و آپلود</a>
+  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
   <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
 </nav>
 <section class="ds-act" id="ds-wstory" style="--ac:#9F1239">

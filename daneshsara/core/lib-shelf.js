@@ -1,4 +1,4 @@
-/* دانش‌سرا — مؤلفهٔ یکپارچهٔ کتابخانه، جاهای خالی و آپلود منابع + متخصصان و منابع انسانی.
+/* دانش‌سرا — مؤلفهٔ یکپارچهٔ کتابخانه، جاهای خالی و یادداشت منابع + متخصصان و منابع انسانی.
    در هر صفحه با <div data-ds-shelf data-scope="phil|soc|psy|tarikh|tabar|zaban|miyan|iran|problems|sakht|constitution|law|econ|env|tech|policy|intl|health|edu|myth|all">
    خودکار اجرا می‌شود. کاملاً آفلاین، بدون ردیابی، سازگار با حالت شب/روز و موبایل. */
 (() => {
@@ -90,8 +90,6 @@
   .dsl-card p{margin:0;font-size:.82rem;line-height:1.8;color:var(--ink-2,#5c574f)}
   .dsl-upbox{display:grid;gap:6px;padding-top:6px;border-top:1px dashed var(--line,#e8e4dc)}
   .dsl-upbox input[type=text],.dsl-upbox input[type=url],.dsl-form input,.dsl-form select,.dsl-form textarea{font:inherit;font-size:.84rem;padding:7px 11px;border-radius:9px;border:1px solid var(--line-strong,#d4cfc5);background:var(--paper,#f7f4ef);color:var(--ink,#1c1915);width:100%}
-  .dsl-file{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--primary,#0a6b60);background:color-mix(in srgb,var(--primary,#0a6b60) 10%,var(--surface,#fff));color:var(--primary,#0a6b60);cursor:pointer;width:fit-content}
-  .dsl-file input{display:none}
   .dsl-form{padding:14px 16px;border-radius:14px;border:1px solid var(--line,#e8e4dc);background:var(--surface,#fff);display:grid;gap:10px}
   .dsl-form h4{margin:0;font-size:.98rem;color:var(--ink,#1c1915)}
   .dsl-form .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
@@ -157,7 +155,7 @@
       host.innerHTML = `
         <div class="dsl-tabs" role="tablist">
           <button type="button" class="dsl-tab" data-t="shelf" role="tab" aria-selected="${tab === "shelf"}">📚 قفسهٔ کتابخانه <span class="dsl-b">${fa(scopedBooks.length + scopedUps.length)}</span></button>
-          <button type="button" class="dsl-tab" data-t="needs" role="tab" aria-selected="${tab === "needs"}">📥 جاهای خالی و آپلود منبع <span class="dsl-b">${fa(missing.length)}</span></button>
+          <button type="button" class="dsl-tab" data-t="needs" role="tab" aria-selected="${tab === "needs"}">📚 جاهای خالی و یادداشت منبع <span class="dsl-b">${fa(missing.length)}</span></button>
           <button type="button" class="dsl-tab" data-t="talent" role="tab" aria-selected="${tab === "talent"}">👥 متخصصان و منابع انسانی <span class="dsl-b">${fa(roles.length + experts.length + scopedNoms.length)}</span></button>
         </div>
         ${allowDiscPick ? `<div class="dsl-bar"><label style="font-size:.8rem;color:var(--ink-3);font-weight:700">فیلتر رشته:</label><select class="dsl-disc-sel" aria-label="فیلتر بر اساس رشتهٔ علمی"><option value="${esc(host.dataset.scope || "all")}"${scope === (host.dataset.scope || "all") ? " selected" : ""}>همهٔ رشته‌های این بخش</option>${Object.keys(discMap).map(did => `<option value="${did}"${scope === did ? " selected" : ""}>${esc(discFa[did] || did)}</option>`).join("")}</select></div>` : ""}
@@ -187,27 +185,26 @@
           </div>
         </div>
 
-        <!-- TAB 2: MISSING SOURCES & DIRECT UPLOAD -->
+        <!-- TAB 2: MISSING SOURCES (notes stay in this browser; nothing is uploaded) -->
         <div class="dsl-pane${tab === "needs" ? " on" : ""}" data-p="needs">
-          <div class="dsl-note"><b>چطور کار می‌کند؟</b> منابع علمیِ باز را خودم پیدا و به قفسه اضافه کردم؛ کتاب‌ها و سخنرانی‌هایی که پایین با کادر خط‌چین آمده‌اند نیاز به آپلود فایل یا لینک توسط تو دارند. فایل را انتخاب کن یا لینک را بزن تا در صف آپلود این مرورگر ثبت شود و با یک کلیک بستهٔ کامل را برای ثبت دائمی تحویل دهی.</div>
+          <div class="dsl-note"><b>چطور کار می‌کند؟</b> کتاب‌ها و سخنرانی‌هایی که پایین با کادر خط‌چین آمده‌اند هنوز در دانش‌سرا نیستند. <b>این سایت هنوز آپلود ندارد و چیزی از اینجا فرستاده نمی‌شود.</b> اگر لینک یا نشانی یکی را می‌دانی، یادداشتش کن؛ فقط در همین مرورگر می‌ماند و می‌توانی فهرستت را کپی کنی.</div>
           <div class="dsl-grid">
             ${missing.map(m => {
               const up = uploads.find(u => u.slotId === m.id);
               return `<div class="dsl-card ${up ? "is-done" : "is-gap"}">
                 <div class="dsl-tags">
-                  <span class="dsl-tag ${up ? "ok" : "gap"}">${up ? "✓ در صف آپلود ثبت شد" : `جای خالی · اولویت ${m.p}`}</span>
+                  <span class="dsl-tag ${up ? "ok" : "gap"}">${up ? "✓ یادداشت شد (فقط در این مرورگر)" : `جای خالی · اولویت ${m.p}`}</span>
                   <span class="dsl-tag">${esc(m.kind)}</span>
                   <span class="dsl-tag">${esc(m.discName)}</span>
                 </div>
                 <h4>${esc(m.t)}</h4>
                 <p><b>نویسنده / سخنران:</b> ${esc(m.a)}</p>
                 <p>${esc(m.why)}</p>
-                ${up ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="color:var(--ok);font-weight:700;font-size:.82rem">📎 ثبت‌شده: ${esc(up.fileName || up.url || up.t)}${up.sizeKB ? ` (${fa(up.sizeKB)} کیلوبایت)` : ""}</span><button type="button" class="dsl-btn" style="min-height:30px;padding:2px 10px;font-size:.74rem" data-del-up="${esc(up.id)}">✕ حذف از صف</button></div>` : ""}
+                ${up ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="color:var(--ok);font-weight:700;font-size:.82rem">📝 یادداشت تو: ${esc(up.url || up.note || up.fileName || up.t)}${up.sizeKB ? ` (${fa(up.sizeKB)} کیلوبایت)` : ""}</span><button type="button" class="dsl-btn" style="min-height:30px;padding:2px 10px;font-size:.74rem" data-del-up="${esc(up.id)}">✕ حذف یادداشت</button></div>` : ""}
                 <div class="dsl-upbox" data-slot="${esc(m.id)}" data-disc="${esc(m.disc)}" data-title="${esc(m.t)}" data-author="${esc(m.a)}">
-                  <label class="dsl-file">📎 انتخاب فایل (PDF / EPUB / صوت / متن)<input type="file" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
                   <div style="display:flex;gap:6px">
                     <input type="text" placeholder="لینک، اسم یا هر توضیحی دربارهٔ این منبع…">
-                    <button type="button" class="dsl-btn pri" data-save-link="1">ثبت</button>
+                    <button type="button" class="dsl-btn pri" data-save-link="1">یادداشت</button>
                   </div>
                 </div>
               </div>`;
@@ -215,12 +212,12 @@
           </div>
 
           <div class="dsl-form">
-            <h4>+ معرفی کتاب، سخنرانی یا لینک جدید (خیلی ساده بنویس یا بگو)</h4>
+            <h4>+ یادداشت کتاب، سخنرانی یا لینک جدید</h4>
+            <div class="dsl-note">فقط در همین مرورگر ذخیره می‌شود و به جایی فرستاده نمی‌شود. دکمهٔ «بگو» در بعضی مرورگرها، مثل کروم، صدایت را برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد.</div>
             <textarea class="dsl-quick dsl-nt" rows="2" placeholder="اسم کتاب، سخنرانی، لینک یوتیوب یا هرچی دوست داری ساده اینجا بنویس یا با میکروفون بگو…"></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="dsl-btn pri" data-add-custom="1">ثبت منبع</button>
+              <button type="button" class="dsl-btn pri" data-add-custom="1">یادداشت کن</button>
               <button type="button" class="dsl-mic" data-mic=".dsl-nt" ${("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "" : "hidden"}>🎙️ بگو (صوتی)</button>
-              <label class="dsl-file">📎 فایل (اختیاری)<input type="file" class="dsl-nf" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
               ${uploads.length ? `<button type="button" class="dsl-btn" data-copy-ups="1">کپی فهرست (${fa(uploads.length)})</button><button type="button" class="dsl-btn" data-dl-ups="1">دانلود JSON</button>` : ""}
               <span class="dsl-msg dsl-up-msg"></span>
             </div>
@@ -248,7 +245,7 @@
               <p><b>چرا برای این بخش کلیدی است:</b> ${esc(e.why)}</p>
             </div>`).join("")}
             ${scopedNoms.map(n => `<div class="dsl-card is-done">
-              <div class="dsl-tags" style="justify-content:space-between"><span style="display:flex;gap:5px;flex-wrap:wrap"><span class="dsl-tag ok">✓ معرفی‌شده توسط تو (در صف پروفایل)</span><span class="dsl-tag">${esc(discFa[n.disc] || n.disc)}</span></span><button type="button" class="dsl-btn" style="min-height:28px;padding:1px 9px;font-size:.72rem" data-del-nom="${esc(n.id)}">✕ حذف</button></div>
+              <div class="dsl-tags" style="justify-content:space-between"><span style="display:flex;gap:5px;flex-wrap:wrap"><span class="dsl-tag ok">✓ یادداشت تو (فقط در این مرورگر)</span><span class="dsl-tag">${esc(discFa[n.disc] || n.disc)}</span></span><button type="button" class="dsl-btn" style="min-height:28px;padding:1px 9px;font-size:.72rem" data-del-nom="${esc(n.id)}">✕ حذف</button></div>
               <h4>${esc(n.name)}</h4>
               <p><b>تخصص و رزومه:</b> ${esc(n.cv)}</p>
               ${n.works ? `<p><b>آثار / لینک‌ها:</b> ${esc(n.works)}</p>` : ""}
@@ -256,11 +253,11 @@
           </div>
 
           <div class="dsl-form">
-            <h4>+ معرفی متخصص جدید (خیلی ساده بنویس یا بگو)</h4>
-            <div class="dsl-note"><b>نکتهٔ امنیتی:</b> نام واقعیِ افرادِ داخل ایران را ننویسید؛ فقط چهره‌های عمومی، متخصصانِ خارج از ایران یا عنوانِ تخصصی را بنویسید.</div>
+            <h4>+ یادداشت متخصص جدید</h4>
+            <div class="dsl-note"><b>نکتهٔ امنیتی:</b> نام واقعیِ افرادِ داخل ایران را ننویسید؛ فقط چهره‌های عمومی، متخصصانِ خارج از ایران یا عنوانِ تخصصی را بنویسید. نوشته‌ات فقط در همین مرورگر می‌ماند و به جایی فرستاده نمی‌شود. دکمهٔ «بگو» در بعضی مرورگرها، مثل کروم، صدایت را برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد.</div>
             <textarea class="dsl-quick dsl-en" rows="2" placeholder="اسم، لینک پروفایل، کانال یوتیوب یا هرچی دربارهٔ این متخصص به ذهنت می‌رسد ساده همین‌جا بنویس یا با میکروفون بگو…"></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="dsl-btn pri" data-add-nom="1">ثبت معرفی</button>
+              <button type="button" class="dsl-btn pri" data-add-nom="1">یادداشت کن</button>
               <button type="button" class="dsl-mic" data-mic=".dsl-en" ${("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "" : "hidden"}>🎙️ بگو (صوتی)</button>
               ${nominees.length ? `<button type="button" class="dsl-btn" data-copy-noms="1">کپی فهرست (${fa(nominees.length)})</button><button type="button" class="dsl-btn" data-dl-noms="1">دانلود JSON</button>` : ""}
               <span class="dsl-msg dsl-nom-msg"></span>
@@ -276,33 +273,32 @@
 
       function drawSideItem(item) {
         if (!item) {
-          side.innerHTML = `<h4>روی هر عطف کتاب یا جای خالی بزنید</h4><p style="margin:0;color:var(--ink-2)">نمرهٔ اعتبار، رده، برچسب رشته، کاربرد و احتیاط‌های هر کتاب یا دکمهٔ آپلود مستقیم برای جاهای خالی اینجا باز می‌شود.</p>`;
+          side.innerHTML = `<h4>روی هر عطف کتاب یا جای خالی بزنید</h4><p style="margin:0;color:var(--ink-2)">نمرهٔ اعتبار، رده، برچسب رشته، کاربرد و احتیاط‌های هر کتاب یا توضیح جاهای خالی اینجا باز می‌شود.</p>`;
           return;
         }
         if (item._isGap) {
           side.innerHTML = `
-            <div class="dsl-tags"><span class="dsl-tag gap">جای خالی · نیاز به آپلود (${esc(item.p)})</span><span class="dsl-tag">${esc(item.discName)}</span></div>
+            <div class="dsl-tags"><span class="dsl-tag gap">جای خالی · این منبع را نداریم (${esc(item.p)})</span><span class="dsl-tag">${esc(item.discName)}</span></div>
             <h4>${esc(item.t)}</h4>
             <div style="font-size:.8rem;color:var(--ink-3)">${esc(item.a)} · ${esc(item.kind)}</div>
             <p style="margin:0"><b>چرا لازم است:</b> ${esc(item.why)}</p>
             <div class="dsl-upbox" data-slot="${esc(item.id)}" data-disc="${esc(item.disc)}" data-title="${esc(item.t)}" data-author="${esc(item.a)}">
-              <label class="dsl-file">📎 آپلود مستقیم فایل در این جای خالی<input type="file" accept=".pdf,.epub,.docx,.doc,.txt,.md,.mp3,.m4a"></label>
               <div style="display:flex;gap:6px">
                 <input type="text" placeholder="لینک، اسم یا هر یادداشتی…">
-                <button type="button" class="dsl-btn pri" data-save-link="1">ثبت</button>
+                <button type="button" class="dsl-btn pri" data-save-link="1">یادداشت</button>
               </div>
             </div>`;
           return;
         }
         if (item._isUp) {
           side.innerHTML = `
-            <div class="dsl-tags"><span class="dsl-tag ok">✓ آپلودشده در صف محلی</span><span class="dsl-tag">${esc(discFa[item.disc] || item.disc)}</span></div>
+            <div class="dsl-tags"><span class="dsl-tag ok">✓ یادداشت تو (فقط در این مرورگر)</span><span class="dsl-tag">${esc(discFa[item.disc] || item.disc)}</span></div>
             <h4>${esc(item.t)}</h4>
             ${item.a ? `<div style="font-size:.8rem;color:var(--ink-3)">${esc(item.a)}</div>` : ""}
-            ${item.fileName ? `<p style="margin:0"><b>فایل انتخاب‌شده:</b> ${esc(item.fileName)} (${fa(item.sizeKB || 0)} کیلوبایت)</p>` : ""}
-            ${item.url ? `<p style="margin:0"><b>لینک ثبت‌شده:</b> <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></p>` : ""}
-            <p style="margin:0;font-size:.8rem;color:var(--ink-3)">برای ثبت دائمی در دیتابیس سایت، از تب «جاهای خالی و آپلود» دکمهٔ «کپی فهرست آپلودها» را بزن و برایم بفرست.</p>
-            <div><button type="button" class="dsl-btn" style="min-height:32px;padding:3px 12px;font-size:.76rem" data-del-up="${esc(item.id)}">✕ حذف این مورد از صف آپلود</button></div>`;
+            ${item.fileName ? `<p style="margin:0"><b>نام فایلی که قبلاً انتخاب کردی (خود فایل ذخیره نشده):</b> ${esc(item.fileName)} (${fa(item.sizeKB || 0)} کیلوبایت)</p>` : ""}
+            ${item.url ? `<p style="margin:0"><b>لینک:</b> <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></p>` : ""}
+            <p style="margin:0;font-size:.8rem;color:var(--ink-3)">این یادداشت به جایی فرستاده نشده است. از تب «جاهای خالی و یادداشت منبع» می‌توانی فهرستت را کپی کنی.</p>
+            <div><button type="button" class="dsl-btn" style="min-height:32px;padding:3px 12px;font-size:.76rem" data-del-up="${esc(item.id)}">✕ حذف این یادداشت</button></div>`;
           return;
         }
         const c = TIER_C[item.tr] || "#0A6B60";
@@ -338,10 +334,10 @@
         if (!combined.some(x => x.id === sel)) sel = (shown[0] || combined[0]).id;
         row.innerHTML = combined.map(it => {
           if (it._isGap) {
-            return `<button type="button" class="dsl-sp k-gap${it.id === sel ? " on" : ""}" data-id="${esc(it.id)}" style="height:124px" title="جای خالی (کلیک برای آپلود): ${esc(it.t)}">+ ${esc(it.t.slice(0, 20))}</button>`;
+            return `<button type="button" class="dsl-sp k-gap${it.id === sel ? " on" : ""}" data-id="${esc(it.id)}" style="height:124px" title="جای خالی: ${esc(it.t)}">+ ${esc(it.t.slice(0, 20))}</button>`;
           }
           if (it._isUp) {
-            return `<button type="button" class="dsl-sp k-up${it.id === sel ? " on" : ""}" data-id="${esc(it.id)}" style="height:126px" title="آپلودشده در صف: ${esc(it.t)}">✓ ${esc(it.t.slice(0, 20))}</button>`;
+            return `<button type="button" class="dsl-sp k-up${it.id === sel ? " on" : ""}" data-id="${esc(it.id)}" style="height:126px" title="یادداشت تو: ${esc(it.t)}">✓ ${esc(it.t.slice(0, 20))}</button>`;
           }
           const h = it.k === "set" ? 132 : it.k === "paper" ? 108 : it.tr === 1 ? 138 : it.tr === 2 ? 126 : 114;
           const c = TIER_C[it.tr] || "#0A6B60";
@@ -362,7 +358,7 @@
       jSave(UP_KEY, ups);
       renderAll();
       const msg = host.querySelector(".dsl-up-msg");
-      if (msg) msg.textContent = "✓ در قفسه و صف آپلود ثبت شد.";
+      if (msg) msg.textContent = "✓ در همین مرورگر یادداشت شد. به جایی فرستاده نشد.";
     }
 
     host.addEventListener("input", ev => {
@@ -378,18 +374,6 @@
     host.addEventListener("change", ev => {
       const dsel = ev.target.closest(".dsl-disc-sel");
       if (dsel) { scope = dsel.value; limit = 36; sel = null; renderAll(); return; }
-      const f = ev.target.closest('.dsl-upbox input[type="file"]');
-      if (!f || !f.files || !f.files[0]) return;
-      const box = f.closest(".dsl-upbox");
-      const file = f.files[0];
-      recordUpload({
-        slotId: box.dataset.slot || "",
-        disc: box.dataset.disc || getDiscIds(scope)[0] || "soc",
-        t: box.dataset.title || file.name,
-        a: box.dataset.author || "",
-        fileName: file.name,
-        sizeKB: Math.max(1, Math.round(file.size / 1024)),
-      });
     });
 
     host.addEventListener("click", async ev => {
@@ -439,23 +423,22 @@
       }
       if (ev.target.closest("[data-add-custom]")) {
         const raw = (host.querySelector(".dsl-nt")?.value || "").trim();
-        const nf = host.querySelector(".dsl-nf")?.files?.[0];
-        if (!raw && !nf) { const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "یک خط بنویس، لینک بگذار، یا فایل انتخاب کن."; return; }
+        if (!raw) { const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "یک خط بنویس یا لینک بگذار."; return; }
         const urlM = raw.match(/https?:\/\/\S+/i);
         const firstLine = raw.split(/\n/)[0].replace(/https?:\/\/\S+/gi, "").trim();
         recordUpload({
           slotId: "", disc: getDiscIds(scope)[0] || "soc",
-          t: (firstLine || (urlM ? urlM[0] : "") || (nf ? nf.name : "منبع پیشنهادی")).slice(0, 120),
-          a: "", url: urlM ? urlM[0] : "", note: raw,
-          fileName: nf ? nf.name : "", sizeKB: nf ? Math.max(1, Math.round(nf.size / 1024)) : 0
+          t: (firstLine || (urlM ? urlM[0] : "") || "منبع پیشنهادی").slice(0, 120),
+          a: "", url: urlM ? urlM[0] : "", note: raw
         });
         return;
       }
       if (ev.target.closest("[data-copy-ups]")) {
         const ups = jLoad(UP_KEY, []);
-        const txt = "=== صف آپلود منابع برای ثبت در دانش‌سرا ===\n" + (ups.length ? ups.map((u, i) => `${i + 1}. [${u.disc}] ${u.note || u.t}${u.fileName ? " | فایل: " + u.fileName : ""}${u.url && !(u.note || "").includes(u.url) ? " | لینک: " + u.url : ""}`).join("\n") : "هنوز موردی ثبت نشده.");
-        try { await navigator.clipboard.writeText(txt); } catch (_) {}
-        const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "✓ فهرست کپی شد؛ می‌توانی همین‌جا در چت بفرستی.";
+        const txt = "=== یادداشت منابع پیشنهادی برای دانش‌سرا ===\n" + (ups.length ? ups.map((u, i) => `${i + 1}. [${u.disc}] ${u.note || u.t}${u.fileName ? " | فایل: " + u.fileName : ""}${u.url && !(u.note || "").includes(u.url) ? " | لینک: " + u.url : ""}`).join("\n") : "هنوز موردی ثبت نشده.");
+        let copied = true;
+        try { await navigator.clipboard.writeText(txt); } catch (_) { copied = false; }
+        const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = copied ? "✓ فهرست کپی شد. به جایی فرستاده نشد." : "کپی خودکار ممکن نبود. فهرست هنوز در همین مرورگر هست.";
         return;
       }
       if (ev.target.closest("[data-dl-ups]")) {
@@ -472,14 +455,15 @@
         noms.unshift({ id: "nom-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, name, disc: getDiscIds(scope)[0] || "soc", cv: raw, works: urlM ? urlM[0] : "" });
         jSave(NOM_KEY, noms);
         renderAll();
-        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ ثبت شد! می‌توانی مورد بعدی را هم اضافه کنی یا فهرست را کپی کنی.";
+        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ در همین مرورگر یادداشت شد. به جایی فرستاده نشد.";
         return;
       }
       if (ev.target.closest("[data-copy-noms]")) {
         const noms = jLoad(NOM_KEY, []);
-        const txt = "=== متخصصان معرفی‌شده برای ساخت پروفایل در دانش‌سرا ===\n" + (noms.length ? noms.map((n, i) => `${i + 1}. [${n.disc}] ${n.name}\n   رزومه/نقش: ${n.cv}${n.works ? "\n   آثار/لینک: " + n.works : ""}`).join("\n") : "هنوز متخصصی معرفی نشده.");
-        try { await navigator.clipboard.writeText(txt); } catch (_) {}
-        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ فهرست متخصصان کپی شد؛ در چت بفرست تا پروفایل دائمی بسازم.";
+        const txt = "=== یادداشت متخصصان پیشنهادی برای دانش‌سرا ===\n" + (noms.length ? noms.map((n, i) => `${i + 1}. [${n.disc}] ${n.name}\n   رزومه/نقش: ${n.cv}${n.works ? "\n   آثار/لینک: " + n.works : ""}`).join("\n") : "هنوز متخصصی معرفی نشده.");
+        let copied = true;
+        try { await navigator.clipboard.writeText(txt); } catch (_) { copied = false; }
+        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = copied ? "✓ فهرست متخصصان کپی شد. به جایی فرستاده نشد." : "کپی خودکار ممکن نبود. فهرست هنوز در همین مرورگر هست.";
         return;
       }
       const du = ev.target.closest("[data-del-up]");

@@ -194,7 +194,7 @@
             </div>
             <div class="ds-fcard is-gap">
               <h3>۲ · منبع‌های خالی در کتابخانهٔ ${esc(dName)}</h3>
-              ${gaps.length ? `<ul>${gaps.map(g => `<li><b>${esc(g.t)}</b> — <small>${esc(g.a)}</small></li>`).join("")}</ul>` : `<p>منابع معتبر، پژوهش‌های بومی و سخنرانی‌های این حوزه هنوز جای خالی دارند و می‌توانی فایل یا لینکشان را مستقیم آپلود کنی.</p>`}
+              ${gaps.length ? `<ul>${gaps.map(g => `<li><b>${esc(g.t)}</b> — <small>${esc(g.a)}</small></li>`).join("")}</ul>` : `<p>منابع معتبر، پژوهش‌های بومی و سخنرانی‌های این حوزه هنوز جای خالی دارند. فهرستشان را در کتابخانه ببین.</p>`}
             </div>
             <div class="ds-fcard is-gap">
               <h3>۳ · متخصصانِ مورد نیاز در این بخش</h3>
@@ -202,11 +202,11 @@
             </div>
           </div>
           <div class="ds-finale-cta">
-            <a class="ds-fbtn pri" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#needs">📥 آپلود کتاب یا سخنرانیِ خالیِ این بخش</a>
+            <a class="ds-fbtn pri" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#needs">📚 کتاب و سخنرانی‌هایی که این بخش کم دارد</a>
             <a class="ds-fbtn" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#talent">👥 معرفی متخصص یا اعلام همکاری</a>
-            <a class="ds-fbtn" href="${ROOT}core/hamyari.html#intake">✍️ گزارش مشکل یا تجربهٔ واقعی از ایران</a>
+            <a class="ds-fbtn" href="${ROOT}core/hamyari.html#intake">✍️ یادداشت مشکل یا تجربهٔ واقعی (فقط روی دستگاه خودت)</a>
           </div>
-          <p class="ds-finale-safe">🔒 کاملاً بی‌نام و بدون ردیابی — لطفاً برای امنیت افراد داخل ایران، هرگز نام واقعی یا مشخصات شناسایی‌شان را ثبت نکنید.</p>
+          <p class="ds-finale-safe">🔒 نوشته‌هایت به جایی فرستاده نمی‌شود و فقط در همین مرورگر می‌ماند؛ هر کس این دستگاه را باز کند می‌تواند آن را بخواند. لطفاً برای امنیت افراد داخل ایران، هرگز نام واقعی یا مشخصات شناسایی‌شان را ثبت نکنید.</p>
         `;
 
         // اگر نوار سادهٔ ux-endnav هست، پایان روایت را قبل از آن بگذار یا جایگزین تمیز کن

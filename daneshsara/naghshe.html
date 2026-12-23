@@ -172,7 +172,7 @@ footer{padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 </section>
 
 <footer>
-  <p>اگر منبعی از این فهرست را داری، یا جایی اشتباه می‌بینی، از <a href="core/contribute.html#report">صفحهٔ «از کجا کمک کنم»</a> با قالب آماده و بی‌نام گزارش بده.</p>
+  <p>اگر منبعی از این فهرست را داری، یا جایی اشتباه می‌بینی، از <a href="core/contribute.html#report">صفحهٔ «از کجا کمک کنم»</a> متن آماده را بردار. این سایت خودش چیزی نمی‌فرستد.</p>
   <p><a href="index.html">بازگشت به دانش‌سرا</a></p>
 </footer>
 
@@ -246,7 +246,7 @@ function open_(id){
    (n.href?'<p><a class="go" href="'+esc(n.href)+'">رفتن به مطالب ←</a></p>':'')+
    (rel.length?'<p class="cap" style="margin-bottom:4px">به این‌ها وصل است:</p><div class="rel">'+
       rel.map(x=>'<button type="button" onclick="open_(\''+x.id+'\')">'+esc(cleanLabel(x.label))+'</button>').join('')+'</div>':'')+
-   '<div class="notes" id="notes"><h3 style="font-size:var(--h4)">گزارش ایراد یا منبع</h3><p class="cap">برای حفظ امنیت و بی‌نامی کامل، این صفحه هیچ درخواستی به بیرون نمی‌فرستد. اگر دربارهٔ «'+esc(cleanLabel(n.label))+'» منبع یا اصلاحی داری، از قالب آماده در <a href="core/contribute.html#report">از کجا کمک کنم ←</a> بفرست.</p></div>';
+   '<div class="notes" id="notes"><h3 style="font-size:var(--h4)">گزارش ایراد یا منبع</h3><p class="cap">برای حفظ امنیت و بی‌نامی کامل، این صفحه هیچ درخواستی به بیرون نمی‌فرستد. اگر دربارهٔ «'+esc(cleanLabel(n.label))+'» منبع یا اصلاحی داری، متن آماده در <a href="core/contribute.html#report">از کجا کمک کنم ←</a> هست.</p></div>';
   document.getElementById('dlg').showModal();
 }
 

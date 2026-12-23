@@ -409,9 +409,9 @@ out = f"""<!doctype html>
     </div>
   </div>
   <div class="ds-finale-cta">
-    <a class="ds-fbtn pri" href="../core/library.html?disc=psy#needs">📥 آپلود کتاب یا پژوهش در کتابخانهٔ روان</a>
+    <a class="ds-fbtn pri" href="../core/library.html?disc=psy#needs">📚 کتاب و پژوهش‌هایی که در کتابخانهٔ روان کم داریم</a>
     <a class="ds-fbtn" href="../core/library.html?disc=psy#talent">👥 معرفی متخصص یا اعلام همکاری</a>
-    <a class="ds-fbtn" href="../core/hamyari.html#intake">✍️ گزارش مشکل یا نیاز واقعی از ایران</a>
+    <a class="ds-fbtn" href="../core/hamyari.html#intake">✍️ یادداشت مشکل یا نیاز واقعی (فقط روی دستگاه خودت)</a>
   </div>
   <div data-ds-shelf data-scope="psy" data-title="قفسهٔ کتاب‌ها، جاهای خالی و متخصصانِ روان‌شناسی و خشونت"></div>
 </section>
