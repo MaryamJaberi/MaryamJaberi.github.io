@@ -3039,10 +3039,13 @@ async function renderGroup(){
   if(G === null){ body.innerHTML = `<div class="callout care">${fillT("gWait", {a:G_MIN_ALL, b:G_MIN_GRP})}</div><p style="margin-top:14px"><a class="btn pri" href="#join-${esc(key)}">${t("gTake")}</a></p>`; return; }
   if(G === false){ body.innerHTML = `<div class="callout">${t("gBad")}</div>`; return; }
   const me = store.get("sj-last", null), mine = me && gNorm(me.r) === key ? scoreAll(me.a).d : null;
-  body.innerHTML = gBody(G, mine) + rule + `<div id="ysbox"></div>`;
+  body.innerHTML = gBody(G, mine) + rule + `<div id="ysbox"></div>` + mndLinks([[0, "me"], [1, "team-" + key], [2, "org-" + key]]);
   try{ const p = DB && await DB.doc("plans/" + key).get(); const P = p && p.exists ? p.data() : null; const box = document.getElementById("ysbox");
     if(box && P && P.share && (P.items || []).length) box.innerHTML = ysBoard(P.items); }catch(e){}
 }
+/* Links to mandala.html (its texts live there). A mandala is built from completed steps, never from scores. */
+const MND_L = {fa:["ماندالای من","ماندالای تیم","ماندالای سازمان"], en:["My mandala","Team mandala","Organisation mandala"], nl:["Mijn mandala","Teammandala","Mandala van de organisatie"], de:["Mein Mandala","Team-Mandala","Mandala der Organisation"], fr:["Mon mandala","Mandala de l'équipe","Mandala de l'organisation"], es:["Mi mandala","Mandala del equipo","Mandala de la organización"], pl:["Moja mandala","Mandala zespołu","Mandala organizacji"], tr:["Mandalam","Ekip mandalası","Kurum mandalası"], ar:["الماندالا الخاصة بي","ماندالا الفريق","ماندالا المؤسسة"]};
+const mndLinks = (list) => `<p class="row mndl" style="margin:14px 0 0">${list.map(([i, h]) => `<a class="btn sec sm" href="mandala.html#${esc(h)}">${MND_L[L][i]} ${ARW()}</a>`).join("")}</p>`;
 /* "You said, we did": the shared action plan, shown to employees on the group page */
 function ysBoard(items){
   const st = t("pSt"), cls = {planned:"", doing:"mid", done:"high"};
@@ -3053,6 +3056,7 @@ function ysBoard(items){
 /* Action plan editor (staff and HR) and read-only view (department managers) */
 async function planBox(box){
   const id = box.dataset.plan, org = box.dataset.org, edit = box.dataset.edit === "1", only = box.dataset.only || "";
+  box.insertAdjacentHTML("beforebegin", mndLinks(only ? [[1, "team-" + id + "__" + only]] : [[1, "team-" + id], [2, "org-" + id]]));
   let P = {orgId:org, roundId:id, items:[], share:false}, R = {};
   try{ const s = await DB.doc("plans/" + id).get(); if(s.exists) P = {...P, ...s.data()}; }catch(e){}
   try{ const s = await DB.doc("rounds/" + id).get(); if(s.exists) R = s.data(); }catch(e){}
@@ -3147,6 +3151,7 @@ function renderResult(){
    <div class="card" style="margin-top:14px">${loadBox(false)}</div>
    <p style="margin-top:10px"><button class="btn sec sm" id="forget">${t("rForget")}</button></p>
    ${R.r && R.r !== "self" ? `<p style="margin-top:14px"><a class="btn sec" href="#group-${esc(String(R.r).toUpperCase())}">${t("gLink")} ${ARW()}</a></p>` : ""}
+   ${mndLinks([[0, "me"]])}
    <p class="small" style="margin-top:16px"><a href="#workshops">${t("nWs")} ${ARW()}</a> · <a href="#report">${t("ctaDemo")} ${ARW()}</a></p></div>`;
   wireLoad();
   document.getElementById("copy").onclick = async () => { try{ await navigator.clipboard.writeText(code); toast(t("rCopied")); }catch(e){ const r = document.createRange(); r.selectNodeContents(document.getElementById("code")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
