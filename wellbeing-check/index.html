@@ -2076,6 +2076,27 @@ const pcf = v => L === "tr" ? "%" + v : (L === "de" || L === "fr" || L === "es")
 const SEP = () => RTL() ? "، " : ", ";
 const LOCALE = {en:"en-GB", nl:"nl-NL", fa:"fa-IR", de:"de-DE", fr:"fr-FR", es:"es-ES", pl:"pl-PL", tr:"tr-TR", ar:"ar-EG"};
 const ALL_LBL = {en:"All", nl:"Totaal", fa:"همه", de:"Gesamt", fr:"Total", es:"Total", pl:"Razem", tr:"Toplam", ar:"الكل"};
+/* Partner agreement: text and signatures live in Firestore (agreements), never in this public file */
+Object.assign(T.fa.adTabs, {agr:"قرارداد همکاری"}); Object.assign(T.fa, {
+ agH:"قرارداد همکاری و امضا", agP:"متن آماده و بررسی‌شده را اینجا بگذارید. همکار با همین ایمیل وارد پنل می‌شود، متن را می‌خواند و امضا می‌کند؛ بعد شما امضا می‌کنید. پس از امضای همکار، متن دیگر عوض نمی‌شود.",
+ agTitle:"عنوان", agText:"متن کامل قرارداد", agSend:"ثبت برای امضا", agSent:"ثبت شد. لینک ورود را خودتان برای همکار بفرستید: {u}", agNeed:"ایمیل، عنوان و متن (دست‌کم ۲۰۰ حرف) لازم است.", agBlank:"در متن هنوز جای خالی [ ] هست. اول آن‌ها را پر کنید.",
+ agSt:{sent:"منتظر امضای همکار", signed:"منتظر امضای SoloNovate", final:"امضاشده از هر دو طرف"}, agRead:"خواندن متن", agWithdraw:"پس گرفتن", agCounter:"امضا از طرف SoloNovate", agName:"نام و نام خانوادگی",
+ agOk:"متن کامل را خوانده‌ام و با آن موافقم. نوشتن نامم در این کادر امضای الکترونیکی من است.", agSign:"امضا می‌کنم", agSigned:"امضا ثبت شد.", agBadHash:"متن با نسخهٔ ثبت‌شده یکی نیست؛ امضا نکنید و به SoloNovate خبر دهید.", agNeedName:"نام کامل را بنویسید و تیک را بزنید.",
+ agDl:"دریافت نسخهٔ خودم", agNone:"قراردادی برای این ایمیل ثبت نشده است.", agBy:"امضای {n} ({e})، {d}", agFp:"اثر انگشت متن (SHA-256)", agNew:"قرارداد تازه"});
+Object.assign(T.en.adTabs, {agr:"Agreement"}); Object.assign(T.en, {
+ agH:"Collaboration agreement and signature", agP:"Paste the final, reviewed text here. The partner signs in to this panel with the same e-mail address, reads it and signs; then you countersign. Once the partner has signed, the text can no longer change.",
+ agTitle:"Title", agText:"Full agreement text", agSend:"Submit for signature", agSent:"Saved. Send the partner the sign-in link yourself: {u}", agNeed:"An e-mail address, a title and the text (at least 200 characters) are required.", agBlank:"The text still contains blanks [ ]. Fill them in first.",
+ agSt:{sent:"Waiting for the partner's signature", signed:"Waiting for SoloNovate's signature", final:"Signed by both parties"}, agRead:"Read the text", agWithdraw:"Withdraw", agCounter:"Sign for SoloNovate", agName:"Full name",
+ agOk:"I have read the full text and agree to it. Typing my name in this box is my electronic signature.", agSign:"Sign", agSigned:"Signature saved.", agBadHash:"This text does not match the registered version. Do not sign; please tell SoloNovate.", agNeedName:"Type your full name and tick the box.",
+ agDl:"Download my copy", agNone:"There is no agreement for this e-mail address.", agBy:"Signed by {n} ({e}), {d}", agFp:"Text fingerprint (SHA-256)", agNew:"New agreement"});
+Object.assign(T.nl.adTabs, {agr:"Overeenkomst"}); Object.assign(T.nl, {
+ agH:"Samenwerkingsovereenkomst en handtekening", agP:"Plak hier de definitieve, gecontroleerde tekst. De partner logt met hetzelfde e-mailadres in op dit paneel, leest de tekst en ondertekent; daarna ondertekent u. Zodra de partner heeft ondertekend, kan de tekst niet meer veranderen.",
+ agTitle:"Titel", agText:"Volledige tekst van de overeenkomst", agSend:"Klaarzetten voor ondertekening", agSent:"Opgeslagen. Stuur de partner zelf de inloglink: {u}", agNeed:"Een e-mailadres, een titel en de tekst (minstens 200 tekens) zijn nodig.", agBlank:"In de tekst staan nog lege plekken [ ]. Vul die eerst in.",
+ agSt:{sent:"Wacht op handtekening van de partner", signed:"Wacht op handtekening van SoloNovate", final:"Door beide partijen ondertekend"}, agRead:"Tekst lezen", agWithdraw:"Intrekken", agCounter:"Ondertekenen namens SoloNovate", agName:"Volledige naam",
+ agOk:"Ik heb de volledige tekst gelezen en ga ermee akkoord. Mijn naam in dit veld is mijn elektronische handtekening.", agSign:"Ondertekenen", agSigned:"Handtekening opgeslagen.", agBadHash:"Deze tekst komt niet overeen met de vastgelegde versie. Onderteken niet en laat het SoloNovate weten.", agNeedName:"Vul uw volledige naam in en vink het vakje aan.",
+ agDl:"Mijn exemplaar downloaden", agNone:"Er is geen overeenkomst voor dit e-mailadres.", agBy:"Ondertekend door {n} ({e}), {d}", agFp:"Vingerafdruk van de tekst (SHA-256)", agNew:"Nieuwe overeenkomst"});
+/* Explicit consent (GDPR art. 9(2)(a)): a separate tick, never merged with the "I understand" tick */
+Object.entries({"fa": "با اختیار خودم و به‌روشنی رضایت می‌دهم که SoloNovate پاسخ‌هایم دربارهٔ حال روانی‌ام را، که ممکن است دادهٔ سلامت به شمار آید، فقط برای نتیجهٔ شخصی و گزارش گروهی به کار ببرد. تا پیش از ارسال می‌توانم منصرف شوم.", "en": "I freely and explicitly consent to SoloNovate using my answers about my mental wellbeing, which may count as health data, only for my personal result and the group report. I can change my mind until I send them.", "nl": "Ik geef vrijwillig en uitdrukkelijk toestemming dat SoloNovate mijn antwoorden over mijn mentale welzijn, die als gezondheidsgegevens kunnen gelden, alleen gebruikt voor mijn persoonlijke resultaat en het groepsrapport. Tot ik ze verstuur, kan ik van gedachten veranderen.", "de": "Ich willige freiwillig und ausdrücklich ein, dass SoloNovate meine Antworten zu meinem psychischen Wohlbefinden, die als Gesundheitsdaten gelten können, nur für mein persönliches Ergebnis und den Gruppenbericht verwendet. Bis zum Absenden kann ich es mir anders überlegen.", "fr": "Je consens librement et explicitement à ce que SoloNovate utilise mes réponses sur mon bien-être mental, qui peuvent être considérées comme des données de santé, uniquement pour mon résultat personnel et le rapport de groupe. Je peux changer d’avis jusqu’à l’envoi.", "es": "Doy mi consentimiento libre y explícito para que SoloNovate utilice mis respuestas sobre mi bienestar mental, que pueden considerarse datos de salud, solo para mi resultado personal y el informe de grupo. Puedo cambiar de opinión hasta que las envíe.", "pl": "Dobrowolnie i wyraźnie zgadzam się, aby SoloNovate wykorzystało moje odpowiedzi dotyczące mojego dobrostanu psychicznego, które mogą być uznane za dane o zdrowiu, wyłącznie do mojego wyniku osobistego i raportu grupowego. Do chwili wysłania mogę zmienić zdanie.", "tr": "SoloNovate’in, sağlık verisi sayılabilecek ruhsal iyi oluşumla ilgili yanıtlarımı yalnızca kişisel sonucum ve grup raporu için kullanmasına özgürce ve açıkça onay veriyorum. Gönderene kadar fikrimi değiştirebilirim.", "ar": "أوافق بحرية وبشكل صريح على أن تستخدم SoloNovate إجاباتي عن صحتي النفسية، التي قد تُعد بيانات صحية، فقط لنتيجتي الشخصية وتقرير المجموعة. يمكنني تغيير رأيي حتى لحظة الإرسال."}).forEach(([l, v]) => { if(T[l]) T[l].tExplicit = v; });
 const t = k => (T[L][k] ?? T.en[k] ?? k);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num = (n, d=0) => { const s = (Math.round(n * 10**d) / 10**d).toFixed(d); return L === "fa" ? s.replace(/\d/g, x => "۰۱۲۳۴۵۶۷۸۹"[x]).replace(".", "٫") : (["en","ar"].includes(L) ? s : s.replace(".", ",")); };
@@ -2297,7 +2318,7 @@ function renderSelect(){
 const FV = () => firebase.firestore.FieldValue;
 const adQRLib = () => window.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/qrcode.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 const safeUrl = u => /^https?:\/\/[^\s"<>]+$/i.test(String(u || "").trim()) ? String(u).trim() : "";
-const ROLE_TABS = {admin:["ov","orgs","rounds","leads","apps","partners","users","data"], psy:["ov","orgs","rounds"], hr:["hrrep"], mgr:["mgrrep"]};
+const ROLE_TABS = {admin:["ov","orgs","rounds","leads","apps","partners","users","data"], psy:["ov","orgs","rounds","agr"], hr:["hrrep"], mgr:["mgrrep"]};
 const adGet = async (col, q) => { let r = DB.collection(col); if(q) r = q(r); const s = await r.get(); return s.docs.map(d => ({id:d.id, ...d.data()})); };
 const adTime = x => x && x.toDate ? x.toDate().getTime() : (x ? new Date(x).getTime() : 0);
 const adDate = x => { const v = adTime(x); return v ? new Date(v).toLocaleDateString(LOCALE[L] || "en-GB", {year:"numeric", month:"short", day:"numeric"}) : "—"; };
@@ -2340,7 +2361,9 @@ async function renderAdmin(){
   if(!AUTH_READY){ w.innerHTML = `<p class="muted">…</p>`; return; }
   if(!ME){ w.innerHTML = adLoginBox(); adWireLogin(); return; }
   const out = `<button type="button" class="linkbtn" id="ad-out">${t("adOut")}</button>`;
-  if(!ME.role){ w.innerHTML = `<div class="callout">${fillT("adNoRole", {e:esc(ME.email)})}</div><p class="small">${out}</p>`; document.getElementById("ad-out").onclick = () => AUTH.signOut(); return; }
+  if(!ME.role){ let ag = []; try{ ag = await agMine(); }catch(e){}
+    if(ag.length){ w.innerHTML = `<p class="small muted" style="margin:0">${esc(ME.email)} · ${out}</p><div id="ad-body" style="margin-top:18px"></div>`; document.getElementById("ad-out").onclick = () => AUTH.signOut(); await ADT.agr(document.getElementById("ad-body")); return; }
+    w.innerHTML = `<div class="callout">${fillT("adNoRole", {e:esc(ME.email)})}</div><p class="small">${out}</p>`; document.getElementById("ad-out").onclick = () => AUTH.signOut(); return; }
   const tabs = ROLE_TABS[ME.role] || []; if(!tabs.includes(ADM.tab)) ADM.tab = tabs[0];
   w.innerHTML = `<p class="small muted" style="margin:0">${esc(ME.email)} · ${t("adRole")[ME.role]} · ${out}</p>
     <div class="rvtabs" role="tablist">${tabs.map(k => `<button type="button" data-adt="${k}" aria-pressed="${k === ADM.tab}">${t("adTabs")[k]}</button>`).join("")}</div>
@@ -2351,7 +2374,33 @@ async function renderAdmin(){
   try{ await ADT[ADM.tab](body); }catch(e){ body.innerHTML = `<div class="callout">${t("adErr")} ${esc(String(e && (e.code || e.message) || e))}</div>`; }
 }
 
+/* ── Partner agreements ── agreements/{id}: {partnerId, email, title, text, hash, status: sent → signed → final, sign*, counter*}
+   firestore.rules lets the partner sign only once and only the registered text; after that nobody can change text or signatures. */
+const agHash = async (title, text) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(title + "\n" + text)))].map(b => b.toString(16).padStart(2, "0")).join("");
+const agSave = (name, html) => { const x = document.createElement("a"); x.href = URL.createObjectURL(new Blob([html], {type:"text/html"})); x.download = name; document.body.appendChild(x); x.click(); x.remove(); };
+const agMine = () => adGet("agreements", r => r.where("email", "==", ME.email));
+const agSigs = a => [a.signName ? fillT("agBy", {n:esc(a.signName), e:esc(a.signBy), d:adDate(a.signAt)}) : "", a.counterName ? fillT("agBy", {n:esc(a.counterName), e:esc(a.counterBy), d:adDate(a.counterAt)}) : ""].filter(Boolean).map(x => `<p class="small" style="margin:4px 0">✓ ${x}</p>`).join("");
+const agBody = a => `<div dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0">${esc(a.text)}</div><p class="small muted" style="overflow-wrap:anywhere">${t("agFp")}${CL()} <span dir="ltr">${esc(a.hash)}</span></p>`;
+const agForm = id => `<form data-agsign="${esc(id)}" style="margin-top:10px"><label class="f">${t("agName")}<input type="text" name="n" autocomplete="name" maxlength="120"></label><label class="selc" style="margin-top:8px"><input type="checkbox" name="ok"><span>${t("agOk")}</span></label><div class="row" style="margin-top:10px"><button class="btn pri sm" type="submit">${t("agSign")}</button></div></form>`;
+const agDlBtn = a => a.status === "sent" ? "" : `<button type="button" class="btn sec sm" data-agdl="${esc(a.id)}">${t("agDl")}</button>`;
+function agWire(el, list, counter, done){
+  el.querySelectorAll("[data-agdl]").forEach(b => b.onclick = () => { const a = list.find(x => x.id === b.dataset.agdl);
+    agSave(`agreement-${a.id}.html`, `<!doctype html><meta charset="utf-8"><title>${esc(a.title)}</title><body style="font:16px/1.7 system-ui;max-width:46em;margin:2em auto;padding:0 1em" dir="auto"><h1>${esc(a.title)}</h1><div dir="auto" style="white-space:pre-wrap">${esc(a.text)}</div><hr>${agSigs(a)}<p style="overflow-wrap:anywhere"><small>${t("agFp")}: ${esc(a.hash)}</small></p></body>`); });
+  el.querySelectorAll("[data-agsign]").forEach(f => f.onsubmit = async e => { e.preventDefault(); const a = list.find(x => x.id === f.dataset.agsign), n = f.elements.n.value.trim();
+    if(n.length < 3 || !f.elements.ok.checked){ toast(t("agNeedName")); return; }
+    if(await agHash(a.title, a.text) !== a.hash){ toast(t("agBadHash")); return; }
+    const at = FV().serverTimestamp();
+    try{ await DB.doc("agreements/" + a.id).update(counter ? {status:"final", counterName:n, counterBy:ME.email, counterAt:at} : {status:"signed", signName:n, signBy:ME.email, signAt:at, signHash:a.hash});
+      adAudit(counter ? "agreement.counter" : "agreement.sign", a.id); toast(t("agSigned")); done(); }catch(err){ adErr(err); } });
+}
+
 const ADT = {
+ /* the partner's own agreement */
+ async agr(el){
+  const list = adNewest(await agMine());
+  el.innerHTML = `<h3 class="sellayer">${t("agH")}</h3>` + (list.map(a => `<article class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;gap:8px"><b dir="auto">${esc(a.title)}</b><span class="pill">${t("agSt")[a.status] || ""}</span></div>${agBody(a)}${agSigs(a)}${a.status === "sent" ? agForm(a.id) : agDlBtn(a)}</article>`).join("") || `<p class="muted">${t("agNone")}</p>`);
+  agWire(el, list, false, () => ADT.agr(el));
+ },
  /* overview */
  async ov(el){
   const isA = ME.role === "admin";
@@ -2495,13 +2544,21 @@ const ADT = {
   el.querySelectorAll("[data-asave]").forEach(b => b.onclick = async () => { const id = b.dataset.asave; try{ await DB.doc("applications/" + id).update({notes:el.querySelector(`[data-anotes="${id}"]`).value}); toast(t("adSaved")); }catch(e){ adErr(e); } });
   el.querySelectorAll("[data-adel]").forEach(b => b.onclick = () => adConfirm(b, async () => { try{ await DB.doc("applications/" + b.dataset.adel).delete(); adAudit("app.delete", b.dataset.adel); ADT.apps(el); }catch(e){ adErr(e); } }));
   el.querySelectorAll("[data-aprof]").forEach(b => b.onclick = async () => { const a = apps.find(x => x.id === b.dataset.aprof), id = DB.collection("partners").doc().id, ln = a.uiLang || "en";
-    try{ await DB.doc("partners/" + id).set({name:a.name || "", role:(a.role || []).join(", "), reg:a.reg && a.reg !== "none" && a.reg !== "other" ? a.reg.toUpperCase() : "", bio:{[ln]:a.bio || ""}, langs:(a.lang || []).join(", "), link:a.web || "", photo:"", email:a.email || "", published:false, order:99, appId:a.id, consentPublish:!!a.c2, createdAt:FV().serverTimestamp()});
+    try{ await DB.doc("partners/" + id).set({name:a.name || "", role:(a.role || []).join(", "), reg:a.reg && a.reg !== "none" && a.reg !== "other" ? a.reg.toUpperCase() : "", bio:{[ln]:a.bio || ""}, langs:(a.lang || []).join(", "), link:a.web || "", photo:"", published:false, order:99, appId:a.id, consentPublish:!!a.c2, createdAt:FV().serverTimestamp()});
       await DB.doc("applications/" + a.id).update({partnerId:id, status:"approved"}); adAudit("partner.fromApp", id); ADM.tab = "partners"; renderAdmin(); }catch(e){ adErr(e); } });
  },
 
  /* partner profiles on the site */
  async partners(el){
   const ps = (await adGet("partners")).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+  const [ags, apps] = await Promise.all([adGet("agreements").catch(() => []) /* rules not published yet */, adGet("applications")]);
+  const mail = p => (((apps.find(a => a.id === p.appId) || {}).email) || p.email || "").toLowerCase();
+  const agBox = p => { const mine = adNewest(ags.filter(a => a.partnerId === p.id));
+    return `<details class="card" data-agbox="${p.id}" style="margin-top:-6px"${ADM.sel.agr === p.id ? " open" : ""}><summary>${t("agH")} · ${esc(p.name || "")}${mine[0] ? ` · <span class="pill">${t("agSt")[mine[0].status] || ""}</span>` : ""}</summary>
+      ${mine.map(a => `<div style="margin-top:12px"><b dir="auto">${esc(a.title)}</b> <span class="small muted">${esc(a.email)}</span>${agSigs(a)}<details class="more"><summary>${t("agRead")}</summary>${agBody(a)}</details>
+        ${a.status === "signed" ? `<p class="small" style="margin:8px 0 0"><b>${t("agCounter")}</b></p>${agForm(a.id)}` : ""}<div class="row" style="gap:8px;margin-top:8px">${agDlBtn(a)}${a.status === "sent" ? `<button type="button" class="btn sec sm" id="agw-${a.id}" data-agw="${a.id}">${t("agWithdraw")}</button>` : ""}</div></div>`).join("")}
+      <form data-agnew="${p.id}" style="margin-top:14px"><p class="small muted">${t("agP")}</p><div class="adgrid"><label class="f">${t("adEmail")}<input type="email" name="email" dir="ltr" value="${esc(mail(p))}"></label><label class="f">${t("agTitle")}<input type="text" name="title" maxlength="200"></label>
+      <label class="f adwide">${t("agText")}<textarea name="text" dir="auto" rows="10" maxlength="100000"></textarea></label></div><div class="row" style="margin-top:10px"><button class="btn pri sm" type="submit">${t("agSend")}</button></div><p class="small" data-agmsg></p></form></details>`; };
   const f = p => `<form class="card adform" data-pform="${p.id || "new"}"><div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">${esc(p.name || t("adNewPartner"))}</h3>${p.id ? (p.published ? adStatus("partner", "published") : adStatus("partner", "draft")) : ""}</div>
     ${p.id && p.consentPublish === false ? `<p class="small" style="color:var(--low)">${t("adNoConsent")}</p>` : ""}
     <div class="adgrid"><label class="f">${t("adF").name}<input type="text" name="name" value="${esc(p.name || "")}"></label><label class="f">${t("adF").role}<input type="text" name="role" value="${esc(p.role || "")}"></label>
@@ -2510,10 +2567,19 @@ const ADT = {
     ${["fa", "en", "nl"].map(l => `<label class="f adwide">${t("adF").bio} (${l.toUpperCase()})<textarea name="bio_${l}" ${l === "fa" ? 'dir="rtl"' : 'dir="ltr"'}>${esc((p.bio || {})[l] || "")}</textarea></label>`).join("")}
     <label class="f">${t("adF").order}<input type="number" name="order" value="${p.order ?? 99}"></label><label class="selc" style="align-self:end"><input type="checkbox" name="published"${p.published ? " checked" : ""}><span>${t("adPublish")}</span></label></div>
     <div class="row" style="gap:8px;margin-top:10px"><button class="btn pri sm" type="submit">${t("adSave")}</button>${p.id ? `<button class="btn sec sm" type="button" id="pdel-${p.id}" data-pdel="${p.id}">${t("adDelete")}</button>` : ""}</div></form>`;
-  el.innerHTML = `<p class="small muted">${t("adPartP")}</p><div style="display:grid;gap:12px">${ps.map(f).join("")}${f({})}</div>`;
+  el.innerHTML = `<p class="small muted">${t("adPartP")}</p><div style="display:grid;gap:12px">${ps.map(p => f(p) + agBox(p)).join("")}${f({})}</div>`;
+  agWire(el, ags, true, () => ADT.partners(el));
+  el.querySelectorAll("[data-agbox]").forEach(d => d.addEventListener("toggle", () => { if(d.open) ADM.sel.agr = d.dataset.agbox; else if(ADM.sel.agr === d.dataset.agbox) ADM.sel.agr = null; }));
+  el.querySelectorAll("[data-agw]").forEach(b => b.onclick = () => adConfirm(b, async () => { try{ await DB.doc("agreements/" + b.dataset.agw).delete(); adAudit("agreement.withdraw", b.dataset.agw); ADT.partners(el); }catch(e){ adErr(e); } }));
+  el.querySelectorAll("[data-agnew]").forEach(fm => fm.onsubmit = async e => { e.preventDefault(); const g = n => fm.elements[n].value.trim(), em = g("email").toLowerCase(), title = g("title"), text = g("text");
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || !title || text.length < 200){ toast(t("agNeed")); return; }
+    if(/\[[^\]]*\]/.test(text)){ toast(t("agBlank")); return; }
+    const pid = fm.dataset.agnew, id = DB.collection("agreements").doc().id;
+    try{ await DB.doc("agreements/" + id).set({partnerId:pid, email:em, title, text, hash:await agHash(title, text), status:"sent", createdAt:FV().serverTimestamp(), createdBy:ME.email});
+      adAudit("agreement.send", id); ADM.sel.agr = pid; await ADT.partners(el); const m = el.querySelector(`[data-agnew="${pid}"] [data-agmsg]`); if(m) m.textContent = fillT("agSent", {u:adBase() + "#admin"}); }catch(err){ adErr(err); } });
   el.querySelectorAll("[data-pform]").forEach(fm => fm.onsubmit = async e => { e.preventDefault(); const id = fm.dataset.pform === "new" ? DB.collection("partners").doc().id : fm.dataset.pform, g = n => fm.elements[n].value.trim();
     if(!g("name")) return;
-    const data = {name:g("name"), role:g("role"), reg:g("reg"), langs:g("langs"), link:g("link"), photo:g("photo"), bio:{fa:g("bio_fa"), en:g("bio_en"), nl:g("bio_nl")}, order:Number(g("order")) || 99, published:fm.elements.published.checked, updatedAt:FV().serverTimestamp()};
+    const data = {name:g("name"), role:g("role"), reg:g("reg"), langs:g("langs"), link:g("link"), photo:g("photo"), bio:{fa:g("bio_fa"), en:g("bio_en"), nl:g("bio_nl")}, order:Number(g("order")) || 99, published:fm.elements.published.checked, email:FV().delete(), updatedAt:FV().serverTimestamp()}; /* published profiles are public: no e-mail address in them */
     if(fm.dataset.pform === "new") data.createdAt = FV().serverTimestamp();
     try{ await DB.doc("partners/" + id).set(data, {merge:true}); adAudit("partner.save", id); toast(t("adSaved")); ADT.partners(el); }catch(err){ adErr(err); } });
   el.querySelectorAll("[data-pdel]").forEach(b => b.onclick = () => adConfirm(b, async () => { try{ await DB.doc("partners/" + b.dataset.pdel).delete(); adAudit("partner.delete", b.dataset.pdel); ADT.partners(el); }catch(e){ adErr(e); } }));
@@ -2553,10 +2619,10 @@ const ADT = {
     <h3 class="sellayer">${t("adAuditT")}</h3>` + adTbl([t("adCol").date, t("adEmail"), t("adCol").act, t("adCol").ref], audit.map(a => `<tr><td>${adDate(a.at)}</td><td dir="ltr">${esc(a.by || "")}</td><td dir="ltr">${esc(a.act || "")}</td><td dir="ltr" class="small">${esc(a.ref || "")}</td></tr>`));
   const dl = (name, obj) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, (k, v) => v && v.toDate ? v.toDate().toISOString() : v, 2)], {type:"application/json"})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); };
   const day = new Date().toISOString().slice(0, 10);
-  document.getElementById("ex-all").onclick = async () => { try{ const cols = ["orgs", "rounds", "reports", "unitreports", "plans", "leads", "applications", "partners", "members"], o = {}; for(const c of cols) o[c] = await adGet(c); dl(`wellbeing-export-${day}.json`, o); adAudit("export.all", day); }catch(e){ adErr(e); } };
+  document.getElementById("ex-all").onclick = async () => { try{ const cols = ["orgs", "rounds", "reports", "unitreports", "plans", "leads", "applications", "partners", "agreements", "members"], o = {}; for(const c of cols) o[c] = await adGet(c).catch(e => { if(c !== "agreements") throw e; return []; }); dl(`wellbeing-export-${day}.json`, o); adAudit("export.all", day); }catch(e){ adErr(e); } };
   document.getElementById("ex-resp").onclick = async () => { try{ dl(`wellbeing-responses-${day}.json`, await adGet("responses")); adAudit("export.responses", day); }catch(e){ adErr(e); } };
   document.getElementById("fd-go").onclick = async () => { const em = document.getElementById("fd-em").value.trim().toLowerCase(), out = document.getElementById("fd-out"); if(!em) return;
-    try{ const hits = []; for(const [c, f] of [["leads", "email"], ["applications", "email"], ["partners", "email"], ["orgs", "email"]]){ (await adGet(c, r => r.where(f, "==", em))).forEach(x => hits.push([c, x.id])); }
+    try{ const hits = []; for(const [c, f] of [["leads", "email"], ["applications", "email"], ["partners", "email"], ["agreements", "email"], ["orgs", "email"]]){ (await adGet(c, r => r.where(f, "==", em)).catch(e => { if(c !== "agreements") throw e; return []; })).forEach(x => hits.push([c, x.id])); }
       const m = await DB.doc("members/" + em).get(); if(m.exists) hits.push(["members", em]);
       out.innerHTML = hits.length ? hits.map(([c, id]) => `<div class="row" style="gap:8px"><span dir="ltr">${c}/${esc(id)}</span><button class="btn sec sm" id="fx-${c}-${esc(id)}" data-fdel="${c}/${esc(id)}">${t("adDelete")}</button></div>`).join("") : t("adNone");
       out.querySelectorAll("[data-fdel]").forEach(b => b.onclick = () => adConfirm(b, async () => { try{ await DB.doc(b.dataset.fdel).delete(); adAudit("gdpr.delete", b.dataset.fdel); b.closest(".row").remove(); }catch(e){ adErr(e); } }));
@@ -2757,7 +2823,7 @@ function renderTake(){
       <fieldset><legend>${t("tLevel")}</legend><p class="small muted" style="margin:-4px 0 10px">${t("tLevelHint")}</p><div class="choice">${levels.map((l, i) => `<label><input type="radio" name="lv" value="${l.id}" ${i === 0 && levels.length === 1 ? "checked" : ""} required><span>${l[L]}</span></label>`).join("")}</div></fieldset>
       ${UNITS.length ? `<fieldset><legend>${t("tUnit")}</legend><p class="small muted" style="margin:-4px 0 10px">${fillT("tUnitHint", {b:gK(ROUND && ROUND.minGroup)})}</p><div id="unitpick"></div></fieldset>` : ""}
       <fieldset><legend>${t("tPack")}</legend><div class="choice">${packs.map((p, i) => `<label><input type="radio" name="pk" value="${p}" ${i === 0 ? "checked" : ""}><span><b>${PACKS[p][L]}</b><small>${PACKS[p].dims.map(d => dn(dimOf(d))).join(SEP())} · ${num(nItems(p))} ${t("tItems")} · ${L === "fa" ? "حدود " : "≈"}${num(PACKS[p].min)} ${t("tMin")}</small></span></label>`).join("")}</div></fieldset>
-      <div class="choice"><label><input type="checkbox" name="ok" required><span>${t("tConsent")}</span></label></div>
+      <div class="choice"><label><input type="checkbox" name="ok" required><span>${t("tConsent")}</span></label><label><input type="checkbox" name="consent" required><span>${t("tExplicit")}</span></label></div>
       <div class="nav2"><span></span><button class="btn pri" type="submit">${t("tStart")}</button></div>
     </form></div>`;
   const rs = document.getElementById("restart"); if(rs) rs.onclick = () => { S = null; store.del("sj-run"); renderTake(); };

@@ -15,8 +15,8 @@ for p in sorted(glob.glob(SRC + '/*.html')):
     names.append(k)
     s = open(p, encoding='utf-8').read()
     if k == 'orgsvc':
-        # the Wellbeing Check is maintained in place at psychology-wiki/orgsvc.html (another workstream); mirror it, never redirect it
-        s = open(f'{ROOT}/psychology-wiki/orgsvc.html', encoding='utf-8').read()
+        # the Wellbeing Check lives only at /wellbeing-check/; its three old addresses are redirects, keep them as they are
+        continue
     if k == 'atlas2':
         # shared atlas lives at daneshsara/atlas/; re-point tool links to ../psy/
         s2 = re.sub(r'href="((?!https?:|#|\.\./)[a-z0-9]+\.html)', lambda m: 'href="../psy/' + m.group(1), s)
