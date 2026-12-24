@@ -113,7 +113,7 @@ EN = dict(
     more_h="Product lab",
     more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and neighbourly parking.",
     more=[
-        ("night", "Miz Khoda", "The Mafia narrator's assistant: deal roles, run the night, count the votes. Rules are data, so a new scenario needs no developer."),
+        ("night", "Miz Khoda", "The Mafia narrator's assistant, all on one phone: deal roles, run the night, count the votes. 19 ready scenarios for 6 to 18 players, or build your own."),
         ("side", "Hamrah", "Find someone to work, learn or go out with — body doubling, language exchange and mentorship. Live MVP built with Next.js and Supabase; the next six releases are specified."),
         ("darang", "Darang", "Paste one short Persian sentence, see every unintended reading with its ambiguity type, pick what you meant, and get two clean rewrites. Runs in the browser with your own API key."),
         ("park", "ParkShare", "A simple web app for one residential building: neighbours lend each other a parking spot for a few hours or days, for example for a guest. Booking is instant, with no approval step; owners set the limits, and a spot can be released early with one tap. A first version is built; next come the first residents."),
@@ -222,7 +222,7 @@ FA = dict(
     more_h="آزمایشگاه محصول",
     more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و پارکینگ همسایگی.",
     more=[
-        ("night", "میز خدا", "دستیار گردانندهٔ مافیا: پخش نقش، اجرای شب، شمارش رأی. قانون‌ها داده‌اند، پس سناریوی تازه برنامه‌نویس لازم ندارد."),
+        ("night", "میز خدا", "دستیار گردانندهٔ مافیا، همه روی یک گوشی: پخش نقش، اجرای شب، شمارش رأی. ۱۹ سناریوی آماده برای ۶ تا ۱۸ نفر، یا سناریوی خودتان."),
         ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، زبان تمرین کنید یا منتور بگیرید. نسخهٔ اول زنده با Next.js و Supabase ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
         ("darang", "درنگ", "یک جملهٔ کوتاه فارسی بنویسید تا خوانش‌های پنهان و نوع ابهام آن را نشان دهد؛ منظورتان را انتخاب کنید و دو بازنویسی روشن بگیرید. مستقیم در مرورگر و با کلید خودتان."),
         ("park", "ParkShare", "وب‌اپی ساده برای یک ساختمان مسکونی: همسایه‌ها جای پارکشان را برای چند ساعت یا چند روز، مثلاً برای مهمان، به هم قرض می‌دهند. رزرو فوری است و تأیید کسی لازم ندارد؛ صاحب جا محدودیت‌ها را تعیین می‌کند و اگر کار زودتر تمام شود، جا با یک ضربه آزاد می‌شود. نسخهٔ اول ساخته شده و قدم بعدی، اولین ساکنان است."),
