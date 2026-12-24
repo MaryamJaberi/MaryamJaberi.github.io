@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماندالای تیم‌ودر</title>
+<script src="firebase-config.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Same tokens as the Wellbeing Check site. */
+:root{--bg:#f5f3ee;--card:#fff;--ink:#1b2430;--muted:#5b6572;--rule:#e3ded4;--field:#8f887b;--accent:#1d6d74;--accent-ink:#fff;--accent-soft:#dcecec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1a2129;--ink:#e7ecef;--muted:#9ba7b2;--rule:#2b343e;--accent:#4fb3b8;--accent-ink:#0d1418;--accent-soft:#1d3436;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Source Sans 3","Segoe UI",Arial,sans-serif}
+html[lang="fa"] body,html[lang="ar"] body{font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.35}h2{font-size:1.3rem}h3{font-size:1rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.muted{color:var(--muted);font-size:.9rem}
+a{color:var(--accent)}button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:4px;background:var(--accent-soft);padding:4px;border-radius:12px}
+.seg button{border:0;background:none;min-height:44px;padding:4px 16px;border-radius:9px;cursor:pointer;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.gate{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.gate label{flex:1 1 220px}.gate p{flex-basis:100%}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--rule)}
+.pic{display:grid;place-items:center;padding:26px}.pic svg{width:min(100%,500px);height:auto;display:block}
+.panel{padding:22px;display:grid;gap:16px;align-content:start}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--rule)}
+.steps label{flex:1;display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.cnt{display:flex;align-items:center;gap:4px}.cnt button{width:44px;height:44px;border:1px solid var(--field);border-radius:10px;background:none;cursor:pointer;font-size:1.2rem;line-height:1}.cnt output{min-width:1.6em;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.f{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+select,textarea,input[type=text]{width:100%;min-height:44px;border:1px solid var(--field);border-radius:10px;background:var(--card);padding:6px 10px;font-size:1rem;font-weight:400}
+fieldset{border:0;margin:0;padding:0}fieldset legend{font-size:.9rem;font-weight:600;padding:0}.ms{display:flex;flex-wrap:wrap;gap:0 16px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid var(--field);background:none;font-weight:700;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn:disabled{opacity:.5}
+section{padding-top:36px}
+.share{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:14px;align-items:start}.side{display:grid;gap:12px}
+canvas{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--rule)}.square canvas{max-width:440px;margin-inline:auto}
+textarea{min-height:110px;resize:vertical}
+#rv{text-align:center;font-size:.85rem;color:var(--muted);padding:10px}
+[hidden]{display:none!important}
+@media (max-width:820px){.stage,.share{grid-template-columns:minmax(0,1fr)}.pic{padding:16px}.pic svg{width:min(100%,400px)}.panel{padding:16px}.seg{width:100%}.seg button{flex:1;padding:4px 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a id="back" href="./"></a><select id="lang" aria-label="language" style="width:auto"><option value="fa">فارسی</option><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ar">العربية</option></select></div>
+  <main>
+    <div class="head"><div><h1 data-t="title"></h1><p class="muted" data-t="lead"></p></div><div class="seg" id="tabs" role="group"></div></div>
+    <form class="gate" id="gate" hidden>
+      <label class="f"><span data-t="codeL"></span><input type="text" id="code" maxlength="20" autocomplete="off" autocapitalize="characters" dir="ltr"></label>
+      <button class="btn" data-t="open"></button>
+      <label class="f" id="teamBox" hidden><span data-t="teamL"></span><select id="team"></select></label>
+      <p class="muted" id="gmsg" role="status"></p>
+    </form>
+    <div id="body" hidden>
+      <div class="stage">
+        <div class="pic" id="pic" role="img"></div>
+        <div class="panel">
+          <label class="f" id="nameBox"><span data-t="nameL"></span><input type="text" id="name" maxlength="40" autocomplete="off"></label>
+          <h2 id="gname" dir="auto"></h2>
+          <div><h3 id="stepsT"></h3><ul class="steps" id="steps"></ul></div>
+          <div id="design" class="side">
+            <div class="opts">
+              <label class="f" id="motifBox"><span data-t="motif"></span><select id="motif"></select></label>
+              <label class="f"><span data-t="color"></span><select id="palette"></select></label>
+              <label class="f"><span data-t="sym"></span><select id="sym"></select></label>
+            </div>
+            <fieldset id="motifsBox"><legend data-t="motif"></legend><div class="ms" id="motifs"></div></fieldset>
+          </div>
+          <div id="meBox" class="side"><p class="muted" data-t="mePriv"></p><div><button class="btn" id="forget" data-t="forget"></button></div></div>
+          <div id="edBox" class="side"><label class="chk"><input type="checkbox" id="pub"><span data-t="share"></span></label><div class="acts"><button class="btn pri" id="save" data-t="save"></button><span class="muted" id="smsg" role="status"></span></div></div>
+        </div>
+      </div>
+      <section>
+        <h2 data-t="shT"></h2>
+        <div class="share">
+          <div id="cvBox"><canvas id="cv" width="1200" height="627" role="img"></canvas></div>
+          <div class="side">
+            <div class="opts"><label class="f"><span data-t="size"></span><select id="size"></select></label><label class="f"><span data-t="imgLang"></span><select id="ilang"></select></label></div>
+            <label class="chk"><input type="checkbox" id="showName"><span data-t="showName"></span></label>
+            <label class="f"><span data-t="cap"></span><textarea id="cap"></textarea></label>
+            <div class="acts"><button class="btn pri" id="send" data-t="send" hidden></button><button class="btn pri" id="dl" data-t="dl"></button><button class="btn" id="copy" data-t="copy"></button><a class="btn" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener" data-t="li"></a></div>
+            <p class="muted" id="ask" data-t="ask"></p>
+            <p class="muted" id="msg" role="status"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="rv" role="note"></div>
+<script src="mandala.js"></script>
+<script src="mandala-i18n.js"></script>
+<script>
+{
+/* Three mandalas. "me": kept in this browser only; this tab never loads the database.
+   "team" / "org": one document each in Firestore (mandalas/{round}__{unit} and mandalas/{round}__org), written by HR, SoloNovate staff or
+   the department's manager, and readable with the round code once shared. The rules accept a team only if it already has a department report,
+   so a group below the reporting threshold can never have one. No scores, counts or e-mail addresses are stored. */
+const $ = id => document.getElementById(id), KINDS = ["person", "team", "org"], HASH = {person:"me", team:"team", org:"org"};
+const RING = {person:[0, 1, 2, 3, 5], team:[0, 1, 2, 3, 4, 5], org:[0, 1, 2, 3, 4, 5]};
+const {PALETTES, MOTIFS, mandala} = window.TWMandala, MK = Object.keys(MOTIFS), LANGS = Object.keys(window.MND_T);
+const get = (k, d) => { try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } };
+const put = (k, v) => { try{ v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+let L = new URLSearchParams(location.search).get("lang") || get("sj-lang", "fa"); if(!LANGS.includes(L)) L = "fa";
+let kind = "person", code = "", unit = "", round = null, fb = null, me = null, ready = false, exists = false, run = 0;
+let size = "wide", ilang = L, cap = null, showName = false;
+const t = k => window.MND_T[L][k], num = n => L === "fa" ? String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]) : L === "ar" ? String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]) : String(n);
+const KI = () => KINDS.indexOf(kind);
+const clean = d => { d = d && typeof d === "object" ? d : {}; const ms = (Array.isArray(d.motifs) ? d.motifs : []).filter(m => MK.includes(m)).slice(0, 8);
+  return {lv:[0, 1, 2, 3, 4, 5].map(i => Math.max(0, Math.min(3, Math.floor(+(d.lv || [])[i] || 0)))), motifs:ms.length ? ms : ["sun"], palette:Object.hasOwn(PALETTES, d.palette) ? d.palette : "sea", sym:[8, 10, 12].includes(d.sym) ? d.sym : 8, share:d.share === true, name:typeof d.name === "string" ? d.name.slice(0, 40) : ""}; };
+let D = clean(get("tw-mandala-me", null));
+const canEdit = () => kind === "person" || !!(me && round && (me.role === "admin" || me.role === "psy" || (me.role === "hr" && me.orgs.includes(round.orgId)) || (me.role === "mgr" && kind === "team" && me.orgs.includes(round.orgId) && me.units.includes(unit))));
+const unitName = id => { const by = {}, out = []; ((round && round.units) || []).forEach(u => by[u.id] = u); for(let u = by[id], g = 0; u && g++ < 12; u = by[u.parent]) out.unshift(u.name); return out.join(" › "); };
+const groupName = () => kind === "person" ? D.name.trim() : kind === "org" ? String((round && round.org) || "") : (((round && round.units) || []).find(u => u.id === unit) || {}).name || "";
+const options = (el, list, val) => { el.replaceChildren(...list.map(([v, l]) => new Option(l, v))); el.value = val; };
+
+/* ── database, loaded only for the team and organisation tabs ── */
+const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+let fbLoad = null;
+const connect = () => fbLoad || (fbLoad = (async () => {
+  if(!window.FB_CONFIG) throw new Error("no config");
+  for(const m of ["app", "auth", "firestore"]) await loadJs((window.FB_SDK_BASE || "https://www.gstatic.com/firebasejs/10.12.2/") + `firebase-${m}-compat.js`);
+  firebase.initializeApp(window.FB_CONFIG); const db = firebase.firestore(), auth = firebase.auth();
+  auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(() => {});   // same tab-only staff session as the panel
+  if(window.FB_EMULATOR){ db.useEmulator("127.0.0.1", 8080); auth.useEmulator("http://127.0.0.1:9099"); }   // local testing only
+  fb = db;
+  await new Promise(ok => auth.onAuthStateChanged(async u => {
+    me = null;
+    if(u && u.email && u.emailVerified){ const em = u.email.toLowerCase(); let m = null; try{ const s = await db.doc("members/" + em).get(); if(s.exists) m = s.data(); }catch(e){}
+      const on = m && m.active !== false, own = ["m.jaberi1212@gmail.com", "mjaberi1212@gmail.com"].includes(em);
+      me = {email:em, role:own ? "admin" : on ? m.role : null, orgs:(on && m.orgs) || [], units:(on && m.units) || []}; }
+    ok(); }));
+})().catch(e => { fbLoad = null; throw e; }));
+
+async function load(){
+  const my = ++run; ready = false; exists = false; cap = null; showName = false;
+  if(kind === "person"){ D = clean(get("tw-mandala-me", null)); ready = true; return paint(); }
+  $("gmsg").textContent = ""; $("smsg").textContent = "";
+  if(!code){ round = null; $("gmsg").textContent = t("codeP"); return paint(); }
+  $("gmsg").textContent = "…"; paint();
+  let R = null;
+  try{ await connect(); const s = await fb.doc("rounds/" + code).get(); R = s.exists ? s.data() : false; }catch(e){}
+  if(my !== run) return;
+  round = R || null;
+  if(!round){ $("gmsg").textContent = t(R === false ? "badCode" : "offline"); return paint(); }
+  const units = round.units || [];
+  if(kind === "team" && (!units.length || !units.some(u => u.id === unit))){ $("gmsg").textContent = units.length ? "" : t("noTeams"); unit = ""; return paint(); }
+  let d = null, err = null; try{ const s = await fb.doc("mandalas/" + docId()).get(); if(s.exists) d = s.data(); }catch(e){ err = e; }
+  if(my !== run) return;
+  if(err && err.code !== "permission-denied"){ $("gmsg").textContent = t("offline"); return paint(); }
+  exists = !!d; D = clean(d); if(!d) D.motifs = [kind === "org" ? "sun" : "box"];
+  ready = exists || canEdit(); $("gmsg").textContent = ready ? "" : t("none") + " " + t("staff");
+  paint();
+}
+const docId = () => code + "__" + (kind === "org" ? "org" : unit);
+
+/* ── drawing ── */
+const svg = () => mandala({levels:D.lv, motif:D.motifs, palette:D.palette, sym:D.sym});
+function paint(){
+  document.documentElement.lang = L; document.documentElement.dir = L === "fa" || L === "ar" ? "rtl" : "ltr"; document.title = t("title"); $("lang").value = L;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("back").textContent = t("back"); $("rv").textContent = t("rv"); $("tabs").setAttribute("aria-label", t("title"));
+  $("tabs").replaceChildren(...KINDS.map((k, i) => { const b = document.createElement("button"); b.id = "tab-" + k; b.dataset.k = k; b.textContent = t("tabs")[i]; b.setAttribute("aria-pressed", k === kind); return b; }));
+  $("gate").hidden = kind === "person"; if(document.activeElement !== $("code")) $("code").value = code;
+  const units = (round && round.units) || []; $("teamBox").hidden = kind !== "team" || !units.length;
+  if(!$("teamBox").hidden) options($("team"), [["", t("pick")], ...units.map(u => [u.id, unitName(u.id)])], unit);
+  $("body").hidden = !ready; if(!ready) return;
+  const ed = canEdit(), i = KI(), mine = kind === "person";
+  $("nameBox").hidden = !mine; $("name").value = D.name; $("gname").hidden = mine; $("gname").textContent = groupName();
+  $("stepsT").textContent = t("stepsT")[i];
+  $("steps").replaceChildren(...t("steps")[kind].map((label, s) => {
+    const r = RING[kind][s], li = document.createElement("li"), multi = kind === "team" && r === 3;
+    if(!ed){ if(!D.lv[r]) return null; li.textContent = label + (multi && D.lv[r] > 1 ? " · " + num(D.lv[r]) : ""); return li; }
+    if(multi){ const sp = document.createElement("span"), c = document.createElement("span"), o = document.createElement("output"); sp.textContent = label; sp.style.flex = 1; c.className = "cnt"; o.id = "st" + r; o.textContent = num(D.lv[r]);
+      const b = (d, txt, aria) => { const x = document.createElement("button"); x.type = "button"; x.dataset.r = r; x.dataset.d = d; x.textContent = txt; x.setAttribute("aria-label", aria + ": " + label); return x; };
+      c.append(b(-1, "−", t("less")), o, b(1, "+", t("more"))); li.append(sp, c); return li; }
+    const l = document.createElement("label"), x = document.createElement("input"); x.type = "checkbox"; x.id = "st" + r; x.dataset.r = r; x.checked = !!D.lv[r]; l.append(x, label); li.append(l); return li; }).filter(Boolean));
+  $("design").hidden = !ed; $("motifBox").hidden = kind === "org"; $("motifsBox").hidden = kind !== "org";
+  options($("motif"), MK.map(m => [m, t("motifs")[m]]), D.motifs[0]);
+  $("motifs").replaceChildren(...MK.map(m => { const l = document.createElement("label"), x = document.createElement("input"); l.className = "chk"; x.type = "checkbox"; x.id = "m-" + m; x.dataset.m = m; x.checked = D.motifs.includes(m); l.append(x, t("motifs")[m]); return l; }));
+  options($("palette"), Object.keys(PALETTES).map(p => [p, t("colors")[p]]), D.palette); options($("sym"), [8, 10, 12].map(n => [n, t("petals").replace("{n}", num(n))]), D.sym);
+  $("meBox").hidden = !mine; $("edBox").hidden = mine || !ed; $("pub").checked = D.share;
+  options($("size"), [["wide", t("wide")], ["square", t("square")]], size); options($("ilang"), LANGS.map(l => [l, $("lang").querySelector(`[value=${l}]`).textContent]), ilang);
+  $("showName").checked = showName; $("ask").hidden = kind !== "team"; $("msg").textContent = t("how");
+  $("send").hidden = !canSend(); $("dl").className = $("send").hidden ? "btn pri" : "btn";
+  picture();
+}
+function picture(){
+  $("pic").style.background = PALETTES[D.palette].deep; $("pic").innerHTML = svg();   // the generator returns only its own shapes; no text from people goes in
+  $("pic").setAttribute("aria-label", t("rings").replace("{n}", num(D.lv.filter(Boolean).length)));
+  $("cap").value = cap ?? window.MND_T[ilang].post[KI()]; $("cap").dir = ilang === "fa" || ilang === "ar" ? "rtl" : "ltr"; $("cap").lang = ilang;
+  draw();
+}
+let turn = 0;
+async function draw(){
+  const my = ++turn, c = PALETTES[D.palette], T = window.MND_T[ilang], rtl = ilang === "fa" || ilang === "ar", sq = size === "square", W = sq ? 1080 : 1200, H = sq ? 1080 : 627;
+  const title = (showName && groupName()) || T.img[KI()], sub = T.sub[kind === "person" ? 0 : 1].split("\n"), im = new Image();
+  im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg());
+  try{ await Promise.all([im.decode(), document.fonts.load("800 58px Vazirmatn", title + "Aآ"), document.fonts.load("500 30px Vazirmatn", sub.join("") + "Aآ"), document.fonts.load("700 27px Vazirmatn", "Teamweather")]); }catch(e){}
+  if(my !== turn) return;
+  const cv = $("cv"), g = cv.getContext("2d"); cv.width = W; cv.height = H; $("cvBox").className = sq ? "square" : ""; cv.setAttribute("aria-label", title + ". " + sub.join(" "));
+  const font = (w, s) => g.font = `${w} ${s}px Vazirmatn,Tahoma,sans-serif`, fit = (txt, w, s, max) => { do font(w, s); while(g.measureText(txt).width > max && (s -= 2) > 20); };
+  g.fillStyle = c.deep; g.fillRect(0, 0, W, H); g.direction = rtl ? "rtl" : "ltr";
+  if(sq){
+    g.drawImage(im, 170, 40, 740, 740); g.textAlign = "center"; g.fillStyle = c.light; fit(title, 800, 62, W - 120); g.fillText(title, W / 2, 868);
+    g.fillStyle = c.mid; fit(sub.join(" "), 500, 32, W - 120); g.fillText(sub.join(" "), W / 2, 930); g.fillStyle = c.accent; font(700, 28); g.direction = "ltr"; g.fillText("Teamweather", W / 2, 1010); return;
+  }
+  const tx = rtl ? W - 640 : 640; g.drawImage(im, rtl ? W - 588 : 28, 33, 560, 560); g.textAlign = rtl ? "right" : "left"; g.fillStyle = c.light; font(800, 58);
+  const w = title.split(/\s+/); let lines = [title];   // a long title takes two lines before it shrinks
+  if(g.measureText(title).width > 510 && w.length > 1){ let bw = 1e9; for(let i = 1; i < w.length; i++){ const p = [w.slice(0, i).join(" "), w.slice(i).join(" ")], m = Math.max(...p.map(x => g.measureText(x).width)); if(m < bw){ bw = m; lines = p; } } }
+  let y = lines.length > 1 ? 215 : 255; lines.forEach(l => { fit(l, 800, 58, 510); g.fillText(l, tx, y); y += 76; });
+  g.fillStyle = c.mid; y += 2; sub.forEach(l => { fit(l, 500, 31, 510); g.fillText(l, tx, y); y += 48; });
+  g.fillStyle = c.accent; font(700, 27); g.direction = "ltr"; g.fillText("Teamweather", tx, 548);
+}
+
+/* ── events ── */
+const changed = () => { if(kind === "person") put("tw-mandala-me", {lv:D.lv, motifs:D.motifs, palette:D.palette, sym:D.sym, name:D.name}); else $("smsg").textContent = ""; picture(); };
+const setHash = () => { const h = "#" + HASH[kind] + (kind !== "person" && code ? "-" + code + (kind === "team" && unit ? "__" + unit : "") : ""); if(location.hash !== h) history.replaceState(null, "", h); };
+const go = () => { setHash(); load(); };
+function read(){ const m = decodeURIComponent(location.hash.slice(1)).match(/^(me|team|org)(?:-([A-Za-z0-9-]{1,20}?)(?:__([A-Za-z0-9]{1,24}))?)?$/); kind = m ? KINDS.find(k => HASH[k] === m[1]) : "person"; code = (m && m[2] || code).toUpperCase(); unit = m && m[3] || ""; load(); }
+addEventListener("hashchange", read);
+$("lang").onchange = e => { L = ilang = e.target.value; cap = null; put("sj-lang", L); const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); ready || kind === "person" ? paint() : load(); };
+$("tabs").onclick = e => { const b = e.target.closest("button"); if(b){ kind = b.dataset.k; go(); $("tab-" + kind).focus(); } };
+$("gate").onsubmit = e => { e.preventDefault(); const c = $("code").value.trim().toUpperCase(); $("code").blur(); if(!/^[A-Z0-9-]{1,20}$/.test(c)){ $("gmsg").textContent = t("badCode"); return; } if(c !== code) unit = ""; code = c; go(); };
+$("team").onchange = e => { unit = e.target.value; go(); };
+$("steps").addEventListener("change", e => { const r = e.target.dataset.r; if(r){ D.lv[r] = e.target.checked ? 1 : 0; changed(); } });
+$("steps").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if(b){ const r = b.dataset.r; D.lv[r] = Math.max(0, Math.min(3, D.lv[r] + +b.dataset.d)); $("st" + r).textContent = num(D.lv[r]); changed(); } });
+$("name").oninput = e => { D.name = e.target.value; changed(); };
+$("motif").onchange = e => { D.motifs = [e.target.value]; changed(); };
+$("motifs").onchange = () => { const v = MK.filter(m => $("m-" + m).checked); D.motifs = v.length ? v : ["sun"]; changed(); };
+$("palette").onchange = e => { D.palette = e.target.value; changed(); };
+$("sym").onchange = e => { D.sym = +e.target.value; changed(); };
+$("pub").onchange = e => { D.share = e.target.checked; $("smsg").textContent = ""; };
+$("forget").onclick = () => { put("tw-mandala-me", null); load(); };
+$("save").onclick = async () => {
+  const b = $("save"), FV = firebase.firestore.FieldValue, id = docId(); b.disabled = true;
+  try{ await fb.doc("mandalas/" + id).set({orgId:round.orgId || "", roundId:code, unitId:kind === "org" ? "" : unit, lv:D.lv, motifs:D.motifs, palette:D.palette, sym:D.sym, share:D.share, updatedAt:FV.serverTimestamp()});
+    exists = true; $("smsg").textContent = t("saved") + (D.share ? "" : " " + t("draft")); fb.collection("audit").add({by:me.email, at:FV.serverTimestamp(), act:"mandala.save", ref:id}).catch(() => {}); }
+  catch(e){ $("smsg").textContent = t(e.code === "permission-denied" ? "denied" : "offline"); }
+  b.disabled = false; };
+$("size").onchange = e => { size = e.target.value; draw(); };
+$("ilang").onchange = e => { ilang = e.target.value; cap = null; picture(); };
+$("showName").onchange = e => { showName = e.target.checked; draw(); };
+$("cap").oninput = e => { cap = e.target.value; };
+const say = m => $("msg").textContent = m, file = async () => { await draw(); return new File([await new Promise(r => $("cv").toBlob(r, "image/png"))], "teamweather-mandala.png", {type:"image/png"}); };
+function canSend(){ try{ return !!navigator.canShare && matchMedia("(pointer:coarse)").matches && navigator.canShare({files:[new File([""], "a.png", {type:"image/png"})]}); }catch(e){ return false; } }
+$("send").onclick = async () => { try{ await navigator.share({files:[await file()], text:$("cap").value}); }catch(e){} };
+$("dl").onclick = async () => { const a = document.createElement("a"); a.href = URL.createObjectURL(await file()); a.download = "teamweather-mandala.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4); say(t("dled")); };
+$("copy").onclick = async () => { try{ await navigator.clipboard.writeText($("cap").value); say(t("copied")); }catch(e){ $("cap").select(); } };
+read();
+}
+</script>
+</body>
+</html>

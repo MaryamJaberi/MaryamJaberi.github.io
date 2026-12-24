@@ -85,6 +85,31 @@ await t("anon cannot list plans", assertFails(getDocs(query(collection(anon, "pl
 await t("hr lists own-org plans", assertSucceeds(getDocs(query(collection(hr, "plans"), where("orgId", "==", "acme")))));
 await t("hr cannot delete plan", assertFails(deleteDoc(doc(hr, "plans/ABCD-EFGH-JKLM"))));
 await t("anon cannot write plan", assertFails(setDoc(doc(anon, "plans/ABCD-EFGH-JKLM"), plan)));
+// mandalas
+const RD = "ABCD-EFGH-JKLM", mnd = { orgId: "acme", roundId: RD, unitId: "uwh", lv: [1, 1, 0, 2, 0, 0], motifs: ["box"], palette: "sea", sym: 8, share: false, updatedAt: serverTimestamp() }, mOrg = { ...mnd, unitId: "", motifs: ["box", "care"] };
+await t("mgr creates own team mandala", assertSucceeds(setDoc(doc(mgr, `mandalas/${RD}__uwh`), mnd)));
+await t("anon cannot read an unshared mandala", assertFails(getDoc(doc(anon, `mandalas/${RD}__uwh`))));
+await t("stranger cannot read an unshared mandala", assertFails(getDoc(doc(stranger, `mandalas/${RD}__uwh`))));
+await t("anon may look for a mandala that does not exist", assertSucceeds(getDoc(doc(anon, `mandalas/${RD}__none`))));
+await t("mgr shares own team mandala", assertSucceeds(setDoc(doc(mgr, `mandalas/${RD}__uwh`), { ...mnd, share: true })));
+await t("anon reads a shared mandala", assertSucceeds(getDoc(doc(anon, `mandalas/${RD}__uwh`))));
+await t("anon cannot list mandalas", assertFails(getDocs(query(collection(anon, "mandalas"), where("share", "==", true)))));
+await t("hr cannot list mandalas", assertFails(getDocs(collection(hr, "mandalas"))));
+await t("anon cannot write a mandala", assertFails(setDoc(doc(anon, `mandalas/${RD}__uwh`), mnd)));
+await t("mgr cannot write another team's mandala", assertFails(setDoc(doc(mgr, `mandalas/${RD}__usal`), { ...mnd, unitId: "usal" })));
+await t("inactive mgr cannot write", assertFails(setDoc(doc(mgr2, `mandalas/${RD}__usal`), { ...mnd, unitId: "usal" })));
+await t("mgr cannot write the organisation mandala", assertFails(setDoc(doc(mgr, `mandalas/${RD}__org`), mOrg)));
+await t("hr writes the organisation mandala", assertSucceeds(setDoc(doc(hr, `mandalas/${RD}__org`), mOrg)));
+await t("hr of another organisation cannot", assertFails(setDoc(doc(hr2, `mandalas/${RD}__org`), mOrg)));
+await t("mandala orgId must match the round", assertFails(setDoc(doc(hr2, `mandalas/${RD}__org`), { ...mOrg, orgId: "other" })));
+await t("no mandala for a team without a report", assertFails(setDoc(doc(owner, `mandalas/${RD}__usmall`), { ...mnd, unitId: "usmall" })));
+await t("no organisation mandala without a report", assertFails(setDoc(doc(owner, "mandalas/CLOS-EDXX-XXXX__org"), { ...mOrg, roundId: "CLOS-EDXX-XXXX" })));
+await t("mandala id must match its fields", assertFails(setDoc(doc(owner, `mandalas/${RD}__usal`), mnd)));
+await t("mandala cannot carry a score", assertFails(setDoc(doc(hr, `mandalas/${RD}__uwh`), { ...mnd, score: 42 })));
+await t("mandala step outside 0-3 rejected", assertFails(setDoc(doc(hr, `mandalas/${RD}__uwh`), { ...mnd, lv: [42, 0, 0, 0, 0, 0] })));
+await t("unknown motif rejected", assertFails(setDoc(doc(hr, `mandalas/${RD}__uwh`), { ...mnd, motifs: ["<svg>"] })));
+await t("hr cannot delete a mandala", assertFails(deleteDoc(doc(hr, `mandalas/${RD}__uwh`))));
+await t("owner deletes a mandala", assertSucceeds(deleteDoc(doc(owner, `mandalas/${RD}__uwh`))));
 // rounds
 await t("anon can get a round", assertSucceeds(getDoc(doc(anon, "rounds/ABCD-EFGH-JKLM"))));
 await t("anon cannot list rounds", assertFails(getDocs(collection(anon, "rounds"))));
