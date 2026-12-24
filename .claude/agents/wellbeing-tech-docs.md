@@ -19,7 +19,7 @@ Your one job: the technical document always says what the code does today, and i
 ## Procedure
 
 1. `git fetch && git pull --rebase` on `main`. Read `state.json`.
-2. List new commits touching `wellbeing-check/` (also the two synced copies `psychology-wiki/orgsvc.html` and `daneshsara/psy/orgsvc.html`). If none and no one asked for a full review, write nothing and stop.
+2. List new commits touching `wellbeing-check/`. If none and no one asked for a full review, write nothing and stop.
 3. For each commit, classify the change: architecture · routes · data model / scoring / thresholds · crypto & privacy · content & languages · tests · deployment · legal documents (`docs/*.html`) · cosmetic only.
 4. Read the doc with `payload {"kind":"view","sinceRev": tech_doc.last_rev}` first; a person may have edited it. Their edits win: on `guard_mismatch` or `find_none` re-read and keep their words.
 5. Update only the sections the change touches, with `find` replacements or a `replace` of the exact block:

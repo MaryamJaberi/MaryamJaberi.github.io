@@ -4,7 +4,7 @@
 
 ## Workplace Wellbeing Check (`wellbeing-check/`)
 
-- After any commit that changes `wellbeing-check/` (or its synced copies `psychology-wiki/orgsvc.html`, `daneshsara/psy/orgsvc.html`), run the `wellbeing-tech-docs` agent (`.claude/agents/wellbeing-tech-docs.md`). If it records a business impact, run `wellbeing-business-plan` next.
+- After any commit that changes `wellbeing-check/` (the old addresses `psychology-wiki/orgsvc.html`, `daneshsara/wellbeing/orgsvc.html` and `daneshsara/psy/orgsvc.html` are redirects to it), run the `wellbeing-tech-docs` agent (`.claude/agents/wellbeing-tech-docs.md`). If it records a business impact, run `wellbeing-business-plan` next.
 - Both agents keep their state in `docs/teamweather/docs-agents/state.json` in the private repo `daneshsara-private` and edit two Persian Claude Docs documents (links in that file).
 - That state file holds business assumptions. It is private: never copy it into this public repo. If `daneshsara-private` is not attached to the session, ask Maryam to add it.
 - Other sessions push to this repo too: always `git pull --rebase` before pushing.

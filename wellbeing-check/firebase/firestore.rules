@@ -152,6 +152,30 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ── partner agreements: admin registers the text, the partner signs it once, admin countersigns ──
+    // Text and signatures are frozen from the moment the partner signs; signed agreements cannot be deleted from the panel.
+    match /agreements/{id} {
+      function next() { return request.resource.data; }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      allow read: if isAdmin() || (signedIn() && resource != null && resource.data.email == em());
+      allow create: if isAdmin()
+        && next().keys().hasOnly(["partnerId", "email", "title", "text", "hash", "status", "createdAt", "createdBy"])
+        && str(next().partnerId, 60) && str(next().email, 160) && next().email == next().email.lower()
+        && str(next().title, 200) && str(next().text, 100000) && next().text.size() >= 200
+        && next().hash is string && next().hash.matches("^[0-9a-f]{64}$")
+        && next().status == "sent" && next().createdAt == request.time && next().createdBy == em();
+      allow update: if
+        (signedIn() && resource.data.email == em() && resource.data.status == "sent" && next().status == "signed"
+          && changed().hasOnly(["status", "signName", "signBy", "signAt", "signHash"])
+          && str(next().signName, 120) && next().signName.size() >= 3
+          && next().signBy == em() && next().signAt == request.time && next().signHash == resource.data.hash)
+        || (isAdmin() && resource.data.status == "signed" && next().status == "final"
+          && changed().hasOnly(["status", "counterName", "counterBy", "counterAt"])
+          && str(next().counterName, 120) && next().counterName.size() >= 3
+          && next().counterBy == em() && next().counterAt == request.time);
+      allow delete: if isAdmin() && resource.data.status == "sent";
+    }
+
     // ── audit trail: append-only ──
     match /audit/{id} {
       allow create: if (isStaff() || hasRole("hr") || hasRole("mgr")) && request.resource.data.by == em() && request.resource.data.at == request.time;
