@@ -12,6 +12,33 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و")
   .replace(/[ً-ٰٟٔ]/g, "").replace(/[‌‍­]/g, " ").replace(/\s+/g, " ").trim();
 
+/* ---------- ثبت لایهٔ ضدِ قطعی اینترنت (Service Worker / PWA) ---------- */
+(() => {
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register(ROOT + "sw.js", { scope: ROOT }).catch(() => {});
+    }
+  } catch (_) {}
+  const syncNet = () => {
+    let badge = document.getElementById("ds-offline-pill");
+    if (navigator.onLine === false) {
+      if (!badge) {
+        const bar = document.querySelector(".ds-crumbs") || document.getElementById("ds-home-actions");
+        if (bar) {
+          badge = document.createElement("span");
+          badge.id = "ds-offline-pill";
+          badge.style.cssText = "font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#B45309;color:#fff;white-space:nowrap;flex:none";
+          badge.textContent = "آفلاین · نسخهٔ ذخیره‌شده";
+          bar.appendChild(badge);
+        }
+      }
+    } else if (badge) { badge.remove(); }
+  };
+  addEventListener("offline", syncNet);
+  addEventListener("online", syncNet);
+  if (document.readyState !== "loading") syncNet(); else document.addEventListener("DOMContentLoaded", syncNet);
+})();
+
 /* ---------- تم روشن/تاریک سراسری (همگام در همهٔ صفحه‌ها) ---------- */
 (() => {
   try {

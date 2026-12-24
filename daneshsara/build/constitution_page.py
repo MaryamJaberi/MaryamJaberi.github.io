@@ -599,6 +599,7 @@ main.wrap{padding-block:var(--s5) var(--s16);max-width:1040px}
       <div class="bp-grid" id="bpGrid"></div>
       <div class="btn-row">
         <button type="button" class="step-btn pri" id="btnCopyReport">کپی کامل کارنامهٔ من</button>
+        <button type="button" class="step-btn" id="btnShareConstCard" data-ds-share-card="1">📤 ساخت کارت تصویری کارنامه (استوری/تلگرام)</button>
         <button type="button" class="step-btn" id="btnResetVotes">پاک کردن رأی‌های این مرورگر</button>
       </div>
     </div>

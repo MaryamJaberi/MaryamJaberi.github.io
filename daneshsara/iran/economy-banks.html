@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تورم، ناترازی بانک‌ها، صندوق‌های بازنشستگی و سپر ۹۰ روزهٔ معیشت | ویکی ایران | دانش‌سرا</title>
+<meta name="description" content="روایت تعاملی و مستند از ریشهٔ تورم مزمن، خلق پول بانک‌های ناتراز، بحران صندوق‌های بازنشستگی و نقشهٔ سپر ۹۰ روزهٔ معیشت و سپرده‌های مردم عادی در ایران.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.hero-box{
+  background:radial-gradient(90% 80% at 88% -10%, color-mix(in srgb,#B45309 16%,transparent), transparent 60%),
+             radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#0A6B60 12%,transparent), transparent 55%),
+             var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:#B45309;padding:3px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#B45309 42%,var(--line));background:color-mix(in srgb,#B45309 10%,var(--paper));margin-bottom:10px}
+.hero-box h1{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.3}
+.hero-box p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+.chapter{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,#B45309);border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:116px}
+@media(max-width:640px){.chapter{padding:16px 14px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,#B45309);display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.22rem,3vw,1.6rem);line-height:1.35}
+.story-card{background:color-mix(in srgb,var(--cc,#B45309) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--cc,#B45309) 28%,var(--line));border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2)}
+.story-card b{color:var(--ink)}
+.lab-box{background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;margin-top:14px}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.04rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,#B45309) 13%,var(--surface));color:var(--cc,#B45309)}
+.sl-row{margin-bottom:12px}
+.sl-top{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:4px;gap:8px}
+.sl-row input[type=range]{width:100%;accent-color:var(--cc,#B45309);cursor:pointer}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+.kcard{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;gap:3px}
+.kcard small{font-size:.75rem;color:var(--ink-3)}
+.kcard b{font-size:1.25rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tchip{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.tchip[aria-pressed="true"]{background:var(--cc,#B45309);border-color:var(--cc,#B45309);color:#fff}
+.out-box{margin-top:12px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.87rem;line-height:1.88;color:var(--ink-2)}
+.out-box b{color:var(--ink)}
+.q-list{display:grid;gap:8px;margin:10px 0}
+.q-item{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.86rem;line-height:1.75}
+.q-item input{margin-top:5px;width:18px;height:18px;accent-color:#0A6B60;flex:none;cursor:pointer}
+.gtrack{height:14px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--line);overflow:hidden;margin:6px 0}
+.gfill{height:100%;border-radius:999px;transition:width .25s ease}
+.src-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.src-link{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="econ">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ ایران</a><i>›</i><a href="../iran/">ویکی ایران</a><i>›</i><b>تورم، ناترازی بانک‌ها، صندوق‌های بازنشستگی و سپر ۹۰ روزهٔ معیشت</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="hero-box">
+    <span class="kicker">لایهٔ ۲ و ۳ · اقتصاد سیاسی، معیشت و روزِ بعد</span>
+    <h1>تورم، بانک‌های ناتراز و صندوق‌های بازنشستگی: چرا دستمزد هر سال آب می‌رود؟</h1>
+    <p>وقتی یک کارمند، کارگر یا بازنشسته با وجود کارِ تمام‌وقت هر سال فقیرتر می‌شود، مشکل فقط «گرانیِ مغازه‌دار» نیست؛ یک <b>موتورِ خلق پولِ بدون پشتوانه</b> از کسری بودجه و بانک‌های ناتراز، بی‌صدا مثل یک مالیاتِ پنهان از جیب مردم برداشت می‌کند. اینجا سازوکارش را تجربه می‌کنی و می‌بینی چطور می‌توان در ۹۰ روزِ اول سپرده‌ها و معیشت را حفظ کرد.</p>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های اقتصاد و معیشت">
+    <a href="#ch-erosion"><i>۱</i>آب‌رفتنِ قدرت خرید</a>
+    <a href="#ch-engine"><i>۲</i>موتور ۴ضلعی تورم و صندوق‌ها</a>
+    <a href="#ch-shield"><i>۳</i>سپر ۹۰ روزهٔ معیشت</a>
+    <a href="#ch-shelf"><i>۴</i>منابع و همکاری</a>
+  </nav>
+
+  <section class="chapter" id="ch-erosion" style="--cc:#B45309">
+    <span class="ch-kicker">فصل ۱ · آزمایشگاهِ زندهٔ جیبِ خانوار</span>
+    <h2>تورمِ مزمنِ ۴۰ درصدی با حقوق و پس‌اندازِ یک خانواده چه می‌کند؟</h2>
+    <div class="story-card">
+      <b>داستان واقعیِ یک بازنشسته:</b> معلمی پس از ۳۰ سال تدریس با حقوق ۱۵ میلیون تومان بازنشسته می‌شود و ۲۰۰ میلیون تومان پس‌انداز بانکی برای روز مبادا دارد. اگر تورم سالانه ۴۰٪ بماند و حقوق فقط ۲۰٪ اضافه شود، ظرف سه سال قدرت خریدِ همان حقوق و پس‌انداز بیش از نصف آب می‌رود — بی‌آنکه کسی حتی یک ریال از حساب او برداشته باشد.
+    </div>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>💸 شبیه‌ساز قدرت خریدِ واقعی (۳ سال آینده)</h3>
+        <span class="lab-tag">کاملاً آفلاین</span>
+      </div>
+      <div class="sl-row">
+        <div class="sl-top"><span>درآمد ماهانهٔ امروزِ خانوار (میلیون تومان):</span><b id="salVal">۲۰ میلیون تومان</b></div>
+        <input type="range" id="salRange" min="10" max="60" step="2" value="20" aria-label="درآمد ماهانه">
+      </div>
+      <div class="sl-row">
+        <div class="sl-top"><span>نرخ تورمِ سالانه (ایران ۱۳۹۹–۱۴۰۴ معمولاً ۳۵٪ تا ۴۸٪):</span><b id="infVal">۴۰٪</b></div>
+        <input type="range" id="infRange" min="5" max="60" step="1" value="40" aria-label="نرخ تورم سالانه">
+      </div>
+      <div class="kpi-grid" id="erKpis"></div>
+      <div class="out-box" id="erNote"></div>
+    </div>
+    <div class="src-strip">
+      <a class="src-link" href="entries.html#inflation">پروندهٔ آماری تورم ایران ←</a>
+      <a class="src-link" href="entries.html#poverty-rate">خط فقر در ایران ←</a>
+      <a class="src-link" href="entries.html#cost-of-living-2026">دستمزد و هزینهٔ زندگی ۱۴۰۵ ←</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-engine" style="--cc:#9F1239">
+    <span class="ch-kicker">فصل ۲ · کالبدشکافیِ ساختاری</span>
+    <h2>چرا تورم متوقف نمی‌شود؟ موتورِ ۴ ضلعیِ کسری بودجه، بانک و بازنشستگی</h2>
+    <p style="color:var(--ink-2);font-size:.92rem;line-height:1.9">روی هر ضلع از این چرخه بزن تا ببینی چه نقشی در فقیرشدنِ طبقهٔ متوسط و کارگران دارد:</p>
+    <div class="lab-box">
+      <div class="chip-row" id="engBtns">
+        <button type="button" class="tchip" data-ek="0" aria-pressed="true">۱ · کسری بودجه و نهادهای معاف از مالیات</button>
+        <button type="button" class="tchip" data-ek="1" aria-pressed="false">۲ · بانک‌های ناتراز و خلقِ پول</button>
+        <button type="button" class="tchip" data-ek="2" aria-pressed="false">۳ · صندوق‌های بازنشستگیِ ورشکسته</button>
+        <button type="button" class="tchip" data-ek="3" aria-pressed="false">۴ · تحریم و هزینه‌های پنهان مبادله</button>
+      </div>
+      <div class="out-box" id="engOut"></div>
+    </div>
+    <div class="src-strip">
+      <a class="src-link" href="../sakht/constitution.html#L4">اصل ۸ (بانک مرکزی و بودجه) و اصل ۱۴ (صندوق‌ها) ←</a>
+      <a class="src-link" href="../iran/problems.html#d-econ">همهٔ گره‌های اقتصادی در لایهٔ ۳ ←</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-shield" style="--cc:#0A6B60">
+    <span class="ch-kicker">فصل ۳ · راه‌حل بدون شوکِ فقرزا</span>
+    <h2>سپر ۹۰ روزهٔ معیشت: چطور در روزِ گذار نه بانک‌ها بخوابند و نه سفرهٔ مردم؟</h2>
+    <div class="story-card">
+      <b>بزرگ‌ترین نگرانیِ کاسب، کارگر و بازنشسته:</b> «اگر فردا تغییر سیاسی بشود، نکند حساب بانکی‌ام مسدود شود، حقوق بازنشستگی نریزند یا قیمت نان و دارو سه برابر شود؟» تجربهٔ اقتصادهای گذار (لهستان، چک و توصیه‌های بانک جهانی و بنرجی–دوفلو) نشان می‌دهد با ۴ قفلِ روشن می‌توان هم تورم را مهار کرد و هم سپرِ معیشتی ساخت:
+    </div>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>🛡️ شبیه‌سازِ سپرِ اقتصادیِ روزِ بعد</h3>
+        <span class="lab-tag">اقدام‌ها را روشن کن</span>
+      </div>
+      <div class="q-list" id="shList">
+        <label class="q-item"><input type="checkbox" data-stab="28" data-inf="22" checked><span><b>۱ · تضمین کتبیِ سپرده‌های مردم عادی + پرداخت بی‌وقفهٔ حقوق و بازنشستگی:</b> فقط حساب‌های رانتی و تحریمی با حکم قضایی قفل می‌شوند؛ کارت بانکی، نان، دارو و مستمریِ عموم لحظه‌ای متوقف نمی‌شود.</span></label>
+        <label class="q-item"><input type="checkbox" data-stab="24" data-inf="30"><span><b>۲ · استقلال کامل بانک مرکزی و قفل‌کردنِ چاپ پول (اصل ۸):</b> ممنوعیت قانونیِ استقراض دولت از بانک مرکزی و توقف اضافه‌برداشت بانک‌های ناتراز با ادغامِ شفاف و بدون آسیب به سپرده‌گذاران خرد.</span></label>
+        <label class="q-item"><input type="checkbox" data-stab="24" data-inf="25"><span><b>۳ · انتشار آنلاینِ کل بودجه و حذف معافیتِ نهادهای شبه‌دولتی:</b> پایان دادن به رانت ارزی، مالیاتِ برابر از بنیادها و شرکت‌های خاص و ایجاد صندوق ثروت ملی.</span></label>
+        <label class="q-item"><input type="checkbox" data-stab="24" data-inf="23"><span><b>۴ · تبدیل یارانهٔ پنهانِ انرژی به حمایت نقدی/معیشتیِ شفاف برای دهک‌های پایین:</b> به‌جای شوکِ قیمتیِ کور، اول سبد حمایت مستقیم برای کارگران، بازنشستگان و مستأجران برقرار و سپس رانت سوخت اصلاح می‌شود.</span></label>
+      </div>
+      <div style="margin-top:12px">
+        <div class="sl-top"><span>آرامش معیشتی و اعتماد سپرده‌گذاران (۹۰ روز اول):</span><b id="stPct">۲۸٪</b></div>
+        <div class="gtrack"><div class="gfill" id="stBar" style="width:28%;background:#0A6B60"></div></div>
+        <div class="sl-top"><span>توان مهارِ پایدارِ تورم در ۱۸ ماه:</span><b id="inPct">۲۲٪</b></div>
+        <div class="gtrack"><div class="gfill" id="inBar" style="width:22%;background:#2F6B4F"></div></div>
+      </div>
+      <div class="out-box" id="shOut"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <button type="button" class="tchip" data-ds-share-card="1" style="border-color:var(--primary);color:var(--primary)">📤 ساخت کارت تصویری این پرونده (تلگرام/استوری)</button>
+      <a class="tchip" style="text-decoration:none" href="../sakht/fields.html#guarantees-box">منشور تضمین‌های روزِ بعد ←</a>
+      <a class="tchip" style="text-decoration:none" href="../sakht/constitution.html#L4">رأی به اصل ۸ و ۱۴ قانون اساسی ←</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-shelf" style="--cc:#6b4a2f">
+    <span class="ch-kicker">فصل ۴ · کتابخانه، جاهای خالی و اقتصاددانان مورد نیاز</span>
+    <h2>منابع اقتصاد سیاسی ایران و جاهای خالی برای آپلود</h2>
+    <div data-ds-shelf data-scope="econ" data-title="قفسهٔ اقتصاد، بانکداری، بودجه و معیشت ایران"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const fa = n => Number(n).toLocaleString("fa-IR");
+  const sal = document.getElementById("salRange"), inf = document.getElementById("infRange");
+  function drawErosion() {
+    const s = Number(sal.value), r = Number(inf.value) / 100;
+    document.getElementById("salVal").textContent = fa(s) + " میلیون تومان";
+    document.getElementById("infVal").textContent = fa(Math.round(r * 100)) + "٪";
+    const real1 = Math.round((s / (1 + r)) * 10) / 10;
+    const real3 = Math.round((s / Math.pow(1 + r, 3)) * 10) / 10;
+    const real5 = Math.round((s / Math.pow(1 + r, 5)) * 10) / 10;
+    const lost3Pct = Math.round((1 - 1 / Math.pow(1 + r, 3)) * 100);
+    document.getElementById("erKpis").innerHTML =
+      `<div class="kcard"><small>ارزش واقعی پس از ۱ سال (به پول امروز)</small><b>${fa(real1)} میلیون</b></div>` +
+      `<div class="kcard"><small>ارزش واقعی پس از ۳ سال</small><b style="color:#B45309">${fa(real3)} میلیون</b></div>` +
+      `<div class="kcard"><small>ارزش واقعی پس از ۵ سال</small><b style="color:#9F1239">${fa(real5)} میلیون</b></div>` +
+      `<div class="kcard"><small>مالیات پنهان تورم در ۳ سال</small><b style="color:#9F1239">−${fa(lost3Pct)}٪ قدرت خرید</b></div>`;
+    document.getElementById("erNote").innerHTML = r >= 0.30
+      ? `<b>نتیجه:</b> با تورم ${fa(Math.round(r*100))}٪، حتی اگر مبلغ اسمی حقوق ثابت بماند، ظرف سه سال <b>${fa(lost3Pct)}٪ از سفرهٔ خانوار</b> به شکل نامرئی ذوب می‌شود. به همین دلیل کنترل خلق پول و استقلال بانک مرکزی (اصل ۸) پیش‌شرط نجات معیشت است.`
+      : `<b>مقایسه:</b> وقتی تورم با استقلال بانک مرکزی و انضباط بودجه زیر ${fa(Math.round(r*100))}٪ مهار شود، خانواده دوباره می‌تواند برای مسکن، آموزش و بازنشستگی برنامه‌ریزی کند.`;
+  }
+  sal.addEventListener("input", drawErosion);
+  inf.addEventListener("input", drawErosion);
+  drawErosion();
+
+  const ENG = [
+    "<b>۱ · کسری بودجهٔ ساختاری و نهادهای معاف:</b> بخش بزرگی از اقتصاد در دست شرکت‌ها و بنیادهای شبه‌دولتی است که مالیات شفاف و حسابرسی علنی ندارند. دولت برای بستن کسری بودجه یا از بانک مرکزی قرض می‌گیرد یا از طریق قیمت‌گذاری دستوری و رانت ارزی به بدنهٔ تولید فشار می‌آورد. (منبع: گزارش‌های ناظر اقتصادی بانک جهانی و گفت‌وگوهای اقتصاد سیاسی پادکست فیوز)",
+    "<b>۲ · بانک‌های ناتراز (موتورِ اصلی خلقِ پول):</b> وقتی بانک‌های زیان‌ده تسهیلات تکلیفی یا وام به شرکت‌های زیرمجموعهٔ خودشان می‌دهند و پولش برنمی‌گردد، برای سرپا ماندن از بانک مرکزی اضافه‌برداشت می‌کنند. این اضافه‌برداشت مستقیم به پایهٔ پولی و نقدینگی اضافه می‌شود و تاوانش را مردم عادی با تورم مسکن و خوراک می‌پردازند.",
+    "<b>۳ · بحران صندوق‌های بازنشستگی:</b> نسبتِ شاغلِ بیمه‌پرداز به بازنشسته در ایران به‌شدت افت کرده (در بسیاری صندوق‌ها به زیر ۲ رسیده، در حالی که مرز پایداری بالای ۴ تا ۵ است)، در کنار سوءمدیریت سرمایه‌گذاری‌ها و بدهی‌های انباشتهٔ دولت. بدون اصلاح شفاف و تضمین اصل ۱۴، میلیون‌ها سالمند در دههٔ آینده در معرض فقر شدیدند.",
+    "<b>۴ · تحریم و هزینهٔ پنهانِ دور زدن:</b> تحریم بانکی و نفتی هزینهٔ واردات دارو، ماشین‌آلات و صادرات را ۱۵ تا ۲۵ درصد بالا می‌برد و انحصار را به دست دلالانِ رانت‌جو می‌دهد. دیپلماسی تنش‌زدا و شفافیت مالی دو بالِ لازم برای شکستن این قفل‌اند."
+  ];
+  const eb = document.getElementById("engBtns"), eo = document.getElementById("engOut");
+  const showEng = i => {
+    eb.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.ek) === i)));
+    eo.innerHTML = ENG[i] || ENG[0];
+  };
+  eb.addEventListener("click", e => { const b = e.target.closest("[data-ek]"); if (b) showEng(Number(b.dataset.ek)); });
+  showEng(0);
+
+  const shList = document.getElementById("shList");
+  function drawShield() {
+    let st = 0, infS = 0;
+    shList.querySelectorAll("input:checked").forEach(c => { st += Number(c.dataset.stab); infS += Number(c.dataset.inf); });
+    document.getElementById("stPct").textContent = fa(st) + "٪";
+    document.getElementById("stBar").style.width = st + "%";
+    document.getElementById("inPct").textContent = fa(infS) + "٪";
+    document.getElementById("inBar").style.width = infS + "%";
+    document.getElementById("shOut").innerHTML = st >= 90
+      ? "<b>بستهٔ کاملِ گذارِ آرام:</b> هم سپرده و معیشت مردم عادی در ۹۰ روز اول مصون می‌ماند و هم ریشهٔ چاپ پول و رانت در ۱۸ ماه مهار می‌شود."
+      : "<b>نیاز به تکمیل بسته:</b> اگر فقط یکی از اهرم‌ها اجرا شود (مثلاً اصلاح یارانه بدون سپر حمایتی دهک‌های پایین یا حمایت بدون بستنِ شیر خلقِ پول)، یا شوک فقرزا رخ می‌دهد یا تورم دوباره برمی‌گردد.";
+  }
+  shList.addEventListener("change", drawShield);
+  drawShield();
+})();
+</script>
+</body>
+</html>

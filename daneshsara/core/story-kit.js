@@ -139,7 +139,9 @@
   function detectDisc() {
     const attr = document.body.dataset.dsDisc || (document.querySelector("[data-ds-disc]") && document.querySelector("[data-ds-disc]").dataset.dsDisc);
     if (attr) return attr;
-    if (/^iran\/climate/.test(PATH)) return "env";
+    if (/^iran\/economy-banks/.test(PATH)) return "econ";
+    if (/^iran\/energy-grid|^iran\/climate/.test(PATH)) return "env";
+    if (/^sakht\/transitional-justice|^sakht\/constitution/.test(PATH)) return "law";
     if (/^core\/literacy/.test(PATH)) return "tech";
     if (/^psy\/body-sleep/.test(PATH)) return "health";
     if (/^sakht\/constitution/.test(PATH)) return "law";
@@ -211,6 +213,7 @@
             <a class="ds-fbtn pri" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#needs">📥 آپلود کتاب یا سخنرانیِ خالیِ این بخش</a>
             <a class="ds-fbtn" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#talent">👥 معرفی متخصص یا اعلام همکاری</a>
             <a class="ds-fbtn" href="${ROOT}core/hamyari.html#intake">✍️ گزارش مشکل یا تجربهٔ واقعی از ایران</a>
+            <button type="button" class="ds-fbtn" data-ds-share-card="1">📤 ساخت کارت تصویری (تلگرام/استوری)</button>
           </div>
           <p class="ds-finale-safe">🔒 کاملاً بی‌نام و بدون ردیابی — لطفاً برای امنیت افراد داخل ایران، هرگز نام واقعی یا مشخصات شناسایی‌شان را ثبت نکنید.</p>
         `;
@@ -221,6 +224,18 @@
         else host.appendChild(sec);
       });
   }
+
+  /* دکمهٔ عمومی ساخت کارت تصویری (بارگذاری تنبل share-card.js فقط هنگام کلیک) */
+  document.addEventListener("click", ev => {
+    const sb = ev.target.closest("[data-ds-share-card]");
+    if (!sb) return;
+    const open = () => window.DS_SHARE_CARD && window.DS_SHARE_CARD.openModal();
+    if (window.DS_SHARE_CARD) { open(); return; }
+    const s = document.createElement("script");
+    s.src = ROOT + "core/share-card.js";
+    s.onload = open;
+    document.head.appendChild(s);
+  });
 
   /* ── اجرای اولیه ── */
   const boot = () => { initRails(); mountUniversalFinale(); };
