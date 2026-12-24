@@ -67,7 +67,7 @@ EN = dict(
     work_p="Early-stage, and honest about it: tested by me and shown to experts, not yet used at scale. The case studies include what I would change.",
     case="Case study", read_case="Read the case study", open_product="Open the product",
     play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", play_store="Polyglot Party on Google Play", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
-    beta_html=f'<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>',
+    beta_html=f'<div class="beta-box"><b>Join the Android closed test of Tik-Tak (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>',
     labels=dict(role="Role", built="Built", status="Status", decision="Decision"),
     aka="Live as", aka_wip="Working name",
     features=[
@@ -176,7 +176,7 @@ FA = dict(
     work_p="هنوز در مرحلهٔ اول‌اند و این را پنهان نمی‌کنم: خودم تستشان کرده‌ام و به متخصص‌ها نشانشان داده‌ام، ولی هنوز کاربر واقعی در مقیاس ندارند. در کیس‌استادی‌ها نوشته‌ام چه چیزی را عوض می‌کردم.",
     case="کیس‌استادی", read_case="خواندن کیس‌استادی", open_product="باز کردن محصول",
     play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", play_store="مهمانی زبان‌ها در گوگل پلی", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
-    beta_html=f'<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>',
+    beta_html=f'<div class="beta-box"><b>عضویت در تست بستهٔ اندروید تیک‌تاک (دور)</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>',
     labels=dict(role="نقش من", built="ساخته‌شده", status="وضعیت", decision="تصمیم"),
     aka="نام محصول", aka_wip="نام کاری",
     features=[
@@ -819,7 +819,7 @@ CASES = {
 <p>In solo mode, an adaptive engine now makes cards harder or easier for the player. The next step is testing with real groups.</p>'''),
                 ("Result and next", f'''<p>Both games are live as installable web apps, and Polyglot Party (Dour: Language) is also available on <a class="textlink" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">Google Play</a>. A Tik-Tak game keeps going if the connection drops, but opening it with no connection does not work yet; that is the next build step. After it come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
-<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
+<div class="beta-box"><b>Join the Android closed test of Tik-Tak (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p>'''),
             ],
             next=("chrono-atlas.html", "From the Big Bang to 1,000 years ahead"),
@@ -850,7 +850,7 @@ CASES = {
 <p>حالا در حالت تک‌نفره یک موتور تطبیقی کارت‌ها را برای بازیکن سخت‌تر یا آسان‌تر می‌کند. قدم بعدی آزمودن بازی با گروه‌های واقعی است.</p>'''),
                 ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید مهمانی زبان‌ها (دور: زبان) در <a class="textlink" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. اگر وسط بازی تیک‌تاک اینترنت قطع شود، بازی ادامه پیدا می‌کند؛ ولی باز کردنش بدون اینترنت هنوز ممکن نیست و قدم بعدی ساخت همین است. بعد از آن نوبت بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
 <ul><li>تعداد دور در هر نشست، و چند گروه در همان هفته دوباره بازی می‌کنند.</li><li>چند بار و کجا دکمهٔ برگشت زده می‌شود: نقشه‌ای از جاهایی که ضربه‌ها اشتباه می‌روند.</li><li>دوری که بازیکن‌ها در آن دست می‌کشند، برای تنظیم طول و سختی.</li></ul>
-<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
+<div class="beta-box"><b>عضویت در تست بستهٔ اندروید تیک‌تاک (دور)</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
 <h3>اگر دوباره می‌ساختم</h3><p>نُه زبان را پیش از تست با حتی یک گروه اضافه کردم و حالا کیفیت ناهمسان فهرست کلمه‌ها یک ریسک است. دفعهٔ بعد اول حلقه را با یک یا دو زبان ثابت می‌کنم، بعد گسترش می‌دهم.</p>'''),
             ],
             next=("chrono-atlas.html", "از مهبانگ تا هزار سال بعد روی یک نوار"),
@@ -999,6 +999,7 @@ def projects():
         }
         if k == "poly":
             rec["playStore"] = PLAY_LANGUAGE
+        if k == "tik":
             rec["betaTest"] = {"group": BETA_GROUP, "android": BETA_ANDROID, "web": BETA_WEB}
         out.append(rec)
     return out
