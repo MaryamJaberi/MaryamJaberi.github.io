@@ -135,6 +135,21 @@ LAYERS_DATA = [
                 "sciences": ["حقوق اساسی", "نظریهٔ بازی", "علوم سیاسی"],
                 "consequences": "استقلال قضایی هم حقوق شهروندان را حفظ می‌کند و هم سرمایه‌گذاری اقتصادی را (چون قراردادها امن می‌شوند). نیاز به بررسی علمی: سازوکار دقیقِ پاسخگویی قضات فاسد بدون آسیب به استقلال قضات سالم.",
                 "openQ": "چطور قضات فاسد را پاسخگو کنیم بدون آنکه دولت بتواند قضات مستقل را تهدید یا برکنار کند؟"
+            },
+            {
+                "id": "A13",
+                "num": "اصل ۱۳",
+                "title": "عدالت انتقالیِ فردمحور، منع پاک‌سازی جمعی و امنیت شغلی بدنهٔ اداری",
+                "plain": "مسئولیتِ کیفری منحصراً فردی است؛ هیچ کارمند، معلم، پرستار، مهندس یا سرباز وظیفه‌ای به‌صرف کار در دستگاه قبلی اخراج یا مجازات جمعی نمی‌شود و رسیدگی به نقض حقوق بشر و فساد فقط در دادگاه علنی و عادلانه انجام می‌گیرد.",
+                "clauses": [
+                    "تبصرهٔ ۱: پرداخت حقوق و مستمریِ بدنهٔ تخصصی و اداریِ عادی در دورهٔ گذار تضمین می‌شود تا خدمات عمومی (درمان، برق، آب، بانک، مدرسه) لحظه‌ای متوقف نشود.",
+                    "تبصرهٔ ۲: کمیتهٔ حقیقت‌یابِ مستقل برای ثبت عادلانهٔ آسیب‌دیدگان (از جمله خانواده‌های جان‌باختگان) و جبران خسارت تشکیل می‌شود؛ مجازاتِ خیابانی و مصادرهٔ بی‌حکم دادگاه مطلقاً ممنوع است."
+                ],
+                "story": "یک پرستار بیمارستان دولتی در تبریز یا یک کارمند فنی ادارهٔ آب در شیراز می‌ترسد که اگر تغییر سیاسی رخ دهد، حقوقش قطع شود یا به‌خاطر سابقهٔ استخدامی زیر فشار برود. اصل ۱۳ به او تضمین قانونی می‌دهد که تخصص و شغلش محترم و امن است و فقط آمران شکنجه و اختلاسِ کلان در دادگاه علنی پاسخگو خواهند بود.",
+                "trap": "پاک‌سازی جمعیِ بدنهٔ اداری (مانند «بَعث‌زداییِ کور» در عراق ۲۰۰۳) کشور را هم از متخصص خالی می‌کند و هم صدها هزار شهروندِ عادی را به دشمنِ گذار تبدیل می‌کند.",
+                "sciences": ["عدالت انتقالی", "حقوق اساسی تطبیقی", "جامعه‌شناسی"],
+                "consequences": "تجربهٔ گذارهای موفق (ICTJ، روتی تایتل و لینز و استپان) ثابت کرده تفکیکِ دقیق میان «آمرانِ جنایت» و «بدنهٔ حرفه‌ایِ عادی» هم ریزشِ امن‌تر در ساختار قدرت می‌سازد و هم جلوی فروپاشی خدمات و جنگ داخلی را می‌گیرد.",
+                "openQ": "مرز دقیقِ حقوقی میان «آمرِ نقض حقوق بشر» و «کارمندِ عادیِ مجریِ اداری» در پرونده‌های عدالت انتقالی چگونه تعریف شود؟"
             }
         ]
     },
@@ -213,6 +228,21 @@ LAYERS_DATA = [
                 "sciences": ["حقوق محیط‌زیست", "اقتصاد منابع آب", "سنجش عواقب قانون"],
                 "consequences": "نجات بلندمدت زیست‌پذیری ایران. چالش نیازمند بررسی علمی: توازن میان حفظ سفره‌های آب و حمایت معیشتی از کشاورزانی که شغلشان به آبِ فعلی وابسته است.",
                 "openQ": "چطور میان احیای سفره‌های آب و حمایت معیشتی از کشاورزان محلی توازن عادلانه برقرار کنیم؟"
+            },
+            {
+                "id": "A14",
+                "num": "اصل ۱۴",
+                "title": "امنیت معیشتی، آزادی تشکل‌های صنفی و تضمین صندوق‌های بازنشستگی",
+                "plain": "کارگران، معلمان، پرستاران، کسبه و بازنشستگان حقِ بی‌قیدوشرطِ تشکیلِ سندیکا و انجمن صنفیِ مستقل دارند؛ سپرده‌های بانکیِ شهروندانِ عادی و حقِ بازنشستگی مصون است و دولت موظف به تضمین کفِ درمان، آموزش پایه و معیشتِ آبرومندانه است.",
+                "clauses": [
+                    "تبصرهٔ ۱: هیچ دولت یا بانک مرکزی حق ندارد برای جبران کسری بودجه به ذخایر صندوق‌های بازنشستگی یا سپرده‌های خردِ مردم دست‌اندازی کند؛ ترازنامهٔ همهٔ صندوق‌ها هر فصل علنی منتشر می‌شود.",
+                    "تبصرهٔ ۲: اعتصابِ مسالمت‌آمیز و چانه‌زنیِ جمعیِ اصناف حقِ قانونی است و شرکت در تشکل صنفی هرگز جرم امنیتی نیست."
+                ],
+                "story": "یک رانندهٔ اتوبوس یا یک معلمِ بازنشسته ۳۰ سال حق بیمه پرداخت کرده، اما وقتی به سالمندی می‌رسد می‌بیند صندوق بازنشستگی خالی شده و اگر اعتراض صنفی کند، پروندهٔ امنیتی می‌گیرد. اصل ۱۴ هم قفلِ دست‌اندازی به صندوق‌هاست و هم سپرِ قانونیِ تشکل‌های صنفیِ مستقل.",
+                "trap": "اگر آزادی تشکل‌های صنفی مشروط به «مجوز وزارت کشور» یا «مصلحت امنیتی» شود، در عمل سندیکاهای مستقل نابود و کارگران بی‌پناه می‌شوند.",
+                "sciences": ["اقتصاد سیاسی", "حقوق کار و رفاه", "سنجش عواقب قانون"],
+                "consequences": "پژوهش‌های بنرجی و دوفلو و بانک جهانی نشان می‌دهد شفافیتِ صندوق‌های رفاه و حضورِ اصنافِ مستقل، شوک‌های اقتصادی گذار را مهار و فرسایشِ طبقهٔ متوسط را متوقف می‌کند.",
+                "openQ": "بهترین الگوی تأمین مالی برای احیای صندوق‌های بازنشستگیِ ورشکستهٔ ایران بدون چاپ پول و تورم چیست؟"
             }
         ]
     },
@@ -484,12 +514,15 @@ main.wrap{padding-block:var(--s5) var(--s16);max-width:1040px}
   <header class="cw-hero">
     <div class="cw-hero-top">
       <h1>کارگاه نوشتن قانون اساسی ایران به زبان ساده</h1>
-      <button type="button" class="cw-theme" id="btnTheme" title="تغییر تم روشن/تاریک">◐ تم</button>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <a class="cw-theme" style="text-decoration:none" href="fields.html">راه‌حل و تضمین‌های روز بعد ←</a>
+        <a class="cw-theme" style="text-decoration:none" href="day.html">جدول ۹۰ روز اول</a>
+      </div>
     </div>
     <p class="cw-lead">به‌جای متن خشک حقوقی، هر اصل را با <b>زبان ساده</b> و <b>داستان زندگی واقعی</b> بخوان؛ رأی بده (موافق، مخالف، ممتنع) یا برای <b>سنجش علمی عواقب</b> به کمیتهٔ علمی بفرست. همه‌چیز بی‌نام و روی دستگاه خودت ذخیره می‌شود.</p>
     <div class="prog-card" aria-label="پیشرفت بررسی قانون اساسی">
       <div class="prog-head">
-        <span class="prog-title" id="progLabel">۰ از ۱۲ اصل بررسی شده</span>
+        <span class="prog-title" id="progLabel">۰ از ۱۴ اصل بررسی شده</span>
         <div class="prog-counts" id="progCounts"></div>
       </div>
       <div class="prog-track" id="progTrack" aria-hidden="true"></div>
@@ -497,7 +530,7 @@ main.wrap{padding-block:var(--s5) var(--s16);max-width:1040px}
   </header>
 
   <nav class="ws-tabs" role="tablist" aria-label="بخش‌های کارگاه قانون اساسی">
-    <button type="button" class="ws-tab" role="tab" data-tab="articles" aria-selected="true">⚖️ اصل‌ها و رأی‌گیری <span class="ws-badge" id="bArt">۱۲</span></button>
+    <button type="button" class="ws-tab" role="tab" data-tab="articles" aria-selected="true">⚖️ اصل‌ها و رأی‌گیری <span class="ws-badge" id="bArt">۱۴</span></button>
     <button type="button" class="ws-tab" role="tab" data-tab="committee" aria-selected="false">🔬 کمیتهٔ علمی <span class="ws-badge" id="bSci">۰</span></button>
     <button type="button" class="ws-tab" role="tab" data-tab="sciences" aria-selected="false">🧭 ۱۲ علم قانون‌گذاری</button>
     <button type="button" class="ws-tab" role="tab" data-tab="blueprint" aria-selected="false">✍️ پیشنهاد و کارنامهٔ من <span class="ws-badge" id="bProp">۰</span></button>
@@ -596,17 +629,11 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 const load = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || "null") || def; } catch(_) { return def; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} };
 
-// Theme sync
+// Theme sync (global toggle lives in .ds-crumbs via core/plus.js)
 (() => {
   const root = document.documentElement;
   const saved = (() => { try { return localStorage.getItem("ds-theme"); } catch(_) { return null; } })();
   if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
-  document.getElementById("btnTheme").addEventListener("click", () => {
-    const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
-    const next = dark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("ds-theme", next); } catch(_) {}
-  });
 })();
 
 let toastT;
