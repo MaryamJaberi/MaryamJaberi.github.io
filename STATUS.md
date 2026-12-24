@@ -16,7 +16,7 @@ Repo layout and how to edit each part: [README.md](README.md). Persian brief: [d
 4. **Psychology Wiki (`psychology-wiki/`)** — Standalone psychology knowledge wiki.
 5. **Iran Myth Atlas (`iran-myth-atlas/`)** — Unified Iran-Zamin & Earth Myth Atlas static build.
 6. **Darang (`darang/`)** — Persian sentence ambiguity detector & rewriter (runs client-side with user's own API key).
-7. **Simorgh redirect (`simorgh/index.html`)** — Forwards old `/simorgh/` links to `/daneshsara/simorgh/par/` (added 2026-12-04, before the Simorgh repo is archived).
+7. **Simorgh redirect (`simorgh/index.html`)** — Forwards old `/simorgh/` links to `/daneshsara/simorgh/par/` (added 2026-12-04, before the Simorgh repo is archived). Since 2026-12-22 that page forwards again to the Simorgh entry page, `/daneshsara/simorgh/`.
 8. **Synced Hosted Builds** (auto-synced every 6h by `.github/workflows/sync.yml` via `tools/sync.sh`; last synced commits in `tools/synced.json`):
    - `Dour/` ← `MaryamJaberi/Dour-new`
    - `Language-Learning-Party-Game/` ← `MaryamJaberi/Language-Learning-Party-Game-new`
@@ -28,9 +28,10 @@ Repo layout and how to edit each part: [README.md](README.md). Persian brief: [d
 - Full bilingual EN/FA portfolio with live pulse/sky widget (`assets/pulse.json`, `assets/live.js`) and machine-readable `assets/projects.json`.
 - GitHub Actions workflows:
   - `sync.yml` — 6-hourly sync of the five hosted builds (above).
+  - `auto-sync.yml` — the same sync, started by a project repo or by hand.
   - `links.yml` + `tools/check_links.py` — weekly link check (Mondays).
   - `aistudio-sync-home.yml` — two-way bridge with `MaryamJaberi/Maryam-Jaberi-studio-V2` for the home page, case pages, CV and `assets/` (every 30 min; see [AGENTS.md](AGENTS.md)).
-  - `daneshsara.yml` — validate & build Daneshsara on changes under `daneshsara/`.
+  - `daneshsara.yml` — validate Daneshsara and test-build its readers on changes under `daneshsara/`; it does not commit anything.
   - `align-wikidata.yml` — align Daneshsara people with Wikidata.
 - Redirects for moved/renamed paths via generated `404.html` (`MOVED` in `tools/build.py`).
 - All listed sub-projects are live on GitHub Pages.
@@ -38,11 +39,12 @@ Repo layout and how to edit each part: [README.md](README.md). Persian brief: [d
 
 ## What Is Half-Done
 - `wellbeing-check/` has ongoing documentation managed privately via agent workflows (see `CLAUDE.md`); internal command-room dashboard data is intentionally excluded from this public repo.
-- `daneshsara/` and `iran-myth-atlas/` continue to receive content and UI refinements.
+- `daneshsara/` and `iran-myth-atlas/` continue to receive content and UI refinements. Daneshsara on 2026-12-24: 1,838 entries in five wikis (296 reviewed, 1,542 drafts), 41 Iran notes, 2,879 sources, 0 validation errors. Details: [daneshsara/README.md](daneshsara/README.md).
+- On 2026-12-22 many old Simorgh pages became redirects to newer ones; the entry page is `daneshsara/simorgh/index.html`.
 
 ## Known Bugs / Security Notes
 - **Pending: decide link target** — the portfolio "Code" links to `https://github.com/MaryamJaberi/hamrah` and `https://github.com/MaryamJaberi/ParkShare` (generated from `tools/build.py` line ~33 into `assets/projects.json` and the pages) will 404 for visitors once those repos become private. The Simorgh repo is also becoming private; the portfolio already links Simorgh to `daneshsara/simorgh/`, not to the repo.
-- `tests/README.md` mentions `gen_tests.py`, but that file is not in `tests/`.
+- `gen_tests.py`, which wrote the table in `tests/README.md`, is in the private repo, not in `tests/`.
 - **Firebase Web API keys in public client code** (standard for Firebase web SDKs, but verify Firestore security rules + HTTP referrer restrictions):
   - `wellbeing-check/firebase-config.js:8` (`AIzaSy...8aPY`)
   - `Dour/assets/index-*.js`, `Language-Learning-Party-Game/assets/index-*.js`, `mafia/assets/index-*.js` (`AIzaSy...IeZg`)
