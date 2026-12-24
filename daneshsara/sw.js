@@ -1,7 +1,7 @@
 /* دانش‌سرا — لایهٔ ضدِ قطعی اینترنت (Offline-First Service Worker)
    صفحه‌های حیاتی (کمک فوری، سواد دیجیتال، روزِ بعد، قانون اساسی، همیاری، صفحهٔ اول و فونت) را
    روی خودِ دستگاه ذخیره می‌کند تا در زمان اختلال یا قطعی اینترنت همچنان باز شوند. بدون ردیابی. */
-const CACHE = "ds-offline-v2";
+const CACHE = "ds-offline-v3";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -18,6 +18,8 @@ const PRECACHE = [
   "./psy/collage-guilt.html",
   "./core/literacy.html",
   "./core/hamyari.html",
+  "./core/city-watch.html",
+  "./core/city-watch-data.json",
   "./core/sofreh.html",
   "./sakht/day.html",
   "./sakht/constitution.html",

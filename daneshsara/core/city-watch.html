@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دیده‌بان مکانِ ایران (نقشهٔ مردمیِ مشکلات محله) | هستهٔ مشترک | دانش‌سرا</title>
+<meta name="description" content="ثبت و نمایشِ بی‌نامِ مشکلات مکانیِ محله‌های ایران (زباله، نقاط ناامن برای زنان و دختران، نقاط حادثه‌خیز، آسیب اجتماعی و زیرساخت) با اتصال به گوگل‌مپ، پاک‌سازی خودکار EXIF، قلم‌موی تارکردن چهره و پلاک و سپر ضدِسوءاستفاده.">
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 68px}
+
+/* Hero */
+.hero-box{padding:20px 22px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--primary) 34%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 8%,var(--surface)),var(--surface));margin:0 0 16px;display:grid;gap:12px}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--primary) 13%,var(--paper));color:var(--primary)}
+.hero-box h1{margin:0;font-size:clamp(1.45rem,3.6vw,2.15rem);line-height:1.3}
+.hero-box .lead{margin:0;color:var(--ink-2);max-width:78ch;line-height:1.9;font-size:.94rem}
+.trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:9px}
+.tcard{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:flex;gap:9px;align-items:flex-start}
+.tcard i{font-style:normal;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--primary) 13%,var(--surface));color:var(--primary);display:grid;place-items:center;font-size:.95rem;flex:none}
+.tcard b{display:block;font-size:.84rem;color:var(--ink);margin-bottom:2px}
+.tcard span{display:block;font-size:.76rem;color:var(--ink-2);line-height:1.65}
+
+/* App Shell & Tabs */
+.app-shell{padding:16px 18px;border-radius:20px;border:1.5px solid var(--line-strong);background:var(--surface);display:grid;gap:14px;box-shadow:0 8px 28px rgba(0,0,0,.04)}
+.app-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:14px;background:var(--surface-subtle);border:1px solid var(--line)}
+.app-tab{flex:1 1 180px;font:inherit;font-size:.84rem;font-weight:700;min-height:42px;padding:7px 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.app-tab[aria-selected="true"]{background:var(--surface);color:var(--ink);border-color:var(--line-strong);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.app-tab .tb{font-size:.72rem;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--primary) 14%,var(--paper));color:var(--primary)}
+.pane{display:none}.pane.on{display:grid;gap:14px}
+
+/* Stats Strip */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+.st{padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:grid;gap:2px}
+.st b{font-size:1.15rem;color:var(--primary);font-variant-numeric:tabular-nums}
+.st span{font-size:.75rem;color:var(--ink-2)}
+
+/* Filter Bar */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbar input,.fbar select{font:inherit;font-size:.84rem;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)}
+.fbar input{flex:1 1 200px;min-width:0}
+.cat-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cpill{font:inherit;font-size:.77rem;font-weight:600;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.cpill .dot{width:8px;height:8px;border-radius:50%;background:var(--cc,var(--primary));flex:none}
+.cpill[aria-pressed="true"]{background:var(--cc,var(--primary));border-color:var(--cc,var(--primary));color:#fff}
+.cpill[aria-pressed="true"] .dot{background:#fff}
+
+/* Map + List Split */
+.map-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;align-items:start}
+@media(max-width:920px){.map-layout{grid-template-columns:1fr}}
+
+.map-box{border:1.5px solid var(--line-strong);border-radius:16px;background:var(--paper);overflow:hidden;display:grid}
+.map-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.mbtn{font:inherit;font-size:.77rem;font-weight:700;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.mbtn:hover{border-color:var(--primary);color:var(--primary)}
+.mbtn.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.map-stage{position:relative;width:100%;aspect-ratio:4/3;min-height:320px;background:color-mix(in srgb,var(--primary) 4%,var(--paper));overflow:hidden;touch-action:none;cursor:grab}
+.map-stage.dragging{cursor:grabbing}
+.map-stage.picking{cursor:crosshair}
+.map-stage svg{width:100%;height:100%;display:block;user-select:none}
+.map-badge{position:absolute;inset-block-end:8px;inset-inline-start:8px;font-size:.72rem;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line-strong);color:var(--ink-2);pointer-events:none;font-variant-numeric:tabular-nums}
+.map-scale{position:absolute;inset-block-end:8px;inset-inline-end:8px;font-size:.7rem;padding:2px 8px;border-radius:8px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);color:var(--ink-3);pointer-events:none}
+.city-strip{display:flex;flex-wrap:wrap;gap:5px;padding:7px 10px;border-top:1px solid var(--line);background:var(--surface-subtle)}
+.city-chip{font:inherit;font-size:.73rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer}
+.city-chip:hover,.city-chip.on{border-color:var(--primary);color:var(--primary);font-weight:700}
+
+/* Selected Pin Drawer & Report List */
+.feed-col{display:grid;gap:10px;max-height:620px;overflow-y:auto;padding-inline-end:2px}
+@media(max-width:920px){.feed-col{max-height:none}}
+.rcard{padding:13px 14px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--cc,var(--primary));background:var(--paper);display:grid;gap:8px;transition:border-color .15s}
+.rcard.sel{border-color:var(--cc,var(--primary));box-shadow:0 0 0 2px color-mix(in srgb,var(--cc,var(--primary)) 22%,transparent)}
+.rcard-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.rtag{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--cc,var(--primary)) 13%,var(--surface));color:var(--cc,var(--primary))}
+.rver{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);background:var(--surface)}
+.rver.ok{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.rver.usr{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface))}
+.rcard h3{margin:0;font-size:.94rem;line-height:1.5;color:var(--ink)}
+.rcard .loc{font-size:.77rem;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rcard p{margin:0;font-size:.83rem;line-height:1.8;color:var(--ink-2)}
+.rcard .rmedia{width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.racts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:4px;border-top:1px dashed var(--line)}
+.rbtn{font:inherit;font-size:.75rem;font-weight:600;min-height:32px;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.rbtn:hover{border-color:var(--primary);color:var(--primary)}
+.rbtn.voted{background:color-mix(in srgb,var(--ok) 14%,var(--surface));border-color:var(--ok);color:var(--ok)}
+.rbtn.flag{color:var(--ink-3);margin-inline-start:auto}
+.rbtn.flag:hover{border-color:var(--err);color:var(--err)}
+
+/* Report Form */
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.form-grid{grid-template-columns:1fr}}
+.fbox{padding:15px 16px;border-radius:15px;border:1px solid var(--line);background:var(--paper);display:grid;gap:11px}
+.fbox h3{margin:0;font-size:.98rem;color:var(--ink);display:flex;align-items:center;gap:7px}
+.fbox h3 i{font-style:normal;width:24px;height:24px;border-radius:7px;background:var(--primary);color:#fff;font-size:.82rem;display:grid;place-items:center}
+.field{display:grid;gap:4px}
+.field label{font-size:.82rem;font-weight:700;color:var(--ink)}
+.field small{font-size:.75rem;color:var(--ink-3);line-height:1.65}
+.field input[type="text"],.field select,.field textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);width:100%}
+.field textarea{min-height:92px;resize:vertical;line-height:1.8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+.gmap-box{padding:11px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--primary) 50%,var(--line));background:color-mix(in srgb,var(--primary) 6%,var(--surface));display:grid;gap:8px}
+.gmap-row{display:flex;flex-wrap:wrap;gap:6px}
+.gmap-row input{flex:1 1 200px;min-width:0;direction:ltr;text-align:left;font-size:.82rem}
+.status-pill{font-size:.78rem;line-height:1.7;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.status-pill.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok)}
+.status-pill.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface));color:var(--ink)}
+.status-pill.err{border-color:var(--err);background:color-mix(in srgb,var(--err) 11%,var(--surface));color:var(--err);font-weight:700}
+
+/* Privacy Media Sanitizer + Blur Canvas */
+.media-studio{padding:12px;border-radius:13px;border:1px solid var(--line-strong);background:var(--surface);display:grid;gap:10px}
+.blur-wrap{position:relative;display:none;gap:8px}
+.blur-wrap.on{display:grid}
+.blur-cv{width:100%;max-height:300px;object-fit:contain;border-radius:10px;border:1.5px solid var(--primary);background:#111;cursor:crosshair;touch-action:none}
+.vid-wrap{display:none;gap:8px}.vid-wrap.on{display:grid}
+.vid-wrap video{width:100%;max-height:240px;border-radius:10px;background:#000}
+
+/* Ethics Checkboxes */
+.chk-list{display:grid;gap:7px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.81rem;line-height:1.7;color:var(--ink-2);cursor:pointer;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.chk input{margin-top:4px;flex:none;accent-color:var(--primary);width:16px;height:16px}
+.btn-pri{font:inherit;font-size:.9rem;font-weight:800;min-height:44px;padding:9px 20px;border-radius:999px;border:0;background:var(--primary);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-pri:hover{background:var(--primary-hover)}
+.btn-pri:disabled{opacity:.5;cursor:not-allowed}
+.btn-sec{font:inherit;font-size:.82rem;font-weight:700;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-sec:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Rules Grid */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:11px}
+.rule-c{padding:14px 15px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--rc,var(--primary));background:var(--paper);display:grid;gap:6px;align-content:start}
+.rule-c h3{margin:0;font-size:.94rem;color:var(--ink)}
+.rule-c p{margin:0;font-size:.82rem;line-height:1.85;color:var(--ink-2)}
+
+/* Flag Modal */
+#flagModal{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:14px}
+#flagModal[hidden]{display:none}
+#flagModal .box{width:min(100%,460px);background:var(--paper);color:var(--ink);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;display:grid;gap:10px;box-shadow:0 16px 46px rgba(0,0,0,.35)}
+#flagModal h3{margin:0;font-size:1rem}
+#flagModal .opt{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.84rem}
+#flagModal .opt input{accent-color:var(--err)}
+
+/* SVG Map Styling */
+.iran-land{fill:color-mix(in srgb,var(--surface) 92%,var(--paper));stroke:var(--primary);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.iran-water{fill:color-mix(in srgb,var(--primary) 13%,var(--paper));stroke:color-mix(in srgb,var(--primary) 35%,var(--line));stroke-width:1;vector-effect:non-scaling-stroke}
+.map-grid-line{stroke:var(--line);stroke-width:.7;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.city-dot{fill:var(--ink-3);opacity:.75}
+.city-lbl{fill:var(--ink-2);font-weight:600;pointer-events:none;font-family:var(--font,"Vazirmatn",Tahoma,sans-serif)}
+.pin-g{cursor:pointer}
+.pin-g:hover .pin-c{stroke-width:2.5}
+.pin-pulse{fill:none;stroke-width:2;opacity:.75}
+@media(prefers-reduced-motion:no-preference){
+  .pin-pulse{animation:cwPulse 1.8s ease-out infinite}
+  @keyframes cwPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.1);opacity:0}}
+}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="econ">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../core/map.html">هستهٔ مشترک</a><i>›</i><b>دیده‌بان مکانِ ایران (نقشهٔ مردمیِ مشکلات محله)</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="hero-box">
+    <div class="hero-top">
+      <span class="kicker">📍 دیده‌بان مکانِ ایران · همیاری و ایمنی محله (بی‌نام و ضدِسوءاستفاده)</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button type="button" class="btn-sec" data-ds-share-card="1">📤 کارت تصویری</button>
+        <a class="btn-sec" href="hamyari.html">← بازگشت به همیاری</a>
+      </div>
+    </div>
+    <h1>دیده‌بان مکانِ ایران: ثبتِ بی‌نامِ مشکلات محله با اتصال به گوگل‌مپ</h1>
+    <p class="lead">مثل بخش گزارش و مدیای گوگل‌مپ — اما <b>مخصوص ایران، بدون هیچ حساب کاربری و با سپر امنیتی</b>. هر نقطه‌ای که همیشه زباله دارد، برای زنان و دختران ناامن است، پیوسته تصادف می‌شود یا نیاز به روشنایی و مددکاری دارد را روی نقشه ثبت کن؛ عکس‌ها خودکار از متادیتای دوربین و GPS (EXIF) پاک می‌شوند و با قلم‌مو می‌توانی چهره و پلاک را تار کنی.</p>
+    <div class="trust-strip">
+      <div class="tcard"><i>🔒</i><div><b>صفر اطلاعات شخصی</b><span>نه ثبت‌نام، نه شماره، نه ایمیل، نه IP. فقط موقعیتِ مشکلِ عمومی ثبت می‌شود.</span></div></div>
+      <div class="tcard"><i>🧹</i><div><b>پاک‌سازی خودکار EXIF + تارکردن چهره</b><span>متادیتای گوشی قبل از ذخیره نابود می‌شود و با یک کشیدن انگشت چهره و پلاک را تار می‌کنی.</span></div></div>
+      <div class="tcard"><i>🗺️</i><div><b>پل مستقیم با Google Maps</b><span>لینک یا مختصات گوگل‌مپ را بگذار تا پین بخورد؛ هر گزارش هم مستقیم روی گوگل‌مپ باز می‌شود.</span></div></div>
+      <div class="tcard"><i>🛡️</i><div><b>سپر ضدِسوءاستفاده و داکسینگ</b><span>مسدودسازی خودکار شماره تلفن، کد ملی و تخریب شخصی + تأیید جمعی همسایه‌ها و گزارش تخلف.</span></div></div>
+    </div>
+  </header>
+
+  <section class="app-shell" aria-label="کارگاه دیده‌بان مکان ایران">
+    <div class="app-tabs" role="tablist">
+      <button type="button" class="app-tab" role="tab" data-tab="explore" aria-selected="true">🗺️ نقشه و گزارش‌های ایران <span class="tb" id="tabCntAll">۰</span></button>
+      <button type="button" class="app-tab" role="tab" data-tab="submit" aria-selected="false">📍 ثبت گزارش جدید (با مدیا)</button>
+      <button type="button" class="app-tab" role="tab" data-tab="rules" aria-selected="false">🛡️ قوانین ضدِسوءاستفاده و امنیت</button>
+      <button type="button" class="app-tab" role="tab" data-tab="export" aria-selected="false">📤 صف ارسال من <span class="tb" id="tabCntMine">۰</span></button>
+    </div>
+
+    <!-- TAB 1: EXPLORE MAP + REPORTS -->
+    <div class="pane on" id="pane-explore">
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="fbar">
+        <input type="search" id="fSearch" placeholder="جست‌وجوی محله، شهر یا مشکل (مثلاً: زباله، ناامن، تصادف، رشت، تهران…)">
+        <select id="fCity" aria-label="فیلتر شهر"><option value="">همهٔ شهرهای ایران</option></select>
+        <select id="fSort" aria-label="مرتب‌سازی">
+          <option value="confirms">بیشترین تأیید جمعی</option>
+          <option value="mine">اول گزارش‌های من</option>
+          <option value="newest">جدیدترین</option>
+        </select>
+        <button type="button" class="btn-pri" id="btnQuickAdd" style="min-height:38px;font-size:.82rem;padding:6px 14px">+ ثبت مشکل یک مکان</button>
+      </div>
+
+      <div class="cat-pills" id="catPills" role="group" aria-label="فیلتر دستهٔ مشکل"></div>
+
+      <div class="map-layout">
+        <div class="map-box">
+          <div class="map-toolbar">
+            <button type="button" class="mbtn" id="btnZIn" title="بزرگ‌نمایی">+ زوم</button>
+            <button type="button" class="mbtn" id="btnZOut" title="کوچک‌نمایی">− زوم</button>
+            <button type="button" class="mbtn" id="btnResetMap" title="نمای کل ایران">🇮🇷 کل ایران</button>
+            <button type="button" class="mbtn" id="btnPickMode">📌 پین‌زدن مستقیم روی نقشه</button>
+            <span id="pickHint" style="font-size:.75rem;color:var(--primary);font-weight:700;display:none">روی نقشه کلیک کن تا نقطه انتخاب شود…</span>
+          </div>
+          <div class="map-stage" id="mapStage">
+            <svg id="iranSvg" viewBox="0 0 800 600" role="img" aria-label="نقشهٔ تعاملی جغرافیایی ایران و نقاط گزارش‌شده"></svg>
+            <div class="map-badge" id="mapCoordBadge">مختصات نشانگر: کل ایران</div>
+            <div class="map-scale" id="mapScaleBadge">زوم ۱×</div>
+          </div>
+          <div class="city-strip" id="cityQuickStrip"></div>
+        </div>
+
+        <div class="feed-col" id="reportFeed" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SUBMIT NEW LOCATION REPORT -->
+    <div class="pane" id="pane-submit">
+      <div class="status-pill warn">
+        <b>یادآوری صادقانه دربارهٔ ذخیره و انتشار:</b> در نسخهٔ فعلیِ دانش‌سرا (بدون سرور و بدون ثبت IP)، گزارش و عکسِ پاک‌سازی‌شده‌ات فوری روی <b>نقشهٔ دستگاه خودت</b> ثبت می‌شود و در تب «📤 صف ارسال من» به شکل بستهٔ بی‌نام (JSON/متن بدون EXIF) آماده می‌شود تا برای بازبینیِ ضدِسوءاستفاده و انتشار همگانی برای همهٔ کاربران بفرستی.
+      </div>
+
+      <form id="repForm" class="form-grid" novalidate>
+        <!-- Column 1: Location & Details -->
+        <div class="fbox">
+          <h3><i>۱</i> مکانِ مشکل (گوگل‌مپ یا نقشه)</h3>
+
+          <div class="gmap-box">
+            <div style="font-size:.82rem;font-weight:700;color:var(--ink)">🔗 اتصال مستقیم به Google Maps (بی‌ردیابی)</div>
+            <div class="gmap-row">
+              <input type="text" id="inGmap" placeholder="لینک گوگل‌مپ یا مختصات (مثلاً 35.7219, 51.3347 یا maps.google.com/@...)">
+              <button type="button" class="btn-sec" id="btnParseGmap">استخراج مختصات</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <a class="btn-sec" id="btnOpenGmapHelper" href="https://www.google.com/maps/@35.6892,51.3890,12z" target="_blank" rel="noopener noreferrer" style="min-height:32px;font-size:.76rem">↗ باز کردن گوگل‌مپ برای کپی مختصات</a>
+              <button type="button" class="btn-sec" id="btnPickOnMapFromForm" style="min-height:32px;font-size:.76rem">📌 یا روی نقشهٔ ایران انتخاب کن</button>
+            </div>
+            <div id="gmapMsg" style="font-size:.76rem;color:var(--ink-2);line-height:1.65">راهنما: در اپلیکیشن گوگل‌مپ، انگشتت را روی نقطه نگه دار تا پین قرمز بیفتد؛ عدد مختصات (مثل <code>35.7012, 51.3910</code>) را کپی کن و همین‌جا بگذار.</div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="inCity">شهر</label>
+              <select id="inCity" required></select>
+            </div>
+            <div class="field">
+              <label for="inArea">محله / خیابان / تقاطعِ عمومی</label>
+              <input type="text" id="inArea" required maxlength="90" placeholder="مثلاً: زیرگذر نزدیک میدان … (بدون پلاک خانهٔ شخصی)">
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="inLat">عرض جغرافیایی (Lat)</label>
+              <input type="text" id="inLat" required dir="ltr" placeholder="35.6892">
+            </div>
+            <div class="field">
+              <label for="inLng">طول جغرافیایی (Lng)</label>
+              <input type="text" id="inLng" required dir="ltr" placeholder="51.3890">
+            </div>
+          </div>
+
+          <label class="chk">
+            <input type="checkbox" id="inFuzz" checked>
+            <span><b>تارکردن موقعیت دقیق (±۱۵۰ متر)</b> — مختصات پین کمی جابه‌جا می‌شود تا اگر کنار خانه یا محل کار خودت است، هویت گزارش‌دهنده قابل ردیابی نباشد.</span>
+          </label>
+
+          <div id="dupAlert" class="status-pill warn" style="display:none"></div>
+
+          <h3 style="margin-top:4px"><i>۲</i> نوع مشکل و توضیحِ روشن</h3>
+
+          <div class="row2">
+            <div class="field">
+              <label for="inCat">دستهٔ مشکل</label>
+              <select id="inCat" required></select>
+            </div>
+            <div class="field">
+              <label for="inFreq">تکرار / زمانِ وقوع</label>
+              <select id="inFreq">
+                <option value="هر روز (مزمن)">هر روز (مزمن)</option>
+                <option value="شب‌ها و ساعت‌های کم‌تردد">شب‌ها و ساعت‌های کم‌تردد</option>
+                <option value="هر هفته (تکراری)">هر هفته (تکراری)</option>
+                <option value="روزهای بارانی / فصلی">روزهای بارانی / فصلی</option>
+                <option value="تازه رخ داده / خطر فوری">تازه رخ داده / خطر فوری</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catEthicsHint" class="status-pill" style="display:none"></div>
+
+          <div class="field">
+            <label for="inTitle">تیتر کوتاهِ مشکلِ مکان</label>
+            <input type="text" id="inTitle" required maxlength="95" placeholder="مثلاً: نبود روشنایی و پیاده‌روی ناامن کنار زیرگذر">
+          </div>
+
+          <div class="field">
+            <label for="inDesc">توضیح دقیقِ وضعیت (فقط دربارهٔ مکان، نه نام و آبروی آدم‌ها)</label>
+            <textarea id="inDesc" required maxlength="600" placeholder="چه اتفاقی پیوسته در این نقطه می‌افتد؟ چه خطری دارد و چه اقدامِ مشخصی (روشنایی، سطل، سرعت‌کاه، رمپ، مددکاری) می‌تواند حلش کند؟"></textarea>
+            <small id="doxStatus">🛡️ اسکن ضدِافشای هویت فعال است (شماره تلفن، کد ملی، آیدی شخصی و ایمیل مسدود می‌شود).</small>
+          </div>
+        </div>
+
+        <!-- Column 2: Media Privacy Sanitizer + Anti-Abuse Gate -->
+        <div class="fbox">
+          <h3><i>۳</i> مدیا (عکس یا فریمِ ویدیو) + پاک‌سازی امنیتی</h3>
+          <div class="media-studio">
+            <div class="field">
+              <label for="inPhoto">📷 افزودن عکس از مکان (اختیاری — EXIF خودکار پاک می‌شود)</label>
+              <input type="file" id="inPhoto" accept="image/*">
+              <small>عکس روی مرورگر خودت دوباره کدگذاری می‌شود؛ تمام اطلاعات دوربین، مدل گوشی، تاریخ و GPS کاملاً حذف می‌شود.</small>
+            </div>
+
+            <div class="field" style="padding-top:6px;border-top:1px dashed var(--line)">
+              <label for="inVideo">🎬 یا انتخاب ویدیوی کوتاه برای گرفتن فریمِ پاک‌شده (اختیاری)</label>
+              <input type="file" id="inVideo" accept="video/*">
+              <small>ویدیوی خام گوشی ممکن است متادیتای موقعیت و صدا داشته باشد؛ اینجا هر ثانیه‌ای که خواستی را روی بومِ امن عکس بگیر و چهره/پلاک را تار کن.</small>
+            </div>
+
+            <div class="vid-wrap" id="vidWrap">
+              <video id="vidPrev" controls playsinline muted></video>
+              <button type="button" class="btn-sec" id="btnGrabFrame">📸 گرفتن فریمِ پاک‌شده از این لحظه و انتقال به قلم‌موی تارکردن</button>
+            </div>
+
+            <div class="blur-wrap" id="blurWrap">
+              <div class="status-pill ok" id="exifBadge">✓ متادیتای دوربین و GPS (EXIF) کاملاً پاک شد. اگر چهره، پلاک یا تابلو شخصی در عکس هست، انگشت یا موس را رویش بکش تا تار شود:</div>
+              <canvas id="blurCanvas" class="blur-cv" width="720" height="480" aria-label="بوم تارکردن چهره و پلاک روی عکس"></canvas>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <label style="font-size:.77rem;font-weight:700;display:inline-flex;align-items:center;gap:5px">اندازهٔ قلم‌مو:
+                  <select id="brushSize" style="padding:3px 8px;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font:inherit">
+                    <option value="18">کوچک (پلاک)</option>
+                    <option value="32" selected>متوسط (چهره)</option>
+                    <option value="52">بزرگ (تابلو)</option>
+                  </select>
+                </label>
+                <button type="button" class="btn-sec" id="btnUndoBlur" style="min-height:32px;font-size:.76rem">↩ بازگردانی قبل از تارکردن</button>
+                <button type="button" class="btn-sec" id="btnClearPhoto" style="min-height:32px;font-size:.76rem;color:var(--err)">🗑️ حذف عکس</button>
+              </div>
+            </div>
+          </div>
+
+          <h3><i>۴</i> تعهدِ جلوگیری از سوءاستفاده (پیش از ثبت)</h3>
+          <div class="chk-list">
+            <label class="chk"><input type="checkbox" class="eth-chk" required><span>چهرهٔ هیچ شهروند، کودک یا فرد آسیب‌دیده‌ای و هیچ پلاک خودرویی در عکس قابل شناسایی نیست (یا با قلم‌مو تار شده).</span></label>
+            <label class="chk"><input type="checkbox" class="eth-chk" required><span>نام شخص حقیقی، شماره تلفن، کد ملی یا اتهام شخصی علیه مغازه و فرد خاصی ننوشته‌ام؛ تمرکز فقط روی مشکلِ مکان است.</span></label>
+            <label class="chk"><input type="checkbox" class="eth-chk" required><span>هدفم ثبتِ صادقانهٔ یک مسئلهٔ شهری/ایمنی برای آگاهی و همیاری مردم است (نه تخریب رقیب، تبلیغ یا شوخی).</span></label>
+          </div>
+
+          <div id="formErr" class="status-pill err" style="display:none"></div>
+
+          <button type="submit" class="btn-pri" id="btnSubmitRep">📍 ثبت امنِ گزارش روی نقشه</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAB 3: ANTI-ABUSE & PRIVACY GOVERNANCE CHARTER -->
+    <div class="pane" id="pane-rules">
+      <div class="status-pill ok">
+        <b>چطور مثل گوگل‌مپ از مردم گزارش و مدیا بگیریم ولی به ابزارِ آزار، شایعه یا خطر امنیتی تبدیل نشود؟</b> این ۶ قاعده در خودِ کدِ همین صفحه اجرا شده‌اند و مبنای صف بازبینیِ دانش‌سرا هستند:
+      </div>
+      <div class="rules-grid">
+        <div class="rule-c" style="--rc:#0A6B60">
+          <h3>۱ · صفر دادهٔ شخصی و پاک‌سازی اجباری EXIF</h3>
+          <p>هیچ حساب کاربری، ایمیل، شماره موبایل یا ردیابی وجود ندارد. هر عکسی که انتخاب می‌شود پیش از ذخیره روی بومِ مرورگر دوباره کدگذاری می‌شود تا مختصات GPSِ لحظهٔ عکاسی، مدل گوشی و ساعت دقیق کاملاً نابود شود. گزینهٔ تارکردن مختصات (±۱۵۰ متر) هم از افشای آدرس خانهٔ گزارش‌دهنده جلوگیری می‌کند.</p>
+        </div>
+        <div class="rule-c" style="--rc:#B91C1C">
+          <h3>۲ · خط قرمز داکسینگ و تخریب شخصی/صنفی</h3>
+          <p>گزارش فقط دربارهٔ <b>فضای عمومی و زیرساخت</b> است (کوچه، تقاطع، مخزن زباله، پارک، ایستگاه). سیستم به‌طور خودکار شماره تلفن، کد ملی، آیدی شخصی و ایمیل را مسدود می‌کند. هر گزارشی که اسم شخص ببرد یا برای تسویه‌حساب با یک مغازه یا همسایه نوشته شود، در بازبینی حذف می‌شود.</p>
+        </div>
+        <div class="rule-c" style="--rc:#7C3AED">
+          <h3>۳ · اصل کم‌ضررسازی برای آسیب‌دیدگان اجتماعی</h3>
+          <p>در گزارشِ «محل تجمع افراد دچار اعتیاد یا بی‌سرپناهی»، هدف <b>برچسب‌زدن، تحقیر یا فیلم‌گرفتن از چهرهٔ انسان‌های بی‌پناه نیست</b>؛ هدف نشان‌دادنِ نبودِ روشنایی، نبودِ مرکز درمان و مددکاریِ واقعی و خطرات محیطی برای هم خودِ آسیب‌دیدگان و هم ساکنان محله است.</p>
+        </div>
+        <div class="rule-c" style="--rc:#0369A1">
+          <h3>۴ · وزن‌دهی جمعی به‌جای قضاوت تک‌نفره</h3>
+          <p>یک گزارشِ تنها برچسب «۱ گزارش تک‌نفره» می‌خورد و حقیقتِ قطعی تلقی نمی‌شود. وقتی چند شهروند مستقل در زمان‌های مختلف دکمهٔ «✓ من هم دیدم» را می‌زنند، سطح اعتبار به «تأیید جمعی» ارتقا می‌یابد و وقتی مشکل برطرف شود با دکمهٔ «✅ حل شد» به آرشیو حل‌شده‌ها می‌رود.</p>
+        </div>
+        <div class="rule-c" style="--rc:#B45309">
+          <h3>۵ · دفاع در برابر اسپم، ربات و بمباران جعلی</h3>
+          <p>بررسی خودکارِ نزدیکیِ مکانی (جلوگیری از ثبت تکراری در شعاع ۲۰۰ متر)، محدودیت نرخ ارسال، صف بازبینیِ انسانی پیش از انتشار همگانی، و دکمهٔ <b>«🚩 گزارش سوءاستفاده»</b> با ۵ دلیل شفاف (افشای چهره، تخریب شخصی، موقعیت جعلی، تبلیغ، خطر امنیتی).</p>
+        </div>
+        <div class="rule-c" style="--rc:#2F6B4F">
+          <h3>۶ · شفافیتِ فنی: نسخهٔ آفلاین امروز و فاز ۲ همگانی</h3>
+          <p>امروز دانش‌سرا کاملاً استاتیک و بی‌سرور است تا در ایران با کمترین خطر و حتی در قطعی اینترنت کار کند؛ پس گزارش‌هایت اول روی دستگاه خودت ثبت می‌شوند و از تب «صف ارسال من» برای انتشار همگانی در دیتابیس نقشه ارسال می‌شوند. در فاز ۲ می‌توان همین رابط را به یک سرورِ بدونِ لاگِ IP و صفِ بازبینیِ زنده وصل کرد.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: EXPORT & SUBMISSION QUEUE -->
+    <div class="pane" id="pane-export">
+      <div class="status-pill">
+        گزارش‌هایی که روی این دستگاه ثبت کرده‌ای اینجا به‌صورت کاملاً بی‌نام و بدون EXIF جمع می‌شوند. می‌توانی آن‌ها را برای گروه محله کپی کنی یا فایل JSON پاک‌سازی‌شده را برای افزودن به نقشهٔ همگانی دانش‌سرا دانلود و ارسال کنی.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button type="button" class="btn-pri" id="btnDlJson" style="min-height:40px;font-size:.84rem">📥 دانلود بستهٔ بی‌نام (JSON بدون EXIF)</button>
+        <button type="button" class="btn-sec" id="btnCopyTxt">📋 کپی متنِ تمیز با لینک گوگل‌مپ</button>
+        <button type="button" class="btn-sec" id="btnClearMine" style="color:var(--err)">🗑️ پاک‌کردن گزارش‌های ذخیرهٔ این دستگاه</button>
+        <span id="expMsg" style="font-size:.8rem;color:var(--primary);font-weight:700"></span>
+      </div>
+      <div id="myQueueList" class="feed-col" style="max-height:none"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Anti-Abuse Flag Modal -->
+<div id="flagModal" hidden role="dialog" aria-modal="true" aria-label="گزارش سوءاستفاده یا نقض حریم">
+  <div class="box">
+    <h3>🚩 گزارش سوءاستفاده یا نقض حریم خصوصی</h3>
+    <p style="margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.75">این گزارش به چه دلیلی باید از نقشه پنهان و بررسی شود؟</p>
+    <div id="flagOpts" style="display:grid;gap:6px">
+      <label class="opt"><input type="radio" name="flr" value="privacy" checked> افشای چهره، پلاک خودرو یا هویت شخصی</label>
+      <label class="opt"><input type="radio" name="flr" value="defamation"> تخریب شخصی، اتهام به یک مغازه یا تسویه‌حساب</label>
+      <label class="opt"><input type="radio" name="flr" value="fake"> موقعیت جعلی، تکراری یا اسپم/تبلیغ</label>
+      <label class="opt"><input type="radio" name="flr" value="safety"> خطر امنیتی برای شهروندان یا آسیب‌دیدگان</label>
+      <label class="opt"><input type="radio" name="flr" value="resolved"> این مشکل مدتی است به‌طور کامل برطرف شده</label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+      <button type="button" class="btn-sec" id="btnFlagCancel">انصراف</button>
+      <button type="button" class="btn-pri" id="btnFlagConfirm" style="min-height:38px;font-size:.82rem;background:var(--err)">ثبت گزارش و پنهان‌کردن</button>
+    </div>
+  </div>
+</div>
+
+<script src="share-card.js" defer></script>
+<script>
+(() => {
+"use strict";
+const fa = n => Number(n).toLocaleString("fa-IR");
+const toEnDigits = s => String(s || "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+const STORE_KEY = "ds_city_watch_v1";
+const CATS = [
+  { id:"waste",        icon:"🗑️", name:"زباله و پسماند مزمن",             color:"#B45309", ethics:"فقط از وضعیت محیط، مخزن یا شیرابه بنویسید؛ از عکاسی از کارگران یا زباله‌گردان بدون رضایت خودداری کنید." },
+  { id:"women_safety", icon:"🛡️", name:"ناامن برای زنان و دختران",        color:"#BE185D", ethics:"پیشنهاد می‌شود «تارکردن موقعیت (±۱۵۰ متر)» روشن بماند و فقط تاریکی، نبود دید یا الگوی تکرارشونده ثبت شود." },
+  { id:"traffic",      icon:"🚗", name:"نقطهٔ حادثه‌خیز و تصادف",         color:"#DC2626", ethics:"پلاک خودروها و چهرهٔ مصدومان یا رانندگان در عکس حتماً با قلم‌مو تار شود." },
+  { id:"social_care",  icon:"🤝", name:"آسیب اجتماعی و نیاز به مددکاری", color:"#7C3AED", ethics:"خط قرمز اخلاقی: عکاسی از چهرهٔ افراد دچار اعتیاد یا بی‌سرپناه ممنوع است. تمرکز فقط روی تاریکی، فضای بی‌دفاع و نبودِ مرکز درمان و مددکاری." },
+  { id:"infra",        icon:"🕳️", name:"خرابی زیرساخت، آب، برق و فرونشست",color:"#0369A1", ethics:"نشان‌دادن گودال، ترک فرونشست، تیر برق خطرناک یا ترکیدگی لوله بدون افشای پلاک منازل شخصی." },
+  { id:"pollution",    icon:"🌫️", name:"آلودگی هوا، فاضلاب و صدا",        color:"#475569", ethics:"ثبتِ محل فاضلاب روباز، دود یا پسماند صنعتی؛ بدون نام‌بردن از اشخاص حقیقی." },
+  { id:"access",       icon:"♿", name:"مانع پیاده‌رو و دسترس‌پذیری",     color:"#0F766E", ethics:"ثبتِ نبود رمپ ویلچر، جوی باز یا پیاده‌روی مسدود برای سالمندان، معلولان و کالسکه." },
+  { id:"kids_park",    icon:"🌳", name:"ایمنی کودک، مدرسه و پارک",        color:"#15803D", ethics:"هرگز از چهرهٔ کودکان عکس نگیرید؛ فقط وسایل بازی خراب یا مسیر ناامن مدرسه را نشان دهید." }
+];
+const CAT_MAP = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+const CITIES = [
+  { name:"تهران",      lat:35.6892, lng:51.3890, z:10 },
+  { name:"کرج",        lat:35.8400, lng:50.9391, z:11 },
+  { name:"مشهد",       lat:36.2972, lng:59.6067, z:10 },
+  { name:"اصفهان",     lat:32.6546, lng:51.6680, z:10 },
+  { name:"شیراز",      lat:29.5918, lng:52.5837, z:10 },
+  { name:"تبریز",      lat:38.0962, lng:46.2738, z:10 },
+  { name:"اهواز",      lat:31.3183, lng:48.6706, z:10 },
+  { name:"رشت",        lat:37.2808, lng:49.5832, z:10 },
+  { name:"قم",         lat:34.6401, lng:50.8764, z:11 },
+  { name:"کرمانشاه",   lat:34.3142, lng:47.0650, z:10 },
+  { name:"ارومیه",     lat:37.5527, lng:45.0761, z:10 },
+  { name:"زاهدان",     lat:29.4963, lng:60.8629, z:10 },
+  { name:"کرمان",      lat:30.2839, lng:57.0834, z:10 },
+  { name:"یزد",        lat:31.8974, lng:54.3569, z:10 },
+  { name:"سنندج",      lat:35.3149, lng:46.9988, z:11 },
+  { name:"بندرعباس",   lat:27.1832, lng:56.2666, z:10 },
+  { name:"همدان",      lat:34.7989, lng:48.5150, z:11 },
+  { name:"ساری",       lat:36.5633, lng:53.0601, z:11 },
+  { name:"اراک",       lat:34.0954, lng:49.7013, z:11 },
+  { name:"بوشهر",      lat:28.9234, lng:50.8203, z:11 },
+  { name:"خرم‌آباد",   lat:33.4878, lng:48.3558, z:11 },
+  { name:"گرگان",      lat:36.8427, lng:54.4328, z:11 }
+];
+
+/* Geographic projection for Iran (lon 43.4..63.8, lat 24.5..40.2) */
+const LON0 = 43.4, LON1 = 63.8, LAT0 = 24.5, LAT1 = 40.2;
+const SVG_W = 800, SVG_H = 600;
+const proj = (lng, lat) => [
+  ((lng - LON0) / (LON1 - LON0)) * SVG_W,
+  ((LAT1 - lat) / (LAT1 - LAT0)) * SVG_H
+];
+const unproj = (x, y) => [
+  LON0 + (x / SVG_W) * (LON1 - LON0),
+  LAT1 - (y / SVG_H) * (LAT1 - LAT0)
+];
+const inIran = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && lat >= 24.4 && lat <= 40.2 && lng >= 43.5 && lng <= 63.8;
+const distKm = (aLat, aLng, bLat, bLng) => {
+  const R = 6371, dLa = (bLat - aLat) * Math.PI / 180, dLn = (bLng - aLng) * Math.PI / 180;
+  const s = Math.sin(dLa/2)**2 + Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.sin(dLn/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+};
+
+/* Faithful Iran boundary polygon [lng, lat] */
+const IRAN_BORDER = [
+  [44.4,39.4],[45.1,39.7],[46.5,38.9],[47.7,39.5],[48.4,39.4],[48.9,38.4],
+  [49.1,37.8],[49.6,37.4],[50.4,37.0],[51.5,36.6],[52.7,36.7],[53.9,36.9],[53.9,37.4],
+  [54.9,37.4],[55.7,38.0],[56.9,38.2],[58.4,37.9],[59.6,37.4],[60.6,36.7],[61.2,36.5],
+  [61.1,35.6],[60.6,35.1],[60.9,33.5],[60.9,31.6],[61.8,31.1],[61.6,29.8],[60.9,29.8],
+  [61.5,28.9],[62.9,28.2],[63.3,27.1],[62.3,26.1],[61.5,25.1],[60.5,25.3],[59.0,25.4],
+  [57.8,25.6],[57.0,26.5],[56.5,27.1],[55.5,26.9],[54.8,26.5],[53.5,26.9],[52.6,27.5],
+  [51.4,28.1],[50.8,29.0],[50.1,30.1],[49.1,30.4],[48.6,29.9],[48.0,30.5],[47.7,31.3],
+  [47.5,32.1],[46.7,32.6],[46.1,33.2],[45.5,34.1],[45.7,34.8],[46.2,35.3],[45.8,36.0],
+  [45.1,36.6],[44.8,37.3],[44.6,38.1],[44.2,39.0]
+];
+const CASPIAN = [[48.9,40.2],[48.9,38.4],[49.1,37.8],[49.6,37.4],[50.4,37.0],[51.5,36.6],[52.7,36.7],[53.9,36.9],[53.9,37.4],[53.7,40.2]];
+const GULF = [[48.6,29.9],[49.1,30.4],[50.1,30.1],[50.8,29.0],[51.4,28.1],[52.6,27.5],[53.5,26.9],[54.8,26.5],[55.5,26.9],[56.5,27.1],[57.0,26.5],[57.8,25.6],[59.0,25.4],[60.5,25.3],[61.5,25.1],[63.8,24.5],[47.5,24.5],[47.5,29.8]];
+const URMIA = [[45.15,38.15],[45.45,38.20],[45.68,37.95],[45.72,37.45],[45.50,37.15],[45.22,37.25],[45.10,37.65]];
+const polyPts = arr => arr.map(([ln,la]) => proj(ln,la).map(v => v.toFixed(1)).join(",")).join(" ");
+
+/* Local State */
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    return {
+      mine: Array.isArray(raw.mine) ? raw.mine : [],
+      votes: raw.votes && typeof raw.votes === "object" ? raw.votes : {},
+      resolved: raw.resolved && typeof raw.resolved === "object" ? raw.resolved : {},
+      flagged: raw.flagged && typeof raw.flagged === "object" ? raw.flagged : {}
+    };
+  } catch (_) { return { mine:[], votes:{}, resolved:{}, flagged:{} }; }
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
+}
+
+let store = loadStore();
+let seedReports = [];
+let activeCat = "";
+let selectedId = null;
+let pickMode = false;
+let flagTargetId = null;
+
+/* Map Viewport State */
+let vb = { x:0, y:0, w:SVG_W, h:SVG_H };
+const clampVb = () => {
+  vb.w = Math.max(SVG_W / 36, Math.min(SVG_W, vb.w));
+  vb.h = vb.w * (SVG_H / SVG_W);
+  vb.x = Math.max(-40, Math.min(SVG_W - vb.w + 40, vb.x));
+  vb.y = Math.max(-40, Math.min(SVG_H - vb.h + 40, vb.y));
+};
+const applyVb = () => {
+  clampVb();
+  $("iranSvg").setAttribute("viewBox", `${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
+  const z = SVG_W / vb.w;
+  const kmWidth = Math.round((vb.w / SVG_W) * 1950);
+  $("mapScaleBadge").textContent = `زوم ${fa(z.toFixed(1))}× · پهنای دید ≈ ${fa(kmWidth)} کیلومتر`;
+  renderMapPins();
+};
+const zoomTo = (lng, lat, factor) => {
+  const [cx, cy] = proj(lng, lat);
+  vb.w = SVG_W / factor;
+  vb.h = SVG_H / factor;
+  vb.x = cx - vb.w / 2;
+  vb.y = cy - vb.h / 2;
+  applyVb();
+};
+const resetMap = () => { vb = { x:0, y:0, w:SVG_W, h:SVG_H }; applyVb(); };
+
+const allReports = () => [...store.mine, ...seedReports].filter(r => !store.flagged[r.id]);
+
+/* Anti-Doxxing / PII Regex Scanner */
+function scanPII(text) {
+  const t = toEnDigits(text || "");
+  const issues = [];
+  if (/(?:\+?98|0)9\d{9}\b/.test(t.replace(/[\s\-]/g, ""))) issues.push("شماره موبایل شناسایی شد (افشای شماره تلفن مجاز نیست).");
+  if (/\b0\d{2}[\s\-]?\d{7,8}\b/.test(t)) issues.push("شماره تلفن ثابت شناسایی شد (لطفاً پاک کنید).");
+  if (/(?:کد\s*ملی|کدملی)[^\d]{0,8}\d{10}\b/.test(t) || /\b\d{10}\b/.test(t)) issues.push("عدد ۱۰ رقمی شبیه کد ملی یا شماره شخصی شناسایی شد.");
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)) issues.push("آدرس ایمیل شناسایی شد (لطفاً پاک کنید).");
+  if (/@[A-Za-z0-9_]{3,}/.test(t)) issues.push("آیدی شبکهٔ اجتماعی (@username) مجاز نیست تا از هدف‌گیری شخصی جلوگیری شود.");
+  if (/\b\d{2}\s*[آ-ی]\s*\d{3}\s*(?:ایران)?\s*\d{2}\b/.test(t)) issues.push("شماره پلاک خودرو شناسایی شد (افشای پلاک مجاز نیست).");
+  return issues;
+}
+
+/* Google Maps Link & Coordinate Parser */
+function parseGmapInput(raw) {
+  const s = toEnDigits(raw || "").trim();
+  if (!s) return { ok:false, msg:"لطفاً لینک گوگل‌مپ یا عدد مختصات را وارد کنید." };
+  if (/goo\.gl\/maps|maps\.app\.goo\.gl/i.test(s)) {
+    return {
+      ok:false,
+      msg:"لینک‌های کوتاه maps.app.goo.gl برای حفظ بی‌ردیابی روی سرور باز نمی‌شوند. لطفاً لینک را در گوگل‌مپ باز کن، انگشتت را روی نقطه نگه دار تا عدد مختصات (مثل 35.7219, 51.3347) کپی شود و اینجا بگذار."
+    };
+  }
+  const pats = [
+    /@(-?\d+\.\d+),\s*(-?\d+\.\d+)/,
+    /[?&](?:q|query|ll)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i,
+    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+    /(-?\d{2}\.\d{2,})\s*[,،\s]\s*(-?\d{2}\.\d{2,})/
+  ];
+  for (const re of pats) {
+    const m = s.match(re);
+    if (m) {
+      let a = parseFloat(m[1]), b = parseFloat(m[2]);
+      if (a > 41 && b < 41) { const tmp = a; a = b; b = tmp; } /* swapped lng,lat guard */
+      if (!inIran(a, b)) return { ok:false, msg:`مختصاتِ استخراج‌شده (${a.toFixed(4)}, ${b.toFixed(4)}) خارج از محدودهٔ جغرافیایی ایران است.` };
+      return { ok:true, lat:a, lng:b };
+    }
+  }
+  return { ok:false, msg:"مختصات معتبری در متن پیدا نشد. نمونهٔ درست: 35.7219, 51.3347 یا لینک کامل گوگل‌مپ." };
+}
+
+function nearestCity(lat, lng) {
+  let best = CITIES[0], bestD = Infinity;
+  for (const c of CITIES) {
+    const d = distKm(lat, lng, c.lat, c.lng);
+    if (d < bestD) { bestD = d; best = c; }
+  }
+  return best;
+}
+
+/* Build Static Base SVG Layers */
+function initSvgBase() {
+  const svg = $("iranSvg");
+  let grid = "";
+  for (let ln = 44; ln <= 63; ln += 2) {
+    const [x] = proj(ln, 32);
+    grid += `<line class="map-grid-line" x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${SVG_H}"/>`;
+  }
+  for (let la = 26; la <= 40; la += 2) {
+    const [,y] = proj(52, la);
+    grid += `<line class="map-grid-line" x1="0" y1="${y.toFixed(1)}" x2="${SVG_W}" y2="${y.toFixed(1)}"/>`;
+  }
+  svg.innerHTML = `
+    <g id="layer-grid">${grid}</g>
+    <g id="layer-water">
+      <polygon class="iran-water" points="${polyPts(CASPIAN)}"/>
+      <polygon class="iran-water" points="${polyPts(GULF)}"/>
+    </g>
+    <g id="layer-land">
+      <polygon class="iran-land" points="${polyPts(IRAN_BORDER)}"/>
+      <polygon class="iran-water" points="${polyPts(URMIA)}"/>
+    </g>
+    <g id="layer-cities"></g>
+    <g id="layer-pins"></g>
+  `;
+}
+
+function renderMapPins() {
+  const z = SVG_W / vb.w;
+  const inv = 1 / Math.sqrt(z);
+  const cG = $("layer-cities");
+  if (cG) {
+    cG.innerHTML = CITIES.map(c => {
+      const [x, y] = proj(c.lng, c.lat);
+      const r = 2.8 * inv, fs = 10.5 * inv;
+      return `<g class="city-g" data-city="${esc(c.name)}" style="cursor:pointer">
+        <circle class="city-dot" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(2)}"/>
+        <text class="city-lbl" x="${(x + 4.5*inv).toFixed(2)}" y="${(y + 3*inv).toFixed(2)}" font-size="${fs.toFixed(2)}">${esc(c.name)}</text>
+      </g>`;
+    }).join("");
+  }
+  const pG = $("layer-pins");
+  if (!pG) return;
+  const list = getFiltered();
+  pG.innerHTML = list.map(r => {
+    const [x, y] = proj(r.lng, r.lat);
+    const cat = CAT_MAP[r.cat] || CATS[0];
+    const isSel = r.id === selectedId;
+    const rad = (isSel ? 9.5 : 6.8) * inv;
+    const sw = (isSel ? 2.4 : 1.5) * inv;
+    return `<g class="pin-g" data-pid="${esc(r.id)}" transform="translate(${x.toFixed(2)},${y.toFixed(2)})" role="button" tabindex="0" aria-label="${esc(r.city + ' — ' + r.title)}">
+      ${isSel ? `<circle class="pin-pulse" r="${(rad*1.55).toFixed(2)}" stroke="${cat.color}" style="stroke-width:${(2*inv).toFixed(2)}"/>` : ""}
+      <circle class="pin-c" r="${rad.toFixed(2)}" fill="${cat.color}" stroke="#ffffff" stroke-width="${sw.toFixed(2)}"/>
+      <title>${esc(r.city + " · " + cat.name + ": " + r.title)}</title>
+    </g>`;
+  }).join("");
+}
+
+/* Filter + Render Feed */
+function getFiltered() {
+  const q = ($("fSearch").value || "").trim().toLowerCase();
+  const city = $("fCity").value;
+  const sort = $("fSort").value;
+  let arr = allReports().filter(r => {
+    if (activeCat && r.cat !== activeCat) return false;
+    if (city && r.city !== city) return false;
+    if (q) {
+      const hay = `${r.city} ${r.area} ${r.title} ${r.desc} ${(CAT_MAP[r.cat]||{}).name||""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const score = r => (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+  if (sort === "confirms") arr.sort((a, b) => score(b) - score(a));
+  else if (sort === "mine") arr.sort((a, b) => (b.isMine ? 1 : 0) - (a.isMine ? 1 : 0) || score(b) - score(a));
+  else arr.sort((a, b) => String(b.createdAt || b.date || "").localeCompare(String(a.createdAt || a.date || "")));
+  return arr;
+}
+
+function verBadge(r) {
+  const cnt = (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+  const res = (r.resolvedVotes || 0) + (store.resolved[r.id] ? 1 : 0);
+  if (res >= 3) return `<span class="rver ok">✅ گزارشِ حل‌شدن (${fa(res)})</span>`;
+  if (r.isMine) return `<span class="rver usr">📌 ثبت‌شده توسط تو (در صف انتشار)</span>`;
+  if (r.status === "documented") return `<span class="rver ok">✓ پروندهٔ مستند عمومی (${fa(cnt)} تأیید)</span>`;
+  if (cnt >= 3) return `<span class="rver ok">✓ تأیید جمعی (${fa(cnt)} همسایه)</span>`;
+  return `<span class="rver">۱ گزارش مردمی · نیازمند تأیید همسایه‌ها</span>`;
+}
+
+function renderAll() {
+  const all = allReports();
+  const list = getFiltered();
+  $("tabCntAll").textContent = fa(all.length);
+  $("tabCntMine").textContent = fa(store.mine.length);
+
+  const citiesSet = new Set(all.map(r => r.city));
+  const corroborated = all.filter(r => ((r.confirms||1) + (store.votes[r.id]?1:0)) >= 3).length;
+  const mediaCnt = all.filter(r => r.mediaData || r.hasMedia).length;
+  $("statsRow").innerHTML = `
+    <div class="st"><b>${fa(all.length)}</b><span>گزارشِ فعال روی نقشه</span></div>
+    <div class="st"><b>${fa(citiesSet.size)}</b><span>شهرِ ایران در نقشه</span></div>
+    <div class="st"><b>${fa(corroborated)}</b><span>گزارش با تأیید جمعی (۳+ نفر)</span></div>
+    <div class="st"><b>${fa(mediaCnt)}</b><span>گزارش با مدیای پاک‌سازی‌شده (EXIF-free)</span></div>
+  `;
+
+  const feed = $("reportFeed");
+  if (!list.length) {
+    feed.innerHTML = `<div class="status-pill">گزارشی با این فیلتر پیدا نشد. می‌توانی اولین گزارشِ امنِ این محله را ثبت کنی.</div>`;
+  } else {
+    feed.innerHTML = list.map(r => {
+      const cat = CAT_MAP[r.cat] || CATS[0];
+      const cnt = (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+      const res = (r.resolvedVotes || 0) + (store.resolved[r.id] ? 1 : 0);
+      const gUrl = `https://www.google.com/maps/search/?api=1&query=${r.lat.toFixed(5)},${r.lng.toFixed(5)}`;
+      return `<article class="rcard${r.id === selectedId ? " sel" : ""}" data-rid="${esc(r.id)}" style="--cc:${cat.color}">
+        <div class="rcard-top">
+          <span class="rtag">${cat.icon} ${esc(cat.name)}</span>
+          ${verBadge(r)}
+        </div>
+        <h3>${esc(r.title)}</h3>
+        <div class="loc">
+          <span>📍 <b>${esc(r.city)}</b> — ${esc(r.area)}</span>
+          <span>· ⏱️ ${esc(r.freq || "مکرر")}</span>
+          ${r.fuzz ? `<span>· 🔒 موقعیت تقریبی (±۱۵۰م)</span>` : ""}
+        </div>
+        ${r.mediaData ? `<img class="rmedia" src="${r.mediaData}" alt="تصویر پاک‌سازی‌شده از متادیتا برای ${esc(r.title)}" loading="lazy">` : ""}
+        <p>${esc(r.desc)}</p>
+        <div class="racts">
+          <button type="button" class="rbtn${store.votes[r.id] ? " voted" : ""}" data-act="confirm" data-id="${esc(r.id)}">✓ من هم دیدم (${fa(cnt)})</button>
+          <button type="button" class="rbtn${store.resolved[r.id] ? " voted" : ""}" data-act="resolve" data-id="${esc(r.id)}">✅ حل شد (${fa(res)})</button>
+          <a class="rbtn" href="${gUrl}" target="_blank" rel="noopener noreferrer">↗ گوگل‌مپ</a>
+          <button type="button" class="rbtn" data-act="focus" data-id="${esc(r.id)}">🎯 روی نقشه</button>
+          <button type="button" class="rbtn flag" data-act="flag" data-id="${esc(r.id)}" title="گزارش سوءاستفاده یا نقض حریم">🚩 تخلف</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  renderMapPins();
+  renderMyQueue();
+}
+
+function renderMyQueue() {
+  const q = $("myQueueList");
+  if (!store.mine.length) {
+    q.innerHTML = `<div class="status-pill">هنوز گزارشی روی این دستگاه ثبت نکرده‌ای. از تب «📍 ثبت گزارش جدید» اولین نقطه را اضافه کن.</div>`;
+    return;
+  }
+  q.innerHTML = store.mine.map(r => {
+    const cat = CAT_MAP[r.cat] || CATS[0];
+    const gUrl = `https://www.google.com/maps/search/?api=1&query=${r.lat.toFixed(5)},${r.lng.toFixed(5)}`;
+    return `<article class="rcard" style="--cc:${cat.color}">
+      <div class="rcard-top"><span class="rtag">${cat.icon} ${esc(cat.name)}</span><span class="rver usr">آمادهٔ ارسال بی‌نام (بدون EXIF)</span></div>
+      <h3>${esc(r.title)}</h3>
+      <div class="loc"><span>📍 ${esc(r.city)} — ${esc(r.area)}</span><span>· مختصات: <code dir="ltr">${r.lat.toFixed(4)}, ${r.lng.toFixed(4)}</code></span></div>
+      ${r.mediaData ? `<img class="rmedia" src="${r.mediaData}" alt="تصویر پاک‌سازی‌شده">` : ""}
+      <p>${esc(r.desc)}</p>
+      <div class="racts">
+        <a class="rbtn" href="${gUrl}" target="_blank" rel="noopener noreferrer">↗ دیدن روی گوگل‌مپ</a>
+        <button type="button" class="rbtn" data-del-mine="${esc(r.id)}" style="color:var(--err)">🗑️ حذف از دستگاه من</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+/* Tabs */
+function openTab(id) {
+  document.querySelectorAll(".app-tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "pane-" + id));
+}
+document.querySelectorAll(".app-tab").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+$("btnQuickAdd").addEventListener("click", () => openTab("submit"));
+
+/* Populate Selects & Chips */
+$("catPills").innerHTML = `<button type="button" class="cpill" data-cat="" aria-pressed="true">همهٔ دسته‌ها</button>` +
+  CATS.map(c => `<button type="button" class="cpill" data-cat="${c.id}" style="--cc:${c.color}" aria-pressed="false"><span class="dot"></span>${c.icon} ${esc(c.name)}</button>`).join("");
+$("catPills").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCat = b.dataset.cat;
+  $("catPills").querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cat === activeCat)));
+  renderAll();
+});
+
+$("fCity").innerHTML = `<option value="">همهٔ شهرهای ایران</option>` + CITIES.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+$("inCity").innerHTML = CITIES.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("") + `<option value="سایر شهرهای ایران">سایر شهرها و روستاهای ایران</option>`;
+$("inCat").innerHTML = CATS.map(c => `<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join("");
+
+$("cityQuickStrip").innerHTML = `<button type="button" class="city-chip on" data-qc="">کل ایران</button>` +
+  CITIES.slice(0, 12).map(c => `<button type="button" class="city-chip" data-qc="${esc(c.name)}">${esc(c.name)}</button>`).join("");
+$("cityQuickStrip").addEventListener("click", e => {
+  const b = e.target.closest("[data-qc]"); if (!b) return;
+  const cn = b.dataset.qc;
+  $("cityQuickStrip").querySelectorAll(".city-chip").forEach(x => x.classList.toggle("on", x === b));
+  $("fCity").value = cn;
+  if (!cn) resetMap();
+  else {
+    const c = CITIES.find(x => x.name === cn);
+    if (c) zoomTo(c.lng, c.lat, c.z || 10);
+  }
+  renderAll();
+});
+
+$("fSearch").addEventListener("input", renderAll);
+$("fCity").addEventListener("change", () => {
+  const cn = $("fCity").value;
+  const c = CITIES.find(x => x.name === cn);
+  if (c) zoomTo(c.lng, c.lat, c.z || 10); else resetMap();
+  renderAll();
+});
+$("fSort").addEventListener("change", renderAll);
+
+/* Map Pan / Zoom / Click / Pick */
+const stage = $("mapStage"), svg = $("iranSvg");
+let drag = null;
+const svgPt = (ev) => {
+  const r = svg.getBoundingClientRect();
+  return [vb.x + ((ev.clientX - r.left) / r.width) * vb.w, vb.y + ((ev.clientY - r.top) / r.height) * vb.h];
+};
+$("btnZIn").addEventListener("click", () => {
+  const cx = vb.x + vb.w/2, cy = vb.y + vb.h/2;
+  vb.w *= 0.62; vb.h *= 0.62; vb.x = cx - vb.w/2; vb.y = cy - vb.h/2; applyVb();
+});
+$("btnZOut").addEventListener("click", () => {
+  const cx = vb.x + vb.w/2, cy = vb.y + vb.h/2;
+  vb.w *= 1.6; vb.h *= 1.6; vb.x = cx - vb.w/2; vb.y = cy - vb.h/2; applyVb();
+});
+$("btnResetMap").addEventListener("click", () => { $("fCity").value = ""; resetMap(); renderAll(); });
+
+const setPickMode = on => {
+  pickMode = !!on;
+  $("btnPickMode").classList.toggle("on", pickMode);
+  stage.classList.toggle("picking", pickMode);
+  $("pickHint").style.display = pickMode ? "inline" : "none";
+};
+$("btnPickMode").addEventListener("click", () => setPickMode(!pickMode));
+$("btnPickOnMapFromForm").addEventListener("click", () => { openTab("explore"); setPickMode(true); stage.scrollIntoView({ behavior:"smooth", block:"center" }); });
+
+stage.addEventListener("wheel", ev => {
+  ev.preventDefault();
+  const [mx, my] = svgPt(ev);
+  const f = ev.deltaY < 0 ? 0.78 : 1.28;
+  const nw = Math.max(SVG_W / 36, Math.min(SVG_W, vb.w * f));
+  const nh = nw * (SVG_H / SVG_W);
+  vb.x = mx - ((mx - vb.x) / vb.w) * nw;
+  vb.y = my - ((my - vb.y) / vb.h) * nh;
+  vb.w = nw; vb.h = nh;
+  applyVb();
+}, { passive:false });
+
+stage.addEventListener("pointerdown", ev => {
+  if (ev.target.closest(".pin-g") && !pickMode) return;
+  drag = { x:ev.clientX, y:ev.clientY, vx:vb.x, vy:vb.y, moved:false };
+  stage.classList.add("dragging");
+  try { stage.setPointerCapture(ev.pointerId); } catch (_) {}
+});
+stage.addEventListener("pointermove", ev => {
+  const [sx, sy] = svgPt(ev);
+  const [ln, la] = unproj(sx, sy);
+  if (inIran(la, ln)) $("mapCoordBadge").textContent = `مختصات: ${la.toFixed(4)}°N, ${ln.toFixed(4)}°E`;
+  if (!drag) return;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (Math.hypot(dx, dy) > 4) drag.moved = true;
+  if (!drag.moved) return;
+  const r = svg.getBoundingClientRect();
+  vb.x = drag.vx - (dx / r.width) * vb.w;
+  vb.y = drag.vy - (dy / r.height) * vb.h;
+  applyVb();
+});
+stage.addEventListener("pointerup", ev => {
+  const wasMoved = drag && drag.moved;
+  drag = null;
+  stage.classList.remove("dragging");
+  if (wasMoved) return;
+  if (pickMode) {
+    const [sx, sy] = svgPt(ev);
+    const [ln, la] = unproj(sx, sy);
+    if (!inIran(la, ln)) return;
+    setFormCoords(la, ln, "موقعیت مستقیم از روی نقشهٔ ایران انتخاب شد.");
+    setPickMode(false);
+    openTab("submit");
+    return;
+  }
+  const cg = ev.target.closest(".city-g");
+  if (cg) {
+    const c = CITIES.find(x => x.name === cg.dataset.city);
+    if (c) zoomTo(c.lng, c.lat, c.z || 10);
+  }
+});
+
+svg.addEventListener("click", ev => {
+  if (pickMode) return;
+  const pg = ev.target.closest(".pin-g");
+  if (!pg) return;
+  selectedId = pg.dataset.pid;
+  renderAll();
+  const card = $("reportFeed").querySelector(`[data-rid="${CSS.escape(selectedId)}"]`);
+  if (card) card.scrollIntoView({ behavior:"smooth", block:"nearest" });
+});
+
+/* Feed Interactions (Corroborate / Resolve / Focus / Flag) */
+$("reportFeed").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]"); if (!b) return;
+  const id = b.dataset.id, act = b.dataset.act;
+  const r = allReports().find(x => x.id === id); if (!r) return;
+  if (act === "confirm") {
+    store.votes[id] = !store.votes[id];
+    saveStore(); renderAll();
+  } else if (act === "resolve") {
+    store.resolved[id] = !store.resolved[id];
+    saveStore(); renderAll();
+  } else if (act === "focus") {
+    selectedId = id;
+    zoomTo(r.lng, r.lat, 14);
+    renderAll();
+    stage.scrollIntoView({ behavior:"smooth", block:"center" });
+  } else if (act === "flag") {
+    flagTargetId = id;
+    $("flagModal").hidden = false;
+  }
+});
+
+$("btnFlagCancel").addEventListener("click", () => { $("flagModal").hidden = true; flagTargetId = null; });
+$("flagModal").addEventListener("click", e => { if (e.target === $("flagModal")) { $("flagModal").hidden = true; flagTargetId = null; } });
+$("btnFlagConfirm").addEventListener("click", () => {
+  if (!flagTargetId) return;
+  const reason = ($("flagModal").querySelector('input[name="flr"]:checked') || {}).value || "privacy";
+  store.flagged[flagTargetId] = { reason, at: new Date().toISOString() };
+  saveStore();
+  $("flagModal").hidden = true;
+  flagTargetId = null;
+  renderAll();
+});
+
+/* Form Coordinates + Duplicate Proximity Guard + Category Ethics Hint */
+function setFormCoords(lat, lng, note) {
+  $("inLat").value = lat.toFixed(5);
+  $("inLng").value = lng.toFixed(5);
+  const nc = nearestCity(lat, lng);
+  if (nc && distKm(lat, lng, nc.lat, nc.lng) < 85) $("inCity").value = nc.name;
+  $("btnOpenGmapHelper").href = `https://www.google.com/maps/@${lat.toFixed(5)},${lng.toFixed(5)},16z`;
+  if (note) { $("gmapMsg").textContent = "✓ " + note; $("gmapMsg").style.color = "var(--ok)"; }
+  checkProximity();
+}
+
+function checkProximity() {
+  const lat = parseFloat(toEnDigits($("inLat").value)), lng = parseFloat(toEnDigits($("inLng").value));
+  const cat = $("inCat").value;
+  const box = $("dupAlert");
+  if (!inIran(lat, lng)) { box.style.display = "none"; return; }
+  const near = allReports().find(r => r.cat === cat && distKm(lat, lng, r.lat, r.lng) < 0.25);
+  if (near) {
+    box.style.display = "block";
+    box.innerHTML = `<b>گزارش مشابه در کمتر از ۲۵۰ متری وجود دارد:</b> «${esc(near.title)}» (${esc(near.city)}). برای جلوگیری از پراکندگی، بهتر است روی نقشه همان گزارش را با <b>«✓ من هم دیدم»</b> تأیید کنی تا وزن جمعی‌اش بالا برود (یا اگر مشکل متفاوتی است ادامه بده).`;
+  } else { box.style.display = "none"; }
+}
+
+const syncCatEthics = () => {
+  const c = CAT_MAP[$("inCat").value];
+  const el = $("catEthicsHint");
+  if (!c) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  el.className = "status-pill " + (c.id === "social_care" || c.id === "women_safety" ? "warn" : "");
+  el.innerHTML = `<b>نکتهٔ ایمنی و اخلاقی (${esc(c.name)}):</b> ${esc(c.ethics)}`;
+  if (c.id === "women_safety" || c.id === "social_care") $("inFuzz").checked = true;
+  checkProximity();
+};
+$("inCat").addEventListener("change", syncCatEthics);
+$("inCity").addEventListener("change", () => {
+  const c = CITIES.find(x => x.name === $("inCity").value);
+  if (c && !$("inLat").value) {
+    $("btnOpenGmapHelper").href = `https://www.google.com/maps/@${c.lat},${c.lng},13z`;
+  }
+});
+$("inLat").addEventListener("input", checkProximity);
+$("inLng").addEventListener("input", checkProximity);
+
+const doParseGmap = () => {
+  const res = parseGmapInput($("inGmap").value);
+  if (!res.ok) {
+    $("gmapMsg").textContent = "⚠️ " + res.msg;
+    $("gmapMsg").style.color = "var(--err)";
+    return;
+  }
+  setFormCoords(res.lat, res.lng, `مختصات (${res.lat.toFixed(5)}, ${res.lng.toFixed(5)}) با موفقیت از گوگل‌مپ استخراج شد.`);
+};
+$("btnParseGmap").addEventListener("click", doParseGmap);
+$("inGmap").addEventListener("paste", () => setTimeout(doParseGmap, 40));
+
+/* Live PII Scan Feedback */
+const updatePiiUI = () => {
+  const txt = `${$("inArea").value} ${$("inTitle").value} ${$("inDesc").value}`;
+  const bad = scanPII(txt);
+  const el = $("doxStatus");
+  if (!bad.length) {
+    el.textContent = "🛡️ اسکن حریم خصوصی: پاک و بدون شماره تلفن، کد ملی یا اطلاعات شخصی.";
+    el.style.color = "var(--ok)";
+  } else {
+    el.textContent = "⛔ " + bad.join(" ");
+    el.style.color = "var(--err)";
+  }
+};
+["inArea","inTitle","inDesc"].forEach(id => $(id).addEventListener("input", updatePiiUI));
+
+/* Media EXIF Stripper + Interactive Privacy Pixelate/Blur Brush */
+let cleanOrigImage = null; /* ImageBitmap / HTMLImageElement after EXIF wipe */
+let hasMediaCanvas = false;
+const bCv = $("blurCanvas"), bCtx = bCv.getContext("2d");
+
+function loadIntoBlurStudio(imgSource, w, h) {
+  const MAX = 920;
+  let tw = w, th = h;
+  if (tw > MAX || th > MAX) {
+    const s = Math.min(MAX / tw, MAX / th);
+    tw = Math.round(tw * s); th = Math.round(th * s);
+  }
+  bCv.width = tw; bCv.height = th;
+  bCtx.clearRect(0, 0, tw, th);
+  bCtx.drawImage(imgSource, 0, 0, tw, th);
+  /* Re-encode through dataURL so ALL EXIF/GPS bytes are 100% gone */
+  const strippedUrl = bCv.toDataURL("image/jpeg", 0.84);
+  const im = new Image();
+  im.onload = () => {
+    cleanOrigImage = im;
+    hasMediaCanvas = true;
+    bCtx.drawImage(im, 0, 0, tw, th);
+    $("blurWrap").classList.add("on");
+  };
+  im.src = strippedUrl;
+}
+
+$("inPhoto").addEventListener("change", () => {
+  const f = $("inPhoto").files && $("inPhoto").files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  const im = new Image();
+  im.onload = () => {
+    loadIntoBlurStudio(im, im.naturalWidth || 800, im.naturalHeight || 600);
+    URL.revokeObjectURL(url);
+  };
+  im.src = url;
+});
+
+let vidObjUrl = null;
+$("inVideo").addEventListener("change", () => {
+  const f = $("inVideo").files && $("inVideo").files[0];
+  if (!f) return;
+  if (vidObjUrl) URL.revokeObjectURL(vidObjUrl);
+  vidObjUrl = URL.createObjectURL(f);
+  $("vidPrev").src = vidObjUrl;
+  $("vidWrap").classList.add("on");
+});
+$("btnGrabFrame").addEventListener("click", () => {
+  const v = $("vidPrev");
+  if (!v.videoWidth) return;
+  loadIntoBlurStudio(v, v.videoWidth, v.videoHeight);
+});
+
+/* Pixelate Brush on Blur Canvas */
+let brushing = false;
+function pixelateAt(ev) {
+  if (!hasMediaCanvas) return;
+  const r = bCv.getBoundingClientRect();
+  const cx = ((ev.clientX - r.left) / r.width) * bCv.width;
+  const cy = ((ev.clientY - r.top) / r.height) * bCv.height;
+  const rad = Number($("brushSize").value) || 32;
+  const blk = Math.max(8, Math.round(rad / 3));
+  const x0 = Math.max(0, Math.floor(cx - rad)), y0 = Math.max(0, Math.floor(cy - rad));
+  const x1 = Math.min(bCv.width, Math.ceil(cx + rad)), y1 = Math.min(bCv.height, Math.ceil(cy + rad));
+  for (let y = y0; y < y1; y += blk) {
+    for (let x = x0; x < x1; x += blk) {
+      if (Math.hypot(x + blk/2 - cx, y + blk/2 - cy) > rad) continue;
+      const bw = Math.min(blk, bCv.width - x), bh = Math.min(blk, bCv.height - y);
+      const data = bCtx.getImageData(x, y, bw, bh).data;
+      let sr = 0, sg = 0, sb = 0, n = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) { sr += data[i]; sg += data[i+1]; sb += data[i+2]; }
+      bCtx.fillStyle = `rgb(${Math.round(sr/n)},${Math.round(sg/n)},${Math.round(sb/n)})`;
+      bCtx.fillRect(x, y, bw, bh);
+    }
+  }
+}
+bCv.addEventListener("pointerdown", e => { brushing = true; try { bCv.setPointerCapture(e.pointerId); } catch (_) {} pixelateAt(e); });
+bCv.addEventListener("pointermove", e => { if (brushing) pixelateAt(e); });
+bCv.addEventListener("pointerup", () => { brushing = false; });
+bCv.addEventListener("pointercancel", () => { brushing = false; });
+
+$("btnUndoBlur").addEventListener("click", () => {
+  if (!cleanOrigImage) return;
+  bCtx.drawImage(cleanOrigImage, 0, 0, bCv.width, bCv.height);
+});
+$("btnClearPhoto").addEventListener("click", () => {
+  hasMediaCanvas = false; cleanOrigImage = null;
+  $("inPhoto").value = ""; $("inVideo").value = "";
+  $("blurWrap").classList.remove("on"); $("vidWrap").classList.remove("on");
+});
+
+/* Submit Report */
+$("repForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const errEl = $("formErr");
+  const showErr = m => { errEl.textContent = "⚠️ " + m; errEl.style.display = "block"; };
+  errEl.style.display = "none";
+
+  let lat = parseFloat(toEnDigits($("inLat").value)), lng = parseFloat(toEnDigits($("inLng").value));
+  if (!inIran(lat, lng)) {
+    const c = CITIES.find(x => x.name === $("inCity").value);
+    if (c) { lat = c.lat; lng = c.lng; }
+    else return showErr("لطفاً موقعیت را از گوگل‌مپ یا روی نقشهٔ ایران انتخاب کنید.");
+  }
+  const area = $("inArea").value.trim(), title = $("inTitle").value.trim(), desc = $("inDesc").value.trim();
+  if (area.length < 3 || title.length < 6 || desc.length < 15) {
+    return showErr("لطفاً محله، تیتر کوتاه و توضیحِ روشنِ مشکل (دست‌کم ۱۵ کاراکتر) را کامل بنویسید.");
+  }
+  const pii = scanPII(`${area} ${title} ${desc}`);
+  if (pii.length) return showErr("ثبت مسدود شد — " + pii.join(" "));
+
+  const allChecked = [...document.querySelectorAll(".eth-chk")].every(c => c.checked);
+  if (!allChecked) return showErr("برای جلوگیری از سوءاستفاده، لطفاً هر ۳ تعهدِ حریم خصوصی و اخلاق را تیک بزنید.");
+
+  /* Simple client-side rate limit: max 1 report per 20 seconds */
+  const now = Date.now();
+  if (store.mine[0] && now - (store.mine[0].ts || 0) < 20000) {
+    return showErr("برای جلوگیری از اسپم، لطفاً ۲۰ ثانیه صبر کنید و سپس گزارش بعدی را ثبت نمایید.");
+  }
+
+  const fuzz = $("inFuzz").checked;
+  if (fuzz) {
+    lat += (Math.random() - 0.5) * 0.0026; /* ~±145m privacy jitter */
+    lng += (Math.random() - 0.5) * 0.0030;
+  }
+  let mediaData = "";
+  if (hasMediaCanvas) {
+    /* Export compact EXIF-free JPEG for localStorage safety (~35-70KB) */
+    const sm = document.createElement("canvas");
+    const sc = Math.min(1, 640 / Math.max(bCv.width, bCv.height));
+    sm.width = Math.round(bCv.width * sc); sm.height = Math.round(bCv.height * sc);
+    sm.getContext("2d").drawImage(bCv, 0, 0, sm.width, sm.height);
+    mediaData = sm.toDataURL("image/jpeg", 0.72);
+  }
+
+  const item = {
+    id: "cw-usr-" + now.toString(36),
+    city: $("inCity").value,
+    area, lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)),
+    cat: $("inCat").value,
+    freq: $("inFreq").value,
+    title, desc,
+    status: "pending",
+    confirms: 1, resolvedVotes: 0,
+    hasMedia: !!mediaData,
+    mediaData,
+    fuzz,
+    date: "امروز",
+    createdAt: new Date().toISOString(),
+    ts: now,
+    isMine: true
+  };
+  store.mine.unshift(item);
+  saveStore();
+  selectedId = item.id;
+  $("repForm").reset();
+  $("inFuzz").checked = true;
+  $("btnClearPhoto").click();
+  syncCatEthics();
+  openTab("explore");
+  zoomTo(item.lng, item.lat, 13);
+  renderAll();
+});
+
+/* Export & Queue Actions */
+$("myQueueList").addEventListener("click", e => {
+  const b = e.target.closest("[data-del-mine]"); if (!b) return;
+  store.mine = store.mine.filter(x => x.id !== b.dataset.delMine);
+  saveStore(); renderAll();
+});
+
+$("btnDlJson").addEventListener("click", () => {
+  if (!store.mine.length) { $("expMsg").textContent = "گزارشی برای دانلود نداری."; return; }
+  const payload = {
+    schema: "daneshsara-city-watch-v1",
+    privacy: "zero-pii-exif-stripped",
+    exportedAt: new Date().toISOString(),
+    reports: store.mine.map(({ ts, ...rest }) => rest)
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "daneshsara-city-watch-reports.json";
+  a.click();
+  $("expMsg").textContent = "✓ فایل JSON بی‌نام و بدون EXIF دانلود شد.";
+});
+
+$("btnCopyTxt").addEventListener("click", async () => {
+  if (!store.mine.length) { $("expMsg").textContent = "گزارشی برای کپی نداری."; return; }
+  const txt = store.mine.map((r, i) => {
+    const cat = (CAT_MAP[r.cat]||{}).name || r.cat;
+    return `${i+1}. [${cat}] ${r.city} — ${r.area}\nتیتر: ${r.title}\nتوضیح: ${r.desc}\nموقعیت روی گوگل‌مپ: https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}\n(ثبت‌شده بدون اطلاعات شخصی در دیده‌بان مکانِ دانش‌سرا)`;
+  }).join("\n\n---\n\n");
+  try { await navigator.clipboard.writeText(txt); $("expMsg").textContent = "✓ متنِ تمیز با لینک گوگل‌مپ کپی شد."; }
+  catch (_) { $("expMsg").textContent = "مرورگر اجازهٔ کپی نداد؛ از دکمهٔ دانلود JSON استفاده کن."; }
+});
+
+$("btnClearMine").addEventListener("click", () => {
+  if (!store.mine.length) return;
+  store.mine = []; saveStore(); renderAll();
+  $("expMsg").textContent = "گزارش‌های ذخیره‌شده روی این دستگاه پاک شدند.";
+});
+
+/* Boot */
+initSvgBase();
+syncCatEthics();
+fetch("city-watch-data.json")
+  .then(r => r.ok ? r.json() : { reports: [] })
+  .then(d => { seedReports = Array.isArray(d.reports) ? d.reports : []; renderAll(); })
+  .catch(() => renderAll());
+applyVb();
+})();
+</script>
+</body>
+</html>
