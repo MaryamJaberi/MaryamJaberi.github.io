@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سینمای دانش‌سرا — ویدیوهای کوتاهِ حسی و قصه‌گو (۹:۱۶) | هستهٔ مشترک | دانش‌سرا</title>
+<meta name="description" content="سری فیلم‌های کوتاه ۴۰ تا ۵۴ ثانیه‌ایِ دانش‌سرا با استایل‌های هنری متفاوت (کلاژ کاغذی، خمیری، آبرنگی، دفترچه و ماژیک، لینولئوم و مینیاتور) همراه با آینهٔ ۳۰ ثانیه‌ای و دانلود یک‌کلیک برای یوتیوب و ریلز.">
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 68px}
+
+.cinema-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:32px}
+@media(max-width:860px){.cinema-grid{grid-template-columns:1fr}}
+
+.stage-card{background:var(--surface);border:1.5px solid var(--line-strong);border-radius:22px;padding:12px;box-shadow:0 12px 34px rgba(0,0,0,.07);display:grid;gap:10px}
+.cv-wrap{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--paper);cursor:pointer}
+.cv-wrap canvas{width:100%;height:100%;display:block}
+.play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(28,25,21,.2),rgba(28,25,21,.44));transition:opacity .22s}
+.play-overlay.gone{opacity:0;pointer-events:none}
+.big-play{width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:var(--primary);color:#fff;font-size:1.8rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.3);padding-inline-start:4px}
+
+.c-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cbtn{font:inherit;font-size:.8rem;font-weight:700;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.cbtn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.cbtn.rec{border-color:#B4532A;color:#B4532A;background:color-mix(in srgb,#B4532A 8%,var(--surface))}
+.cbtn.rec.on{background:#B4532A;color:#fff}
+.cbtn:hover{border-color:var(--primary)}
+.c-time{margin-inline-start:auto;font-size:.76rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rec-msg{font-size:.78rem;color:var(--ink-2);line-height:1.7;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,#B4532A 8%,var(--paper));display:none}
+.rec-msg.on{display:block}
+
+.info-col{display:grid;gap:16px}
+.hero-card{padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--surface);display:grid;gap:9px}
+.kicker{font-size:.76rem;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,var(--paper));padding:3px 11px;border-radius:999px;justify-self:start}
+.hero-card h1{margin:0;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.38}
+.hero-card p{margin:0;font-size:.93rem;line-height:1.85;color:var(--ink-2)}
+
+.scene-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sp{font:inherit;font-size:.77rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.sp.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.mirror-card{padding:16px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--primary) 35%,var(--line));background:color-mix(in srgb,var(--primary) 5%,var(--surface));display:grid;gap:10px}
+.mirror-card h2{margin:0;font-size:1rem;color:var(--ink)}
+.mirror-card p{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.8}
+.mir-btns{display:flex;flex-wrap:wrap;gap:7px}
+.mopt{font:inherit;font-size:.8rem;font-weight:700;padding:7px 13px;border-radius:11px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;text-align:right}
+.mopt.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.mir-out{padding:11px 13px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);font-size:.85rem;line-height:1.85;color:var(--ink)}
+
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}
+.sc-card{padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:var(--surface);display:grid;gap:5px}
+.sc-card b{font-size:.78rem;color:var(--primary)}
+.sc-card p{margin:0;font-size:.86rem;font-weight:700;line-height:1.65;color:var(--ink)}
+.sc-card small{font-size:.78rem;color:var(--ink-2);line-height:1.7}
+
+/* Episode Gallery */
+.gal-sec{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:14px}
+.gal-sec h2{margin:0;font-size:1.18rem}
+.ep-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.ep-tile{font:inherit;text-align:right;padding:10px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;gap:11px;align-items:center;transition:border-color .15s,transform .12s}
+.ep-tile:hover{border-color:var(--ec,var(--primary));transform:translateY(-2px)}
+.ep-tile.on{border-color:var(--ec,var(--primary));box-shadow:0 0 0 2px color-mix(in srgb,var(--ec,var(--primary)) 22%,transparent)}
+.ep-thumb{width:64px;height:102px;border-radius:10px;overflow:hidden;flex:none;background:color-mix(in srgb,var(--ec,var(--primary)) 14%,var(--paper));display:grid;place-items:center;font-size:1.5rem}
+.ep-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ep-meta{display:grid;gap:4px;min-width:0}
+.ep-st{font-size:.7rem;font-weight:700;padding:1px 8px;border-radius:999px;justify-self:start;background:color-mix(in srgb,var(--ec,var(--primary)) 14%,var(--paper));color:var(--ec,var(--primary))}
+.ep-meta b{font-size:.88rem;line-height:1.45;color:var(--ink)}
+.ep-meta small{font-size:.74rem;color:var(--ink-3)}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="psy">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../core/map.html">هستهٔ مشترک</a><i>›</i><b>سینمای دانش‌سرا — ویدیوهای کوتاهِ حسی و قصه‌گو (۹:۱۶)</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <div class="cinema-grid">
+    <div class="stage-card">
+      <div class="cv-wrap" id="cvWrap" title="کلیک برای پخش یا مکث">
+        <canvas id="cv" width="720" height="1280" aria-label="پخش‌کنندهٔ سینمای دانش‌سرا"></canvas>
+        <div class="play-overlay" id="overlay">
+          <button type="button" class="big-play" id="bigPlay" aria-label="پخش فیلم کوتاه">▶</button>
+        </div>
+      </div>
+      <div class="c-bar">
+        <button type="button" class="cbtn pri" id="btnPlay">▶ پخش</button>
+        <button type="button" class="cbtn" id="btnMute">🔊 صدا روشن</button>
+        <button type="button" class="cbtn" id="btnRestart">↺</button>
+        <span class="c-time" id="timeLbl">۰:۰۰ / ۰:۴۰</span>
+      </div>
+      <div class="c-bar">
+        <button type="button" class="cbtn rec" id="btnExport">🎬 ضبط و دانلود ویدیو برای یوتیوب / ریلز</button>
+        <button type="button" class="cbtn" data-ds-share-card="1">📤 کارت تصویری</button>
+      </div>
+      <div class="rec-msg" id="recMsg"></div>
+    </div>
+
+    <div class="info-col">
+      <header class="hero-card">
+        <span class="kicker" id="epKicker">سینمای دانش‌سرا</span>
+        <h1 id="epTitle">در حال بارگذاری…</h1>
+        <p id="epSub"></p>
+        <div class="c-bar" id="epCta" style="margin-top:4px"></div>
+      </header>
+
+      <div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--ink-3);margin-bottom:6px">پرده‌های این فیلم (برای پرش مستقیم روی هر پرده بزن):</div>
+        <div class="scene-pills" id="scenePills"></div>
+      </div>
+
+      <section class="mirror-card" id="mirrorBox" hidden>
+        <h2 id="mirTitle"></h2>
+        <p id="mirPrompt"></p>
+        <div class="mir-btns" id="mirBtns"></div>
+        <div class="mir-out" id="mirOut" hidden></div>
+      </section>
+
+      <div class="story-grid" id="storyRead"></div>
+    </div>
+  </div>
+
+  <section class="gal-sec" aria-label="همهٔ قسمت‌های سینمای دانش‌سرا">
+    <h2>🎬 همهٔ قسمت‌های سینمای دانش‌سرا (هر قسمت با یک استایلِ هنریِ متفاوت)</h2>
+    <div class="ep-gallery" id="epGallery"></div>
+  </section>
+</main>
+
+<script src="share-card.js" defer></script>
+<script src="cinema-player.js" defer></script>
+</body>
+</html>

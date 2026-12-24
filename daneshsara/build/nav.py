@@ -28,7 +28,7 @@ for p in glob.glob('iran/*.json'):
 json.dump({'p': P, 'c': C}, open('core/preview.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 NAV = [   # پنج لایهٔ یکپارچهٔ دانش‌سرا: علم، علم برای ایران، مشکل‌ها، راه‌حل و ساخت، سیمرغ
- ['شروع', [['index.html', 'صفحهٔ اول'], ['core/map.html', 'نقشهٔ پنج لایه'], ['core/ask.html', 'بپرس از دانش‌سرا']]],
+ ['شروع', [['index.html', 'صفحهٔ اول'], ['core/cinema.html', '🎬 سینمای دانش‌سرا (ویدیوهای کوتاه)'], ['core/map.html', 'نقشهٔ پنج لایه'], ['core/ask.html', 'بپرس از دانش‌سرا']]],
  ['۱ · علم', [['psy/', 'روان‌شناسی'], ['psy/collage-guilt.html', '🎬 فیلم کلاژ: حسِ گناهِ کاشته‌شده'], ['psy/relations.html', 'روابط، مرزها و سوگ'], ['psy/body-sleep.html', 'بدن، خواب و تاب‌آوری'], ['soc/', 'جامعه'], ['phil/', 'فلسفه'], ['phil/bioethics.html', 'زیست‌اخلاق و فرسودگی'], ['tabar/', 'تبار و ژنتیک'], ['tarikh/', 'تاریخ و ایران‌شناسی'], ['zaban/', 'زبان و نشانه'], ['soc/entries.html#myth-patterns', 'اسطوره‌ها'], ['miyan/', 'ارتباط رشته‌ها و نقشهٔ دانش'], ['core/library.html', 'کتابخانهٔ یکپارچه']]],
  ['۲ · علم دربارهٔ ایران', [['iran/', 'علم دربارهٔ ایران (به تفکیک رشته)'], ['iran/economy-banks.html', 'تورم، بانک‌ها و بازنشستگی'], ['iran/energy-grid.html', 'ناترازی برق و گاز'], ['iran/climate.html', 'آب، فرونشست و اقلیم ایران'], ['iran/tools/guess.html', 'اول حدس بزن: ایران در عدد'], ['iran/tools/check.html', 'راستی‌آزمای ادعا'], ['core/seen.html', 'دیده‌ها در شبکه‌ها']]],
  ['۳ · مشکل‌های امروز', [['iran/problems.html', 'آسیب‌ها به تفکیک رشته‌های علمی'], ['miyan/roots.html', 'ریشه‌یابی آسیب‌ها'], ['simorgh/par/problems.html', '۲۴ مشکل اصلی'], ['naghshe.html', 'نقشهٔ پیوند آسیب‌ها']]],
