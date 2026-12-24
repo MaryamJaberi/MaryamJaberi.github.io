@@ -39,13 +39,67 @@ const norm = s => String(s || "").toLowerCase().replace(/[يى]/g, "ی").replace
   if (document.readyState !== "loading") syncNet(); else document.addEventListener("DOMContentLoaded", syncNet);
 })();
 
-/* ---------- تم روشن/تاریک سراسری (همگام در همهٔ صفحه‌ها) ---------- */
-(() => {
+/* ---------- تم‌های فراگیرِ برگرفته از بازی «دور» (روشنایی + ۸ تم شناختی/دیدرنگی + متن بزرگ‌تر) ---------- */
+const DS_THEMES = [
+  { id:"default",       grp:"cognitive", name:"استاندارد دانش‌سرا",               desc:"کاغذ گرم ایرانی و سبز فیروزه‌ای با کنتراست استاندارد.",         swL:["#F7F4EF","#0A6B60","#A8481A","#2A6F7A","#5B4B8A"], swD:["#141210","#4FB3A6","#E08A5E","#6FB0BB","#A08FD0"] },
+  { id:"dyslexia",      grp:"cognitive", name:"دوستدار دیسلکسیا (خوانایی بالا)", desc:"کرم ملایم بدون خیرگی، فاصلهٔ بیشتر کلمات و خطوط و حذف فونت کج.", swL:["#FAF4E4","#1D7A68","#1E4A8C","#B84233","#E0A526"], swD:["#1A1916","#4FC4AE","#7BA7F0","#E06B5A","#E5B44C"] },
+  { id:"adhd",          grp:"cognitive", name:"تمرکز بالا (ADHD)",               desc:"پالت آرام بدون شلوغی، حذف کامل انیمیشن‌ها و کادر فوکوس واضح.",   swL:["#F4F6F8","#2C5AA0","#2E7D6B","#B84A39","#D99B26"], swD:["#12161E","#6B9BF2","#4CAF96","#D96B5B","#D9A74A"] },
+  { id:"autism",        grp:"cognitive", name:"آرام و کم‌محرک (اوتیسم)",         desc:"رنگ‌های پاستلی بسیار ملایم و حذف کامل چشمک‌زدن و حرکت اضافه.",   swL:["#F3F5F2","#4A6B82","#528078","#A8645B","#C8AE6B"], swD:["#161A1D","#7FA1B8","#78ABA1","#C98A82","#C9B179"] },
+  { id:"protanopia",    grp:"vision",    name:"پروتانوپیا (کوررنگی قرمز–سبز)",  desc:"پالت علمی آبی، فیروزه‌ای، طلایی و ارغوانی (Okabe–Ito).",         swL:["#F2F5FA","#0072B2","#007A99","#882255","#E69F00"], swD:["#0E1424","#56B4E9","#7CC8F8","#CC79A7","#F0B429"] },
+  { id:"deuteranopia",  grp:"vision",    name:"دوتروانوپیا (کوررنگی سبز–قرمز)", desc:"تفکیک روشن با آبی لاجوردی، طلایی و آلبالویی تیره.",              swL:["#F3F5FA","#005AB5","#1A85FF","#882255","#DC8B00"], swD:["#0F1422","#5FA8FF","#64B5F6","#D66BA0","#F2B035"] },
+  { id:"tritanopia",    grp:"vision",    name:"تریتانوپیا (کوررنگی آبی–زرد)",   desc:"حذف تداخل آبی و زرد با زرشکی، سبزآبی تیره و مرجانی.",            swL:["#F7F4F5","#00796B","#C81D4E","#D84315","#37474F"], swD:["#191216","#26A69A","#FF5C8D","#FF7043","#90A4AE"] },
+  { id:"achromatopsia", grp:"vision",    name:"آکروماتوپسیا (تک‌رنگ کنتراست AAA)",desc:"سیاه‌وسفید با کنتراست حداکثری، کادرهای ضخیم و زیرخط پیوندها.",  swL:["#F2F2F2","#000000","#333333","#777777","#FFFFFF"], swD:["#000000","#FFFFFF","#CCCCCC","#666666","#121212"] }
+];
+const THEME_IDS = new Set(DS_THEMES.map(t => t.id));
+
+function loadThemePrefs() {
   try {
-    const t = localStorage.getItem("ds-theme");
-    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    const raw = localStorage.getItem("ds_theme_prefs");
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        mode: (p.mode === "light" || p.mode === "dark" || p.mode === "system") ? p.mode : "system",
+        a11y: THEME_IDS.has(p.a11y) ? p.a11y : "default",
+        large: !!p.large
+      };
+    }
+    /* همگام‌سازی هوشمند با تنظیم قبلی کاربر در بازی دور (اگر روی همین دامنه انتخاب کرده باشد) یا ds-theme */
+    const dour = localStorage.getItem("dour_theme_prefs");
+    if (dour) {
+      const d = JSON.parse(dour);
+      return {
+        mode: (d.mode === "light" || d.mode === "dark" || d.mode === "system") ? d.mode : "system",
+        a11y: THEME_IDS.has(d.a11yTheme) ? d.a11yTheme : "default",
+        large: !!d.largeText
+      };
+    }
+    const legacy = localStorage.getItem("ds-theme");
+    return { mode: (legacy === "dark" || legacy === "light") ? legacy : "system", a11y: "default", large: false };
+  } catch (_) { return { mode: "system", a11y: "default", large: false }; }
+}
+
+function applyThemePrefs(p) {
+  const root = document.documentElement;
+  const sysDark = !!(window.matchMedia && matchMedia("(prefers-color-scheme:dark)").matches);
+  const resolved = p.mode === "system" ? (sysDark ? "dark" : "light") : p.mode;
+  root.setAttribute("data-theme", resolved);
+  root.setAttribute("data-theme-mode", p.mode);
+  if (p.a11y && p.a11y !== "default") root.setAttribute("data-a11y-theme", p.a11y);
+  else root.removeAttribute("data-a11y-theme");
+  if (p.large) root.setAttribute("data-large-text", "true");
+  else root.removeAttribute("data-large-text");
+  try {
+    localStorage.setItem("ds_theme_prefs", JSON.stringify(p));
+    localStorage.setItem("ds-theme", resolved);
   } catch (_) {}
-})();
+  return resolved;
+}
+
+let themePrefs = loadThemePrefs();
+applyThemePrefs(themePrefs);
+if (window.matchMedia) {
+  try { matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => { if (themePrefs.mode === "system") applyThemePrefs(themePrefs); }); } catch (_) {}
+}
 
 /* ---------- لایه‌ها و جنسِ صفحه ---------- */
 const LAYERS = [   /* پنج لایهٔ واحد دانش‌سرا + جنس شفاف برای هر صفحه */
@@ -111,6 +165,27 @@ css.textContent = `
 #ds-search li a small{color:var(--ink-3,#8a8578);font-size:.76rem}
 #ds-search li a.sel,#ds-search li a:hover{background:var(--surface-subtle,#f1ede6)}
 #ds-search .ft{font-size:.75rem;color:var(--ink-3,#8a8578);padding:6px 14px;border-top:1px solid var(--line,#e5e1d8)}
+#ds-theme-dlg{position:fixed;inset:0;z-index:96;background:color-mix(in srgb,var(--ink,#000) 45%,transparent);display:grid;place-items:center;padding:12px;overflow:auto}
+#ds-theme-dlg[hidden]{display:none}
+#ds-theme-dlg .in{width:min(100%,680px);max-height:90vh;overflow:auto;background:var(--paper,#faf8f3);color:var(--ink,#1c1915);border:1px solid var(--line-strong,#cfc9bc);border-radius:18px;padding:18px 20px;box-shadow:0 16px 46px rgba(0,0,0,.32);direction:rtl;display:grid;gap:14px}
+#ds-theme-dlg .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#ds-theme-dlg .top b{font-size:1.08rem}
+#ds-theme-dlg .x{font:inherit;min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#1c1915);cursor:pointer}
+#ds-theme-dlg .seg{display:flex;flex-wrap:wrap;gap:6px}
+#ds-theme-dlg .seg button{flex:1 1 110px;font:inherit;font-size:.84rem;font-weight:700;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#1c1915);cursor:pointer}
+#ds-theme-dlg .seg button[aria-pressed=true]{background:var(--primary,#0a6b60);border-color:var(--primary,#0a6b60);color:var(--paper,#fff)}
+#ds-theme-dlg .grp-h{font-size:.8rem;font-weight:800;color:var(--ink-3,#6b655b);margin:2px 0 6px}
+#ds-theme-dlg .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+#ds-theme-dlg .tcard{text-align:right;font:inherit;padding:11px 13px;border-radius:13px;border:1.5px solid var(--line,#e5e1d8);background:var(--surface,#fff);color:var(--ink,#1c1915);cursor:pointer;display:grid;gap:5px;align-content:start}
+#ds-theme-dlg .tcard:hover{border-color:var(--primary,#0a6b60)}
+#ds-theme-dlg .tcard[aria-pressed=true]{border-color:var(--primary,#0a6b60);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary,#0a6b60) 28%,transparent)}
+#ds-theme-dlg .tcard b{font-size:.88rem;line-height:1.45}
+#ds-theme-dlg .tcard small{font-size:.76rem;line-height:1.65;color:var(--ink-2,#5c574f)}
+#ds-theme-dlg .sws{display:flex;gap:5px;margin-top:2px}
+#ds-theme-dlg .sws i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block}
+#ds-theme-dlg .lg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:12px;border:1px solid var(--line,#e5e1d8);background:var(--surface,#fff);font-size:.85rem}
+#ds-theme-dlg .lg-row button{font:inherit;font-size:.8rem;font-weight:700;min-height:34px;padding:4px 13px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--paper,#f7f4ef);color:var(--ink,#1c1915);cursor:pointer}
+#ds-theme-dlg .lg-row button[aria-pressed=true]{background:var(--primary,#0a6b60);border-color:var(--primary,#0a6b60);color:var(--paper,#fff)}
 .ds-tidy{position:relative}
 .ds-tidy.fold{max-height:300px;overflow:hidden}
 .ds-tidy.fold::after{content:"";position:absolute;inset-inline:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--paper,var(--bg,#faf8f3)));pointer-events:none}
@@ -167,26 +242,82 @@ function boot() {
   const here = document.createElement("button"); here.type = "button"; here.className = "ds-here"; here.hidden = true; here.title = "فهرست بخش‌های این صفحه"; here.setAttribute("aria-label", "بخش‌های این صفحه");
   const sb = document.createElement("button"); sb.type = "button"; sb.className = "ds-sb"; sb.innerHTML = '⌕<span class="ds-lbl"> جست‌وجو</span><kbd>/</kbd>'; sb.setAttribute("aria-label", "جست‌وجو در دانش‌سرا");
   let thb = null;
-  const hasOwnTheme = !!(document.getElementById("btnTheme") || document.getElementById("themeToggle") || document.getElementById("ds-theme-btn"));
-  if (isCrumb && !hasOwnTheme) {
-    thb = document.createElement("button"); thb.type = "button"; thb.id = "ds-theme-btn"; thb.className = "ds-thb";
-    const syncThb = () => {
-      const root = document.documentElement;
-      const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
-      thb.textContent = dark ? "☀" : "◐";
-      thb.title = dark ? "تغییر به حالت روشن" : "تغییر به حالت تاریک";
-      thb.setAttribute("aria-pressed", String(dark));
+  let themeDlg = null;
+  function openThemeDialog() {
+    if (!themeDlg) {
+      themeDlg = document.createElement("div");
+      themeDlg.id = "ds-theme-dlg";
+      themeDlg.hidden = true;
+      themeDlg.setAttribute("role", "dialog");
+      themeDlg.setAttribute("aria-label", "تنظیمات تم و خوانایی برای همهٔ آدم‌ها");
+      document.body.appendChild(themeDlg);
+      themeDlg.addEventListener("click", e => {
+        if (e.target === themeDlg || e.target.closest("[data-th-close]")) { themeDlg.hidden = true; return; }
+        const mb = e.target.closest("[data-th-mode]");
+        if (mb) { themePrefs.mode = mb.dataset.thMode; applyThemePrefs(themePrefs); drawThemeDialog(); syncThbLabel(); return; }
+        const ab = e.target.closest("[data-th-a11y]");
+        if (ab) { themePrefs.a11y = ab.dataset.thA11y; applyThemePrefs(themePrefs); drawThemeDialog(); syncThbLabel(); return; }
+        if (e.target.closest("[data-th-large]")) { themePrefs.large = !themePrefs.large; applyThemePrefs(themePrefs); drawThemeDialog(); return; }
+      });
+      addEventListener("keydown", e => { if (e.key === "Escape" && themeDlg && !themeDlg.hidden) themeDlg.hidden = true; });
+    }
+    drawThemeDialog();
+    themeDlg.hidden = false;
+  }
+  function drawThemeDialog() {
+    if (!themeDlg) return;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const card = t => {
+      const sw = isDark ? t.swD : t.swL;
+      return `<button type="button" class="tcard" data-th-a11y="${t.id}" aria-pressed="${themePrefs.a11y === t.id}"><b>${esc(t.name)}</b><small>${esc(t.desc)}</small><span class="sws">${sw.map(c => `<i style="background:${c}"></i>`).join("")}</span></button>`;
     };
-    syncThb();
-    thb.setAttribute("aria-label", "تغییر حالت روشن یا تاریک");
-    thb.addEventListener("click", () => {
-      const root = document.documentElement;
-      const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
-      const next = dark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("ds-theme", next); } catch (_) {}
-      syncThb();
-    });
+    themeDlg.innerHTML = `<div class="in">
+      <div class="top"><b>🎨 تم و خوانایی (طراحی‌شده برای همهٔ آدم‌ها)</b><button type="button" class="x" data-th-close="1">بستن</button></div>
+      <div>
+        <div class="grp-h">۱ · روشنایی صفحه</div>
+        <div class="seg">
+          <button type="button" data-th-mode="light" aria-pressed="${themePrefs.mode === "light"}">☀️ روشن</button>
+          <button type="button" data-th-mode="dark" aria-pressed="${themePrefs.mode === "dark"}">🌙 تاریک</button>
+          <button type="button" data-th-mode="system" aria-pressed="${themePrefs.mode === "system"}">💻 خودکار سیستم</button>
+        </div>
+      </div>
+      <div class="lg-row">
+        <span><b>اندازهٔ متن:</b> خواندن راحت‌تر برای چشم‌های خسته یا سالمندان (۱۱۴٪)</span>
+        <button type="button" data-th-large="1" aria-pressed="${themePrefs.large}">${themePrefs.large ? "✓ متن بزرگ‌تر روشن" : "بزرگ‌تر کردن متن"}</button>
+      </div>
+      <div>
+        <div class="grp-h">۲ · تم‌های شناختی، تمرکز و آرامش حسی (الهام از بازی «دور»)</div>
+        <div class="tgrid">${DS_THEMES.filter(t => t.grp === "cognitive").map(card).join("")}</div>
+      </div>
+      <div>
+        <div class="grp-h">۳ · تم‌های دید رنگی و کنتراست حداکثری</div>
+        <div class="tgrid">${DS_THEMES.filter(t => t.grp === "vision").map(card).join("")}</div>
+      </div>
+      <div style="font-size:.76rem;color:var(--ink-3)">انتخاب تو روی همین دستگاه ذخیره می‌شود و در همهٔ صفحه‌های دانش‌سرا همگام می‌ماند.</div>
+    </div>`;
+  }
+  const existingHomeBtn = document.getElementById("btnTheme");
+  const syncThbLabel = () => {
+    const targetBtn = existingHomeBtn || thb;
+    if (!targetBtn) return;
+    const curObj = DS_THEMES.find(t => t.id === themePrefs.a11y);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const icon = isDark ? "🌙" : "🎨";
+    if (existingHomeBtn) {
+      existingHomeBtn.textContent = themePrefs.a11y !== "default" ? `${icon} ${curObj.name.split(" (")[0]}` : `${icon} تم و خوانایی`;
+    } else if (thb) {
+      thb.textContent = icon;
+      thb.title = `تم و خوانایی (${curObj ? curObj.name : "استاندارد"})`;
+    }
+  };
+  if (existingHomeBtn) {
+    existingHomeBtn.addEventListener("click", openThemeDialog);
+    syncThbLabel();
+  } else if (isCrumb && !document.getElementById("ds-theme-btn")) {
+    thb = document.createElement("button"); thb.type = "button"; thb.id = "ds-theme-btn"; thb.className = "ds-thb";
+    thb.setAttribute("aria-label", "تنظیمات تم و خوانایی برای همهٔ آدم‌ها");
+    thb.addEventListener("click", openThemeDialog);
+    syncThbLabel();
   }
   if (bar) {
     const mb = bar.querySelector(".ds-mapb");

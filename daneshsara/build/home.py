@@ -407,6 +407,7 @@ PAGE = r'''<!doctype html>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A6B60">
 <link rel="stylesheet" href="core/design/tokens.css">
+<link id="ds-unified-css" rel="stylesheet" href="core/design/unified.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink)}
@@ -553,7 +554,7 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
   <span>دانش‌سرا</span>
  </a>
  <div class="ds-actions" id="ds-home-actions">
-  <button type="button" class="theme-btn" id="btnTheme" aria-label="تغییر حالت روشن یا تاریک" title="تغییر تم روشن/تاریک">◐ تم</button>
+  <button type="button" class="theme-btn" id="btnTheme" aria-label="تنظیمات تم و خوانایی" title="تم‌های شناختی، دید رنگی و روشن/تاریک">🎨 تم و خوانایی</button>
  </div>
 </div></header>
 
@@ -674,17 +675,6 @@ __HAMYARI_GAPS__
 <script src="core/nav.js" defer></script>
 <script>
 (() => {
-  const root = document.documentElement;
-  const savedTheme = (() => { try { return localStorage.getItem("ds-theme"); } catch(_) { return null; } })();
-  if (savedTheme === "dark" || savedTheme === "light") root.setAttribute("data-theme", savedTheme);
-  const bTheme = document.getElementById("btnTheme");
-  if (bTheme) bTheme.addEventListener("click", () => {
-    const isDark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
-    const next = isDark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("ds-theme", next); } catch(_) {}
-  });
-
   /* منظومهٔ زندهٔ کل پروژه */
   const ECO = {
     "layer-1": ["#0A6B60", "ریشه‌های علم (لایهٔ ۱) — ۷ ویکی فعال + ۸ علمِ غایب", "ورودی از بازخوردِ «گره‌های امروز» می‌گیرد تا ۸ علمِ غایب (حقوق، اقتصاد، آب، فناوری…) را بسازد و شواهد معتبر را به «آینهٔ ایران» و «همیاری امروز» می‌رساند."],
