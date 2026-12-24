@@ -72,7 +72,7 @@ EN = dict(
     aka="Live as", aka_wip="Working name",
     features=[
         dict(key="tw", aka="Workplace Wellbeing Check", tags=["B2B service"], case="case/wellbeing-check.html", lens="pm",
-             p="A weather report for a team's inner climate. Employees answer anonymously; HR gets a forecast by job level and a plan of workshops.",
+             p="A weather report for a team's inner climate. Employees answer anonymously; HR gets a group report by job level and a plan of workshops.",
              facts=[("role", "Founder: problem framing, service design, scoring method"),
                     ("built", "Survey in 9 languages, report by job level, workshop plan, absence-cost calculator"),
                     ("status", "Shown to psychologists and HR managers; looking for first pilot organisations")]),
@@ -181,7 +181,7 @@ FA = dict(
     aka="نام محصول", aka_wip="نام کاری",
     features=[
         dict(key="tw", aka="Workplace Wellbeing Check", tags=["خدمت سازمانی"], case="case/wellbeing-check.html", lens="pm",
-             p="پیش‌بینی هوای درونی تیم. کارکنان ناشناس پاسخ می‌دهند؛ منابع انسانی گزارشی به تفکیک ردهٔ شغلی و برنامهٔ کارگاه می‌گیرد.",
+             p="گزارش هوای درونی تیم. کارکنان ناشناس پاسخ می‌دهند؛ منابع انسانی گزارشی به تفکیک ردهٔ شغلی و برنامهٔ کارگاه می‌گیرد.",
              facts=[("role", "بنیان‌گذار: تعریف مسئله، طراحی خدمت، روش امتیازدهی"),
                     ("built", "پرسش‌نامه به ۹ زبان، گزارش به تفکیک رده، برنامهٔ کارگاه، ماشین‌حساب هزینهٔ غیبت"),
                     ("status", "به روان‌شناس‌ها و مدیران منابع انسانی نشان داده شده؛ دنبال اولین سازمان‌ها برای اجرای آزمایشی")]),
@@ -734,9 +734,9 @@ CASES = {
 <h3>In the Netherlands, rules sell</h3><p>A survey like this usually goes past the works council (WOR art. 27). Arriving with the documents ready can save weeks.</p>'''),
                 ("Decisions", '''<p>Every decision traded something away. These shaped the product most.</p>
 <div class="decision"><div><b>Validated questionnaires only</b>Eight published scales, one per dimension, each with its source.</div><div class="no"><b>Instead of</b>Custom questions that read better but can't be compared or defended to a psychologist.</div></div>
-<div class="decision"><div><b>Groups under 5 are never shown</b>Minimum 20 participants, 5 per job level, no names collected.</div><div class="no"><b>Instead of</b>Team-level detail, which managers ask for and which breaks trust.</div></div>
+<div class="decision"><div><b>Groups under 10 are never shown</b>Minimum 20 participants, 10 per job level or department, no names collected. An organisation can raise the minimum, never lower it.</div><div class="no"><b>Instead of</b>Detail on small teams, which managers ask for and which breaks trust.</div></div>
 <div class="decision"><div><b>Give before you take</b>Every participant sees a personal summary and two tips straight away. Nothing goes to management.</div><div class="no"><b>Instead of</b>A one-way survey where honesty brings the person nothing.</div></div>
-<div class="decision"><div><b>A rule that turns scores into priorities</b>A dimension is a priority below 55 out of 100, or when more than 25% are in "needs attention".</div><div class="no"><b>Instead of</b>A ranked chart that leaves HR to guess what matters.</div></div>
+<div class="decision"><div><b>A rule that turns scores into priorities</b>A dimension is a priority when more than 25% of people are in "needs attention", or when a job level scores clearly below the others.</div><div class="no"><b>Instead of</b>A ranked chart that leaves HR to guess what matters.</div></div>
 <div class="decision"><div><b>Each priority maps to a workshop</b>Goals, audience, duration and evidence, run by a qualified partner in the Netherlands.</div><div class="no"><b>Instead of</b>A list of generic wellbeing tips.</div></div>
 <div class="decision"><div><b>Nine languages, 8 to 18 minutes</b>Dutch workforces are multilingual; a short core check keeps participation high.</div><div class="no"><b>Instead of</b>Dutch and English only, which quietly excludes part of the staff.</div></div>
 <figure><img src="{img}wb-report.webp" alt="Organisation report with sample data for 180 respondents in four job levels" loading="lazy" width="1200" height="750"><figcaption>The organisation report with sample data: four numbers first, then a plain-language summary, then detail by job level.</figcaption></figure>
@@ -744,7 +744,7 @@ CASES = {
 <p>Then I wrapped it as a service a manager can say yes to: a four-week pilot (set up, collect, report, debrief), ready-made documents for the works council, staff and data processing, and an absence-cost calculator that shows what a small improvement is worth in euros.</p>'''),
                 ("Result so far", '''<p>A complete, working pilot: the survey and personal summary in nine languages, plus the organisation report, workshop catalogue, method and sources, and the pilot documents. It is offered through SoloNovate, my company in Rotterdam.</p>
 <p>It has no real users yet. Psychologists, HR managers and managers of large organisations have seen it, and I am looking for the first pilot organisations.</p>
-<h3>What I'll measure in the first pilot</h3><ul><li>Participation per job level: is the anonymity trusted?</li><li>Time from report to first workshop booked: does the report lead to action?</li><li>Change per dimension at the repeat measurement after 3 to 6 months.</li></ul>'''),
+<h3>What I'll measure in the first pilot</h3><ul><li>Participation per job level: is the anonymity trusted?</li><li>Time from report to first workshop booked: does the report lead to action?</li><li>If the organisation continues: change per dimension at the repeat measurement in month 6.</li></ul>'''),
                 ("What I'd do differently", '''<p><b>Talk to buyers earlier.</b> I built the full report and nine languages before asking five HR managers how they buy. A one-page concept and a sample report would have tested the riskiest assumption, willingness to pay, in a week.</p>
 <p><b>Start narrower.</b> Eight dimensions is thorough, but a first pilot with three would be quicker to explain and run.</p>
 <p><b>Check licences first.</b> Some validated questionnaires have usage terms; listing them up front would have saved rework.</p>'''),
@@ -754,7 +754,7 @@ CASES = {
         fa=dict(
             title="هوای تیم — کیس‌استادی — مریم جابری",
             desc="کیس‌استادی: سنجش ناشناس سلامت روانی کارکنان برای سازمان‌های هلندی که به برنامهٔ عمل می‌رسد، نه فقط به یک عدد.",
-            h1="پیش‌بینی هوای درونی یک تیم",
+            h1="گزارش هوای درونی یک تیم",
             lede="چطور «هوای تیم» را طراحی کردم: سنجش ناشناس سلامت روانی برای سازمان‌های هلندی، با علم معتبر برای کارمند، گزارشی روشن برای منابع انسانی، و برنامه‌ای برای کسی که بودجه دستش است.",
             aka="نام محصول: Workplace Wellbeing Check",
             overview=[("نقش من", "بنیان‌گذار: تعریف مسئله، طراحی خدمت، روش امتیازدهی، محصول"), ("زمان", "۲۰۲۶"),
@@ -773,9 +773,9 @@ CASES = {
 <h3>در هلند، قانون می‌فروشد</h3><p>چنین نظرسنجی‌ای معمولاً از شورای کار می‌گذرد (مادهٔ ۲۷ قانون شوراهای کار). آمدن با مدارک آماده می‌تواند هفته‌ها جلو بیندازد.</p>'''),
                 ("تصمیم‌ها", '''<p>هر تصمیم چیزی را قربانی کرد. این‌ها بیشترین اثر را روی محصول داشتند.</p>
 <div class="decision"><div><b>فقط پرسش‌نامه‌های معتبر</b>هشت مقیاس منتشرشده، یکی برای هر بُعد، هرکدام با منبع.</div><div class="no"><b>به‌جای</b>پرسش‌های دلخواه که خوش‌خوان‌ترند ولی نه قابل مقایسه‌اند نه قابل دفاع پیش روان‌شناس.</div></div>
-<div class="decision"><div><b>گروه زیر ۵ نفر هرگز نشان داده نمی‌شود</b>حداقل ۲۰ شرکت‌کننده، ۵ نفر در هر رده، بدون گرفتن نام.</div><div class="no"><b>به‌جای</b>جزئیات در سطح تیم، که مدیران می‌خواهند و اعتماد را می‌شکند.</div></div>
+<div class="decision"><div><b>گروه زیر ۱۰ نفر هرگز نشان داده نمی‌شود</b>حداقل ۲۰ شرکت‌کننده، ۱۰ نفر در هر رده یا دپارتمان، بدون گرفتن نام. سازمان می‌تواند این حداقل را بالا ببرد، هرگز پایین نه.</div><div class="no"><b>به‌جای</b>جزئیات تیم‌های کوچک، که مدیران می‌خواهند و اعتماد را می‌شکند.</div></div>
 <div class="decision"><div><b>اول بده، بعد بگیر</b>هر شرکت‌کننده فوراً خلاصهٔ شخصی و دو توصیه می‌بیند. چیزی به مدیریت نمی‌رسد.</div><div class="no"><b>به‌جای</b>نظرسنجی یک‌طرفه که صداقت برای پاسخ‌دهنده سودی ندارد.</div></div>
-<div class="decision"><div><b>قاعده‌ای که عدد را به اولویت تبدیل می‌کند</b>یک بُعد اولویت است اگر زیر ۵۵ از ۱۰۰ باشد، یا بیش از ۲۵٪ در «نیازمند توجه» باشند.</div><div class="no"><b>به‌جای</b>نموداری رتبه‌بندی‌شده که حدس‌زدن را به منابع انسانی می‌سپارد.</div></div>
+<div class="decision"><div><b>قاعده‌ای که عدد را به اولویت تبدیل می‌کند</b>یک بُعد اولویت است اگر بیش از ۲۵٪ افراد در «نیازمند توجه» باشند، یا یک ردهٔ شغلی به‌روشنی پایین‌تر از بقیه باشد.</div><div class="no"><b>به‌جای</b>نموداری رتبه‌بندی‌شده که حدس‌زدن را به منابع انسانی می‌سپارد.</div></div>
 <div class="decision"><div><b>هر اولویت یک کارگاه دارد</b>با هدف، مخاطب، مدت و شواهد، به اجرای یک همکار متخصص در هلند.</div><div class="no"><b>به‌جای</b>فهرستی از توصیه‌های کلی.</div></div>
 <div class="decision"><div><b>نُه زبان، ۸ تا ۱۸ دقیقه</b>نیروی کار هلند چندزبانه است؛ نسخهٔ کوتاه مشارکت را بالا نگه می‌دارد.</div><div class="no"><b>به‌جای</b>فقط هلندی و انگلیسی، که بی‌صدا بخشی از کارکنان را کنار می‌گذارد.</div></div>
 <figure><img src="{img}wb-report.webp" alt="گزارش سازمان با دادهٔ نمونه برای ۱۸۰ پاسخ‌دهنده در چهار ردهٔ شغلی" loading="lazy" width="1200" height="750"><figcaption>گزارش سازمان با دادهٔ نمونه: اول چهار عدد، بعد خلاصه به زبان ساده، بعد جزئیات به تفکیک رده.</figcaption></figure>
@@ -783,7 +783,7 @@ CASES = {
 <p>بعد آن را به شکل خدمتی درآوردم که مدیر بتواند به آن «بله» بگوید: اجرای آزمایشی چهارهفته‌ای (راه‌اندازی، جمع‌آوری، گزارش، جلسهٔ جمع‌بندی)، مدارک آماده برای شورای کار، کارکنان و پردازش داده، و ماشین‌حساب هزینهٔ غیبت که نشان می‌دهد یک بهبود کوچک چند یورو می‌ارزد.</p>'''),
                 ("نتیجه تا امروز", '''<p>یک نسخهٔ آزمایشیِ کامل و کارا: پرسش‌نامه و خلاصهٔ شخصی به نُه زبان، به‌علاوهٔ گزارش سازمان، فهرست کارگاه‌ها، روش و منابع، و مدارک اجرای آزمایشی. از طریق SoloNovate، شرکتم در روتردام، عرضه می‌شود.</p>
 <p>هنوز کاربر واقعی ندارد. روان‌شناس‌ها، مدیران منابع انسانی و مدیران سازمان‌های بزرگ آن را دیده‌اند و دنبال اولین سازمان‌ها برای اجرای آزمایشی هستم.</p>
-<h3>آنچه در اولین اجرا می‌سنجم</h3><ul><li>نرخ مشارکت در هر رده: آیا به ناشناس‌ماندن اعتماد شده؟</li><li>فاصلهٔ گزارش تا رزرو اولین کارگاه: آیا گزارش به عمل می‌رسد؟</li><li>تغییر هر بُعد در سنجش دوباره بعد از ۳ تا ۶ ماه.</li></ul>'''),
+<h3>آنچه در اولین اجرا می‌سنجم</h3><ul><li>نرخ مشارکت در هر رده: آیا به ناشناس‌ماندن اعتماد شده؟</li><li>فاصلهٔ گزارش تا رزرو اولین کارگاه: آیا گزارش به عمل می‌رسد؟</li><li>اگر سازمان ادامه بدهد: تغییر هر بُعد در سنجش دوباره در ماه ۶.</li></ul>'''),
                 ("اگر دوباره می‌ساختم", '''<p><b>زودتر با خریدار حرف می‌زدم.</b> گزارش کامل و نُه زبان را ساختم و بعد از پنج مدیر منابع انسانی پرسیدم چطور خرید می‌کنند. یک مفهوم یک‌صفحه‌ای و یک نمونه‌گزارش می‌توانست پرریسک‌ترین فرض، یعنی تمایل به پرداخت، را در یک هفته بیازماید.</p>
 <p><b>کوچک‌تر شروع می‌کردم.</b> هشت بُعد کامل است، ولی اجرای اول با سه بُعد سریع‌تر توضیح داده و اجرا می‌شود.</p>
 <p><b>اول مجوزها را بررسی می‌کردم.</b> بعضی پرسش‌نامه‌های معتبر شرایط استفاده دارند؛ فهرست‌کردنشان از اول، دوباره‌کاری را کم می‌کرد.</p>'''),
@@ -904,7 +904,7 @@ CASES = {
                 ("نتیجه و قدم بعد", '''<p>نسخهٔ یکپارچهٔ <a class="textlink" href="https://maryamjaberi.github.io/iran-myth-atlas/">اطلس ایران‌زمین</a>، ویکی <a class="textlink" href="https://maryamjaberi.github.io/daneshsara/tabar/">تبار و ژنتیک</a> و <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">نوار زمان زمین</a> هر سه زنده و به‌هم‌پیوسته‌اند.</p>
 <h3>قدم بعدی</h3><ul><li>تست کاربردپذیری هنگام جابه‌جایی خواننده میان نقشهٔ اسطوره‌ها، مدخل‌های ژنتیک تبار و ابیات گنجور نو.</li><li>گسترش پرونده‌های تطبیقی با نگاره‌های موزه‌ها و درجه‌بندی دقیق‌تر منابع.</li></ul>'''),
             ],
-            next=("wellbeing-check.html", "پیش‌بینی هوای درونی یک تیم"),
+            next=("wellbeing-check.html", "گزارش هوای درونی یک تیم"),
         ),
     ),
 }
