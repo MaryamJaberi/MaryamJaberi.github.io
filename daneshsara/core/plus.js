@@ -195,7 +195,7 @@ function boot() {
     let c = null; for (const x of heads) { if (x.getBoundingClientRect().top < y + 60) c = x; else break; }
     if (c !== cur) {
       cur = c;
-      if (c) { here.innerHTML = '§<span class="ds-hlbl"> ' + esc(c.textContent.trim().slice(0, 34)) + '</span>'; here.hidden = false; }
+      if (c) { const rawH = c.textContent.trim(); const cutH = rawH.length > 26 ? rawH.slice(0, 26).replace(/\s+\S*$/, "") + "…" : rawH; here.innerHTML = '§<span class="ds-hlbl"> ' + esc(cutH) + '</span>'; here.hidden = false; }
       else { here.hidden = heads.length < 3; if (heads.length >= 3) here.innerHTML = '§<span class="ds-hlbl"> بخش‌های صفحه</span>'; }
       mark();
     }

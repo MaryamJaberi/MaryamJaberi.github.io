@@ -19,9 +19,9 @@ html{scroll-padding-top:64px}
 .ux-tools button{font:inherit;font-size:.8rem;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);cursor:pointer;white-space:nowrap}
 .ux-tools button:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
 @media (max-width:720px){.ux-tools{display:none}}
-.ux-top{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:55;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);font:700 1.05rem/1 inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.16);display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .18s,transform .18s}
-.ux-top.on{opacity:1;transform:translateY(0);pointer-events:auto}
-.ux-top:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
+.ux-top{position:fixed;inset-block-end:14px;inset-inline-start:12px;z-index:42;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong,#cfc9bc);background:color-mix(in srgb,var(--surface,#fff) 88%,transparent);backdrop-filter:blur(6px);color:var(--ink,#222);font:700 .95rem/1 inherit;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.14);display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .18s,transform .18s}
+.ux-top.on{opacity:.82;transform:translateY(0);pointer-events:auto}
+.ux-top:hover{opacity:1;border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
 .ux-endnav{max-width:var(--container,1120px);margin:28px auto 12px;padding:14px 16px;border-top:1px solid var(--line,#e5e1d8);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:.84rem}
 .ux-endnav .ux-elinks{display:flex;flex-wrap:wrap;gap:8px}
 .ux-endnav a{display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#222);text-decoration:none;font-weight:600}

@@ -180,7 +180,7 @@ LAYERS = [
                     ('tabar/', 'تبار و ژنتیک', 'وراثت، افسانه‌زدایی نژادی، کوچ‌های تاریخی و سلامت جمعیت', f'{fa(cnt.get("tabar", 0))} مدخل', False),
                     ('zaban/', 'زبان، نشانه و نگارش سادهٔ قانون', 'نشانه‌شناسی، رمزگشایی قاب‌بندی رسانه‌ای و حذف واژه‌های کش‌دار', 'ویکی و یادداشت', False),
                     ('soc/entries.html#myth-patterns', 'اسطوره‌ها و الگوهای کهن', 'اسطوره‌ها چطور ذهن جمعی، ترس‌ها و روایت قدرت را شکل می‌دهند', f'{fa(myth_cnt)} مدخل در ویکی‌ها', False),
-                    ('psy/relations.html', 'روابط سالم، مرزها، سوگ و تاب‌آوری (جدید)', 'مرزبندی عاطفی، مهارت حل تعارض، عبور از سوگ و شناخت نشانه‌های کنترل‌گری', '۳ ابزار زنده · جدید', False),
+                    ('psy/relations.html', 'روابط سالم، مرزها، سوگ و تاب‌آوری (جدید)', 'مرزبندی عاطفی، مهارت حل تعارض، عبور از سوگ و شناخت نشانه‌های کنترل‌گری', '۴ ابزار زنده · جدید', False),
                     ('psy/body-sleep.html', 'سلامت جسم، خواب و استرس مزمن (جدید)', 'ساعت زیستی و CBT-I، نقشهٔ استرس بر بدن، یائسگی و ۵ فیلتر تشخیص شبه‌علم پزشکی', '۴ ابزار زنده · جدید', False),
                     ('phil/bioethics.html', 'اخلاق زیستی و حقوق فردی مدرن (جدید)', 'اعدام‌درمانی، اختیار بدن و دوراهی سقط جنین، و تفکیک نقد عقیده از آسیب', '۳ ابزار زنده · جدید', False),
                 ],
@@ -604,7 +604,7 @@ details.layer[open] .ltog .chev{transform:rotate(180deg)}
    <g class="eco-node" data-target="layer-4" tabindex="0" role="button" aria-label="لایه ۴: قانون اساسی و ساخت فردا">
     <rect x="252" y="176" width="210" height="72" rx="14" fill="var(--surface,#fff)" stroke="#2F6B4F" stroke-width="2"/>
     <text x="357" y="202" text-anchor="middle" font-size="13" font-weight="800" fill="#2F6B4F">پُلِ فردا و قانون اساسی</text>
-    <text x="357" y="221" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۹۰ روز اول + ۱۲ اصل + ۱۵ صندلی</text>
+    <text x="357" y="221" text-anchor="middle" font-size="10.2" fill="var(--ink-2,#5c574f)">۹۰ روز اول + ۱۴ اصل + ۱۵ صندلی</text>
     <text x="357" y="238" text-anchor="middle" font-size="9.6" fill="var(--ink-3,#6b655b)">+ ۵ طرح اجراییِ جای خالی</text>
    </g>
    <g class="eco-node" data-target="layer-5" tabindex="0" role="button" aria-label="لایه ۵: سیمرغ و کنش جمعی">

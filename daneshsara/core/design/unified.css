@@ -1,6 +1,6 @@
-/* دانش‌سرا — لایهٔ یکپارچه‌سازی تجربهٔ کاربری (Systemic UX Unifier)
+/* دانش‌سرا — لایهٔ یکپارچه‌سازی تجربهٔ کاربری (Systemic UX Unifier v2)
    توسط build/crumbs.py روی همهٔ صفحه‌های فعال بارگذاری می‌شود تا هیچ صفحهٔ قدیمی یا جدیدی
-   هنگام جابه‌جایی دچار تغییر ناگهانی فونت، رنگ کاغذ، کنتراست حالت تاریک یا سرریز موبایل نشود. */
+   هنگام جابه‌جایی دچار تغییر ناگهانی فونت، رنگ کاغذ، کنتراست حالت تاریک، برخورد نوار چسبان یا سرریز موبایل نشود. */
 @font-face{
   font-family:"Vazirmatn";
   src:url("fonts/Vazirmatn-wght.woff2") format("woff2");
@@ -17,14 +17,8 @@
   --ok:#2F6B4F; --warn:#B45309; --err:#9F1239;
   --font:"Vazirmatn","IRANSansX",Tahoma,system-ui,sans-serif;
   --container:1180px;
-  /* پلِ متغیرهای صفحه‌های قدیمی‌تر به پالت یکپارچهٔ دانش‌سرا */
-  --bg:var(--paper);
-  --card:var(--surface);
-  --muted:var(--ink-2);
-  --rule:var(--line);
-  --fg:var(--ink);
-  --brand:var(--primary);
-  --brand-soft:var(--primary-soft);
+  --bg:var(--paper); --card:var(--surface); --muted:var(--ink-2); --rule:var(--line); --fg:var(--ink);
+  --brand:var(--primary); --brand-soft:var(--primary-soft);
 }
 
 @media (prefers-color-scheme:dark){
@@ -36,37 +30,37 @@
     --primary:#4FB3A6; --primary-soft:#0F2E2A; --primary-hover:#7CCBC0;
     --accent:#8FA3E8; --accent-soft:#1A2040;
     --ok:#6FBF95; --warn:#E0A050; --err:#E07090;
-    --bg:var(--paper); --card:var(--surface); --muted:var(--ink-2); --rule:var(--line); --fg:var(--ink);
+    --bg:#141210; --card:#1C1915; --muted:#C9C3B8; --rule:#2E2A24; --fg:#F7F4EF;
   }
 }
 
-:root[data-theme="dark"]{
+/* اعمال قطعی حالت تاریک و روشن برای شکستنِ رنگ‌های سخت‌کدشدهٔ صفحه‌های قدیمی‌تر */
+html[data-theme="dark"], :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#141210; --surface:#1C1915; --surface-subtle:#25211C;
-  --ink:#F7F4EF; --ink-2:#C9C3B8; --ink-3:#A39D92;
-  --line:#2E2A24; --line-strong:#3D3830;
-  --primary:#4FB3A6; --primary-soft:#0F2E2A; --primary-hover:#7CCBC0;
-  --accent:#8FA3E8; --accent-soft:#1A2040;
-  --ok:#6FBF95; --warn:#E0A050; --err:#E07090;
-  --bg:var(--paper); --card:var(--surface); --muted:var(--ink-2); --rule:var(--line); --fg:var(--ink);
+  --paper:#141210 !important; --surface:#1C1915 !important; --surface-subtle:#25211C !important;
+  --ink:#F7F4EF !important; --ink-2:#C9C3B8 !important; --ink-3:#A39D92 !important;
+  --line:#2E2A24 !important; --line-strong:#3D3830 !important;
+  --primary:#4FB3A6 !important; --primary-soft:#0F2E2A !important; --primary-hover:#7CCBC0 !important;
+  --accent:#8FA3E8 !important; --accent-soft:#1A2040 !important;
+  --ok:#6FBF95 !important; --warn:#E0A050 !important; --err:#E07090 !important;
+  --bg:#141210 !important; --card:#1C1915 !important; --muted:#C9C3B8 !important; --rule:#2E2A24 !important; --fg:#F7F4EF !important;
 }
 
-:root[data-theme="light"]{
+html[data-theme="light"], :root[data-theme="light"]{
   color-scheme:light;
-  --paper:#F7F4EF; --surface:#FFFFFF; --surface-subtle:#F1EDE6;
-  --ink:#1C1915; --ink-2:#5C574F; --ink-3:#6B655B;
-  --line:#E8E4DC; --line-strong:#D4CFC5;
-  --primary:#0A6B60; --primary-soft:#E6F2F0; --primary-hover:#08574E;
-  --accent:#1C39BB; --accent-soft:#E8ECF8;
-  --ok:#2F6B4F; --warn:#B45309; --err:#9F1239;
-  --bg:var(--paper); --card:var(--surface); --muted:var(--ink-2); --rule:var(--line); --fg:var(--ink);
+  --paper:#F7F4EF !important; --surface:#FFFFFF !important; --surface-subtle:#F1EDE6 !important;
+  --ink:#1C1915 !important; --ink-2:#5C574F !important; --ink-3:#6B655B !important;
+  --line:#E8E4DC !important; --line-strong:#D4CFC5 !important;
+  --primary:#0A6B60 !important; --primary-soft:#E6F2F0 !important; --primary-hover:#08574E !important;
+  --accent:#1C39BB !important; --accent-soft:#E8ECF8 !important;
+  --ok:#2F6B4F !important; --warn:#B45309 !important; --err:#9F1239 !important;
+  --bg:#F7F4EF !important; --card:#FFFFFF !important; --muted:#5C574F !important; --rule:#E8E4DC !important; --fg:#1C1915 !important;
 }
 
-/* پایهٔ کم‌اختصاصی تا صفحه‌های قدیمی بی‌فونت و بی‌توکن یکدست شوند و ظاهر مدرن‌ها آسیب نبیند */
 :where(html){
   font-family:var(--font);
   -webkit-text-size-adjust:100%;
-  scroll-padding-top:68px;
+  scroll-padding-top:116px;
 }
 :where(body){
   font-family:var(--font);
@@ -75,62 +69,86 @@
   line-height:1.85;
   overflow-x:clip;
 }
-/* تحمیل پالت کاغذ گرم و فونت واحد روی صفحه‌های قدیمی که رنگ/فونت متفاوتی داشتند */
 body:not(.sim-dark-canvas){
   font-family:var(--font);
-  background-color:var(--paper);
-  color:var(--ink);
+  background-color:var(--paper) !important;
+  color:var(--ink) !important;
 }
-:where(button, input, select, textarea){
-  font-family:var(--font);
+:where(button, input, select, textarea){ font-family:var(--font); }
+:where(a){ color:var(--primary); }
+:where(img, svg, canvas, video){ max-width:100%; }
+
+/* جلوگیری از برخورد نوارهای چسبان قدیمی (header.top / .topnav / nav.toc) با نوار ۴۸px بالایی .ds-crumbs */
+body:has(.ds-crumbs) :where(header.top, .topnav, nav.toc){
+  top:48px !important;
 }
-:where(a){
-  color:var(--primary);
-}
-:where(img, svg, canvas, video){
-  max-width:100%;
+body:has(.ds-crumbs) :where(section[id], h2[id], div[id]){
+  scroll-margin-top:118px;
 }
 
-/* یکسان‌سازی نوار فصل‌های صفحه‌های داستانی (.ch-rail) با .ds-rail */
+/* یکسان‌سازی نوار فصل‌های صفحه‌های داستانی (.ch-rail و .ds-rail) با کنتراست عالی در هر دو تم روشن و تاریک */
 .ch-rail{
-  display:flex;flex-wrap:wrap;gap:5px;align-items:center;
-  padding:7px 9px;border-radius:14px;border:1px solid var(--line);
-  background:color-mix(in srgb,var(--surface) 92%,var(--paper));
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  padding:8px 12px;border-radius:14px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 94%,var(--paper));
   margin:0 0 22px;position:sticky;top:52px;z-index:35;backdrop-filter:blur(8px);
 }
 .ch-rail a{
-  font:600 .78rem/1.4 var(--font);min-height:34px;padding:4px 11px;border-radius:999px;
-  border:1px solid transparent;background:transparent;color:var(--ink-2);
-  text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;
+  font:600 .8rem/1.4 var(--font);min-height:34px;padding:4px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;
 }
-.ch-rail a:hover{color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--surface));text-decoration:none}
-.ch-rail a.on,.ch-rail a.on:hover{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;text-decoration:none}
+.ch-rail a:hover{color:var(--primary);border-color:var(--primary);text-decoration:none}
+.ch-rail a.on, .ch-rail a.on:hover, .ds-rail a.on, .ds-rail a.on:hover{
+  background:#0A6B60 !important;
+  color:#FFFFFF !important;
+  border-color:#0A6B60 !important;
+  text-decoration:none;
+}
+.ch-rail a.on i, .ds-rail a.on i{
+  background:rgba(255,255,255,.24) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"] .ch-rail a.on,
+html[data-theme="dark"] .ch-rail a.on:hover,
+html[data-theme="dark"] .ds-rail a.on,
+html[data-theme="dark"] .ds-rail a.on:hover{
+  background:#4FB3A6 !important;
+  color:#141210 !important;
+  border-color:#4FB3A6 !important;
+}
+html[data-theme="dark"] .ch-rail a.on i,
+html[data-theme="dark"] .ds-rail a.on i{
+  background:rgba(20,18,16,.22) !important;
+  color:#141210 !important;
+}
 @media (max-width:760px){
-  .ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 8px;top:48px}
+  .ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 10px;top:48px}
   .ch-rail::-webkit-scrollbar{display:none}
 }
 
-/* قاب‌گیری تمیز نوار پیوند پایانی [data-ds="after"] تا تمام‌عرض و ناهماهنگ نباشد */
+/* قاب‌گیری تمیز نوار پیوند پایانی [data-ds="after"] */
 nav[data-ds="after"]{
   max-width:min(100% - 24px, var(--container, 1180px));
-  margin:14px auto 28px!important;
-  padding:14px 18px!important;
-  border:1px solid var(--line)!important;
-  border-radius:14px!important;
-  background:var(--surface)!important;
+  margin:14px auto 28px !important;
+  padding:14px 18px !important;
+  border:1px solid var(--line) !important;
+  border-radius:14px !important;
+  background:var(--surface) !important;
 }
 
-/* خوانایی حالت تاریک در صفحه‌های قدیمی‌تر */
-:root[data-theme="dark"] :where(.card, .box, .panel, .tile, .item, details, table){
+/* خوانایی حالت تاریک در صفحه‌های قدیمی‌تر که پس‌زمینهٔ سفید سخت‌کد داشتند */
+html[data-theme="dark"] :where(.card, .box, .panel, .tile, .item, details, table){
   border-color:var(--line);
+  background-color:var(--surface);
+  color:var(--ink);
 }
-:root[data-theme="dark"] :where(input, select, textarea){
+html[data-theme="dark"] :where(input, select, textarea){
   background:var(--surface);
   color:var(--ink);
   border-color:var(--line-strong);
 }
 
-/* جلوگیری از سرریز جدول‌ها در موبایل */
 @media (max-width:720px){
   table{display:block;overflow-x:auto;max-width:100%}
 }
