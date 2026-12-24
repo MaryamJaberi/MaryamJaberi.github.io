@@ -160,7 +160,7 @@
           <button type="button" class="dsl-tab" data-t="needs" role="tab" aria-selected="${tab === "needs"}">📥 جاهای خالی و آپلود منبع <span class="dsl-b">${fa(missing.length)}</span></button>
           <button type="button" class="dsl-tab" data-t="talent" role="tab" aria-selected="${tab === "talent"}">👥 متخصصان و منابع انسانی <span class="dsl-b">${fa(roles.length + experts.length + scopedNoms.length)}</span></button>
         </div>
-        ${allowDiscPick ? `<div class="dsl-bar"><label style="font-size:.8rem;color:var(--ink-3);font-weight:700">فیلتر رشته:</label><select class="dsl-disc-sel" aria-label="فیلتر بر اساس رشتهٔ علمی"><option value="${esc(host.dataset.scope || "all")}"${scope === (host.dataset.scope || "all") ? " selected" : ""}>همهٔ رشته‌های این بخش</option>${Object.keys(discMap).map(did => `<option value="${did}"${scope === did ? " selected" : ""}>${esc(discFa[did] || did)}</option>`).join("")}</select></div>` : ""}
+        ${allowDiscPick ? `<div class="dsl-bar"><label style="font-size:.8rem;color:var(--ink-3);font-weight:700">فیلتر رشته:</label><select class="dsl-disc-sel" aria-label="فیلتر بر اساس رشتهٔ علمی"><option value="${esc(host.dataset.scope || "all")}"${scope === (host.dataset.scope || "all") ? " selected" : ""}>همهٔ رشته‌های این بخش</option>${Object.keys(discMap).map(did => `<option value="${did}"${scope === did ? " selected" : ""}>${esc(discFa[did] || did)}</option>`).join("")}</select>${scope !== (host.dataset.scope || "all") && discFa[scope] ? `<span class="dsl-tag ok">فیلتر فعال: ${esc(discFa[scope])}</span><button type="button" class="dsl-btn" style="min-height:30px;padding:2px 10px;font-size:.75rem" data-reset-disc="1">نمایش همهٔ رشته‌ها</button>` : ""}</div>` : ""}
 
         <!-- TAB 1: BOOKSHELF (existing + open-access + uploaded + dashed empty slots right on the wood shelf!) -->
         <div class="dsl-pane${tab === "shelf" ? " on" : ""}" data-p="shelf">
@@ -189,7 +189,7 @@
 
         <!-- TAB 2: MISSING SOURCES & DIRECT UPLOAD -->
         <div class="dsl-pane${tab === "needs" ? " on" : ""}" data-p="needs">
-          <div class="dsl-note"><b>چطور کار می‌کند؟</b> منابع علمیِ باز را خودم پیدا و به قفسه اضافه کردم؛ کتاب‌ها و سخنرانی‌هایی که پایین با کادر خط‌چین آمده‌اند نیاز به آپلود فایل یا لینک توسط تو دارند. فایل را انتخاب کن یا لینک را بزن تا در صف آپلود این مرورگر ثبت شود و با یک کلیک بستهٔ کامل را برای ثبت دائمی تحویل دهی.</div>
+          <div class="dsl-note"><b>چطور کار می‌کند؟</b> منابع علمیِ باز و پژوهش‌های موجود در تب قفسه ثبت شده‌اند؛ کتاب‌ها، گزارش‌ها و سخنرانی‌هایی که پایین با کادر خط‌چین آمده‌اند هنوز جای خالی دارند. فایل را انتخاب کن یا لینک و نامش را ساده بنویس تا در صف ثبت همین مرورگر ذخیره شود و با یک کلیک فهرستت را کپی یا دانلود کنی.</div>
           <div class="dsl-grid">
             ${missing.map(m => {
               const up = uploads.find(u => u.slotId === m.id);
@@ -242,7 +242,7 @@
           <h4 class="dsl-subh"><span>۲ · متخصصان و پژوهشگرانِ پیشنهادیِ شناخته‌شده (${fa(experts.length)} پیشنهاد)</span></h4>
           <div class="dsl-grid">
             ${experts.map(e => `<div class="dsl-card is-exp">
-              <div class="dsl-tags"><span class="dsl-tag">پیشنهاد ایجنت · چهرهٔ عمومی</span><span class="dsl-tag">${esc(e.discName)}</span></div>
+              <div class="dsl-tags"><span class="dsl-tag">پیشنهاد پژوهشی · چهرهٔ عمومی</span><span class="dsl-tag">${esc(e.discName)}</span></div>
               <h4>${esc(e.name)}</h4>
               <p><b>جایگاه علمی:</b> ${esc(e.aff)}</p>
               <p><b>چرا برای این بخش کلیدی است:</b> ${esc(e.why)}</p>
@@ -301,7 +301,7 @@
             ${item.a ? `<div style="font-size:.8rem;color:var(--ink-3)">${esc(item.a)}</div>` : ""}
             ${item.fileName ? `<p style="margin:0"><b>فایل انتخاب‌شده:</b> ${esc(item.fileName)} (${fa(item.sizeKB || 0)} کیلوبایت)</p>` : ""}
             ${item.url ? `<p style="margin:0"><b>لینک ثبت‌شده:</b> <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></p>` : ""}
-            <p style="margin:0;font-size:.8rem;color:var(--ink-3)">برای ثبت دائمی در دیتابیس سایت، از تب «جاهای خالی و آپلود» دکمهٔ «کپی فهرست آپلودها» را بزن و برایم بفرست.</p>
+            <p style="margin:0;font-size:.8rem;color:var(--ink-3)">برای ثبت دائمی در کتابخانه، از تب «جاهای خالی و آپلود» دکمهٔ «کپی فهرست» یا «دانلود JSON» را بزن و از راه صفحهٔ مشارکت بفرست.</p>
             <div><button type="button" class="dsl-btn" style="min-height:32px;padding:3px 12px;font-size:.76rem" data-del-up="${esc(item.id)}">✕ حذف این مورد از صف آپلود</button></div>`;
           return;
         }
@@ -395,6 +395,7 @@
     host.addEventListener("click", async ev => {
       const tb = ev.target.closest(".dsl-tab[data-t]");
       if (tb) { tab = tb.dataset.t; renderAll(); return; }
+      if (ev.target.closest("[data-reset-disc]")) { scope = host.dataset.scope || "all"; limit = 36; sel = null; renderAll(); return; }
       const ch = ev.target.closest(".dsl-chip[data-tr]");
       if (ch) { tier = Number(ch.dataset.tr); limit = 36; renderAll(); return; }
       const sp = ev.target.closest(".dsl-sp");
@@ -455,7 +456,7 @@
         const ups = jLoad(UP_KEY, []);
         const txt = "=== صف آپلود منابع برای ثبت در دانش‌سرا ===\n" + (ups.length ? ups.map((u, i) => `${i + 1}. [${u.disc}] ${u.note || u.t}${u.fileName ? " | فایل: " + u.fileName : ""}${u.url && !(u.note || "").includes(u.url) ? " | لینک: " + u.url : ""}`).join("\n") : "هنوز موردی ثبت نشده.");
         try { await navigator.clipboard.writeText(txt); } catch (_) {}
-        const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "✓ فهرست کپی شد؛ می‌توانی همین‌جا در چت بفرستی.";
+        const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = "✓ فهرست کپی شد؛ می‌توانی در صفحهٔ همیاری و مشارکت یا گیت‌هاب ثبتش کنی.";
         return;
       }
       if (ev.target.closest("[data-dl-ups]")) {
@@ -479,7 +480,7 @@
         const noms = jLoad(NOM_KEY, []);
         const txt = "=== متخصصان معرفی‌شده برای ساخت پروفایل در دانش‌سرا ===\n" + (noms.length ? noms.map((n, i) => `${i + 1}. [${n.disc}] ${n.name}\n   رزومه/نقش: ${n.cv}${n.works ? "\n   آثار/لینک: " + n.works : ""}`).join("\n") : "هنوز متخصصی معرفی نشده.");
         try { await navigator.clipboard.writeText(txt); } catch (_) {}
-        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ فهرست متخصصان کپی شد؛ در چت بفرست تا پروفایل دائمی بسازم.";
+        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ فهرست متخصصان کپی شد؛ می‌توانی از راه صفحهٔ مشارکت برای ساخت پروفایل دائمی بفرستی.";
         return;
       }
       const du = ev.target.closest("[data-del-up]");
@@ -504,9 +505,35 @@
     renderAll();
   }
 
-  loadAll().then(([shelfData, ntData]) => {
-    hosts.forEach(h => mount(h, shelfData, ntData));
-  }).catch(() => {
-    hosts.forEach(h => { h.innerHTML = `<p style="color:var(--ink-3)">بارگذاری قفسهٔ کتابخانه ناموفق بود. <a href="${ROOT}atlas/library-plan.html">باز کردن مستقیم کتابخانه ←</a></p>`; });
-  });
+  /* بارگذاری تنبل (Lazy Load) برای صرفه‌جویی در اینترنت کند موبایل:
+     shelf-data.json فقط وقتی کاربر به نزدیک قفسه می‌رسد یا مستقیم به #needs / #talent آمده بارگیری می‌شود. */
+  const bootHost = h => {
+    if (h.dataset.dslBooted) return;
+    h.dataset.dslBooted = "1";
+    h.innerHTML = `<div class="dsl-note">📚 در حال بارگذاری قفسهٔ کتابخانه، جاهای خالی و متخصصان…</div>`;
+    loadAll().then(([shelfData, ntData]) => {
+      mount(h, shelfData, ntData);
+    }).catch(() => {
+      h.innerHTML = `<p style="color:var(--ink-3)">بارگذاری قفسهٔ کتابخانه ناموفق بود. <a href="${ROOT}atlas/library-plan.html">باز کردن مستقیم کتابخانه ←</a></p>`;
+    });
+  };
+
+  const immediate = location.hash === "#needs" || location.hash === "#talent" || location.hash === "#d-library" || new URLSearchParams(location.search).has("disc") || typeof IntersectionObserver === "undefined";
+  if (immediate) {
+    hosts.forEach(bootHost);
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          io.unobserve(e.target);
+          bootHost(e.target);
+        }
+      });
+    }, { rootMargin: "380px 0px" });
+    hosts.forEach(h => {
+      h.innerHTML = `<div class="dsl-note" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>📚 قفسهٔ کتابخانه، جاهای خالی و متخصصان این بخش (با اسکرول خودکار بار می‌شود)</span><button type="button" class="dsl-btn" data-dsl-now="1">باز کردن همین الان</button></div>`;
+      h.addEventListener("click", ev => { if (ev.target.closest("[data-dsl-now]")) { io.unobserve(h); bootHost(h); } }, { once: false });
+      io.observe(h);
+    });
+  }
 })();

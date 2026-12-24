@@ -14,11 +14,11 @@ LAYER = {'psy':('لایهٔ علم','index.html#rings'),'soc':('لایهٔ عل�
          'tarikh':('لایهٔ علم','index.html#rings'),'zaban':('لایهٔ علم','index.html#rings'),
          'miyan':('لایهٔ علم','index.html#rings'),'atlas':('لایهٔ علم','index.html#rings'),
          'iran':('لایهٔ ایران','index.html#rings'),'simorgh':('لایهٔ سیمرغ','index.html#rings'),'sakht':('لایهٔ ساخت','index.html#rings'),
-         'core':('هستهٔ مشترک','atlas/sitemap.html')}
+         'core':('هستهٔ مشترک','core/map.html')}
 
 CSS = (
  '<style id="ds-crumbs-css">'
- '.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;'
+ '.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);'
  'padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));'
  'min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));'
  'background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);'
@@ -29,7 +29,7 @@ CSS = (
  '.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}'
  '.ds-crumbs i{font-style:normal;opacity:.45;flex:none}'
  '.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
- '@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}'
+ '@media (max-width:720px){.ds-trail .ds-mid{display:none}}'
  ':root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}'
  ':root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}'
  ':root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}'
@@ -93,7 +93,15 @@ for p in sorted(glob.glob(f'{R}/**/*.html', recursive=True)):
     if 'http-equiv="refresh"' in s or 'name="robots" content="noindex"' in s: continue   # redirect/private stub needs no breadcrumb
     s = re.sub(r'<nav class="ds-crumbs".*?</nav>\s*', '', s, flags=re.S)
     s = re.sub(r'<style id="ds-crumbs-css">.*?</style>\s*', '', s, flags=re.S)
+    s = re.sub(r'<link id="ds-unified-css"[^>]*>\s*', '', s)
     s = re.sub(r'<script src="[^"]*(?:core/)?nav\.js" defer></script>\s*', '', s)
+    # تزریق لایهٔ یکپارچه‌سازی UX روی همهٔ صفحه‌های فعال
+    pre_root = '../' * rel.count('/')
+    uni_link = f'<link id="ds-unified-css" rel="stylesheet" href="{pre_root}core/design/unified.css">'
+    if '</head>' in s:
+        s = s.replace('</head>', uni_link + '\n</head>', 1)
+    elif '<head>' in s:
+        s = s.replace('<head>', '<head>\n' + uni_link, 1)
     # drop the older, inconsistent breadcrumb bars so there is only one
     s = re.sub(r'<div class="crumbs"[^>]*>.*?</div>\s*', '', s, count=1, flags=re.S)
     tr = trail(rel, s)
@@ -104,12 +112,21 @@ for p in sorted(glob.glob(f'{R}/**/*.html', recursive=True)):
     head_end = (mb.end() + 3000) if mb else 0
     mo = re.search(r'<nav class="crumbs"[^>]*>.*?</nav>\s*', s, re.S)
     if mo and mo.start() < head_end: s = s[:mo.start()] + s[mo.end():]
-    items = []
+    # در موبایل، هم «دانش‌سرا» و هم والدِ مستقیم صفحه (لینک ماقبل آخر) حفظ می‌شوند؛ فقط لایه‌های میانیِ اضافی پنهان می‌شوند
+    parts_html = []
+    n_tr = len(tr)
     for i, (t, u) in enumerate(tr):
-        last = i == len(tr) - 1
-        items.append(f'<b>{E(t)}</b>' if last or not u else f'<a href="{E(u)}">{E(t)}</a>')
-    bar = CSS + '<nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail">' + '<i>›</i>'.join(items) + '</span></nav>'
-    bar += '<script src="' + '../' * (rel.count('/')) + 'core/nav.js" defer></script>'
+        last = i == n_tr - 1
+        is_mid = (n_tr >= 4) and (0 < i < n_tr - 2)
+        cls = ' class="ds-mid"' if is_mid else ''
+        if i > 0:
+            parts_html.append(f'<i{cls}>›</i>')
+        if last or not u:
+            parts_html.append(f'<b>{E(t)}</b>')
+        else:
+            parts_html.append(f'<a{cls} href="{E(u)}">{E(t)}</a>')
+    bar = CSS + '<nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail">' + ''.join(parts_html) + '</span></nav>'
+    bar += '<script src="' + pre_root + 'core/nav.js" defer></script>'
     # one title convention everywhere:  <page> | <wiki> | دانش‌سرا
     names = [t for t, _ in tr[1:]]
     mid = [n for n in names[:-1] if n.startswith('ویکی') or n in ('اطلس‌ها', 'هستهٔ مشترک')]

@@ -140,16 +140,25 @@ function boot() {
   const here = document.createElement("button"); here.type = "button"; here.className = "ds-here"; here.hidden = true; here.title = "فهرست بخش‌های این صفحه"; here.setAttribute("aria-label", "بخش‌های این صفحه");
   const sb = document.createElement("button"); sb.type = "button"; sb.className = "ds-sb"; sb.innerHTML = '⌕<span class="ds-lbl"> جست‌وجو</span><kbd>/</kbd>'; sb.setAttribute("aria-label", "جست‌وجو در دانش‌سرا");
   let thb = null;
-  const hasOwnTheme = !!(document.getElementById("btnTheme") || document.getElementById("themeToggle") || document.getElementById("ds-theme-btn") || document.querySelector('[data-theme-toggle], .theme-btn, .theme-tog, [onclick*="theme" i]') || [...document.querySelectorAll("button")].some(b => (b.textContent || "").includes("◐")));
+  const hasOwnTheme = !!(document.getElementById("btnTheme") || document.getElementById("themeToggle") || document.getElementById("ds-theme-btn"));
   if (isCrumb && !hasOwnTheme) {
     thb = document.createElement("button"); thb.type = "button"; thb.id = "ds-theme-btn"; thb.className = "ds-thb";
-    thb.textContent = "◐"; thb.title = "تغییر حالت روشن یا تاریک"; thb.setAttribute("aria-label", "تغییر حالت روشن یا تاریک");
+    const syncThb = () => {
+      const root = document.documentElement;
+      const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+      thb.textContent = dark ? "☀" : "◐";
+      thb.title = dark ? "تغییر به حالت روشن" : "تغییر به حالت تاریک";
+      thb.setAttribute("aria-pressed", String(dark));
+    };
+    syncThb();
+    thb.setAttribute("aria-label", "تغییر حالت روشن یا تاریک");
     thb.addEventListener("click", () => {
       const root = document.documentElement;
       const dark = root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
       const next = dark ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("ds-theme", next); } catch (_) {}
+      syncThb();
     });
   }
   if (bar) {
