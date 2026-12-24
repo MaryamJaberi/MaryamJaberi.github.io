@@ -57,7 +57,7 @@ gantt
 
 ### Done so far
 
-- validate.py runs on every push via daneshsara.yml; 0 errors on 2026-12-04 (1,927 concepts, 41 Iran notes)
+- validate.py runs via daneshsara.yml on every push that changes daneshsara/; 0 errors on 2026-12-24 (1,838 concepts, 41 Iran notes)
 - Six-ring map arch/rings.json places 86 pages (private repo)
 - «پروندهٔ خشونت» published with nine interactive tools; «پروندهٔ خودشیفتگی» published as the quality model
 - Field journals published: evolution (tabar), memory (psy), water (atlas)
