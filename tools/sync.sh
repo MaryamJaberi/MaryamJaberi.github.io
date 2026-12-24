@@ -26,8 +26,9 @@ for repo in "${SOURCE_ONLY[@]}"; do
   else git clone -q --filter=blob:none "https://github.com/$OWNER/$repo.git" "$SRC/$repo" || echo "::warning::could not fetch $repo"; fi
 done
 
-get_state() { python3 -c "import json,sys;print(json.load(open('$STATE')).get(sys.argv[1],''))" "$1"; }
-set_state() { python3 -c "import json,sys;d=json.load(open('$STATE'));d[sys.argv[1]]=sys.argv[2];open('$STATE','w').write(json.dumps(d,indent=2,sort_keys=True)+'\n')" "$1" "$2"; }
+# utf-8-sig: an editor on Windows may save the file with a byte-order mark, which plain json.load refuses
+get_state() { python3 -c "import json,sys;print(json.load(open('$STATE',encoding='utf-8-sig')).get(sys.argv[1],''))" "$1"; }
+set_state() { python3 -c "import json,sys;d=json.load(open('$STATE',encoding='utf-8-sig'));d[sys.argv[1]]=sys.argv[2];open('$STATE','w').write(json.dumps(d,indent=2,sort_keys=True)+'\n')" "$1" "$2"; }
 
 for entry in "${PROJECTS[@]}"; do
   IFS='|' read -r repo folder build out <<< "$entry"
