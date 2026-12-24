@@ -77,9 +77,9 @@ EN = dict(
                     ("built", "Survey in 9 languages, report by job level, workshop plan, absence-cost calculator"),
                     ("status", "Shown to psychologists and HR managers; looking for first pilot organisations")]),
         dict(key="tik", aka="Dour and Dour: Language", tags=["Games", "Learning"], case="case/dour.html", phones=True, lens="pm design",
-             p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, offline, in nine languages. Polyglot Party turns the same loop into language practice.",
+             p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, with no account, in nine languages. Polyglot Party turns the same loop into language practice.",
              facts=[("role", "Game and product design, spec, QA, release"),
-                    ("built", "Live on Google Play & offline PWA; CEFR-levelled learning spin-off with Android closed beta"),
+                    ("built", "Live on Google Play & as an installable web app; CEFR-levelled learning spin-off with Android closed beta"),
                     ("status", "Live on web & Google Play; playtests with real groups are next")]),
         dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
              p="Two linked Persian knowledge ecosystems: Ganjoor No maps 246 poets across timelines, birthplaces and Shahnameh trees (linked directly into Daneshsara's myth patterns); Daneshsara unifies interlinked wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers.",
@@ -186,9 +186,9 @@ FA = dict(
                     ("built", "پرسش‌نامه به ۹ زبان، گزارش به تفکیک رده، برنامهٔ کارگاه، ماشین‌حساب هزینهٔ غیبت"),
                     ("status", "به روان‌شناس‌ها و مدیران منابع انسانی نشان داده شده؛ دنبال اولین سازمان‌ها برای اجرای آزمایشی")]),
         dict(key="tik", aka="دور و دور: زبان", tags=["بازی", "یادگیری"], case="case/dour.html", phones=True, lens="pm design",
-             p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون اینترنت و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
+             p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون حساب کاربری و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
              facts=[("role", "طراحی بازی و محصول، مستندات، تست، انتشار"),
-                    ("built", "زنده در گوگل پلی و وب‌اپ آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
+                    ("built", "زنده در گوگل پلی و به شکل وب‌اپ نصب‌شدنی؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
                     ("status", "منتشرشده در وب و گوگل پلی؛ قدم بعدی بازی‌آزمایی با گروه‌های واقعی است")]),
         dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
              p="دو زیست‌بوم به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند و به الگوهای اسطوره‌ای دانش‌سرا وصل می‌شود؛ «دانش‌سرا» ویکی‌های روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ را به همراه بخش‌های عمومی سیمرغ، ایران و ساخت ایران به هم پیوند می‌دهد.",
@@ -795,11 +795,11 @@ CASES = {
         icon="tik",
         en=dict(
             title="Tik-Tak — case study — Maryam Jaberi",
-            desc="Case study: a pass-the-phone party game a group can start in ten seconds, offline, in nine languages, and the language-learning game that grew out of it.",
+            desc="Case study: a pass-the-phone party game a group can start in ten seconds, with no account, in nine languages, and the language-learning game that grew out of it.",
             h1="A party game that starts in ten seconds",
             lede="How I designed Tik-Tak, a word-guessing game for one phone passed around the room, and then reused its core loop so language practice feels like a game night.",
             aka="Live as Dour and Dour: Language",
-            overview=[("My role", "Game and product design, spec, QA, release"), ("Platform", "Installable web app (PWA), works offline"),
+            overview=[("My role", "Game and product design, spec, QA, release"), ("Platform", "Installable web app (PWA)"),
                       ("Languages", "Nine, from Persian to Ukrainian"), ("Status", "Live; playtests with real groups next")],
             phones=True,
             primary=("Play Tik-Tak", "https://maryamjaberi.github.io/Dour/"), secondary=("Play Polyglot Party", "https://maryamjaberi.github.io/Language-Learning-Party-Game/"),
@@ -810,14 +810,14 @@ CASES = {
                 ("Decisions", '''<div class="decision"><div><b>Teams sit opposite each other</b>The phone always passes to the other team, so nobody needs telling whose turn it is.</div><div class="no"><b>Instead of</b>A turn indicator nobody reads mid-round.</div></div>
 <div class="decision"><div><b>Undo without pausing</b>A floating undo button fixes an accidental tap while the clock keeps running.</div><div class="no"><b>Instead of</b>A pause-and-confirm dialog that kills the round's energy.</div></div>
 <div class="decision"><div><b>Sound that doesn't stress</b>A soft wooden tick through the round (hence the name), and a short alarm only in the last five seconds.</div><div class="no"><b>Instead of</b>A constant beep that makes people anxious.</div></div>
-<div class="decision"><div><b>Difficulty as content</b>Easy single words, medium two-word terms, hard proverbs and idioms.</div><div class="no"><b>Instead of</b>Shorter timers for "hard", which only makes it frantic.</div></div>
+<div class="decision"><div><b>Difficulty as content</b>Easy single words, medium short terms, hard longer phrases, proverbs and idioms.</div><div class="no"><b>Instead of</b>Shorter timers for "hard", which only makes it frantic.</div></div>
 <div class="decision"><div><b>No account needed</b>Open and play. Cloud sign-in is optional, for keeping history.</div><div class="no"><b>Instead of</b>Sign-up first, which loses the group before round one.</div></div>'''),
                 ("Build and test", '''<p>I wrote rules, screens and edge cases as a spec, built it with AI coding tools, and tested every release against my own ten-scenario checklist: startup, sound, no repeated words, timer, turn handover, winner screen, mobile layout, pause and reset, install, and offline play.</p>
 <p>Writing the checklist before the build meant every bug report pointed to a scenario, and every fix could be checked against the same one.</p>'''),
                 ("Polyglot Party", '''<p>Guessing a word from a teammate's description is exactly what a language learner needs to practise. So I rebuilt the loop as Polyglot Party:</p>
 <ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A0 to C2.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
 <p>In solo mode, an adaptive engine now makes cards harder or easier for the player. The next step is testing with real groups.</p>'''),
-                ("Result and next", f'''<p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">Google Play</a>. Next come structured playtests with real groups, measuring:</p>
+                ("Result and next", f'''<p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">Google Play</a>. A Tik-Tak game keeps going if the connection drops, but opening it with no connection does not work yet; that is the next build step. After it come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
 <div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p>'''),
@@ -826,11 +826,11 @@ CASES = {
         ),
         fa=dict(
             title="تیک‌تاک — کیس‌استادی — مریم جابری",
-            desc="کیس‌استادی: بازی کلمه‌ای با یک گوشیِ دست‌به‌دست که در ده ثانیه، بدون اینترنت و به نُه زبان شروع می‌شود، و بازی آموزش زبانی که از دلش درآمد.",
+            desc="کیس‌استادی: بازی کلمه‌ای با یک گوشیِ دست‌به‌دست که در ده ثانیه، بدون حساب کاربری و به نُه زبان شروع می‌شود، و بازی آموزش زبانی که از دلش درآمد.",
             h1="بازی مهمانی‌ای که در ده ثانیه شروع می‌شود",
             lede="چطور «تیک‌تاک» را طراحی کردم، بازی حدس کلمه برای یک گوشی که دور اتاق می‌چرخد، و بعد همان حلقه را دوباره به کار بردم تا تمرین زبان حس شب‌نشینی بدهد.",
             aka="نام محصول: دور و دور: زبان",
-            overview=[("نقش من", "طراحی بازی و محصول، مستندات، تست، انتشار"), ("سکو", "وب‌اپ نصب‌شدنی (PWA)، آفلاین"),
+            overview=[("نقش من", "طراحی بازی و محصول، مستندات، تست، انتشار"), ("سکو", "وب‌اپ نصب‌شدنی (PWA)"),
                       ("زبان‌ها", "نُه زبان، از فارسی تا اوکراینی"), ("وضعیت", "منتشر شده؛ بعدی: بازی‌آزمایی با گروه‌های واقعی")],
             phones=True,
             primary=("بازی تیک‌تاک", "https://maryamjaberi.github.io/Dour/"), secondary=("بازی مهمانی زبان‌ها", "https://maryamjaberi.github.io/Language-Learning-Party-Game/"),
@@ -841,14 +841,14 @@ CASES = {
                 ("تصمیم‌ها", '''<div class="decision"><div><b>تیم‌ها روبه‌روی هم می‌نشینند</b>گوشی همیشه به تیم مقابل می‌رسد و لازم نیست کسی بگوید نوبت کیست.</div><div class="no"><b>به‌جای</b>نشانگر نوبت که وسط دور کسی نمی‌خواندش.</div></div>
 <div class="decision"><div><b>برگرداندن بدون توقف</b>دکمهٔ شناورِ برگشت، ضربهٔ اشتباه را درست می‌کند و ساعت ادامه می‌دهد.</div><div class="no"><b>به‌جای</b>پنجرهٔ توقف و تأیید که هیجان دور را می‌کُشد.</div></div>
 <div class="decision"><div><b>صدایی که استرس نمی‌دهد</b>تیک‌تاک آرام چوبی در طول دور (اسمش هم از همین‌جاست) و فقط در پنج ثانیهٔ آخر یک زنگ کوتاه.</div><div class="no"><b>به‌جای</b>بوق مداوم که آدم را مضطرب می‌کند.</div></div>
-<div class="decision"><div><b>سختی از جنس محتوا</b>آسان: یک کلمه؛ متوسط: دو کلمه؛ سخت: ضرب‌المثل و اصطلاح.</div><div class="no"><b>به‌جای</b>زمان کمتر برای «سخت»، که فقط بازی را هول‌هولکی می‌کند.</div></div>
+<div class="decision"><div><b>سختی از جنس محتوا</b>آسان: یک کلمه؛ متوسط: ترکیب‌های کوتاه؛ سخت: عبارت‌های بلندتر، ضرب‌المثل و اصطلاح.</div><div class="no"><b>به‌جای</b>زمان کمتر برای «سخت»، که فقط بازی را هول‌هولکی می‌کند.</div></div>
 <div class="decision"><div><b>بدون حساب کاربری</b>باز کن و بازی کن. ورود ابری اختیاری است، برای نگه‌داشتن تاریخچه.</div><div class="no"><b>به‌جای</b>ثبت‌نام اول کار، که جمع را قبل از دور اول از دست می‌دهد.</div></div>'''),
                 ("ساخت و تست", '''<p>قانون‌ها، صفحه‌ها و حالت‌های مرزی را به شکل مستندات نوشتم، با ابزارهای کدنویسی هوش مصنوعی ساختم و هر انتشار را با چک‌لیست ده سناریویی خودم تست کردم: شروع، صدا، تکرارنشدن کلمه‌ها، تایمر، دست‌به‌دست شدن نوبت، صفحهٔ برنده، نمایش موبایل، توقف و از نو، نصب، و بازی آفلاین.</p>
 <p>نوشتن چک‌لیست پیش از ساخت یعنی هر گزارش باگ به یک سناریو اشاره می‌کرد و هر رفع باگ با همان سناریو بررسی می‌شد.</p>'''),
                 ("مهمانی زبان‌ها", '''<p>حدس‌زدن کلمه از روی توضیح هم‌تیمی دقیقاً همان تمرینی است که زبان‌آموز لازم دارد. پس حلقه را دوباره ساختم و شد «مهمانی زبان‌ها»:</p>
 <ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A0 تا C2.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
 <p>حالا در حالت تک‌نفره یک موتور تطبیقی کارت‌ها را برای بازیکن سخت‌تر یا آسان‌تر می‌کند. قدم بعدی آزمودن بازی با گروه‌های واقعی است.</p>'''),
-                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید دور در <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. قدم بعدی بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
+                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید دور در <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. اگر وسط بازی تیک‌تاک اینترنت قطع شود، بازی ادامه پیدا می‌کند؛ ولی باز کردنش بدون اینترنت هنوز ممکن نیست و قدم بعدی ساخت همین است. بعد از آن نوبت بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
 <ul><li>تعداد دور در هر نشست، و چند گروه در همان هفته دوباره بازی می‌کنند.</li><li>چند بار و کجا دکمهٔ برگشت زده می‌شود: نقشه‌ای از جاهایی که ضربه‌ها اشتباه می‌روند.</li><li>دوری که بازیکن‌ها در آن دست می‌کشند، برای تنظیم طول و سختی.</li></ul>
 <div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
 <h3>اگر دوباره می‌ساختم</h3><p>نُه زبان را پیش از تست با حتی یک گروه اضافه کردم و حالا کیفیت ناهمسان فهرست کلمه‌ها یک ریسک است. دفعهٔ بعد اول حلقه را با یک یا دو زبان ثابت می‌کنم، بعد گسترش می‌دهم.</p>'''),
