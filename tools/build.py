@@ -13,7 +13,7 @@ LI = "https://www.linkedin.com/in/maryam-jaberi-05b988140/"
 GH = "https://github.com/MaryamJaberi"
 MAIL = "m.jaberi1212@gmail.com"
 SITE = "https://maryamjaberi.github.io/"
-PLAY_DOUR = "https://play.google.com/store/apps/details?id=com.solonovate.dour"
+PLAY_LANGUAGE = "https://play.google.com/store/apps/details?id=com.solonovate.dour"
 BETA_GROUP = "https://groups.google.com/g/language-learning-party-game-dour"
 BETA_ANDROID = "https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour"
 BETA_WEB = "https://play.google.com/apps/testing/io.github.maryamjaberi.dour"
@@ -66,7 +66,7 @@ EN = dict(
     work_h="Selected work",
     work_p="Early-stage, and honest about it: tested by me and shown to experts, not yet used at scale. The case studies include what I would change.",
     case="Case study", read_case="Read the case study", open_product="Open the product",
-    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", play_store="Google Play", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
+    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", play_store="Polyglot Party on Google Play", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
     beta_html=f'<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>',
     labels=dict(role="Role", built="Built", status="Status", decision="Decision"),
     aka="Live as", aka_wip="Working name",
@@ -79,8 +79,8 @@ EN = dict(
         dict(key="tik", aka="Dour and Dour: Language", tags=["Games", "Learning"], case="case/dour.html", phones=True, lens="pm design",
              p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, with no account, in nine languages. Polyglot Party turns the same loop into language practice.",
              facts=[("role", "Game and product design, spec, QA, release"),
-                    ("built", "Live on Google Play & as an installable web app; CEFR-levelled learning spin-off with Android closed beta"),
-                    ("status", "Live on web & Google Play; playtests with real groups are next")]),
+                    ("built", "Both live as installable web apps; the CEFR-levelled language game is also on Google Play"),
+                    ("status", "Both live on the web, Polyglot Party also on Google Play; playtests with real groups are next")]),
         dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
              p="Two linked Persian knowledge ecosystems: Ganjoor No maps 246 poets across timelines, birthplaces and Shahnameh trees (linked directly into Daneshsara's myth patterns); Daneshsara unifies interlinked wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers.",
              facts=[("role", "Product & information architecture, shared JSON schema, automated validation"),
@@ -175,7 +175,7 @@ FA = dict(
     work_h="نمونه‌کارهای برگزیده",
     work_p="هنوز در مرحلهٔ اول‌اند و این را پنهان نمی‌کنم: خودم تستشان کرده‌ام و به متخصص‌ها نشانشان داده‌ام، ولی هنوز کاربر واقعی در مقیاس ندارند. در کیس‌استادی‌ها نوشته‌ام چه چیزی را عوض می‌کردم.",
     case="کیس‌استادی", read_case="خواندن کیس‌استادی", open_product="باز کردن محصول",
-    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", play_store="گوگل پلی", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
+    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", play_store="مهمانی زبان‌ها در گوگل پلی", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
     beta_html=f'<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>',
     labels=dict(role="نقش من", built="ساخته‌شده", status="وضعیت", decision="تصمیم"),
     aka="نام محصول", aka_wip="نام کاری",
@@ -188,8 +188,8 @@ FA = dict(
         dict(key="tik", aka="دور و دور: زبان", tags=["بازی", "یادگیری"], case="case/dour.html", phones=True, lens="pm design",
              p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون حساب کاربری و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
              facts=[("role", "طراحی بازی و محصول، مستندات، تست، انتشار"),
-                    ("built", "زنده در گوگل پلی و به شکل وب‌اپ نصب‌شدنی؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
-                    ("status", "منتشرشده در وب و گوگل پلی؛ قدم بعدی بازی‌آزمایی با گروه‌های واقعی است")]),
+                    ("built", "هر دو به شکل وب‌اپ نصب‌شدنی؛ نسخهٔ آموزشی با سطح‌بندی CEFR در گوگل پلی هم هست"),
+                    ("status", "هر دو در وب منتشر شده‌اند و مهمانی زبان‌ها در گوگل پلی هم؛ قدم بعدی بازی‌آزمایی با گروه‌های واقعی است")]),
         dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
              p="دو زیست‌بوم به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند و به الگوهای اسطوره‌ای دانش‌سرا وصل می‌شود؛ «دانش‌سرا» ویکی‌های روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ را به همراه بخش‌های عمومی سیمرغ، ایران و ساخت ایران به هم پیوند می‌دهد.",
              facts=[("role", "معماری اطلاعات و محصول، اسکیمای مشترک داده، اعتبارسنجی خودکار"),
@@ -595,7 +595,7 @@ def home_page(t):
         if f.get("case"):
             if f.get("phones"):
                 links = (f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a>'
-                         f'<a class="btn sm" href="{PLAY_DOUR}" target="_blank" rel="noopener">{t["play_store"]}</a>'
+                         f'<a class="btn sm" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">{t["play_store"]}</a>'
                          f'<a class="textlink" href="{URL["tik"]}">{t["play_tik"]}</a>'
                          f'<a class="textlink" href="{URL["poly"]}">{t["play_poly"]}</a>')
             else:
@@ -817,7 +817,7 @@ CASES = {
                 ("Polyglot Party", '''<p>Guessing a word from a teammate's description is exactly what a language learner needs to practise. So I rebuilt the loop as Polyglot Party:</p>
 <ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A0 to C2.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
 <p>In solo mode, an adaptive engine now makes cards harder or easier for the player. The next step is testing with real groups.</p>'''),
-                ("Result and next", f'''<p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">Google Play</a>. A Tik-Tak game keeps going if the connection drops, but opening it with no connection does not work yet; that is the next build step. After it come structured playtests with real groups, measuring:</p>
+                ("Result and next", f'''<p>Both games are live as installable web apps, and Polyglot Party (Dour: Language) is also available on <a class="textlink" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">Google Play</a>. A Tik-Tak game keeps going if the connection drops, but opening it with no connection does not work yet; that is the next build step. After it come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
 <div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p>'''),
@@ -848,7 +848,7 @@ CASES = {
                 ("مهمانی زبان‌ها", '''<p>حدس‌زدن کلمه از روی توضیح هم‌تیمی دقیقاً همان تمرینی است که زبان‌آموز لازم دارد. پس حلقه را دوباره ساختم و شد «مهمانی زبان‌ها»:</p>
 <ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A0 تا C2.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
 <p>حالا در حالت تک‌نفره یک موتور تطبیقی کارت‌ها را برای بازیکن سخت‌تر یا آسان‌تر می‌کند. قدم بعدی آزمودن بازی با گروه‌های واقعی است.</p>'''),
-                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید دور در <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. اگر وسط بازی تیک‌تاک اینترنت قطع شود، بازی ادامه پیدا می‌کند؛ ولی باز کردنش بدون اینترنت هنوز ممکن نیست و قدم بعدی ساخت همین است. بعد از آن نوبت بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
+                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید مهمانی زبان‌ها (دور: زبان) در <a class="textlink" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. اگر وسط بازی تیک‌تاک اینترنت قطع شود، بازی ادامه پیدا می‌کند؛ ولی باز کردنش بدون اینترنت هنوز ممکن نیست و قدم بعدی ساخت همین است. بعد از آن نوبت بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
 <ul><li>تعداد دور در هر نشست، و چند گروه در همان هفته دوباره بازی می‌کنند.</li><li>چند بار و کجا دکمهٔ برگشت زده می‌شود: نقشه‌ای از جاهایی که ضربه‌ها اشتباه می‌روند.</li><li>دوری که بازیکن‌ها در آن دست می‌کشند، برای تنظیم طول و سختی.</li></ul>
 <div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
 <h3>اگر دوباره می‌ساختم</h3><p>نُه زبان را پیش از تست با حتی یک گروه اضافه کردم و حالا کیفیت ناهمسان فهرست کلمه‌ها یک ریسک است. دفعهٔ بعد اول حلقه را با یک یا دو زبان ثابت می‌کنم، بعد گسترش می‌دهم.</p>'''),
@@ -997,9 +997,8 @@ def projects():
             "status": "live" if u else ("code only" if k == "park" else "in progress"),
             "lastChange": PULSE["rows"].get(k, {}).get("last"),
         }
-        if k == "tik":
-            rec["playStore"] = PLAY_DOUR
         if k == "poly":
+            rec["playStore"] = PLAY_LANGUAGE
             rec["betaTest"] = {"group": BETA_GROUP, "android": BETA_ANDROID, "web": BETA_WEB}
         out.append(rec)
     return out
