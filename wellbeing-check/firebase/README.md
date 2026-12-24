@@ -45,7 +45,7 @@
 `orgs` · `rounds` (شناسهٔ سند = کد سنجش) · `responses` · `reports` (خلاصهٔ گروهی، با همان قواعد پنهان‌سازی: کل ≥ ۲۰، هر گروه ≥ ۱۰) · `unitreports` (یک گزارش برای هر دپارتمانی که دست‌کم ۱۰ پاسخ دارد؛ شناسه = `کدسنجش__شناسهٔ‌دپارتمان`) · `groupfiles` (نتیجهٔ رمزگذاری‌شده برای کارکنان) · `leads` · `applications` · `partners` · `members` (شناسه = ایمیل با حروف کوچک) · `audit` · `plans` (برنامهٔ اقدام؛ شناسه = کد سنجش) · `agreements` (قرارداد همکار و امضاها)
 
 ## آزمون قوانین
-`rules.test.mjs` اکنون ۱۰۸ آزمون دارد؛ آخرین اجرا ۲۴ دسامبر ۲۰۲۶، همه موفق. اجرای دوباره (Java 21 با `firebase-tools@14`): `npx firebase-tools@14 emulators:exec --project demo-wb --only firestore "node rules.test.mjs firestore.rules"` در همین پوشه.
+`rules.test.mjs` اکنون ۱۳۱ آزمون دارد؛ آخرین اجرا ۲۴ دسامبر ۲۰۲۶، همه موفق. اجرای دوباره (Java 21 با `firebase-tools@14`): `npx firebase-tools@14 emulators:exec --project demo-wb --only firestore "node rules.test.mjs firestore.rules"` در همین پوشه.
 
 ## ماندالا (`mandala.html`، ۲۴ دسامبر ۲۰۲۶)
 
