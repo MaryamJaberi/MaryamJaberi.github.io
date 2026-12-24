@@ -80,7 +80,7 @@ EN = dict(
              p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, offline, in nine languages. Polyglot Party turns the same loop into language practice.",
              facts=[("role", "Game and product design, spec, QA, release"),
                     ("built", "Live on Google Play & offline PWA; CEFR-levelled learning spin-off with Android closed beta"),
-                    ("status", "Live on web & Google Play; playtests with real groups underway")]),
+                    ("status", "Live on web & Google Play; playtests with real groups are next")]),
         dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
              p="Two linked Persian knowledge ecosystems: Ganjoor No maps 246 poets across timelines, birthplaces and Shahnameh trees (linked directly into Daneshsara's myth patterns); Daneshsara unifies interlinked wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers.",
              facts=[("role", "Product & information architecture, shared JSON schema, automated validation"),
@@ -189,7 +189,7 @@ FA = dict(
              p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون اینترنت و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
              facts=[("role", "طراحی بازی و محصول، مستندات، تست، انتشار"),
                     ("built", "زنده در گوگل پلی و وب‌اپ آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
-                    ("status", "منتشرشده در وب و گوگل پلی؛ بازی‌آزمایی با گروه‌های واقعی در جریان است")]),
+                    ("status", "منتشرشده در وب و گوگل پلی؛ قدم بعدی بازی‌آزمایی با گروه‌های واقعی است")]),
         dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
              p="دو زیست‌بوم به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند و به الگوهای اسطوره‌ای دانش‌سرا وصل می‌شود؛ «دانش‌سرا» ویکی‌های روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ را به همراه بخش‌های عمومی سیمرغ، ایران و ساخت ایران به هم پیوند می‌دهد.",
              facts=[("role", "معماری اطلاعات و محصول، اسکیمای مشترک داده، اعتبارسنجی خودکار"),
@@ -815,8 +815,8 @@ CASES = {
                 ("Build and test", '''<p>I wrote rules, screens and edge cases as a spec, built it with AI coding tools, and tested every release against my own ten-scenario checklist: startup, sound, no repeated words, timer, turn handover, winner screen, mobile layout, pause and reset, install, and offline play.</p>
 <p>Writing the checklist before the build meant every bug report pointed to a scenario, and every fix could be checked against the same one.</p>'''),
                 ("Polyglot Party", '''<p>Guessing a word from a teammate's description is exactly what a language learner needs to practise. So I rebuilt the loop as Polyglot Party:</p>
-<ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A1 to C1.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
-<p>The next design problem is difficulty: I'm specifying an adaptive algorithm that makes cards harder or easier per player, so rounds stay close.</p>'''),
+<ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A0 to C2.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
+<p>In solo mode, an adaptive engine now makes cards harder or easier for the player. The next step is testing with real groups.</p>'''),
                 ("Result and next", f'''<p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">Google Play</a>. Next come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
 <div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
@@ -846,8 +846,8 @@ CASES = {
                 ("ساخت و تست", '''<p>قانون‌ها، صفحه‌ها و حالت‌های مرزی را به شکل مستندات نوشتم، با ابزارهای کدنویسی هوش مصنوعی ساختم و هر انتشار را با چک‌لیست ده سناریویی خودم تست کردم: شروع، صدا، تکرارنشدن کلمه‌ها، تایمر، دست‌به‌دست شدن نوبت، صفحهٔ برنده، نمایش موبایل، توقف و از نو، نصب، و بازی آفلاین.</p>
 <p>نوشتن چک‌لیست پیش از ساخت یعنی هر گزارش باگ به یک سناریو اشاره می‌کرد و هر رفع باگ با همان سناریو بررسی می‌شد.</p>'''),
                 ("مهمانی زبان‌ها", '''<p>حدس‌زدن کلمه از روی توضیح هم‌تیمی دقیقاً همان تمرینی است که زبان‌آموز لازم دارد. پس حلقه را دوباره ساختم و شد «مهمانی زبان‌ها»:</p>
-<ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A1 تا C1.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
-<p>مسئلهٔ طراحی بعدی سختی است: دارم الگوریتمی تطبیقی را مستند می‌کنم که کارت‌ها را برای هر بازیکن سخت‌تر یا آسان‌تر کند تا دورها نزدیک بمانند.</p>'''),
+<ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A0 تا C2.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
+<p>حالا در حالت تک‌نفره یک موتور تطبیقی کارت‌ها را برای بازیکن سخت‌تر یا آسان‌تر می‌کند. قدم بعدی آزمودن بازی با گروه‌های واقعی است.</p>'''),
                 ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید دور در <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. قدم بعدی بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
 <ul><li>تعداد دور در هر نشست، و چند گروه در همان هفته دوباره بازی می‌کنند.</li><li>چند بار و کجا دکمهٔ برگشت زده می‌شود: نقشه‌ای از جاهایی که ضربه‌ها اشتباه می‌روند.</li><li>دوری که بازیکن‌ها در آن دست می‌کشند، برای تنظیم طول و سختی.</li></ul>
 <div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
@@ -979,7 +979,7 @@ def projects():
     fa_p.update({k: (aka, p) for k, aka, p in FA["more"]})
     # Standalone records for Chrono Atlas (spotlight), Dour/Dour: Language, and Ganjoor No/Daneshsara
     en_p["planet"], fa_p["planet"] = (EN["spotlight"]["aka"], EN["spotlight"]["p"]), (FA["spotlight"]["aka"], FA["spotlight"]["p"])
-    en_p["poly"], fa_p["poly"] = ("Dour: Language", en_p["tik"][1]), ("دور: زبان", fa_p["tik"][1])
+    en_p["poly"], fa_p["poly"] = ("Dour: Language", "A party game for language practice on one shared phone: 38 languages listed, 17 ready to practise, with cards levelled by CEFR."), ("دور: زبان", "بازی مهمانی برای تمرین زبان با یک گوشی مشترک: ۳۸ زبان در فهرست، ۱۷ زبان آمادهٔ تمرین، با کارت‌های سطح‌بندی‌شده با CEFR.")
     en_p["tik"], fa_p["tik"] = ("Dour", en_p["tik"][1]), ("دور", fa_p["tik"][1])
     en_p["verse"], fa_p["verse"] = ("Ganjoor No", en_p["verse"][1]), ("گنجور نو", fa_p["verse"][1])
     en_p["bazaar"] = ("Daneshsara", "Interlinked Persian knowledge wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers, with graded sources.")
