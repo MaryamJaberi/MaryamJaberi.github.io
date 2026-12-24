@@ -98,9 +98,9 @@
   `;
   document.head.appendChild(css);
 
-  /* ── ۲. ScrollSpy خودکار برای هر نوار فصل (.ds-rail) ── */
+  /* ── ۲. ScrollSpy خودکار برای هر نوار فصل (.ds-rail و .ch-rail) ── */
   function initRails() {
-    const rails = [...document.querySelectorAll(".ds-rail")];
+    const rails = [...document.querySelectorAll(".ds-rail, .ch-rail")];
     rails.forEach(rail => {
       const links = [...rail.querySelectorAll('a[href^="#"]')];
       const targets = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
@@ -137,6 +137,9 @@
   function detectDisc() {
     const attr = document.body.dataset.dsDisc || (document.querySelector("[data-ds-disc]") && document.querySelector("[data-ds-disc]").dataset.dsDisc);
     if (attr) return attr;
+    if (/^iran\/climate/.test(PATH)) return "env";
+    if (/^core\/literacy/.test(PATH)) return "tech";
+    if (/^psy\/body-sleep/.test(PATH)) return "health";
     if (/^sakht\/constitution/.test(PATH)) return "law";
     if (/^sakht\//.test(PATH)) return "sakht";
     if (/^simorgh\//.test(PATH)) return "simorgh";
@@ -163,7 +166,8 @@
 
     const disc = detectDisc();
     const probs = DISC_PROBLEMS[disc] || DISC_PROBLEMS.iran;
-    const libDisc = ["sakht", "simorgh", "iran"].includes(disc) ? "law" : disc;
+    const libDiscMap = { sakht: "policy", simorgh: "soc", iran: "econ" };
+    const libDisc = libDiscMap[disc] || disc;
     const probAnchor = ["sakht", "simorgh", "iran"].includes(disc) ? "" : ("#d-" + disc);
 
     fetch(ROOT + "data/library/needs-and-talent.json")

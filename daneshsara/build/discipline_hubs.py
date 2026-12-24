@@ -15,6 +15,12 @@ fa = lambda n: f'{n:,}'.replace(',', '٬').translate(str.maketrans('0123456789',
 fa_year = lambda y: str(y).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
 load = lambda p: json.load(open(p, encoding='utf-8'))
 
+def cut_word(text, limit=175):
+    s = re.sub(r'\s+', ' ', str(text or '')).strip()
+    if len(s) <= limit:
+        return s
+    return s[:limit].rsplit(' ', 1)[0].rstrip('،؛:. ') + '…'
+
 # ── Shared 15-Discipline Scientific Spine (7 active wikis + 8 gap sciences demanded by Iran's problems & constitution) ──
 DISCIPLINES = [
     {'id': 'psy',    'name': 'روان‌شناسی',             'color': '#0A6B60', 'has_l1': True,  'l1_url': '../psy/',                           'desc': 'ذهن، هیجان، تروما، عادت، روابط و سلامت روان'},
@@ -134,34 +140,30 @@ for w in ('psy', 'soc', 'phil', 'tabar', 'tarikh'):
             disc = 'health'
         iran_concepts_by_disc[disc].append({'t': tfa, 's': sfa[:160], 'u': url, 'w': w})
 
-# Classify the 41 iran/*.json statistical notes into the 11 disciplines
+# Classify the 41 iran/*.json statistical notes into the 15 disciplines by EXACT slug (zero misclassifications!)
+IRAN_NOTE_DISC = {
+    'aces-prevalence': 'psy', 'child-sexual-abuse': 'psy', 'drug-use-disorders': 'psy',
+    'happiness-rank': 'psy', 'mental-disorder-prevalence': 'psy', 'suicide-rate': 'psy',
+    'consanguinity': 'tabar', 'genetic-heterogeneity': 'tabar', 'iranome': 'tabar',
+    'steppe-ancestry': 'tabar', 'thalassemia-screening': 'tabar', 'zagros-neolithic': 'tabar',
+    'cost-of-living-2026': 'econ', 'gini': 'econ', 'inflation': 'econ', 'poverty-rate': 'econ',
+    'air-pollution-deaths': 'env', 'electricity-deficit': 'env', 'groundwater-depletion': 'env',
+    'lake-urmia': 'env', 'land-subsidence': 'env', 'tehran-water-2025': 'env', 'zagros-oak-decline': 'env',
+    'child-marriage': 'law', 'corruption-perceptions': 'law', 'executions-2025': 'law', 'violence-against-women': 'law',
+    'emigration': 'health', 'road-deaths': 'health',
+    'out-of-school-children': 'edu',
+    'internet-shutdown-2026': 'tech',
+    'press-freedom': 'zaban',
+    'world-heritage': 'tarikh',
+    'child-labour': 'soc', 'deserted-villages': 'soc', 'fertility': 'soc',
+    'political-attitudes-2026': 'soc', 'religiosity': 'soc', 'social-trust': 'soc',
+    'urbanization': 'soc', 'values-shift': 'soc',
+}
 iran_notes_by_disc = {d['id']: [] for d in DISCIPLINES}
 for n in iran_notes:
-    q = (n.get('question') or {}).get('fa', '')
-    fnd = (n.get('finding') or {}).get('fa', '')
-    dom = n.get('domain', 'soc')
-    blob = q + ' ' + fnd
-    if dom == 'psy':
-        disc = 'psy'
-    elif dom == 'tabar':
-        disc = 'tabar'
-    elif any(k in blob for k in ('تورم', 'فقر', 'جینی', 'نابرابری درآمد', 'بیکار', 'مسکن', 'اقتصاد', 'مزد')):
-        disc = 'econ'
-    elif any(k in blob for k in ('آب', 'فرونشست', 'آلودگی', 'محیط‌زیست', 'برق', 'انرژی')):
-        disc = 'env'
-    elif any(k in blob for k in ('اعدام', 'زندانی', 'بازداشت', 'قانون', 'حقوق', 'قضایی', 'کودک‌همسری')):
-        disc = 'law'
-    elif any(k in blob for k in ('تحریم', 'دیپلماسی', 'سیاست خارجی', 'امنیت ملی')):
-        disc = 'intl'
-    elif any(k in blob for k in ('آموزش', 'مدرسه', 'بی‌سوادی', 'دانشجو', 'دانشگاه')):
-        disc = 'edu'
-    elif any(k in blob for k in ('پزشک', 'درمان', 'سلامت', 'بیمارستان', 'دارو')):
-        disc = 'health'
-    elif any(k in blob for k in ('اینترنت', 'فیلتر', 'شنود', 'دیجیتال')):
-        disc = 'tech'
-    elif any(k in blob for k in ('زبان', 'رسانه')):
-        disc = 'zaban'
-    else:
+    slug = n['id'].split(':')[1]
+    disc = IRAN_NOTE_DISC.get(slug, n.get('domain', 'soc'))
+    if disc not in iran_notes_by_disc:
         disc = 'soc'
     iran_notes_by_disc[disc].append(n)
 
@@ -186,6 +188,13 @@ def build_iran_layer2():
         )
 
         cards_html = []
+        if did == 'env':
+            cards_html.append(
+                '<a class="card" href="climate.html" style="border-color:var(--dc)">'
+                '<div class="meta"><span class="grade gA">پروندهٔ تعاملی · جدید</span><span class="tag">۳ ابزار زنده + FAO / Madani</span></div>'
+                '<h3>طبیعت، اقلیم و ورشکستگی آبی ایران ←</h3>'
+                '<p>آزمون سهم واقعی کشاورزی از آب، ۵ زخم اقلیمی (فرونشست، ارومیه، زاگرس، ریزگرد، برق) و شبیه‌ساز توازن آب و معیشت کشاورز.</p></a>'
+            )
         for n in notes:
             slug = n['id'].split(':')[1]
             g = n.get('grade', 'C')
@@ -194,7 +203,7 @@ def build_iran_layer2():
                 f'<div class="meta"><span class="grade g{E(g)}">کیفیت {E(g)}</span>'
                 f'<span class="tag">آمار ایران · {E(str(n.get("year") or ""))}</span></div>'
                 f'<h3>{E((n.get("question") or {}).get("fa", ""))}</h3>'
-                f'<p>{E(((n.get("finding") or {}).get("fa", ""))[:175])}…</p></a>'
+                f'<p>{E(cut_word((n.get("finding") or {}).get("fa", ""), 175))}</p></a>'
             )
 
         shown_concepts = concepts[:6]
@@ -204,7 +213,7 @@ def build_iran_layer2():
                 f'<a class="card" href="{E(c["u"])}">'
                 f'<div class="meta"><span class="tag">مدخل علمی دربارهٔ ایران</span></div>'
                 f'<h3>{E(c["t"])}</h3>'
-                f'<p>{E(c["s"])}{"…" if len(c["s"]) >= 158 else ""}</p></a>'
+                f'<p>{E(cut_word(c["s"], 160))}</p></a>'
             )
 
         body = ''
@@ -337,7 +346,7 @@ def build_iran_layer2():
         <button type="button" class="ds-lab-btn" data-rev="1">ببین عدد واقعی چیست</button>
         <div class="grev" hidden></div>
       </div>
-      <div class="gcard" data-real="15" data-unit="٪" data-note="در پیمایش ارزش‌های جهانی (WVS موج ۷)، تنها حدود ۱۵٪ پاسخ‌دهندگان در ایران گفتند «به بیشتر مردم می‌شود اعتماد کرد» — یکی از پایین‌ترین نرخ‌های اعتمادِ تعمیم‌یافته." data-src="پیمایش ارزش‌های جهانی WVS (کیفیت A)">
+      <div class="gcard" data-real="13" data-unit="٪" data-note="در پیمایش ارزش‌های جهانی (WVS موج ۷ · ۲۰۲۰)، تنها حدود ۱۲٫۵٪ (یک نفر از هر هشت نفر) در ایران گفتند «به بیشتر مردم می‌شود اعتماد کرد» — نرخ بسیار پایینی که کنش جمعی و همیاری را پرهزینه می‌کند." data-src="پیمایش ارزش‌های جهانی WVS موج ۷ (کیفیت B · هماهنگ با پروندهٔ اعتماد اجتماعی)">
         <h4>۲ · از هر ۱۰۰ نفر در ایران، چند نفر گفته‌اند «به بیشتر مردم می‌شود اعتماد کرد»؟</h4>
         <input type="range" min="0" max="100" value="35" aria-label="حدس اعتماد اجتماعی">
         <div class="gval"><span>حدس تو:</span><b class="gv">۳۵٪</b></div>
@@ -383,6 +392,13 @@ def build_iran_layer2():
 </main>
 <script>
 (()=>{{
+  /* هدایت امنِ پیوندهای قدیمیِ #slug به entries.html#slug */
+  const h = location.hash.slice(1);
+  const KNOWN = new Set(["act-guess","act-cov","act-discs","d-links","d-library","ds-story-finale"]);
+  if (h && !h.startsWith("d-") && !KNOWN.has(h)) {{
+    location.replace("entries.html#" + encodeURIComponent(decodeURIComponent(h)));
+    return;
+  }}
   const fa = n => String(n).replace(/\\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const host = document.getElementById("iran-guess-lab");
   if (!host) return;
@@ -418,24 +434,43 @@ def build_iran_layer2():
 # 2. BUILD LAYER 3: iran/problems.html
 # ══════════════════════════════════════════════════════════════════════════════
 PROB_DOMAIN_TO_DISC = {
-    'econ': 'econ',
-    'city': 'env',
-    'water': 'env',
-    'env': 'env',
-    'energy': 'env',
-    'health': 'health',
-    'edu': 'edu',
-    'sec': 'intl',
-    'intl': 'intl',
-    'law': 'law',
-    'rights': 'law',
-    'psy': 'psy',
-    'soc': 'soc',
-    'trust': 'soc',
-    'pol': 'phil',
-    'media': 'zaban',
-    'hist': 'tarikh',
+    'econ': 'econ', 'work': 'econ',
+    'city': 'env', 'water': 'env', 'env': 'env', 'energy': 'env',
+    'health': 'health', 'edu': 'edu',
+    'sec': 'intl', 'intl': 'intl',
+    'law': 'law', 'rights': 'law', 'gov': 'policy',
+    'psy': 'psy', 'mind': 'psy',
+    'soc': 'soc', 'trust': 'soc', 'ethnic': 'soc',
+    'pol': 'phil', 'media': 'zaban', 'hist': 'tarikh',
 }
+
+PROBLEM_SUMMARIES = {
+    'tavarom': 'تورم مزمن بالای ۳۰ تا ۵۰ درصد (گزارش بانک جهانی و مرکز آمار) قدرت خرید حقوق‌بگیران، کارگران و بازنشستگان را هر سال آب می‌کند و برنامه‌ریزی برای یک سال آینده را ناممکن کرده است.',
+    'bikari': 'اشتغالِ ناپایدار، قراردادهای موقت بدون امنیت، و نرخ مشارکت اقتصادیِ بسیار پایین زنان (حدود ۱۴٪) رغم سهم ۵۲ درصدی زنان در دانشگاه‌ها.',
+    'maskan': 'سهم اجاره‌خانه در کلان‌شهرها از نیمی تا دو‌سوم درآمد خانوار گذشته؛ زوج‌های جوان و کارگران به حاشیهٔ شهرها رانده شده‌اند.',
+    'keyfiat': 'فرسودگی بافت‌های شهری، ناایمنی در برابر زلزله و نبود استاندارد حرارتی که هم مصرف گاز را بالا می‌برد و هم خطر جانی می‌سازد.',
+    'darman': 'پرداخت مستقیم از جیبِ خانوار در درمان و کمبود دوره‌ای داروهای حیاتی؛ یک بیماریِ سخت می‌تواند خانوادهٔ طبقهٔ متوسط را یک‌شبه زیر خط فقر ببرد.',
+    'bedehi': 'فشار وام‌های مصرفی، چک‌های برگشتی و قرض‌های خرد که آرامش خانواده را می‌سوزاند و به تنش، جرم و افسردگی دامن می‌زند.',
+    'aloodegi': 'وارونگی دما و مازوت‌سوزیِ نیروگاه‌ها در شهرهای بزرگ که بنا بر برآوردهای رسمی و جهانی سالانه ده‌ها هزار مرگ زودرس و تعطیلی مدارس می‌آفریند.',
+    'terafik': 'اتلاف میلیون‌ها ساعت عمر در ترافیک روزانه و فرسودگی حمل‌ونقل عمومی؛ هزینهٔ پنهانِ اعصاب، سوخت و آلودگی هوا.',
+    'boroukrasi': 'صف‌های فرساینده، مجوزهای مبهم و رانتِ امضاهای طلایی که کسب‌وکارهای خرد را خفه و فسادِ اداری را عادی می‌کند.',
+    'ravan': 'شیوع بالای اضطراب و افسردگیِ مزمن زیر فشار ناامنیِ معیشتی و اجتماعی، در کنار نبودِ دسترسی رایگان و بی‌انگ به درمانِ تخصصی.',
+    'tanhaee': 'فرسایشِ اعتماد عمومی (تنها حدود ۱۲٫۵٪ در WVS) و گسست پیوندهای محله‌ای که شهروندان را در برابر بحران‌ها تنها می‌گذارد.',
+    'khoshoonat': 'خشونت خانگی و کنترل اجباری در نبودِ قانونِ بازدارندهٔ کارآمد، پناهگاه‌های امنِ استانی و آمارهای شفافِ مستقل.',
+    'farsoodegi': 'فشارِ سنگین و بی‌پشتوانه بر زنان و خانواده‌هایی که مراقبت از سالمند، بیمار مزمن یا کودک را یک‌تنه بر دوش دارند.',
+    'bimari': 'هزینهٔ پیوستهٔ دیابت، سرطان و بیماری‌های قلبی–عروقی در کنار نوسان قیمت دارو و پوشش ناکافی بیمه‌ها.',
+    'maloliat': 'مناسب‌سازی‌نشدن شهرها و نبودِ حمایتِ شغلی و توانبخشی که میلیون‌ها شهروند دارای معلولیت را از زندگی عمومی حذف می‌کند.',
+    'etiad': 'آسیبِ مزمن اعتیاد و سیاستِ مجازات‌محور به‌جای درمان و کاهش آسیب که هم خانواده‌ها را ویران می‌کند و هم جمعیت زندان را بالا می‌برد.',
+    'bikhanemani': 'گسترش کارتن‌خوابی و اسکان غیررسمی در حاشیهٔ شهرها زیر فشار جهش اجاره‌بها و نبود مسکن حمایتی.',
+    'bohran': 'آمادگیِ پایین و پاسخِ دیرهنگام در زلزله، سیل و آتش‌سوزی؛ جایی که بی‌اعتمادی به نهادهای رسمی هماهنگیِ نجات را کند می‌کند.',
+    'tark': 'ترک‌تحصیلِ صدها هزار دانش‌آموز به‌ویژه در استان‌های کم‌برخوردار به‌دلیل فقر، نبودِ مدرسهٔ نزدیک و هزینه‌های پنهان آموزش.',
+    'nabarabari': 'پیوند فرصت‌های شغلی با رابطه، گزینش عقیدتی و سهمیه‌ها به‌جای شایستگی — عامل اصلی ناامیدی و مهاجرت نسل جوان.',
+    'digital': 'فیلترینگِ سراسری، اختلال و قطع اینترنت و نابرابری دسترسی که هم کسب‌وکارهای آنلاین را فلج می‌کند و هم آموزش و خبر آزاد را.',
+    'tard': 'تبعیضِ اداری، رسانه‌ای و اقتصادی علیه اقلیت‌های دینی، قومی و زبانی که حس «خانهٔ مشترک» و همبستگی ملی را زخمی می‌کند.',
+    'mohajer': 'موجِ بی‌سابقهٔ خروج پزشکان، پرستاران، مهندسان و جوانان و وضعیتِ بی‌پناهی میلیون‌ها مهاجر و پناهنده در داخل و خارج.',
+    'salmand': 'سالمندشدن سریع جمعیت ایران (پس از افت شدید باروری) در حالی که زیرساخت مراقبت و صندوق‌های بازنشستگی در آستانهٔ ورشکستگی‌اند.',
+}
+
 FLOW_TO_DISC = {
     'aces': 'psy',
     'mental-health': 'psy',
@@ -452,24 +487,29 @@ def build_problems_layer3():
         dom = pr.get('domain', 'soc')
         disc = PROB_DOMAIN_TO_DISC.get(dom, 'soc')
         t = pr.get('t', '')
-        if any(k in t for k in ('اعتیاد', 'روان', 'اضطراب', 'افسردگی', 'خشونت خانگی', 'تروما')):
+        pid = pr.get('id', '')
+        if pid in ('ravan', 'tanhaee', 'farsoodegi', 'etiad') or any(k in t for k in ('اعتیاد', 'روان', 'اضطراب', 'افسردگی', 'تروما')):
             disc = 'psy'
-        elif any(k in t for k in ('مسکن', 'تورم', 'بیکاری', 'بدهی', 'فقر', 'فساد', 'معیشت')):
+        elif pid in ('tavarom', 'bikari', 'maskan', 'bedehi', 'nabarabari') or any(k in t for k in ('مسکن', 'تورم', 'بیکاری', 'بدهی', 'فقر', 'فساد', 'معیشت')):
             disc = 'econ'
-        elif any(k in t for k in ('آب', 'آلودگی', 'فرونشست', 'برق', 'گاز', 'انرژی', 'محیط')):
+        elif pid in ('aloodegi', 'terafik', 'keyfiat') or any(k in t for k in ('آب', 'آلودگی', 'فرونشست', 'برق', 'گاز', 'انرژی', 'محیط')):
             disc = 'env'
-        elif any(k in t for k in ('تحریم', 'سیاست خارجی', 'انزوای بین‌المللی', 'جنگ', 'امنیت')):
+        elif pid in ('bohran', 'mohajer') or any(k in t for k in ('تحریم', 'سیاست خارجی', 'انزوای بین‌المللی', 'جنگ', 'امنیت')):
             disc = 'intl'
-        elif any(k in t for k in ('آموزش', 'مدرسه', 'دانشگاه', 'مهاجرت نخبگان')):
+        elif pid == 'tark' or any(k in t for k in ('آموزش', 'مدرسه', 'دانشگاه', 'مهاجرت نخبگان')):
             disc = 'edu'
-        elif any(k in t for k in ('درمان', 'بیمارستان', 'دارو', 'بهداشت')):
+        elif pid in ('darman', 'bimari', 'maloliat', 'salmand') or any(k in t for k in ('درمان', 'بیمارستان', 'دارو', 'بهداشت')):
             disc = 'health'
-        elif any(k in t for k in ('قانون', 'قضا', 'زندانی', 'زنان', 'آزادی', 'دادگاه', 'حجاب')):
+        elif pid in ('khoshoonat', 'tard') or any(k in t for k in ('قانون', 'قضا', 'زندانی', 'زنان', 'آزادی', 'دادگاه', 'حجاب')):
             disc = 'law'
-        elif any(k in t for k in ('فیلتر', 'اینترنت', 'شنود', 'دیجیتال')):
+        elif pid == 'digital' or any(k in t for k in ('فیلتر', 'اینترنت', 'شنود', 'دیجیتال')):
             disc = 'tech'
+        elif pid == 'boroukrasi':
+            disc = 'policy'
         elif any(k in t for k in ('سانسور', 'رسانه')):
             disc = 'zaban'
+        elif pid == 'bikhanemani':
+            disc = 'soc'
         probs_by_disc[disc].append(pr)
 
     flows_by_disc = {d['id']: [] for d in DISCIPLINES}
@@ -477,30 +517,48 @@ def build_problems_layer3():
         fid = fl.get('id', '')
         flows_by_disc[FLOW_TO_DISC.get(fid, 'soc')].append(fl)
 
-    # Extra key historical/structural dossiers mapped into disciplines
+    # Extra key historical/structural dossiers + explicit missing crisis dossiers (synced with index.html#layer-3)
+    # tuple: (title, desc, url, is_gap)
     extra_dossiers = {
         'tarikh': [
-            ('آبان ۱۳۹۸ و موج‌های اعتراضی (۱۳۸۸–۱۴۰۱)', 'بررسی مستند و چندمنبعیِ خیزش‌ها و تغییر الگوی سرکوب.', '../tarikh/entries.html#aban-1398-november-2019'),
-            ('همهٔ جنگ‌های ایران و جهان', 'اثر جنگ‌ها بر جمعیت، اقتصاد، مرزها و ساختار قدرت ایران.', '../tarikh/entries.html#iran-wars-overview'),
-            ('جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)', 'چطور هشت سال جنگ ساختار امنیتی و اقتصادی کشور را دگرگون کرد.', '../tarikh/entries.html#iran-iraq-war'),
+            ('آبان ۱۳۹۸ و موج‌های اعتراضی (۱۳۸۸–۱۴۰۱)', 'بررسی مستند و چندمنبعیِ خیزش‌ها و تغییر الگوی سرکوب (از ۱۳۸۸ تا آبان ۹۸ و ۱۴۰۱).', '../tarikh/entries.html#aban-1398-november-2019', False),
+            ('همهٔ جنگ‌های ایران و جهان', 'اثر جنگ‌ها بر جمعیت، اقتصاد، مرزها و ساختار قدرت ایران.', '../tarikh/entries.html#iran-wars-overview', False),
+            ('جنگ ایران و عراق (۱۳۵۹–۱۳۶۷)', 'چطور هشت سال جنگ ساختار امنیتی و اقتصادی کشور را دگرگون کرد.', '../tarikh/entries.html#iran-iraq-war', False),
         ],
         'phil': [
-            ('بحران مشروعیت، اعتماد و کارآمدی دولت', 'وقتی حکومت از کارآمدی و اعتماد عمومی تهی می‌شود و تنها به اجبار تکیه می‌کند.', '../soc/entries.html#legitimacy-trust-function'),
+            ('بحران مشروعیت، اعتماد و کارآمدی دولت', 'وقتی حکومت از کارآمدی و اعتماد عمومی تهی می‌شود و تنها به اجبار تکیه می‌کند.', '../soc/entries.html#legitimacy-trust-function', False),
         ],
         'zaban': [
-            ('سانسور، سانسور نامرئی در رسانه و دست‌کاری زبان', 'چطور ساختار انحصاری رسانه و واژه‌های مبهم، واقعیت و گفت‌وگوی عمومی را مخدوش می‌کنند.', '../soc/entries.html#bourdieu-on-television-invisible-censorship'),
+            ('سانسور، سانسور نامرئی در رسانه و دست‌کاری زبان', 'چطور ساختار انحصاری رسانه و واژه‌های مبهم، واقعیت و گفت‌وگوی عمومی را مخدوش می‌کنند.', '../soc/entries.html#bourdieu-on-television-invisible-censorship', False),
         ],
         'myth': [
-            ('تلهٔ منجی‌گرایی و دوگانه‌سازیِ اسطوره‌ای', 'چطور روایت‌های اسطوره‌ای ترس، دشمن‌تراشی و انتظار منجی را بازتولید می‌کنند.', '../soc/entries.html#mythic-power-symbols-iran'),
+            ('تلهٔ منجی‌گرایی و دوگانه‌سازیِ اسطوره‌ای', 'چطور روایت‌های اسطوره‌ای ترس، دشمن‌تراشی و انتظار منجی را بازتولید می‌کنند.', '../soc/entries.html#mythic-power-symbols-iran', False),
+        ],
+        'env': [
+            ('ورشکستگی آبی، فرونشست دشت‌ها و خشک‌شدن تالاب‌ها', 'برداشت بیش از ۸۰٪ آب تجدیدپذیر (FAO / کاوه مدنی)؛ پروندهٔ تعاملی اقلیم ایران با ۳ ابزار زنده.', 'climate.html', False),
+            ('ناترازی برق و گاز و ورشکستگی کارگاه‌های کوچک', 'قطعی برق و گازِ صنایع خرد، فرسودگی نیروگاه‌ها و از دست رفتن شغل‌های محلی (منبع: داده‌های ناترازی برق و گفت‌وگوهای فیوز).', 'entries.html#electricity-deficit', False),
+        ],
+        'econ': [
+            ('بحران صندوق‌های بازنشستگی و سالمندی (جای خالی پرونده)', 'کسری مزمن صندوق‌های بازنشستگی و خطر فقر میلیونی بازنشستگان در دههٔ آینده — در نوبت تکمیل آمار و گزارش.', '../core/library.html?disc=econ#needs', True),
+            ('ناترازی نظام بانکی و رانت نهادهای شبه‌دولتی (جای خالی پرونده)', 'خلق پولِ بانک‌های ناتراز، معافیت مالیاتی نهادهای خاص و چرخهٔ کسری بودجه ← تورم (سرنخ: گفت‌وگوهای اقتصاد سیاسی فیوز).', '../core/library.html?disc=econ#needs', True),
+        ],
+        'health': [
+            ('مهاجرت پزشکان و پرستاران و فرسودگی کادر درمان', 'خروج شتابان متخصصان پزشکی و پرستاری و فشار شدید بر بیمارستان‌های دولتی در استان‌ها.', 'entries.html#emigration', False),
+        ],
+        'edu': [
+            ('فرسودگی معلمان، کودکان کار و ترک‌تحصیل در استان‌ها (جای خالی پرونده)', 'ترک‌تحصیل در مناطق کم‌برخوردار، ایدئولوژیک‌شدن کتاب‌های درسی و سقوط معیشت معلمان — نیازمند داده‌های استانی.', '../core/library.html?disc=edu#needs', True),
+        ],
+        'law': [
+            ('تبعیض‌های قانونی علیه زنان و نبود پناهگاه امنِ خشونت خانگی', 'شکاف‌های حقوقی در خانواده، اشتغال، سفر و حفاظت قضایی در برابر خشونت خانگی.', 'entries.html#violence-against-women', False),
         ],
         'tech': [
-            ('فیلترینگ سراسری، قطع اینترنت و شنود بی‌ضابطه', 'آسیب معیشتی، روانی و امنیتی قطع اینترنت و نبود حریم خصوصی دیجیتال در ایران.', '../sakht/constitution.html#L5'),
+            ('فیلترینگ سراسری، قطع اینترنت و شنود بی‌ضابطه', 'آسیب معیشتی، روانی و امنیتی قطع اینترنت و نبود حریم خصوصی دیجیتال در ایران (اصل ۱۰ قانون اساسی).', '../sakht/constitution.html#L5', False),
         ],
         'intl': [
-            ('تحریم، انزوای بین‌المللی و کنترل مدنیِ نیروهای مسلح', 'چطور تنش خارجی، تحریم‌های پایدار و نبود نظارت مدنی بر نیروهای نظامی اقتصاد و امنیت ایران را فرسوده است.', '../sakht/constitution.html#L4'),
+            ('تحریم، انزوای بین‌المللی و کنترل مدنیِ نیروهای مسلح', 'چطور تنش خارجی، تحریم‌های پایدار و نبود نظارت مدنی بر نیروهای مسلح (تبصرهٔ ۱ اصل ۴) اقتصاد و امنیت ایران را فرسوده است.', '../sakht/constitution.html#L2', False),
         ],
         'policy': [
-            ('قانون‌گذاریِ بدون سنجش علمیِ عواقب', 'تصویب قوانین شتاب‌زده و پر از واژه‌های مبهم بدون سنجش اثر اقتصادی و اجتماعی پیش از اجرا.', '../sakht/constitution.html#committee'),
+            ('قانون‌گذاریِ بدون سنجش علمیِ عواقب', 'تصویب قوانین شتاب‌زده و پر از واژه‌های مبهم بدون سنجش اثر اقتصادی و اجتماعی پیش از اجرا.', '../sakht/constitution.html#committee', False),
         ],
     }
 
@@ -518,11 +576,13 @@ def build_problems_layer3():
         )
         cards = []
         for pr in prs:
+            pid = pr['id']
+            psummary = pr.get('d') or pr.get('sum') or PROBLEM_SUMMARIES.get(pid) or 'بررسی جزئیات، ریشه‌ها و شواهد این گره در پروندهٔ ۲۴ مشکل اصلی ایران.'
             cards.append(
-                f'<a class="card" href="../simorgh/par/problems.html#{E(pr["id"])}">'
+                f'<a class="card" href="../simorgh/par/problems.html#{E(pid)}">'
                 f'<div class="meta"><span class="tag">گرهٔ ساختاری ایران</span></div>'
                 f'<h3>{E(pr["t"])}</h3>'
-                f'<p>{E(pr.get("d") or pr.get("sum") or "مشاهدهٔ جزئیات، ریشه‌ها و شواهد این گره در پروندهٔ ۲۴ مشکل اصلی ایران.")}</p></a>'
+                f'<p>{E(psummary)}</p></a>'
             )
         for fl in flows_by_disc[did]:
             ft = fl.get('title')
@@ -533,12 +593,12 @@ def build_problems_layer3():
                 f'<a class="card" href="../miyan/roots.html#{E(fl.get("id", ""))}">'
                 f'<div class="meta"><span class="tag">زنجیرهٔ علّیِ آسیب</span></div>'
                 f'<h3>{E(ft_s)}</h3>'
-                f'<p>{E(fs_s[:165])}</p></a>'
+                f'<p>{E(cut_word(fs_s, 175))}</p></a>'
             )
-        for t, desc, u in exs:
+        for t, desc, u, is_g in exs:
             cards.append(
-                f'<a class="card" href="{E(u)}">'
-                f'<div class="meta"><span class="tag">پروندهٔ مستند</span></div>'
+                f'<a class="card" href="{E(u)}"{" style=\"border-style:dashed;border-color:var(--warn)\"" if is_g else ""}>'
+                f'<div class="meta"><span class="{"badge gap" if is_g else "tag"}">{"جای خالی · پروندهٔ جدید" if is_g else "پروندهٔ مستند"}</span></div>'
                 f'<h3>{E(t)}</h3><p>{E(desc)}</p></a>'
             )
 
@@ -650,9 +710,10 @@ def build_problems_layer3():
     <div class="domino-steps" id="dom-out"></div>
     <div class="tool-strip" style="margin:0">
       <span>نقشه‌های عمیق‌ترِ این فصل:</span>
-      <a href="../naghshe.html">نقشهٔ پیوند ۲۴ مسئلهٔ ایران ←</a>
+      <a href="../simorgh/par/problems.html">پروندهٔ تفصیلی ۲۴ مشکل ایران ←</a>
       <a href="../miyan/roots.html">زنجیره‌های ریشه‌یابی آسیب‌ها</a>
-      <a href="../simorgh/par/problems.html">پروندهٔ تفصیلی ۲۴ مشکل</a>
+      <a href="climate.html">پروندهٔ آب و اقلیم ایران</a>
+      <a href="../naghshe.html">نقشهٔ کلانِ دانش‌سرا</a>
     </div>
   </section>
 
@@ -687,7 +748,7 @@ def build_problems_layer3():
       ["پلهٔ ۱ · دردِ ملموس امروز", "#2B6E5C", "خشک‌شدنِ تالاب‌ها، فرونشست دشت‌ها و ناترازی برق و گاز", "برداشتِ بیش از ۸۰٪ آب تجدیدپذیر، کشاورزیِ پرمصرف و آلودگی هوا جان و سرزمینِ نسل‌های آینده را می‌خورد."],
       ["پلهٔ ۲ · دومینو به اقتصاد و مهاجرت", "#B45309", "مهاجرت اقلیمی به حاشیهٔ شهرها و تنشِ محلی بر سر آب", "روستاها خالی می‌شوند، حاشیه‌نشینی و بیکاری اوج می‌گیرد و خطر تنش‌های محلی و منطقه‌ای بالا می‌رود."],
       ["پلهٔ ۳ · علمِ غایبِ اولویت‌دار", "#9F1239", "حکمرانی آب، محیط‌زیست و عدالت بین‌نسلی", "ویکی پایهٔ محیط‌زیست در لایهٔ ۱ هنوز جای خالی دارد و نیازمند متخصصان آب، اقلیم و انرژی پاک است."],
-      ["پلهٔ ۴ · کلید شکستن چرخه", "#2F6B4F", "حقِ نسل‌های آینده در قانون اساسی + نقشهٔ احیای آب", "<a href='../sakht/constitution.html#L5'>دیدن اصلِ محیط‌زیست در قانون اساسی ←</a> · <a href='../sakht/fields.html#d-env'>صندلی‌های آب و انرژیِ روز بعد ←</a>"]
+      ["پلهٔ ۴ · کلید شکستن چرخه", "#2F6B4F", "حقِ نسل‌های آینده در قانون اساسی + نقشهٔ احیای آب", "<a href='../sakht/constitution.html#L4'>دیدن اصلِ محیط‌زیست (اصل ۹) در قانون اساسی ←</a> · <a href='climate.html'>پروندهٔ تعاملی آب و اقلیم ←</a> · <a href='../sakht/fields.html#d-env'>صندلی‌های آب و انرژی ←</a>"]
     ],
     psy: [
       ["پلهٔ ۱ · دردِ ملموس امروز", "#0A6B60", "اضطرابِ مزمن، افسردگی، تروما و کنترل‌گری در روابط", "فشار اقتصادی، ناامنی اجتماعی و سرکوبِ مداوم، ذهن و خوابِ میلیون‌ها انسان را در وضعیت «آماده‌باش دائم» قفل کرده."],
@@ -724,20 +785,34 @@ def build_problems_layer3():
 # ══════════════════════════════════════════════════════════════════════════════
 SEAT_TO_DISC = {
     'law': 'law',
-    'econ': 'econ',
-    'water': 'env',
-    'energy': 'env',
-    'env': 'env',
+    'econ': 'econ', 'industry': 'econ',
+    'water': 'env', 'energy': 'env', 'env': 'env', 'agri': 'env', 'city': 'env',
     'health': 'health',
     'edu': 'edu',
-    'psy': 'psy',
-    'soc': 'soc',
-    'media': 'zaban',
-    'tech': 'tech',
-    'policy': 'policy',
-    'sec': 'intl',
-    'intl': 'intl',
-    'hist': 'tarikh',
+    'psy': 'psy', 'mind': 'psy',
+    'soc': 'soc', 'reint': 'soc',
+    'media': 'zaban', 'coord': 'zaban',
+    'tech': 'tech', 'sec': 'tech', 'dev': 'tech', 'design': 'tech',
+    'policy': 'policy', 'data': 'policy',
+    'crisis': 'intl', 'intl': 'intl',
+    'hist': 'tarikh', 'heritage': 'tarikh',
+    'fest': 'myth',
+}
+
+SAKHT_MISSING_BLUEPRINTS = {
+    'econ': [
+        ('نقشهٔ مهار تورم بدون شوکِ فقرزا (جای خالی طرح اجرایی)', 'برنامهٔ مرحله‌ای مهار نقدینگی، استقلال بانک مرکزی و حفظ سپرده‌های مردم عادی در ۹۰ روز نخست.', '../core/library.html?disc=econ#needs'),
+        ('طرح اصلاح صندوق‌های بازنشستگی و یارانه (جای خالی طرح اجرایی)', 'تضمین پرداخت بی‌وقفهٔ حقوق بازنشستگان و تبدیل یارانهٔ پنهان انرژی به حمایت شفاف خانوار.', '../core/library.html?disc=econ#needs'),
+    ],
+    'env': [
+        ('برنامهٔ احیای آب، کشاورزی کم‌آب‌بر و انرژی خورشیدی (جای خالی طرح اجرایی)', 'بازگرداندن تعادل سفره‌های آب بدون بیکاری کشاورزان و رفع ناترازی برق و گاز.', '../core/library.html?disc=env#needs'),
+    ],
+    'law': [
+        ('نقشهٔ عدالت انتقالی فردمحور و اصلاح پلیس و قضا (جای خالی طرح اجرایی)', 'دادرسی عادلانه برای آمران شکنجه و فساد، همراه با تضمین امنیت شغلی برای بدنهٔ اداری عادی و منع پاک‌سازی جمعی.', '../core/library.html?disc=law#needs'),
+    ],
+    'edu': [
+        ('طرح بازسازی مدارس مناطق محروم و بازگشت نخبگان (جای خالی طرح اجرایی)', 'بهبود معیشت معلمان، برنامهٔ درسی غیرایدئولوژیک و پیوند شبکهٔ متخصصان خارج و داخل.', '../core/library.html?disc=edu#needs'),
+    ],
 }
 
 def classify_sakht_text(text):
@@ -802,7 +877,7 @@ def build_sakht_layer4():
                 f'<div class="meta"><span class="tag">صندلی تخصصی</span>'
                 f'<span class="tag">{fa(ntasks)} کارِ مشخص</span></div>'
                 f'<h3>{E(s.get("k", ""))}</h3>'
-                f'<p>{E((s.get("who") or s.get("why") or "")[:165])}</p></a>'
+                f'<p>{E(cut_word(s.get("who") or s.get("why") or "", 165))}</p></a>'
             )
         for org in orgs:
             t = org.get('t') or org.get('k') or org.get('name') or ''
@@ -810,7 +885,7 @@ def build_sakht_layer4():
             cards.append(
                 f'<a class="card" href="index.html">'
                 f'<div class="meta"><span class="tag">نهاد ضروری ساخت ایران</span></div>'
-                f'<h3>{E(t)}</h3><p>{E(desc[:165])}</p></a>'
+                f'<h3>{E(t)}</h3><p>{E(cut_word(desc, 165))}</p></a>'
             )
         for ln in lanes:
             first_step = ''
@@ -821,10 +896,12 @@ def build_sakht_layer4():
                 f'<a class="card" href="day.html">'
                 f'<div class="meta"><span class="tag">نقشهٔ روزِ بعد</span></div>'
                 f'<h3>مسیرِ {E(ln.get("k", ""))}</h3>'
-                f'<p>{E((ln.get("d") or "") + (" — " + first_step if first_step else ""))}</p></a>'
+                f'<p>{E(cut_word((ln.get("d") or "") + (" — " + first_step if first_step else ""), 180))}</p></a>'
             )
 
+        extra_cnt = 0
         if did == 'phil':
+            extra_cnt = 2
             cards.append(
                 '<a class="card" href="constitution.html#L3">'
                 '<div class="meta"><span class="tag">میثاق مدنی · قانون اساسی</span></div>'
@@ -837,6 +914,14 @@ def build_sakht_layer4():
                 '<h3>چرا باید از قانون اطاعت کرد و مرز آزادی کجاست؟</h3>'
                 '<p>مسیر گام‌به‌گامِ اندیشهٔ سیاسی و اخلاق عمومی برای شهروندان و قانون‌گذاران.</p></a>'
             )
+        for bt, bd, bu in SAKHT_MISSING_BLUEPRINTS.get(did, []):
+            cards.append(
+                f'<a class="card" href="{E(bu)}" style="border-style:dashed;border-color:var(--warn)">'
+                f'<div class="meta"><span class="badge gap">جای خالی · طرح اجرایی</span></div>'
+                f'<h3>{E(bt)}</h3><p>{E(bd)}</p></a>'
+            )
+        tot_items = len(seats) + len(orgs) + len(lanes) + extra_cnt
+        pills[-1] = f'<a href="#d-{did}">{E(d["name"])}<b>{fa(tot_items) if tot_items else "جای خالی"}</b></a>'
         body = f'<div class="grid">{"".join(cards)}</div>' if cards else (
             f'<div class="gap-box">هنوز صندلی تخصصی یا نهادِ مشخصی برای <b>{E(d["name"])}</b> در نقشهٔ فردا ثبت نشده است. '
             f'<a href="../core/contribute.html">پیشنهاد یا همکاری تخصصی ←</a></div>'
@@ -847,9 +932,10 @@ def build_sakht_layer4():
             f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان و رزومه‌های لازمِ {E(d["name"])} ←</a>'
             f'</div>'
         )
+        badge_txt = f'{fa(len(seats))} صندلی · {fa(len(orgs))} نهاد · {fa(len(lanes))} مسیر' + (f' · {fa(extra_cnt)} میثاق' if extra_cnt else '')
         secs.append(
-            f'<section class="disc-sec{" is-gap" if not cards else ""}" id="d-{did}" style="--dc:{d["color"]}">'
-            f'<div class="disc-h"><h2>{E(d["name"])} <span class="badge">{fa(len(seats))} صندلی · {fa(len(orgs))} نهاد · {fa(len(lanes))} مسیر روز بعد</span></h2>'
+            f'<section class="disc-sec{" is-gap" if not tot_items else ""}" id="d-{did}" style="--dc:{d["color"]}">'
+            f'<div class="disc-h"><h2>{E(d["name"])} <span class="badge">{badge_txt}</span></h2>'
             f'<a class="tag" href="../iran/problems.html#d-{did}" style="text-decoration:none">مشکل‌های این رشته در لایهٔ ۳ ←</a></div>'
             f'<p class="disc-sub">{E(d["desc"])}</p>{body}{disc_actions}</section>'
         )
@@ -945,11 +1031,28 @@ def build_sakht_layer4():
     </div>
   </section>
 
+  <section class="disc-sec" id="guarantees-box" style="--dc:#2F6B4F">
+    <div class="disc-h"><h2>تضمین‌های صریحِ روزِ بعد برای دو نگرانیِ بزرگ مردم (کارمندان و کاسبان)</h2><span class="badge">منشور آرامش گذار · ضدِ فروپاشی</span></div>
+    <p class="disc-sub">بزرگ‌ترین ترسِ میلیون‌ها شهروندِ عادی در هر گذار سیاسی، بی‌نظمیِ معیشتی و انتقامِ کور است. علمِ گذارهای موفق (از جمله تجربه‌های اسپانیا، لهستان و آفریقای جنوبی · منبع: Linz &amp; Stepan، ICTJ و بانک جهانی) نشان می‌دهد بدون این دو تضمینِ کتبی، بدنهٔ جامعه به گذار اعتماد نمی‌کند:</p>
+    <div class="grid">
+      <div class="card" style="border-inline-start:4px solid #0A6B60">
+        <div class="meta"><span class="tag">برای کارمندان، پرستاران، معلمان و سربازان وظیفه</span></div>
+        <h3>۱ · منشور امنیت شغلی و عدالتِ فردمحور (منع پاک‌سازی جمعی)</h3>
+        <p>تداومِ بی‌وقفهٔ حقوق و بازنشستگیِ کارمندانِ فنی، کادر درمان، معلمان، کارمندان بانک و بدنهٔ اداریِ عادی تضمین می‌شود. رسیدگیِ قضایی صرفاً <b>فردمحور و با دادگاه علنی</b> برای آمران شکنجه و اختلاس است؛ هیچ‌کس به صرفِ کارمندیِ دولت قبلی اخراج یا مجازات جمعی نمی‌شود. (<a href="constitution.html#L2">اصل ۱۳ قانون اساسی ←</a>)</p>
+      </div>
+      <div class="card" style="border-inline-start:4px solid #B45309">
+        <div class="meta"><span class="tag">برای کسبه، کارگران، بازنشستگان و خانواده‌ها</span></div>
+        <h3>۲ · سپر ۹۰ روزهٔ معیشت، سپرده‌های بانکی و زنجیرهٔ نان و دارو</h3>
+        <p>سپرده‌های بانکیِ شهروندانِ عادی کاملاً مصون می‌ماند؛ فقط حساب‌های رانتی و تحریمی با حکم قضایی قفل می‌شوند. برق، آب، گاز، دارو، نان و پرداختِ یارانه و مستمریِ بازنشستگان خطِ قرمزِ ۷۲ ساعت اول است تا هیچ شوک فقرزایی رخ ندهد. (<a href="constitution.html#L4">اصل ۱۴ قانون اساسی ←</a>)</p>
+      </div>
+    </div>
+  </section>
+
   <section class="disc-sec" id="constitution-box" style="--dc:#0A6B60">
     <div class="disc-h"><h2>فصل ۲ · کارگاه نوشتن قانون اساسی ایران به زبان ساده</h2><span class="badge">مشارکت شهروندی · رأی و کمیتهٔ علمی</span></div>
-    <p class="disc-sub">همهٔ لایه‌ها، اصل‌ها و تبصره‌های قانون اساسی با داستان‌های واقعی، تلهٔ واژه‌های مبهم، نقشهٔ ۱۲ علم لازم، رأی ۴گانه (موافق/مخالف/ممتنع/کمیتهٔ علمی) و پیشنهاد اصل جدید.</p>
+    <p class="disc-sub">همهٔ لایه‌ها، اصل‌ها و تبصره‌های قانون اساسی (شامل اصل ۱۳ عدالت انتقالی فردمحور و اصل ۱۴ امنیت معیشتی و بازنشستگی) با داستان‌های واقعی، تلهٔ واژه‌های مبهم، نقشهٔ ۱۲ علم لازم، رأی ۴گانه و پیشنهاد اصل جدید.</p>
     <div class="grid">
-      <a class="card" href="constitution.html"><h3>ورود به کارگاه قانون اساسی (۶ لایه + ۱۲ اصل) ←</h3><p>خواندن هر اصل به زبان ساده و داستان، رأی دادن و دیدن شواهد علمی.</p></a>
+      <a class="card" href="constitution.html"><h3>ورود به کارگاه قانون اساسی (۶ لایه + ۱۴ اصل) ←</h3><p>خواندن هر اصل به زبان ساده و داستان، رأی دادن و دیدن شواهد علمی.</p></a>
       <a class="card" href="constitution.html#committee"><h3>کمیتهٔ بررسی علمی و سنجش عواقب ←</h3><p>پرونده‌هایی که شهروندان برای جمع‌آوری علم و سنجش عواقب ارجاع داده‌اند.</p></a>
       <a class="card" href="constitution.html#propose"><h3>پیشنهاد اصل یا تبصرهٔ جدید ←</h3><p>ثبت اصل تازه با داستان واقعی زندگی روزمره روی دستگاه خودت.</p></a>
     </div>
@@ -1179,7 +1282,7 @@ def build_hamyari_page():
   }};
   $("btnCopyAll").onclick=async()=>{{
     const a=load(); if(!a.length){{$("inMsg").textContent="فهرست خالی است.";return;}}
-    try{{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="کل فهرست کپی شد؛ می‌توانی همین‌جا در چت بفرستی.";}}
+    try{{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="کل فهرست کپی شد؛ می‌توانی در صفحهٔ مشارکت یا گیت‌هاب ثبتش کنی.";}}
     catch(_){{$("inMsg").textContent="کپی خودکار ممکن نبود.";}}
   }};
   $("btnClearAll").onclick=()=>{{save([]); render(); $("inMsg").textContent="فهرست این مرورگر پاک شد.";}};
