@@ -6,7 +6,7 @@
 
 ## Ganjoor No
 
-**Priority:** 4 · **Mode:** maintenance · **Progress:** ██████░░░░ 62% (8/13 issues closed) · **Total effort:** 56 h
+**Priority:** 4 · **Mode:** maintenance · **Progress:** ███████░░░ 69% (9/13 issues closed) · **Total effort:** 56 h
 
 **Direction.** A small, coherent Persian poetry reader in one version: fewer pages with a shared layout and fixed back link, timeline + map as one tool with two views, and the data.json teaching layer reused as tools that follow the viz rules.
 
@@ -15,7 +15,7 @@
 | Milestone | Effort | Done | Progress |
 |---|---:|---:|---|
 | M0 — Page decisions already done | 14 h | 14 h | ██████████ 100% (4/4) |
-| M1 — One version | 18 h | 17 h | ████████░░ 80% (4/5) |
+| M1 — One version | 18 h | 18 h | ██████████ 100% (5/5) |
 | M2 — Teaching-layer tools from data.json | 24 h | 0 h | ░░░░░░░░░░ 0% (0/4) |
 
 ```mermaid
@@ -32,7 +32,7 @@ gantt
     section M1 One version
     Merge useful parts of import/ganjoor-no-anonymo… (10h) :done, ganjoorM11, 14, 24
     Review & merge consolidation PR (2h) :done, ganjoorM12, 24, 26
-    Delete import/ganjoor-no-anonymous branch after… (1h) :ganjoorM13, 26, 27
+    Delete import/ganjoor-no-anonymous branch after… (1h) :done, ganjoorM13, 26, 27
     Fix the poet count (242 in DATA.md vs the live … (2h) :done, ganjoorM14, 27, 29
     Re-test the page shown when the Ganjoor server … (3h) :done, ganjoorM15, 29, 32
     section M2 Teaching-layer tools from data.json
@@ -55,13 +55,12 @@ gantt
 
 ### Next (unblocked)
 
-- `M1.3` [Delete import/ganjoor-no-anonymous branch after merge](https://github.com/MaryamJaberi/ganjoor-no-new/issues/20) — 1 h, claude
 - `M2.1` [Show verse meanings from data.json on the poem page](https://github.com/MaryamJaberi/ganjoor-no-new/issues/23) — 8 h, claude
 - `M2.2` [Build a lexicon tool from data.json](https://github.com/MaryamJaberi/ganjoor-no-new/issues/24) — 8 h, claude
+- `M2.3` [Build a poetic forms tool from data.json](https://github.com/MaryamJaberi/ganjoor-no-new/issues/25) — 6 h, claude
 
 ### Blockers / waiting on Maryam
 
-- Deleting the old import branch waits for the owner's yes
 - `M2.4` [Review the teaching-layer tools](https://github.com/MaryamJaberi/ganjoor-no-new/issues/26)
 
 ### M0 — Page decisions already done
@@ -83,7 +82,7 @@ _Only `main` carries the site: the useful newer parts of the import branch are m
 |---|---:|:-:|:-:|---|:-:|
 | `M1.1` [Merge useful parts of import/ganjoor-no-anonymous into main](https://github.com/MaryamJaberi/ganjoor-no-new/issues/18) | 10 h | M | claude | — | ✅ |
 | `M1.2` [Review & merge consolidation PR](https://github.com/MaryamJaberi/ganjoor-no-new/issues/19) | 2 h | S | maryam | [ganjoor-no-new#18](https://github.com/MaryamJaberi/ganjoor-no-new/issues/18) | ✅ |
-| `M1.3` [Delete import/ganjoor-no-anonymous branch after merge](https://github.com/MaryamJaberi/ganjoor-no-new/issues/20) | 1 h | S | claude | [ganjoor-no-new#19](https://github.com/MaryamJaberi/ganjoor-no-new/issues/19) | ⬜ |
+| `M1.3` [Delete import/ganjoor-no-anonymous branch after merge](https://github.com/MaryamJaberi/ganjoor-no-new/issues/20) | 1 h | S | claude | [ganjoor-no-new#19](https://github.com/MaryamJaberi/ganjoor-no-new/issues/19) | ✅ |
 | `M1.4` [Fix the poet count (242 in DATA.md vs the live count)](https://github.com/MaryamJaberi/ganjoor-no-new/issues/21) | 2 h | S | claude | [ganjoor-no-new#19](https://github.com/MaryamJaberi/ganjoor-no-new/issues/19) | ✅ |
 | `M1.5` [Re-test the page shown when the Ganjoor server errors](https://github.com/MaryamJaberi/ganjoor-no-new/issues/22) | 3 h | S | claude | [ganjoor-no-new#19](https://github.com/MaryamJaberi/ganjoor-no-new/issues/19) | ✅ |
 

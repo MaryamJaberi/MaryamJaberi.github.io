@@ -42,11 +42,11 @@ The four page changes decided in the brief:
 
 - **`data.json` teaching layer.** Verse meanings (14 poems), `lexicon` (11 words) and `forms` (5) are not read by any page yet. Decision (2026-12-04): reuse them as tools; see milestone M2 in [ROADMAP.md](ROADMAP.md). Only `events` is used today, on the timeline.
 - **Pruning and merging in general** (brief: "extra things get pruned, every mergeable page gets merged"). The four named changes above are done; no further list exists.
-- **Old branch `import/ganjoor-no-anonymous`** (one commit, `cd10035`). Its useful parts were merged on 2026-12-08 ([PR 13](https://github.com/MaryamJaberi/ganjoor-no-new/pull/13)); the branch itself is still on GitHub and can be deleted.
 - **No automated tests in this repo.** The crawler and the user-path test live in the site repo (`maryamjaberi.github.io/tests/`).
 
 ## Fixed on 2026-12-24
 
+- One version only: the old branch `import/ganjoor-no-anonymous` (last commit `cd10035cc50656c5587fb2ac133004b20564eb43`) was deleted. Its useful parts were merged on 2026-12-08 ([PR 13](https://github.com/MaryamJaberi/ganjoor-no-new/pull/13)).
 - Home timeline: 12 of the 16 poet links opened a different poet (Rudaki opened Jami, for example). Ids and years now match Ganjoor.
 - Home previews: most sample verses and Safarnameh quotes were not in Ganjoor's text of the named poet, and some verses had the wrong metre. All were replaced or confirmed, and Naser Khosrow's journey now starts in Marv, as in his book.
 - Home timeline on phones: names, years and bars no longer overlap.

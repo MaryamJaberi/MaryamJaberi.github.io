@@ -15,7 +15,7 @@ A Persian reader who loves poetry but is not a specialist — on a phone as ofte
 - The pruning list is closed: every page left either answers its own question or has been merged or removed, and Maryam has signed off the list.
 - Every page uses the shared layout with the fixed back link.
 - Every visualization follows [docs/viz-rules.fa.md](docs/viz-rules.fa.md): whole picture first, then pan/zoom; RTL; Persian numerals; sourced.
-- There is one version: the useful newer parts of `import/ganjoor-no-anonymous` are merged into `main` through a PR that lists every deletion, redundant files are removed, and the import branch is deleted after the merge. *(Merged 2026-12-08, PR 13. The import branch still exists.)*
+- There is one version: the useful newer parts of `import/ganjoor-no-anonymous` are merged into `main` through a PR that lists every deletion, redundant files are removed, and the import branch is deleted after the merge. *(Merged 2026-12-08, PR 13. Import branch deleted 2026-12-24.)*
 - Timeline and map stay one tool with two views (`#/tree` and `#/map`, switched by the view links).
 - The `data.json` teaching layer (verse meanings, lexicon, forms) is reused as tools that follow the viz rules; nothing in it stays unused.
 - The external tests pass on phone and desktop widths. *(The original wording asked for light and dark themes; the site has only a light theme.)*
@@ -24,7 +24,7 @@ A Persian reader who loves poetry but is not a specialist — on a phone as ofte
 
 | Metric | Target | How measured | Baseline (2026-12-04) | Now (2026-12-24) |
 |---|---|---|---|---|
-| Versions of the site (branches with their own `app.js`) | 1 (`main` only) | `git branch -a`; the import branch is gone after the consolidation PR merges | 2 (`main`, `import/ganjoor-no-anonymous`) | 1 in use; the old import branch is still on GitHub |
+| Versions of the site (branches with their own `app.js`) | 1 (`main` only) | `git branch -a`; the import branch is gone after the consolidation PR merges | 2 (`main`, `import/ganjoor-no-anonymous`) | 1 (`main` only) |
 | `data.json` teaching-layer sections used by a tool | 3 of 3 (verse meanings, lexicon, forms) | Each section is read by a page reachable from `#/discover` | 0 of 3 | 0 of 3 |
 | Number of top-level pages/tools | Fewer than today, and every remaining one on a list Maryam approved | Count routes in `render()` that render a page (not redirects) | 18 distinct pages (`#/about` and `#/data` count as one), plus 3 redirects (`faal`, `words`, `layers`) | Unchanged |
 | Visualizations that open showing the whole picture without scrolling or zooming | 100% | Manual check of each viz at 1300 px and 390 px | Not measured yet | Not measured yet |
@@ -34,7 +34,7 @@ A Persian reader who loves poetry but is not a specialist — on a phone as ofte
 
 ## Decisions (2026-12-04)
 
-1. **One version only** (done 2026-12-08 except deleting the branch; `landing.html` was dropped at Maryam's request). The useful newer parts of `import/ganjoor-no-anonymous` (`app.js`, `landing.html`, etc.) are merged into `main` through one PR that lists every file it deletes. Redundant and extra files are removed. After that PR is merged, the import branch is deleted.
+1. **One version only** (done: merged 2026-12-08, branch deleted 2026-12-24; `landing.html` was dropped at Maryam's request). The useful newer parts of `import/ganjoor-no-anonymous` (`app.js`, `landing.html`, etc.) are merged into `main` through one PR that lists every file it deletes. Redundant and extra files are removed. After that PR is merged, the import branch is deleted.
 2. **Timeline + map stay as they are:** one tool with two views (two addresses, linked by the view switch).
 3. **The `data.json` teaching layer is reused**, not removed: verse meanings, lexicon and forms become tools, following [docs/viz-rules.fa.md](docs/viz-rules.fa.md).
 
