@@ -15,6 +15,7 @@ const PRECACHE = [
   "./core/story-kit.js",
   "./core/share-card.js",
   "./psy/topics/crisis.html",
+  "./psy/collage-guilt.html",
   "./core/literacy.html",
   "./core/hamyari.html",
   "./core/sofreh.html",

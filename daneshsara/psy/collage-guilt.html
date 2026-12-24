@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فیلم کوتاهِ کلاژِ حسی: حسِ گناهِ کاشته‌شده | ویکی روان‌شناسی | دانش‌سرا</title>
+<meta name="description" content="تجربهٔ کوتاه و همدلانهٔ کلاژِ کاغذی دربارهٔ حسِ گناهِ بی‌دلیل در روابط کنترل‌گر و گس‌لایتینگ — با پخش زنده، موسیقی آرام، آینهٔ ۳۰ ثانیه‌ای، دانلود ویدیو برای یوتیوب/ریلز و ورود به ابزارهای دانش‌سرا.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
+
+.cinema-grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:28px}
+@media(max-width:860px){.cinema-grid{grid-template-columns:1fr}}
+
+/* 9:16 Vertical Collage Cinema Frame */
+.stage-card{background:var(--surface);border:1.5px solid var(--line-strong);border-radius:22px;padding:12px;box-shadow:0 12px 34px rgba(28,25,21,.08);display:grid;gap:10px}
+.cv-wrap{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#F7F4EF;cursor:pointer}
+.cv-wrap canvas{width:100%;height:100%;display:block}
+.play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(28,25,21,.22),rgba(28,25,21,.46));transition:opacity .25s}
+.play-overlay.gone{opacity:0;pointer-events:none}
+.big-play{width:76px;height:76px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:rgba(10,107,96,.92);color:#fff;font-size:1.8rem;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 26px rgba(0,0,0,.3);padding-inline-start:4px}
+.big-play:hover{transform:scale(1.06)}
+
+.c-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cbtn{font:inherit;font-size:.8rem;font-weight:700;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.cbtn.pri{background:#0A6B60;border-color:#0A6B60;color:#fff}
+.cbtn.rec{border-color:#B4532A;color:#B4532A;background:color-mix(in srgb,#B4532A 8%,var(--surface))}
+.cbtn.rec.on{background:#B4532A;color:#fff}
+.cbtn:hover{border-color:var(--primary)}
+.c-time{margin-inline-start:auto;font-size:.76rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.rec-msg{font-size:.78rem;color:var(--ink-2);line-height:1.7;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,#B4532A 8%,var(--paper));display:none}
+.rec-msg.on{display:block}
+
+/* Side Story & Chapters */
+.info-col{display:grid;gap:16px;align-content:start}
+.hero-card{background:linear-gradient(135deg,color-mix(in srgb,#B4532A 8%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,#B4532A 28%,var(--line));border-radius:20px;padding:22px 22px;display:grid;gap:10px}
+.kicker{display:inline-flex;width:fit-content;font-size:.76rem;font-weight:800;padding:3px 12px;border-radius:999px;color:#B4532A;background:color-mix(in srgb,#B4532A 12%,var(--paper));border:1px solid color-mix(in srgb,#B4532A 34%,var(--line))}
+.hero-card h1{margin:0;font-size:clamp(1.45rem,3.4vw,2.05rem);line-height:1.35}
+.hero-card p{margin:0;font-size:.94rem;line-height:1.95;color:var(--ink-2)}
+
+.scene-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:7px}
+.sp{text-align:right;font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;display:grid;gap:2px;transition:.14s}
+.sp b{font-size:.83rem;color:var(--ink)}
+.sp small{font-size:.73rem;color:var(--ink-3)}
+.sp.on{border-color:#0A6B60;background:color-mix(in srgb,#0A6B60 10%,var(--surface));box-shadow:0 2px 10px rgba(10,107,96,.1)}
+.sp.on b{color:#0A6B60}
+
+/* Empathetic 30-second Mirror */
+.mirror-card{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid #0A6B60;border-radius:18px;padding:18px 20px;display:grid;gap:12px}
+.mirror-card h2{margin:0;font-size:1.14rem}
+.mirror-card p{margin:0;font-size:.88rem;line-height:1.9;color:var(--ink-2)}
+.mq{display:grid;gap:8px}
+.mitem{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:.86rem;line-height:1.8}
+.mitem input{margin-top:5px;width:18px;height:18px;accent-color:#0A6B60;flex:none;cursor:pointer}
+.mres{padding:12px 15px;border-radius:12px;background:color-mix(in srgb,#0A6B60 8%,var(--paper));border:1px solid color-mix(in srgb,#0A6B60 32%,var(--line));font-size:.88rem;line-height:1.9;color:var(--ink-2)}
+.mres b{color:var(--ink)}
+
+/* Deep Empathy Reader (6 scenes expanded) */
+.story-sec{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:22px;display:grid;gap:14px}
+.story-sec h2{margin:0;font-size:1.22rem}
+.s-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.sc{padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--sc,#0A6B60);background:var(--paper);display:grid;gap:6px;align-content:start}
+.sc img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 38%;border-radius:10px;border:1px solid var(--line)}
+.sc span{font-size:.73rem;font-weight:800;color:var(--sc,#0A6B60)}
+.sc b{font-size:.95rem;color:var(--ink);line-height:1.5}
+.sc p{margin:0;font-size:.83rem;line-height:1.88;color:var(--ink-2)}
+
+.cta-strip{display:flex;flex-wrap:wrap;gap:9px;padding:16px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,#0A6B60 35%,var(--line));background:color-mix(in srgb,#0A6B60 6%,var(--surface));align-items:center}
+.cta-strip a{font-size:.86rem;font-weight:700;padding:8px 16px;border-radius:999px;text-decoration:none;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)}
+.cta-strip a.pri{background:#0A6B60;border-color:#0A6B60;color:#fff}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="psy">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ علم</a><i class="ds-mid">›</i><a class="ds-mid" href="../psy/">ویکی روان‌شناسی</a><i>›</i><a href="../psy/#subs">کتاب‌ها و موضوع‌ها</a><i>›</i><b>فیلم کوتاهِ کلاژِ حسی: حسِ گناهِ کاشته‌شده</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <div class="cinema-grid">
+    <!-- Left/Top: 9:16 Live Animated Paper-Collage Cinema -->
+    <div class="stage-card">
+      <div class="cv-wrap" id="cvWrap" title="کلیک برای پخش یا مکث">
+        <canvas id="cv" width="720" height="1280" aria-label="فیلم کوتاه کلاژ حسی: حس گناه کاشته‌شده"></canvas>
+        <div class="play-overlay" id="overlay">
+          <button type="button" class="big-play" id="bigPlay" aria-label="پخش فیلم کلاژ حسی">▶</button>
+        </div>
+      </div>
+      <div class="c-bar">
+        <button type="button" class="cbtn pri" id="btnPlay">▶ پخش (۵۴ ثانیه)</button>
+        <button type="button" class="cbtn" id="btnMute">🔊 صدا روشن</button>
+        <button type="button" class="cbtn" id="btnRestart">↺</button>
+        <span class="c-time" id="timeLbl">۰:۰۰ / ۰:۵۴</span>
+      </div>
+      <div class="c-bar">
+        <button type="button" class="cbtn rec" id="btnExport">🎬 ضبط و دانلود ویدیو برای یوتیوب / ریلز</button>
+        <button type="button" class="cbtn" data-ds-share-card="1">📤 کارت تصویری</button>
+      </div>
+      <div class="rec-msg" id="recMsg"></div>
+    </div>
+
+    <!-- Right: Story Context, 6 Scene Jumpers, and 30-Second Empathy Mirror -->
+    <div class="info-col">
+      <header class="hero-card">
+        <span class="kicker">سینمای کلاژِ حسی · قسمت ۱ از سریِ «این حس را کامل حس کن»</span>
+        <h1>حسِ گناهِ کاشته‌شده: چرا بعد از یک «نه» ساده مثل مجرم عذاب وجدان می‌گیری؟</h1>
+        <p>بعضی زخم‌ها را با تعریفِ کتابی نمی‌شود فهمید؛ اول باید همان سنگینیِ روی سینه را شناخت و دید تنها نیستی. این فیلمِ کوتاهِ ۵۴ ثانیه‌ای با ۶ کلاژِ کاغذیِ دست‌ساز و موسیقی آرام ساخته شده تا اول آن احساس را صمیمی لمس کنی، بعد فرق «وجدانِ سالم» و «گناهِ کاشته‌شده» را ببینی و آخرش بروی سراغ ابزارِ ۲ دقیقه‌ایِ دانش‌سرا.</p>
+      </header>
+
+      <div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--ink-3);margin-bottom:7px">۶ پردهٔ فیلم (روی هر پرده بزن تا مستقیم همان صحنه پخش شود):</div>
+        <div class="scene-pills" id="scenePills"></div>
+      </div>
+
+      <section class="mirror-card" aria-label="آینهٔ ۳۰ ثانیه‌ای وجدان سالم یا گناه کاشته‌شده">
+        <h2>🪞 آینهٔ ۳۰ ثانیه‌ای: این حسِ گناهِ الان مالِ توست یا کاشته شده؟</h2>
+        <p>به آخرین باری فکر کن که بعد از یک مکالمه دلت سنگین شد. هرکدام که برایت آشناست تیک بزن:</p>
+        <div class="mq" id="mList">
+          <label class="mitem"><input type="checkbox" value="1"><span>فقط گفتم «خسته‌ام»، «نمی‌توانم» یا «این حرف ناراحتم کرد» — ولی آخرش من عذرخواهی کردم.</span></label>
+          <label class="mitem"><input type="checkbox" value="1"><span>با خودم فکر می‌کنم «شاید واقعاً خیلی حساسم یا بد برداشت کردم»، در حالی که دقیقاً یادم هست چه گفت.</span></label>
+          <label class="mitem"><input type="checkbox" value="1"><span>وقتی مرزی می‌گذارم، با قهرِ سرد، سکوتِ سنگین یا یادآوریِ محبت‌های قدیمی مجازات می‌شوم.</span></label>
+        </div>
+        <div class="mres" id="mRes">یک یا چند مورد بالا را تیک بزن تا همین الان روشن شود با چه الگویی روبه‌رویی.</div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Deep Empathetic Reading of All 6 Scenes -->
+  <section class="story-sec" aria-label="شرح همدلانه و علمی ۶ صحنه">
+    <h2>پشتِ هر صحنهٔ این کلاژ چه اتفاقی در روان و جامعه می‌افتد؟</h2>
+    <div class="s-cards" id="storyCards"></div>
+  </section>
+
+  <!-- Direct Warm Bridge to Interactive Tools -->
+  <div class="cta-strip">
+    <span style="font-weight:800;font-size:.94rem;color:var(--ink)">قدمِ بعدیِ آرام و امنِ تو (بی‌نام و بدون ثبت‌نام):</span>
+    <a class="pri" href="narcissism.html#lab-pulse">ورود به نبض‌سنج ۶۰ ثانیه‌ایِ خودشیفتگی و کنترل ←</a>
+    <a href="narcissism.html#lab-script">کارگاه زندهٔ جملهٔ مرزگذاری ←</a>
+    <a href="relations.html">پروندهٔ روابط سالم، مرزها و سوگ ←</a>
+    <a href="../simorgh/sim.html">الگوی کنترل و تلهٔ سکوت در جامعه (سیمرغ) ←</a>
+  </div>
+</main>
+
+<script>
+(() => {
+  const SCENES = [
+    {
+      id: 1, img: "media/collage-guilt/s1.jpg", dur: 9, color: "#B4532A",
+      tag: "۱ · سنگینیِ بی‌نام",
+      title: "سنگینیِ بعد از یک «نه» ساده",
+      lines: ["یک «نه» کوچک گفتی… یا فقط گفتی «الان خسته‌ام».", "ولی دو ساعت است مثلِ یک مجرم روی سینه‌ات سنگینی نشسته."],
+      zoom: [1.0, 1.07], panX: [0, -10], panY: [0, -8],
+      chord: [146.83, 220.00, 261.63, 329.63], // Dm9 tender
+      deep: "در روابط سالم، «نه» گفتن ممکن است طرف مقابل را کمی ناراحت کند ولی حسِ جرم نمی‌سازد. اگر بعد از دفاع از یک نیازِ ساده (خواب، زمان، احترام) دچار تپش قلب و عذاب وجدانِ شدید می‌شوی، بدنت به یک الگوی تنبیهِ عاطفی شرطی شده است."
+    },
+    {
+      id: 2, img: "media/collage-guilt/s2.jpg", dur: 9, color: "#8A4A6B",
+      tag: "۲ · چرخاندنِ آینه",
+      title: "تو از دردت گفتی، ولی تو عذرخواهی کردی",
+      lines: ["تو دربارهٔ دردت حرف زدی…", "ولی آخرِ مکالمه تو داری عذرخواهی می‌کنی که چرا «حساسی»."],
+      zoom: [1.06, 1.0], panX: [-12, 8], panY: [-6, 6],
+      chord: [116.54, 174.61, 220.00, 293.66], // Bbmaj7
+      deep: "این تاکتیک در روان‌شناسی DARVO (انکار، حمله و وارونه‌کردن جای قربانی و مقصر) نام دارد. به‌جای شنیدنِ گلهٔ تو، بحث را می‌برند به اینکه «لحنت بد بود» یا «تو زیادی حساسی» تا تو فراموش کنی اصلِ ماجرا چه بود."
+    },
+    {
+      id: 3, img: "media/collage-guilt/s3.jpg", dur: 9, color: "#6A4C93",
+      tag: "۳ · ترازوی کج",
+      title: "وجدانِ سالم در برابر گناهِ کاشته‌شده",
+      lines: ["این احساسِ گناه، وجدانِ سالم نیست؛ یک گناهِ کاشته‌شده است.", "هر وقت مرزت را می‌بندی، سکوتِ سرد مثل جریمه روی دوشت می‌افتد."],
+      zoom: [1.0, 1.06], panX: [8, -8], panY: [4, -6],
+      chord: [196.00, 233.08, 293.66, 349.23], // Gm7
+      deep: "وجدانِ سالم می‌گوید: «من اشتباه کردم و می‌توانم جبران کنم.» اما گناهِ کاشته‌شده می‌گوید: «من حق ندارم نیاز داشته باشم؛ اگر او ناراحت است یعنی من آدم بدی‌ام.» سکوتِ سرد و قهرِ طولانی دقیقاً همین ترازو را کج نگه می‌دارد."
+    },
+    {
+      id: 4, img: "media/collage-guilt/s4.jpg", dur: 9, color: "#2A6F7A",
+      tag: "۴ · از خانه تا جامعه",
+      title: "همان دکمه در خانه، کار و سیاست",
+      lines: ["این الگو فقط در یک رابطه نیست؛ از خانه تا کلِ جامعه می‌رسد.", "هر سیستمِ کنترل‌گر یک دکمه دارد: «اگر اعتراض کنی، تو مقصری»."],
+      zoom: [1.05, 1.0], panX: [-6, 10], panY: [-8, 4],
+      chord: [130.81, 196.00, 246.94, 293.66], // Cmaj9 reflective
+      deep: "از خانوادهٔ اقتدارگرا تا حکومتِ کنترل‌گر، سازوکار یکی است: اول تو را به حافظه و قضاوتِ خودت مشکوک می‌کنند، بعد هزینهٔ «نه» گفتن را بالا می‌برند تا خودت درونت را سانسور کنی. شناخت این الگو هم رابطه‌ات را نجات می‌دهد هم شهر را."
+    },
+    {
+      id: 5, img: "media/collage-guilt/s5.jpg", dur: 9, color: "#0A6B60",
+      tag: "۵ · لحظهٔ نفس کشیدن",
+      title: "ناراحتیِ دیگری از مرزِ تو، تقصیرِ تو نیست",
+      lines: ["یک نفس عمیق بکش و بپرس: واقعاً آسیب زدم، یا از حقِ ساده‌ام دفاع کردم؟", "ناراحتیِ دیگری از مرزِ سالمِ تو، تقصیرِ تو نیست."],
+      zoom: [1.0, 1.08], panX: [0, 0], panY: [8, -10],
+      chord: [174.61, 220.00, 261.63, 329.63], // Fmaj7 warm opening
+      deep: "مرزِ سالم دیوارِ دشمنی نیست؛ درِ خانه‌ای است که می‌گوید کجا «من» تمام می‌شوم و کجا «تو» شروع می‌شوی. حق داری آرام و محترمانه «نه» بگویی و اجازه بدهی طرف مقابل خودش با ناراحتیِ خودش کنار بیاید."
+    },
+    {
+      id: 6, img: "media/collage-guilt/s6.jpg", dur: 9, color: "#2F6B4F",
+      tag: "۶ · قطب‌نمای تو در دانش‌سرا",
+      title: "تنها نیستی — در ۲ دقیقه بسنج و تمرین کن",
+      lines: ["در پروندهٔ «خودشیفتگی و کنترل» دانش‌سرا، ۲۰ پرسش داستانی و ۶ ابزارِ بی‌نام هست.", "در ۲ دقیقه بدون ثبت‌نام ببین چه می‌گذرد و جملهٔ مرزت را تمرین کن."],
+      zoom: [1.05, 1.0], panX: [6, -6], panY: [-4, 4],
+      chord: [130.81, 164.81, 196.00, 246.94, 293.66], // Cmaj9 luminous resolution
+      deep: "دانش‌سرا بدون حساب کاربری، بدون ردیابی و حتی هنگام قطعی اینترنت کنار توست. پایین همین صفحه مستقیم وارد نبض‌سنج ۶۰ ثانیه‌ای یا کارگاه جمله‌های آمادهٔ مرزگذاری شو."
+    }
+  ];
+
+  const TOTAL_DUR = SCENES.reduce((a, s) => a + s.dur, 0);
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const overlay = document.getElementById("overlay"), btnPlay = document.getElementById("btnPlay");
+  const btnMute = document.getElementById("btnMute"), timeLbl = document.getElementById("timeLbl");
+  const recMsg = document.getElementById("recMsg");
+
+  const imgs = SCENES.map(s => { const im = new Image(); im.src = s.img; return im; });
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const fmtT = sec => { const s = Math.max(0, Math.floor(sec)); return fa(Math.floor(s / 60)) + ":" + fa(String(s % 60).padStart(2, "0")); };
+
+  // Build scene jumper pills & story cards
+  const pillsEl = document.getElementById("scenePills");
+  pillsEl.innerHTML = SCENES.map((s, i) =>
+    `<button type="button" class="sp${i === 0 ? " on" : ""}" data-si="${i}"><b>${s.tag}</b><small>${s.title}</small></button>`
+  ).join("");
+  document.getElementById("storyCards").innerHTML = SCENES.map(s =>
+    `<div class="sc" style="--sc:${s.color}"><img src="${s.img}" alt="${s.title}" loading="lazy"><span>${s.tag}</span><b>${s.title}</b><p>${s.deep}</p></div>`
+  ).join("");
+
+  // Soft Web Audio Ambient Felt-Piano Soundtrack
+  let actx = null, masterGain = null, destNode = null, muted = false, lastChordScene = -1;
+  function initAudio() {
+    if (actx) { if (actx.state === "suspended") actx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    actx = new AC();
+    masterGain = actx.createGain();
+    masterGain.gain.value = muted ? 0 : 0.24;
+    masterGain.connect(actx.destination);
+    destNode = actx.createMediaStreamDestination();
+    masterGain.connect(destNode);
+  }
+  function triggerChord(sceneIdx) {
+    if (!actx || sceneIdx === lastChordScene) return;
+    lastChordScene = sceneIdx;
+    const now = actx.currentTime;
+    const freqs = SCENES[sceneIdx].chord;
+    freqs.forEach((f, idx) => {
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      const filt = actx.createBiquadFilter();
+      osc.type = idx === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(f, now);
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(920, now);
+      filt.frequency.exponentialRampToValueAtTime(340, now + 8.5);
+      const start = now + idx * 0.22;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.linearRampToValueAtTime(idx === 0 ? 0.26 : 0.14, start + 0.65);
+      g.gain.exponentialRampToValueAtTime(0.0008, start + 8.8);
+      osc.connect(filt); filt.connect(g); g.connect(masterGain);
+      osc.start(start); osc.stop(start + 9.0);
+    });
+  }
+
+  function wrapLines(text, maxW) {
+    const words = text.split(" ");
+    const out = []; let cur = "";
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (ctx.measureText(test).width > maxW && cur) { out.push(cur); cur = w; }
+      else cur = test;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  function drawSceneImg(idx, progress, alpha) {
+    const im = imgs[idx];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    const s = SCENES[idx];
+    const z = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * progress;
+    // Tactile analog stop-motion micro-breathe at ~2.5fps
+    const tick = Math.floor(progress * 22);
+    const jx = Math.sin(tick * 1.7 + idx) * 1.4;
+    const jy = Math.cos(tick * 2.1 + idx) * 1.2;
+    const px = s.panX[0] + (s.panX[1] - s.panX[0]) * progress + jx;
+    const py = s.panY[0] + (s.panY[1] - s.panY[0]) * progress + jy;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const dw = cv.width * z, dh = cv.height * z;
+    ctx.drawImage(im, (cv.width - dw) / 2 + px, (cv.height - dh) / 2 + py, dw, dh);
+    ctx.restore();
+  }
+
+  function drawFrame(t) {
+    const ct = Math.min(TOTAL_DUR - 0.001, Math.max(0, t));
+    let acc = 0, si = 0;
+    for (let i = 0; i < SCENES.length; i++) {
+      if (ct < acc + SCENES[i].dur) { si = i; break; }
+      acc += SCENES[i].dur;
+    }
+    const localT = ct - acc;
+    const s = SCENES[si];
+    const prog = localT / s.dur;
+
+    ctx.fillStyle = "#F7F4EF";
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    // Crossfade dissolve from previous scene during first 1.0s
+    const fade = 1.0;
+    if (si > 0 && localT < fade) {
+      drawSceneImg(si - 1, 1.0, 1.0);
+      drawSceneImg(si, prog, localT / fade);
+    } else {
+      drawSceneImg(si, prog, 1.0);
+    }
+
+    // Soft warm-paper bottom vignette for legible kinetic Persian captions
+    const grd = ctx.createLinearGradient(0, cv.height * 0.62, 0, cv.height);
+    grd.addColorStop(0, "rgba(247,244,239,0)");
+    grd.addColorStop(0.28, "rgba(247,244,239,0.84)");
+    grd.addColorStop(0.55, "rgba(247,244,239,0.96)");
+    grd.addColorStop(1, "rgba(247,244,239,1)");
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, cv.height * 0.62, cv.width, cv.height * 0.38);
+
+    // Text fade-in/out within scene
+    const tAlpha = Math.min(1, localT / 0.55) * Math.min(1, (s.dur - localT) / 0.45);
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, tAlpha);
+    ctx.direction = "rtl";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+
+    // Top subtle scene pill
+    ctx.font = '700 22px "Vazirmatn", Tahoma, sans-serif';
+    const tagW = ctx.measureText(s.tag).width + 38;
+    const tagY = cv.height * 0.70;
+    ctx.fillStyle = s.color + "1F";
+    ctx.beginPath();
+    ctx.roundRect((cv.width - tagW) / 2, tagY, tagW, 40, 20);
+    ctx.fill();
+    ctx.fillStyle = s.color;
+    ctx.fillText(s.tag, cv.width / 2, tagY + 8);
+
+    // Intimate Persian captions (line 1 appears at 0.2s, line 2 gently appears at 2.1s)
+    let y = tagY + 56;
+    ctx.fillStyle = "#1C1915";
+    ctx.font = '700 31px "Vazirmatn", Tahoma, sans-serif';
+    for (const ln of wrapLines(s.lines[0], cv.width - 86)) {
+      ctx.fillText(ln, cv.width / 2, y);
+      y += 48;
+    }
+    const line2Alpha = Math.max(0, Math.min(1, (localT - 1.8) / 0.7)) * tAlpha;
+    ctx.globalAlpha = line2Alpha;
+    ctx.fillStyle = "#4A453E";
+    ctx.font = '500 28px "Vazirmatn", Tahoma, sans-serif';
+    y += 8;
+    for (const ln of wrapLines(s.lines[1], cv.width - 86)) {
+      ctx.fillText(ln, cv.width / 2, y);
+      y += 44;
+    }
+
+    // Gentle footer signature
+    ctx.globalAlpha = 0.82;
+    ctx.fillStyle = "#0A6B60";
+    ctx.font = '700 20px "Vazirmatn", Tahoma, sans-serif';
+    ctx.fillText("دانش‌سرا · پروندهٔ خودشیفتگی و کنترل (maryamjaberi.github.io/daneshsara)", cv.width / 2, cv.height - 52);
+    ctx.restore();
+
+    // Progress bar at very bottom
+    ctx.fillStyle = "rgba(28,25,21,0.10)";
+    ctx.fillRect(0, cv.height - 8, cv.width, 8);
+    ctx.fillStyle = s.color;
+    ctx.fillRect(0, cv.height - 8, cv.width * (ct / TOTAL_DUR), 8);
+
+    // Sync UI pills & clock
+    timeLbl.textContent = `${fmtT(ct)} / ${fmtT(TOTAL_DUR)}`;
+    pillsEl.querySelectorAll(".sp").forEach((p, idx) => p.classList.toggle("on", idx === si));
+    if (playing) triggerChord(si);
+  }
+
+  let playing = false, curT = 0, lastTs = 0, raf = 0;
+  function loop(ts) {
+    if (!playing) return;
+    if (!lastTs) lastTs = ts;
+    curT += (ts - lastTs) / 1000;
+    lastTs = ts;
+    if (curT >= TOTAL_DUR) {
+      curT = TOTAL_DUR - 0.05;
+      drawFrame(curT);
+      stopPlay(true);
+      return;
+    }
+    drawFrame(curT);
+    raf = requestAnimationFrame(loop);
+  }
+  function startPlay() {
+    initAudio();
+    if (curT >= TOTAL_DUR - 0.2) { curT = 0; lastChordScene = -1; }
+    playing = true; lastTs = 0;
+    overlay.classList.add("gone");
+    btnPlay.textContent = "⏸ مکث";
+    raf = requestAnimationFrame(loop);
+  }
+  function stopPlay(ended) {
+    playing = false; cancelAnimationFrame(raf);
+    btnPlay.textContent = ended ? "↺ پخش دوباره" : "▶ ادامهٔ پخش";
+    if (ended) overlay.classList.remove("gone");
+  }
+
+  document.getElementById("bigPlay").onclick = startPlay;
+  document.getElementById("cvWrap").onclick = e => { if (e.target.id === "bigPlay") return; playing ? stopPlay(false) : startPlay(); };
+  btnPlay.onclick = () => playing ? stopPlay(false) : startPlay();
+  document.getElementById("btnRestart").onclick = () => { curT = 0; lastChordScene = -1; drawFrame(0); startPlay(); };
+  btnMute.onclick = () => {
+    muted = !muted;
+    if (masterGain && actx) masterGain.gain.setTargetAtTime(muted ? 0 : 0.24, actx.currentTime, 0.08);
+    btnMute.textContent = muted ? "🔇 بی‌صدا" : "🔊 صدا روشن";
+  };
+  pillsEl.addEventListener("click", e => {
+    const p = e.target.closest("[data-si]"); if (!p) return;
+    const idx = Number(p.dataset.si);
+    curT = SCENES.slice(0, idx).reduce((a, s) => a + s.dur, 0) + 0.1;
+    lastChordScene = -1;
+    drawFrame(curT);
+    startPlay();
+  });
+
+  // One-click real video export (.webm) via Canvas captureStream + Web Audio MediaRecorder
+  const btnExp = document.getElementById("btnExport");
+  let recording = false;
+  btnExp.onclick = () => {
+    if (recording) return;
+    if (!cv.captureStream || typeof MediaRecorder === "undefined") {
+      recMsg.classList.add("on");
+      recMsg.textContent = "این مرورگر از ضبط مستقیم پشتیبانی نمی‌کند؛ می‌توانی صفحه را روی Chrome یا Edge ضبط و دانلود کنی.";
+      return;
+    }
+    initAudio();
+    recording = true;
+    btnExp.classList.add("on");
+    btnExp.textContent = "⏺ در حال ضبطِ ۵۴ ثانیه…";
+    recMsg.classList.add("on");
+    recMsg.textContent = "فیلم از ثانیهٔ صفر با کیفیت ۹:۱۶ و موسیقی آرام در حال ضبط است؛ تا پایان ۵۴ ثانیه صبر کن تا فایل ویدیو خودکار دانلود شود.";
+
+    const stream = cv.captureStream(30);
+    if (destNode && destNode.stream.getAudioTracks().length) {
+      stream.addTrack(destNode.stream.getAudioTracks()[0]);
+    }
+    const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus") ? "video/webm;codecs=vp9,opus" : "video/webm";
+    const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 });
+    const chunks = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => {
+      recording = false;
+      btnExp.classList.remove("on");
+      btnExp.textContent = "🎬 ضبط و دانلود ویدیو برای یوتیوب / ریلز";
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "daneshsara-collage-guilt-9x16.webm";
+      a.click();
+      recMsg.textContent = "✓ فایل ویدیوی عمودی ۹:۱۶ (آماده برای یوتیوب شورتس و اینستاگرام ریلز) دانلود شد!";
+    };
+    curT = 0; lastChordScene = -1;
+    mr.start();
+    startPlay();
+    const checkEnd = setInterval(() => {
+      if (!playing || curT >= TOTAL_DUR - 0.1) {
+        clearInterval(checkEnd);
+        if (mr.state !== "inactive") mr.stop();
+      }
+    }, 250);
+  };
+
+  // Empathetic 30-second mirror
+  const ml = document.getElementById("mList"), mrEl = document.getElementById("mRes");
+  ml.addEventListener("change", () => {
+    const n = ml.querySelectorAll("input:checked").length;
+    if (n === 0) mrEl.innerHTML = "یک یا چند مورد بالا را تیک بزن تا همین الان روشن شود با چه الگویی روبه‌رویی.";
+    else if (n === 1) mrEl.innerHTML = "<b>سرنخِ مهم:</b> حتی یک مورد از این‌ها نشانهٔ آن است که مرزِ تو جدی گرفته نشده. ببین آیا این الگو تکرار می‌شود؛ <a href='narcissism.html#lab-pulse'>نبض‌سنج ۶۰ ثانیه‌ای ←</a> دقیق‌تر نشانت می‌دهد.";
+    else mrEl.innerHTML = "<b>این گناه، وجدانِ سالم نیست — گناهِ کاشته‌شده است.</b> تو به کسی آسیب نزده‌ای؛ فقط از یک حقِ انسانی دفاع کرده‌ای. الان بهترین کار این است که در <a href='narcissism.html#lab-script'>کارگاهِ جملهٔ مرزگذاری ←</a> یک جملهٔ آرام و محکم برای خودت آماده کنی.";
+  });
+
+  // Initial poster frame once Scene 1 loads
+  imgs[0].onload = () => drawFrame(0);
+  if (imgs[0].complete) drawFrame(0);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawFrame(curT));
+})();
+</script>
+</body>
+</html>
