@@ -3329,3 +3329,43 @@ body.is-home.scrolled .bar {
     align-items: stretch;
   }
 }
+
+/* موبایل: در خط زمان خانه نام و سال‌ها بالای نوار می‌آیند تا نوار خوانا بماند */
+.g-gantt-years-sm {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .g-gantt-label-col,
+  .g-gantt-bar-years {
+    display: none;
+  }
+
+  .g-gantt-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .g-gantt-poet-label {
+    width: auto;
+  }
+
+  .g-gantt-years-sm {
+    display: inline;
+    margin-inline-start: auto;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .g-gantt-track-area {
+    flex: none;
+  }
+
+  .g-gantt-axis-col {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+}

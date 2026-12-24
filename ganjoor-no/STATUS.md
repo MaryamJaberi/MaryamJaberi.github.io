@@ -1,21 +1,21 @@
 # Project Status — Ganjoor No (`ganjoor-no-new`)
 
-Last verified: 2026-12-04 (by reading the files in this repo; the live site was not opened)
+Last verified: 2026-12-24. The code was read and the site was run locally in Chromium at 1300 px and 390 px with the network blocked, plus a small set of mocked Ganjoor answers. The live site and the live Ganjoor API were not reachable from the test environment. Verses and counts were checked against the `ganjoor-data` export of 2026-12-13.
 
 ## What It Is
 
-Ganjoor No (گنجور نو) is a Persian poetry reading site built on the public Ganjoor API, with data-visualization tools for looking at the whole corpus. It is a static single-page app (RTL, Persian UI) designed and built by Maryam Jaberi. It is not the official Ganjoor site. Its goal and final decisions are in [docs/project-brief.fa.md](docs/project-brief.fa.md).
+Ganjoor No (گنجور نو) is a Persian poetry reading site built on the public Ganjoor API, with data-visualization tools for looking at the whole corpus. It is a static single-page app (RTL, Persian UI) designed and built by Maryam Jaberi. In her portfolio it is called **Slow Verse** (شعرِ آهسته); the live name is گنجور نو. It is not the official Ganjoor site. Its goal and final decisions are in [docs/project-brief.fa.md](docs/project-brief.fa.md).
 
 ## What Works Now
 
 Pages and tools wired in the router (`render()` in `app.js`):
 
 - **Reading**
-  - Home `#/` (random poem, tool shortcuts)
+  - Home `#/`: search, a hand-written preview of each tool, a hall of 16 famous poets with a filter. There is no random poem any more
   - Poets `#/poets`, poet page `#/poet/{id}`, works index `#/cat/{id}`
   - Poem `#/poem/{id}`: text, recitation player with verse-synced highlighting, tabs for music, reader comments, quotations (tazmin) and same-metre poems; "quiet room" reading mode
   - Search `#/search`, with the word counter built in (which poet used a word most)
-  - My library `#/library` (bookmarks, notes, read poems; stored in `localStorage` on the device only)
+  - My library `#/library` (bookmarks, notes, read poems; stored in `localStorage` on the device only; the last 24 read poems are kept)
   - About / data `#/about` and `#/data` (both render the same data page)
 - **Tools** (`#/discover` lists them in four groups)
   - Contemporaries: one tool with two views, timeline `#/tree` and birthplace map `#/map`, linked by a view switch
@@ -26,7 +26,8 @@ Pages and tools wired in the router (`render()` in `app.js`):
   - Literary devices `#/devices`, device page `#/device/{id}`
 - Every tool page gets a fixed back link to `#/discover` (`paint()` adds a `crumb` when the route is in `TOOL_ROUTES`); reading pages have their own breadcrumbs.
 - A shared pan/zoom stage `atlasStage()` is used by the zoomable maps and networks.
-- Error page with "retry" and an offline message (`failed()` in `app.js`).
+- When Ganjoor does not answer, every page that needs it shows a clear message with a working "retry" (`failed()` in `app.js`; tested 2026-12-24 at 1300 px and 390 px). The home page still opens and says that the poet list did not arrive.
+- Light theme only. There is no dark theme.
 
 The four page changes decided in the brief:
 
@@ -39,19 +40,28 @@ The four page changes decided in the brief:
 
 ## What Is Half-Done
 
-- **Pruning and merging in general** (brief: "extra things get pruned, every mergeable page gets merged") — open-ended; the four named changes above are done, no further list exists.
-- **`data.json` teaching layer** — simple/symbolic meaning per verse (15 poems), `lexicon`, `forms`, `topics`, `roots` are not used by any page since two-layer reading was removed (per `DATA.md`). Keep, reuse or remove is undecided.
-- **Remote branch `import/ganjoor-no-anonymous`** — an imported, anonymized variant (one commit, 2026-12-04). Compared with `main`: a newer `app.js` (cache-bust `v=47` vs `v=35`, ~1,300 more lines), a new `landing.html`, Maryam's name removed from the footer and meta description, its own `STATUS.md`; no `archive/`, `docs/` or `SECURITY.md`. Not merged; nothing here was changed. Whether to merge or drop it is Maryam's call.
-- **No automated tests in this repo.** Tests run from the site repo (`maryamjaberi.github.io/tests/`). Last run recorded in README: 18 Nov 2026.
+- **`data.json` teaching layer.** Verse meanings (14 poems), `lexicon` (11 words) and `forms` (5) are not read by any page yet. Decision (2026-12-04): reuse them as tools; see milestone M2 in [ROADMAP.md](ROADMAP.md). Only `events` is used today, on the timeline.
+- **Pruning and merging in general** (brief: "extra things get pruned, every mergeable page gets merged"). The four named changes above are done; no further list exists.
+- **Old branch `import/ganjoor-no-anonymous`** (one commit, `cd10035`). Its useful parts were merged on 2026-12-08 ([PR 13](https://github.com/MaryamJaberi/ganjoor-no-new/pull/13)); the branch itself is still on GitHub and can be deleted.
+- **No automated tests in this repo.** The crawler and the user-path test live in the site repo (`maryamjaberi.github.io/tests/`).
 
-## Known Bugs / Security Notes
+## Fixed on 2026-12-24
 
-- README lists one open item from the last test run: a clear message when the Ganjoor server does not answer. The code now has a generic error page with retry (`failed()`); whether that closes the item was not re-tested.
-- `build-mideast.py` header says `Run: python3 build_me.py` — wrong file name in the comment.
-- `DATA.md` counts 242 poets; the site repo's test (`tests/flows.cjs`) expects "۲۴۶" (the live API count); the number in `DATA.md` is probably stale.
-- The site repo's copy (`maryamjaberi.github.io/ganjoor-no/`) lacks `SECURITY.md`, `docs/viz-rules.fa.md` and `docs/claude-code-prompt.md`, so the copy is either filtered or behind.
-- `LICENSE`: there is none in this repo. The only licence mentioned is MIT for part of the Hafez literary-device data (Raji et al., 2023), in `DATA.md`.
-- Security: no keys, tokens or `.env` files found. `.gitignore` blocks key files. The app calls only public endpoints (`api.ganjoor.net`, `raw.githubusercontent.com/ganjoor/ganjoor-data`, jsDelivr, Google Fonts). No tracking or analytics (per `SECURITY.md`). User data stays in the browser's `localStorage`.
+- Home timeline: 12 of the 16 poet links opened a different poet (Rudaki opened Jami, for example). Ids and years now match Ganjoor.
+- Home previews: most sample verses and Safarnameh quotes were not in Ganjoor's text of the named poet, and some verses had the wrong metre. All were replaced or confirmed, and Naser Khosrow's journey now starts in Marv, as in his book.
+- Home timeline on phones: names, years and bars no longer overlap.
+- The `/` and Ctrl+K shortcut worked only if it was the very first key pressed.
+- About page: the table for this site's own data was empty; the privacy sentence now says which services the browser contacts.
+- Reader notes are now parsed as plain text.
+
+## Known Bugs / Open Points
+
+- The home previews are hand-written in `home()`. New verses must be looked up in Ganjoor before they are published.
+- Fonts load from Google Fonts, so Google sees the reader's IP address. Hosting the font here would remove that.
+- `styles.css` defines `.g-hero` three times; harmless, but edits there are easy to get wrong.
+- The site copy (`maryamjaberi.github.io/ganjoor-no/`) leaves out `SECURITY.md` on purpose (`tools/sync.sh`).
+- There is no `LICENSE` file. The only licence mentioned is MIT, for part of the Hafez literary-device data (Raji et al., 2023); see [DATA.md](DATA.md).
+- Security: no keys, tokens or `.env` files. No account, server, database, analytics or AI Studio bridge. The app calls only public services: `api.ganjoor.net`, `raw.githubusercontent.com/ganjoor/ganjoor-data`, jsDelivr and Google Fonts. Details in [SECURITY.md](SECURITY.md).
 
 ## Tech Stack
 
@@ -63,10 +73,10 @@ The four page changes decided in the brief:
 ## Where Data / Images Live
 
 - **Live Ganjoor API** `https://api.ganjoor.net/api/` — poets, poems, recitations, metres, word counts, people, literary devices.
-- **ganjoor-data open export** on GitHub (jsDelivr as fallback) — people, places, tags, device pairs.
+- **ganjoor-data open export** on GitHub (jsDelivr as fallback) — people, places, tags, device pairs, and the counts on the About page.
 - **This repo:** `data.json` (hand-written teaching layer and timeline events), `mideast.json` (map shapes), `iran.svg`, `realm.svg` (map backgrounds), `favicon.svg`.
 - Poet portraits load from `api.ganjoor.net`; nothing is stored here.
-- `archive/app-v3.js` … `app-v17.js` are old versions, not loaded.
+- Old versions of `app.js` are only in the git history; the `archive/` folder was removed on 2026-12-08.
 - Full map of data to tools: [DATA.md](DATA.md).
 
 ## Live Link

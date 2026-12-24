@@ -343,7 +343,7 @@ async function home() {
         <div class="g-hero-suggestions" id="g-hero-interactive-pills">
           <span style="font-weight:700;">کاوش زنده در ابزارها:</span>
           <button type="button" class="g-sugg-pill" data-pg="pg-words" data-arg="eshgh">≋ واژه‌سنج «عشق»</button>
-          <button type="button" class="g-sugg-pill" data-pg="pg-places" data-arg="balkh">⌖ سفر ناصرخسرو</button>
+          <button type="button" class="g-sugg-pill" data-pg="pg-places" data-arg="marv">⌖ سفر ناصرخسرو</button>
           <button type="button" class="g-sugg-pill" data-pg="pg-people" data-arg="rostam">♙ تبارنامه رستم</button>
           <button type="button" class="g-sugg-pill" data-pg="pg-devices" data-arg="zolf">✦ تشبیه زلف و کمند</button>
           <button type="button" class="g-sugg-pill" data-pg="pg-vazn" data-arg="hazaj">♪ وزن مفاعیلن</button>
@@ -435,7 +435,7 @@ async function home() {
                   <span class="g-gpd-avatar" id="g-gpd-avatar">س</span>
                   <div>
                     <h4 class="g-gpd-name" id="g-gpd-name">سعدی شیرازی</h4>
-                    <p class="g-gpd-sub" id="g-gpd-sub">۶۰۶ تا ۶۹۰ هـ (۸۴ سال حیات) · شیراز · افصح‌المتکلمین</p>
+                    <p class="g-gpd-sub" id="g-gpd-sub">۶۱۵ تا ۶۹۴ هـ (۷۹ سال حیات) · شیراز · افصح‌المتکلمین</p>
                   </div>
                 </div>
                 <div class="g-gpd-left">
@@ -444,7 +444,7 @@ async function home() {
                 </div>
               </div>
             </div>
-          </div></div>
+          </div>
         </div>
 
         <!-- ۲. پل‌های تضمین -->
@@ -463,7 +463,7 @@ async function home() {
             <div class="g-vis-bridge">
               <div style="display:flex; justify-content:center; gap:8px; margin-bottom:8px;" id="g-bridge-switchers">
                 <button class="g-dev-chip active" data-b="saadi-hafez">سعدی ➜ حافظ</button>
-                <button class="g-dev-chip" data-b="kamal-hafez">کمال خجندی ➜ حافظ</button>
+                <button class="g-dev-chip" data-b="kamal-hafez">کمال خجندی و حافظ</button>
                 <button class="g-dev-chip" data-b="attar-mowlavi">عطار ➜ مولانا</button>
               </div>
 
@@ -480,25 +480,25 @@ async function home() {
                   <span class="g-ms-badge">شاعر متقدم (پیشین)</span>
                   <div class="g-ms-poet">سعدی شیرازی</div>
                   <p class="g-ms-text">
-                    «به چهره مهرِ رخشان، به بالا سروِ بستان»<br>
-                    «به لب <strong>لعلی درخشان</strong>، به تن سیمین‌بری تو»
+                    «سر از کمند تو سعدی به هیچ روی نتابد»<br>
+                    «<strong>اسیر خویش گرفتی بکش چنان که تو دانی</strong>»
                   </p>
                 </div>
                 <div class="g-bridge-connector">
-                  <span class="g-bridge-pill">تضمین مصراع</span>
-                  <span class="g-bridge-meta-tag" id="g-bridge-meter-tag">بحر رمل مثمن</span>
+                  <span class="g-bridge-pill">مصراع مشترک</span>
+                  <span class="g-bridge-meta-tag" id="g-bridge-meter-tag">مجتث مثمن مخبون</span>
                 </div>
                 <div class="g-ms-card answer">
                   <span class="g-ms-badge">شاعر متأخر (پاسخ‌دهنده)</span>
                   <div class="g-ms-poet">حافظ شیرازی</div>
                   <p class="g-ms-text">
-                    «دل می‌رود ز دستم صاحب‌دلان خدا را»<br>
-                    «دردا که <strong>راز پنهان</strong> خواهد شد آشکارا»
+                    «خیال تیغ تو با ما حدیث تشنه و آب است»<br>
+                    «<strong>اسیر خویش گرفتی بکش چنان که تو دانی</strong>»
                   </p>
                 </div>
               </div>
               <div style="font-size:0.85rem; color:var(--gk-primary); text-align:center; font-weight:700; margin-top:6px;" id="g-bridge-fact">
-                حافظ در مقطع این غزل مشهور، با ذکر نام شیخ سعدی بیت او را عینا تضمین کرده است.
+                این مصراع در غزل ۶۱۵ سعدی و غزل ۴۷۶ حافظ یکی است.
               </div>
             </div>
           </div>
@@ -552,9 +552,9 @@ async function home() {
                 </div>
               </div>
               <div class="g-tree-detail-card" id="g-tree-info">
-                <div class="g-tree-detail-title">رستم دستان · تهمتن، پاسدار تاج و تخت هفت پادشاه</div>
-                <p class="g-tree-detail-quote">«پدر من زال و جدم سام گرد / که از بیم او شیر شد روی‌زرد»</p>
-                <small style="color:var(--muted);">شاهنامه فردوسی · نبرد رستم با تورانیان</small>
+                <div class="g-tree-detail-title">رستم دستان · تهمتن، پسر زال و نوهٔ سام</div>
+                <p class="g-tree-detail-quote">«بغرید چون شیر و برگفت نام / که من رستمم پور دستان سام»</p>
+                <small style="color:var(--muted);">شاهنامه فردوسی · داستان اکوان دیو</small>
               </div>
             </div>
           </div>
@@ -588,19 +588,19 @@ async function home() {
                 </div>
                 <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">اقمار استعاری و تشبیه‌ها (روی هر قمر بزنید):</div>
                 <div class="g-orbit-satellites" id="g-metaphor-tags">
-                  <button class="g-sat-bubble active" data-idx="0">کمند صیاد</button>
-                  <button class="g-sat-bubble" data-idx="1">شب تار و یلدا</button>
-                  <button class="g-sat-bubble" data-idx="2">مشک تاتار</button>
-                  <button class="g-sat-bubble" data-idx="3">دام بلا</button>
-                  <button class="g-sat-bubble" data-idx="4">سنبل خوشبو</button>
+                  <button class="g-sat-bubble active" data-idx="0">کمند</button>
+                  <button class="g-sat-bubble" data-idx="1">شب</button>
+                  <button class="g-sat-bubble" data-idx="2">مشک ناب</button>
+                  <button class="g-sat-bubble" data-idx="3">دام</button>
+                  <button class="g-sat-bubble" data-idx="4">سنبل</button>
                 </div>
               </div>
 
               <div class="g-ms-card answer" id="g-device-sample">
-                <span class="g-ms-badge">بیت شاهد · حافظ شیرازی</span>
+                <span class="g-ms-badge">بیت شاهد · سعدی شیرازی</span>
                 <p class="g-ms-text">
-                  «تاب بنفشه می‌دهد طرّهٔ <strong>مشک‌سای</strong> تو»<br>
-                  «پردهٔ غنچه می‌درد خندهٔ <strong>دلگشای</strong> تو»
+                  «ای زلف تو <strong>کمندی</strong> ابروی تو کمانی»<br>
+                  «وی قامت تو سروی وی روی تو بهاری»
                 </p>
               </div>
             </div>
@@ -649,10 +649,10 @@ async function home() {
           <div class="g-pane-body">
             <div class="g-vis-journey">
               <div class="g-stepper-track" id="g-journey-stops">
-                <button class="g-step-node active" data-place="balkh" data-progress="16"><span class="g-step-num">۱</span><span>بلخ (۴۳۷ هـ)</span></button>
+                <button class="g-step-node active" data-place="marv" data-progress="16"><span class="g-step-num">۱</span><span>مرو (۴۳۷ هـ)</span></button>
                 <button class="g-step-node" data-place="rey" data-progress="33"><span class="g-step-num">۲</span><span>ری و قزوین</span></button>
                 <button class="g-step-node" data-place="tabriz" data-progress="50"><span class="g-step-num">۳</span><span>تبریز (دیدار قطران)</span></button>
-                <button class="g-step-node" data-place="cairo" data-progress="68"><span class="g-step-num">۴</span><span>قاهره (اقامت ۳ ساله)</span></button>
+                <button class="g-step-node" data-place="cairo" data-progress="68"><span class="g-step-num">۴</span><span>قاهره (۴۳۹ تا ۴۴۱ هـ)</span></button>
                 <button class="g-step-node" data-place="mecca" data-progress="84"><span class="g-step-num">۵</span><span>مکه مکرمه</span></button>
                 <button class="g-step-node" data-place="yumgan" data-progress="100"><span class="g-step-num">۶</span><span>یمگان بدخشان</span></button>
               </div>
@@ -662,13 +662,12 @@ async function home() {
               </div>
 
               <div class="g-ms-card origin" id="g-place-card">
-                <span class="g-ms-badge">ایستگاه نخست · بلخ بامی</span>
+                <span class="g-ms-badge">ایستگاه نخست · مرو</span>
                 <div class="g-ms-poet">ناصرخسرو قبادیانی</div>
                 <p class="g-ms-text">
-                  «به بلخ اندر ندانستیم شکر نعمت ایزد»<br>
-                  «ز سر تا پای چون شکر به نعمت در نهان بودم»
+                  «پس حسابی که بود جواب گفتم و از دنیاوی آنچه بود ترک کردم مگر اندک ضروری»
                 </p>
-                <small style="color:var(--muted); display:block; margin-top:6px;">آغاز هجرت بزرگ در سال ۴۳۷ هجری قمری</small>
+                <small style="color:var(--muted); display:block; margin-top:6px;">سفرنامه، بخش ۳ · سال ۴۳۷ هجری قمری</small>
               </div>
             </div>
           </div>
@@ -707,8 +706,8 @@ async function home() {
               <div class="g-ms-card answer" id="g-vazn-sample">
                 <span class="g-ms-badge">نمونه شاهکار این وزن · حافظ شیرازی</span>
                 <p class="g-ms-text">
-                  «یوسف گم‌گشته باز آید به کنعان غم مخور»<br>
-                  «کلبهٔ احزان شود روزی گلستان غم مخور»
+                  «آنان که خاک را به نظر کیمیا کنند»<br>
+                  «آیا بود که گوشهٔ چشمی به ما کنند»
                 </p>
               </div>
             </div>
@@ -730,7 +729,7 @@ async function home() {
           <div class="g-pane-body">
             <div class="g-vis-audio">
               <div style="text-align:center; font-size:0.82rem; color:var(--gk-primary); font-weight:700;">
-                🛡️ ۱۰۰٪ محلی و خصوصی · بدون ذخیره روی سرور و بدون ردیابی
+                نشان‌ها، یادداشت‌ها و فهرست خوانده‌ها فقط روی همین دستگاه می‌مانند
               </div>
             </div>
           </div>
@@ -757,6 +756,7 @@ async function home() {
           .map(poetFace)
           .join("")}
       </div>
+      ${everyone.length ? "" : `<p class="muted" role="status" style="text-align:center;">فهرست شاعران از گنجور نیامد. چند لحظه بعد صفحه را تازه کن.</p>`}
 
       <p class="more" style="text-align:center; margin-top:20px;">
         <a class="g-btn g-btn-primary" href="#/poets">مشاهده همه ${everyone.length ? fa(everyone.length) + " " : ""}شاعر ➜</a>
@@ -788,18 +788,6 @@ async function home() {
     };
   }
 
-  // میانبر صفحه‌کلید Ctrl+K یا Slash برای جستجو
-  window.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey && e.key === "k") || (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA")) {
-      const qInput = document.querySelector("#g-search-q");
-      if (qInput) {
-        e.preventDefault();
-        qInput.focus();
-        qInput.select();
-      }
-    }
-  }, { once: true });
-
   // ۲. تب‌های ویترین تعاملی ابزارها (Playground Tabs)
   const pgTabs = document.querySelectorAll(".g-pg-tab");
   const pgPanes = document.querySelectorAll(".g-pg-pane");
@@ -819,16 +807,17 @@ async function home() {
   });
 
   // ۳. خط زمان واقعی و کاربردی هم‌عصران (Gantt Synchrony Chart)
+  // شناسه و سال‌ها همان‌هایی است که گنجور دارد (ganjoor-data، poets/*/poet.json)
   const timelineData = {
     4: {
       minYear: 240,
       maxYear: 420,
       scale: ["۲۴۰ هـ", "۲۸۰ هـ", "۳۲۰ هـ", "۳۶۰ هـ", "۴۰۰ هـ", "۴۲۰ هـ"],
       poets: [
-        { id: 24, name: "رودکی سمرقندی", b: 244, d: 329, city: "سمرقند و بخارا", style: "پدر شعر فارسی", c: "var(--gk-primary)", contemps: "شهید بلخی، دقیقی طوسی" },
-        { id: 48, name: "شهید بلخی", b: 260, d: 325, city: "بلخ بامی", style: "حکمت کهن", c: "var(--gk-lapis)", contemps: "رودکی سمرقندی" },
-        { id: 50, name: "دقیقی طوسی", b: 320, d: 368, city: "طوس", style: "حماسه کهن", c: "var(--gk-gold)", contemps: "رودکی، فردوسی طوسی" },
-        { id: 1, name: "فردوسی طوسی", b: 329, d: 416, city: "طوس", style: "شاهنامه جاودان", c: "var(--gk-ruby)", contemps: "دقیقی، عنصری بلخی" },
+        { id: 12, name: "رودکی سمرقندی", b: 244, d: 329, city: "سمرقند و بخارا", style: "پدر شعر فارسی", c: "var(--gk-primary)", contemps: "شهید بلخی، دقیقی طوسی" },
+        { id: 207, name: "شهید بلخی", b: 290, d: 325, city: "بلخ بامی", style: "حکمت کهن", c: "var(--gk-lapis)", contemps: "رودکی سمرقندی" },
+        { id: 112, name: "دقیقی طوسی", b: 320, d: 369, city: "طوس", style: "حماسه کهن", c: "var(--gk-gold)", contemps: "رودکی، فردوسی طوسی" },
+        { id: 4, name: "فردوسی طوسی", b: 329, d: 411, city: "طوس", style: "شاهنامه جاودان", c: "var(--gk-ruby)", contemps: "دقیقی، عنصری بلخی" },
       ]
     },
     6: {
@@ -836,10 +825,10 @@ async function home() {
       maxYear: 620,
       scale: ["۴۳۰ هـ", "۴۷۰ هـ", "۵۱۰ هـ", "۵۵۰ هـ", "۵۹۰ هـ", "۶۲۰ هـ"],
       poets: [
-        { id: 4, name: "خیام نیشابوری", b: 439, d: 517, city: "نیشابور", style: "رباعیات فلسفی", c: "var(--gk-primary)", contemps: "سنایی غزنوی، خواجه عبدالله انصاری" },
-        { id: 28, name: "سنایی غزنوی", b: 473, d: 535, city: "غزنین", style: "حدیقةالحقیقه", c: "var(--gk-lapis)", contemps: "خیام، مسعود سعد سلمان" },
-        { id: 25, name: "خاقانی شروانی", b: 520, d: 595, city: "شروان و تبریز", style: "قصاید فخیم", c: "var(--gk-ruby)", contemps: "نظامی گنجوی، انوری ابیوردی" },
-        { id: 3, name: "نظامی گنجوی", b: 535, d: 607, city: "گنجه", style: "خمسه تمثیلی", c: "var(--gk-gold)", contemps: "خاقانی شروانی، عطار نیشابوری" },
+        { id: 3, name: "خیام نیشابوری", b: 439, d: 526, city: "نیشابور", style: "رباعیات فلسفی", c: "var(--gk-primary)", contemps: "سنایی غزنوی، خواجه عبدالله انصاری" },
+        { id: 10, name: "سنایی غزنوی", b: 463, d: 535, city: "غزنین", style: "حدیقةالحقیقه", c: "var(--gk-lapis)", contemps: "خیام، مسعود سعد سلمان" },
+        { id: 16, name: "خاقانی شروانی", b: 520, d: 595, city: "شروان و تبریز", style: "قصاید فخیم", c: "var(--gk-ruby)", contemps: "نظامی گنجوی، انوری ابیوردی" },
+        { id: 6, name: "نظامی گنجوی", b: 530, d: 599, city: "گنجه", style: "خمسه تمثیلی", c: "var(--gk-gold)", contemps: "خاقانی شروانی، عطار نیشابوری" },
       ]
     },
     7: {
@@ -847,10 +836,10 @@ async function home() {
       maxYear: 720,
       scale: ["۶۰۰ هـ", "۶۳۰ هـ", "۶۶۰ هـ", "۶۹۰ هـ", "۷۲۰ هـ"],
       poets: [
-        { id: 7, name: "سعدی شیرازی", b: 606, d: 690, city: "شیراز", style: "افصح‌المتکلمین", c: "var(--gk-primary)", contemps: "مولانا، فخرالدین عراقی، همام تبریزی" },
+        { id: 7, name: "سعدی شیرازی", b: 615, d: 694, city: "شیراز", style: "افصح‌المتکلمین", c: "var(--gk-primary)", contemps: "مولانا، فخرالدین عراقی، همام تبریزی" },
         { id: 5, name: "مولانا جلال‌الدین", b: 604, d: 672, city: "بلخ و قونیه", style: "مثنوی و دیوان شمس", c: "var(--gk-lapis)", contemps: "سعدی، عطار (دیدار کودکی)، شمس تبریزی" },
-        { id: 26, name: "فخرالدین عراقی", b: 610, d: 688, city: "همدان و دمشق", style: "لمعات عرفانی", c: "var(--gk-gold)", contemps: "سعدی شیرازی، قونیوی، مولانا" },
-        { id: 47, name: "همام تبریزی", b: 636, d: 714, city: "تبریز", style: "غزل فصیح", c: "var(--gk-ruby)", contemps: "سعدی (دیدار در تبریز)، خواجوی کرمانی" },
+        { id: 21, name: "فخرالدین عراقی", b: 601, d: 688, city: "همدان و دمشق", style: "لمعات عرفانی", c: "var(--gk-gold)", contemps: "سعدی شیرازی، قونیوی، مولانا" },
+        { id: 75, name: "همام تبریزی", b: 636, d: 714, city: "تبریز", style: "غزل فصیح", c: "var(--gk-ruby)", contemps: "سعدی (دیدار در تبریز)، خواجوی کرمانی" },
       ]
     },
     8: {
@@ -859,9 +848,9 @@ async function home() {
       scale: ["۶۸۰ هـ", "۷۱۰ هـ", "۷۴۰ هـ", "۷۷۰ هـ", "۸۰۰ هـ", "۸۲۰ هـ"],
       poets: [
         { id: 20, name: "خواجوی کرمانی", b: 689, d: 753, city: "کرمان و شیراز", style: "نخلبند شعرا", c: "var(--gk-primary)", contemps: "حافظ، عبید زاکانی، سلمان ساوجی" },
-        { id: 37, name: "عبید زاکانی", b: 700, d: 772, city: "قزوین و شیراز", style: "طنز رندانه", c: "var(--gk-lapis)", contemps: "حافظ شیرازی، خواجوی کرمانی" },
-        { id: 23, name: "سلمان ساوجی", b: 709, d: 778, city: "ساوه و بغداد", style: "قصیده و ترجیع", c: "var(--gk-ruby)", contemps: "حافظ شیرازی، خواجو" },
-        { id: 2, name: "حافظ شیرازی", b: 727, d: 792, city: "شیراز", style: "لسان‌الغیب", c: "var(--gk-gold)", contemps: "خواجوی کرمانی، عبید زاکانی، کمال خجندی" },
+        { id: 33, name: "عبید زاکانی", b: 701, d: 772, city: "قزوین و شیراز", style: "طنز رندانه", c: "var(--gk-lapis)", contemps: "حافظ شیرازی، خواجوی کرمانی" },
+        { id: 40, name: "سلمان ساوجی", b: 701, d: 778, city: "ساوه و بغداد", style: "قصیده و ترجیع", c: "var(--gk-ruby)", contemps: "حافظ شیرازی، خواجو" },
+        { id: 2, name: "حافظ شیرازی", b: 726, d: 792, city: "شیراز", style: "لسان‌الغیب", c: "var(--gk-gold)", contemps: "خواجوی کرمانی، عبید زاکانی، کمال خجندی" },
       ]
     },
   };
@@ -892,6 +881,7 @@ async function home() {
                 <strong>${esc(p.name)}</strong>
                 <small>${esc(p.city)}</small>
               </div>
+              <span class="g-gantt-years-sm">${p.b} تا ${p.d} هـ</span>
             </div>
             <div class="g-gantt-track-area">
               <div class="g-gantt-bar" style="right:${offsetPct.toFixed(1)}%; width:${widthPct.toFixed(1)}%; background:${p.c};">
@@ -971,30 +961,33 @@ async function home() {
 
 
   // ۴. ویجت پل‌های تضمین (Pair Switcher با جریان متحرک)
+  // هر جفت یک مصراع مشترک واقعی است؛ متن و وزن از گنجور
   const bridgeData = {
     "saadi-hafez": {
       p1: "سعدی شیرازی",
-      t1: "«به چهره مهرِ رخشان، به بالا سروِ بستان»<br>«به لب <strong>لعلی درخشان</strong>، به تن سیمین‌بری تو»",
+      t1: "«سر از کمند تو سعدی به هیچ روی نتابد»<br>«<strong>اسیر خویش گرفتی بکش چنان که تو دانی</strong>»",
       p2: "حافظ شیرازی",
-      t2: "«دل می‌رود ز دستم صاحب‌دلان خدا را»<br>«دردا که <strong>راز پنهان</strong> خواهد شد آشکارا»",
-      meter: "بحر رمل مثمن",
-      fact: "حافظ در مقطع این غزل مشهور، با ذکر نام شیخ سعدی بیت او را عینا تضمین کرده است.",
+      t2: "«خیال تیغ تو با ما حدیث تشنه و آب است»<br>«<strong>اسیر خویش گرفتی بکش چنان که تو دانی</strong>»",
+      meter: "مجتث مثمن مخبون",
+      fact: "این مصراع در غزل ۶۱۵ سعدی و غزل ۴۷۶ حافظ یکی است.",
     },
     "kamal-hafez": {
+      b1: "هم‌روزگار",
       p1: "کمال خجندی",
-      t1: "«ساقیا مِی ده که <strong>رندان پای‌کوبان</strong> رفته‌اند»<br>«عاشقان از خود گذشته، بی‌دل و جان رفته‌اند»",
+      t1: "«بر گفتهٔ کمال فشانند زر چو آب»<br>«<strong>آنان که خاک را به نظر کیمیا کنند</strong>»",
+      b2: "هم‌روزگار",
       p2: "حافظ شیرازی",
-      t2: "«ساقیا مِی ده که <strong>رندی‌های حافظ</strong> فاش شد»<br>«تا نپنداری که ما را عیب‌پوشان رفته‌اند»",
-      meter: "بحر مضارع مثمن",
-      fact: "استقبال حافظ از غزل کمال خجندی در همان وزن عروضی و قافیه مشترک «رفته‌اند».",
+      t2: "«<strong>آنان که خاک را به نظر کیمیا کنند</strong>»<br>«آیا بود که گوشهٔ چشمی به ما کنند»",
+      meter: "مضارع مثمن اخرب مکفوف محذوف",
+      fact: "این مصراع در غزل ۲۹۴ کمال و غزل ۱۹۶ حافظ یکی است. هم‌روزگار بودند و از متن پیدا نیست کدام از دیگری گرفته.",
     },
     "attar-mowlavi": {
       p1: "عطار نیشابوری",
-      t1: "«گم شدم در خود چنان کز <strong>خویش ناپیدا</strong> شدم»<br>«شبنمم در بحر ناپیدای ناپیدا شدم»",
+      t1: "«<strong>غره مشو گر ز چرخ کار تو گردد بلند</strong>»<br>«زآنکه بلندی دهد تا بتواند فکند»",
       p2: "مولانا جلال‌الدین",
-      t2: "«هفت شهر عشق را <strong>عطار گشت</strong>»<br>«ما هنوز اندر خم یک کوچه‌ایم»",
-      meter: "بحر هزج مسدس",
-      fact: "مولانا بارها عطار را روح شعر دانسته و مفاهیم و وزن‌های منطق‌الطیر را در مثنوی استقبال نموده است.",
+      t2: "«<strong>غره مشو گر ز چرخ کار تو گردد بلند</strong>»<br>«زانک بلندت کند تا بتواند فکند»",
+      meter: "منسرح مطوی مکشوف",
+      fact: "بیت آغازین قصیدهٔ ۱۲ عطار با اندک تفاوتی بیت آغازین غزل ۸۹۶ دیوان شمس هم هست.",
     },
   };
 
@@ -1009,16 +1002,16 @@ async function home() {
         if (row) {
           row.innerHTML = `
             <div class="g-ms-card origin">
-              <span class="g-ms-badge">شاعر متقدم (پیشین)</span>
+              <span class="g-ms-badge">${esc(d.b1 || "شاعر متقدم (پیشین)")}</span>
               <div class="g-ms-poet">${esc(d.p1)}</div>
               <p class="g-ms-text">${d.t1}</p>
             </div>
             <div class="g-bridge-connector">
-              <span class="g-bridge-pill">تضمین مصراع</span>
+              <span class="g-bridge-pill">مصراع مشترک</span>
               <span class="g-bridge-meta-tag" id="g-bridge-meter-tag">${esc(d.meter)}</span>
             </div>
             <div class="g-ms-card answer">
-              <span class="g-ms-badge">شاعر متأخر (پاسخ‌دهنده)</span>
+              <span class="g-ms-badge">${esc(d.b2 || "شاعر متأخر (پاسخ‌دهنده)")}</span>
               <div class="g-ms-poet">${esc(d.p2)}</div>
               <p class="g-ms-text">${d.t2}</p>
             </div>`;
@@ -1033,23 +1026,23 @@ async function home() {
   const genealogyData = {
     sam: {
       title: "سام نریمان · جهان‌پهلوان ایران در عهد منوچهر شاه",
-      quote: "«سپهبد که سام نریمان بدست / سرش برتر از ابر و پیلان پست»",
-      src: "شاهنامه فردوسی · زایش زال در سیستان",
+      quote: "«به سام نریمان رسید آگهی / از آن نیک پی پور با فرهی»",
+      src: "شاهنامه فردوسی · زاده شدن زال",
     },
     zal: {
       title: "زال زر (دستان) · پرورده سیمرغ در ستیغ کوه البرز",
-      quote: "«پدر سر به سر موی چون برف بود / تنش همچو سیم و رخش ژرف بود»",
-      src: "شاهنامه فردوسی · بازگشت زال نزد سام",
+      quote: "«به چهره چنان بود تابنده شید / ولیکن همه موی بودش سپید»",
+      src: "شاهنامه فردوسی · زاده شدن زال",
     },
     rostam: {
-      title: "رستم دستان · تهمتن، پاسدار تاج و تخت هفت پادشاه",
-      quote: "«پدر من زال و جدم سام گرد / که از بیم او شیر شد روی‌زرد»",
-      src: "شاهنامه فردوسی · نبرد رستم با تورانیان",
+      title: "رستم دستان · تهمتن، پسر زال و نوهٔ سام",
+      quote: "«بغرید چون شیر و برگفت نام / که من رستمم پور دستان سام»",
+      src: "شاهنامه فردوسی · داستان اکوان دیو",
     },
     sohrab: {
       title: "سهراب یل · فرزند رستم و تهمینه، پهلوان جوان توران‌سپاه",
-      quote: "«کنون گر تو رستم بدستی به راز / سر من به خنجر مکن بی‌فراز»",
-      src: "شاهنامه فردوسی · رزم رستم و سهراب",
+      quote: "«کنون گر تو در آب ماهی شوی / و گر چون شب اندر سیاهی شوی»",
+      src: "شاهنامه فردوسی · کشته شدن سهراب به دست رستم",
     },
   };
 
@@ -1072,45 +1065,46 @@ async function home() {
   });
 
   // ۶. ویجت آرایه‌ها و مدار منظومه‌ای واژگان (Word Solar System)
+  // بیت‌ها از گنجور
   const conceptData = {
     zolf: {
       name: "زلف و گیسو",
       core: "زلف",
       satellites: [
-        { label: "کمند صیاد", quote: "«تاب بنفشه می‌دهد طرّهٔ <strong>مشک‌سای</strong> تو»<br>«پردهٔ غنچه می‌درد خندهٔ <strong>دلگشای</strong> تو»", poet: "حافظ شیرازی" },
-        { label: "شب تار و یلدا", quote: "«شبی گیسو فروهشته به دامن / پلاسین معجر و قیرینه گرزن»", poet: "منوچهری دامغانی" },
-        { label: "مشک تاتار", quote: "«دوش سودای رخش گفتم به زلفش بازگو / بوی مشک از طره‌اش بر جان سودازده ریخت»", poet: "عطار نیشابوری" },
-        { label: "دام بلا", quote: "«مرا عهدیست با جانان که تا جان در بدن دارم / هواداران کویش را چو جان خویشتن دارم»", poet: "حافظ شیرازی" },
-        { label: "سنبل خوشبو", quote: "«سنبل زلفین او بوی گلاب آورد / نرگس فتان او راه خواب آورد»", poet: "سعدی شیرازی" },
+        { label: "کمند", quote: "«ای زلف تو <strong>کمندی</strong> ابروی تو کمانی / وی قامت تو سروی وی روی تو بهاری»", poet: "سعدی شیرازی" },
+        { label: "شب", quote: "«شبی گیسو فروهشته به دامن / پلاسین معجر و قیرینه گرزن»", poet: "منوچهری دامغانی" },
+        { label: "مشک ناب", quote: "«تاب روی تو آفتاب نداشت / بوی زلف تو مشک ناب نداشت»", poet: "عطار نیشابوری" },
+        { label: "دام", quote: "«دل عشوه می‌فروخت که من مرغ زیرکم / اینک فتاده در سر زلف چو دام اوست»", poet: "سعدی شیرازی" },
+        { label: "سنبل", quote: "«گل سرخش چو عارض خوبان / سنبلش همچو زلف محبوبان»", poet: "سعدی، گلستان" },
       ]
     },
     lab: {
       name: "لب و دهان",
       core: "لب",
       satellites: [
-        { label: "لعل بدخشان", quote: "«<strong>لب لعل</strong> و خط مشکین چو آنش هست و اینش هست / بنازم دلبر خود را که حسنش آن و این دارد»", poet: "حافظ شیرازی" },
-        { label: "پسته خندان", quote: "«لب خندان تو پسته شکسته‌ست / به لب شکر طوطیان بسته‌ست»", poet: "نظامی گنجوی" },
-        { label: "آب حیات خضر", quote: "«لب لعلت که نقد جان در او هست / عجب سرچشمه حیوان در او هست»", poet: "سعدی شیرازی" },
-        { label: "یاقوت مذاب", quote: "«می‌نوش ز دست مهوشان دلخواه / کز لعل لبش روان شود آب حیات»", poet: "خیام نیشابوری" },
+        { label: "لعل", quote: "«<strong>لب لعل</strong> و خط مشکین چو آنش هست و اینش هست / بنازم دلبر خود را که حسنش آن و این دارد»", poet: "حافظ شیرازی" },
+        { label: "پسته", quote: "«تنگی پستهٔ شکرشکنش / بوسه را راه بسته بر دهنش»", poet: "نظامی گنجوی" },
+        { label: "آب حیوان", quote: "«آب حیوان اگر این است که دارد لب دوست / روشن است این که خضر بهره سرابی دارد»", poet: "حافظ شیرازی" },
+        { label: "یاقوت", quote: "«لبت دانم که یاقوت است و تن سیم / نمی‌دانم دلت سنگ است یا روی»", poet: "سعدی شیرازی" },
       ]
     },
     cheshm: {
       name: "چشم و نگاه",
       core: "چشم",
       satellites: [
-        { label: "نرگس مست", quote: "«چشم <strong>نرگس</strong> به شقایق نگران خواهد شد / تا دگر باره صبا با گل خندان چه کند»", poet: "سعدی شیرازی" },
-        { label: "آهوی ختن", quote: "«آن چشم سیه که صید دل‌ها کرد / آهوی ختن به عشوه رسوا کرد»", poet: "خاقانی شروانی" },
-        { label: "افسونگر و جادو", quote: "«سامری در چشم جادوی تو پنهان گشته است / هر که بیند چشم تو هاروت و ماروتش کند»", poet: "مولانا جلال‌الدین" },
-        { label: "بادام شیرین", quote: "«دو بادام پر از آب حیاتش / شکر می‌ریزد از لعل نباتش»", poet: "نظامی گنجوی" },
+        { label: "نرگس مست", quote: "«<strong>نرگس</strong> همه شیوه‌های مستی / از چشم خوشت به وام دارد»", poet: "حافظ شیرازی" },
+        { label: "آهو", quote: "«ای چشم تو دل فریب و جادو / در چشم تو خیره چشم آهو»", poet: "سعدی شیرازی" },
+        { label: "جادو", quote: "«قیاس کردم و آن چشم جادوانهٔ مست / هزار ساحر چون سامریش در گله بود»", poet: "حافظ شیرازی" },
+        { label: "بادام", quote: "«در هیچ بوستان چو تو سروی نیآمده‌ست / بادام چشم و پسته دهان و شکرسخن»", poet: "سعدی شیرازی" },
       ]
     },
     rokh: {
       name: "رخسار و چهره",
       core: "رخ",
       satellites: [
-        { label: "ماه چهارده", quote: "«ای یوسف خوش‌نام ما خوش می‌روی بر <strong>بام ما</strong> / ای درشکسته جام ما، ای بردریده دام ما»", poet: "مولانا جلال‌الدین" },
-        { label: "آفتاب تابان", quote: "«رویت آفتاب و مویت شب تار / ای رخ تو بهار و روی تو گلزار»", poet: "فرخی سیستانی" },
-        { label: "گل سوری", quote: "«گل سوری ز شرم رخسارت / جامه بر تن دریده در گلزار»", poet: "سعدی شیرازی" },
+        { label: "ماه", quote: "«روی اگر باز کند حلقهٔ سیمین در گوش / همه گویند که این ماهی و آن پروینی‌ست»", poet: "سعدی شیرازی" },
+        { label: "خورشید", quote: "«غبار خط بپوشانید خورشید رخش یا رب / بقای جاودانش ده که حسن جاودان دارد»", poet: "حافظ شیرازی" },
+        { label: "گل", quote: "«من دگر میل به صحرا و تماشا نکنم / که گلی همچو رخ تو به همه بستان نیست»", poet: "سعدی شیرازی" },
       ]
     },
   };
@@ -1177,35 +1171,35 @@ async function home() {
 
   // ۸. ویجت مسیر کاروان ناصرخسرو (نوار = شمارهٔ ایستگاه، نه مسافت)
   const placesData = {
-    balkh: {
-      title: "ایستگاه نخست · بلخ بامی",
-      text: "«به بلخ اندر ندانستیم شکر نعمت ایزد»<br>«ز سر تا پای چون شکر به نعمت در نهان بودم»",
-      sub: "آغاز هجرت بزرگ در سال ۴۳۷ هجری قمری",
+    marv: {
+      title: "ایستگاه نخست · مرو",
+      text: "«پس حسابی که بود جواب گفتم و از دنیاوی آنچه بود ترک کردم مگر اندک ضروری»",
+      sub: "سفرنامه، بخش ۳ · سال ۴۳۷ هجری قمری",
     },
     rey: {
       title: "ایستگاه دوم · ری و قزوین",
-      text: "«دیدار ری و باروی کهن آن؛ گذار از قزوین و بیل و رسیدن به سرحد آذربایجان»",
-      sub: "شاهراه کاروان‌رو خراسان به باختر ایران",
+      text: "«و قزوین را شهری نیکو دیدم، بارویی حصین و کنگره بر آن نهاده و بازارهایی خوب»",
+      sub: "سفرنامه، بخش ۷ · سال ۴۳۸ هجری قمری",
     },
     tabriz: {
       title: "ایستگاه سوم · تبریز (دیدار با قطران)",
-      text: "«در تبریز قطران نام شاعری دیدم؛ شعر نیک می‌گفت، اما دیوان منجیک و دقیقی پیش من آورد تا شرح کنم»",
-      sub: "سفرنامه ناصرخسرو · دیدار ماندگار دو ادیب بزرگ",
+      text: "«و در تبریز قطران نام شاعری را دیدم، شعری نیک می‌گفت، اما زبان فارسی نیکو نمی‌دانست»",
+      sub: "سفرنامه، بخش ۱۲ · سال ۴۳۸ هجری قمری",
     },
     cairo: {
-      title: "ایستگاه چهارم · قاهره مصر (مرکز فاطمیان)",
-      text: "«سه سال اقامت در مصر؛ قاهره شهری عظیم و آبادان با دکان‌ها و کاروان‌سراهای شگفت»",
-      sub: "ناصرخسرو در مصر به مرتبه «حجت خراسان» دست یافت",
+      title: "ایستگاه چهارم · قاهره",
+      text: "«و تقدیر کردم که در این شهر قاهره از بیست هزار دکان کم نباشد همه ملک سلطان»",
+      sub: "سفرنامه، بخش ۴۴",
     },
     mecca: {
       title: "ایستگاه پنجم · مکه مکرمه (چهار نوبت حج)",
       text: "«حاجیان آمدند با تعظیم / شاکر از رحمت خدای رحیم»",
-      sub: "قصیده مشهور حج ناصرخسرو و شرح مناسک کعبه",
+      sub: "دیوان اشعار، قصیدهٔ ۱۴۷ · حج چهارم در سفرنامه، بخش ۶۵",
     },
     yumgan: {
-      title: "ایستگاه پایانی · یمگان دره بدخشان",
-      text: "«گذشت آن که در بلخ بودم خطیب / کنون اندرین کوهسارم غریب»",
-      sub: "سال‌های غربت و تألیف زادالمسافرین و جامع‌الحکمتین",
+      title: "ایستگاه پایانی · یمگان بدخشان",
+      text: "«بلخ تو را دادم و یمگان ستد / وین درهٔ تنگ و جبال و تلال»",
+      sub: "دیوان اشعار، قصیدهٔ ۱۴۳",
     },
   };
 
@@ -1235,18 +1229,18 @@ async function home() {
   // ۹. ویجت وزن‌ها و مترونوم ریتمیک (The Pudding)
   const vaznData = {
     modare: {
-      lbl: "بحر مضارع مثمن اخرب مکفوف محذوف (پرکاربردترین وزن غزل)",
+      lbl: "بحر مضارع مثمن اخرب مکفوف محذوف",
       beats: ["مَفْعُولُ", "فَاعِلاتُ", "مَفَاعِیلُ", "فَاعِلُن"],
       sub: "ضرب هجاها: — — U / — U — U / U — — U / — U —",
       poet: "حافظ شیرازی",
-      verse: "«یوسف گم‌گشته باز آید به کنعان غم مخور»<br>«کلبهٔ احزان شود روزی گلستان غم مخور»",
+      verse: "«آنان که خاک را به نظر کیمیا کنند»<br>«آیا بود که گوشهٔ چشمی به ما کنند»",
     },
     ramal: {
-      lbl: "بحر رمل مثمن محذوف (وزن مثنوی معنوی و غزلیات سعدی)",
+      lbl: "بحر رمل مثمن محذوف",
       beats: ["فَاعِلاتُن", "فَاعِلاتُن", "فَاعِلاتُن", "فَاعِلُن"],
       sub: "ضرب هجاها: — U — — / — U — — / — U — — / — U —",
-      poet: "سعدی شیرازی",
-      verse: "«ای صبا گر بگذری بر کوی مهر‌افشان دوست»<br>«یار ما را گو سلامی کاین دل ما زان اوست»",
+      poet: "حافظ شیرازی",
+      verse: "«یوسف گم‌گشته باز آید به کنعان غم مخور»<br>«کلبهٔ احزان شود روزی گلستان غم مخور»",
     },
     hazaj: {
       lbl: "بحر هزج مثمن سالم (شورانگیز و ترانه‌ای)",
@@ -1299,6 +1293,7 @@ async function home() {
       metroBtn.textContent = "⏹ توقف مترونوم";
       let cur = 0;
       metroInterval = setInterval(() => {
+        if (!metroBtn.isConnected) return clearInterval(metroInterval);
         beats.forEach((b) => b.classList.remove("pulse"));
         beats[cur].classList.add("pulse");
         cur = (cur + 1) % beats.length;
@@ -1745,8 +1740,7 @@ async function poemPage(id, query) {
           .slice(0, 6);
         const rows = comments
           .map((item) => {
-            const box = document.createElement("div");
-            box.innerHTML = item.htmlComment || "";
+            const box = new DOMParser().parseFromString(item.htmlComment || "", "text/html").body;
             return `<article class="card"><div class="kicker">${esc(item.authorName || "خواننده")}</div><p>${esc(box.textContent || "")}</p></article>`;
           })
           .join("");
@@ -3217,7 +3211,7 @@ async function dataPage() {
     "درباره",
     `<h1>درباره گنجور نو</h1>
      <p class="lead">یک خوانش‌خانه برای شعر فارسی: شعر را از رابط گنجور می‌گیرد و با چیدمان خودش نشان می‌دهد.</p>
-     <p>متن، فهرست و فایل صوتی مال گنجور است و همان‌جا می‌ماند. نشان، یادداشت و اتاق خلوت روی دستگاه تو ذخیره می‌شود و به جایی فرستاده نمی‌شود. کنار خواندن، <a href="#/discover">ابزارهایی</a> هست برای دیدن شعر از راه‌های دیگر.</p>
+     <p>متن، فهرست و فایل صوتی مال گنجور است و همان‌جا می‌ماند. نشان‌ها، یادداشت‌ها و فهرست شعرهای خوانده‌شده روی دستگاه تو ذخیره می‌شود و به جایی فرستاده نمی‌شود. برای آوردن شعر، صوت و نتیجهٔ جستجو، مرورگرت مستقیم به گنجور و گیت‌هاب وصل می‌شود و قلم صفحه از گوگل می‌آید. کنار خواندن، <a href="#/discover">ابزارهایی</a> هست برای دیدن شعر از راه‌های دیگر.</p>
      <p class="chips"><a class="chip" href="https://ganjoor.net" rel="noreferrer">گنجور</a><a class="chip" href="https://github.com/maryamjaberi/ganjoor-no-new" rel="noreferrer">کد این سایت</a></p>
      <h2 class="section" id="data">داده‌ها</h2>
      <p>هر چه اینجا می‌بینی از سه سرچشمه می‌آید. این بخش آن‌ها را دسته‌بندی می‌کند و می‌گوید هر ابزار از کدام داده ساخته شده.</p>
@@ -3227,7 +3221,7 @@ async function dataPage() {
        ${row("شاعران", "نام، تخلص، سال زاد و مرگ هجری، زادگاه با مختصات، چهره", n("PoetsCount"), `<a href="#/poets">شاعران</a>، <a href="#/map">نقشه</a>، <a href="#/tree">درخت</a>`)}
        ${row("بخش‌ها و کتاب‌ها", "فهرست درختی آثار هر شاعر", "—", "صفحه شاعر و فهرست")}
        ${row("شعرها", "متن، بیت‌ها، جایگاه مصراع، شرح بیت، منبع", n("PoemsCount"), "صفحه شعر، جستجو")}
-       ${row("وزن و قافیه", "بحر عروضی هر بخش و حروف قافیه", "۲۱۲ وزن", `<a href="#/vazn">وزن‌ها</a>، زبانه هم‌وزن`)}
+       ${row("وزن و قافیه", "بحر عروضی هر بخش و حروف قافیه", "بیش از ۲۰۰ وزن", `<a href="#/vazn">وزن‌ها</a>، زبانه هم‌وزن`)}
      </tbody></table></div>
      <h2 class="section">۲. صدا، موسیقی و گفتگو</h2>
      <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
@@ -3258,6 +3252,8 @@ async function dataPage() {
      </tbody></table></div>
      <h2 class="section">۶. لایه آموزشی خود این سایت</h2>
      <div class="table"><table><thead><tr><th>داده</th><th>چه دارد</th><th>اندازه</th><th>کجا به کار رفته</th></tr></thead><tbody>
+       ${row("رخدادها", "رخدادهای تاریخ شعر فارسی، دست‌نوشته و تقریبی", "۶", `<a href="#/tree">هم‌عصران</a>`)}
+       ${row("معنی بیت‌ها، واژه‌نامه و قالب‌ها", "معنی ساده و رمزی بیت، واژه‌های کلیدی، قالب‌های شعر", "۱۴ شعر، ۱۱ واژه، ۵ قالب", "هنوز در صفحه‌ای نیامده")}
      </tbody></table></div>
      <h2 class="section">سرچشمه‌ها</h2>
      <p><strong>رابط زنده گنجور</strong> (api.ganjoor.net): متن، صوت، حاشیه، تضمین، وزن، شمار واژه، آرایه و مردمان. هر بار زنده خوانده می‌شود.</p>
@@ -4109,6 +4105,16 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   mobile.hidden = true;
   location.hash = `#/search?q=${encodeURIComponent(input.value.trim())}`;
+});
+// میانبر صفحه‌کلید Ctrl+K یا Slash برای جستجو در خانه
+window.addEventListener("keydown", (event) => {
+  const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+  if (!((event.ctrlKey || event.metaKey) && event.key === "k") && !(event.key === "/" && !typing)) return;
+  const box = document.querySelector("#g-search-q");
+  if (!box) return;
+  event.preventDefault();
+  box.focus();
+  box.select();
 });
 window.addEventListener("scroll", () => {
   if (document.body.classList.contains("is-home")) {
