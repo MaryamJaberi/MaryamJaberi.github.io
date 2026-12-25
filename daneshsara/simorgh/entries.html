@@ -67,6 +67,7 @@ footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(-
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root:not([data-theme=light]) .flag.contested,:root:not([data-theme=light]) .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}}
 :root[data-theme=dark] .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root[data-theme=dark] .flag.contested,:root[data-theme=dark] .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}
 .nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}</style>
+<link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
 <body>
@@ -190,5 +191,6 @@ function i18n(){ document.documentElement.lang = L; document.documentElement.dir
 const _langEl = document.querySelector(".lang"); if (_langEl) _langEl.addEventListener("click", ev => { const b = ev.target.closest("[data-l]"); if (!b) return; L = b.dataset.l; try { localStorage.setItem("ds-lang", L); } catch(_) {} i18n(); });
 i18n();
 </script>
+<script id="sm-shell-js" src="simorgh-shell.js" defer></script>
 </body>
 </html>

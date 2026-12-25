@@ -1,0 +1,108 @@
+/* ==========================================================================
+   سیمرغ — سامانهٔ طراحی یکپارچه (لایهٔ ۵ دانش‌سرا)
+   یک زبان بصری واحد از صفحهٔ اول سیمرغ تا زیرترین لایه‌ها (کاملاً سازگار با ۸ تم فراگیر)
+   ========================================================================== */
+:root{
+  --sm-ac:#5B4B8A;
+  --sm-teal:var(--primary,#0A6B60);
+  --sm-gold:#B07A22;
+  --sm-warm:#A8481A;
+  --sm-ok:var(--ok,#2F6B4F);
+  --sm-err:var(--err,#9F1239);
+}
+:root[data-theme="dark"]{
+  --sm-ac:#A998DE;
+  --sm-gold:#E0B457;
+  --sm-warm:#E08A5E;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --sm-ac:#A998DE;
+    --sm-gold:#E0B457;
+    --sm-warm:#E08A5E;
+  }
+}
+
+/* Override legacy par/* hardcoded tokens so ALL Simorgh subpages inherit Daneshsara + 8 Dour themes */
+body{
+  background:var(--paper) !important;
+  color:var(--ink) !important;
+  font-family:var(--font,"Vazirmatn",Tahoma,sans-serif) !important;
+  line-height:1.85;
+  overflow-x:clip;
+}
+:where(.label,.kicker,.eyebrow,.kick){letter-spacing:0 !important;text-transform:none !important}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+
+/* Persistent 5-Chapter Simorgh Journey Bar (below Daneshsara breadcrumb) */
+.sm-rail-wrap{
+  background:color-mix(in srgb,var(--surface) 96%,var(--paper));
+  border-bottom:1px solid var(--line);
+}
+.sm-rail{
+  max-width:1100px;margin:0 auto;padding:8px max(14px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+.sm-rail::-webkit-scrollbar{display:none}
+.sm-rail a{
+  font:600 .8rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
+  color:var(--ink-2);text-decoration:none;white-space:nowrap;flex:none;
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--paper);display:inline-flex;align-items:center;gap:6px;
+  transition:border-color .14s,background .14s,color .14s;
+}
+.sm-rail a:hover{border-color:var(--sm-ac);color:var(--ink);text-decoration:none}
+.sm-rail a.on{
+  background:var(--sm-ac);border-color:var(--sm-ac);color:#fff !important;font-weight:700;
+}
+.sm-rail a i{
+  font-style:normal;width:19px;height:19px;border-radius:50%;
+  display:inline-grid;place-items:center;font-size:.7rem;font-weight:800;
+  background:color-mix(in srgb,var(--sm-ac) 14%,var(--surface));color:var(--sm-ac);
+}
+.sm-rail a.on i{background:rgba(255,255,255,.24);color:#fff}
+
+/* Optional Chapter Sub-Tool Strip (for companion tools inside a chapter) */
+.sm-subbar{
+  max-width:1100px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px)) 8px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+}
+.sm-subbar span{font-size:.73rem;font-weight:700;color:var(--ink-3)}
+.sm-subbar a{
+  font-size:.75rem;font-weight:650;padding:3px 10px;border-radius:999px;
+  border:1px dashed var(--line-strong);background:var(--surface);color:var(--ink-2);text-decoration:none;
+}
+.sm-subbar a:hover{border-color:var(--sm-teal);color:var(--sm-teal)}
+.sm-subbar a.on{border-style:solid;border-color:var(--sm-teal);background:color-mix(in srgb,var(--sm-teal) 12%,var(--surface));color:var(--sm-teal)}
+
+/* Unified Next-Chapter Journey Footer on every Simorgh page */
+.sm-next{
+  max-width:1100px;margin:36px auto 44px;padding:0 max(16px,env(safe-area-inset-left,0px));
+}
+.sm-next-box{
+  padding:18px 20px;border-radius:18px;border:1.5px solid var(--line-strong);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--sm-ac) 6%,var(--surface)),var(--surface));
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+}
+.sm-next-info{display:grid;gap:3px}
+.sm-next-info small{font-size:.75rem;font-weight:700;color:var(--sm-ac)}
+.sm-next-info b{font-size:1.05rem;color:var(--ink)}
+.sm-next-info span{font-size:.82rem;color:var(--ink-2)}
+.sm-next-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sm-btn{
+  font:700 .83rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
+  min-height:40px;padding:7px 15px;border-radius:999px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);
+  transition:border-color .14s,transform .12s;
+}
+.sm-btn:hover{border-color:var(--sm-ac);color:var(--sm-ac);text-decoration:none;transform:translateY(-1px)}
+.sm-btn.pri{background:var(--sm-ac);border-color:var(--sm-ac);color:#fff !important}
+.sm-btn.pri:hover{filter:brightness(1.08)}
+.sm-btn.teal{background:var(--sm-teal);border-color:var(--sm-teal);color:#fff !important}
+
+/* Harmonize legacy oversized headings on par/* pages */
+.hero h1{font-size:clamp(1.8rem,4.2vw,2.75rem) !important;line-height:1.28 !important}
+@media(max-width:640px){
+  .sm-next-box{padding:15px}
+}

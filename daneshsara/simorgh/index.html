@@ -5,602 +5,380 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ویکی سیمرغ | دانش‌سرا</title>
-<meta name="description" content="لایهٔ پنجم دانش‌سرا: به‌جای بایگانی مقاله‌ها، شش آزمایشگاه تعاملی برای فهم تبار مافیای پیوسته، تجربهٔ بازی شهر، یافتن سهم امنِ خودت و پیوند مستقیم با لایه‌های علم، داده‌های ایران و قانون اساسی.">
+<meta name="description" content="لایهٔ پنجم دانش‌سرا در ۵ فصل روشن و پیوسته: چرا اکثریت هنوز روی میز گیر افتاده، چطور تلهٔ سکوت می‌شکند، کدام مسیر گذار کم‌هزینه‌تر است و سهم امنِ منِ معمولی کجاست؟">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <link rel="stylesheet" href="../core/fonts/fonts.css">
+<link rel="stylesheet" href="../core/design/unified.css">
+<link rel="stylesheet" href="simorgh.css">
 <style>
-:root{
-  --sm-ac:#5B4B8A;
-  --sm-gold:#B07A22;
-  --sm-teal:var(--primary,#0A6B60);
-  --sm-warm:#A8481A;
-}
-:root[data-theme="dark"]{--sm-ac:#A998DE;--sm-gold:#E0B457}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sm-ac:#A998DE;--sm-gold:#E0B457}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.85;overflow-x:clip}
-a{color:var(--sm-teal)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
-h1,h2,h3,h4{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-height:1.28;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-height:1.28;margin:0}
 
-/* Hero Cockpit */
-.hero{
+/* Hero — Clean, Human, Zero Clutter */
+.sm-hero{
   background:
-    radial-gradient(85% 70% at 88% 0%, color-mix(in srgb,var(--sm-ac) 14%,transparent) 0%, transparent 60%),
-    radial-gradient(80% 65% at 10% 10%, color-mix(in srgb,var(--sm-teal) 12%,transparent) 0%, transparent 58%),
+    radial-gradient(80% 70% at 88% 0%, color-mix(in srgb,var(--sm-ac) 14%,transparent) 0%, transparent 62%),
+    radial-gradient(75% 65% at 12% 10%, color-mix(in srgb,var(--sm-teal) 11%,transparent) 0%, transparent 60%),
     var(--surface);
   border-bottom:1px solid var(--line);
-  padding:32px 0 26px;
+  padding:34px 0 30px;
 }
-.hero-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.kicker{font-size:.76rem;font-weight:700;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--sm-ac) 12%,var(--paper));color:var(--sm-ac);border:1px solid color-mix(in srgb,var(--sm-ac) 34%,transparent)}
-.theme-btn{margin-inline-start:auto;font:inherit;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer}
-.theme-btn:hover{border-color:var(--sm-ac);color:var(--sm-ac)}
-.hero h1{font-size:clamp(2rem,4.8vw,3.1rem);margin-bottom:8px}
-.hero h1 em{font-style:normal;color:var(--sm-ac)}
-.hero-lead{margin:0 0 18px;max-width:68ch;color:var(--ink-2);font-size:.98rem;line-height:1.95}
+.sm-kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.77rem;font-weight:700;
+  padding:4px 12px;border-radius:999px;margin-bottom:12px;
+  background:color-mix(in srgb,var(--sm-ac) 12%,var(--paper));color:var(--sm-ac);
+  border:1px solid color-mix(in srgb,var(--sm-ac) 30%,transparent);
+}
+.sm-hero h1{font-size:clamp(2rem,4.6vw,3rem);max-width:22ch;margin-bottom:10px}
+.sm-hero h1 em{font-style:normal;color:var(--sm-ac)}
+.sm-lead{margin:0 0 20px;max-width:62ch;color:var(--ink-2);font-size:1rem;line-height:1.95}
+.sm-hero-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 
-/* 4-Step Interactive Arc (Replaces Article Dumps) */
-.arc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:11px}
-.arc-card{
-  display:flex;flex-direction:column;gap:5px;padding:14px 16px;border-radius:14px;
-  border:1.5px solid var(--line);border-top:4px solid var(--ac,var(--sm-ac));
-  background:var(--paper);color:var(--ink);text-decoration:none;transition:.16s;
-}
-.arc-card:hover{transform:translateY(-2px);border-color:var(--ac,var(--sm-ac));box-shadow:var(--shadow-md);text-decoration:none}
-.arc-step{font-size:.73rem;font-weight:800;color:var(--ac,var(--sm-ac))}
-.arc-card b{font-family:"Markazi Text",serif;font-size:1.3rem;line-height:1.25}
-.arc-card p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.72}
-.arc-foot{margin-top:auto;padding-top:6px;font-size:.76rem;font-weight:700;color:var(--ac,var(--sm-teal))}
+/* Section rhythm */
+section.sm-sec{padding:38px 0;border-bottom:1px solid var(--line)}
+section.sm-sec.alt{background:var(--surface)}
+.sec-h{max-width:64ch;margin-bottom:20px}
+.sec-tag{display:inline-block;font-size:.75rem;font-weight:800;color:var(--sm-ac);margin-bottom:4px}
+.sec-h h2{font-size:clamp(1.55rem,3.3vw,2.15rem);margin-bottom:6px}
+.sec-h p{margin:0;font-size:.93rem;color:var(--ink-2);line-height:1.85}
 
-/* Compact Studio Rail */
-.studio-bar{
-  margin-top:16px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;
-  padding-top:14px;border-top:1px dashed var(--line);
+/* Section 1: 60-Second Story in 3 Visual Steps */
+.story3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.st-card{
+  padding:18px 20px;border-radius:16px;border:1px solid var(--line);
+  border-top:4px solid var(--sc,var(--sm-ac));background:var(--surface);
+  display:grid;gap:8px;align-content:start;
 }
-.studio-bar span{font-size:.77rem;font-weight:700;color:var(--ink-3)}
-.studio-pill{
-  font-size:.8rem;font-weight:650;padding:4px 12px;border-radius:999px;
-  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);text-decoration:none;transition:.14s;
+.st-num{font-size:.76rem;font-weight:800;color:var(--sc,var(--sm-ac))}
+.st-card h3{font-size:1.32rem;color:var(--ink)}
+.st-card p{margin:0;font-size:.87rem;color:var(--ink-2);line-height:1.88}
+.st-key{
+  margin-top:4px;padding:8px 11px;border-radius:10px;font-size:.8rem;font-weight:650;
+  background:color-mix(in srgb,var(--sc,var(--sm-ac)) 8%,var(--paper));color:var(--ink);
 }
-.studio-pill:hover{border-color:var(--sm-teal);color:var(--sm-teal);text-decoration:none}
 
-/* Story Sections */
-section.band{padding:40px 0;border-bottom:1px solid var(--line)}
-section.band.alt{background:var(--surface)}
-.band-head{max-width:70ch;margin-bottom:18px}
-.band-num{display:inline-block;font-size:.75rem;font-weight:800;color:var(--sm-ac);margin-bottom:4px}
-.band-head h2{font-size:clamp(1.6rem,3.4vw,2.25rem);margin-bottom:6px}
-.band-head p{margin:0;color:var(--ink-2);font-size:.93rem;line-height:1.85}
+/* Section 2: Clean 5-Chapter Journey Grid */
+.ch5{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:13px}
+.ch-card{
+  display:flex;flex-direction:column;gap:8px;padding:18px 19px;border-radius:16px;
+  border:1.5px solid var(--line);border-inline-start:5px solid var(--cc,var(--sm-ac));
+  background:var(--paper);color:var(--ink);text-decoration:none;
+  transition:transform .14s,border-color .14s,box-shadow .14s;
+}
+.ch-card:hover{transform:translateY(-2px);border-color:var(--cc,var(--sm-ac));box-shadow:var(--shadow-md);text-decoration:none}
+.ch-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ch-badge{
+  font-size:.74rem;font-weight:800;padding:2px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--cc,var(--sm-ac)) 13%,var(--surface));color:var(--cc,var(--sm-ac));
+}
+.ch-time{font-size:.73rem;color:var(--ink-3)}
+.ch-card h3{font-size:1.32rem;color:var(--ink)}
+.ch-card p{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.82}
+.ch-foot{margin-top:auto;padding-top:8px;font-size:.8rem;font-weight:700;color:var(--cc,var(--sm-teal))}
 
-/* Band 1: Humans of Iran + Cross-Layer Reality */
-.story-shell{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-@media(min-width:880px){.story-shell{grid-template-columns:280px minmax(0,1fr)}}
-.p-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:7px}
-@media(min-width:880px){.p-list{grid-template-columns:1fr}}
-.p-btn{
-  text-align:right;font:inherit;cursor:pointer;padding:10px 13px;border-radius:12px;
-  border:1px solid var(--line);background:var(--paper);color:var(--ink);
-  display:flex;flex-direction:column;gap:2px;transition:.14s;
+/* Section 3: 2-Click Safe Personal Compass (Zero Tracking) */
+.comp-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.comp-wrap{grid-template-columns:1fr}}
+.comp-box{
+  padding:20px;border-radius:16px;border:1px solid var(--line);
+  background:var(--surface);display:grid;gap:16px;
 }
-.p-btn:hover{border-color:var(--sm-ac)}
-.p-btn[aria-selected="true"]{border-color:var(--sm-ac);background:color-mix(in srgb,var(--sm-ac) 10%,var(--paper));box-shadow:0 0 0 2px color-mix(in srgb,var(--sm-ac) 18%,transparent)}
-.p-btn b{font-size:.92rem}
-.p-btn span{font-size:.74rem;color:var(--ink-2)}
-.p-stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
-.p-quote{font-size:1.02rem;line-height:1.95;margin:10px 0 14px;border-inline-start:3px solid var(--sm-gold);padding-inline-start:13px}
-.kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
-.kv{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:.82rem;line-height:1.75}
-.kv b{display:block;font-size:.74rem;color:var(--ink-3);margin-bottom:2px}
-.link-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.btn{
-  font:inherit;font-size:.81rem;font-weight:700;cursor:pointer;text-decoration:none;
-  padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);
-  background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:5px;transition:.14s;
+.q-grp{display:grid;gap:8px}
+.q-grp b{font-size:.88rem;color:var(--ink)}
+.q-chips{display:flex;flex-wrap:wrap;gap:7px}
+.q-chip{
+  font:650 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);
+  padding:7px 13px;border-radius:999px;border:1.5px solid var(--line-strong);
+  background:var(--paper);color:var(--ink-2);cursor:pointer;transition:.13s;
 }
-.btn:hover{border-color:var(--sm-teal);color:var(--sm-teal);text-decoration:none}
-.btn.pri{background:var(--sm-teal);border-color:var(--sm-teal);color:#fff}
-.btn.pri:hover{filter:brightness(1.06);color:#fff}
-.btn.ac{background:var(--sm-ac);border-color:var(--sm-ac);color:#fff}
-.btn.ac:hover{filter:brightness(1.08);color:#fff}
+.q-chip:hover{border-color:var(--sm-teal);color:var(--ink)}
+.q-chip[aria-pressed="true"]{background:var(--sm-teal);border-color:var(--sm-teal);color:#fff}
+.q-chip.safe[aria-pressed="true"]{background:var(--sm-ac);border-color:var(--sm-ac);color:#fff}
 
-/* Band 2: Zero-Tracking Personal Compass (Inside/Outside Safety First) */
-.comp-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
-@media(min-width:900px){.comp-grid{grid-template-columns:1.1fr .9fr}}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;min-width:0}
-section.band.alt .box{background:var(--paper)}
-.grp{margin-bottom:14px}
-.grp:last-child{margin-bottom:0}
-.grp label{display:block;font-size:.86rem;font-weight:700;margin-bottom:7px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{
-  font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:5px 12px;
-  border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);transition:.13s;
+.comp-res{
+  padding:20px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--sm-teal) 45%,var(--line));
+  background:var(--paper);display:grid;gap:12px;
 }
-.chip:hover{border-color:var(--sm-teal);color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--sm-teal);border-color:var(--sm-teal);color:#fff}
-.chip.safe[aria-pressed="true"]{background:var(--sm-ac);border-color:var(--sm-ac);color:#fff}
-.comp-out{
-  background:var(--paper);border:1.5px solid color-mix(in srgb,var(--sm-teal) 45%,var(--line));
-  border-radius:16px;padding:18px 20px;display:grid;gap:10px;
-}
-.safety-note{
-  font-size:.8rem;line-height:1.8;padding:9px 12px;border-radius:10px;
+.comp-res h3{font-size:1.35rem;color:var(--ink)}
+.comp-res p{margin:0;font-size:.87rem;color:var(--ink-2);line-height:1.88}
+.safe-pill{
+  padding:10px 13px;border-radius:12px;font-size:.81rem;line-height:1.8;
   background:color-mix(in srgb,var(--warn,#B45309) 10%,var(--surface));
   border:1px solid color-mix(in srgb,var(--warn,#B45309) 34%,transparent);color:var(--ink);
 }
 
-/* Band 3: Cross-Layer Interactive Bridge (Simorgh <-> Layers 1-4) */
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-.tab-btn{
-  font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;padding:7px 15px;
-  border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);transition:.14s;
+/* Section 4: Clean Cross-Layer Bridge (Layers 1 -> 5) */
+.bridge4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:11px}
+.br-card{
+  padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+  border-top:3px solid var(--bc,var(--sm-teal));background:var(--paper);
+  text-decoration:none;color:var(--ink);display:grid;gap:5px;transition:.14s;
 }
-.tab-btn[aria-selected="true"]{background:var(--tc,var(--sm-teal));border-color:var(--tc,var(--sm-teal));color:#fff}
-.bridge-stage{
-  background:var(--paper);border:1px solid var(--line);border-inline-start:5px solid var(--tc,var(--sm-teal));
-  border-radius:16px;padding:18px 20px;display:grid;gap:12px;
-}
-.bridge-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
-.bcard{
-  display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;
-  border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);transition:.14s;
-}
-.bcard:hover{border-color:var(--tc,var(--sm-teal));transform:translateY(-1px);text-decoration:none}
-.bcard small{font-size:.73rem;font-weight:700;color:var(--tc,var(--sm-teal))}
-.bcard b{font-size:.93rem}
-.bcard span{font-size:.79rem;color:var(--ink-2);line-height:1.7}
-
-/* Band 4: Governance, Corpus & Crisp FAQ */
-.faq-list{display:grid;gap:8px;margin-top:14px}
-details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 15px}
-section.band.alt details.faq{background:var(--paper)}
-details.faq summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"▾";color:var(--ink-3);transition:.16s}
-details.faq[open] summary::after{transform:rotate(180deg)}
-details.faq p{margin:8px 0 0;font-size:.86rem;color:var(--ink-2);line-height:1.85}
-
-.corpus-strip{
-  margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
-  border-inline-start:4px solid var(--sm-gold);background:var(--paper);font-size:.84rem;
-}
-.ch-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.ch-pill{font-size:.74rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
-.ch-pill b{color:var(--ink)}
+.br-card:hover{border-color:var(--bc,var(--sm-teal));transform:translateY(-1px);text-decoration:none}
+.br-card small{font-size:.73rem;font-weight:800;color:var(--bc,var(--sm-teal))}
+.br-card b{font-size:.95rem}
+.br-card span{font-size:.8rem;color:var(--ink-2);line-height:1.7}
 
 @media(max-width:640px){
-  .hero{padding:22px 0 18px}
-  section.band{padding:28px 0}
-  .p-stage,.box,.comp-out,.bridge-stage{padding:15px}
+  .sm-hero{padding:24px 0 22px}
+  section.sm-sec{padding:28px 0}
 }
 </style>
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
 <body data-ds-disc="soc">
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><b>ویکی سیمرغ</b></span></nav><script src="../core/nav.js" defer></script>
-<header class="hero">
+<header class="sm-hero">
   <div class="wrap">
-    <div class="hero-top">
-      <span class="kicker">لایهٔ ۵ دانش‌سرا · موتور کنش جمعی و تغییر قواعد بازی</span>
-    </div>
-    <h1>سیمرغ: از شناختِ <em>قفلِ بازی</em> تا ساختنِ آینده</h1>
-    <p class="hero-lead">اینجا انبار مقاله نیست؛ <strong>مسیرِ تعاملیِ ۴ مرحله‌ای</strong> است که علم و آمارِ لایه‌های ۱ تا ۴ را به بازی، شبیه‌سازی، نقدِ صریح و گامِ امنِ هر شهروند تبدیل می‌کند — بی‌حساب کاربری، بی‌ردیاب و بدون قهرمان‌سازی.</p>
-
-    <div class="arc-grid">
-      <a class="arc-card" href="par/evolution.html" style="--ac:#5B4B8A">
-        <span class="arc-step">گام ۱ · ببین بازی چطور قفل شد</span>
-        <b>اطلس تحول میز مافیا و ۲۸ جنگ</b>
-        <p>۲۰ ایستگاه پیوسته از صفویه و مشروطه تا آبان ۹۸ و ۱۴۰۵ + شبیه‌ساز ۲۰۰ عامل و ۵ آیندهٔ احتمالی.</p>
-        <span class="arc-foot">باز کردن اطلس تاریخی ←</span>
-      </a>
-      <a class="arc-card" href="sim.html" style="--ac:#0A6B60">
-        <span class="arc-step">گام ۲ · قواعد را خودت بازی کن</span>
-        <b>آزمایشگاه بازی‌های زنده (تک‌نفره و گروهی)</b>
-        <p>بازی سه‌حالتهٔ شهر، شبیه‌ساز ۴۰۰ عاملِ شکستن تلهٔ سکوت و میز ۹۰ دقیقه‌ایِ گوگل‌میت.</p>
-        <span class="arc-foot">ورود به آزمایشگاه بازی ←</span>
-      </a>
-      <a class="arc-card" href="transitions.html" style="--ac:#A8481A">
-        <span class="arc-step">گام ۳ · راهبرد و نقدها را بسنج</span>
-        <b>۱۸ گذار جهانی، هزینه و نقد ۹ جناح</b>
-        <p>مقایسهٔ ۴ مسیر گذار، ۶ ستون قدرت، پاسخ به نقد ۹ جناح رقیب و ۱۱ سناریوی شکست پیش از اجرا.</p>
-        <span class="arc-foot">آزمایشگاه گذار و نقد ←</span>
-      </a>
-      <a class="arc-card" href="birds.html" style="--ac:#2F6B4F">
-        <span class="arc-step">گام ۴ · هسته و نهادِ روز بعد را بساز</span>
-        <b>هستهٔ ۵ نفره و ۱۰ نهادِ مدنیِ نساخته</b>
-        <p>تیم ۵ نفرهٔ افقی بدون فردمحوری بساز، ۳۰ نقش سازنده را محک بزن و به صندلی‌های لایهٔ ۴ وصل شو.</p>
-        <span class="arc-foot">ساخت هستهٔ ۵ نفره ←</span>
-      </a>
-    </div>
-
-    <div class="studio-bar" aria-label="ابزارهای تکمیلی سیمرغ">
-      <span>ابزارهای مستقیم:</span>
-      <a class="studio-pill" href="par/roles.html">کاوشگر ۵۱ نقش و علم پشت هر نقش</a>
-      <a class="studio-pill" href="par/gam.html">۲۳ کارتِ «قدمِ امنِ تو»</a>
-      <a class="studio-pill" href="meet.html">میز گروهی ۹۰ دقیقه‌ای (گوگل‌میت)</a>
-      <a class="studio-pill" href="par/data.html">استودیوی شواهد (۸۴ ادعا · گراف · ممیزی)</a>
-      <a class="studio-pill" href="poll.html">نبض میز (شبیه‌ساز سنجش انتظار جمعی)</a>
-      <a class="studio-pill" href="par/problems.html">ماتریس ۲۴ مشکل (شیوع × شدت)</a>
+    <span class="sm-kicker">لایهٔ ۵ دانش‌سرا · سیمرغ و بازی مافیای وارونه</span>
+    <h1>وقتی اکثریتِ ما تغییر می‌خواهیم، چرا هنوز <em>روی این میز گیر افتاده‌ایم</em>؟</h1>
+    <p class="sm-lead">سیمرغ انبارِ شعار و مقاله نیست؛ یک مسیرِ روشنِ ۵ فصلی است تا در ۱۵ دقیقه بفهمی بازی قدرت در ایران چطور قفل شده، قواعدش را خودت در شبیه‌ساز امتحان کنی، نقدهای صریح را ببینی و بدون قهرمان‌بازی و بدون خطر، سهم کوچک و واقعی خودت را پیدا کنی.</p>
+    <div class="sm-hero-acts">
+      <a class="sm-btn pri" href="par/evolution.html">شروع از فصل ۱: تاریخ ۱۰۰ سالهٔ میز ←</a>
+      <a class="sm-btn teal" href="#compass">قطب‌نمای ۳۰ ثانیه‌ای: سهم امنِ من کجاست؟</a>
+      <a class="sm-btn" href="../core/cinema.html">🎬 تماشای ویدیوهای کوتاه دانش‌سرا</a>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- BAND 1: HUMANS OF IRAN -->
-  <section class="band" id="people">
+  <!-- ۱ · قصهٔ ۶۰ ثانیه‌ای -->
+  <section class="sm-sec">
     <div class="wrap">
-      <div class="band-head">
-        <span class="band-num">پردهٔ ۱ · از زندگیِ واقعی شروع کنیم، نه از نظریه</span>
-        <h2>ایرانِ امروز روی میزِ بازی از چشم ۶ آدمِ واقعی</h2>
-        <p>هر عدد در لایهٔ ۲ و هر قفل در نظریهٔ بازی، در زندگیِ واقعی شکلِ یک انسان را دارد. یکی را انتخاب کن تا هم قفلش را ببینی، هم ابزارهای مرتبط در لایه‌های ۱ تا ۴ را:</p>
+      <div class="sec-h">
+        <span class="sec-tag">در ۶۰ ثانیه بفهم</span>
+        <h2>ایدهٔ اصلیِ «مافیای وارونه» به زبان خیلی ساده</h2>
+        <p>اگر هیچ‌وقت با نظریهٔ بازی یا تاریخ سیاسی کار نکرده‌ای، کلِ منطقِ سیمرغ همین سه پرده است:</p>
       </div>
-      <div class="story-shell">
-        <div class="p-list" id="pList" role="tablist" aria-label="چهره‌های ایران"></div>
-        <div class="p-stage" id="pStage" aria-live="polite"></div>
+      <div class="story3">
+        <article class="st-card" style="--sc:#9F1239">
+          <span class="st-num">پردهٔ ۱ · معمای میز</span>
+          <h3>مافیا پنهان نیست؛ اکثریت از هم جدا شده</h3>
+          <p>در بازی مافیای معمولی، شهروندها نمی‌دانند مافیا کیست. در ایران، بیشتر مردم خیلی وقت است می‌دانند مشکل از کجاست — اما چون هر کس فکر می‌کند «بقیه سکوت کرده‌اند و من تنها می‌مانم»، همه با هم سکوت می‌کنند.</p>
+          <div class="st-key">نام علمی این قفل: «تلهٔ سکوت و ترجیحِ پنهان» (لایهٔ ۱ · جامعه)</div>
+        </article>
+        <article class="st-card" style="--sc:#B07A22">
+          <span class="st-num">پردهٔ ۲ · چرا منجیِ تک‌نفره شکست می‌خورد؟</span>
+          <h3>یک رأس را می‌شود زد؛ شبکهٔ افقی را نه</h3>
+          <p>هر وقت همه چشم به یک چهره یا یک سازمان هرمی می‌دوزند، هم با یک ضربه فلج می‌شود و هم پس از تغییر، خطر بازگشت استبداد بالا می‌رود. در شاهنامه، سی مرغ به قاف رسیدند و در آینه دیدند «سیمرغ» خودشان هستند.</p>
+          <div class="st-key">پاسخ سیمرغ: هسته‌های افقی ۵ نفره + نهادهای آمادهٔ روز بعد</div>
+        </article>
+        <article class="st-card" style="--sc:#0A6B60">
+          <span class="st-num">پردهٔ ۳ · هیچ حرفی بی‌سند و بی‌نقد نیست</span>
+          <h3>از تحلیل تا قانون اساسی و همیاریِ همین امروز</h3>
+          <p>سیمرغ یک جزیرهٔ جدا نیست: ریشه‌اش در علمِ لایهٔ ۱ و آمار لایهٔ ۲ است، به گره‌های لایهٔ ۳ جواب می‌دهد و خروجی‌اش مستقیم می‌رود توی <b>قانون اساسی به زبان ساده (لایهٔ ۴)</b> و <b>همیاری محله</b>.</p>
+          <div class="st-key">اصل خط قرمز: حفظ جان و امنیت فردی، بی‌ردیابی و بدون خشونت</div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- BAND 2: ZERO-TRACKING PERSONAL COMPASS -->
-  <section class="band alt" id="compass">
+  <!-- ۲ · ۵ فصل روشن سیمرغ -->
+  <section class="sm-sec alt" id="chapters">
     <div class="wrap">
-      <div class="band-head">
-        <span class="band-num">پردهٔ ۲ · قطب‌نمای بی‌ردیابی (کاملاً روی دستگاه خودت)</span>
-        <h2>سهمِ کوچک، امن و واقعیِ من کجاست؟</h2>
-        <p>ایمنیِ فردی خط قرمز است. اول بگو کجا هستی و چه توانی داری تا همین‌جا — بدون ثبت‌نام و بدون ارسال هیچ داده‌ای — گامِ امنِ امروز، ابزارِ سیمرغ و صندلیِ متناظرت در لایهٔ ۴ را نشان بدهیم:</p>
+      <div class="sec-h">
+        <span class="sec-tag">مسیرِ ۵ فصلیِ یکپارچه</span>
+        <h2>همه‌چیزِ سیمرغ در ۵ فصلِ روشن (به‌جای ده‌ها صفحهٔ پراکنده)</h2>
+        <p>به ترتیب از فصل ۱ تا ۵ برو، یا مستقیم برو سراغ فصلی که الان پرسشِ توست:</p>
       </div>
-      <div class="comp-grid">
-        <div class="box">
-          <div class="grp">
-            <label>۱ · موقعیتِ ایمنیِ تو (تعیین‌کنندهٔ سقفِ خطر مجاز)</label>
-            <div class="chips" id="locChips"></div>
+      <div class="ch5">
+        <a class="ch-card" href="par/evolution.html" style="--cc:#5B4B8A">
+          <div class="ch-top"><span class="ch-badge">فصل ۱ · شناخت تاریخ</span><span class="ch-time">۵ دقیقه</span></div>
+          <h3>تاریخِ ۱۰۰ سالهٔ میز و ۵ آیندهٔ ایران</h3>
+          <p>ببین از صفویه و مشروطه تا انقلاب ۵۷، آبان ۹۸، ۲۸ جنگ ایران و جهان و امروز ۱۴۰۵ کدام نقش‌ها آمدند و رفتند — و در ۵ سناریوی آینده چه میزی شکل می‌گیرد.</p>
+          <span class="ch-foot">باز کردن اطلس تحول میز ←</span>
+        </a>
+        <a class="ch-card" href="sim.html" style="--cc:#0A6B60">
+          <div class="ch-top"><span class="ch-badge">فصل ۲ · تجربه و بازی</span><span class="ch-time">۴ دقیقه</span></div>
+          <h3>بازیِ شهر و شبیه‌ساز شکستنِ سکوت</h3>
+          <p>به‌جای خواندنِ نظریه، خودت پای میز بنشین: بازی سه‌حالتهٔ شهر را بازی کن، با اسلایدر ببین ۴۰۰ شهروند چطور تلهٔ سکوت را می‌شکنند، یا نسخهٔ دورهمی ۹۰ دقیقه‌ای را اجرا کن.</p>
+          <span class="ch-foot">ورود به آزمایشگاه بازی ←</span>
+        </a>
+        <a class="ch-card" href="transitions.html" style="--cc:#A8481A">
+          <div class="ch-top"><span class="ch-badge">فصل ۳ · راهبرد و نقد</span><span class="ch-time">۵ دقیقه</span></div>
+          <h3>کدام مسیر گذار کم‌هزینه‌تر است؟</h3>
+          <p>مقایسهٔ واقعی ۱۸ کشور (از شیلی و لهستان تا لیبی و سوریه)، مدل هزینهٔ ۴ مسیر گذار، پاسخ صادقانه به نقدِ ۹ جناح رقیب و ۱۱ دامِ شکست که باید از آن‌ها دوری کرد.</p>
+          <span class="ch-foot">ورود به آزمایشگاه گذار و نقد ←</span>
+        </a>
+        <a class="ch-card" href="birds.html" style="--cc:#2F6B4F">
+          <div class="ch-top"><span class="ch-badge">فصل ۴ · عملِ امن</span><span class="ch-time">۴ دقیقه</span></div>
+          <h3>قدمِ امنِ تو، هستهٔ ۵ نفره و ۱۰ نهادِ روز بعد</h3>
+          <p>۲۳ کارتِ «قدمِ امنِ امروز» (تفکیک‌شده برای داخل و خارج ایران)، سازندهٔ هستهٔ ۵ نفرهٔ افقی بدون فردمحوری و چک‌لیست ۱۰ نهاد مدنی که برای روزِ بعد لازم است.</p>
+          <span class="ch-foot">ساخت هسته و انتخاب قدم امن ←</span>
+        </a>
+        <a class="ch-card" href="par/data.html" style="--cc:#1E4E79">
+          <div class="ch-top"><span class="ch-badge">فصل ۵ · سند و بازرسی</span><span class="ch-time">مستند</span></div>
+          <h3>شواهد، ۵۱ نقشِ میز و ممیزیِ صادقانه</h3>
+          <p>هیچ ادعایی را چشم‌بسته باور نکن: ۸۴ ادعای قابلِ ابطال با منبع، کاوشگر ۵۱ نقش اجتماعی و حکومتی، نبض میز و فهرست صریحِ جاهایی که هنوز داده نداریم.</p>
+          <span class="ch-foot">باز کردن استودیوی شواهد و نقش‌ها ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۳ · قطب‌نمای ۲ کلیکیِ بی‌ردیابی -->
+  <section class="sm-sec" id="compass">
+    <div class="wrap">
+      <div class="sec-h">
+        <span class="sec-tag">قطب‌نمای ۳۰ ثانیه‌ای · ۱۰۰٪ آفلاین روی دستگاه خودت</span>
+        <h2>منِ معمولی از کجا و چطور امن شروع کنم؟</h2>
+        <p>فقط این دو تا را انتخاب کن (هیچ داده‌ای ذخیره یا ارسال نمی‌شود) تا مسیر دقیقِ متناسب با وضعیتِ خودت را ببینی:</p>
+      </div>
+      <div class="comp-wrap">
+        <div class="comp-box">
+          <div class="q-grp">
+            <b>۱ · الان کجا هستی؟ (تعیین‌کنندهٔ سقف ایمنی)</b>
+            <div class="q-chips" id="qLoc">
+              <button type="button" class="q-chip safe" data-v="in" aria-pressed="true">داخل ایران (ایمنی خط قرمز)</button>
+              <button type="button" class="q-chip safe" data-v="out" aria-pressed="false">خارج از ایران</button>
+              <button type="button" class="q-chip safe" data-v="learn" aria-pressed="false">فقط می‌خواهم بفهمم و بسنجَم</button>
+            </div>
           </div>
-          <div class="grp">
-            <label>۲ · کدام مهارت یا تجربه به تو نزدیک‌تر است؟ (تا ۳ مورد)</label>
-            <div class="chips" id="skChips"></div>
-          </div>
-          <div class="grp">
-            <label>۳ · چقدر وقت داری؟</label>
-            <div class="chips" id="tmChips"></div>
+          <div class="q-grp">
+            <b>۲ · کدام نوع کار بیشتر به تو و وقتت می‌خورد؟</b>
+            <div class="q-chips" id="qSkill">
+              <button type="button" class="q-chip" data-v="talk" aria-pressed="true">گفت‌وگوی آرام و آگاهی‌رسانی</button>
+              <button type="button" class="q-chip" data-v="build" aria-pressed="false">تخصص، قانون و ساختِ روزِ بعد</button>
+              <button type="button" class="q-chip" data-v="care" aria-pressed="false">همیاری محله و مراقبت عملی</button>
+              <button type="button" class="q-chip" data-v="verify" aria-pressed="false">راستی‌آزمایی و ممیزی منابع</button>
+            </div>
           </div>
         </div>
-        <div class="comp-out" id="compOut" aria-live="polite"></div>
+
+        <div class="comp-res" id="compOut" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- BAND 3: CROSS-LAYER BRIDGES TO LAYERS 1-4 & HAMYARI -->
-  <section class="band" id="bridges">
+  <!-- ۴ · پیوند با لایه‌های ۱ تا ۴ -->
+  <section class="sm-sec alt">
     <div class="wrap">
-      <div class="band-head">
-        <span class="band-num">پردهٔ ۳ · سیمرغ جزیرهٔ جدا نیست</span>
-        <h2>هر قطعهٔ سیمرغ چطور به لایه‌های ۱ تا ۴ و همیاری وصل می‌شود؟</h2>
-        <p>سیمرغ قلهٔ پنج لایه است: بدون علمِ لایهٔ ۱ تبدیل به شعار می‌شود، بدون داده‌های لایهٔ ۲ و ۳ بی‌دقت است، و بدون قانون اساسی و صندلی‌های لایهٔ ۴ به خلأ قدرت می‌رسد. روی هر لایه بزن:</p>
+      <div class="sec-h">
+        <span class="sec-tag">منظومهٔ واحد دانش‌سرا</span>
+        <h2>سیمرغ چطور به ۴ لایهٔ دیگر وصل است؟</h2>
+        <p>سیمرغ قلهٔ ۵ لایه است؛ هر مفهومی اینجا ریشه در یکی از چهار لایهٔ زیرین دارد:</p>
       </div>
-      <div class="tabs" id="bridgeTabs" role="tablist" aria-label="پیوند سیمرغ با لایه‌های پیشین"></div>
-      <div class="bridge-stage" id="bridgeStage" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- BAND 4: GOVERNANCE, CORPUS & CRISP FAQ -->
-  <section class="band alt" id="governance">
-    <div class="wrap">
-      <div class="band-head">
-        <span class="band-num">پردهٔ ۴ · خط‌قرمزهای اعتماد، منابع زنده و پرسش‌های کلیدی</span>
-        <h2>سیمرغ چیست، چه نیست و از کجا مطمئن شویم اشتباه نمی‌کند؟</h2>
-        <p>هیچ ادعایی در این مجموعه مقدس نیست: هر داده ردهٔ اعتبار و شرط ابطال دارد، و نقاط ضعف خودمان صریح در <a href="par/data.html#tab-audit">دفتر ممیزی</a> منتشر شده است.</p>
-      </div>
-
-      <div class="corpus-strip" id="corpusBox"></div>
-
-      <div class="faq-list">
-        <details class="faq" open>
-          <summary>سیمرغ حزب، سازمان مخفی یا دادگاه است؟</summary>
-          <p><strong>خیر.</strong> نه حزب است، نه شبکهٔ عضوگیری دارد، نه به آدم‌های واقعی برچسب «خائن» یا «قهرمان» می‌زند، و نه هیچ فهرستی از نام یا روابط کاربران نگه می‌دارد. نقش‌های میزِ بازی <em>جایگاه‌های ساختاری</em> هستند، نه برچسبِ اخلاقی بر انسان‌ها.</p>
-        </details>
-        <details class="faq">
-          <summary>اگر اکثریت جامعه خواهان تغییر است، چرا بازی هنوز قفل مانده؟</summary>
-          <p>بر پایهٔ نظریهٔ بازی (شکار گوزن، تلهٔ سکوت تیمور کوران و آستانهٔ گرانووتر): اولاً مردم از شدت همراهی دیگران مطمئن نیستند، دوماً هزینهٔ فردیِ حرکتِ ناهماهنگ مرگبار است، و سوماً نبودِ میثاقِ ایجابی و تضمینِ حقوقی باعث می‌شود لایه‌های میانی در جای خود بمانند. در <a href="sim.html">آزمایشگاه بازی</a> و <a href="transitions.html">آزمایشگاه گذار</a> هر سه قفل را تعاملی می‌سنجیم.</p>
-        </details>
-        <details class="faq">
-          <summary>چرا «روزِ بعد» و قانون اساسی از همین امروز مهم است؟</summary>
-          <p>تجربهٔ ۱۸ گذار جهانی (به‌ویژه «بهار دروغین» کرهٔ جنوبی ۱۹۷۹ و انقلاب ۱۳۵۷) نشان می‌دهد حذفِ حاکم بدون نهادهای مستقلِ آماده، قوهٔ قضائیهٔ مستقل و میثاقِ ساده، به بازتولید استبداد با لباس نو می‌انجامد. به همین دلیل سیمرغ مستقیماً به <a href="../sakht/constitution.html">کارگاه قانون اساسی ساده</a> و <a href="../sakht/fields.html">۱۵ صندلی تخصصیِ لایهٔ ۴</a> وصل است.</p>
-        </details>
-        <details class="faq">
-          <summary>پرونده‌های تاریخی تکمیلی، نسخهٔ انگلیسی و نمایهٔ مدخل‌ها کجایند؟</summary>
-          <p>برای مطالعهٔ عمیق‌تر یا ارجاع‌پذیری: <a href="par/two-irans.html">ریشه‌های ۵۰۰ساله (دو ایران + دفتر مناقشه‌ها)</a> · <a href="par/shared.html">پروندهٔ تاریخی ایرانیان و اسرائیلی‌ها</a> · <a href="par/europe.html">ارائهٔ دوزبانهٔ اروپا (۱۴ اسلاید)</a> · <a href="par/en/index.html">English Version</a> · <a href="entries.html">نمایهٔ ۸۰ مدخل مرجع</a>.</p>
-        </details>
+      <div class="bridge4">
+        <a class="br-card" href="../soc/" style="--bc:#0A6B60">
+          <small>لایهٔ ۱ · ریشهٔ علمی</small>
+          <b>روان‌شناسی، جامعه و فلسفه</b>
+          <span>تلهٔ سکوت، سرمایهٔ اجتماعی، تروما و نظریهٔ بازی به زبان ساده و با منبع.</span>
+        </a>
+        <a class="br-card" href="../iran/" style="--bc:#A8481A">
+          <small>لایهٔ ۲ · آینهٔ واقعیت</small>
+          <b>علم و آمار دربارهٔ ایران</b>
+          <span>تورم و بانک‌ها، ناترازی برق و گاز، آب و فرونشست و آزمون «اول حدس بزن».</span>
+        </a>
+        <a class="br-card" href="../iran/problems.html" style="--bc:#2A6F7A">
+          <small>لایهٔ ۳ · دومینوی گره‌ها</small>
+          <b>آسیب‌ها و بحران‌های امروز</b>
+          <span>زنجیرهٔ علّی بحران‌ها که نشان می‌دهد چرا راه‌حل‌های مقطعی جواب نمی‌دهند.</span>
+        </a>
+        <a class="br-card" href="../sakht/constitution.html" style="--bc:#2F6B4F">
+          <small>لایهٔ ۴ · ساختِ فردا</small>
+          <b>قانون اساسی و نقشهٔ روزِ بعد</b>
+          <span>۱۴ اصل قانون اساسی به زبان ساده، تضمین کارمندان و ۱۵ صندلی تخصصی.</span>
+        </a>
       </div>
     </div>
-  </section>
-
-  <!-- UNIFIED STORY FINALE + 3-TAB DANESHSARA SHELF -->
-  <section class="wrap" id="ds-story-finale" style="padding:34px 0 48px">
-    <div style="padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--surface);margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
-      <div>
-        <h3 style="font-size:1.3rem;margin-bottom:4px">جای خالی یا نقدی در سیمرغ دیدی؟</h3>
-        <p style="margin:0;font-size:.86rem;color:var(--ink-2)">هر ادعا را در <a href="par/data.html#tab-inspect">بازرس شهروندی</a> محک بزن، یا بی‌نام منبع و ایده بفرست.</p>
-      </div>
-      <div class="link-row" style="margin:0">
-        <a class="btn pri" href="par/data.html#tab-inspect">بازرسی یک ادعا ←</a>
-        <a class="btn" href="../core/hamyari.html#intake">ثبت بی‌نام نیاز یا نقد</a>
-      </div>
-    </div>
-    <div data-ds-shelf data-scope="soc" data-title="کتابخانه، منابعِ در نوبت آپلود و متخصصانِ لایهٔ سیمرغ و جامعه"></div>
   </section>
 </main>
 
-<script src="assets/simorgh-sources.js"></script>
-<script src="../core/lib-shelf.js" defer></script>
+<script src="simorgh-shell.js" defer></script>
 <script>
+(() => {
 "use strict";
-/* Redirect unknown #slug hashes cleanly to entries.html#<slug> */
-(function(){
-  const localIds = new Set(["people","compass","bridges","governance","ds-story-finale"]);
-  const h = (location.hash || "").replace(/^#/, "");
-  if (h && !localIds.has(h) && /^[a-z0-9_-]+$/i.test(h)) {
-    location.replace("entries.html#" + h);
+const PLANS = {
+  "in:talk": {
+    title: "سهم امن در داخل ایران: شکستن تنهایی در حلقهٔ کوچکِ قابل اعتماد",
+    desc: "بدون هیچ فعالیت علنیِ پرخطر؛ در حلقهٔ ۳ تا ۵ نفرهٔ خانواده و دوستان صمیمی، با یک فیلم کوتاه یا بازی شهر گفت‌وگو را از «ناامیدی و دعوا» به «شناخت قواعد بازی» ببر.",
+    safe: "قاعدهٔ ایمنی داخل ایران: هیچ گروه بزرگ یا فهرست اسامی نساز؛ لینک‌ها را بی‌ردیابی بفرست و از امنیت دیجیتال خودت محافظت کن.",
+    a1: ["sim.html", "فصل ۲: بازی شهر و شبیه‌ساز سکوت ←"],
+    a2: ["../core/literacy.html", "چک‌لیست سپر دیجیتال"]
+  },
+  "in:build": {
+    title: "سهم امن در داخل ایران: تخصصِ آرام برای روزِ بعد",
+    desc: "کشور در روز گذار بیش از هر چیز به متخصصانِ آماده نیاز دارد. روی یکی از ۱۴ اصلِ قانون اساسی یا صندلی‌های تخصصیِ رشتهٔ خودت فکر کن و یادداشتِ بی‌نام بگذار.",
+    safe: "قاعدهٔ ایمنی داخل ایران: فقط نام مستعار یا عنوان تخصصی به کار ببر و از هرگونه افشای اطلاعات محل کار پرهیز کن.",
+    a1: ["../sakht/constitution.html", "کارگاه قانون اساسی (لایهٔ ۴) ←"],
+    a2: ["birds.html", "فصل ۴: ۱۰ نهاد روز بعد"]
+  },
+  "in:care": {
+    title: "سهم امن در داخل ایران: ساختن اعتمادِ محله از همین امشب",
+    desc: "زیربنای هر همبستگیِ بزرگ، اعتمادِ کوچکِ محله است: نجات غذای مازاد (سفرهٔ محله)، ثبت بی‌نام مشکلات محله روی نقشه یا کمک به یک همسایه.",
+    safe: "قاعدهٔ ایمنی داخل ایران: در «دیده‌بان مکان» عکس‌ها خودکار از EXIF پاک می‌شوند و موقعیت ±۱۵۰ متر تار می‌شود.",
+    a1: ["../core/hamyari.html", "ورود به درگاه همیاری امروز ←"],
+    a2: ["../core/city-watch.html", "دیده‌بان مکانِ ایران"]
+  },
+  "in:verify": {
+    title: "سهم امن در داخل ایران: سدّ شایعه و پروپاگاندا در حلقهٔ خودت",
+    desc: "پروپاگاندا و خبرهای ترسناکِ جعلی برای پراکنده کردن مردم طراحی می‌شوند. قبل از بازنشر، ادعاها را با استودیوی شواهد و راستی‌آزمای دانش‌سرا بسنج.",
+    safe: "قاعدهٔ ایمنی داخل ایران: نقدِ آرام و مستند در جمع‌های خصوصی بدون درگیری با اکانت‌های مشکوک.",
+    a1: ["par/data.html", "فصل ۵: استودیوی شواهد و ممیزی ←"],
+    a2: ["../iran/tools/check.html", "راستی‌آزمای ادعا"]
+  },
+  "out:talk": {
+    title: "سهم مؤثر در خارج از ایران: تبدیلِ روایتِ ایران به گفت‌وگوی مستند و همدلانه",
+    desc: "تو آزادی و امنیتِ بیان داری که هم‌وطنان داخل ندارند: یک دورهمی ۹۰ دقیقه‌ای با دوستانت برگزار کن یا ویدیوهای کوتاه دانش‌سرا را با ترجمه و توضیح منتشر کن.",
+    safe: "نکتهٔ مهم برای خارج از ایران: هرگز جزئیات یا نامِ آشنایان داخل ایران را در گزارش‌ها و پست‌های عمومی ذکر نکن.",
+    a1: ["meet.html", "میز دورهمی ۹۰ دقیقه‌ای (گوگل‌میت) ←"],
+    a2: ["../core/cinema.html", "🎬 دانلود ویدیوهای ۹:۱۶"]
+  },
+  "out:build": {
+    title: "سهم مؤثر در خارج از ایران: پرکردن صندلی‌های تخصصیِ روزِ بعد",
+    desc: "تجربهٔ نهادی، حقوقی، فنی یا اقتصادی‌ات در کشور مقصد، گنجِ واقعی برای جلوگیری از فروپاشیِ روز بعد است. صندلی رشتهٔ خودت را در لایهٔ ۴ ببین و به هستهٔ ۵ نفره وصل شو.",
+    safe: "بخش «ساخت فردا» و «کارگاه قانون اساسی» دقیقاً برای مشارکت بی‌حاشیهٔ متخصصان ساخته شده است.",
+    a1: ["birds.html", "فصل ۴: هستهٔ ۵ نفره و ۱۰ نهاد ←"],
+    a2: ["../sakht/fields.html", "صندلی‌های تخصصی لایهٔ ۴"]
+  },
+  "out:care": {
+    title: "سهم مؤثر در خارج از ایران: پلِ پشتیبانی امن، آموزش و همیاری",
+    desc: "می‌توانی به تکمیل راهنماهای بقا، سواد دیجیتال و پروژه‌های همیاری مثل سفرهٔ محله کمک کنی تا فشار روزمره روی هم‌وطنان کمتر شود.",
+    safe: "هر همکاریِ مالی یا شبکه‌ای را طوری طراحی کن که هیچ ریسکی برای گیرنده در داخل ایران نسازد.",
+    a1: ["../core/hamyari.html", "درگاه همیاری و ۴ جای خالی ←"],
+    a2: ["par/gam.html", "۲۳ کارت قدم امنِ تو"]
+  },
+  "out:verify": {
+    title: "سهم مؤثر در خارج از ایران: یافتن منابعِ گم‌شده و ممیزیِ داده‌ها",
+    desc: "دسترسی آزادِ تو به کتابخانه‌ها و مقالاتِ جهانی می‌تواند جاهای خالیِ علمی و آماری دانش‌سرا را پر کند و از خطا و سوگیری جلوگیری کند.",
+    safe: "در استودیوی شواهد می‌توانی ۸۴ ادعای سیمرغ را خط‌به‌خط بازرسی و نقد کنی.",
+    a1: ["par/data.html", "فصل ۵: ۸۴ ادعا و بازرس شهروندی ←"],
+    a2: ["../core/library.html", "کتابخانه و جاهای خالی"]
+  },
+  "learn:any": {
+    title: "بهترین مسیر برای شناختِ عمیق بدون هیچ تعهدی",
+    desc: "لازم نیست همین امروز هیچ تصمیمی بگیری! از فصل ۱ (تاریخِ ۱۰۰ سالهٔ میز) شروع کن، بعد ۳ دقیقه در فصل ۲ بازی کن و در فصل ۳ ببین رقیبان چه نقدی به خودِ سیمرغ دارند.",
+    safe: "اینجا هیچ حرفی وحیِ مُنزل نیست؛ هر گزاره منبع دارد و قابل نقد و ابطال است.",
+    a1: ["par/evolution.html", "فصل ۱: تاریخ ۱۰۰ سالهٔ میز ←"],
+    a2: ["transitions.html", "فصل ۳: نقد ۹ جناح و ۱۸ کشور"]
   }
-})();
+};
 
-/* Theme Toggle */
-(function(){
-  const r = document.documentElement;
-  try { const s = localStorage.getItem("ds-theme"); if (s === "dark" || s === "light") r.setAttribute("data-theme", s); } catch(_){}
-  
-})();
-
-/* BAND 1: HUMANS OF IRAN -> SIMORGH + LAYERS 1-4 */
-const PERSONAS = [
-  {
-    id:"student", name:"دانشجو و نسل زد", sub:"آیندهٔ شغلی · فشار مهاجرت",
-    quote:"«مسئلهٔ من فقط شغل نیست؛ حس می‌کنم اگر بمانم، هیچ قاعدهٔ پیش‌بینی‌پذیر و هیچ تیمِ امنی نیست که مهارت من در آن به نتیجه برسد.»",
-    lock:"خروجِ مسدود (۳۲٪ خواهان مهاجرت قانونی بی‌امکان) + بی‌اعتمادی به تشکل‌های سنتی.",
-    power:"تسلط دیجیتال، پژوهش، مستندسازی و ساخت شبکه‌های یادگیری افقی.",
-    simLinks:[["نقش در میز مافیا","par/roles.html"],["کارتِ قدمِ دانشجو","par/gam.html#daneshjoo"]],
-    layerLinks:[["لایهٔ ۱ · روابط و تاب‌آوری","../psy/relations.html"],["لایهٔ ۴ · کارگاه قانون اساسی","../sakht/constitution.html"],["همیاری · آیندهٔ شغلی با AI","../core/literacy.html"]]
-  },
-  {
-    id:"merchant", name:"کاسب و بازاری", sub:"اصناف · ۳+ میلیون واحد",
-    quote:"«هر صبح قبل از باز کردن کرکره، نرخ ارز و خبر قطع برق را چک می‌کنم. معجزه نمی‌خواهم؛ فقط قاعدهٔ روشن و مالیات منصفانه.»",
-    lock:"تورم مزمن، چندنرخی‌بودن ارز، رانت واردات و نبود پشتوانه برای هماهنگی صنفی.",
-    power:"ستون معیشت روزمره، اعتماد محلی و ظرفیت ضمانتِ متقابل در محله.",
-    simLinks:[["کارتِ قدمِ کاسب","par/gam.html#kasb"],["ستون اقتصاد در گذار","transitions.html#tab-paths"]],
-    layerLinks:[["لایهٔ ۳ · گرهٔ تورم و رانت","../iran/problems.html#d-econ"],["همیاری · سفرهٔ محله","../core/sofreh.html"],["همیاری · رادار رویافروشی مالی","../core/literacy.html"]]
-  },
-  {
-    id:"farmer", name:"کشاورز و شهر کوچک", sub:"آب، خاک و حاشیه‌نشینی",
-    quote:"«زمین پدری‌مان فقط از بی‌بارانی خشک نشد؛ چون هیچ‌کس از کسانی که پای این خاک بزرگ شده‌اند نپرسید سد و چاه را کجا بزنند.»",
-    lock:"فرونشست، ناترازی آب و انرژی، و غیبت نمایندگی محلی در مدیریت منابع.",
-    power:"شناخت بومی زیست‌بوم، شبکهٔ همیاری واقعی و داده‌های میدانی بحران آب.",
-    simLinks:[["ماتریس ۲۴ مشکل ایران","par/problems.html#ab"],["اطلس تحول تا ۱۴۰۵","par/evolution.html"]],
-    layerLinks:[["لایهٔ ۳ · اقلیم و بحران آب ایران","../iran/climate.html"],["لایهٔ ۴ · صندلی محیط‌زیست","../sakht/fields.html#d-env"]]
-  },
-  {
-    id:"nurse", name:"پزشک، پرستار و معلم", sub:"خط مقدم درمان و آموزش",
-    quote:"«با حقوقی که کفاف اجاره را نمی‌دهد سرِ کلاس و شیفت می‌مانیم، چون می‌دانیم اگر این دو ستون بریزد، نسل بعدی بی‌دفاع می‌ماند.»",
-    lock:"فرسودگی شغلی مزمن، ترومای ثانویه و مهاجرت کادر درمان و آموزش.",
-    power:"بالاترین اعتماد عمومی در جامعه و توانایی کاهش هزینهٔ بحران برای مردم.",
-    simLinks:[["کارتِ معلم و درمان","par/gam.html#moallem"],["سازندهٔ هستهٔ ۵ نفره","birds.html"]],
-    layerLinks:[["لایهٔ ۱ · خواب و استرس مزمن","../psy/body-sleep.html"],["لایهٔ ۴ · صندلی سلامت و آموزش","../sakht/fields.html#d-health"]]
-  },
-  {
-    id:"family", name:"والد و سرپرست خانوار", sub:"حفظ آرامش و امنیتِ خانه",
-    quote:"«بزرگ‌ترین دغدغهٔ من این است که بچه‌ام نه از ترس فلج شود، نه از خشم و نفرت بسوزد؛ چطور در این فشار، خانه را امن نگه دارم؟»",
-    lock:"اضطراب مداوم، فشار معیشت و انتقال ناخواستهٔ ترومای نسلی در خانواده.",
-    power:"مهم‌ترین کانون بازتولید اعتماد، گفت‌وگو بدون کنترل‌گری و سواد رسانه‌ای خانگی.",
-    simLinks:[["میز بازیِ خانوادگی/دوستانه","meet.html"],["کارتِ خانه‌دار","par/gam.html#khanedar"]],
-    layerLinks:[["لایهٔ ۱ · خودشیفتگی و کنترل","../psy/narcissism.html"],["لایهٔ ۱ · مرزها و سوگ","../psy/relations.html"],["همیاری · کمک فوری ۱۱۵/۱۲۳","../psy/topics/crisis.html"]]
-  },
-  {
-    id:"diaspora", name:"متخصص و ایرانیِ خارج از کشور", sub:"۴ تا ۸ میلیون نفر · پل فنی",
-    quote:"«نمی‌خواهم از دور نسخهٔ پرخطر برای داخل بپیچم؛ می‌خواهم بدانم تخصص و دو ساعت وقتم دقیقاً کدام جای خالی را بی‌خطر پر می‌کند.»",
-    lock:"گسست تجربی از زندگی روزمره داخل و دوقطبی‌های فرسایندهٔ رسانه‌ای.",
-    power:"دسترسی آزاد به پژوهش، داده‌سنجی، ترجمه، طراحی زیرساخت روز بعد و حمایت شفاف.",
-    simLinks:[["کارتِ مهاجر و متخصص","par/gam.html#mohajer"],["نقد ۹ جناح و خط قرمزها","transitions.html#tab-critique"]],
-    layerLinks:[["لایهٔ ۴ · ۱۵ صندلی تخصصی","../sakht/fields.html"],["لایهٔ ۱ · کتابخانه و آپلود منبع","../core/library.html"]]
-  }
-];
-
-const pList = document.getElementById("pList"), pStage = document.getElementById("pStage");
-let curP = "student";
-function renderPersona(){
-  pList.innerHTML = PERSONAS.map(p =>
-    `<button type="button" class="p-btn" role="tab" aria-selected="${p.id===curP}" data-pid="${p.id}"><b>${p.name}</b><span>${p.sub}</span></button>`
-  ).join("");
-  const p = PERSONAS.find(x => x.id === curP) || PERSONAS[0];
-  pStage.innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline">
-      <h3 style="font-size:1.55rem">${p.name}</h3>
-      <span style="font-size:.76rem;color:var(--ink-3)">${p.sub} · روایت ترکیبی از داده‌های سیمرغ</span>
-    </div>
-    <blockquote class="p-quote">${p.quote}</blockquote>
-    <div class="kv-grid">
-      <div class="kv"><b>قفلِ ساختاریِ امروز</b>${p.lock}</div>
-      <div class="kv"><b>ظرفیتِ واقعی روی میز</b>${p.power}</div>
-    </div>
-    <div style="font-size:.76rem;font-weight:700;color:var(--ink-3);margin-top:8px">مسیر در سیمرغ و لایه‌های ۱ تا ۴:</div>
-    <div class="link-row">
-      ${p.simLinks.map(([t,u])=>`<a class="btn ac" href="${u}">${t} ←</a>`).join("")}
-      ${p.layerLinks.map(([t,u])=>`<a class="btn" href="${u}">${t}</a>`).join("")}
-    </div>`;
-}
-pList.addEventListener("click", e => {
-  const b = e.target.closest("[data-pid]");
-  if (!b) return;
-  curP = b.dataset.pid;
-  renderPersona();
-});
-renderPersona();
-
-/* BAND 2: ZERO-TRACKING PERSONAL COMPASS */
-const LOCS = [
-  { id:"in", label:"داخل ایران (اولویت مطلق: ایمنیِ بی‌خطر)", safe:"ایمنیِ تو خط قرمز است: هرگز نام واقعی، فهرست آدم‌ها یا عملِ علنیِ پرخطر ثبت نکن. روی کارهای کم‌خطر، محلی، آموزشی و بی‌ردیابی بمان." },
-  { id:"out", label:"خارج از ایران (پشتیبانی فنی و پژوهشی)", safe:"مزیتِ تو امنیتِ ارتباطی و دسترسی آزاد است: پژوهش، راستی‌آزمایی، ترجمه، ساخت ابزار باز و آماده‌سازی صندلی‌های روزِ بعد — بدون نسخه‌پیچی پرخطر برای داخل." }
-];
-const SKILLS = [
-  { id:"res", label:"پژوهش و راستی‌آزمایی", step:"بررسی یکی از ۸۴ ادعا در بازرس شهروندی یا افزودن منبع علمی به جاهای خالی کتابخانه.", links:[["بازرس شهروندی ادعا","par/data.html#tab-inspect"],["کتابخانه و جاهای خالی","../core/library.html#needs"]] },
-  { id:"law", label:"حقوق، سیاست‌گذاری و قانون", step:"نقد و رأی‌دادن به یکی از ۱۲ اصلِ کارگاه قانون اساسی ساده و بررسی عواقب آن.", links:[["کارگاه قانون اساسی ساده","../sakht/constitution.html"],["مقایسهٔ ۱۸ گذار","transitions.html"]] },
-  { id:"tech", label:"فناوری، داده و امنیت", step:"ساخت یا بازبینی ابزارهای آفلاین، کم‌حجم و ضدسانسور و سپر دیجیتال برای خانواده‌ها.", links:[["سپر دیجیتال و AI","../core/literacy.html"],["صندلی فناوری روز بعد","../sakht/fields.html#d-tech"]] },
-  { id:"edu", label:"آموزش، درمان و روان‌شناسی", step:"گرداندن گفت‌وگوهای امن، کمک به تاب‌آوری خانواده و مستندسازی نیازهای مدرسه و درمان.", links:[["روابط، مرزها و سوگ","../psy/relations.html"],["میز بازی ۹۰ دقیقه‌ای","meet.html"]] },
-  { id:"loc", label:"کسب‌وکار، محله و همیاری", step:"راه‌اندازی یک حلقهٔ ۵ نفرهٔ همیاری یا امتحان پایلوت «سفرهٔ محله» در محلهٔ خودت.", links:[["پایلوت سفرهٔ محله","../core/sofreh.html"],["هستهٔ ۵ نفرهٔ سیمرغ","birds.html"]] }
-];
-const TIMES = [
-  { id:"t1", label:"۱۵ دقیقه (آشنایی و آزمون)" },
-  { id:"t2", label:"۲ ساعت در هفته (مشارکت مستمر)" },
-  { id:"t3", label:"تیم کوچک ۵ نفره (اجرای یک پروژه)" }
-];
-
-let state = { loc:"in", skills:["res"], time:"t1" };
-try {
-  const sv = JSON.parse(localStorage.getItem("simorgh_compass_v3") || "null");
-  if (sv && sv.loc && Array.isArray(sv.skills)) state = sv;
-} catch(_){}
-function saveState(){ try { localStorage.setItem("simorgh_compass_v3", JSON.stringify(state)); } catch(_){} }
-
-function renderCompass(){
-  document.getElementById("locChips").innerHTML = LOCS.map(x =>
-    `<button type="button" class="chip safe" aria-pressed="${state.loc===x.id}" data-loc="${x.id}">${x.label}</button>`
-  ).join("");
-  document.getElementById("skChips").innerHTML = SKILLS.map(x =>
-    `<button type="button" class="chip" aria-pressed="${state.skills.includes(x.id)}" data-sk="${x.id}">${x.label}</button>`
-  ).join("");
-  document.getElementById("tmChips").innerHTML = TIMES.map(x =>
-    `<button type="button" class="chip" aria-pressed="${state.time===x.id}" data-tm="${x.id}">${x.label}</button>`
-  ).join("");
-
-  const loc = LOCS.find(x => x.id === state.loc) || LOCS[0];
-  const chosen = SKILLS.filter(x => state.skills.includes(x.id));
-  const primary = chosen[0] || SKILLS[0];
-  const timePlan = state.time === "t1"
-    ? "در ۱۵ دقیقه: یک دور بازی شهر را امتحان کن یا یک ادعا را در استودیوی شواهد بسنج."
-    : state.time === "t2"
-      ? "با ۲ ساعت در هفته: یک اصل قانون اساسی را نقد کن یا ۲ منبع معتبر به جای خالی رشته‌ات اضافه کن."
-      : "با یک جمع ۵ نفره: یک شب بازی «میز مافیای وارونه» را در گوگل‌میت برگزار کن و با هم هستهٔ ۵ نفره ببندید.";
-
-  const allLinks = [];
-  chosen.forEach(s => s.links.forEach(l => { if (!allLinks.some(a => a[1] === l[1])) allLinks.push(l); }));
-  if (state.time === "t3") allLinks.unshift(["میز گروهی ۹۰ دقیقه‌ای (گوگل‌میت)","meet.html"]);
-  else allLinks.push(["۲۳ کارتِ قدمِ امنِ تو","par/gam.html"]);
-
+let loc = "in", skill = "talk";
+function render() {
+  const p = loc === "learn" ? PLANS["learn:any"] : (PLANS[`${loc}:${skill}`] || PLANS["in:talk"]);
   document.getElementById("compOut").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <h3 style="font-size:1.35rem">پیشنهادِ شخصی و بی‌ردیابی برای تو</h3>
-      <span class="kicker" style="margin:0">${loc.id==="in" ? "حالت امن داخل ایران" : "حالت پشتیبانی خارج"}</span>
-    </div>
-    <div class="safety-note">🛡️ ${loc.safe}</div>
-    <div class="kv"><b>بهترین قدمِ اولِ تو (${primary.label})</b>${primary.step}</div>
-    <div class="kv"><b>متناسب با زمانِ تو</b>${timePlan}</div>
-    <div class="link-row">
-      ${allLinks.slice(0,4).map(([t,u],i)=>`<a class="btn ${i===0?'pri':''}" href="${u}">${t} ←</a>`).join("")}
+    <span class="ch-badge" style="justify-self:start;--cc:var(--sm-teal)">پیشنهاد اختصاصی برای وضعیت تو</span>
+    <h3>${p.title}</h3>
+    <p>${p.desc}</p>
+    <div class="safe-pill">🛡️ ${p.safe}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+      <a class="sm-btn pri" href="${p.a1[0]}">${p.a1[1]}</a>
+      <a class="sm-btn" href="${p.a2[0]}">${p.a2[1]}</a>
     </div>`;
 }
-document.getElementById("locChips").addEventListener("click", e => {
-  const b = e.target.closest("[data-loc]"); if (!b) return;
-  state.loc = b.dataset.loc; saveState(); renderCompass();
+document.getElementById("qLoc").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  loc = b.dataset.v;
+  document.querySelectorAll("#qLoc [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
 });
-document.getElementById("skChips").addEventListener("click", e => {
-  const b = e.target.closest("[data-sk]"); if (!b) return;
-  const id = b.dataset.sk;
-  if (state.skills.includes(id)) { if (state.skills.length > 1) state.skills = state.skills.filter(x => x !== id); }
-  else if (state.skills.length < 3) state.skills.push(id);
-  else state.skills = [...state.skills.slice(1), id];
-  saveState(); renderCompass();
+document.getElementById("qSkill").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b) return;
+  skill = b.dataset.v;
+  document.querySelectorAll("#qSkill [data-v]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
 });
-document.getElementById("tmChips").addEventListener("click", e => {
-  const b = e.target.closest("[data-tm]"); if (!b) return;
-  state.time = b.dataset.tm; saveState(); renderCompass();
-});
-renderCompass();
-
-/* BAND 3: CROSS-LAYER BRIDGES (LAYERS 1-4 + HAMYARI) */
-const BRIDGES = [
-  {
-    id:"l1", label:"لایهٔ ۱ · علم پایه", color:"#0A6B60",
-    title:"چرا ابزارهای سیمرغ بدون روان‌شناسی، جامعه‌شناسی و فلسفه کار نمی‌کنند؟",
-    desc:"هر قفلِ میزِ مافیا یک ریشهٔ علمی دارد: گازلایتینگ و مثلث کارپمن در روان‌شناسی، تلهٔ سکوت و نظریهٔ بازی در جامعه‌شناسی، و تاریخ ۱۲۰ سالهٔ قدرت در ایران‌شناسی.",
-    cards:[
-      ["روان‌شناسی کنترل","پروندهٔ خودشیفتگی و کنترل","پادزهر «رفتار به‌جای برچسب» که هم در خانواده و هم در سیاست مانع قطبی‌سازی می‌شود.","../psy/narcissism.html"],
-      ["روابط و تاب‌آوری","مرزها، سوگ و پنجرهٔ تحمل","چطور فعالان و خانواده‌ها زیر فشار مزمن دچار فرسودگی یا عذاب وجدان بازماندگان نشوند.","../psy/relations.html"],
-      ["علم پشت ۵۱ نقش","جامعه‌شناسی و نظریهٔ بازی","تلهٔ سکوت کوران، آستانهٔ گرانووتر و شکار گوزن پشت هر نقش میز مافیا.","../soc/"],
-      ["اخلاق زیستی و آزادی","مرز آزادی بیان، اعدام و حقوق فردی","مبنای فلسفی «نه به اعدام» و تفکیک نقد عقیده از آسیب در میثاق مدنی.","../phil/bioethics.html"]
-    ]
-  },
-  {
-    id:"l2", label:"لایهٔ ۲ و ۳ · آمار و گره‌های ایران", color:"#A8481A",
-    title:"سیمرغ روی هوا حرف نمی‌زند: پیوند مستقیم با داده‌ها و بحران‌های واقعی ایران",
-    desc:"ادعاهای ۸۴گانهٔ سیمرغ و ۲۴ گرهٔ ساختاری مستقیماً به آمارهای کیفیت‌سنجی‌شدهٔ لایهٔ ۲ و دومینوی بحران‌های لایهٔ ۳ وصل‌اند.",
-    cards:[
-      ["لایهٔ ۲ · ایران در عدد","آزمون «اول حدس بزن» و آمارهای A–D","قبل از قضاوت دربارهٔ جامعه، تصورت را با عددهای واقعی ایران بسنج.","../iran/"],
-      ["لایهٔ ۳ · دومینوی گره‌ها","مشکل‌ها و آسیب‌های ایران در ۱۵ رشته","پیوند ۲۴ گرهٔ سیمرغ به رشته‌های علمی (اقتصاد، روان، حقوق، آموزش...).","../iran/problems.html"],
-      ["لایهٔ ۳ · آب و اقلیم","طبیعت، اقلیم و بحران آب ایران","آزمون سهم ۹۰٪ کشاورزی و شبیه‌ساز نجات آب بدون نابودی معیشت کشاورز.","../iran/climate.html"],
-      ["لایهٔ ۱ · تاریخ","تاریخ و ایران‌شناسی حقوقی","ریشه‌های ۵۰۰ساله، مشروطهٔ ۱۲۸۵، ۲۸ مرداد و آبان ۱۳۹۸ در کنار اطلس مافیا.","../tarikh/"]
-    ]
-  },
-  {
-    id:"l4", label:"لایهٔ ۴ · قانون اساسی و روزِ بعد", color:"#2F6B4F",
-    title:"پاسخ به بزرگ‌ترین ترسِ مردم: «اگر تغییر شد، بعدش چه می‌شود؟»",
-    desc:"بخش عمدهٔ قفل امروز از ترسِ خلأ قدرت و تکرار ۵۷ می‌آید. سیمرغ مستقیماً به کارگاه قانون اساسی ساده و ۱۵ صندلی تخصصی وصل است تا روزِ بعد روی کاغذِ شفاف تمرین شود.",
-    cards:[
-      ["میثاقِ ایجابی","کارگاه قانون اساسی به زبان ساده","۶ لایه و ۱۲ اصل داستانی با رأی ۴گانه و کمیتهٔ علمی سنجش عواقب قانون.","../sakht/constitution.html"],
-      ["۱۵ صندلی تخصصی","نقشهٔ نهادها و ۹۰ روزِ اول","چطور آب، برق، دارو، بانک مرکزی و دادرسی در ۹۰ روزِ اول سر پا بمانند.","../sakht/fields.html"],
-      ["تستِ گذار","۱۸ تجربهٔ گذار و مدل هزینه","چطور از «بهار دروغین» جلوگیری کنیم و هزینهٔ انسانی را به حداقل برسانیم.","transitions.html"],
-      ["۱۰ نهادِ نساخته","هستهٔ ۵ نفره و نهادهای مدنی","کدام نهادها باید پیش از گذار و مستقل از اشخاص ساخته شوند.","birds.html"]
-    ]
-  },
-  {
-    id:"hm", label:"همیاری امروز · دستِ هم را بگیریم", color:"#0f766e",
-    title:"کنش جمعی از کارهای بزرگ شروع نمی‌شود؛ از اعتمادِ محله‌ایِ همین امروز شروع می‌شود",
-    desc:"همبستگی را نمی‌شود در شعار تمرین کرد؛ در نجات غذای محله، سپر دیجیتال خانواده و حمایت بی‌نام در بحران ساخته می‌شود.",
-    cards:[
-      ["پایلوت زنده","سفرهٔ محله (الگوی Too Good To Go)","نجات غذای مازاد آخر شب با ۶۵٪ تخفیف و بستهٔ مهربانی — تمرین اعتماد محله‌ای.","../core/sofreh.html"],
-      ["ایمنی روزمره","سواد مالی، هوش مصنوعی و سپر دیجیتال","رادار رویافروشی مالی، مهار پرونده‌سازی مجازی و چک‌لیست ایمنی دیجیتال.","../core/literacy.html"],
-      ["کمک فوری","راهنمای بحران روانی (۱۱۵ و ۱۲۳)","آرام‌سازی و اقدام فوری در لحظه‌های فشار شدید یا خطر.","../psy/topics/crisis.html"],
-      ["صدای مردم","ثبت بی‌نام دردها و نیازهای محله","هر مشکلی که مردم ثبت کنند، اولویت لایه‌های ۱ تا ۵ را تنظیم می‌کند.","../core/hamyari.html#intake"]
-    ]
-  }
-];
-
-const bTabs = document.getElementById("bridgeTabs"), bStage = document.getElementById("bridgeStage");
-let curB = "l1";
-function renderBridge(){
-  bTabs.innerHTML = BRIDGES.map(b =>
-    `<button type="button" class="tab-btn" role="tab" style="--tc:${b.color}" aria-selected="${b.id===curB}" data-bid="${b.id}">${b.label}</button>`
-  ).join("");
-  const b = BRIDGES.find(x => x.id === curB) || BRIDGES[0];
-  bStage.style.setProperty("--tc", b.color);
-  bStage.innerHTML = `
-    <div>
-      <h3 style="font-size:1.45rem;margin-bottom:4px">${b.title}</h3>
-      <p style="margin:0;font-size:.89rem;color:var(--ink-2)">${b.desc}</p>
-    </div>
-    <div class="bridge-cards">
-      ${b.cards.map(([k,t,d,u])=>`<a class="bcard" href="${u}"><small>${k}</small><b>${t} ←</b><span>${d}</span></a>`).join("")}
-    </div>`;
-}
-bTabs.addEventListener("click", e => {
-  const b = e.target.closest("[data-bid]"); if (!b) return;
-  curB = b.dataset.bid; renderBridge();
-});
-renderBridge();
-
-/* CORPUS TRANSPARENCY BOX (Synced live from simorgh-sources.js) */
-(function(){
-  const box = document.getElementById("corpusBox");
-  const M = window.SimorghSources && window.SimorghSources.CORPUS_META;
-  if (!box || !M) return;
-  const faN = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
-  box.innerHTML = `
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline">
-      <strong>پشتوانهٔ زندهٔ سیمرغ: ${faN(M.totalVideos)} ترنسکریپت فارسی از ${faN(M.channels.length)} کانال + ۸۴ ادعای قابل ابطال</strong>
-      <a href="par/data.html" style="font-weight:700;font-size:.82rem">ورود به استودیوی شواهد و ممیزی ←</a>
-    </div>
-    <div class="ch-pills">
-      ${M.channels.map(c => `<span class="ch-pill"><b>${c.name}</b> · ${faN(c.count)}</span>`).join("")}
-    </div>
-    <div style="margin-top:8px;font-size:.78rem;color:var(--ink-3)"><strong>شکاف‌های صادقانهٔ ما:</strong> ${M.honestGaps.join(" · ")}</div>`;
+render();
 })();
 </script>
 </body>

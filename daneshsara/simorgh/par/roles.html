@@ -66,6 +66,7 @@ th{background:var(--surface-subtle);font-weight:700}
 .cbar .trk i{display:block;height:100%;border-radius:999px}
 footer.site{display:none!important}
 </style>
+<link id="sm-unified-css" rel="stylesheet" href="../simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
 </head>
 <body>
@@ -73,48 +74,7 @@ footer.site{display:none!important}
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
 
 <style>
-:root{
-  direction:rtl;
-  --lajvard:#1B3A6B;
-  --firuze:#177E82;
-  --shangarf:#B5301F;
-  --zar:#B8862B;
-  --ground:#EDEEF1;
-  --surface:#F7F8FA;
-  --surface-2:#E3E6EC;
-  --line:#C9CFDA;
-  --text:#141A24;
-  --muted:#5A657A;
-  --shadow:0 1px 2px rgba(20,26,36,.06),0 8px 24px rgba(20,26,36,.07);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --lajvard:#7FA8E0;
-    --firuze:#4CC5C9;
-    --shangarf:#E8705C;
-    --zar:#E0B457;
-    --ground:#0E1218;
-    --surface:#151B24;
-    --surface-2:#1D2532;
-    --line:#2C3646;
-    --text:#E7EBF2;
-    --muted:#94A0B4;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --lajvard:#7FA8E0;
-  --firuze:#4CC5C9;
-  --shangarf:#E8705C;
-  --zar:#E0B457;
-  --ground:#0E1218;
-  --surface:#151B24;
-  --surface-2:#1D2532;
-  --line:#2C3646;
-  --text:#E7EBF2;
-  --muted:#94A0B4;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-}
+:root{direction:rtl;--lajvard:#1B3A6B;--firuze:var(--primary,#0A6B60);--shangarf:var(--err,#9F1239);--zar:#B07A22;--ground:var(--paper);--surface-2:var(--surface-subtle);--text:var(--ink);--muted:var(--ink-2);--shadow:0 2px 14px rgba(0,0,0,.07)}
 html{direction:rtl;-webkit-text-size-adjust:100%;}
 body{
   background:var(--ground);
@@ -128,7 +88,7 @@ body{
 *{box-sizing:border-box}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 h1,h2,h3,h4{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
-.label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.label{font-size:.72rem;letter-spacing:0;text-transform:uppercase;font-weight:700;color:var(--muted)}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- hero ---------- */
@@ -141,7 +101,7 @@ h1,h2,h3,h4{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-he
   border-bottom:1px solid var(--line);
 }
 .hero .wrap{padding-top:64px;padding-bottom:52px}
-.kicker{display:inline-flex;gap:.6em;align-items:center;font-size:.78rem;letter-spacing:.1em;font-weight:700;color:var(--firuze);border:1px solid color-mix(in srgb,var(--firuze) 40%,transparent);border-radius:999px;padding:.35em 1em;margin-bottom:22px}
+.kicker{display:inline-flex;gap:.6em;align-items:center;font-size:.78rem;letter-spacing:0;font-weight:700;color:var(--firuze);border:1px solid color-mix(in srgb,var(--firuze) 40%,transparent);border-radius:999px;padding:.35em 1em;margin-bottom:22px}
 .hero h1{font-size:clamp(2.9rem,7vw,5.2rem);letter-spacing:-.01em}
 .hero .dek{font-size:clamp(1.02rem,2vw,1.18rem);color:var(--muted);max-width:62ch;margin-top:14px;line-height:1.9}
 .rule{height:3px;width:88px;background:linear-gradient(90deg,var(--shangarf),var(--zar));margin:26px 0 0;border-radius:2px}
@@ -178,7 +138,7 @@ section.alt{background:var(--surface);border-block:1px solid var(--line)}
 
 /* ---------- role cards ---------- */
 .team-head{display:flex;align-items:center;gap:14px;margin:38px 0 6px}
-.team-head .badge{font-size:.74rem;font-weight:700;letter-spacing:.1em;padding:.3em .9em;border-radius:6px;color:#fff}
+.team-head .badge{font-size:.74rem;font-weight:700;letter-spacing:0;padding:.3em .9em;border-radius:6px;color:#fff}
 .team-head h3{font-size:1.7rem}
 .team-desc{color:var(--muted);max-width:70ch;margin:0 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
@@ -198,7 +158,7 @@ section.alt{background:var(--surface);border-block:1px solid var(--line)}
 .ex{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .ex li{font-size:.9rem;line-height:1.7;padding-inline-start:14px;border-inline-start:2px solid var(--zar);color:var(--text)}
 .ex li b{font-weight:700;color:var(--lajvard)}
-.ex-title{font-size:.75rem;font-weight:700;letter-spacing:.1em;color:var(--zar);margin-top:16px}
+.ex-title{font-size:.75rem;font-weight:700;letter-spacing:0;color:var(--zar);margin-top:16px}
 
 /* ---------- theory ---------- */
 .theory{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
@@ -811,5 +771,6 @@ const WHY_SCI = {"پدرخوانده": {"sci": "نظامی که حول یک نف
   <div data-ds-shelf data-scope="soc" data-title="منابع، کتاب‌ها و متخصصانِ جامعه‌شناسی سیاسی و نظریهٔ بازی"></div>
 </section>
 <script src="../../core/lib-shelf.js" defer></script>
+<script id="sm-shell-js" src="../simorgh-shell.js" defer></script>
 </body>
 </html>
