@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com; font-src 'self'; connect-src 'self' https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self' blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دیده‌بان مکانِ ایران — نقشهٔ خیابانی مشکلات محله | هستهٔ مشترک | دانش‌سرا</title>
+<meta name="description" content="نقشهٔ خیابانی و ماهواره‌ایِ مردمیِ ایران با تجربهٔ کاربری شبیه گوگل‌مپ: جست‌وجوی خیابان و محله، ثبت بی‌نام مشکلات مکان با عکس و نظر، پاک‌سازی خودکار EXIF، قلم‌موی تارکردن چهره و پلاک و سپر ضدِسوءاستفاده.">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink)}
+
+/* Full-Viewport Google Maps Shell */
+.gm-app{position:relative;width:100%;height:calc(100dvh - 48px);overflow:hidden;background:#e8ecef}
+#map{position:absolute;inset:0;z-index:1;width:100%;height:100%;font-family:var(--font,"Vazirmatn",Tahoma,sans-serif)}
+.leaflet-container{font-family:var(--font,"Vazirmatn",Tahoma,sans-serif) !important;background:#dfe6ea}
+.leaflet-control-attribution{font-size:10px !important;direction:ltr;background:rgba(255,255,255,.78) !important;color:#333 !important;border-radius:6px 0 0 0;padding:1px 6px !important}
+html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.78) !important;color:#ccc !important}
+
+/* Floating Top Bar (Search Pill + Horizontal Category Chips — exact Google Maps layout) */
+.gm-top{position:absolute;top:12px;inset-inline:12px;z-index:420;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+.gm-search-wrap{position:relative;width:min(392px,calc(100vw - 24px));flex:none;pointer-events:auto}
+.gm-search-box{display:flex;align-items:center;gap:6px;background:var(--surface,#fff);color:var(--ink,#1f1f1f);border:1px solid color-mix(in srgb,var(--line-strong) 80%,transparent);border-radius:28px;padding:4px 8px;min-height:46px;box-shadow:0 2px 12px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.1)}
+.gm-search-box:focus-within{box-shadow:0 4px 18px rgba(0,0,0,.24);border-color:var(--primary)}
+.gm-icon-btn{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--ink-2);cursor:pointer;display:grid;place-items:center;font-size:1.05rem;flex:none;transition:background .15s}
+.gm-icon-btn:hover{background:var(--surface-subtle);color:var(--primary)}
+.gm-search-input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:.88rem;padding:4px 2px}
+.gm-search-input::placeholder{color:var(--ink-3)}
+.gm-suggest{position:absolute;top:52px;inset-inline:0;background:var(--surface,#fff);border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.22);overflow:hidden;display:none;max-height:320px;overflow-y:auto;z-index:460}
+.gm-suggest.on{display:block}
+.gm-sitem{width:100%;text-align:right;font:inherit;font-size:.83rem;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.gm-sitem:last-child{border-bottom:0}
+.gm-sitem:hover{background:var(--surface-subtle)}
+.gm-sitem i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--surface-subtle);display:grid;place-items:center;flex:none;font-size:.9rem}
+.gm-sitem small{display:block;font-size:.73rem;color:var(--ink-3);margin-top:1px}
+
+/* Floating Category Chips Row (next to search bar on desktop, below on mobile) */
+.gm-chips{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:5px 2px 8px;pointer-events:auto;scrollbar-width:none;flex:1 1 auto;min-width:0}
+.gm-chips::-webkit-scrollbar{display:none}
+.gm-chip{font:inherit;font-size:.79rem;font-weight:700;min-height:36px;padding:5px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--line-strong) 75%,transparent);background:var(--surface,#fff);color:var(--ink);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 7px rgba(0,0,0,.14);flex:none;transition:transform .12s,background .15s}
+.gm-chip:hover{transform:translateY(-1px);border-color:var(--cc,var(--primary))}
+.gm-chip[aria-pressed="true"]{background:var(--cc,var(--primary));border-color:var(--cc,var(--primary));color:#fff}
+.gm-chip.sec{background:color-mix(in srgb,var(--primary) 10%,var(--surface));color:var(--primary);border-color:color-mix(in srgb,var(--primary) 40%,var(--line))}
+
+@media(max-width:860px){
+  .gm-top{flex-direction:column;gap:4px;top:8px;inset-inline:8px}
+  .gm-search-wrap{width:100%}
+  .gm-chips{width:100%;padding-top:2px}
+}
+
+/* Google Maps Side Panel (Desktop Right Drawer) / Bottom Sheet (Mobile) */
+.gm-panel{position:absolute;top:0;inset-inline-start:0;bottom:0;width:408px;max-width:100vw;z-index:410;background:var(--surface,#fff);color:var(--ink);box-shadow:4px 0 24px rgba(0,0,0,.18);display:flex;flex-direction:column;padding-top:68px;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.gm-panel.closed{transform:translateX(100%)}
+.gm-panel-toggle{position:absolute;top:50%;inset-inline-end:-24px;transform:translateY(-50%);width:24px;height:52px;border-radius:8px 0 0 8px;border:1px solid var(--line-strong);border-inline-end:0;background:var(--surface,#fff);color:var(--ink-2);cursor:pointer;display:grid;place-items:center;box-shadow:-3px 0 10px rgba(0,0,0,.14);font-size:.9rem;z-index:415}
+.gm-panel-toggle:hover{color:var(--primary)}
+.gm-sheet-handle{display:none}
+.gm-panel-body{flex:1 1 auto;overflow-y:auto;padding:0 0 22px;overscroll-behavior:contain}
+
+@media(max-width:860px){
+  .gm-panel{top:auto;inset-inline:0;bottom:0;width:100%;height:72dvh;padding-top:0;border-radius:20px 20px 0 0;box-shadow:0 -6px 28px rgba(0,0,0,.22);transform:translateY(0)}
+  .gm-panel.peek{transform:translateY(calc(72dvh - 74px))}
+  .gm-panel.closed{transform:translateY(100%)}
+  .gm-panel-toggle{display:none}
+  .gm-sheet-handle{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;border-bottom:1px solid var(--line);cursor:pointer;background:var(--surface);border-radius:20px 20px 0 0;flex:none}
+  .gm-sheet-bar{width:40px;height:4px;border-radius:999px;background:var(--line-strong);margin:0 auto 4px}
+}
+
+/* Panel Views */
+.pview{display:none}.pview.on{display:block}
+.p-pad{padding:12px 16px}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:10}
+.p-head h2{margin:0;font-size:.96rem;color:var(--ink);display:flex;align-items:center;gap:6px}
+.city-bar{display:flex;gap:5px;overflow-x:auto;padding:8px 16px;border-bottom:1px solid var(--line);scrollbar-width:none;background:var(--paper)}
+.city-bar::-webkit-scrollbar{display:none}
+.cchip{font:inherit;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer;white-space:nowrap;flex:none}
+.cchip:hover,.cchip.on{border-color:var(--primary);background:var(--primary);color:#fff}
+
+/* Browse List Items (exact Google Maps result list feel) */
+.gitem{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s;align-items:flex-start}
+.gitem:hover{background:color-mix(in srgb,var(--primary) 5%,var(--surface))}
+.gitem.sel{background:color-mix(in srgb,var(--primary) 9%,var(--surface))}
+.gitem-body{flex:1 1 auto;min-width:0;display:grid;gap:4px}
+.gitem h3{margin:0;font-size:.91rem;line-height:1.45;color:var(--ink)}
+.gitem-meta{font-size:.75rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gitem-desc{margin:0;font-size:.79rem;color:var(--ink-3);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gitem-thumb{width:76px;height:76px;border-radius:12px;flex:none;overflow:hidden;display:grid;place-items:center;font-size:1.7rem;background:color-mix(in srgb,var(--cc,var(--primary)) 14%,var(--paper));border:1px solid color-mix(in srgb,var(--cc,var(--primary)) 32%,var(--line))}
+.gitem-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.gbadge{font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--cc,var(--primary)) 14%,var(--paper));color:var(--cc,var(--primary))}
+.gver{font-size:.7rem;font-weight:700;color:var(--ok)}
+
+/* Place Detail Card (Exact Google Maps Place Sheet!) */
+.place-hero{position:relative;height:184px;background:linear-gradient(135deg,color-mix(in srgb,var(--cc,var(--primary)) 26%,var(--paper)),color-mix(in srgb,var(--cc,var(--primary)) 10%,var(--surface)));display:grid;place-items:center;overflow:hidden}
+.place-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.place-hero .ph-icon{font-size:3.2rem;opacity:.9}
+.place-back{position:absolute;top:10px;inset-inline-start:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.22);font-size:1.05rem;font-weight:800}
+.place-hero-badge{position:absolute;bottom:10px;inset-inline-start:10px;font-size:.73rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(15,23,42,.78);color:#fff;backdrop-filter:blur(4px)}
+.place-title-box{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:grid;gap:5px}
+.place-title-box h2{margin:0;font-size:1.08rem;line-height:1.4;color:var(--ink)}
+.place-sub{font-size:.79rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* Google Maps Signature Round Action Buttons */
+.gm-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:12px 10px;border-bottom:1px solid var(--line)}
+.gact{border:0;background:transparent;color:var(--primary);cursor:pointer;display:grid;justify-items:center;gap:5px;font:inherit;font-size:.7rem;font-weight:700;padding:4px 2px;text-decoration:none}
+.gact span.ic{width:38px;height:38px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--primary) 45%,var(--line));background:color-mix(in srgb,var(--primary) 8%,var(--surface));display:grid;place-items:center;font-size:1rem;transition:background .15s,color .15s}
+.gact:hover span.ic{background:var(--primary);color:#fff;border-color:var(--primary)}
+.gact.on span.ic{background:var(--ok);color:#fff;border-color:var(--ok)}
+.gact.danger{color:var(--err)}
+.gact.danger span.ic{border-color:color-mix(in srgb,var(--err) 45%,var(--line));background:color-mix(in srgb,var(--err) 7%,var(--surface))}
+.gact.danger:hover span.ic{background:var(--err);color:#fff}
+
+/* Place Mini-Tabs (Overview / Reviews / Photos) */
+.ptabs{display:flex;border-bottom:1px solid var(--line);background:var(--surface)}
+.ptab{flex:1;font:inherit;font-size:.82rem;font-weight:700;padding:10px 6px;border:0;border-bottom:2.5px solid transparent;background:transparent;color:var(--ink-2);cursor:pointer}
+.ptab[aria-selected="true"]{color:var(--primary);border-bottom-color:var(--primary)}
+.ptab-pane{display:none;padding:14px 16px}.ptab-pane.on{display:grid;gap:12px}
+
+.info-row{display:flex;gap:10px;align-items:flex-start;font-size:.83rem;line-height:1.75;color:var(--ink-2)}
+.info-row i{font-style:normal;width:22px;text-align:center;flex:none;opacity:.85}
+.rev-item{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:grid;gap:5px;font-size:.82rem;line-height:1.75}
+.rev-item small{color:var(--ink-3);font-size:.72rem}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.photo-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+/* Floating Bottom Controls (Layers Thumbnail, Zoom, Locate, Security Pill) */
+.gm-layers-btn{position:absolute;bottom:22px;inset-inline-end:14px;z-index:405;width:78px;height:78px;border-radius:14px;border:2.5px solid #fff;background:#263238;color:#fff;cursor:pointer;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.32);display:grid;align-items:end;padding:0;font:inherit}
+.gm-layers-btn .lbg{position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#38bdf8,#0f766e 58%,#1e293b);opacity:.92}
+.gm-layers-btn.sat .lbg{background:radial-gradient(circle at 40% 35%,#fde68a,#65a30d 45%,#1e3a8a)}
+.gm-layers-btn span{position:relative;z-index:2;font-size:.72rem;font-weight:800;padding:4px 4px;background:linear-gradient(transparent,rgba(0,0,0,.78));width:100%;text-align:center}
+.gm-layers-menu{position:absolute;bottom:108px;inset-inline-end:14px;z-index:430;background:var(--surface,#fff);border:1px solid var(--line-strong);border-radius:14px;padding:8px;box-shadow:0 8px 28px rgba(0,0,0,.24);display:none;gap:5px;min-width:178px}
+.gm-layers-menu.on{display:grid}
+.gm-lopt{font:inherit;font-size:.8rem;font-weight:700;padding:8px 11px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;text-align:right;display:flex;align-items:center;gap:8px}
+.gm-lopt:hover{background:var(--surface-subtle)}
+.gm-lopt.on{background:color-mix(in srgb,var(--primary) 12%,var(--surface));border-color:var(--primary);color:var(--primary)}
+
+.gm-zoom-stack{position:absolute;bottom:112px;inset-inline-end:14px;z-index:405;display:grid;gap:6px}
+.gm-ctrl-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface,#fff);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1.1rem;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.gm-ctrl-btn:hover{color:var(--primary);border-color:var(--primary)}
+.gm-ctrl-group{display:grid;border-radius:12px;overflow:hidden;border:1px solid var(--line-strong);box-shadow:0 2px 10px rgba(0,0,0,.18);background:var(--surface,#fff)}
+.gm-ctrl-group button{width:40px;height:38px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.15rem;font-weight:700;display:grid;place-items:center}
+.gm-ctrl-group button:last-child{border-bottom:0}
+.gm-ctrl-group button:hover{background:var(--surface-subtle);color:var(--primary)}
+
+@media(max-width:860px){
+  .gm-layers-btn{bottom:88px;width:62px;height:62px}
+  .gm-layers-menu{bottom:158px}
+  .gm-zoom-stack{bottom:160px}
+}
+
+/* Google Maps Dropped-Pin Floating Card (Bottom Center) */
+.gm-drop-card{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:425;width:min(440px,calc(100vw - 24px));background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line-strong);border-radius:16px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.26);display:none;gap:9px}
+.gm-drop-card.on{display:grid}
+.gm-drop-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.gm-drop-top b{font-size:.88rem;line-height:1.5;color:var(--ink)}
+.gm-drop-top small{display:block;font-size:.74rem;color:var(--ink-3);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.gm-drop-card{bottom:86px}}
+
+/* Composer Form & Media Blur Studio inside Side Drawer */
+.fbox{padding:14px 16px;display:grid;gap:11px}
+.field{display:grid;gap:4px}
+.field label{font-size:.8rem;font-weight:700;color:var(--ink)}
+.field small{font-size:.73rem;color:var(--ink-3);line-height:1.6}
+.field input[type="text"],.field select,.field textarea{font:inherit;font-size:.85rem;padding:8px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);width:100%}
+.field textarea{min-height:84px;resize:vertical;line-height:1.75}
+.pill-msg{font-size:.77rem;line-height:1.7;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+.pill-msg.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok)}
+.pill-msg.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface));color:var(--ink)}
+.pill-msg.err{border-color:var(--err);background:color-mix(in srgb,var(--err) 11%,var(--surface));color:var(--err);font-weight:700}
+
+.blur-wrap{display:none;gap:7px}.blur-wrap.on{display:grid}
+.blur-cv{width:100%;max-height:240px;object-fit:contain;border-radius:10px;border:1.5px solid var(--primary);background:#111;cursor:crosshair;touch-action:none}
+.vid-wrap{display:none;gap:7px}.vid-wrap.on{display:grid}
+.vid-wrap video{width:100%;max-height:190px;border-radius:10px;background:#000}
+
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;line-height:1.65;color:var(--ink-2);cursor:pointer;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
+.chk input{margin-top:3px;flex:none;accent-color:var(--primary);width:15px;height:15px}
+.btn-pri{font:inherit;font-size:.86rem;font-weight:800;min-height:42px;padding:8px 16px;border-radius:999px;border:0;background:var(--primary);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-pri:hover{background:var(--primary-hover)}
+.btn-sec{font:inherit;font-size:.79rem;font-weight:700;min-height:36px;padding:5px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.btn-sec:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Teardrop Google Maps Pin Styling */
+.gm-pin{position:relative;width:34px;height:44px;display:grid;place-items:center;transition:transform .15s}
+.gm-pin:hover,.gm-pin.sel{transform:scale(1.16) translateY(-2px);z-index:999 !important}
+.gm-pin svg{width:34px;height:44px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gm-pin .pin-em{position:absolute;top:7px;font-size:13px;line-height:1}
+.gm-pin .pin-cnt{position:absolute;top:-5px;inset-inline-end:-6px;font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;background:#111827;color:#fff;border:1.5px solid #fff;line-height:1.25}
+
+/* Flag Abuse Modal */
+#flagModal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:14px}
+#flagModal[hidden]{display:none}
+#flagModal .box{width:min(100%,440px);background:var(--paper);color:var(--ink);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;display:grid;gap:10px;box-shadow:0 16px 46px rgba(0,0,0,.35)}
+#flagModal h3{margin:0;font-size:.98rem}
+#flagModal .opt{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.82rem}
+#flagModal .opt input{accent-color:var(--err)}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="econ">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../core/map.html">هستهٔ مشترک</a><i>›</i><b>دیده‌بان مکانِ ایران — نقشهٔ خیابانی مشکلات محله</b></span></nav><script src="../core/nav.js" defer></script>
+<div class="gm-app" id="gmApp">
+  <!-- Full-Bleed Real Street & Satellite Map -->
+  <div id="map" role="application" aria-label="نقشهٔ خیابانی دیده‌بان مکانِ ایران"></div>
+
+  <!-- Exact Google Maps Floating Search Bar + Floating Category Chips -->
+  <div class="gm-top">
+    <div class="gm-search-wrap">
+      <div class="gm-search-box">
+        <button type="button" class="gm-icon-btn" id="btnTogglePanel" title="باز و بسته کردن پنل کناری" aria-label="پنل کناری">☰</button>
+        <input type="search" class="gm-search-input" id="gmSearch" autocomplete="off" placeholder="جست‌وجوی خیابان، محله، شهر در ایران یا لینک گوگل‌مپ…">
+        <button type="button" class="gm-icon-btn" id="btnClearSearch" title="پاک کردن" hidden>✕</button>
+        <button type="button" class="gm-icon-btn" id="btnDoSearch" title="جست‌وجو">🔍</button>
+      </div>
+      <div class="gm-suggest" id="gmSuggest" role="listbox"></div>
+    </div>
+
+    <div class="gm-chips" id="gmChips" role="group" aria-label="فیلتر سریع مشکلات روی نقشه"></div>
+  </div>
+
+  <!-- Google Maps Side Panel (Desktop) / Draggable Sheet (Mobile) -->
+  <aside class="gm-panel" id="gmPanel" aria-label="پنل مکان‌ها و ثبت گزارش">
+    <button type="button" class="gm-panel-toggle" id="btnSideChev" title="جمع‌کردن یا بازکردن پنل" aria-label="تغییر وضعیت پنل">›</button>
+    <div class="gm-sheet-handle" id="sheetHandle">
+      <div style="width:100%;text-align:center">
+        <div class="gm-sheet-bar"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700">
+          <span id="sheetTitle">📍 گزارش‌های محله‌ها (باز کردن فهرست)</span>
+          <span style="color:var(--primary)" id="sheetToggleLbl">▲ باز کردن</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gm-panel-body" id="panelBody">
+      <!-- VIEW 1: BROWSE PLACES -->
+      <div class="pview on" id="v-browse">
+        <div class="p-head">
+          <h2>📍 دیده‌بان مکانِ ایران <span class="gbadge" id="cntBadge" style="--cc:var(--primary)">۰</span></h2>
+          <button type="button" class="btn-pri" id="btnOpenSubmit" style="min-height:34px;font-size:.77rem;padding:4px 12px">+ ثبت مشکل</button>
+        </div>
+        <div class="city-bar" id="cityBar"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);gap:8px;background:var(--surface)">
+          <span style="font-size:.75rem;color:var(--ink-3)">روی هر خیابان روی نقشه کلیک کن تا پین بیفتد</span>
+          <select id="fSort" aria-label="مرتب‌سازی" style="font:inherit;font-size:.76rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)">
+            <option value="confirms">پرتأییدترین</option>
+            <option value="mine">اول گزارش‌های من</option>
+            <option value="newest">جدیدترین</option>
+          </select>
+        </div>
+        <div id="browseList"></div>
+      </div>
+
+      <!-- VIEW 2: GOOGLE MAPS PLACE DETAIL CARD -->
+      <div class="pview" id="v-place"></div>
+
+      <!-- VIEW 3: SUBMIT NEW REPORT OR PHOTO (EXIF-FREE + BLUR BRUSH) -->
+      <div class="pview" id="v-submit">
+        <div class="p-head">
+          <h2 id="subTitle">📍 ثبت مشکل و مدیا روی نقشه</h2>
+          <button type="button" class="btn-sec" id="btnCancelSubmit" style="min-height:32px;font-size:.76rem">← بازگشت</button>
+        </div>
+        <form id="repForm" class="fbox" novalidate>
+          <div class="pill-msg ok" id="pinBanner">
+            📍 روی هر خیابان یا کوچه روی نقشه کلیک کن (یا پین قرمز را با موس/انگشت بکش) تا مختصات دقیق ثبت شود.
+          </div>
+
+          <div class="field">
+            <label for="inGmap">یا لینک گوگل‌مپ / مختصات را مستقیم اینجا بگذار</label>
+            <div style="display:flex;gap:6px">
+              <input type="text" id="inGmap" dir="ltr" placeholder="35.7219, 51.3347 یا maps.google.com/@...">
+              <button type="button" class="btn-sec" id="btnParseGmap" style="flex:none">اعمال</button>
+            </div>
+            <small id="gmapMsg">مختصات داخل مرورگر خوانده می‌شود و هیچ اطلاعاتی به گوگل ارسال نمی‌شود.</small>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="field">
+              <label for="inCity">شهر</label>
+              <select id="inCity" required></select>
+            </div>
+            <div class="field">
+              <label for="inArea">خیابان / محله / تقاطع</label>
+              <input type="text" id="inArea" required maxlength="90" placeholder="مثلاً: زیرگذر نزدیک میدان …">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="field"><label for="inLat">عرض جغرافیایی</label><input type="text" id="inLat" required dir="ltr"></div>
+            <div class="field"><label for="inLng">طول جغرافیایی</label><input type="text" id="inLng" required dir="ltr"></div>
+          </div>
+
+          <label class="chk">
+            <input type="checkbox" id="inFuzz" checked>
+            <span><b>تارکردن موقعیت (±۱۵۰ متر)</b> برای حفظ امنیتِ گزارش‌دهنده (پیشنهادی برای نقاط ناامن و حساس).</span>
+          </label>
+
+          <div id="dupAlert" class="pill-msg warn" style="display:none"></div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="field"><label for="inCat">دستهٔ مشکل</label><select id="inCat" required></select></div>
+            <div class="field">
+              <label for="inFreq">تکرار مشکل</label>
+              <select id="inFreq">
+                <option value="هر روز (مزمن)">هر روز (مزمن)</option>
+                <option value="شب‌ها و ساعت‌های کم‌تردد">شب‌ها و تاریکی</option>
+                <option value="هر هفته (تکراری)">هر هفته (تکراری)</option>
+                <option value="روزهای بارانی / فصلی">بارانی / فصلی</option>
+                <option value="خطر فوری / تازه">خطر فوری / تازه</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catEthicsHint" class="pill-msg" style="display:none"></div>
+
+          <div class="field">
+            <label for="inTitle">تیتر کوتاهِ مشکلِ این نقطه</label>
+            <input type="text" id="inTitle" required maxlength="95" placeholder="مثلاً: تاریکی شدید پیاده‌رو و نبود دید عمومی">
+          </div>
+
+          <div class="field">
+            <label for="inDesc">توضیح (فقط دربارهٔ مکان، بدون نام و شمارهٔ اشخاص)</label>
+            <textarea id="inDesc" required maxlength="600" placeholder="چه مشکلی پیوسته اینجاست و چه اقدام ساده‌ای می‌تواند حلش کند؟"></textarea>
+            <small id="doxStatus">🛡️ سپر ضدِافشای هویت فعال است.</small>
+          </div>
+
+          <!-- Media Privacy Sanitizer (EXIF Wipe + Blur Brush) -->
+          <div style="padding:11px;border-radius:12px;border:1px solid var(--line-strong);background:var(--paper);display:grid;gap:9px">
+            <div style="font-size:.82rem;font-weight:800;color:var(--ink)">📷 مدیا (عکس یا فریم ویدیو — پاک‌سازی خودکار EXIF)</div>
+            <div class="field">
+              <input type="file" id="inPhoto" accept="image/*">
+              <small>متادیتای دوربین و GPS گوشی قبل از ذخیره کاملاً نابود می‌شود.</small>
+            </div>
+            <div class="field">
+              <label for="inVideo" style="font-size:.76rem;color:var(--ink-2)">یا انتخاب ویدیو برای گرفتن فریمِ پاک‌شده:</label>
+              <input type="file" id="inVideo" accept="video/*">
+            </div>
+            <div class="vid-wrap" id="vidWrap">
+              <video id="vidPrev" controls playsinline muted></video>
+              <button type="button" class="btn-sec" id="btnGrabFrame">📸 گرفتن فریمِ امن از این ثانیه</button>
+            </div>
+            <div class="blur-wrap" id="blurWrap">
+              <div class="pill-msg ok">✓ EXIF پاک شد! با انگشت یا موس روی چهره‌ها و پلاک‌ها بکش تا تار شوند:</div>
+              <canvas id="blurCanvas" class="blur-cv" width="640" height="420"></canvas>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <select id="brushSize" style="font:inherit;font-size:.75rem;padding:4px 8px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink)">
+                  <option value="18">قلم کوچک (پلاک)</option>
+                  <option value="32" selected>قلم متوسط (چهره)</option>
+                  <option value="52">قلم بزرگ</option>
+                </select>
+                <button type="button" class="btn-sec" id="btnUndoBlur" style="min-height:30px;font-size:.74rem">↩ بازگردانی</button>
+                <button type="button" class="btn-sec" id="btnClearPhoto" style="min-height:30px;font-size:.74rem;color:var(--err)">🗑️ حذف عکس</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:6px">
+            <label class="chk"><input type="checkbox" class="eth-chk" required><span>چهرهٔ هیچ شهروند، کودک یا فرد آسیب‌دیده‌ای و پلاک خودرویی قابل شناسایی نیست.</span></label>
+            <label class="chk"><input type="checkbox" class="eth-chk" required><span>شماره تلفن، کد ملی، نام شخص حقیقی یا تخریب رقیب/مغازه ننوشته‌ام.</span></label>
+            <label class="chk"><input type="checkbox" class="eth-chk" required><span>ثبت صادقانهٔ مشکل مکان برای ایمنی و همیاری شهری است.</span></label>
+          </div>
+
+          <div id="formErr" class="pill-msg err" style="display:none"></div>
+          <button type="submit" class="btn-pri">📍 ثبت امن روی نقشه</button>
+        </form>
+      </div>
+
+      <!-- VIEW 4: ANTI-ABUSE RULES & MY QUEUE -->
+      <div class="pview" id="v-safety">
+        <div class="p-head">
+          <h2>🛡️ امنیت، قوانین و صف ارسال من</h2>
+          <button type="button" class="btn-sec" id="btnBackFromSafety" style="min-height:32px;font-size:.76rem">← نقشه</button>
+        </div>
+        <div class="p-pad" style="display:grid;gap:12px">
+          <div class="pill-msg ok">
+            <b>صفر اطلاعات شخصی:</b> بدون ثبت‌نام، بدون شماره، بدون ایمیل و بدون ردیابی. همهٔ عکس‌ها داخل مرورگر خودت از EXIF/GPS پاک می‌شوند.
+          </div>
+          <div class="rev-item">
+            <b>قوانین جلوگیری از سوءاستفاده (مشابه Google Maps + ایمنی ایران):</b>
+            <div>۱. <b>فقط مکان و زیرساخت:</b> افشای شماره تلفن، کد ملی، پلاک، `@آیدی` یا تخریب شخصی به‌صورت خودکار مسدود می‌شود.</div>
+            <div>۲. <b>کم‌ضررسازی برای آسیب‌دیدگان:</b> در نقاط اعتیاد یا بی‌سرپناهی، عکاسی از چهره ممنوع است؛ هدف ثبتِ نبود روشنایی و مددکاری است.</div>
+            <div>۳. <b>وزن‌دهی جمعی:</b> گزارش تک‌نفره با تأیید مستقلِ همسایه‌ها (`✓ من هم دیدم`) معتبر می‌شود و با `✅ حل شد` بسته می‌شود.</div>
+            <div>۴. <b>صف بازبینی و گزارش تخلف:</b> دکمهٔ `🚩 تخلف` هر گزارش مشکوک یا خطرناک را فوری پنهان و ثبت می‌کند.</div>
+          </div>
+
+          <div style="display:grid;gap:8px;padding-top:6px;border-top:1px solid var(--line)">
+            <b style="font-size:.88rem">📤 گزارش‌ها و نظرات ثبت‌شدهٔ من روی این دستگاه (<span id="mineCntLbl">۰</span>)</b>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button type="button" class="btn-pri" id="btnDlJson" style="min-height:36px;font-size:.78rem">📥 دانلود JSON بی‌نام (بدون EXIF)</button>
+              <button type="button" class="btn-sec" id="btnCopyTxt">📋 کپی متن با لینک گوگل‌مپ</button>
+              <button type="button" class="btn-sec" id="btnClearMine" style="color:var(--err)">🗑️ پاک‌کردن</button>
+            </div>
+            <div id="expMsg" style="font-size:.77rem;color:var(--primary);font-weight:700"></div>
+            <div id="myQueueList" style="display:grid;gap:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Google Maps Dropped-Pin Floating Bottom Card -->
+  <div class="gm-drop-card" id="dropCard">
+    <div class="gm-drop-top">
+      <div>
+        <b id="dropTitle">📍 نقطهٔ انتخاب‌شده روی نقشه</b>
+        <small id="dropCoords">35.68920, 51.38900</small>
+      </div>
+      <button type="button" class="gm-icon-btn" id="btnCloseDrop" title="بستن" style="width:30px;height:30px">✕</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <button type="button" class="btn-pri" id="btnDropReport" style="flex:1;min-height:36px;font-size:.8rem">📍 ثبت مشکل و مدیا برای اینجا</button>
+      <a class="btn-sec" id="btnDropGmap" href="#" target="_blank" rel="noopener noreferrer" style="min-height:36px">↗ گوگل‌مپ</a>
+    </div>
+  </div>
+
+  <!-- Google Maps Floating Zoom + Locate + Iran Reset Controls -->
+  <div class="gm-zoom-stack">
+    <button type="button" class="gm-ctrl-btn" id="btnLocate" title="رفتن به مکان فعلی من (با اجازهٔ مرورگر، بی‌ارسال به سرور)">◎</button>
+    <button type="button" class="gm-ctrl-btn" id="btnIranView" title="نمای کل ایران" style="font-size:.85rem">🇮🇷</button>
+    <div class="gm-ctrl-group">
+      <button type="button" id="btnZIn" title="بزرگ‌نمایی">+</button>
+      <button type="button" id="btnZOut" title="کوچک‌نمایی">−</button>
+    </div>
+  </div>
+
+  <!-- Exact Google Maps Bottom-Left Layers Square Thumbnail Switcher -->
+  <button type="button" class="gm-layers-btn" id="btnLayers" aria-expanded="false" aria-label="تغییر لایهٔ نقشه (خیابانی / ماهواره‌ای)">
+    <div class="lbg"></div>
+    <span id="layerLbl">🛰️ لایه‌ها</span>
+  </button>
+  <div class="gm-layers-menu" id="layersMenu" role="menu">
+    <button type="button" class="gm-lopt on" data-layer="osm">🗺️ خیابانی (نام‌های فارسی)</button>
+    <button type="button" class="gm-lopt" data-layer="sat">🛰️ نمای ماهواره‌ای</button>
+    <button type="button" class="gm-lopt" data-layer="voyager">✨ نقشهٔ روشنِ خلوت</button>
+    <button type="button" class="gm-lopt" data-layer="dark">🌙 نقشهٔ تاریک (شب)</button>
+  </div>
+</div>
+
+<!-- Flag Abuse Modal -->
+<div id="flagModal" hidden role="dialog" aria-modal="true" aria-label="گزارش سوءاستفاده">
+  <div class="box">
+    <h3>🚩 گزارش سوءاستفاده یا نقض حریم خصوصی</h3>
+    <div style="display:grid;gap:6px">
+      <label class="opt"><input type="radio" name="flr" value="privacy" checked> افشای چهره، پلاک خودرو یا هویت شخصی</label>
+      <label class="opt"><input type="radio" name="flr" value="defamation"> تخریب شخصی، اتهام به یک مغازه یا تسویه‌حساب</label>
+      <label class="opt"><input type="radio" name="flr" value="fake"> موقعیت جعلی، تکراری یا اسپم</label>
+      <label class="opt"><input type="radio" name="flr" value="safety"> خطر امنیتی برای شهروندان یا آسیب‌دیدگان</label>
+      <label class="opt"><input type="radio" name="flr" value="resolved"> مشکل کاملاً برطرف شده است</label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
+      <button type="button" class="btn-sec" id="btnFlagCancel">انصراف</button>
+      <button type="button" class="btn-pri" id="btnFlagConfirm" style="min-height:36px;font-size:.8rem;background:var(--err)">ثبت تخلف و پنهان‌کردن</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+(() => {
+"use strict";
+const fa = n => Number(n).toLocaleString("fa-IR");
+const toEnDigits = s => String(s || "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+
+const STORE_KEY = "ds_city_watch_v1";
+const CATS = [
+  { id:"waste",        icon:"🗑️", name:"زباله و پسماند",        color:"#B45309", ethics:"فقط از وضعیت محیط، مخزن یا شیرابه بنویسید؛ از عکاسی از کارگران بدون رضایت خودداری کنید." },
+  { id:"women_safety", icon:"🛡️", name:"ناامن برای زنان",       color:"#BE185D", ethics:"تارکردن موقعیت (±۱۵۰ متر) روشن بماند و فقط تاریکی، نبود دید یا الگوی تکرارشونده ثبت شود." },
+  { id:"traffic",      icon:"🚗", name:"تصادف و حادثه‌خیز",     color:"#DC2626", ethics:"پلاک خودروها و چهرهٔ رانندگان یا مصدومان در عکس حتماً با قلم‌مو تار شود." },
+  { id:"social_care",  icon:"🤝", name:"آسیب اجتماعی و مددکاری",color:"#7C3AED", ethics:"خط قرمز اخلاقی: عکاسی از چهرهٔ افراد دچار اعتیاد یا بی‌سرپناه ممنوع است. تمرکز فقط روی تاریکی و نبود مرکز درمان و مددکاری." },
+  { id:"infra",        icon:"🕳️", name:"زیرساخت و فرونشست",     color:"#0369A1", ethics:"گودال، ترک فرونشست یا ترکیدگی لوله را بدون نمایش پلاک خانهٔ شخصی ثبت کنید." },
+  { id:"pollution",    icon:"🌫️", name:"آلودگی و فاضلاب",       color:"#475569", ethics:"ثبت محل فاضلاب روباز، دود یا پسماند صنعتی؛ بدون نام‌بردن از اشخاص حقیقی." },
+  { id:"access",       icon:"♿", name:"پیاده‌رو و ویلچر",      color:"#0F766E", ethics:"ثبت نبود رمپ ویلچر، جوی باز یا پیاده‌روی مسدود برای سالمندان و کالسکه." },
+  { id:"kids_park",    icon:"🌳", name:"پارک و ایمنی کودک",     color:"#15803D", ethics:"هرگز از چهرهٔ کودکان عکس نگیرید؛ فقط وسایل بازی خراب یا مسیر ناامن مدرسه را نشان دهید." }
+];
+const CAT_MAP = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+const CITIES = [
+  { name:"تهران",    lat:35.6892, lng:51.3890, z:12 },
+  { name:"کرج",      lat:35.8400, lng:50.9391, z:12 },
+  { name:"مشهد",     lat:36.2972, lng:59.6067, z:12 },
+  { name:"اصفهان",   lat:32.6546, lng:51.6680, z:12 },
+  { name:"شیراز",    lat:29.5918, lng:52.5837, z:12 },
+  { name:"تبریز",    lat:38.0962, lng:46.2738, z:12 },
+  { name:"اهواز",    lat:31.3183, lng:48.6706, z:12 },
+  { name:"رشت",      lat:37.2808, lng:49.5832, z:12 },
+  { name:"قم",       lat:34.6401, lng:50.8764, z:12 },
+  { name:"کرمانشاه", lat:34.3142, lng:47.0650, z:12 },
+  { name:"زاهدان",   lat:29.4963, lng:60.8629, z:12 },
+  { name:"یزد",      lat:31.8974, lng:54.3569, z:12 },
+  { name:"سنندج",    lat:35.3149, lng:46.9988, z:12 },
+  { name:"بندرعباس", lat:27.1832, lng:56.2666, z:12 },
+  { name:"ارومیه",   lat:37.5527, lng:45.0761, z:12 },
+  { name:"کرمان",    lat:30.2839, lng:57.0834, z:12 },
+  { name:"همدان",    lat:34.7989, lng:48.5150, z:12 },
+  { name:"ساری",     lat:36.5633, lng:53.0601, z:12 }
+];
+
+const inIran = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && lat >= 24.4 && lat <= 40.2 && lng >= 43.5 && lng <= 63.8;
+const distKm = (aLat, aLng, bLat, bLng) => {
+  const R = 6371, dLa = (bLat - aLat) * Math.PI / 180, dLn = (bLng - aLng) * Math.PI / 180;
+  const s = Math.sin(dLa/2)**2 + Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.sin(dLn/2)**2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+};
+const nearestCity = (lat, lng) => CITIES.reduce((b, c) => {
+  const d = distKm(lat, lng, c.lat, c.lng);
+  return d < b.d ? { c, d } : b;
+}, { c: CITIES[0], d: Infinity }).c;
+
+/* Local Persistence */
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    return {
+      mine: Array.isArray(raw.mine) ? raw.mine : [],
+      votes: raw.votes && typeof raw.votes === "object" ? raw.votes : {},
+      resolved: raw.resolved && typeof raw.resolved === "object" ? raw.resolved : {},
+      flagged: raw.flagged && typeof raw.flagged === "object" ? raw.flagged : {},
+      reviews: raw.reviews && typeof raw.reviews === "object" ? raw.reviews : {},
+      photos: raw.photos && typeof raw.photos === "object" ? raw.photos : {}
+    };
+  } catch (_) { return { mine:[], votes:{}, resolved:{}, flagged:{}, reviews:{}, photos:{} }; }
+}
+function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {} }
+
+let store = loadStore();
+let seedReports = [];
+let activeCat = "";
+let activeCity = "";
+let selectedId = null;
+let flagTargetId = null;
+let droppedMarker = null;
+let droppedCoords = null;
+let addPhotoForId = null; /* if user clicked "افزودن عکس" on an existing place */
+
+/* Anti-Doxxing / PII Regex Scanner */
+function scanPII(text) {
+  const t = toEnDigits(text || "");
+  const issues = [];
+  if (/(?:\+?98|0)9\d{9}\b/.test(t.replace(/[\s\-]/g, ""))) issues.push("شماره موبایل مجاز نیست.");
+  if (/\b0\d{2}[\s\-]?\d{7,8}\b/.test(t)) issues.push("شماره تلفن ثابت مجاز نیست.");
+  if (/\b\d{10}\b/.test(t)) issues.push("عدد ۱۰ رقمی شبیه کد ملی شناسایی شد.");
+  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(t)) issues.push("آدرس ایمیل مجاز نیست.");
+  if (/@[A-Za-z0-9_]{3,}/.test(t)) issues.push("آیدی شبکه اجتماعی (@username) مجاز نیست.");
+  if (/\b\d{2}\s*[آ-ی]\s*\d{3}\s*(?:ایران)?\s*\d{2}\b/.test(t)) issues.push("پلاک خودرو مجاز نیست.");
+  return issues;
+}
+
+/* Google Maps URL / Coords Parser */
+function parseGmapInput(raw) {
+  const s = toEnDigits(raw || "").trim();
+  if (!s) return null;
+  if (/goo\.gl\/maps|maps\.app\.goo\.gl/i.test(s)) {
+    return { err:"لینک کوتاه maps.app.goo.gl برای حفظ بی‌ردیابی روی سرور باز نمی‌شود. در گوگل‌مپ انگشتت را روی نقطه نگه دار تا عدد مختصات (مثلاً 35.7219, 51.3347) کپی شود." };
+  }
+  const pats = [
+    /@(-?\d+\.\d+),\s*(-?\d+\.\d+)/,
+    /[?&](?:q|query|ll)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i,
+    /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,
+    /(-?\d{2}\.\d{2,})\s*[,،\s]\s*(-?\d{2}\.\d{2,})/
+  ];
+  for (const re of pats) {
+    const m = s.match(re);
+    if (m) {
+      let a = parseFloat(m[1]), b = parseFloat(m[2]);
+      if (a > 41 && b < 41) { const t = a; a = b; b = t; }
+      if (!inIran(a, b)) return { err:`مختصات (${a.toFixed(4)}, ${b.toFixed(4)}) خارج از ایران است.` };
+      return { lat:a, lng:b };
+    }
+  }
+  return null;
+}
+
+/* ---------------- LEAFLET REAL STREET & SATELLITE MAP ---------------- */
+const map = L.map("map", {
+  center: [35.6961, 51.3890],
+  zoom: 12,
+  minZoom: 5,
+  maxZoom: 19,
+  zoomControl: false,
+  maxBounds: [[23.0, 42.0], [41.5, 65.5]],
+  maxBoundsViscosity: 0.7
+});
+
+const TILE_LAYERS = {
+  osm: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }),
+  sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19,
+    attribution: '&copy; Esri World Imagery'
+  }),
+  voyager: L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19,
+    subdomains: "abcd",
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  }),
+  dark: L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    maxZoom: 19,
+    subdomains: "abcd",
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  })
+};
+
+let curLayerKey = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "osm";
+TILE_LAYERS[curLayerKey].addTo(map);
+function switchLayer(key) {
+  if (!TILE_LAYERS[key] || key === curLayerKey) return;
+  map.removeLayer(TILE_LAYERS[curLayerKey]);
+  curLayerKey = key;
+  TILE_LAYERS[curLayerKey].addTo(map);
+  $("layersMenu").querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("on", b.dataset.layer === key));
+  $("btnLayers").classList.toggle("sat", key === "sat");
+  $("layerLbl").textContent = key === "sat" ? "🗺️ خیابانی" : "🛰️ ماهواره";
+}
+$("layersMenu").querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("on", b.dataset.layer === curLayerKey));
+
+const markersLayer = L.layerGroup().addTo(map);
+
+function makeTeardropIcon(color, emoji, cnt, isSel) {
+  return L.divIcon({
+    className: "",
+    iconSize: [34, 44],
+    iconAnchor: [17, 42],
+    html: `<div class="gm-pin${isSel ? " sel" : ""}">
+      <svg viewBox="0 0 34 44" aria-hidden="true">
+        <path d="M17 1C8.7 1 2 7.7 2 16c0 10.6 13.4 25.5 14.2 26.4a1.1 1.1 0 0 0 1.6 0C18.6 41.5 32 26.6 32 16 32 7.7 25.3 1 17 1z" fill="${color}" stroke="#ffffff" stroke-width="2.2"/>
+        <circle cx="17" cy="15.5" r="10.2" fill="#ffffff"/>
+      </svg>
+      <span class="pin-em">${emoji}</span>
+      ${cnt >= 3 ? `<span class="pin-cnt">${fa(cnt)}</span>` : ""}
+    </div>`
+  });
+}
+
+function makeDropRedIcon() {
+  return L.divIcon({
+    className: "",
+    iconSize: [34, 44],
+    iconAnchor: [17, 42],
+    html: `<div class="gm-pin sel">
+      <svg viewBox="0 0 34 44" aria-hidden="true">
+        <path d="M17 1C8.7 1 2 7.7 2 16c0 10.6 13.4 25.5 14.2 26.4a1.1 1.1 0 0 0 1.6 0C18.6 41.5 32 26.6 32 16 32 7.7 25.3 1 17 1z" fill="#EA4335" stroke="#ffffff" stroke-width="2.4"/>
+        <circle cx="17" cy="15.5" r="5.5" fill="#7F1D1D"/>
+      </svg>
+    </div>`
+  });
+}
+
+/* Panel & Sheet Helpers */
+const panel = $("gmPanel");
+const isMobile = () => window.innerWidth <= 860;
+function openPanel(viewId) {
+  panel.classList.remove("closed", "peek");
+  $("btnSideChev").textContent = "›";
+  $("sheetToggleLbl").textContent = "▼ جمع‌کردن";
+  if (viewId) {
+    document.querySelectorAll(".pview").forEach(v => v.classList.toggle("on", v.id === "v-" + viewId));
+    $("panelBody").scrollTop = 0;
+  }
+}
+function togglePanel() {
+  if (isMobile()) {
+    const isPeek = panel.classList.toggle("peek");
+    panel.classList.remove("closed");
+    $("sheetToggleLbl").textContent = isPeek ? "▲ باز کردن" : "▼ جمع‌کردن";
+  } else {
+    const closed = panel.classList.toggle("closed");
+    $("btnSideChev").textContent = closed ? "‹" : "›";
+  }
+}
+if (isMobile()) panel.classList.add("peek");
+$("btnTogglePanel").addEventListener("click", togglePanel);
+$("btnSideChev").addEventListener("click", togglePanel);
+$("sheetHandle").addEventListener("click", togglePanel);
+
+/* Data Access */
+const allReports = () => [...store.mine, ...seedReports].filter(r => !store.flagged[r.id]);
+function getFiltered() {
+  const sort = $("fSort").value;
+  let arr = allReports().filter(r => {
+    if (activeCat && r.cat !== activeCat) return false;
+    if (activeCity && r.city !== activeCity) return false;
+    return true;
+  });
+  const sc = r => (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+  if (sort === "confirms") arr.sort((a, b) => sc(b) - sc(a));
+  else if (sort === "mine") arr.sort((a, b) => (b.isMine ? 1 : 0) - (a.isMine ? 1 : 0) || sc(b) - sc(a));
+  else arr.sort((a, b) => String(b.createdAt || b.date || "").localeCompare(String(a.createdAt || a.date || "")));
+  return arr;
+}
+
+/* Render Pins + Browse Feed */
+function renderAll() {
+  const list = getFiltered();
+  $("cntBadge").textContent = fa(list.length);
+  $("sheetTitle").textContent = `📍 ${fa(list.length)} نقطهٔ گزارش‌شده در این نما`;
+  $("mineCntLbl").textContent = fa(store.mine.length);
+
+  /* Update map markers */
+  markersLayer.clearLayers();
+  list.forEach(r => {
+    const cat = CAT_MAP[r.cat] || CATS[0];
+    const cnt = (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+    const m = L.marker([r.lat, r.lng], { icon: makeTeardropIcon(cat.color, cat.icon, cnt, r.id === selectedId) });
+    m.bindTooltip(`<b>${esc(r.title)}</b><br>${esc(r.city)} · ${fa(cnt)} تأیید`, { direction:"top", offset:[0, -38] });
+    m.on("click", () => selectPlace(r.id, true));
+    m.addTo(markersLayer);
+  });
+
+  /* Render browse cards */
+  const bl = $("browseList");
+  if (!list.length) {
+    bl.innerHTML = `<div class="p-pad"><div class="pill-msg">در این فیلتر هنوز گزارشی ثبت نشده. روی هر خیابانِ نقشه کلیک کن و اولین نقطه را ثبت کن!</div></div>`;
+  } else {
+    bl.innerHTML = list.map(r => {
+      const cat = CAT_MAP[r.cat] || CATS[0];
+      const cnt = (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+      const photos = [...(r.mediaData ? [r.mediaData] : []), ...(store.photos[r.id] || [])];
+      return `<div class="gitem${r.id === selectedId ? " sel" : ""}" data-pid="${esc(r.id)}" style="--cc:${cat.color}">
+        <div class="gitem-body">
+          <h3>${esc(r.title)}</h3>
+          <div class="gitem-meta">
+            <span class="gbadge">${cat.icon} ${esc(cat.name)}</span>
+            <span class="gver">✓ ${fa(cnt)} تأیید</span>
+          </div>
+          <div class="gitem-meta" style="color:var(--ink-3)">📍 ${esc(r.city)} — ${esc(r.area)}</div>
+          <p class="gitem-desc">${esc(r.desc)}</p>
+        </div>
+        <div class="gitem-thumb">${photos[0] ? `<img src="${photos[0]}" alt="">` : cat.icon}</div>
+      </div>`;
+    }).join("");
+  }
+
+  /* Update safety/mine queue */
+  renderQueue();
+  if (selectedId && $("v-place").classList.contains("on")) renderPlaceDetail(selectedId);
+}
+
+/* Google Maps Place Detail Sheet */
+let activePlaceTab = "overview";
+function selectPlace(id, fly) {
+  const r = allReports().find(x => x.id === id);
+  if (!r) return;
+  selectedId = id;
+  hideDropCard();
+  if (fly) map.flyTo([r.lat, r.lng], Math.max(map.getZoom(), 15), { duration: 0.65 });
+  activePlaceTab = "overview";
+  renderPlaceDetail(id);
+  openPanel("place");
+  renderAll();
+}
+
+function renderPlaceDetail(id) {
+  const r = allReports().find(x => x.id === id);
+  if (!r) { openPanel("browse"); return; }
+  const cat = CAT_MAP[r.cat] || CATS[0];
+  const cnt = (r.confirms || 1) + (store.votes[r.id] ? 1 : 0);
+  const res = (r.resolvedVotes || 0) + (store.resolved[r.id] ? 1 : 0);
+  const revs = store.reviews[r.id] || [];
+  const photos = [...(r.mediaData ? [r.mediaData] : []), ...(store.photos[r.id] || [])];
+  const gUrl = `https://www.google.com/maps/search/?api=1&query=${r.lat.toFixed(5)},${r.lng.toFixed(5)}`;
+
+  $("v-place").innerHTML = `
+    <div class="place-hero" style="--cc:${cat.color}">
+      ${photos[0] ? `<img src="${photos[0]}" alt="تصویر پاک‌سازی‌شده">` : `<span class="ph-icon">${cat.icon}</span>`}
+      <button type="button" class="place-back" id="btnPlaceBack" title="بازگشت به فهرست">→</button>
+      <span class="place-hero-badge">${r.isMine ? "📌 ثبت‌شده توسط تو" : (cnt >= 3 ? `✓ تأیید جمعی (${fa(cnt)} نفر)` : "۱ گزارش مردمی")}</span>
+    </div>
+
+    <div class="place-title-box">
+      <h2>${esc(r.title)}</h2>
+      <div class="place-sub">
+        <span class="gbadge" style="--cc:${cat.color}">${cat.icon} ${esc(cat.name)}</span>
+        <span>· ${esc(r.city)}</span>
+        ${r.fuzz ? `<span>· 🔒 موقعیت تقریبی (±۱۵۰م)</span>` : ""}
+      </div>
+    </div>
+
+    <div class="gm-actions">
+      <button type="button" class="gact${store.votes[r.id] ? " on" : ""}" data-pact="confirm"><span class="ic">✓</span><span>من هم دیدم (${fa(cnt)})</span></button>
+      <button type="button" class="gact" data-pact="addphoto"><span class="ic">📷</span><span>افزودن عکس</span></button>
+      <button type="button" class="gact${store.resolved[r.id] ? " on" : ""}" data-pact="resolve"><span class="ic">✅</span><span>حل شد (${fa(res)})</span></button>
+      <a class="gact" href="${gUrl}" target="_blank" rel="noopener noreferrer"><span class="ic">↗</span><span>گوگل‌مپ</span></a>
+      <button type="button" class="gact danger" data-pact="flag"><span class="ic">🚩</span><span>تخلف</span></button>
+    </div>
+
+    <div class="ptabs" role="tablist">
+      <button type="button" class="ptab" data-pt="overview" aria-selected="${activePlaceTab==="overview"}">نمای کلی</button>
+      <button type="button" class="ptab" data-pt="reviews" aria-selected="${activePlaceTab==="reviews"}">نظرات (${fa(revs.length + 1)})</button>
+      <button type="button" class="ptab" data-pt="photos" aria-selected="${activePlaceTab==="photos"}">عکس‌ها (${fa(photos.length)})</button>
+    </div>
+
+    <div class="ptab-pane${activePlaceTab==="overview" ? " on" : ""}" id="pt-overview">
+      <div class="info-row"><i>📍</i><div><b>${esc(r.city)} — ${esc(r.area)}</b></div></div>
+      <div class="info-row"><i>⏱️</i><div>تکرار: <b>${esc(r.freq || "مکرر")}</b> · ثبت: ${esc(r.date || "تازه")}</div></div>
+      <div class="info-row"><i>🧭</i><div>مختصات: <code dir="ltr">${r.lat.toFixed(5)}, ${r.lng.toFixed(5)}</code></div></div>
+      <div class="rev-item"><b>شرح مشکل مکان:</b><div>${esc(r.desc)}</div></div>
+      <div class="pill-msg">${esc(cat.ethics)}</div>
+    </div>
+
+    <div class="ptab-pane${activePlaceTab==="reviews" ? " on" : ""}" id="pt-reviews">
+      <div class="rev-item">
+        <small>گزارش اولیه · ${esc(r.date || "اخیر")}</small>
+        <div>${esc(r.desc)}</div>
+      </div>
+      ${revs.map(rv => `<div class="rev-item"><small>نظر بی‌نام شهروند · ${esc(rv.date)}</small><div>${esc(rv.text)}</div></div>`).join("")}
+      <form id="inlineRevForm" style="display:grid;gap:7px;padding-top:6px;border-top:1px solid var(--line)">
+        <label for="inInlineRev" style="font-size:.8rem;font-weight:700">✍️ افزودن نظرِ بی‌نام دربارهٔ این نقطه</label>
+        <textarea id="inInlineRev" rows="3" maxlength="400" placeholder="تجربه یا وضعیتِ تازهٔ این مکان را بنویس (بدون شماره تلفن یا نام اشخاص)…" style="font:inherit;font-size:.83rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)"></textarea>
+        <div id="revErr" class="pill-msg err" style="display:none"></div>
+        <button type="submit" class="btn-pri" style="min-height:36px;font-size:.8rem">ثبت نظر بی‌نام</button>
+      </form>
+    </div>
+
+    <div class="ptab-pane${activePlaceTab==="photos" ? " on" : ""}" id="pt-photos">
+      ${photos.length
+        ? `<div class="photo-grid">${photos.map(src => `<img src="${src}" alt="تصویر پاک‌سازی‌شده از EXIF">`).join("")}</div>`
+        : `<div class="pill-msg">هنوز عکسی برای این نقطه ثبت نشده. می‌توانی عکسِ پاک‌سازی‌شده (بدون EXIF و با تارکردن چهره/پلاک) اضافه کنی.</div>`}
+      <button type="button" class="btn-pri" id="btnAddPhotoHere" style="min-height:38px;font-size:.82rem">📷 افزودن عکس پاک‌سازی‌شده به این نقطه</button>
+    </div>
+  `;
+
+  $("btnPlaceBack").addEventListener("click", () => { selectedId = null; openPanel("browse"); renderAll(); });
+  $("v-place").querySelectorAll(".ptab").forEach(b => b.addEventListener("click", () => {
+    activePlaceTab = b.dataset.pt;
+    renderPlaceDetail(id);
+  }));
+  $("v-place").querySelectorAll("[data-pact]").forEach(b => b.addEventListener("click", () => {
+    const act = b.dataset.pact;
+    if (act === "confirm") { store.votes[id] = !store.votes[id]; saveStore(); renderAll(); }
+    else if (act === "resolve") { store.resolved[id] = !store.resolved[id]; saveStore(); renderAll(); }
+    else if (act === "flag") { flagTargetId = id; $("flagModal").hidden = false; }
+    else if (act === "addphoto") openAddPhotoFlow(r);
+  }));
+  const addPB = $("btnAddPhotoHere");
+  if (addPB) addPB.addEventListener("click", () => openAddPhotoFlow(r));
+
+  const rf = $("inlineRevForm");
+  if (rf) rf.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const txt = $("inInlineRev").value.trim();
+    const er = $("revErr");
+    if (txt.length < 8) { er.textContent = "لطفاً دست‌کم ۸ کاراکتر توضیح بنویس."; er.style.display = "block"; return; }
+    const bad = scanPII(txt);
+    if (bad.length) { er.textContent = "⛔ مسدود شد: " + bad.join(" "); er.style.display = "block"; return; }
+    store.reviews[id] = store.reviews[id] || [];
+    store.reviews[id].unshift({ text: txt, date: "امروز" });
+    saveStore();
+    activePlaceTab = "reviews";
+    renderPlaceDetail(id);
+  });
+}
+
+function openAddPhotoFlow(r) {
+  addPhotoForId = r.id;
+  $("subTitle").textContent = `📷 افزودن عکس امن به: ${r.title.slice(0, 32)}…`;
+  openPanel("submit");
+  setFormCoords(r.lat, r.lng, r.area);
+  $("inCity").value = r.city;
+  $("inArea").value = r.area;
+  $("inCat").value = r.cat;
+  $("inTitle").value = r.title;
+  $("inDesc").value = "عکس تکمیلی و پاک‌سازی‌شده از متادیتا برای این نقطه.";
+  $("inPhoto").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+
+$("browseList").addEventListener("click", ev => {
+  const it = ev.target.closest("[data-pid]");
+  if (it) selectPlace(it.dataset.pid, true);
+});
+
+/* ---------------- DROP PIN ON ANY STREET (EXACT GOOGLE MAPS CLICK) ---------------- */
+function hideDropCard() {
+  $("dropCard").classList.remove("on");
+  if (droppedMarker) { map.removeLayer(droppedMarker); droppedMarker = null; }
+}
+
+async function reverseGeocode(lat, lng) {
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(6)}&lon=${lng.toFixed(6)}&accept-language=fa`, {
+      headers: { "Accept": "application/json" }
+    });
+    if (!res.ok) return null;
+    const d = await res.json();
+    const a = d.address || {};
+    const road = a.road || a.pedestrian || a.neighbourhood || a.suburb || a.quarter || "";
+    const city = a.city || a.town || a.county || a.state || "";
+    return { label: [road, city].filter(Boolean).join("، ") || d.display_name || "", city };
+  } catch (_) { return null; }
+}
+
+function dropPinAt(lat, lng, presetLabel) {
+  if (!inIran(lat, lng)) return;
+  droppedCoords = { lat, lng, label: presetLabel || "" };
+  if (droppedMarker) map.removeLayer(droppedMarker);
+  droppedMarker = L.marker([lat, lng], { icon: makeDropRedIcon(), draggable: true }).addTo(map);
+  droppedMarker.on("dragend", () => {
+    const p = droppedMarker.getLatLng();
+    dropPinAt(p.lat, p.lng);
+  });
+
+  const nc = nearestCity(lat, lng);
+  $("dropTitle").textContent = presetLabel ? `📍 ${presetLabel}` : `📍 نقطهٔ انتخاب‌شده نزدیک ${nc.name}`;
+  $("dropCoords").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+  $("btnDropGmap").href = `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lng.toFixed(5)}`;
+  $("dropCard").classList.add("on");
+
+  if ($("v-submit").classList.contains("on")) {
+    setFormCoords(lat, lng, presetLabel);
+  }
+  if (!presetLabel) {
+    reverseGeocode(lat, lng).then(rg => {
+      if (!rg || !droppedCoords || Math.abs(droppedCoords.lat - lat) > 0.0001) return;
+      if (rg.label) {
+        droppedCoords.label = rg.label;
+        $("dropTitle").textContent = `📍 ${rg.label}`;
+        if ($("v-submit").classList.contains("on") && !$("inArea").value.trim()) $("inArea").value = rg.label.slice(0, 88);
+      }
+    });
+  }
+}
+
+map.on("click", ev => {
+  $("layersMenu").classList.remove("on");
+  $("gmSuggest").classList.remove("on");
+  dropPinAt(ev.latlng.lat, ev.latlng.lng);
+});
+
+$("btnCloseDrop").addEventListener("click", hideDropCard);
+$("btnDropReport").addEventListener("click", () => {
+  addPhotoForId = null;
+  $("subTitle").textContent = "📍 ثبت مشکل و مدیا روی نقشه";
+  openPanel("submit");
+  if (droppedCoords) setFormCoords(droppedCoords.lat, droppedCoords.lng, droppedCoords.label);
+});
+
+/* ---------------- SEARCH BAR (PERSIAN STREETS + CITIES + GOOGLE MAPS URL) ---------------- */
+let searchTimer = 0;
+function showSuggestions(items) {
+  const box = $("gmSuggest");
+  if (!items.length) { box.classList.remove("on"); return; }
+  box.innerHTML = items.map((it, i) => `<button type="button" class="gm-sitem" data-si="${i}">
+    <i>${it.ic}</i><div><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small></div>
+  </button>`).join("");
+  box.classList.add("on");
+  box._items = items;
+}
+
+async function runSearch(q, immediateFly) {
+  const s = (q || "").trim();
+  $("btnClearSearch").hidden = !s;
+  if (!s) { $("gmSuggest").classList.remove("on"); return; }
+
+  /* 1. Direct Google Maps link or coordinates */
+  const gm = parseGmapInput(s);
+  if (gm && gm.lat) {
+    $("gmSuggest").classList.remove("on");
+    map.flyTo([gm.lat, gm.lng], 16, { duration: 0.7 });
+    dropPinAt(gm.lat, gm.lng);
+    return;
+  }
+
+  /* 2. Local instant matches (Cities + Reports) */
+  const sl = s.toLowerCase();
+  const out = [];
+  CITIES.filter(c => c.name.includes(s)).slice(0, 4).forEach(c => {
+    out.push({ ic:"🏙️", title:c.name, sub:"شهر در ایران", lat:c.lat, lng:c.lng, z:c.z, city:c.name });
+  });
+  allReports().filter(r => `${r.city} ${r.area} ${r.title} ${r.desc}`.toLowerCase().includes(sl)).slice(0, 4).forEach(r => {
+    out.push({ ic:(CAT_MAP[r.cat]||CATS[0]).icon, title:r.title, sub:`${r.city} — ${r.area}`, pid:r.id });
+  });
+  showSuggestions(out);
+
+  /* 3. Live Persian street/neighborhood lookup via Nominatim (Iran only) */
+  if (s.length >= 2) {
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=ir&accept-language=fa&limit=5&q=${encodeURIComponent(s)}`);
+      if (res.ok) {
+        const arr = await res.json();
+        arr.forEach(p => {
+          const lat = parseFloat(p.lat), lng = parseFloat(p.lon);
+          if (!inIran(lat, lng)) return;
+          const parts = String(p.display_name || "").split("،").map(x => x.trim());
+          out.push({ ic:"📍", title: parts[0] || s, sub: parts.slice(1, 3).join("، "), lat, lng, z:16, drop:true });
+        });
+        showSuggestions(out.slice(0, 8));
+        if (immediateFly && out[0]) activateSuggestion(out[0]);
+      }
+    } catch (_) {}
+  }
+}
+
+function activateSuggestion(it) {
+  $("gmSuggest").classList.remove("on");
+  if (it.pid) { selectPlace(it.pid, true); return; }
+  if (it.lat && it.lng) {
+    map.flyTo([it.lat, it.lng], it.z || 15, { duration: 0.7 });
+    if (it.drop) dropPinAt(it.lat, it.lng, it.title);
+    if (it.city) { activeCity = it.city; syncCityBar(); renderAll(); }
+  }
+}
+
+$("gmSearch").addEventListener("input", e => {
+  clearTimeout(searchTimer);
+  const v = e.target.value;
+  $("btnClearSearch").hidden = !v.trim();
+  searchTimer = setTimeout(() => runSearch(v, false), 340);
+});
+$("gmSearch").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); runSearch($("gmSearch").value, true); }
+});
+$("btnDoSearch").addEventListener("click", () => runSearch($("gmSearch").value, true));
+$("btnClearSearch").addEventListener("click", () => {
+  $("gmSearch").value = ""; $("btnClearSearch").hidden = true; $("gmSuggest").classList.remove("on");
+});
+$("gmSuggest").addEventListener("click", e => {
+  const b = e.target.closest("[data-si]");
+  if (!b || !$("gmSuggest")._items) return;
+  const it = $("gmSuggest")._items[Number(b.dataset.si)];
+  if (it) activateSuggestion(it);
+});
+
+/* ---------------- CHIPS, CITY BAR & FLOATING MAP CONTROLS ---------------- */
+$("gmChips").innerHTML =
+  `<button type="button" class="gm-chip" data-cat="" aria-pressed="true">همه</button>` +
+  CATS.map(c => `<button type="button" class="gm-chip" data-cat="${c.id}" style="--cc:${c.color}" aria-pressed="false">${c.icon} ${esc(c.name)}</button>`).join("") +
+  `<button type="button" class="gm-chip sec" id="btnSafetyChip">🛡️ قوانین و صف ارسال</button>`;
+
+$("gmChips").addEventListener("click", e => {
+  if (e.target.closest("#btnSafetyChip")) { openPanel("safety"); return; }
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  activeCat = b.dataset.cat;
+  $("gmChips").querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.cat === activeCat)));
+  renderAll();
+});
+
+function syncCityBar() {
+  $("cityBar").querySelectorAll("[data-cb]").forEach(x => x.classList.toggle("on", x.dataset.cb === activeCity));
+}
+$("cityBar").innerHTML = `<button type="button" class="cchip on" data-cb="">🇮🇷 کل ایران</button>` +
+  CITIES.slice(0, 12).map(c => `<button type="button" class="cchip" data-cb="${esc(c.name)}">${esc(c.name)}</button>`).join("");
+$("cityBar").addEventListener("click", e => {
+  const b = e.target.closest("[data-cb]"); if (!b) return;
+  activeCity = b.dataset.cb;
+  syncCityBar();
+  if (!activeCity) map.flyTo([32.6, 53.6], 6, { duration: 0.7 });
+  else {
+    const c = CITIES.find(x => x.name === activeCity);
+    if (c) map.flyTo([c.lat, c.lng], c.z || 12, { duration: 0.7 });
+  }
+  renderAll();
+});
+
+$("fSort").addEventListener("change", renderAll);
+$("btnZIn").addEventListener("click", () => map.zoomIn());
+$("btnZOut").addEventListener("click", () => map.zoomOut());
+$("btnIranView").addEventListener("click", () => { activeCity = ""; syncCityBar(); map.flyTo([32.6, 53.6], 6, { duration: 0.7 }); renderAll(); });
+$("btnLocate").addEventListener("click", () => {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude:la, longitude:ln } = pos.coords;
+    if (inIran(la, ln)) { map.flyTo([la, ln], 15, { duration: 0.8 }); dropPinAt(la, ln); }
+    else map.flyTo([35.6892, 51.3890], 12, { duration: 0.8 });
+  }, () => {}, { enableHighAccuracy: false, timeout: 7000 });
+});
+
+/* Layers Switcher */
+$("btnLayers").addEventListener("click", () => {
+  const on = $("layersMenu").classList.toggle("on");
+  $("btnLayers").setAttribute("aria-expanded", String(on));
+});
+$("layersMenu").addEventListener("click", e => {
+  const b = e.target.closest("[data-layer]"); if (!b) return;
+  switchLayer(b.dataset.layer);
+  $("layersMenu").classList.remove("on");
+  $("btnLayers").setAttribute("aria-expanded", "false");
+});
+
+/* ---------------- COMPOSER FORM + MEDIA SANITIZER ---------------- */
+$("inCity").innerHTML = CITIES.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("") + `<option value="سایر شهرهای ایران">سایر شهرها و روستاها</option>`;
+$("inCat").innerHTML = CATS.map(c => `<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join("");
+
+function setFormCoords(lat, lng, label) {
+  $("inLat").value = lat.toFixed(5);
+  $("inLng").value = lng.toFixed(5);
+  const nc = nearestCity(lat, lng);
+  if (nc && distKm(lat, lng, nc.lat, nc.lng) < 85) $("inCity").value = nc.name;
+  if (label && !$("inArea").value.trim()) $("inArea").value = label.slice(0, 88);
+  $("pinBanner").textContent = `✓ نقطهٔ انتخاب‌شده: ${lat.toFixed(5)}, ${lng.toFixed(5)} (می‌توانی پین قرمز را روی نقشه جابه‌جا کنی)`;
+  checkProximity();
+}
+
+function checkProximity() {
+  const lat = parseFloat(toEnDigits($("inLat").value)), lng = parseFloat(toEnDigits($("inLng").value));
+  const cat = $("inCat").value, box = $("dupAlert");
+  if (!inIran(lat, lng) || addPhotoForId) { box.style.display = "none"; return; }
+  const near = allReports().find(r => r.cat === cat && distKm(lat, lng, r.lat, r.lng) < 0.25);
+  if (near) {
+    box.style.display = "block";
+    box.innerHTML = `گزارش مشابه در کمتر از ۲۵۰ متری وجود دارد: <b>«${esc(near.title)}»</b>. می‌توانی به‌جای تکرار، همان را تأیید کنی.`;
+  } else box.style.display = "none";
+}
+
+function syncCatEthics() {
+  const c = CAT_MAP[$("inCat").value], el = $("catEthicsHint");
+  if (!c) { el.style.display = "none"; return; }
+  el.style.display = "block";
+  el.className = "pill-msg " + (c.id === "social_care" || c.id === "women_safety" ? "warn" : "");
+  el.innerHTML = `<b>نکتهٔ ایمنی (${esc(c.name)}):</b> ${esc(c.ethics)}`;
+  if (c.id === "women_safety" || c.id === "social_care") $("inFuzz").checked = true;
+  checkProximity();
+}
+$("inCat").addEventListener("change", syncCatEthics);
+syncCatEthics();
+
+$("btnOpenSubmit").addEventListener("click", () => {
+  addPhotoForId = null;
+  $("subTitle").textContent = "📍 ثبت مشکل و مدیا روی نقشه";
+  const c = map.getCenter();
+  openPanel("submit");
+  if (!droppedCoords) dropPinAt(c.lat, c.lng);
+  else setFormCoords(droppedCoords.lat, droppedCoords.lng, droppedCoords.label);
+});
+$("btnCancelSubmit").addEventListener("click", () => { addPhotoForId = null; openPanel("browse"); });
+$("btnBackFromSafety").addEventListener("click", () => openPanel("browse"));
+
+$("btnParseGmap").addEventListener("click", () => {
+  const res = parseGmapInput($("inGmap").value);
+  if (!res || res.err) {
+    $("gmapMsg").textContent = "⚠️ " + ((res && res.err) || "مختصات معتبری پیدا نشد (نمونه: 35.7219, 51.3347).");
+    $("gmapMsg").style.color = "var(--err)";
+    return;
+  }
+  $("gmapMsg").textContent = `✓ مختصات (${res.lat.toFixed(5)}, ${res.lng.toFixed(5)}) روی نقشه قرار گرفت.`;
+  $("gmapMsg").style.color = "var(--ok)";
+  map.flyTo([res.lat, res.lng], 16, { duration: 0.65 });
+  dropPinAt(res.lat, res.lng);
+});
+
+["inArea","inTitle","inDesc"].forEach(id => $(id).addEventListener("input", () => {
+  const bad = scanPII(`${$("inArea").value} ${$("inTitle").value} ${$("inDesc").value}`);
+  const el = $("doxStatus");
+  if (!bad.length) { el.textContent = "🛡️ اسکن حریم خصوصی: پاک و بدون اطلاعات شخصی."; el.style.color = "var(--ok)"; }
+  else { el.textContent = "⛔ " + bad.join(" "); el.style.color = "var(--err)"; }
+}));
+
+/* EXIF Stripper + Interactive Privacy Blur Brush */
+let cleanOrigImage = null, hasMediaCanvas = false, vidObjUrl = null;
+const bCv = $("blurCanvas"), bCtx = bCv.getContext("2d");
+
+function loadIntoBlurStudio(imgSource, w, h) {
+  const MAX = 880;
+  let tw = w, th = h;
+  if (tw > MAX || th > MAX) { const s = Math.min(MAX / tw, MAX / th); tw = Math.round(tw * s); th = Math.round(th * s); }
+  bCv.width = tw; bCv.height = th;
+  bCtx.clearRect(0, 0, tw, th);
+  bCtx.drawImage(imgSource, 0, 0, tw, th);
+  const strippedUrl = bCv.toDataURL("image/jpeg", 0.84);
+  const im = new Image();
+  im.onload = () => { cleanOrigImage = im; hasMediaCanvas = true; bCtx.drawImage(im, 0, 0, tw, th); $("blurWrap").classList.add("on"); };
+  im.src = strippedUrl;
+}
+$("inPhoto").addEventListener("change", () => {
+  const f = $("inPhoto").files && $("inPhoto").files[0]; if (!f) return;
+  const u = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { loadIntoBlurStudio(im, im.naturalWidth || 800, im.naturalHeight || 600); URL.revokeObjectURL(u); };
+  im.src = u;
+});
+$("inVideo").addEventListener("change", () => {
+  const f = $("inVideo").files && $("inVideo").files[0]; if (!f) return;
+  if (vidObjUrl) URL.revokeObjectURL(vidObjUrl);
+  vidObjUrl = URL.createObjectURL(f); $("vidPrev").src = vidObjUrl; $("vidWrap").classList.add("on");
+});
+$("btnGrabFrame").addEventListener("click", () => {
+  const v = $("vidPrev"); if (v.videoWidth) loadIntoBlurStudio(v, v.videoWidth, v.videoHeight);
+});
+
+let brushing = false;
+function pixelateAt(ev) {
+  if (!hasMediaCanvas) return;
+  const r = bCv.getBoundingClientRect();
+  const cx = ((ev.clientX - r.left) / r.width) * bCv.width;
+  const cy = ((ev.clientY - r.top) / r.height) * bCv.height;
+  const rad = Number($("brushSize").value) || 32, blk = Math.max(8, Math.round(rad / 3));
+  const x0 = Math.max(0, Math.floor(cx - rad)), y0 = Math.max(0, Math.floor(cy - rad));
+  const x1 = Math.min(bCv.width, Math.ceil(cx + rad)), y1 = Math.min(bCv.height, Math.ceil(cy + rad));
+  for (let y = y0; y < y1; y += blk) {
+    for (let x = x0; x < x1; x += blk) {
+      if (Math.hypot(x + blk/2 - cx, y + blk/2 - cy) > rad) continue;
+      const bw = Math.min(blk, bCv.width - x), bh = Math.min(blk, bCv.height - y);
+      const data = bCtx.getImageData(x, y, bw, bh).data;
+      let sr = 0, sg = 0, sb = 0, n = data.length / 4;
+      for (let i = 0; i < data.length; i += 4) { sr += data[i]; sg += data[i+1]; sb += data[i+2]; }
+      bCtx.fillStyle = `rgb(${Math.round(sr/n)},${Math.round(sg/n)},${Math.round(sb/n)})`;
+      bCtx.fillRect(x, y, bw, bh);
+    }
+  }
+}
+bCv.addEventListener("pointerdown", e => { brushing = true; try { bCv.setPointerCapture(e.pointerId); } catch (_) {} pixelateAt(e); });
+bCv.addEventListener("pointermove", e => { if (brushing) pixelateAt(e); });
+bCv.addEventListener("pointerup", () => { brushing = false; });
+bCv.addEventListener("pointercancel", () => { brushing = false; });
+$("btnUndoBlur").addEventListener("click", () => { if (cleanOrigImage) bCtx.drawImage(cleanOrigImage, 0, 0, bCv.width, bCv.height); });
+$("btnClearPhoto").addEventListener("click", () => {
+  hasMediaCanvas = false; cleanOrigImage = null;
+  $("inPhoto").value = ""; $("inVideo").value = "";
+  $("blurWrap").classList.remove("on"); $("vidWrap").classList.remove("on");
+});
+
+function exportCompactCanvas() {
+  if (!hasMediaCanvas) return "";
+  const sm = document.createElement("canvas");
+  const sc = Math.min(1, 640 / Math.max(bCv.width, bCv.height));
+  sm.width = Math.round(bCv.width * sc); sm.height = Math.round(bCv.height * sc);
+  sm.getContext("2d").drawImage(bCv, 0, 0, sm.width, sm.height);
+  return sm.toDataURL("image/jpeg", 0.72);
+}
+
+$("repForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const errEl = $("formErr");
+  const showErr = m => { errEl.textContent = "⚠️ " + m; errEl.style.display = "block"; };
+  errEl.style.display = "none";
+
+  const allChecked = [...document.querySelectorAll(".eth-chk")].every(c => c.checked);
+  if (!allChecked) return showErr("لطفاً هر ۳ تعهد حریم خصوصی و ضدِسوءاستفاده را تیک بزن.");
+
+  /* Mode A: Adding a sanitized photo directly to an existing Place */
+  if (addPhotoForId) {
+    const media = exportCompactCanvas();
+    if (!media) return showErr("لطفاً یک عکس (یا فریم ویدیو) انتخاب کن.");
+    store.photos[addPhotoForId] = store.photos[addPhotoForId] || [];
+    store.photos[addPhotoForId].unshift(media);
+    saveStore();
+    const target = addPhotoForId;
+    addPhotoForId = null;
+    $("btnClearPhoto").click();
+    activePlaceTab = "photos";
+    selectPlace(target, false);
+    return;
+  }
+
+  /* Mode B: Creating a brand-new location pin */
+  let lat = parseFloat(toEnDigits($("inLat").value)), lng = parseFloat(toEnDigits($("inLng").value));
+  if (!inIran(lat, lng)) {
+    const c = map.getCenter();
+    if (inIran(c.lat, c.lng)) { lat = c.lat; lng = c.lng; }
+    else return showErr("لطفاً نقطه را روی نقشه انتخاب کن یا مختصات معتبر بده.");
+  }
+  const area = $("inArea").value.trim(), title = $("inTitle").value.trim(), desc = $("inDesc").value.trim();
+  if (area.length < 2 || title.length < 5 || desc.length < 12) return showErr("لطفاً خیابان/محله، تیتر و توضیح روشن بنویس.");
+  const bad = scanPII(`${area} ${title} ${desc}`);
+  if (bad.length) return showErr("ثبت مسدود شد — " + bad.join(" "));
+
+  const now = Date.now();
+  if (store.mine[0] && now - (store.mine[0].ts || 0) < 15000) return showErr("برای جلوگیری از اسپم، ۱۵ ثانیه صبر کن.");
+
+  const fuzz = $("inFuzz").checked;
+  if (fuzz) { lat += (Math.random() - 0.5) * 0.0024; lng += (Math.random() - 0.5) * 0.0028; }
+
+  const item = {
+    id: "cw-usr-" + now.toString(36),
+    city: $("inCity").value,
+    area, lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)),
+    cat: $("inCat").value,
+    freq: $("inFreq").value,
+    title, desc,
+    status: "pending", confirms: 1, resolvedVotes: 0,
+    hasMedia: hasMediaCanvas, mediaData: exportCompactCanvas(),
+    fuzz, date: "امروز", createdAt: new Date().toISOString(), ts: now, isMine: true
+  };
+  store.mine.unshift(item);
+  saveStore();
+  hideDropCard();
+  $("repForm").reset();
+  $("inFuzz").checked = true;
+  $("btnClearPhoto").click();
+  syncCatEthics();
+  selectPlace(item.id, true);
+});
+
+/* Flag Modal */
+$("btnFlagCancel").addEventListener("click", () => { $("flagModal").hidden = true; flagTargetId = null; });
+$("flagModal").addEventListener("click", e => { if (e.target === $("flagModal")) { $("flagModal").hidden = true; flagTargetId = null; } });
+$("btnFlagConfirm").addEventListener("click", () => {
+  if (!flagTargetId) return;
+  const reason = ($("flagModal").querySelector('input[name="flr"]:checked') || {}).value || "privacy";
+  store.flagged[flagTargetId] = { reason, at: new Date().toISOString() };
+  saveStore();
+  $("flagModal").hidden = true;
+  if (selectedId === flagTargetId) { selectedId = null; openPanel("browse"); }
+  flagTargetId = null;
+  renderAll();
+});
+
+/* Queue & Export */
+function renderQueue() {
+  const q = $("myQueueList");
+  if (!store.mine.length) {
+    q.innerHTML = `<div class="pill-msg">هنوز گزارشی روی این دستگاه ثبت نکرده‌ای. روی هر خیابانی روی نقشه بزن تا اولین پین را ثبت کنی.</div>`;
+    return;
+  }
+  q.innerHTML = store.mine.map(r => `<div class="rev-item">
+    <b>${esc(r.title)}</b>
+    <small>📍 ${esc(r.city)} — ${esc(r.area)} · <code dir="ltr">${r.lat.toFixed(4)}, ${r.lng.toFixed(4)}</code></small>
+    <div style="display:flex;gap:6px;margin-top:4px">
+      <button type="button" class="btn-sec" data-go-mine="${esc(r.id)}" style="min-height:30px;font-size:.74rem">🎯 نمایش روی نقشه</button>
+      <button type="button" class="btn-sec" data-del-mine="${esc(r.id)}" style="min-height:30px;font-size:.74rem;color:var(--err)">🗑️ حذف</button>
+    </div>
+  </div>`).join("");
+}
+$("myQueueList").addEventListener("click", e => {
+  const g = e.target.closest("[data-go-mine]"); if (g) { selectPlace(g.dataset.goMine, true); return; }
+  const d = e.target.closest("[data-del-mine]"); if (d) { store.mine = store.mine.filter(x => x.id !== d.dataset.delMine); saveStore(); renderAll(); }
+});
+$("btnDlJson").addEventListener("click", () => {
+  if (!store.mine.length) { $("expMsg").textContent = "گزارشی برای دانلود نیست."; return; }
+  const blob = new Blob([JSON.stringify({ schema:"daneshsara-city-watch-v1", privacy:"zero-pii-exif-stripped", exportedAt:new Date().toISOString(), reports:store.mine }, null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "daneshsara-city-watch.json"; a.click();
+  $("expMsg").textContent = "✓ فایل JSON بی‌نام و بدون EXIF دانلود شد.";
+});
+$("btnCopyTxt").addEventListener("click", async () => {
+  if (!store.mine.length) { $("expMsg").textContent = "گزارشی برای کپی نیست."; return; }
+  const txt = store.mine.map((r, i) => `${i+1}. [${(CAT_MAP[r.cat]||{}).name||r.cat}] ${r.city} — ${r.area}\n${r.title}\n${r.desc}\nhttps://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`).join("\n\n---\n\n");
+  try { await navigator.clipboard.writeText(txt); $("expMsg").textContent = "✓ متنِ تمیز با لینک گوگل‌مپ کپی شد."; }
+  catch (_) { $("expMsg").textContent = "از دکمهٔ دانلود JSON استفاده کن."; }
+});
+$("btnClearMine").addEventListener("click", () => {
+  if (!store.mine.length) return;
+  store.mine = []; saveStore(); renderAll();
+  $("expMsg").textContent = "گزارش‌های این دستگاه پاک شدند.";
+});
+
+/* Sync dark map tiles if user switches site theme */
+new MutationObserver(() => {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark && curLayerKey === "osm") switchLayer("dark");
+  else if (!isDark && curLayerKey === "dark") switchLayer("osm");
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* Boot */
+fetch("city-watch-data.json")
+  .then(r => r.ok ? r.json() : { reports: [] })
+  .then(d => { seedReports = Array.isArray(d.reports) ? d.reports : []; renderAll(); })
+  .catch(() => renderAll());
+})();
+</script>
+</body>
+</html>

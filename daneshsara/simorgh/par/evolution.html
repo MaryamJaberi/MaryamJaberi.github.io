@@ -10,6 +10,7 @@
 <meta property="og:title" content="تحول میز مافیای پیوستهٔ ایران — پَرِ سیمرغ">
 <meta property="og:description" content="۱۵ مقطع تاریخی از صفویه و مشروطه تا آذر ۱۴۰۵ + ۵ میز آینده، ۲۸ جنگ ایران و جهان و آزمایشگاه ۲۰۰ شهروند.">
 <meta property="og:type" content="website">
+<link rel="stylesheet" href="../../core/design/tokens.css">
 <link rel="stylesheet" href="../../core/fonts/fonts.css">
 <style data-ds="fix">:where(p,li,td,th,dd,dt,figcaption,blockquote,code,a,h1,h2,h3){overflow-wrap:break-word}:where(img,svg,video,iframe){max-width:100%}
 /* Tab 6: Wars of Iran & the World */
@@ -67,75 +68,18 @@
 <style>
 :root{
   direction:rtl;
-  --lajvard:#1B3A6B;
-  --firuze:#177E82;
-  --shangarf:#B5301F;
-  --zar:#B8862B;
-  --ground:#EDEEF1;
-  --surface:#F7F8FA;
-  --surface-2:#E3E6EC;
-  --line:#C9CFDA;
-  --text:#141A24;
-  --muted:#5A657A;
-  --mafia:#B5301F;
-  --city:#177E82;
-  --indie:#B8862B;
-  --paper:#F7F8FA;
-  --ink:#141A24;
-  --ink-2:#394357;
-  --ink-3:#5A657A;
-  --surface-subtle:#E3E6EC;
-  --line-strong:#B8C0CE;
-  --primary:#177E82;
-  --shadow:0 1px 2px rgba(20,26,36,.06),0 8px 24px rgba(20,26,36,.07);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --lajvard:#7FA8E0;
-    --firuze:#4CC5C9;
-    --shangarf:#E8705C;
-    --zar:#E0B457;
-    --ground:#0E1218;
-    --surface:#151B24;
-    --surface-2:#1D2532;
-    --line:#2C3646;
-    --text:#E7EBF2;
-    --muted:#94A0B4;
-    --mafia:#E8705C;
-    --city:#4CC5C9;
-    --indie:#E0B457;
-    --paper:#151B24;
-    --ink:#E7EBF2;
-    --ink-2:#C6D0DF;
-    --ink-3:#94A0B4;
-    --surface-subtle:#1D2532;
-    --line-strong:#3B475C;
-    --primary:#4CC5C9;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --lajvard:#7FA8E0;
-  --firuze:#4CC5C9;
-  --shangarf:#E8705C;
-  --zar:#E0B457;
-  --ground:#0E1218;
-  --surface:#151B24;
-  --surface-2:#1D2532;
-  --line:#2C3646;
-  --text:#E7EBF2;
-  --muted:#94A0B4;
-  --mafia:#E8705C;
-  --city:#4CC5C9;
-  --indie:#E0B457;
-  --paper:#151B24;
-  --ink:#E7EBF2;
-  --ink-2:#C6D0DF;
-  --ink-3:#94A0B4;
-  --surface-subtle:#1D2532;
-  --line-strong:#3B475C;
-  --primary:#4CC5C9;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --lajvard:var(--sm-ac,#5B4B8A);
+  --firuze:var(--primary,#0A6B60);
+  --shangarf:var(--err,#9F1239);
+  --zar:var(--sm-gold,#B07A22);
+  --ground:var(--paper);
+  --surface-2:var(--surface-subtle);
+  --text:var(--ink);
+  --muted:var(--ink-2);
+  --mafia:var(--err,#9F1239);
+  --city:var(--primary,#0A6B60);
+  --indie:var(--sm-gold,#B07A22);
+  --shadow:0 2px 12px rgba(28,25,21,.05);
 }
 html{direction:rtl;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
@@ -574,61 +518,31 @@ footer.site p{margin:0 0 8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link id="sm-unified-css" rel="stylesheet" href="../simorgh.css">
+<link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
 </head>
 <body>
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 inherit;padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail a:not(:first-child),.ds-trail i:not(:first-of-type){display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i>›</i><a href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای پیوستهٔ ایران (صفویه و مشروطه تا ۱۴۰۵ و ۵ آینده)</b></span></nav><script src="../../core/nav.js" defer></script>
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای پیوستهٔ ایران (صفویه و مشروطه تا ۱۴۰۵ و ۵ آینده)</b></span></nav><script src="../../core/nav.js" defer></script>
+<header class="hero" style="background:var(--surface);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="padding:18px 18px 12px">
+    <div class="hero-top" style="align-items:center;gap:10px">
       <div>
-        <div class="kicker-row">
-          <span class="kicker">روایت پیوسته: صفویه و مشروطه تا آذر ۱۴۰۵ + ۵ آینده</span>
-          <span class="kicker gold">۱۱۴۰ ترنسکریپت از ۱۰ کانال · نظریهٔ بازی و آزمایشگاه ۲۰۰ شهروند</span>
-        </div>
-        <h1>مافیا در ایران از کجا آمد و چطور میز را عوض کنیم؟</h1>
-        <p class="dek">
-          روی این میزِ زنده، تبار پیوستهٔ <strong>مافیای جمهوری اسلامی</strong> را از شبکهٔ مالی–فقهیِ در سایه (صفویه، مشروطه، رضاشاه، مصدق و پهلوی دوم) تا تسخیر دولت در ۱۳۵۷، آبان ۹۸، جنگ‌های ۱۴۰۴–۱۴۰۵ و <strong>۵ میز احتمالی آینده</strong> قدم‌به‌قدم دنبال کنید.
-        </p>
+        <h1 style="margin:0 0 4px;font-size:clamp(1.6rem,3.4vw,2.2rem)">تاریخِ ۱۰۰ سالهٔ میز مافیا و ۵ آیندهٔ ایران</h1>
+        <p class="dek" style="margin:0;font-size:.88rem;line-height:1.75">از صفویه و مشروطه تا ۱۳۵۷، آبان ۹۸، ۲۸ جنگ و امروز ۱۴۰۵ — هر ایستگاه را بزن تا ترکیب میز را ببینی.</p>
       </div>
-      <div class="hero-actions">
-        <a href="../index.html" class="btn">← خانهٔ سیمرغ</a>
-        <a href="../sim.html" class="btn primary">▶ بازی سه‌حالتهٔ شهر</a>
-        <button id="btnMethod" type="button" class="btn">منابع و روش‌شناسی (۱۱۴۰ ترنسکریپت)</button>
+      <div class="hero-actions" style="flex:none">
+        <span id="kpiTotalRoles" hidden></span>
+        <button id="btnMethod" type="button" class="btn" style="border-radius:999px;font-size:.78rem">روش‌شناسی و منابع</button>
       </div>
     </div>
 
-    <div class="kpi-strip">
-      <div class="kpi-cell"><div class="k">ایستگاه‌های زمانی و آینده</div><div class="v num">۱۵ + ۵ = ۲۰</div><div class="sub">۱۵ مقطع تاریخی (صفویه و مشروطه تا ۱۴۰۵) + ۵ آینده</div></div>
-      <div class="kpi-cell"><div class="k">پشتوانهٔ دیتابیس سیمرغ</div><div class="v num">۱۱۴۰ ترنسکریپت</div><div class="sub">۱۰ کانال (از جمله کل پادکست فیوز) + ویکی تاریخ و روان</div></div>
-      <div class="kpi-cell"><div class="k">نقش‌های اجتماعی–تاریخی</div><div class="v num" id="kpiTotalRoles">—</div><div class="sub">مافیای در سایه، مافیای حاکم، ۴۷ نقش امروز و نهادهای آینده</div></div>
-      <div class="kpi-cell"><div class="k">شفافیت و چندصدایی</div><div class="v" style="font-size:1.12rem;padding-top:4px">🟢 مستند · 🟡 برآورد · 🔵 مدل</div><div class="sub">اختلاف‌نظرهای تاریخی با نام گوینده و پیوند مستقیم ویدیو</div></div>
-    </div>
-
-    <div class="act-ribbon" aria-label="سه پردهٔ داستان">
-      <button type="button" class="act-card" style="--ac:var(--mafia)" data-wp="shadow-roots">
-        <small>پردهٔ ۱ · ریشه در سایه (پیش از ۵۷)</small>
-        <b>آدم‌های مافیا از کجا آمدند؟</b>
-        <span>از خمس و حوزهٔ قم در عصر رضاشاه تا سه‌بال عصر مصدق و اتحاد سرخ‌وسیاه.</span>
-      </button>
-      <button type="button" class="act-card" style="--ac:var(--lajvard)" data-wp="today-lock">
-        <small>پردهٔ ۲ · تسخیر، جنگ‌ها و قفل ۱۴۰۵</small>
-        <b>چطور کارتلِ امروز شکل گرفت و قفل شد؟</b>
-        <span>از ۱۳۵۷ و آبان ۹۸ تا ۲۸ جنگ ایران و جهان و میز ۴۷ نقشیِ امروز.</span>
-      </button>
-      <button type="button" class="act-card" style="--ac:var(--city)" data-wp="mech-design">
-        <small>پردهٔ ۳ · شکستن قفل و ۵ آینده</small>
-        <b>کدام ۱۰ نهادِ مدنی قواعد بازی را برمی‌گرداند؟</b>
-        <span>آزمون زندهٔ ۲۰۰ شهروند، مونت‌کارلو و ۵ سناریوی پساجنگ.</span>
-      </button>
-    </div>
-
-    <nav class="tabs" role="tablist" aria-label="فصل‌های اطلس">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">فصل ۱ · میزِ مافیا در هر دوره</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">فصل ۲ · آبان ۹۸ و ۲۸ جنگ ایران و جهان</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">فصل ۳ · چرا وضع موجود قفل است؟</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">فصل ۴ · آزمایشگاه ۲۰۰ شهروند</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">فصل ۵ · مسیر تاریخی و عمر نقش‌ها</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">فصل ۶ · جمعیت، مقایسه و ۵ آینده</button>
+    <nav class="tabs" role="tablist" aria-label="بخش‌های اطلس تاریخ" style="padding:12px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">میز مافیا (۲۰ ایستگاه)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">آبان ۹۸ و ۲۸ جنگ</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">چرا وضع موجود قفل است؟</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">آزمایشگاه ۲۰۰ شهروند</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">عمر نقش‌ها</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">مقایسه و ۵ آینده</button>
     </nav>
   </div>
 </header>
@@ -641,19 +555,17 @@ footer.site p{margin:0 0 8px}
     <!-- Era Filter & Timeline Scrubber -->
     <div class="evo-panel evo-panel-tight">
       <div class="row-bar">
-        <div class="chips" id="eraFilters">
+        <div class="chips" id="eraFilters" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
           <button class="chip" aria-pressed="true" data-ef="all">همه (۲۰)</button>
-          <button class="chip" aria-pressed="false" data-ef="shadow">مافیای در سایه (پیش از ۵۷)</button>
-          <button class="chip" aria-pressed="false" data-ef="king">عصر پهلوی و مشروطه</button>
-          <button class="chip" aria-pressed="false" data-ef="leader">رهبران ج.ا</button>
-          <button class="chip" aria-pressed="false" data-ef="president">رؤسای جمهور</button>
-          <button class="chip" aria-pressed="false" data-ef="protest">اعتراضات و جنگ</button>
+          <button class="chip" aria-pressed="false" data-ef="shadow">پیش از ۵۷</button>
+          <button class="chip" aria-pressed="false" data-ef="leader">دوران ج.ا</button>
+          <button class="chip" aria-pressed="false" data-ef="protest">اعتراض و جنگ</button>
           <button class="chip gold-dash" aria-pressed="false" data-ef="future">۵ میز آینده</button>
         </div>
-        <div class="chips">
-          <button id="btnPrevEra" type="button" class="btn">‹ قبلی</button>
-          <button id="btnPlayTour" type="button" class="btn primary">▶ پخش داستانِ تحول مافیا</button>
-          <button id="btnNextEra" type="button" class="btn">بعدی ›</button>
+        <div class="chips" style="flex:none">
+          <button id="btnPrevEra" type="button" class="btn" style="border-radius:999px">‹ قبلی</button>
+          <button id="btnPlayTour" type="button" class="btn primary" style="border-radius:999px">▶ پخش داستان</button>
+          <button id="btnNextEra" type="button" class="btn" style="border-radius:999px">بعدی ›</button>
         </div>
       </div>
 
@@ -798,7 +710,7 @@ footer.site p{margin:0 0 8px}
 
     <!-- 2E. Five-Thinker Architecture from 1,014 Transcripts -->
     <div class="evo-panel">
-      <span class="kicker gold">سنتز ۱۰۱۴ ترنسکریپت · طراحی قواعد بازی و آزمون پس از گذار</span>
+      <span class="kicker gold">سنتز ۱٬۱۴۰ ترنسکریپت · طراحی قواعد بازی و آزمون پس از گذار</span>
       <h2 class="sec-h" style="margin-top:6px">پنج چارچوب فکری دیتابیس سیمرغ که قواعد این میز را می‌سازند</h2>
       <p class="sec-sub">قواعد بازی فقط از نظریهٔ بازی کتابی نیامده‌اند؛ مستقیماً از سخنرانی‌ها و مناظره‌های ثبت‌شده در ۹ کانال دیتابیس سیمرغ (به‌علاوهٔ ویکی روان‌شناسی و پروندهٔ کنترل/دکتر مکری) استخراج شده‌اند.</p>
       <div class="thinkers-grid" id="thinkersGrid"></div>
@@ -1145,7 +1057,7 @@ footer.site p{margin:0 0 8px}
       </a>
     </div>
     <p class="muted" style="font-size:.79rem;margin:14px 0 0">
-      همهٔ ارجاع‌ها بر پایهٔ منابع عمومی و ۱۰۱۴ ترنسکریپت قابل راستی‌آزمایی است؛ هیچ نماد حزبی یا پروندهٔ فردی در این صفحه وجود ندارد. برای فهرست ۴۷ نقش امروز، <a href="roles.html">دفترچهٔ نقش‌ها</a> یا <a href="game.html">متن کامل بازی</a> را ببینید.
+      همهٔ ارجاع‌ها بر پایهٔ منابع عمومی و ۱٬۱۴۰ ترنسکریپت قابل راستی‌آزمایی است؛ هیچ نماد حزبی یا پروندهٔ فردی در این صفحه وجود ندارد. برای فهرست ۴۷ نقش امروز، <a href="roles.html">دفترچهٔ نقش‌ها</a> یا <a href="game.html">متن کامل بازی</a> را ببینید.
     </p>
   </div>
 
@@ -2427,7 +2339,7 @@ const TODAY_IDX = idxOf("e13");
 /* ==================== 1,014-TRANSCRIPT LINEAGE, VIDEO CITATIONS & MULTI-VOICE MAP (ALL 19 ERAS) ==================== */
 const ERA_CORPUS = {
   e0:  { lineage:"آدم‌ها و پول مافیا از کجا آمدند؟ از مهاجرت و تثبیت فقها در عصر صفویه (محقق کرکی و علامه مجلسی)، مهاجرت به عتبات پس از مصادرهٔ اوقاف توسط نادرشاه، پیروزی «اصولی‌ها» بر «اخباری‌ها» (وحید بهبهانی) که تقلید و خمس/سهم امام را نهادی کرد، تمرکز مالی در شیخ مرتضی انصاری و موقوفهٔ اوده، تا شکاف مشروطه (۱۲۸۵) و اصل دوم متمم شیخ فضل‌الله نوری.", srcIds:["two-irans","gh-fiqh","gh-nofuz","sa-ulama","jn-khoms","sh-mashruteh","qj-oligarchy"], debateId:"clergy-pre57" },
-  e1:  { lineage:"مافیای در سایه چطور از دوران رضاشاه جان به در برد؟ با وجود خلع انحصار عدلیه (داور)، ثبت احوال، مدارس، دانشگاه تهران و سربازی طلاب، شبکهٔ روحانیت با «نظم در بی‌نظمی» و بودجهٔ صفر دولتی (خمس و بازار) زیر نظر شیخ عبدالکریم حائری یزدی در قم زنده ماند، ستون فقهی را در قانون مدنی ۱۳۰۷ حفظ کرد و خشم کشف حجاب ۱۳۱۴ را تا سقوط ۱۳۲۰ ذخیره نمود. (یادداشت شفافیت: در ۱۰۱۴ ترنسکریپت دربارهٔ واقعهٔ گوهرشاد ۱۳۱۴ سخنرانی مستقیم ثبت نشده است.)", srcIds:["vk-1299a","vk-1299b","ad-law","ds-reza","sa-ulama","gh-fiqh","sr-qamar","ft-hijab"], debateId:"davar-1307" },
+  e1:  { lineage:"مافیای در سایه چطور از دوران رضاشاه جان به در برد؟ با وجود خلع انحصار عدلیه (داور)، ثبت احوال، مدارس، دانشگاه تهران و سربازی طلاب، شبکهٔ روحانیت با «نظم در بی‌نظمی» و بودجهٔ صفر دولتی (خمس و بازار) زیر نظر شیخ عبدالکریم حائری یزدی در قم زنده ماند، ستون فقهی را در قانون مدنی ۱۳۰۷ حفظ کرد و خشم کشف حجاب ۱۳۱۴ را تا سقوط ۱۳۲۰ ذخیره نمود. (یادداشت شفافیت: در ۱٬۱۴۰ ترنسکریپت دربارهٔ واقعهٔ گوهرشاد ۱۳۱۴ سخنرانی مستقیم ثبت نشده است.)", srcIds:["vk-1299a","vk-1299b","ad-law","ds-reza","sa-ulama","gh-fiqh","sr-qamar","ft-hijab"], debateId:"davar-1307" },
   e2:  { lineage:"بازگشت مافیای در سایه در سه بال (۱۳۲۰–۱۳۳۲): بال ۱ (بروجردیِ خاموش و مالی‌مستقل در قم)، بال ۲ (کاشانی با منبر و بازار، متحد مصدق در ۳۰ تیر ۳۱ و سپس رقیب او — تبار مستقیم ۵۷)، و بال ۳ (فداییان اسلام و نواب صفوی: ترور کسروی و وثیقهٔ «یک گونی سند»، نوشتن منشور دقیق جمهوری اسلامی در آبان ۱۳۲۹، ترور رزم‌آرا و عفو مجلس هفدهم). شکاف ایران‌گرایان (شاه و مصدق) در ۲۸ مرداد میدان را یکسره برای شبکهٔ مسجد باز گذاشت.", srcIds:["et-navab","pr-guni","pr-kashani","ds-kasravi","gn-28m","vk-28m","jh-28m","ft-sr-57"], debateId:"mordad-28" },
   e3:  { lineage:"پنج جویبارِ تبدیل مافیای در سایه به «دولت موازی» (۱۳۳۲–۱۳۵۶): (۱) جناح انقلابی خمینی در قم/نجف پس از ۱۵ خرداد ۴۲ در برابر مرجعیت سنتی حکیم و خویی؛ (۲) مؤتلفهٔ اسلامی با سرمایهٔ بازار و DNA ترور فداییان (ترور منصور ۴۳ و سلاح سوریه)؛ (۳) جهش مساجد از ۳٬۶۵۳ به ۵٬۴۵۷؛ (۴) اتحاد سرخ‌وسیاه در حسینیهٔ ارشاد (آل‌احمد، شریعتی، مطهری، بهشتی، مجاهدین و چپ‌ها)؛ و (۵) خودزنی رستاخیز ۱۳۵۳ و یورش «گران‌فروشی» به بازار در کنار تمرکز ساواک بر چپ.", srcIds:["sr-motalefeh","gn-mosques","sr-triangle","ds-shariati","gn-shariati","ds-redblack","az-fedai","ds-rex"], debateId:"shariati-57" },
   e4:  { lineage:"لحظهٔ تسخیر دولت (۱۳۵۷): آتش‌سوزی سینما رکس و پوشش بی‌بی‌سی فارسی، اعتصاب نفت، جلسهٔ ۳ ژانویه ۱۹۷۹ کاخ سفید، تصمیم گوادلوپ و مأموریت هایزر برای بی‌طرفی ارتش، دولت بختیار را انداخت. چون چپ‌ها و ملی‌گرایان خمینی را مهره‌ای موقت پنداشتند و نقشهٔ دولت نداشتند، مافیای در سایه ظرف ۲۴ ساعت با حکم خلخالی و کمیته‌ها به «مافیای حاکم» تبدیل شد.", srcIds:["sr-us57","ds-fall57","sr-khalkhali","az-fedai","ds-redblack"], debateId:"shariati-57" },
@@ -2440,7 +2352,7 @@ const ERA_CORPUS = {
   e10b:{ lineage:"آبان خونین ۱۳۹۸ (نقطهٔ بی‌بازگشت): سه‌برابر شدن ناگهانی بنزین پس از شوک ارزی ۹۷ و رانت ارز ۴۲۰۰، کارگران غیررسمی و حاشیه‌نشینان بیش از ۱۰۰ شهر را به خیابان آورد. حکومت برای نخستین بار با خاموشی کامل یک‌هفته‌ای اینترنت (۴–۵٪، NetBlocks) و شلیک مرگبار پاسخ داد (برآورد رویترز از ۳ مقام وزارت کشور: ~۱٬۵۰۰ کشته؛ وزارت خارجهٔ آمریکا: >۱٬۰۰۰؛ عفو بین‌الملل: ۳۰۴–۳۲۴+ نام مستند؛ وزیر کشور ایران: ۲۰۰–۲۲۵). پس از آبان ۹۸ و سقوط پرواز PS752، گسست جامعه از کل ساختار سیاسی دائمی شد.", srcIds:["gn-jeb","im-war","gn-mafia"], debateId:"economy-mafia" },
   e11: { lineage:"شوک معیشتی، مداخلهٔ امنیتی و خیزش ۱۴۰۱ (۱۴۰۰–۱۴۰۳): حضور مستقیم رئیس اطلاعات سپاه در جلسهٔ غیرعلنی مجلس (زمستان ۱۴۰۰) برای حذف ارز ۴۲۰۰ تورم ۵۱٫۵٪ غذا را در خرداد ۱۴۰۱ رقم زد و همراه با «مولدسازی» و بحران مشروعیت به خیزش «زن، زندگی، آزادی» گره خورد.", srcIds:["ef-neolib","im-war","ds-extractive"] },
   e12: { lineage:"جمع‌بندی ۱۴۰۵ — ۵ خوانش از مافیای حاکم در دی ۱۴۰۴ و پس از جنگ: (۱) سرمایه‌داری مافیاییِ غنی‌نژاد (تانک روی باند فرودگاه، مزارع بیت‌کوین)، (۲) الیگارشی همبستهٔ علیزاده/فرزانه، (۳) دولت‌سوزی خصولتیِ جبرائیلی (۲۰ میلیارد دلار ارز بازنگشته)، (۴) نهادهای استخراجی و دشمن‌تراشیِ صبوری، و (۵) ~۲۰ کارتل نظامی–اقتصادیِ موازی (وکیلی) در کنار تهی‌شدن نهادهای رسمی از ۹ اسفند و گسل خلافت‌گرایی.", srcIds:["gn-mafia","gn-jeb","aa-oligar","ds-extractive","vk-cartels","im-war","gn-mod"], debateId:"economy-mafia" },
-  e13: { lineage:"میزِ امروز (آذر ۱۴۰۵ — پیوند ۱۰۱۴ ترنسکریپت و ۴۷ نقش): تقاطع بن‌بست پس از دی خونین ۱۴۰۴ و جنگ ۱۴۰۴–۱۴۰۵ با کارتل‌های موازی، گسل خلافت‌گرایی و شکافِ میان اکثریت ناراضی و قفل‌های هماهنگی (مهِ کوران، ترس/خشم انقباضی وکیلی، سم‌پاشی «این از ماستِ» صبوری).", srcIds:["im-war","im-5scen","vk-cartels","gn-mafia","gn-jeb","mk-nonviol","ds-civic","vk-mehr","sg-gametheory"], debateId:"transition-path" },
+  e13: { lineage:"میزِ امروز (آذر ۱۴۰۵ — پیوند ۱٬۱۴۰ ترنسکریپت و ۴۷ نقش): تقاطع بن‌بست پس از دی خونین ۱۴۰۴ و جنگ ۱۴۰۴–۱۴۰۵ با کارتل‌های موازی، گسل خلافت‌گرایی و شکافِ میان اکثریت ناراضی و قفل‌های هماهنگی (مهِ کوران، ترس/خشم انقباضی وکیلی، سم‌پاشی «این از ماستِ» صبوری).", srcIds:["im-war","im-5scen","vk-cartels","gn-mafia","gn-jeb","mk-nonviol","ds-civic","vk-mehr","sg-gametheory"], debateId:"transition-path" },
   f1:  { lineage:"سناریوی ۲ سجاد فتاحی (بازآرایی اقتدارگرایانه / خلافت‌گرایی): محتمل‌ترین مسیر کوتاه‌مدت اما ساختاری و اقتصادی ناپایدار — که در صورت ادامهٔ محاصره و ناترازی مستقیماً به سناریوی فرسایش می‌ریزد.", srcIds:["im-5scen","im-war","gn-mod"] },
   f2:  { lineage:"سناریوی ۳ فتاحی (بن‌بست و فرسایش هم‌زمان حکومت و دولت): خطرناک‌ترین سناریو در تحلیل ایران مانا — تورم ۲۰۰–۳۰۰٪ و فرسایش زیرساخت که بدون مدیریت گذار به فروپاشی هم‌زمان حکومت، دولت و جامعه می‌انجامد.", srcIds:["im-5scen","im-fail","vk-cartels"] },
   f3:  { lineage:"گذار میثاقی + ۷ رکن «روز بعد» و آزمونِ پس از گذار: تفکیک حکومت از دولت، مرجع گذار متعهد به ۴ شرط (صبوری)، قضائیهٔ مستقل و مجلس غیرقابل عزل (فتاحی)، بانک مرکزی مستقل (کف بقا — ملکیان)، و مهار انحصارگری اطرافیان و شکاف میان برندگان (سرگلزایی).", srcIds:["im-dayafter","sg-fereydun","ds-laicite","sg-gametheory","sg-korea","mk-nonviol"], debateId:"transition-path" },
@@ -3151,7 +3063,7 @@ function renderEraHeader() {
 
       ${corp ? `
         <div class="lineage-box ${e.isFuture ? "fut" : ""}" style="margin-top:0">
-          <div><strong>🧬 تبار و منشأ مافیا در این دوره (از دیتابیس ۱۰۱۴ ترنسکریپت):</strong> ${corp.lineage}</div>
+          <div><strong>🧬 تبار و منشأ مافیا در این دوره (از دیتابیس ۱٬۱۴۰ ترنسکریپت):</strong> ${corp.lineage}</div>
           ${pillsHtml ? `<div class="src-row">${pillsHtml}</div>` : ""}
         </div>
         ${debateHtml}
@@ -4873,5 +4785,6 @@ renderLifecycleMatrix();
 document.getElementById("eraSlider").max = String(ERAS.length - 1);
 setEra(TODAY_IDX); // Launch directly on Today (Azar 1405 — Continuous-Mafia Atlas)
 </script>
+<script id="sm-shell-js" src="../simorgh-shell.js" defer></script>
 </body>
 </html>

@@ -158,7 +158,7 @@
           <button type="button" class="dsl-tab" data-t="needs" role="tab" aria-selected="${tab === "needs"}">📚 جاهای خالی و یادداشت منبع <span class="dsl-b">${fa(missing.length)}</span></button>
           <button type="button" class="dsl-tab" data-t="talent" role="tab" aria-selected="${tab === "talent"}">👥 متخصصان و منابع انسانی <span class="dsl-b">${fa(roles.length + experts.length + scopedNoms.length)}</span></button>
         </div>
-        ${allowDiscPick ? `<div class="dsl-bar"><label style="font-size:.8rem;color:var(--ink-3);font-weight:700">فیلتر رشته:</label><select class="dsl-disc-sel" aria-label="فیلتر بر اساس رشتهٔ علمی"><option value="${esc(host.dataset.scope || "all")}"${scope === (host.dataset.scope || "all") ? " selected" : ""}>همهٔ رشته‌های این بخش</option>${Object.keys(discMap).map(did => `<option value="${did}"${scope === did ? " selected" : ""}>${esc(discFa[did] || did)}</option>`).join("")}</select></div>` : ""}
+        ${allowDiscPick ? `<div class="dsl-bar"><label style="font-size:.8rem;color:var(--ink-3);font-weight:700">فیلتر رشته:</label><select class="dsl-disc-sel" aria-label="فیلتر بر اساس رشتهٔ علمی"><option value="${esc(host.dataset.scope || "all")}"${scope === (host.dataset.scope || "all") ? " selected" : ""}>همهٔ رشته‌های این بخش</option>${Object.keys(discMap).map(did => `<option value="${did}"${scope === did ? " selected" : ""}>${esc(discFa[did] || did)}</option>`).join("")}</select>${scope !== (host.dataset.scope || "all") && discFa[scope] ? `<span class="dsl-tag ok">فیلتر فعال: ${esc(discFa[scope])}</span><button type="button" class="dsl-btn" style="min-height:30px;padding:2px 10px;font-size:.75rem" data-reset-disc="1">نمایش همهٔ رشته‌ها</button>` : ""}</div>` : ""}
 
         <!-- TAB 1: BOOKSHELF (existing + open-access + uploaded + dashed empty slots right on the wood shelf!) -->
         <div class="dsl-pane${tab === "shelf" ? " on" : ""}" data-p="shelf">
@@ -239,7 +239,7 @@
           <h4 class="dsl-subh"><span>۲ · متخصصان و پژوهشگرانِ پیشنهادیِ شناخته‌شده (${fa(experts.length)} پیشنهاد)</span></h4>
           <div class="dsl-grid">
             ${experts.map(e => `<div class="dsl-card is-exp">
-              <div class="dsl-tags"><span class="dsl-tag">پیشنهاد ایجنت · چهرهٔ عمومی</span><span class="dsl-tag">${esc(e.discName)}</span></div>
+              <div class="dsl-tags"><span class="dsl-tag">پیشنهاد پژوهشی · چهرهٔ عمومی</span><span class="dsl-tag">${esc(e.discName)}</span></div>
               <h4>${esc(e.name)}</h4>
               <p><b>جایگاه علمی:</b> ${esc(e.aff)}</p>
               <p><b>چرا برای این بخش کلیدی است:</b> ${esc(e.why)}</p>
@@ -379,6 +379,7 @@
     host.addEventListener("click", async ev => {
       const tb = ev.target.closest(".dsl-tab[data-t]");
       if (tb) { tab = tb.dataset.t; renderAll(); return; }
+      if (ev.target.closest("[data-reset-disc]")) { scope = host.dataset.scope || "all"; limit = 36; sel = null; renderAll(); return; }
       const ch = ev.target.closest(".dsl-chip[data-tr]");
       if (ch) { tier = Number(ch.dataset.tr); limit = 36; renderAll(); return; }
       const sp = ev.target.closest(".dsl-sp");
@@ -488,9 +489,35 @@
     renderAll();
   }
 
-  loadAll().then(([shelfData, ntData]) => {
-    hosts.forEach(h => mount(h, shelfData, ntData));
-  }).catch(() => {
-    hosts.forEach(h => { h.innerHTML = `<p style="color:var(--ink-3)">بارگذاری قفسهٔ کتابخانه ناموفق بود. <a href="${ROOT}atlas/library-plan.html">باز کردن مستقیم کتابخانه ←</a></p>`; });
-  });
+  /* بارگذاری تنبل (Lazy Load) برای صرفه‌جویی در اینترنت کند موبایل:
+     shelf-data.json فقط وقتی کاربر به نزدیک قفسه می‌رسد یا مستقیم به #needs / #talent آمده بارگیری می‌شود. */
+  const bootHost = h => {
+    if (h.dataset.dslBooted) return;
+    h.dataset.dslBooted = "1";
+    h.innerHTML = `<div class="dsl-note">📚 در حال بارگذاری قفسهٔ کتابخانه، جاهای خالی و متخصصان…</div>`;
+    loadAll().then(([shelfData, ntData]) => {
+      mount(h, shelfData, ntData);
+    }).catch(() => {
+      h.innerHTML = `<p style="color:var(--ink-3)">بارگذاری قفسهٔ کتابخانه ناموفق بود. <a href="${ROOT}atlas/library-plan.html">باز کردن مستقیم کتابخانه ←</a></p>`;
+    });
+  };
+
+  const immediate = location.hash === "#needs" || location.hash === "#talent" || location.hash === "#d-library" || new URLSearchParams(location.search).has("disc") || typeof IntersectionObserver === "undefined";
+  if (immediate) {
+    hosts.forEach(bootHost);
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          io.unobserve(e.target);
+          bootHost(e.target);
+        }
+      });
+    }, { rootMargin: "380px 0px" });
+    hosts.forEach(h => {
+      h.innerHTML = `<div class="dsl-note" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>📚 قفسهٔ کتابخانه، جاهای خالی و متخصصان این بخش (با اسکرول خودکار بار می‌شود)</span><button type="button" class="dsl-btn" data-dsl-now="1">باز کردن همین الان</button></div>`;
+      h.addEventListener("click", ev => { if (ev.target.closest("[data-dsl-now]")) { io.unobserve(h); bootHost(h); } }, { once: false });
+      io.observe(h);
+    });
+  }
 })();

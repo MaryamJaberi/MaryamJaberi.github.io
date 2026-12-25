@@ -1,0 +1,107 @@
+# کارخانهٔ کم‌توکنِ ویدیوهای «سینمای دانش‌سرا» (راهنمای مشترک Antigravity + Claude)
+
+این پوشه موتورِ مشترکِ تولید ویدیوهای کوتاهِ عمودی (`۹:۱۶` برای یوتیوب شورتس، اینستاگرام ریلز و تماشای مستقیم داخل دانش‌سرا) است.
+
+## چرا این ساختار مصرف توکن را ۹۰٪ کم می‌کند؟
+- هیچ‌وقت دیگر لازم نیست برای هر ویدیو یک صفحهٔ HTML پانصدخطی بنویسیم.
+- **یک موتور واحد** ([`core/cinema.html`](../cinema.html) + [`core/cinema-player.js`](../cinema-player.js)) همهٔ قسمت‌ها را با آدرس `core/cinema.html?ep=<slug>` پخش می‌کند و همان قابلیت‌های کامل را دارد:
+  - ۸ استایل بصری متفاوت (کلاژ کاغذی، خمیری، آبرنگی، دفترچه و ماژیک، چاپ لینولئوم، مینیاتور مدرن، اینفوگرافیک کاغذی، سایه‌بازی)
+  - ۵ حالت موسیقیِ ساخته‌شده در مرورگر (بدون نیاز به فایل MP3)
+  - زیرنویس فارسیِ سینمایی + آینهٔ ۳۰ ثانیه‌ایِ همدلانه
+  - دکمهٔ یک‌کلیک **«🎬 ضبط و دانلود ویدیو (۹:۱۶ .webm)»** برای انتشار مستقیم در یوتیوب و ریلز
+- هر قسمتِ جدید **فقط یک فایل JSON کوتاه (~۴۰ خط)** در `daneshsara/core/cinema/episodes/<slug>.json` + **۴ فریم تصویر `۹:۱۶`** در `daneshsara/core/media/cinema/<slug>/s1.jpg..s4.jpg` است!
+
+---
+
+## تقسیم کارِ سریع میان Claude و Antigravity (بدون تداخل و دوباره کاری!)
+
+### نقش Claude (نویسندگی، استوری‌تلینگ و JSON — خیلی سریع و کم‌توکن):
+1. از جدول «صف ۱۲ قسمت» پایین، یکی از قسمت‌های با وضعیت `planned` را بردار.
+2. یک فایل جدید در `daneshsara/core/cinema/episodes/<slug>.json` مطابق قالب زیر بساز.
+3. در هر صحنه (`scenes`) حتماً فیلد `imagePrompt` را دقیق (به انگلیسی، بدون متن روی تصویر، نسبت `9:16`، منطبق با یکی از ۸ استایل) بنویس و `artStatus` را روی `"needs-art"` بگذار.
+4. `python daneshsara/build/cinema_build.py` را اجرا کن.
+   - **نکتهٔ مهم:** حتی *پیش* از ساخته‌شدن تصاویر، قسمتِ جدید همین الان در `core/cinema.html?ep=<slug>` با پوسترهای تایپوگرافیِ متحرکِ اختصاصیِ همان استایل پخش می‌شود!
+
+### نقش Antigravity (تولید ۴ تصویر هنری موازی + بهینه‌سازی + انتشار):
+1. فایل‌های `episodes/*.json` را که `"artStatus": "needs-art"` دارند می‌خواند.
+2. با ابزار `image-generator` هر ۴ فریم را **در یک نوبت به‌صورت موازی** تولید می‌کند.
+3. تصاویر را در `daneshsara/core/media/cinema/<slug>/s1.jpg..s4.jpg` می‌گذارد و `artStatus` را به `"ready"` تغییر می‌دهد.
+4. `python daneshsara/build/cinema_build.py` را اجرا می‌کند (خودکار تصاویر را به `720×1280` بهینه می‌کند و `core/cinema-episodes.json` را می‌سازد)، گیت QA را می‌زند و پوش می‌کند.
+
+---
+
+## ۸ استایل رسمی (`style` در JSON) و حال‌وهوای صدا (`audio`)
+
+| `style` | نام فارسی | `audio` پیشنهادی | فرمولِ پرامپتِ تصویر (`9:16`, NO text on image) |
+|---|---|---|---|
+| `paper-collage` | کلاژ کاغذی دست‌ساز | `felt-piano` | `Handmade analog editorial paper collage, torn textured kraft & cream paper cutouts, soft drop shadows, tactile craft, 9:16 vertical, zero text` |
+| `clay-stopmotion` | خمیریِ مهربان (استاپ‌موشن) | `rain-breath` | `Cozy handmade pastel polymer clay stop-motion diorama, gentle sculpted miniature figure, soft warm studio lighting, fingerprints texture, 9:16 vertical, zero text` |
+| `watercolor-tale` | آبرنگیِ گرمِ ایرانی | `kalimba-warm` | `Warm hand-painted watercolor and gouache storybook illustration on textured cream cotton paper, blooming turquoise apricot and indigo washes, 9:16 vertical, zero text` |
+| `notebook-doodle` | دفترچهٔ شطرنجی و ماژیک | `tick-focus` | `Cozy editorial illustration on warm cream graph-paper notebook page, expressive ink doodles with yellow and coral highlighter strokes, sticky notes, 9:16 vertical, zero text` |
+| `linocut-woodblock` | چاپ لینولئومِ قصه‌گو | `dramatic-pulse` | `Bold two-tone artisanal linocut woodblock print on warm ivory paper, deep teal and terracotta carved lines, poetic editorial printmaking, 9:16 vertical, zero text` |
+| `modern-miniature` | مینیاتور مدرنِ تخت | `hopeful-strings` | `Contemporary flat Persian miniature art style, delicate geometric turquoise garden and golden birds, warm minimalist storytelling, 9:16 vertical, zero text` |
+| `kinetic-data-craft` | اینفوگرافیک کاغذیِ جان‌دار | `felt-piano` | `Tactile layered papercut diorama of everyday economy objects, soft studio shadows, clean warm editorial craft, 9:16 vertical, zero text` |
+| `shadow-lantern` | سایه‌بازی و فانوسِ خیال | `dramatic-pulse` | `Poetic shadow-puppet theater lit by a warm amber lantern casting dramatic gentle silhouettes on indigo night wall, cinematic warmth, 9:16 vertical, zero text` |
+
+---
+
+## قالب دقیقِ فایل JSON یک قسمت (`episodes/<slug>.json`)
+
+```json
+{
+  "slug": "example-slug",
+  "order": 5,
+  "artStatus": "needs-art",
+  "layer": "لایهٔ ۲ · اقتصاد ایران",
+  "style": "kinetic-data-craft",
+  "styleLabel": "اینفوگرافیک کاغذیِ جان‌دار",
+  "audio": "felt-piano",
+  "accent": "#A8481A",
+  "title": "تیتر کوتاه و انسانیِ قسمت",
+  "subtitle": "زیرتیترِ یک‌جمله‌ایِ صمیمی که حسِ مخاطب را لمس کند",
+  "targetPage": "../iran/economy-banks.html",
+  "targetLabel": "ورود به کارگاه تورم و بانک‌ها ←",
+  "secondaryPage": "../iran/index.html",
+  "secondaryLabel": "ویکی ایران",
+  "mirror": {
+    "title": "آینهٔ ۳۰ ثانیه‌ای: این حس الان برای تو چطور است؟",
+    "prompt": "یک جملهٔ کوتاه که به کاربر کمک کند وضعیت خودش را نام‌گذاری کند.",
+    "options": [
+      { "label": "گزینهٔ ۱", "reply": "پاسخ همدلانه، کوتاه و کاربردی با یک قدم ساده." },
+      { "label": "گزینهٔ ۲", "reply": "پاسخ همدلانهٔ دوم." },
+      { "label": "گزینهٔ ۳", "reply": "پاسخ همدلانهٔ سوم." }
+    ]
+  },
+  "scenes": [
+    {
+      "dur": 10,
+      "img": "s1.jpg",
+      "tag": "پردهٔ ۱ · شروع حس",
+      "line": "حداکثر ۱۲ تا ۱۸ کلمه؛ صمیمی، روشن و قابل‌خواندن در ۴ ثانیه روی موبایل.",
+      "sub": "یک خطِ مکملِ کوتاه‌تر زیر جملهٔ اصلی.",
+      "imagePrompt": "Detailed English visual prompt in 9:16 vertical ratio, zero text, zero letters."
+    }
+  ]
+}
+```
+
+---
+
+## صف ۱۲ قسمت (وضعیت همکاری)
+
+| # | `slug` | موضوع | استایل | وضعیت | مسئول پیشنهادی |
+|---|---|---|---|---|---|
+| ۱ | `guilt-collage` | حسِ گناهِ کاشته‌شده | `paper-collage` | ✅ آماده (`ready`) | Antigravity |
+| ۲ | `body-alarm` | مغز در حالت هشدار (بدن و اضطراب) | `clay-stopmotion` | ✅ آماده (`ready`) | Antigravity |
+| ۳ | `healthy-boundaries` | مرز گذاشتن یعنی طرد کردن نیست | `watercolor-tale` | ✅ آماده (`ready`) | Antigravity |
+| ۴ | `trade-dopamine` | تلهٔ رویافروشی، ترید و دوپامین قمار | `notebook-doodle` | ✅ آماده (`ready`) | Antigravity |
+| ۵ | `inflation-pocket` | چرا جیبت هر ماه سبک‌تر می‌شود؟ | `kinetic-data-craft` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۶ | `sinking-land` | زمینی که زیر پایمان پایین می‌رود (آب و فرونشست) | `linocut-woodblock` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۷ | `blackout-winter` | چرا تابستان برق می‌رود و زمستان گاز؟ | `shadow-lantern` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۸ | `silence-trap` | تلهٔ سکوت: وقتی اکثریت فکر می‌کند تنهاست | `shadow-lantern` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۹ | `century-table` | داستان ۱۰۰ سالهٔ یک میز (تحول مافیا) | `linocut-woodblock` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۱۰ | `five-birds` | هستهٔ ۵ نفره: سی‌مرغ قهرمان تک‌نفره نمی‌خواهد | `modern-miniature` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۱۱ | `plain-constitution` | قانون اساسی یعنی قراردادِ نان‌وآبِ تو | `notebook-doodle` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+| ۱۲ | `mahalleh-hands` | سفرهٔ محله + دیده‌بان محله: دستِ هم را بگیریم | `watercolor-tale` | ⏳ نوبت بعدی | Claude (JSON) → Antigravity (Art) |
+
+**ویدیوهای آماده در `film/`:** ده مفهوم زیر جداگانه به شکل MP4 فارسی و انگلیسی ساخته شده‌اند (`build/films/`)، پس قسمت تازه‌ای با همین موضوع‌ها لازم نیست: گازلایتینگ، خوگیری، حافظهٔ کاذب، خودشیفتگی و کنترل، تقویت نامنظم، نشخوار فکری، درماندگی و کنترل، تحریف ترجیحات (نزدیک به ردیف ۸)، مدل شلینگ، غار افلاطون.

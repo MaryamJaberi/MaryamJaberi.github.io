@@ -85,6 +85,31 @@ await t("anon cannot list plans", assertFails(getDocs(query(collection(anon, "pl
 await t("hr lists own-org plans", assertSucceeds(getDocs(query(collection(hr, "plans"), where("orgId", "==", "acme")))));
 await t("hr cannot delete plan", assertFails(deleteDoc(doc(hr, "plans/ABCD-EFGH-JKLM"))));
 await t("anon cannot write plan", assertFails(setDoc(doc(anon, "plans/ABCD-EFGH-JKLM"), plan)));
+// mandalas
+const RD = "ABCD-EFGH-JKLM", mnd = { orgId: "acme", roundId: RD, unitId: "uwh", lv: [1, 1, 0, 2, 0, 0], motifs: ["box"], palette: "sea", sym: 8, share: false, updatedAt: serverTimestamp() }, mOrg = { ...mnd, unitId: "", motifs: ["box", "care"] };
+await t("mgr creates own team mandala", assertSucceeds(setDoc(doc(mgr, `mandalas/${RD}__uwh`), mnd)));
+await t("anon cannot read an unshared mandala", assertFails(getDoc(doc(anon, `mandalas/${RD}__uwh`))));
+await t("stranger cannot read an unshared mandala", assertFails(getDoc(doc(stranger, `mandalas/${RD}__uwh`))));
+await t("anon may look for a mandala that does not exist", assertSucceeds(getDoc(doc(anon, `mandalas/${RD}__none`))));
+await t("mgr shares own team mandala", assertSucceeds(setDoc(doc(mgr, `mandalas/${RD}__uwh`), { ...mnd, share: true })));
+await t("anon reads a shared mandala", assertSucceeds(getDoc(doc(anon, `mandalas/${RD}__uwh`))));
+await t("anon cannot list mandalas", assertFails(getDocs(query(collection(anon, "mandalas"), where("share", "==", true)))));
+await t("hr cannot list mandalas", assertFails(getDocs(collection(hr, "mandalas"))));
+await t("anon cannot write a mandala", assertFails(setDoc(doc(anon, `mandalas/${RD}__uwh`), mnd)));
+await t("mgr cannot write another team's mandala", assertFails(setDoc(doc(mgr, `mandalas/${RD}__usal`), { ...mnd, unitId: "usal" })));
+await t("inactive mgr cannot write", assertFails(setDoc(doc(mgr2, `mandalas/${RD}__usal`), { ...mnd, unitId: "usal" })));
+await t("mgr cannot write the organisation mandala", assertFails(setDoc(doc(mgr, `mandalas/${RD}__org`), mOrg)));
+await t("hr writes the organisation mandala", assertSucceeds(setDoc(doc(hr, `mandalas/${RD}__org`), mOrg)));
+await t("hr of another organisation cannot", assertFails(setDoc(doc(hr2, `mandalas/${RD}__org`), mOrg)));
+await t("mandala orgId must match the round", assertFails(setDoc(doc(hr2, `mandalas/${RD}__org`), { ...mOrg, orgId: "other" })));
+await t("no mandala for a team without a report", assertFails(setDoc(doc(owner, `mandalas/${RD}__usmall`), { ...mnd, unitId: "usmall" })));
+await t("no organisation mandala without a report", assertFails(setDoc(doc(owner, "mandalas/CLOS-EDXX-XXXX__org"), { ...mOrg, roundId: "CLOS-EDXX-XXXX" })));
+await t("mandala id must match its fields", assertFails(setDoc(doc(owner, `mandalas/${RD}__usal`), mnd)));
+await t("mandala cannot carry a score", assertFails(setDoc(doc(hr, `mandalas/${RD}__uwh`), { ...mnd, score: 42 })));
+await t("mandala step outside 0-3 rejected", assertFails(setDoc(doc(hr, `mandalas/${RD}__uwh`), { ...mnd, lv: [42, 0, 0, 0, 0, 0] })));
+await t("unknown motif rejected", assertFails(setDoc(doc(hr, `mandalas/${RD}__uwh`), { ...mnd, motifs: ["<svg>"] })));
+await t("hr cannot delete a mandala", assertFails(deleteDoc(doc(hr, `mandalas/${RD}__uwh`))));
+await t("owner deletes a mandala", assertSucceeds(deleteDoc(doc(owner, `mandalas/${RD}__uwh`))));
 // rounds
 await t("anon can get a round", assertSucceeds(getDoc(doc(anon, "rounds/ABCD-EFGH-JKLM"))));
 await t("anon cannot list rounds", assertFails(getDocs(collection(anon, "rounds"))));
@@ -124,6 +149,34 @@ await t("owner reads applications", assertSucceeds(getDoc(doc(owner, "applicatio
 await t("anon lists published partners", assertSucceeds(getDocs(query(collection(anon, "partners"), where("published", "==", true)))));
 await t("anon cannot list all partners", assertFails(getDocs(collection(anon, "partners"))));
 await t("anon cannot read draft partner", assertFails(getDoc(doc(anon, "partners/p2"))));
+// partner agreements
+const H = "a".repeat(64), agr = { partnerId: "p1", email: "psy@x.nl", title: "Agreement", text: "x".repeat(250), hash: H, status: "sent", createdAt: serverTimestamp(), createdBy: "m.jaberi1212@gmail.com" };
+const sign = { status: "signed", signName: "Dr. Psy", signBy: "psy@x.nl", signAt: serverTimestamp(), signHash: H };
+const counter = { status: "final", counterName: "Maryam", counterBy: "m.jaberi1212@gmail.com", counterAt: serverTimestamp() };
+await t("psy cannot create an agreement", assertFails(setDoc(doc(psy, "agreements/g0"), { ...agr, createdBy: "psy@x.nl" })));
+await t("agreement cannot be created as signed", assertFails(setDoc(doc(owner, "agreements/g0"), { ...agr, ...sign })));
+await t("owner registers an agreement", assertSucceeds(setDoc(doc(owner, "agreements/g1"), agr)));
+await t("owner registers one for a person without a role", assertSucceeds(setDoc(doc(owner, "agreements/g2"), { ...agr, email: "who@x.nl" })));
+await t("partner reads own agreement", assertSucceeds(getDoc(doc(psy, "agreements/g1"))));
+await t("partner lists own agreements", assertSucceeds(getDocs(query(collection(psy, "agreements"), where("email", "==", "psy@x.nl")))));
+await t("partner cannot list all agreements", assertFails(getDocs(collection(psy, "agreements"))));
+await t("partner cannot read someone else's agreement", assertFails(getDoc(doc(psy, "agreements/g2"))));
+await t("anon cannot read an agreement", assertFails(getDoc(doc(anon, "agreements/g1"))));
+await t("owner cannot countersign before the partner", assertFails(updateDoc(doc(owner, "agreements/g1"), counter)));
+await t("owner cannot sign for the partner", assertFails(updateDoc(doc(owner, "agreements/g1"), sign)));
+await t("another person cannot sign", assertFails(updateDoc(doc(stranger, "agreements/g1"), { ...sign, signBy: "who@x.nl" })));
+await t("partner cannot change the text while signing", assertFails(updateDoc(doc(psy, "agreements/g1"), { ...sign, text: "y".repeat(250) })));
+await t("partner cannot sign another fingerprint", assertFails(updateDoc(doc(psy, "agreements/g1"), { ...sign, signHash: "b".repeat(64) })));
+await t("partner cannot backdate", assertFails(updateDoc(doc(psy, "agreements/g1"), { ...sign, signAt: new Date(2020, 1, 1) })));
+await t("partner signs", assertSucceeds(updateDoc(doc(psy, "agreements/g1"), sign)));
+await t("partner cannot sign twice", assertFails(updateDoc(doc(psy, "agreements/g1"), { ...sign, signName: "Other" })));
+await t("owner cannot change signed text", assertFails(updateDoc(doc(owner, "agreements/g1"), { text: "z".repeat(250) })));
+await t("owner cannot delete a signed agreement", assertFails(deleteDoc(doc(owner, "agreements/g1"))));
+await t("partner cannot countersign", assertFails(updateDoc(doc(psy, "agreements/g1"), { ...counter, counterBy: "psy@x.nl" })));
+await t("owner countersigns", assertSucceeds(updateDoc(doc(owner, "agreements/g1"), counter)));
+await t("nobody edits a final agreement", assertFails(updateDoc(doc(owner, "agreements/g1"), { counterName: "X Y Z" })));
+await t("person without a role signs own agreement", assertSucceeds(updateDoc(doc(stranger, "agreements/g2"), { ...sign, signBy: "who@x.nl" })));
+await t("owner withdraws an unsigned agreement", assertSucceeds((async () => { await setDoc(doc(owner, "agreements/g3"), agr); await deleteDoc(doc(owner, "agreements/g3")); })()));
 // group files & audit
 await t("anon gets group file", assertSucceeds(getDoc(doc(anon, "groupfiles/abc"))));
 await t("anon cannot write group file", assertFails(setDoc(doc(anon, "groupfiles/abc"), { ct: "x" })));

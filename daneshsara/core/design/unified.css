@@ -1,0 +1,325 @@
+/* دانش‌سرا — لایهٔ یکپارچه‌سازی تجربهٔ کاربری (Systemic UX Unifier v2)
+   توسط build/crumbs.py روی همهٔ صفحه‌های فعال بارگذاری می‌شود تا هیچ صفحهٔ قدیمی یا جدیدی
+   هنگام جابه‌جایی دچار تغییر ناگهانی فونت، رنگ کاغذ، کنتراست حالت تاریک، برخورد نوار چسبان یا سرریز موبایل نشود. */
+@font-face{
+  font-family:"Vazirmatn";
+  src:url("fonts/Vazirmatn-wght.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+
+:root{
+  --paper:#F7F4EF; --surface:#FFFFFF; --surface-subtle:#F1EDE6;
+  --ink:#1C1915; --ink-2:#5C574F; --ink-3:#6B655B;
+  --line:#E8E4DC; --line-strong:#D4CFC5;
+  --primary:#0A6B60; --primary-soft:#E6F2F0; --primary-hover:#08574E;
+  --accent:#1C39BB; --accent-soft:#E8ECF8;
+  --ok:#2F6B4F; --warn:#B45309; --err:#9F1239;
+  --font:"Vazirmatn","IRANSansX",Tahoma,system-ui,sans-serif;
+  --container:1180px;
+  --bg:var(--paper); --card:var(--surface); --muted:var(--ink-2); --rule:var(--line); --fg:var(--ink);
+  --brand:var(--primary); --brand-soft:var(--primary-soft);
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#141210; --surface:#1C1915; --surface-subtle:#25211C;
+    --ink:#F7F4EF; --ink-2:#C9C3B8; --ink-3:#A39D92;
+    --line:#2E2A24; --line-strong:#3D3830;
+    --primary:#4FB3A6; --primary-soft:#0F2E2A; --primary-hover:#7CCBC0;
+    --accent:#8FA3E8; --accent-soft:#1A2040;
+    --ok:#6FBF95; --warn:#E0A050; --err:#E07090;
+    --bg:#141210; --card:#1C1915; --muted:#C9C3B8; --rule:#2E2A24; --fg:#F7F4EF;
+  }
+}
+
+/* اعمال قطعی حالت تاریک و روشن برای شکستنِ رنگ‌های سخت‌کدشدهٔ صفحه‌های قدیمی‌تر */
+html[data-theme="dark"], :root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#141210 !important; --surface:#1C1915 !important; --surface-subtle:#25211C !important;
+  --ink:#F7F4EF !important; --ink-2:#C9C3B8 !important; --ink-3:#A39D92 !important;
+  --line:#2E2A24 !important; --line-strong:#3D3830 !important;
+  --primary:#4FB3A6 !important; --primary-soft:#0F2E2A !important; --primary-hover:#7CCBC0 !important;
+  --accent:#8FA3E8 !important; --accent-soft:#1A2040 !important;
+  --ok:#6FBF95 !important; --warn:#E0A050 !important; --err:#E07090 !important;
+  --bg:#141210 !important; --card:#1C1915 !important; --muted:#C9C3B8 !important; --rule:#2E2A24 !important; --fg:#F7F4EF !important;
+}
+
+html[data-theme="light"], :root[data-theme="light"]{
+  color-scheme:light;
+  --paper:#F7F4EF !important; --surface:#FFFFFF !important; --surface-subtle:#F1EDE6 !important;
+  --ink:#1C1915 !important; --ink-2:#5C574F !important; --ink-3:#6B655B !important;
+  --line:#E8E4DC !important; --line-strong:#D4CFC5 !important;
+  --primary:#0A6B60 !important; --primary-soft:#E6F2F0 !important; --primary-hover:#08574E !important;
+  --accent:#1C39BB !important; --accent-soft:#E8ECF8 !important;
+  --ok:#2F6B4F !important; --warn:#B45309 !important; --err:#9F1239 !important;
+  --bg:#F7F4EF !important; --card:#FFFFFF !important; --muted:#5C574F !important; --rule:#E8E4DC !important; --fg:#1C1915 !important;
+}
+
+:where(html){
+  font-family:var(--font);
+  -webkit-text-size-adjust:100%;
+  scroll-padding-top:116px;
+}
+:where(body){
+  font-family:var(--font);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.85;
+  overflow-x:clip;
+}
+body:not(.sim-dark-canvas){
+  font-family:var(--font);
+  background-color:var(--paper) !important;
+  color:var(--ink) !important;
+}
+:where(button, input, select, textarea){ font-family:var(--font); }
+:where(a){ color:var(--primary); }
+:where(img, svg, canvas, video){ max-width:100%; }
+
+/* جلوگیری از برخورد نوارهای چسبان قدیمی (header.top / .topnav / nav.toc) با نوار ۴۸px بالایی .ds-crumbs */
+body:has(.ds-crumbs) :where(header.top, .topnav, nav.toc){
+  top:48px !important;
+}
+body:has(.ds-crumbs) :where(section[id], h2[id], div[id]){
+  scroll-margin-top:118px;
+}
+
+/* یکسان‌سازی نوار فصل‌های صفحه‌های داستانی (.ch-rail و .ds-rail) با کنتراست عالی در هر دو تم روشن و تاریک */
+.ch-rail{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  padding:8px 12px;border-radius:14px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--surface) 94%,var(--paper));
+  margin:0 0 22px;position:sticky;top:52px;z-index:35;backdrop-filter:blur(8px);
+}
+.ch-rail a{
+  font:600 .8rem/1.4 var(--font);min-height:34px;padding:4px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-2);
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none;
+}
+.ch-rail a:hover{color:var(--primary);border-color:var(--primary);text-decoration:none}
+.ch-rail a.on, .ch-rail a.on:hover, .ds-rail a.on, .ds-rail a.on:hover{
+  background:#0A6B60 !important;
+  color:#FFFFFF !important;
+  border-color:#0A6B60 !important;
+  text-decoration:none;
+}
+.ch-rail a.on i, .ds-rail a.on i{
+  background:rgba(255,255,255,.24) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"] .ch-rail a.on,
+html[data-theme="dark"] .ch-rail a.on:hover,
+html[data-theme="dark"] .ds-rail a.on,
+html[data-theme="dark"] .ds-rail a.on:hover{
+  background:#4FB3A6 !important;
+  color:#141210 !important;
+  border-color:#4FB3A6 !important;
+}
+html[data-theme="dark"] .ch-rail a.on i,
+html[data-theme="dark"] .ds-rail a.on i{
+  background:rgba(20,18,16,.22) !important;
+  color:#141210 !important;
+}
+@media (max-width:760px){
+  .ch-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 10px;top:48px}
+  .ch-rail::-webkit-scrollbar{display:none}
+}
+
+/* قاب‌گیری تمیز نوار پیوند پایانی [data-ds="after"] */
+nav[data-ds="after"]{
+  max-width:min(100% - 24px, var(--container, 1180px));
+  margin:14px auto 28px !important;
+  padding:14px 18px !important;
+  border:1px solid var(--line) !important;
+  border-radius:14px !important;
+  background:var(--surface) !important;
+}
+
+/* خوانایی حالت تاریک در صفحه‌های قدیمی‌تر که پس‌زمینهٔ سفید سخت‌کد داشتند */
+html[data-theme="dark"] :where(.card, .box, .panel, .tile, .item, details, table){
+  border-color:var(--line);
+  background-color:var(--surface);
+  color:var(--ink);
+}
+html[data-theme="dark"] :where(input, select, textarea){
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line-strong);
+}
+
+@media (max-width:720px){
+  table{display:block;overflow-x:auto;max-width:100%}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   تم‌های فراگیرِ برگرفته از بازی «دور» (Dour Accessibility & Neurodivergent Themes)
+   برای همهٔ آدم‌ها: دیسلکسیا، ADHD، اوتیسم، ۴ نوع دید رنگی و کنتراست حداکثری + متن بزرگ‌تر
+   ══════════════════════════════════════════════════════════════════════════════ */
+html[data-large-text="true"]{ font-size:114% !important; }
+
+/* ۱ · دوستدار دیسلکسیا (خوانایی بالا — کرم ملایم بدون خیرگی، فاصلهٔ بیشتر کلمات و خطوط، بدون ایتالیک) */
+html[data-a11y-theme="dyslexia"]{
+  --paper:#FAF4E4 !important; --surface:#FFFDF7 !important; --surface-subtle:#F2EAD4 !important;
+  --ink:#1F2430 !important; --ink-2:#4E5568 !important; --ink-3:#5E6578 !important;
+  --line:#E2D8BF !important; --line-strong:#C8BC9E !important;
+  --primary:#1D7A68 !important; --primary-soft:#E4F2EE !important; --primary-hover:#156153 !important;
+  --accent:#1E4A8C !important; --accent-soft:#E8EEF8 !important;
+  --ok:#1D7A68 !important; --warn:#B87414 !important; --err:#B84233 !important;
+  --bg:#FAF4E4 !important; --card:#FFFDF7 !important; --muted:#4E5568 !important; --rule:#E2D8BF !important; --fg:#1F2430 !important;
+}
+html[data-a11y-theme="dyslexia"][data-theme="dark"]{
+  --paper:#1A1916 !important; --surface:#25231E !important; --surface-subtle:#2F2C26 !important;
+  --ink:#F5EFE0 !important; --ink-2:#C2BAA6 !important; --ink-3:#A89F8B !important;
+  --line:#3E3A31 !important; --line-strong:#544F42 !important;
+  --primary:#4FC4AE !important; --primary-soft:#16332D !important; --primary-hover:#7AD8C6 !important;
+  --accent:#7BA7F0 !important; --accent-soft:#273247 !important;
+  --ok:#4FC4AE !important; --warn:#E5B44C !important; --err:#E06B5A !important;
+  --bg:#1A1916 !important; --card:#25231E !important; --muted:#C2BAA6 !important; --rule:#3E3A31 !important; --fg:#F5EFE0 !important;
+}
+html[data-a11y-theme="dyslexia"] body{
+  letter-spacing:0 !important;
+  word-spacing:.18em !important;
+  line-height:2.0 !important;
+}
+html[data-a11y-theme="dyslexia"] em,
+html[data-a11y-theme="dyslexia"] i:not(.ds-mid):not(.chev){
+  font-style:normal !important;
+  font-weight:700;
+}
+
+/* ۲ · تمرکز بالا (ADHD — پالت آرام، حذف کامل انیمیشن و حواس‌پرتی، کادر فوکوس واضح) */
+html[data-a11y-theme="adhd"]{
+  --paper:#F4F6F8 !important; --surface:#FFFFFF !important; --surface-subtle:#E8EEF4 !important;
+  --ink:#172133 !important; --ink-2:#526073 !important; --ink-3:#637185 !important;
+  --line:#D2DCE8 !important; --line-strong:#B5C4D6 !important;
+  --primary:#2C5AA0 !important; --primary-soft:#E4ECF7 !important; --primary-hover:#21467E !important;
+  --accent:#2E7D6B !important; --accent-soft:#E3F2EE !important;
+  --ok:#2E7D6B !important; --warn:#B07814 !important; --err:#B84A39 !important;
+  --bg:#F4F6F8 !important; --card:#FFFFFF !important; --muted:#526073 !important; --rule:#D2DCE8 !important; --fg:#172133 !important;
+}
+html[data-a11y-theme="adhd"][data-theme="dark"]{
+  --paper:#12161E !important; --surface:#1A202C !important; --surface-subtle:#232B3A !important;
+  --ink:#E8EDF5 !important; --ink-2:#9AA5B8 !important; --ink-3:#8A96AA !important;
+  --line:#2D3748 !important; --line-strong:#404E66 !important;
+  --primary:#6B9BF2 !important; --primary-soft:#222E44 !important; --primary-hover:#8DB3F6 !important;
+  --accent:#4CAF96 !important; --accent-soft:#19352E !important;
+  --ok:#4CAF96 !important; --warn:#D9A74A !important; --err:#D96B5B !important;
+  --bg:#12161E !important; --card:#1A202C !important; --muted:#9AA5B8 !important; --rule:#2D3748 !important; --fg:#E8EDF5 !important;
+}
+html[data-a11y-theme="adhd"] *, html[data-a11y-theme="adhd"] *::before, html[data-a11y-theme="adhd"] *::after{
+  animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;
+}
+html[data-a11y-theme="adhd"] :focus-visible{ outline:3px solid var(--primary) !important; outline-offset:2px !important; }
+
+/* ۳ · حالت آرام و کم‌محرک (اوتیسم — رنگ‌های پاستلی بسیار ملایم، بدون چشمک‌زدن) */
+html[data-a11y-theme="autism"]{
+  --paper:#F3F5F2 !important; --surface:#FAFBF9 !important; --surface-subtle:#E8EDE7 !important;
+  --ink:#243138 !important; --ink-2:#5A6A73 !important; --ink-3:#6A7A82 !important;
+  --line:#DCE2DC !important; --line-strong:#C2CCC2 !important;
+  --primary:#4A6B82 !important; --primary-soft:#E5EDF2 !important; --primary-hover:#3A566B !important;
+  --accent:#528078 !important; --accent-soft:#E4F0EE !important;
+  --ok:#528078 !important; --warn:#9E8442 !important; --err:#A8645B !important;
+  --bg:#F3F5F2 !important; --card:#FAFBF9 !important; --muted:#5A6A73 !important; --rule:#DCE2DC !important; --fg:#243138 !important;
+}
+html[data-a11y-theme="autism"][data-theme="dark"]{
+  --paper:#161A1D !important; --surface:#1E2428 !important; --surface-subtle:#272F34 !important;
+  --ink:#E1E7EA !important; --ink-2:#96A4AD !important; --ink-3:#86959E !important;
+  --line:#2E373D !important; --line-strong:#414E57 !important;
+  --primary:#7FA1B8 !important; --primary-soft:#26333C !important; --primary-hover:#9EBACE !important;
+  --accent:#78ABA1 !important; --accent-soft:#1D302D !important;
+  --ok:#78ABA1 !important; --warn:#C9B179 !important; --err:#C98A82 !important;
+  --bg:#161A1D !important; --card:#1E2428 !important; --muted:#96A4AD !important; --rule:#2E373D !important; --fg:#E1E7EA !important;
+}
+html[data-a11y-theme="autism"] *, html[data-a11y-theme="autism"] *::before, html[data-a11y-theme="autism"] *::after{
+  animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.08s !important;
+}
+
+/* ۴ · پروتانوپیا (کوررنگی قرمز–سبز — پالت علمی Okabe-Ito) */
+html[data-a11y-theme="protanopia"]{
+  --paper:#F2F5FA !important; --surface:#FFFFFF !important; --surface-subtle:#E4ECF6 !important;
+  --ink:#121D33 !important; --ink-2:#4A5873 !important; --ink-3:#5B6A85 !important;
+  --line:#D4DFEE !important; --line-strong:#B4C6DF !important;
+  --primary:#0072B2 !important; --primary-soft:#DCEEFB !important; --primary-hover:#005A8E !important;
+  --accent:#007A99 !important; --accent-soft:#DCF2F8 !important;
+  --ok:#007A99 !important; --warn:#B87D00 !important; --err:#882255 !important;
+  --bg:#F2F5FA !important; --card:#FFFFFF !important; --muted:#4A5873 !important; --rule:#D4DFEE !important; --fg:#121D33 !important;
+}
+html[data-a11y-theme="protanopia"][data-theme="dark"]{
+  --paper:#0E1424 !important; --surface:#162038 !important; --surface-subtle:#1F2D4D !important;
+  --ink:#EDF4FF !important; --ink-2:#9BB0D4 !important; --ink-3:#8AA0C7 !important;
+  --line:#283A5E !important; --line-strong:#3B5485 !important;
+  --primary:#56B4E9 !important; --primary-soft:#1B3452 !important; --primary-hover:#80C9F2 !important;
+  --accent:#7CC8F8 !important; --accent-soft:#18364A !important;
+  --ok:#7CC8F8 !important; --warn:#F0B429 !important; --err:#CC79A7 !important;
+  --bg:#0E1424 !important; --card:#162038 !important; --muted:#9BB0D4 !important; --rule:#283A5E !important; --fg:#EDF4FF !important;
+}
+
+/* ۵ · دوتروانوپیا (کوررنگی سبز–قرمز) */
+html[data-a11y-theme="deuteranopia"]{
+  --paper:#F3F5FA !important; --surface:#FFFFFF !important; --surface-subtle:#E5EBF6 !important;
+  --ink:#141C30 !important; --ink-2:#4D5870 !important; --ink-3:#5F6B85 !important;
+  --line:#D5DDEB !important; --line-strong:#B6C4DC !important;
+  --primary:#005AB5 !important; --primary-soft:#DCEBFF !important; --primary-hover:#00468F !important;
+  --accent:#1A85FF !important; --accent-soft:#E2F0FF !important;
+  --ok:#005AB5 !important; --warn:#B87300 !important; --err:#882255 !important;
+  --bg:#F3F5FA !important; --card:#FFFFFF !important; --muted:#4D5870 !important; --rule:#D5DDEB !important; --fg:#141C30 !important;
+}
+html[data-a11y-theme="deuteranopia"][data-theme="dark"]{
+  --paper:#0F1422 !important; --surface:#182036 !important; --surface-subtle:#212C4A !important;
+  --ink:#EDF2FF !important; --ink-2:#9BA8C9 !important; --ink-3:#8A97BA !important;
+  --line:#2A385C !important; --line-strong:#3F5282 !important;
+  --primary:#5FA8FF !important; --primary-soft:#1C3152 !important; --primary-hover:#87C0FF !important;
+  --accent:#64B5F6 !important; --accent-soft:#193550 !important;
+  --ok:#64B5F6 !important; --warn:#F2B035 !important; --err:#D66BA0 !important;
+  --bg:#0F1422 !important; --card:#182036 !important; --muted:#9BA8C9 !important; --rule:#2A385C !important; --fg:#EDF2FF !important;
+}
+
+/* ۶ · تریتانوپیا (کوررنگی آبی–زرد — زرشکی، سبزآبی تیره و مرجانی) */
+html[data-a11y-theme="tritanopia"]{
+  --paper:#F7F4F5 !important; --surface:#FFFFFF !important; --surface-subtle:#EFE6E9 !important;
+  --ink:#1F171A !important; --ink-2:#5E4E54 !important; --ink-3:#705F66 !important;
+  --line:#E6DADF !important; --line-strong:#CDBBC3 !important;
+  --primary:#00796B !important; --primary-soft:#DFF2EF !important; --primary-hover:#005E53 !important;
+  --accent:#C81D4E !important; --accent-soft:#FCE4EC !important;
+  --ok:#00796B !important; --warn:#C44114 !important; --err:#C81D4E !important;
+  --bg:#F7F4F5 !important; --card:#FFFFFF !important; --muted:#5E4E54 !important; --rule:#E6DADF !important; --fg:#1F171A !important;
+}
+html[data-a11y-theme="tritanopia"][data-theme="dark"]{
+  --paper:#191216 !important; --surface:#261B21 !important; --surface-subtle:#33242C !important;
+  --ink:#FDF2F5 !important; --ink-2:#C4AAB3 !important; --ink-3:#B0959E !important;
+  --line:#44313B !important; --line-strong:#5E4452 !important;
+  --primary:#26A69A !important; --primary-soft:#12332F !important; --primary-hover:#52C2B7 !important;
+  --accent:#FF5C8D !important; --accent-soft:#421B2B !important;
+  --ok:#26A69A !important; --warn:#FF8A65 !important; --err:#FF5C8D !important;
+  --bg:#191216 !important; --card:#261B21 !important; --muted:#C4AAB3 !important; --rule:#44313B !important; --fg:#FDF2F5 !important;
+}
+
+/* ۷ · آکروماتوپسیا (تک‌رنگ با کنتراست حداکثری WCAG AAA و کادرهای ضخیم) */
+html[data-a11y-theme="achromatopsia"]{
+  --paper:#F2F2F2 !important; --surface:#FFFFFF !important; --surface-subtle:#E4E4E4 !important;
+  --ink:#000000 !important; --ink-2:#222222 !important; --ink-3:#333333 !important;
+  --line:#111111 !important; --line-strong:#000000 !important;
+  --primary:#111111 !important; --primary-soft:#E2E2E2 !important; --primary-hover:#000000 !important;
+  --accent:#111111 !important; --accent-soft:#E2E2E2 !important;
+  --ok:#111111 !important; --warn:#2B2B2B !important; --err:#000000 !important;
+  --bg:#F2F2F2 !important; --card:#FFFFFF !important; --muted:#222222 !important; --rule:#111111 !important; --fg:#000000 !important;
+}
+html[data-a11y-theme="achromatopsia"][data-theme="dark"]{
+  --paper:#000000 !important; --surface:#121212 !important; --surface-subtle:#202020 !important;
+  --ink:#FFFFFF !important; --ink-2:#E0E0E0 !important; --ink-3:#CCCCCC !important;
+  --line:#FFFFFF !important; --line-strong:#FFFFFF !important;
+  --primary:#FFFFFF !important; --primary-soft:#2B2B2B !important; --primary-hover:#E5E5E5 !important;
+  --accent:#FFFFFF !important; --accent-soft:#2B2B2B !important;
+  --ok:#FFFFFF !important; --warn:#E5E5E5 !important; --err:#FFFFFF !important;
+  --bg:#000000 !important; --card:#121212 !important; --muted:#E0E0E0 !important; --rule:#FFFFFF !important; --fg:#FFFFFF !important;
+}
+html[data-a11y-theme="achromatopsia"] a{ text-decoration:underline !important; }
+html[data-a11y-theme="achromatopsia"] :where(button, .card, .subcard, .disc-sec, .chapter){ border-width:2px !important; }
+html[data-a11y-theme="achromatopsia"] :focus-visible{ outline:3px solid var(--ink) !important; outline-offset:2px !important; }
+html[data-a11y-theme="achromatopsia"][data-theme="dark"] .ch-rail a.on,
+html[data-a11y-theme="achromatopsia"][data-theme="dark"] .ds-rail a.on{ background:#FFFFFF !important; color:#000000 !important; border-color:#FFFFFF !important; }
+html[data-a11y-theme="achromatopsia"]:not([data-theme="dark"]) .ch-rail a.on,
+html[data-a11y-theme="achromatopsia"]:not([data-theme="dark"]) .ds-rail a.on{ background:#000000 !important; color:#FFFFFF !important; border-color:#000000 !important; }
+

@@ -44,11 +44,11 @@ Two goal blocks: the portfolio (primary) and the public Daneshsara science secti
 
 | Metric | Target | How measured | Baseline |
 |---|---|---|---|
-| Validation errors on `main` | 0 on every push | `daneshsara.yml` workflow / `python3 daneshsara/build/validate.py` | Not recorded here |
-| Claims without a linked source | 0 | Validator or audit script over entries | Not measured |
-| Sources with a credibility grade | 100% | `daneshsara/core/sources.html` | 669 sources listed (per `daneshsara/README.md`); graded share not measured |
+| Validation errors on `main` | 0 on every push | `daneshsara.yml` workflow / `python3 daneshsara/build/validate.py` | 0 errors (2026-12-24) |
+| Claims without a linked source | 0 | Validator or audit script over entries | 639 of 9,539 points; 46 of 1,838 entries have no source at all (2026-12-24) |
+| Sources with a credibility grade | 100% | `daneshsara/core/sources.html` | 100%: all 2,879 sources carry a grade (2026-12-24) |
 | Pages reviewed by Maryam (of pages worked on) | 100% | Review mark per page | Not measured |
-| Field journals (interactive lessons) published | Maryam sets the number | Pages present in `daneshsara/` | Not measured |
+| Field journals (interactive lessons) published | Maryam sets the number | Pages present in `daneshsara/` | 3: evolution, memory, water (2026-12-24) |
 | Pages without horizontal overflow at 390px width | 100% | `tests/crawl.mjs` | See latest run in `tests/README.md` |
 | Broken internal links | 0 | `tests/crawl.mjs` | See latest run in `tests/README.md` |
 | Readership | Measured with cookieless analytics, no personal tracking | Privacy-friendly counter (e.g. GoatCounter) | Not measured (no analytics today) |

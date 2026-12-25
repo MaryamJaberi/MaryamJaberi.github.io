@@ -4,10 +4,11 @@
 
 ## Workplace Wellbeing Check (`wellbeing-check/`)
 
-- After any commit that changes `wellbeing-check/` (or its synced copies `psychology-wiki/orgsvc.html`, `daneshsara/psy/orgsvc.html`), run the `wellbeing-tech-docs` agent (`.claude/agents/wellbeing-tech-docs.md`). If it records a business impact, run `wellbeing-business-plan` next.
-- Both agents keep their state in `wellbeing-check/docs-agents/state.json` and edit two Persian Claude Docs documents (links in that file).
+- After any commit that changes `wellbeing-check/` (the old addresses `psychology-wiki/orgsvc.html`, `daneshsara/wellbeing/orgsvc.html` and `daneshsara/psy/orgsvc.html` are redirects to it), run the `wellbeing-tech-docs` agent (`.claude/agents/wellbeing-tech-docs.md`). If it records a business impact, run `wellbeing-business-plan` next.
+- Both agents keep their state in `docs/teamweather/docs-agents/state.json` in the private repo `daneshsara-private` and edit two Persian Claude Docs documents (links in that file).
+- That state file holds business assumptions. It is private: never copy it into this public repo. If `daneshsara-private` is not attached to the session, ask Maryam to add it.
 - Other sessions push to this repo too: always `git pull --rebase` before pushing.
 - `nl-startup-expert` (`.claude/agents/nl-startup-expert.md`) keeps business-plan §8.4–8.5 (Dutch rules) current; re-verify after 1 Jan / 1 Jul or when a new service, hire, freelancer or country is added.
 - `ip-protection-expert` (`.claude/agents/ip-protection-expert.md`) keeps §8.6 (IP) current. **Before pushing any new technical invention for `wellbeing-check/`, ask Maryam whether to file for protection first — publishing destroys patent novelty.**
 - `strategy-leadership-expert` (`.claude/agents/strategy-leadership-expert.md`) keeps the strategy document (diagnosis, guiding policy, power map, negotiation sheets, delegation ladder, crisis playbook, decision journal) current. Run it after a gate condition is met or missed, after a pilot or partner conversation, and when a new partner, hire or market appears. That document and the simple guide carry **no numbers for time or money**; numbers live only in the business plan.
-- **The command-room dashboard («اتاق فرمان») must always be current.** Any session that creates or materially changes a document, tool or open decision for this product updates the dashboard dataset in the same session (ids and steps under `dashboard` in `wellbeing-check/docs-agents/state.json`). Do not commit the dashboard's list to this public repo.
+- **The command-room dashboard («اتاق فرمان») must always be current.** Any session that creates or materially changes a document, tool or open decision for this product updates the dashboard dataset in the same session (ids and steps under `dashboard` in `docs/teamweather/docs-agents/state.json` in the private repo `daneshsara-private`). Do not commit the dashboard's list to this public repo.

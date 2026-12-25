@@ -98,6 +98,37 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ── team and organisation mandalas (mandala.html); id = roundId__unitId, or roundId__org ──
+    // Built from completed steps only: the allowed fields leave no room for scores, counts, names or e-mail addresses.
+    // A team's mandala needs an existing department report and an organisation's an existing round report, so a group
+    // below the reporting threshold never gets one. When shared, anyone holding the round code can read it.
+    // Personal mandalas are never stored here; they stay in the participant's browser.
+    function mandalaStep(v) { return v in [0, 1, 2, 3]; }
+    function mandalaOk(id) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(["orgId", "roundId", "unitId", "lv", "motifs", "palette", "sym", "share", "updatedAt"])
+        && d.keys().hasAll(["orgId", "roundId", "unitId", "lv", "motifs", "palette", "sym", "share", "updatedAt"])
+        && str(d.roundId, 20) && str(d.unitId, 24) && d.unitId != "org"
+        && id == d.roundId + "__" + (d.unitId == "" ? "org" : d.unitId)
+        && d.lv is list && d.lv.size() == 6
+        && mandalaStep(d.lv[0]) && mandalaStep(d.lv[1]) && mandalaStep(d.lv[2]) && mandalaStep(d.lv[3]) && mandalaStep(d.lv[4]) && mandalaStep(d.lv[5])
+        && d.motifs is list && d.motifs.size() >= 1 && d.motifs.size() <= 8
+        && d.motifs.hasOnly(["code", "care", "box", "cup", "leaf", "book", "sun", "wave"])
+        && d.palette in ["sea", "tile", "plum", "saffron"] && d.sym in [8, 10, 12]
+        && d.share is bool && d.updatedAt == request.time
+        && get(/databases/$(database)/documents/rounds/$(d.roundId)).data.orgId == d.orgId
+        && (d.unitId == "" ? exists(/databases/$(database)/documents/reports/$(d.roundId))
+                           : exists(/databases/$(database)/documents/unitreports/$(id)));
+    }
+    function mandalaEditor(d) { return isStaff() || hrOf(d.orgId) || (d.unitId != "" && mgrOf(d.orgId, d.unitId)); }
+    match /mandalas/{id} {
+      allow get: if resource == null || resource.data.get("share", false) == true || mandalaEditor(resource.data);
+      allow list: if isStaff();
+      allow create: if mandalaEditor(request.resource.data) && mandalaOk(id);
+      allow update: if mandalaEditor(resource.data) && mandalaEditor(request.resource.data) && mandalaOk(id);
+      allow delete: if isAdmin();
+    }
+
     // ── encrypted group results for employees (#group-KEY); only the organisation key opens them ──
     match /groupfiles/{hash} {
       allow get: if true;
@@ -150,6 +181,30 @@ service cloud.firestore {
     match /partners/{id} {
       allow read: if (resource != null && resource.data.get("published", false) == true) || isAdmin();
       allow write: if isAdmin();
+    }
+
+    // ── partner agreements: admin registers the text, the partner signs it once, admin countersigns ──
+    // Text and signatures are frozen from the moment the partner signs; signed agreements cannot be deleted from the panel.
+    match /agreements/{id} {
+      function next() { return request.resource.data; }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      allow read: if isAdmin() || (signedIn() && resource != null && resource.data.email == em());
+      allow create: if isAdmin()
+        && next().keys().hasOnly(["partnerId", "email", "title", "text", "hash", "status", "createdAt", "createdBy"])
+        && str(next().partnerId, 60) && str(next().email, 160) && next().email == next().email.lower()
+        && str(next().title, 200) && str(next().text, 100000) && next().text.size() >= 200
+        && next().hash is string && next().hash.matches("^[0-9a-f]{64}$")
+        && next().status == "sent" && next().createdAt == request.time && next().createdBy == em();
+      allow update: if
+        (signedIn() && resource.data.email == em() && resource.data.status == "sent" && next().status == "signed"
+          && changed().hasOnly(["status", "signName", "signBy", "signAt", "signHash"])
+          && str(next().signName, 120) && next().signName.size() >= 3
+          && next().signBy == em() && next().signAt == request.time && next().signHash == resource.data.hash)
+        || (isAdmin() && resource.data.status == "signed" && next().status == "final"
+          && changed().hasOnly(["status", "counterName", "counterBy", "counterAt"])
+          && str(next().counterName, 120) && next().counterName.size() >= 3
+          && next().counterBy == em() && next().counterAt == request.time);
+      allow delete: if isAdmin() && resource.data.status == "sent";
     }
 
     // ── audit trail: append-only ──

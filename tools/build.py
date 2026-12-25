@@ -13,7 +13,7 @@ LI = "https://www.linkedin.com/in/maryam-jaberi-05b988140/"
 GH = "https://github.com/MaryamJaberi"
 MAIL = "m.jaberi1212@gmail.com"
 SITE = "https://maryamjaberi.github.io/"
-PLAY_DOUR = "https://play.google.com/store/apps/details?id=com.solonovate.dour"
+PLAY_LANGUAGE = "https://play.google.com/store/apps/details?id=com.solonovate.dour"
 BETA_GROUP = "https://groups.google.com/g/language-learning-party-game-dour"
 BETA_ANDROID = "https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour"
 BETA_WEB = "https://play.google.com/apps/testing/io.github.maryamjaberi.dour"
@@ -22,7 +22,7 @@ BETA_WEB = "https://play.google.com/apps/testing/io.github.maryamjaberi.dour"
 URL = {
     "tw": "wellbeing-check/", "planet": "iran-myth-atlas/", "tik": SITE + "Dour/",
     "poly": SITE + "Language-Learning-Party-Game/", "bazaar": "daneshsara/", "night": "mafia/",
-    "verse": SITE + "ganjoor-no/", "side": "https://index-alpha-one-81.vercel.app/", "darang": "darang/",
+    "verse": SITE + "ganjoor-no/", "side": "https://index-alpha-one-81.vercel.app/",
 }
 URL_CHRONO = SITE + "earth-through-time/"
 URL_TABAR = "daneshsara/tabar/"
@@ -36,18 +36,18 @@ CODE = {
 EN = dict(
     lang="en", dir="ltr", other="fa", other_label="فا", other_name="فارسی",
     title="Maryam Jaberi — Product Manager & Product Designer, Rotterdam",
-    desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; ten products of her own.",
+    desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; nine products of her own.",
     skip="Skip to selected work",
     nav=dict(work="Work", how="How I work", xp="Experience", cv="CV", contact="Contact"),
     names=dict(tw="Teamweather", planet="Myth & Time Atlas", tik="Tik-Tak", poly="Polyglot Party",
                bazaar="Knowledge Bazaar", night="Night Shift", verse="Slow Verse", side="Side by Side",
-               darang="Pause", park="ParkShare"),
+               park="ParkShare"),
     kicker="Product Manager & Product Designer · Rotterdam",
     h1="I turn fuzzy ideas into <em>products people use.</em>",
     lede="Six years in product at search, streaming and education platforms with millions of users. These days I also build the first version myself, so a team can test an idea instead of debating it.",
     cta_work="Explore selected work", cta_cv="Download CV",
     avail="Open to Product Owner, PM & Product Designer roles · EU work permit",
-    dock_title="10 products I built",
+    dock_title="9 products I built",
     home_caption="Click any app to open it.",
     sky_caption="Rotterdam sky, live",
     copy_email="Copy email", copied="Copied!",
@@ -66,23 +66,23 @@ EN = dict(
     work_h="Selected work",
     work_p="Early-stage, and honest about it: tested by me and shown to experts, not yet used at scale. The case studies include what I would change.",
     case="Case study", read_case="Read the case study", open_product="Open the product",
-    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", play_store="Google Play", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
-    beta_html=f'<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>',
+    play="Play", play_tik="Play Tik-Tak", play_poly="Play Polyglot Party", play_store="Polyglot Party on Google Play", open="Open", code="Code", soon="In progress", live="Live", code_only="Code only",
+    beta_html=f'<div class="beta-box"><b>Join the Android closed test of Tik-Tak (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>',
     labels=dict(role="Role", built="Built", status="Status", decision="Decision"),
     aka="Live as", aka_wip="Working name",
     features=[
         dict(key="tw", aka="Workplace Wellbeing Check", tags=["B2B service"], case="case/wellbeing-check.html", lens="pm",
-             p="A weather report for a team's inner climate. Employees answer anonymously; HR gets a forecast by job level and a plan of workshops.",
+             p="A weather report for a team's inner climate. Employees answer anonymously; HR gets a group report by job level and a plan of workshops.",
              facts=[("role", "Founder: problem framing, service design, scoring method"),
                     ("built", "Survey in 9 languages, report by job level, workshop plan, absence-cost calculator"),
                     ("status", "Shown to psychologists and HR managers; looking for first pilot organisations")]),
         dict(key="tik", aka="Dour and Dour: Language", tags=["Games", "Learning"], case="case/dour.html", phones=True, lens="pm design",
-             p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, offline, in nine languages. Polyglot Party turns the same loop into language practice.",
+             p="Tik-Tak is a pass-the-phone word game a group can start in ten seconds, with no account, in nine languages. Polyglot Party turns the same loop into language practice.",
              facts=[("role", "Game and product design, spec, QA, release"),
-                    ("built", "Live on Google Play & offline PWA; CEFR-levelled learning spin-off with Android closed beta"),
-                    ("status", "Live on web & Google Play; playtests with real groups underway")]),
+                    ("built", "Both live as installable web apps; the CEFR-levelled language game is also on Google Play"),
+                    ("status", "Both live on the web, Polyglot Party also on Google Play; playtests with real groups are next")]),
         dict(key="verse", aka="Ganjoor No & Daneshsara", tags=["Knowledge architecture", "Data visualisation"], dual_knowledge=True, lens="design",
-             p="Two linked Persian knowledge ecosystems: Ganjoor No maps 246 poets across timelines, birthplaces and Shahnameh trees (linked directly into Daneshsara's myth patterns); Daneshsara unifies interlinked wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers.",
+             p="Two linked Persian knowledge ecosystems: Ganjoor No maps more than 240 poets across timelines, birthplaces and Shahnameh trees (linked directly into Daneshsara's myth patterns); Daneshsara unifies interlinked wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers.",
              facts=[("role", "Product & information architecture, shared JSON schema, automated validation"),
                     ("built", "5 pan-and-zoom literary views on Ganjoor's API + interlinked wikis (including Tabar & genetics), public Simorgh & Iran layers, validate.py CI"),
                     ("decision", "Show the whole map first, grade every source, and keep cross-disciplinary bridges verifiable")]),
@@ -111,11 +111,10 @@ EN = dict(
     ],
     open_ganjoor="Open Ganjoor No", open_danesh="Open Daneshsara", open_simorgh="Simorgh",
     more_h="Product lab",
-    more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and neighbourly parking.",
+    more_p="Three more live and code-only experiments — from full-stack Next.js community software to a Mafia narrator's assistant and neighbourly parking.",
     more=[
-        ("night", "Miz Khoda", "The Mafia narrator's assistant: deal roles, run the night, count the votes. Rules are data, so a new scenario needs no developer."),
+        ("night", "Miz Khoda", "The Mafia narrator's assistant, all on one phone: deal roles, run the night, count the votes. 19 ready scenarios for 6 to 18 players, or build your own."),
         ("side", "Hamrah", "Find someone to work, learn or go out with — body doubling, language exchange and mentorship. Live MVP built with Next.js and Supabase; the next six releases are specified."),
-        ("darang", "Darang", "Paste one short Persian sentence, see every unintended reading with its ambiguity type, pick what you meant, and get two clean rewrites. Runs in the browser with your own API key."),
         ("park", "ParkShare", "A simple web app for one residential building: neighbours lend each other a parking spot for a few hours or days, for example for a guest. Booking is instant, with no approval step; owners set the limits, and a spot can be released early with one tap. A first version is built; next come the first residents."),
     ],
     how_h="How I work",
@@ -130,7 +129,7 @@ EN = dict(
             ("Design", ["UX research and usability testing", "Information architecture", "Data visualisation and information design", "Service and game design", "Prototyping"]),
             ("Education", ["MSc Industrial Engineering, 2023", "Google UX Design certificate", "IBM Product Manager certificate", "Agile and Scrum, IBM / SkillUp"])],
     jobs=[("2022 – now", "Independent product and game designer", "Rotterdam",
-           "Built ten products of my own: nine are live, one is built and shared as code. Founded SoloNovate to offer Teamweather to Dutch organisations."),
+           "Built nine products of my own: eight are live, one is built and shared as code. Founded SoloNovate to offer Teamweather to Dutch organisations."),
           ("2020 – 2022", "Product Manager, Search", "Hamrahe Aval (MCI), 1,000+ employees",
            "Led the shopping-search roadmap. Started Persian speech recognition from zero with 3,000 hours of validated audio. Onboarded 1,000+ retailers, launched answer boxes on 20+ services (+10% correct clicks) and cut cross-team release errors by 10%."),
           ("2018 – 2020", "Associate Product Manager", "Arshan Media (GapFilm)",
@@ -145,18 +144,18 @@ EN = dict(
 FA = dict(
     lang="fa", dir="rtl", other="en", other_label="EN", other_name="English",
     title="مریم جابری — مدیر محصول و طراح محصول، روتردام",
-    desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و ده محصول از خودش.",
+    desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و نُه محصول از خودش.",
     skip="رفتن به نمونه‌کارها",
     nav=dict(work="کارها", how="روش کار", xp="سابقه", cv="رزومه", contact="تماس"),
     names=dict(tw="هوای تیم", planet="اطلس ایران‌زمین و زمان", tik="تیک‌تاک", poly="مهمانی زبان‌ها",
                bazaar="بازارچهٔ دانش", night="شب‌گردان", verse="شعرِ آهسته", side="شانه‌به‌شانه",
-               darang="درنگ", park="پارک‌شر"),
+               park="پارک‌شر"),
     kicker="مدیر محصول و طراح محصول · روتردام",
     h1="ایده‌های مبهم را به <em>محصولی واقعی</em> تبدیل می‌کنم.",
     lede="شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش، با میلیون‌ها کاربر. این روزها نسخهٔ اول را هم خودم می‌سازم تا تیم به‌جای بحث دربارهٔ ایده، خودِ ایده را آزمایش کند.",
     cta_work="دیدن نمونه‌کارها", cta_cv="دانلود رزومه",
     avail="آمادهٔ همکاری در نقش‌های PO، مدیر محصول و طراح محصول · اجازهٔ کار در اروپا",
-    dock_title="۱۰ محصولی که ساخته‌ام",
+    dock_title="۹ محصولی که ساخته‌ام",
     home_caption="روی هر محصول بزنید تا باز شود.",
     sky_caption="آسمان زندهٔ روتردام",
     copy_email="کپی ایمیل", copied="کپی شد!",
@@ -175,23 +174,23 @@ FA = dict(
     work_h="نمونه‌کارهای برگزیده",
     work_p="هنوز در مرحلهٔ اول‌اند و این را پنهان نمی‌کنم: خودم تستشان کرده‌ام و به متخصص‌ها نشانشان داده‌ام، ولی هنوز کاربر واقعی در مقیاس ندارند. در کیس‌استادی‌ها نوشته‌ام چه چیزی را عوض می‌کردم.",
     case="کیس‌استادی", read_case="خواندن کیس‌استادی", open_product="باز کردن محصول",
-    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", play_store="گوگل پلی", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
-    beta_html=f'<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>',
+    play="بازی کنید", play_tik="بازی تیک‌تاک", play_poly="بازی مهمانی زبان‌ها", play_store="مهمانی زبان‌ها در گوگل پلی", open="باز کردن", code="کد", soon="در حال ساخت", live="زنده", code_only="فقط کد",
+    beta_html=f'<div class="beta-box"><b>عضویت در تست بستهٔ اندروید تیک‌تاک (دور)</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>',
     labels=dict(role="نقش من", built="ساخته‌شده", status="وضعیت", decision="تصمیم"),
     aka="نام محصول", aka_wip="نام کاری",
     features=[
         dict(key="tw", aka="Workplace Wellbeing Check", tags=["خدمت سازمانی"], case="case/wellbeing-check.html", lens="pm",
-             p="پیش‌بینی هوای درونی تیم. کارکنان ناشناس پاسخ می‌دهند؛ منابع انسانی گزارشی به تفکیک ردهٔ شغلی و برنامهٔ کارگاه می‌گیرد.",
+             p="گزارش هوای درونی تیم. کارکنان ناشناس پاسخ می‌دهند؛ منابع انسانی گزارشی به تفکیک ردهٔ شغلی و برنامهٔ کارگاه می‌گیرد.",
              facts=[("role", "بنیان‌گذار: تعریف مسئله، طراحی خدمت، روش امتیازدهی"),
                     ("built", "پرسش‌نامه به ۹ زبان، گزارش به تفکیک رده، برنامهٔ کارگاه، ماشین‌حساب هزینهٔ غیبت"),
                     ("status", "به روان‌شناس‌ها و مدیران منابع انسانی نشان داده شده؛ دنبال اولین سازمان‌ها برای اجرای آزمایشی")]),
         dict(key="tik", aka="دور و دور: زبان", tags=["بازی", "یادگیری"], case="case/dour.html", phones=True, lens="pm design",
-             p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون اینترنت و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
+             p="تیک‌تاک بازی کلمه‌ای است که با یک گوشیِ دست‌به‌دست، در ده ثانیه، بدون حساب کاربری و به نُه زبان شروع می‌شود. مهمانی زبان‌ها همین حلقه را به تمرین زبان تبدیل می‌کند.",
              facts=[("role", "طراحی بازی و محصول، مستندات، تست، انتشار"),
-                    ("built", "زنده در گوگل پلی و وب‌اپ آفلاین؛ نسخهٔ آموزشی با سطح‌بندی CEFR و تست بستهٔ اندروید"),
-                    ("status", "منتشرشده در وب و گوگل پلی؛ بازی‌آزمایی با گروه‌های واقعی در جریان است")]),
+                    ("built", "هر دو به شکل وب‌اپ نصب‌شدنی؛ نسخهٔ آموزشی با سطح‌بندی CEFR در گوگل پلی هم هست"),
+                    ("status", "هر دو در وب منتشر شده‌اند و مهمانی زبان‌ها در گوگل پلی هم؛ قدم بعدی بازی‌آزمایی با گروه‌های واقعی است")]),
         dict(key="verse", aka="گنجور نو و دانش‌سرا", tags=["معماری دانش", "مصورسازی داده"], dual_knowledge=True, lens="design",
-             p="دو زیست‌بوم به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» ۲۴۶ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند و به الگوهای اسطوره‌ای دانش‌سرا وصل می‌شود؛ «دانش‌سرا» ویکی‌های روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ را به همراه بخش‌های عمومی سیمرغ، ایران و ساخت ایران به هم پیوند می‌دهد.",
+             p="دو زیست‌بوم به‌هم‌پیوستهٔ دانش فارسی: «گنجور نو» بیش از ۲۴۰ شاعر را روی خط زمان بزرگ‌شدنی، نقشهٔ زادگاه و شجره‌نامهٔ شاهنامه می‌چیند و به الگوهای اسطوره‌ای دانش‌سرا وصل می‌شود؛ «دانش‌سرا» ویکی‌های روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ را به همراه بخش‌های عمومی سیمرغ، ایران و ساخت ایران به هم پیوند می‌دهد.",
              facts=[("role", "معماری اطلاعات و محصول، اسکیمای مشترک داده، اعتبارسنجی خودکار"),
                     ("built", "۵ نمای گردش‌پذیر روی رابط باز گنجور + ویکی‌های پیوسته (از جمله تبار و ژنتیک)، لایه‌های عمومی سیمرغ و ایران، validate.py"),
                     ("decision", "اول کل نقشه و بعد جزئیات؛ هر منبع درجه‌بندی می‌شود و پل‌های میان‌رشته‌ای قابل راستی‌آزمایی‌اند")]),
@@ -220,11 +219,10 @@ FA = dict(
     ],
     open_ganjoor="باز کردن گنجور نو", open_danesh="باز کردن دانش‌سرا", open_simorgh="ویکی سیمرغ",
     more_h="آزمایشگاه محصول",
-    more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و پارکینگ همسایگی.",
+    more_p="سه تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا دستیار گردانندهٔ مافیا و پارکینگ همسایگی.",
     more=[
-        ("night", "میز خدا", "دستیار گردانندهٔ مافیا: پخش نقش، اجرای شب، شمارش رأی. قانون‌ها داده‌اند، پس سناریوی تازه برنامه‌نویس لازم ندارد."),
+        ("night", "میز خدا", "دستیار گردانندهٔ مافیا، همه روی یک گوشی: پخش نقش، اجرای شب، شمارش رأی. ۱۹ سناریوی آماده برای ۶ تا ۱۸ نفر، یا سناریوی خودتان."),
         ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، زبان تمرین کنید یا منتور بگیرید. نسخهٔ اول زنده با Next.js و Supabase ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
-        ("darang", "درنگ", "یک جملهٔ کوتاه فارسی بنویسید تا خوانش‌های پنهان و نوع ابهام آن را نشان دهد؛ منظورتان را انتخاب کنید و دو بازنویسی روشن بگیرید. مستقیم در مرورگر و با کلید خودتان."),
         ("park", "ParkShare", "وب‌اپی ساده برای یک ساختمان مسکونی: همسایه‌ها جای پارکشان را برای چند ساعت یا چند روز، مثلاً برای مهمان، به هم قرض می‌دهند. رزرو فوری است و تأیید کسی لازم ندارد؛ صاحب جا محدودیت‌ها را تعیین می‌کند و اگر کار زودتر تمام شود، جا با یک ضربه آزاد می‌شود. نسخهٔ اول ساخته شده و قدم بعدی، اولین ساکنان است."),
     ],
     how_h="روش کار من",
@@ -239,7 +237,7 @@ FA = dict(
             ("مهارت‌های طراحی", ["پژوهش کاربر و تست کاربردپذیری", "معماری اطلاعات", "مصورسازی داده و طراحی اطلاعات", "طراحی خدمت و بازی", "نمونه‌سازی"]),
             ("تحصیلات", ["کارشناسی ارشد مهندسی صنایع، ۲۰۲۳", "گواهی طراحی UX گوگل", "گواهی مدیر محصول IBM", "اجایل و اسکرام، IBM / SkillUp"])],
     jobs=[("۲۰۲۲ تا امروز", "طراح مستقل محصول و بازی", "روتردام",
-           "ده محصول از خودم ساخته‌ام: نُه‌تا زنده و منتشرشده‌اند و یکی ساخته شده و کدش در دسترس است. SoloNovate را راه انداختم تا هوای تیم را به سازمان‌های هلندی عرضه کنم."),
+           "نُه محصول از خودم ساخته‌ام: هشت‌تا زنده و منتشرشده‌اند و یکی ساخته شده و کدش در دسترس است. SoloNovate را راه انداختم تا هوای تیم را به سازمان‌های هلندی عرضه کنم."),
           ("۲۰۲۰ تا ۲۰۲۲", "مدیر محصول جست‌وجو", "همراه اول، بیش از ۱۰۰۰ کارمند",
            "نقشهٔ راه جست‌وجوی خرید را رهبری کردم. تشخیص گفتار فارسی را از صفر با ۳۰۰۰ ساعت صدای اعتبارسنجی‌شده شروع کردم. بیش از ۱۰۰۰ فروشنده را وارد کردم، جعبه‌های پاسخ را در بیش از ۲۰ سرویس راه انداختم (۱۰٪ کلیک درست بیشتر) و خطاهای انتشار بین‌تیمی را ۱۰٪ کم کردم."),
           ("۲۰۱۸ تا ۲۰۲۰", "Associate Product Manager", "آرشان مدیا (گپ‌فیلم)",
@@ -320,11 +318,11 @@ from datetime import date, datetime, timedelta
 
 PULSE = json.loads((ROOT / "assets/pulse.json").read_text(encoding="utf-8")) if (ROOT / "assets/pulse.json").exists() else {"start": "2026-10-26", "rows": {}}
 LOOM_START = date.fromisoformat(PULSE["start"])
-LOOM_ROWS = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "darang", "park"]
+LOOM_ROWS = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "park"]
 # knot colours on the dark field: (few changes, many changes)
 KNOT = {"tw": ("#F7C04A", "#EE6F7C"), "planet": ("#8A8FF0", "#C3A8FF"), "tik": ("#F0509E", "#C59BFF"),
         "poly": ("#FF9A3C", "#F2457F"), "bazaar": ("#3FA982", "#8EE0B8"), "night": ("#9A7BE0", "#F2D06B"),
-        "verse": ("#B98258", "#E8C49A"), "side": ("#4A9EE8", "#9ADDF7"), "darang": ("#C84266", "#F0B864"),
+        "verse": ("#B98258", "#E8C49A"), "side": ("#4A9EE8", "#9ADDF7"),
         "park": ("#3FB6C9", "#9DE8EE")}
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 FA_MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
@@ -493,7 +491,7 @@ def home_page(t):
     out.append(f'<a class="skip" href="#work">{t["skip"]}</a>')
     out.append(nav(t, rel, "./", "fa/" if L == "en" else "../"))
     # hero
-    order = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "darang", "park"]
+    order = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "park"]
     def app_href(k):
         if k in NO_LIVE: return "#more"
         u = URL[k]
@@ -519,7 +517,7 @@ def home_page(t):
 <div class="dock-grid">
 {chr(10).join(dock_items)}
 </div>
-<p class="dock-foot"><span>{t["home_caption"]}</span><span>{"9 live · 1 code" if L == "en" else "۹ زنده · ۱ کد"}</span></p>
+<p class="dock-foot"><span>{t["home_caption"]}</span><span>{"8 live · 1 code" if L == "en" else "۸ زنده · ۱ کد"}</span></p>
 </div>
 </div>
 </div>
@@ -595,7 +593,7 @@ def home_page(t):
         if f.get("case"):
             if f.get("phones"):
                 links = (f'<a class="btn sm solid" href="{f["case"]}">{t["read_case"]}</a>'
-                         f'<a class="btn sm" href="{PLAY_DOUR}" target="_blank" rel="noopener">{t["play_store"]}</a>'
+                         f'<a class="btn sm" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">{t["play_store"]}</a>'
                          f'<a class="textlink" href="{URL["tik"]}">{t["play_tik"]}</a>'
                          f'<a class="textlink" href="{URL["poly"]}">{t["play_poly"]}</a>')
             else:
@@ -734,9 +732,9 @@ CASES = {
 <h3>In the Netherlands, rules sell</h3><p>A survey like this usually goes past the works council (WOR art. 27). Arriving with the documents ready can save weeks.</p>'''),
                 ("Decisions", '''<p>Every decision traded something away. These shaped the product most.</p>
 <div class="decision"><div><b>Validated questionnaires only</b>Eight published scales, one per dimension, each with its source.</div><div class="no"><b>Instead of</b>Custom questions that read better but can't be compared or defended to a psychologist.</div></div>
-<div class="decision"><div><b>Groups under 5 are never shown</b>Minimum 20 participants, 5 per job level, no names collected.</div><div class="no"><b>Instead of</b>Team-level detail, which managers ask for and which breaks trust.</div></div>
+<div class="decision"><div><b>Groups under 10 are never shown</b>Minimum 20 participants, 10 per job level or department, no names collected. An organisation can raise the minimum, never lower it.</div><div class="no"><b>Instead of</b>Detail on small teams, which managers ask for and which breaks trust.</div></div>
 <div class="decision"><div><b>Give before you take</b>Every participant sees a personal summary and two tips straight away. Nothing goes to management.</div><div class="no"><b>Instead of</b>A one-way survey where honesty brings the person nothing.</div></div>
-<div class="decision"><div><b>A rule that turns scores into priorities</b>A dimension is a priority below 55 out of 100, or when more than 25% are in "needs attention".</div><div class="no"><b>Instead of</b>A ranked chart that leaves HR to guess what matters.</div></div>
+<div class="decision"><div><b>A rule that turns scores into priorities</b>A dimension is a priority when more than 25% of people are in "needs attention", or when a job level scores clearly below the others.</div><div class="no"><b>Instead of</b>A ranked chart that leaves HR to guess what matters.</div></div>
 <div class="decision"><div><b>Each priority maps to a workshop</b>Goals, audience, duration and evidence, run by a qualified partner in the Netherlands.</div><div class="no"><b>Instead of</b>A list of generic wellbeing tips.</div></div>
 <div class="decision"><div><b>Nine languages, 8 to 18 minutes</b>Dutch workforces are multilingual; a short core check keeps participation high.</div><div class="no"><b>Instead of</b>Dutch and English only, which quietly excludes part of the staff.</div></div>
 <figure><img src="{img}wb-report.webp" alt="Organisation report with sample data for 180 respondents in four job levels" loading="lazy" width="1200" height="750"><figcaption>The organisation report with sample data: four numbers first, then a plain-language summary, then detail by job level.</figcaption></figure>
@@ -744,7 +742,7 @@ CASES = {
 <p>Then I wrapped it as a service a manager can say yes to: a four-week pilot (set up, collect, report, debrief), ready-made documents for the works council, staff and data processing, and an absence-cost calculator that shows what a small improvement is worth in euros.</p>'''),
                 ("Result so far", '''<p>A complete, working pilot: the survey and personal summary in nine languages, plus the organisation report, workshop catalogue, method and sources, and the pilot documents. It is offered through SoloNovate, my company in Rotterdam.</p>
 <p>It has no real users yet. Psychologists, HR managers and managers of large organisations have seen it, and I am looking for the first pilot organisations.</p>
-<h3>What I'll measure in the first pilot</h3><ul><li>Participation per job level: is the anonymity trusted?</li><li>Time from report to first workshop booked: does the report lead to action?</li><li>Change per dimension at the repeat measurement after 3 to 6 months.</li></ul>'''),
+<h3>What I'll measure in the first pilot</h3><ul><li>Participation per job level: is the anonymity trusted?</li><li>Time from report to first workshop booked: does the report lead to action?</li><li>If the organisation continues: change per dimension at the repeat measurement in month 6.</li></ul>'''),
                 ("What I'd do differently", '''<p><b>Talk to buyers earlier.</b> I built the full report and nine languages before asking five HR managers how they buy. A one-page concept and a sample report would have tested the riskiest assumption, willingness to pay, in a week.</p>
 <p><b>Start narrower.</b> Eight dimensions is thorough, but a first pilot with three would be quicker to explain and run.</p>
 <p><b>Check licences first.</b> Some validated questionnaires have usage terms; listing them up front would have saved rework.</p>'''),
@@ -754,7 +752,7 @@ CASES = {
         fa=dict(
             title="هوای تیم — کیس‌استادی — مریم جابری",
             desc="کیس‌استادی: سنجش ناشناس سلامت روانی کارکنان برای سازمان‌های هلندی که به برنامهٔ عمل می‌رسد، نه فقط به یک عدد.",
-            h1="پیش‌بینی هوای درونی یک تیم",
+            h1="گزارش هوای درونی یک تیم",
             lede="چطور «هوای تیم» را طراحی کردم: سنجش ناشناس سلامت روانی برای سازمان‌های هلندی، با علم معتبر برای کارمند، گزارشی روشن برای منابع انسانی، و برنامه‌ای برای کسی که بودجه دستش است.",
             aka="نام محصول: Workplace Wellbeing Check",
             overview=[("نقش من", "بنیان‌گذار: تعریف مسئله، طراحی خدمت، روش امتیازدهی، محصول"), ("زمان", "۲۰۲۶"),
@@ -773,9 +771,9 @@ CASES = {
 <h3>در هلند، قانون می‌فروشد</h3><p>چنین نظرسنجی‌ای معمولاً از شورای کار می‌گذرد (مادهٔ ۲۷ قانون شوراهای کار). آمدن با مدارک آماده می‌تواند هفته‌ها جلو بیندازد.</p>'''),
                 ("تصمیم‌ها", '''<p>هر تصمیم چیزی را قربانی کرد. این‌ها بیشترین اثر را روی محصول داشتند.</p>
 <div class="decision"><div><b>فقط پرسش‌نامه‌های معتبر</b>هشت مقیاس منتشرشده، یکی برای هر بُعد، هرکدام با منبع.</div><div class="no"><b>به‌جای</b>پرسش‌های دلخواه که خوش‌خوان‌ترند ولی نه قابل مقایسه‌اند نه قابل دفاع پیش روان‌شناس.</div></div>
-<div class="decision"><div><b>گروه زیر ۵ نفر هرگز نشان داده نمی‌شود</b>حداقل ۲۰ شرکت‌کننده، ۵ نفر در هر رده، بدون گرفتن نام.</div><div class="no"><b>به‌جای</b>جزئیات در سطح تیم، که مدیران می‌خواهند و اعتماد را می‌شکند.</div></div>
+<div class="decision"><div><b>گروه زیر ۱۰ نفر هرگز نشان داده نمی‌شود</b>حداقل ۲۰ شرکت‌کننده، ۱۰ نفر در هر رده یا دپارتمان، بدون گرفتن نام. سازمان می‌تواند این حداقل را بالا ببرد، هرگز پایین نه.</div><div class="no"><b>به‌جای</b>جزئیات تیم‌های کوچک، که مدیران می‌خواهند و اعتماد را می‌شکند.</div></div>
 <div class="decision"><div><b>اول بده، بعد بگیر</b>هر شرکت‌کننده فوراً خلاصهٔ شخصی و دو توصیه می‌بیند. چیزی به مدیریت نمی‌رسد.</div><div class="no"><b>به‌جای</b>نظرسنجی یک‌طرفه که صداقت برای پاسخ‌دهنده سودی ندارد.</div></div>
-<div class="decision"><div><b>قاعده‌ای که عدد را به اولویت تبدیل می‌کند</b>یک بُعد اولویت است اگر زیر ۵۵ از ۱۰۰ باشد، یا بیش از ۲۵٪ در «نیازمند توجه» باشند.</div><div class="no"><b>به‌جای</b>نموداری رتبه‌بندی‌شده که حدس‌زدن را به منابع انسانی می‌سپارد.</div></div>
+<div class="decision"><div><b>قاعده‌ای که عدد را به اولویت تبدیل می‌کند</b>یک بُعد اولویت است اگر بیش از ۲۵٪ افراد در «نیازمند توجه» باشند، یا یک ردهٔ شغلی به‌روشنی پایین‌تر از بقیه باشد.</div><div class="no"><b>به‌جای</b>نموداری رتبه‌بندی‌شده که حدس‌زدن را به منابع انسانی می‌سپارد.</div></div>
 <div class="decision"><div><b>هر اولویت یک کارگاه دارد</b>با هدف، مخاطب، مدت و شواهد، به اجرای یک همکار متخصص در هلند.</div><div class="no"><b>به‌جای</b>فهرستی از توصیه‌های کلی.</div></div>
 <div class="decision"><div><b>نُه زبان، ۸ تا ۱۸ دقیقه</b>نیروی کار هلند چندزبانه است؛ نسخهٔ کوتاه مشارکت را بالا نگه می‌دارد.</div><div class="no"><b>به‌جای</b>فقط هلندی و انگلیسی، که بی‌صدا بخشی از کارکنان را کنار می‌گذارد.</div></div>
 <figure><img src="{img}wb-report.webp" alt="گزارش سازمان با دادهٔ نمونه برای ۱۸۰ پاسخ‌دهنده در چهار ردهٔ شغلی" loading="lazy" width="1200" height="750"><figcaption>گزارش سازمان با دادهٔ نمونه: اول چهار عدد، بعد خلاصه به زبان ساده، بعد جزئیات به تفکیک رده.</figcaption></figure>
@@ -783,7 +781,7 @@ CASES = {
 <p>بعد آن را به شکل خدمتی درآوردم که مدیر بتواند به آن «بله» بگوید: اجرای آزمایشی چهارهفته‌ای (راه‌اندازی، جمع‌آوری، گزارش، جلسهٔ جمع‌بندی)، مدارک آماده برای شورای کار، کارکنان و پردازش داده، و ماشین‌حساب هزینهٔ غیبت که نشان می‌دهد یک بهبود کوچک چند یورو می‌ارزد.</p>'''),
                 ("نتیجه تا امروز", '''<p>یک نسخهٔ آزمایشیِ کامل و کارا: پرسش‌نامه و خلاصهٔ شخصی به نُه زبان، به‌علاوهٔ گزارش سازمان، فهرست کارگاه‌ها، روش و منابع، و مدارک اجرای آزمایشی. از طریق SoloNovate، شرکتم در روتردام، عرضه می‌شود.</p>
 <p>هنوز کاربر واقعی ندارد. روان‌شناس‌ها، مدیران منابع انسانی و مدیران سازمان‌های بزرگ آن را دیده‌اند و دنبال اولین سازمان‌ها برای اجرای آزمایشی هستم.</p>
-<h3>آنچه در اولین اجرا می‌سنجم</h3><ul><li>نرخ مشارکت در هر رده: آیا به ناشناس‌ماندن اعتماد شده؟</li><li>فاصلهٔ گزارش تا رزرو اولین کارگاه: آیا گزارش به عمل می‌رسد؟</li><li>تغییر هر بُعد در سنجش دوباره بعد از ۳ تا ۶ ماه.</li></ul>'''),
+<h3>آنچه در اولین اجرا می‌سنجم</h3><ul><li>نرخ مشارکت در هر رده: آیا به ناشناس‌ماندن اعتماد شده؟</li><li>فاصلهٔ گزارش تا رزرو اولین کارگاه: آیا گزارش به عمل می‌رسد؟</li><li>اگر سازمان ادامه بدهد: تغییر هر بُعد در سنجش دوباره در ماه ۶.</li></ul>'''),
                 ("اگر دوباره می‌ساختم", '''<p><b>زودتر با خریدار حرف می‌زدم.</b> گزارش کامل و نُه زبان را ساختم و بعد از پنج مدیر منابع انسانی پرسیدم چطور خرید می‌کنند. یک مفهوم یک‌صفحه‌ای و یک نمونه‌گزارش می‌توانست پرریسک‌ترین فرض، یعنی تمایل به پرداخت، را در یک هفته بیازماید.</p>
 <p><b>کوچک‌تر شروع می‌کردم.</b> هشت بُعد کامل است، ولی اجرای اول با سه بُعد سریع‌تر توضیح داده و اجرا می‌شود.</p>
 <p><b>اول مجوزها را بررسی می‌کردم.</b> بعضی پرسش‌نامه‌های معتبر شرایط استفاده دارند؛ فهرست‌کردنشان از اول، دوباره‌کاری را کم می‌کرد.</p>'''),
@@ -795,11 +793,11 @@ CASES = {
         icon="tik",
         en=dict(
             title="Tik-Tak — case study — Maryam Jaberi",
-            desc="Case study: a pass-the-phone party game a group can start in ten seconds, offline, in nine languages, and the language-learning game that grew out of it.",
+            desc="Case study: a pass-the-phone party game a group can start in ten seconds, with no account, in nine languages, and the language-learning game that grew out of it.",
             h1="A party game that starts in ten seconds",
             lede="How I designed Tik-Tak, a word-guessing game for one phone passed around the room, and then reused its core loop so language practice feels like a game night.",
             aka="Live as Dour and Dour: Language",
-            overview=[("My role", "Game and product design, spec, QA, release"), ("Platform", "Installable web app (PWA), works offline"),
+            overview=[("My role", "Game and product design, spec, QA, release"), ("Platform", "Installable web app (PWA)"),
                       ("Languages", "Nine, from Persian to Ukrainian"), ("Status", "Live; playtests with real groups next")],
             phones=True,
             primary=("Play Tik-Tak", "https://maryamjaberi.github.io/Dour/"), secondary=("Play Polyglot Party", "https://maryamjaberi.github.io/Language-Learning-Party-Game/"),
@@ -810,27 +808,27 @@ CASES = {
                 ("Decisions", '''<div class="decision"><div><b>Teams sit opposite each other</b>The phone always passes to the other team, so nobody needs telling whose turn it is.</div><div class="no"><b>Instead of</b>A turn indicator nobody reads mid-round.</div></div>
 <div class="decision"><div><b>Undo without pausing</b>A floating undo button fixes an accidental tap while the clock keeps running.</div><div class="no"><b>Instead of</b>A pause-and-confirm dialog that kills the round's energy.</div></div>
 <div class="decision"><div><b>Sound that doesn't stress</b>A soft wooden tick through the round (hence the name), and a short alarm only in the last five seconds.</div><div class="no"><b>Instead of</b>A constant beep that makes people anxious.</div></div>
-<div class="decision"><div><b>Difficulty as content</b>Easy single words, medium two-word terms, hard proverbs and idioms.</div><div class="no"><b>Instead of</b>Shorter timers for "hard", which only makes it frantic.</div></div>
+<div class="decision"><div><b>Difficulty as content</b>Easy single words, medium short terms, hard longer phrases, proverbs and idioms.</div><div class="no"><b>Instead of</b>Shorter timers for "hard", which only makes it frantic.</div></div>
 <div class="decision"><div><b>No account needed</b>Open and play. Cloud sign-in is optional, for keeping history.</div><div class="no"><b>Instead of</b>Sign-up first, which loses the group before round one.</div></div>'''),
                 ("Build and test", '''<p>I wrote rules, screens and edge cases as a spec, built it with AI coding tools, and tested every release against my own ten-scenario checklist: startup, sound, no repeated words, timer, turn handover, winner screen, mobile layout, pause and reset, install, and offline play.</p>
 <p>Writing the checklist before the build meant every bug report pointed to a scenario, and every fix could be checked against the same one.</p>'''),
                 ("Polyglot Party", '''<p>Guessing a word from a teammate's description is exactly what a language learner needs to practise. So I rebuilt the loop as Polyglot Party:</p>
-<ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A1 to C1.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
-<p>The next design problem is difficulty: I'm specifying an adaptive algorithm that makes cards harder or easier per player, so rounds stay close.</p>'''),
-                ("Result and next", f'''<p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">Google Play</a>. Next come structured playtests with real groups, measuring:</p>
+<ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A0 to C2.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
+<p>In solo mode, an adaptive engine now makes cards harder or easier for the player. The next step is testing with real groups.</p>'''),
+                ("Result and next", f'''<p>Both games are live as installable web apps, and Polyglot Party (Dour: Language) is also available on <a class="textlink" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">Google Play</a>. A Tik-Tak game keeps going if the connection drops, but opening it with no connection does not work yet; that is the next build step. After it come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
-<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
+<div class="beta-box"><b>Join the Android closed test of Tik-Tak (Dour)</b><ol><li>First, join the tester group: <a href="{BETA_GROUP}" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">Join on Android</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p>'''),
             ],
             next=("chrono-atlas.html", "From the Big Bang to 1,000 years ahead"),
         ),
         fa=dict(
             title="تیک‌تاک — کیس‌استادی — مریم جابری",
-            desc="کیس‌استادی: بازی کلمه‌ای با یک گوشیِ دست‌به‌دست که در ده ثانیه، بدون اینترنت و به نُه زبان شروع می‌شود، و بازی آموزش زبانی که از دلش درآمد.",
+            desc="کیس‌استادی: بازی کلمه‌ای با یک گوشیِ دست‌به‌دست که در ده ثانیه، بدون حساب کاربری و به نُه زبان شروع می‌شود، و بازی آموزش زبانی که از دلش درآمد.",
             h1="بازی مهمانی‌ای که در ده ثانیه شروع می‌شود",
             lede="چطور «تیک‌تاک» را طراحی کردم، بازی حدس کلمه برای یک گوشی که دور اتاق می‌چرخد، و بعد همان حلقه را دوباره به کار بردم تا تمرین زبان حس شب‌نشینی بدهد.",
             aka="نام محصول: دور و دور: زبان",
-            overview=[("نقش من", "طراحی بازی و محصول، مستندات، تست، انتشار"), ("سکو", "وب‌اپ نصب‌شدنی (PWA)، آفلاین"),
+            overview=[("نقش من", "طراحی بازی و محصول، مستندات، تست، انتشار"), ("سکو", "وب‌اپ نصب‌شدنی (PWA)"),
                       ("زبان‌ها", "نُه زبان، از فارسی تا اوکراینی"), ("وضعیت", "منتشر شده؛ بعدی: بازی‌آزمایی با گروه‌های واقعی")],
             phones=True,
             primary=("بازی تیک‌تاک", "https://maryamjaberi.github.io/Dour/"), secondary=("بازی مهمانی زبان‌ها", "https://maryamjaberi.github.io/Language-Learning-Party-Game/"),
@@ -841,16 +839,16 @@ CASES = {
                 ("تصمیم‌ها", '''<div class="decision"><div><b>تیم‌ها روبه‌روی هم می‌نشینند</b>گوشی همیشه به تیم مقابل می‌رسد و لازم نیست کسی بگوید نوبت کیست.</div><div class="no"><b>به‌جای</b>نشانگر نوبت که وسط دور کسی نمی‌خواندش.</div></div>
 <div class="decision"><div><b>برگرداندن بدون توقف</b>دکمهٔ شناورِ برگشت، ضربهٔ اشتباه را درست می‌کند و ساعت ادامه می‌دهد.</div><div class="no"><b>به‌جای</b>پنجرهٔ توقف و تأیید که هیجان دور را می‌کُشد.</div></div>
 <div class="decision"><div><b>صدایی که استرس نمی‌دهد</b>تیک‌تاک آرام چوبی در طول دور (اسمش هم از همین‌جاست) و فقط در پنج ثانیهٔ آخر یک زنگ کوتاه.</div><div class="no"><b>به‌جای</b>بوق مداوم که آدم را مضطرب می‌کند.</div></div>
-<div class="decision"><div><b>سختی از جنس محتوا</b>آسان: یک کلمه؛ متوسط: دو کلمه؛ سخت: ضرب‌المثل و اصطلاح.</div><div class="no"><b>به‌جای</b>زمان کمتر برای «سخت»، که فقط بازی را هول‌هولکی می‌کند.</div></div>
+<div class="decision"><div><b>سختی از جنس محتوا</b>آسان: یک کلمه؛ متوسط: ترکیب‌های کوتاه؛ سخت: عبارت‌های بلندتر، ضرب‌المثل و اصطلاح.</div><div class="no"><b>به‌جای</b>زمان کمتر برای «سخت»، که فقط بازی را هول‌هولکی می‌کند.</div></div>
 <div class="decision"><div><b>بدون حساب کاربری</b>باز کن و بازی کن. ورود ابری اختیاری است، برای نگه‌داشتن تاریخچه.</div><div class="no"><b>به‌جای</b>ثبت‌نام اول کار، که جمع را قبل از دور اول از دست می‌دهد.</div></div>'''),
                 ("ساخت و تست", '''<p>قانون‌ها، صفحه‌ها و حالت‌های مرزی را به شکل مستندات نوشتم، با ابزارهای کدنویسی هوش مصنوعی ساختم و هر انتشار را با چک‌لیست ده سناریویی خودم تست کردم: شروع، صدا، تکرارنشدن کلمه‌ها، تایمر، دست‌به‌دست شدن نوبت، صفحهٔ برنده، نمایش موبایل، توقف و از نو، نصب، و بازی آفلاین.</p>
 <p>نوشتن چک‌لیست پیش از ساخت یعنی هر گزارش باگ به یک سناریو اشاره می‌کرد و هر رفع باگ با همان سناریو بررسی می‌شد.</p>'''),
                 ("مهمانی زبان‌ها", '''<p>حدس‌زدن کلمه از روی توضیح هم‌تیمی دقیقاً همان تمرینی است که زبان‌آموز لازم دارد. پس حلقه را دوباره ساختم و شد «مهمانی زبان‌ها»:</p>
-<ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A1 تا C1.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
-<p>مسئلهٔ طراحی بعدی سختی است: دارم الگوریتمی تطبیقی را مستند می‌کنم که کارت‌ها را برای هر بازیکن سخت‌تر یا آسان‌تر کند تا دورها نزدیک بمانند.</p>'''),
-                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید دور در <a class="textlink" href="{PLAY_DOUR}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. قدم بعدی بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
+<ul><li>کارت‌هایی با واژه و عبارت واقعی، سطح‌بندی‌شده با CEFR از A0 تا C2.</li><li>تا چهار زبان یادگیری هم‌زمان، تا جمع چندزبانه با هم بازی کند.</li><li>حالت گروهی، دوئل دونفره و تک‌نفره، با مرور فاصله‌دار اشتباه‌ها.</li><li>مدل فریمیوم که نسخهٔ رایگانش بیشتر امکانات را دارد؛ مدل درآمدی و اپیک‌ها را با داستان‌های کاربری نوشتم.</li></ul>
+<p>حالا در حالت تک‌نفره یک موتور تطبیقی کارت‌ها را برای بازیکن سخت‌تر یا آسان‌تر می‌کند. قدم بعدی آزمودن بازی با گروه‌های واقعی است.</p>'''),
+                ("نتیجه و قدم بعد", f'''<p>هر دو بازی به شکل وب‌اپ نصب‌شدنی منتشر شده‌اند و نسخهٔ اندروید مهمانی زبان‌ها (دور: زبان) در <a class="textlink" href="{PLAY_LANGUAGE}" target="_blank" rel="noopener">گوگل پلی</a> هم در دسترس است. اگر وسط بازی تیک‌تاک اینترنت قطع شود، بازی ادامه پیدا می‌کند؛ ولی باز کردنش بدون اینترنت هنوز ممکن نیست و قدم بعدی ساخت همین است. بعد از آن نوبت بازی‌آزمایی منظم با گروه‌های واقعی است، با این سنجه‌ها:</p>
 <ul><li>تعداد دور در هر نشست، و چند گروه در همان هفته دوباره بازی می‌کنند.</li><li>چند بار و کجا دکمهٔ برگشت زده می‌شود: نقشه‌ای از جاهایی که ضربه‌ها اشتباه می‌روند.</li><li>دوری که بازیکن‌ها در آن دست می‌کشند، برای تنظیم طول و سختی.</li></ul>
-<div class="beta-box"><b>عضویت در تست بستهٔ اندروید بازی دور</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
+<div class="beta-box"><b>عضویت در تست بستهٔ اندروید تیک‌تاک (دور)</b><ol><li>اول عضو گروه تسترها شوید: <a href="{BETA_GROUP}" target="_blank" rel="noopener">گروه گوگل</a></li><li>سپس وارد تست شوید: <a href="{BETA_ANDROID}" target="_blank" rel="noopener">عضویت و نصب در اندروید</a> · <a href="{BETA_WEB}" target="_blank" rel="noopener">عضویت از طریق وب</a></li></ol></div>
 <h3>اگر دوباره می‌ساختم</h3><p>نُه زبان را پیش از تست با حتی یک گروه اضافه کردم و حالا کیفیت ناهمسان فهرست کلمه‌ها یک ریسک است. دفعهٔ بعد اول حلقه را با یک یا دو زبان ثابت می‌کنم، بعد گسترش می‌دهم.</p>'''),
             ],
             next=("chrono-atlas.html", "از مهبانگ تا هزار سال بعد روی یک نوار"),
@@ -904,7 +902,7 @@ CASES = {
                 ("نتیجه و قدم بعد", '''<p>نسخهٔ یکپارچهٔ <a class="textlink" href="https://maryamjaberi.github.io/iran-myth-atlas/">اطلس ایران‌زمین</a>، ویکی <a class="textlink" href="https://maryamjaberi.github.io/daneshsara/tabar/">تبار و ژنتیک</a> و <a class="textlink" href="https://maryamjaberi.github.io/earth-through-time/">نوار زمان زمین</a> هر سه زنده و به‌هم‌پیوسته‌اند.</p>
 <h3>قدم بعدی</h3><ul><li>تست کاربردپذیری هنگام جابه‌جایی خواننده میان نقشهٔ اسطوره‌ها، مدخل‌های ژنتیک تبار و ابیات گنجور نو.</li><li>گسترش پرونده‌های تطبیقی با نگاره‌های موزه‌ها و درجه‌بندی دقیق‌تر منابع.</li></ul>'''),
             ],
-            next=("wellbeing-check.html", "پیش‌بینی هوای درونی یک تیم"),
+            next=("wellbeing-check.html", "گزارش هوای درونی یک تیم"),
         ),
     ),
 }
@@ -967,7 +965,7 @@ MOVED = {
     "earth-through-time": "earth-through-time", "earth-through-time-new": "earth-through-time", "chrono-atlas": "earth-through-time",
     "ganjoor-no": "ganjoor-no", "ganjoor-no-new": "ganjoor-no",
     "wellbeing-check": "wellbeing-check", "daneshsara": "daneshsara", "psychology-wiki": "psychology-wiki",
-    "darang": "darang", "iran-myth-atlas": "iran-myth-atlas", "simorgh": "daneshsara/simorgh",
+    "iran-myth-atlas": "iran-myth-atlas", "simorgh": "daneshsara/simorgh",
 }
 
 
@@ -979,13 +977,13 @@ def projects():
     fa_p.update({k: (aka, p) for k, aka, p in FA["more"]})
     # Standalone records for Chrono Atlas (spotlight), Dour/Dour: Language, and Ganjoor No/Daneshsara
     en_p["planet"], fa_p["planet"] = (EN["spotlight"]["aka"], EN["spotlight"]["p"]), (FA["spotlight"]["aka"], FA["spotlight"]["p"])
-    en_p["poly"], fa_p["poly"] = ("Dour: Language", en_p["tik"][1]), ("دور: زبان", fa_p["tik"][1])
+    en_p["poly"], fa_p["poly"] = ("Dour: Language", "A party game for language practice on one shared phone: 38 languages listed, 17 ready to practise, with cards levelled by CEFR."), ("دور: زبان", "بازی مهمانی برای تمرین زبان با یک گوشی مشترک: ۳۸ زبان در فهرست، ۱۷ زبان آمادهٔ تمرین، با کارت‌های سطح‌بندی‌شده با CEFR.")
     en_p["tik"], fa_p["tik"] = ("Dour", en_p["tik"][1]), ("دور", fa_p["tik"][1])
     en_p["verse"], fa_p["verse"] = ("Ganjoor No", en_p["verse"][1]), ("گنجور نو", fa_p["verse"][1])
     en_p["bazaar"] = ("Daneshsara", "Interlinked Persian knowledge wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers, with graded sources.")
     fa_p["bazaar"] = ("دانش‌سرا", "ویکی‌های به‌هم‌پیوستهٔ فارسی در روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ، به همراه لایه‌های عمومی سیمرغ، ایران و ساخت ایران با منابع درجه‌بندی‌شده.")
     out = []
-    for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "darang", "park"]:
+    for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "park"]:
         u = URL.get(k)
         rec = {
             "key": k,
@@ -997,9 +995,9 @@ def projects():
             "status": "live" if u else ("code only" if k == "park" else "in progress"),
             "lastChange": PULSE["rows"].get(k, {}).get("last"),
         }
-        if k == "tik":
-            rec["playStore"] = PLAY_DOUR
         if k == "poly":
+            rec["playStore"] = PLAY_LANGUAGE
+        if k == "tik":
             rec["betaTest"] = {"group": BETA_GROUP, "android": BETA_ANDROID, "web": BETA_WEB}
         out.append(rec)
     return out

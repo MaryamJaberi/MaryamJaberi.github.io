@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ویدیوهای دانش‌سرا برای یوتوب</title>
+<meta name="claude:search" content="Upload helper for ten short concept videos in Persian and English. Each video shows its poster, title, description and tags with copy buttons, plus a tick for the ones already uploaded. Persian right-to-left page with a dark night look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15182b;--p:#1f2440;--ink:#f6efe2;--mut:#b9b7c9;--a:#f2b45c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+header,main{max-width:1080px;margin:auto;padding:24px 16px}h1{font-size:clamp(28px,5vw,42px);line-height:1.3;margin:0 0 8px}h2{font-size:20px;line-height:1.5;margin:0}
+p{margin:0 0 10px;max-width:68ch}.sw{display:flex;gap:8px;margin:16px 0 0}
+button{font:inherit;color:inherit;background:none;border:1px solid #565b80;border-radius:12px;min-height:44px;padding:4px 16px;cursor:pointer}
+button[aria-pressed=true],button.ok{background:var(--a);border-color:var(--a);color:#1b1524;font-weight:600}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+article{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid #343a5e}
+img{width:100%;border-radius:14px;display:block}.r{background:var(--p);border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.r b{display:block;font-size:14px;color:var(--mut);font-weight:400}.r div>span{white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+label{display:inline-flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}input{width:22px;height:22px;accent-color:var(--a)}
+.n{color:var(--mut);font-size:15px}.done h2{opacity:.55}
+@media(max-width:600px){article{grid-template-columns:1fr}img{width:130px}}
+</style></head><body>
+<header><h1>ویدیوهای دانش‌سرا برای یوتوب</h1>
+<p>برای هر ویدیو عنوان، توضیح و برچسب آماده است. دکمهٔ کپی را بزن و در یوتوب بچسبان. ترتیب صفحه همان ترتیبی است که برای انتشار پیشنهاد می‌کنم.</p>
+<p>چون لینک داخل توضیح ویدیوهای کوتاه یوتوب کلیک نمی‌شود، نشانی دانش‌سرا را یک بار در بخش لینک‌های خود کانال بگذار:</p>
+<div class="r"><div><b>لینک کانال</b><span dir="ltr">https://maryamjaberi.github.io/daneshsara/film/</span></div><button type="button" id="site">کپی</button></div>
+<div class="sw" role="group" aria-label="زبان ویدیو"><button type="button" id="fa">ویدیوهای فارسی</button><button type="button" id="en">ویدیوهای انگلیسی</button></div></header>
+<main id="m"></main>
+<script>{
+const D = /*DATA*/[], $ = i => document.getElementById(i), m = $("m"); let l = "fa", done = {};
+try { done = JSON.parse(localStorage.getItem("up") || "{}"); } catch {}
+const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
+const copy = (b, s) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(s); b.textContent = "کپی شد"; b.classList.add("ok"); } catch { b.textContent = "نشد؛ دستی انتخاب کن"; } setTimeout(() => { b.textContent = "کپی"; b.classList.remove("ok"); }, 1600); });
+const row = (n, s) => { const b = el("button", { type: "button", textContent: "کپی" }); b.setAttribute("aria-label", "کپی " + n); copy(b, s); return el("div", { className: "r" }, el("div", {}, el("b", { textContent: n }), el("span", { textContent: s, dir: l === "fa" ? "rtl" : "ltr", lang: l })), b); };
+const draw = () => { for (const x of ["fa", "en"]) $(x).setAttribute("aria-pressed", x === l);
+  m.replaceChildren(...D.map((d, i) => { const v = d[l], id = d.k + "-" + l, c = el("input", { type: "checkbox", id: "c-" + id, checked: !!done[id] }), a = el("article", { className: done[id] ? "done" : "" });
+    c.addEventListener("change", () => { done[id] = c.checked; a.className = c.checked ? "done" : ""; try { localStorage.setItem("up", JSON.stringify(done)); } catch {} });
+    a.append(el("div", {}, el("img", { src: id + ".jpg", alt: "", loading: "lazy" })), el("div", {}, el("h2", { textContent: v.t, dir: l === "fa" ? "rtl" : "ltr" }), el("div", { className: "n" }, "فایل: ", el("bdi", { textContent: id + ".mp4" })), row("عنوان", v.t), row("توضیح", v.d), row("برچسب‌ها", v.g), el("label", {}, c, "در یوتوب گذاشتم"))); return a; })); };
+for (const x of ["fa", "en"]) $(x).addEventListener("click", () => { l = x; draw(); });
+copy($("site"), "https://maryamjaberi.github.io/daneshsara/film/"); draw();
+}</script></body></html>

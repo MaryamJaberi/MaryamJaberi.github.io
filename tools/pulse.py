@@ -27,7 +27,6 @@ SOURCES = {
     "night": [("Mafia-new", None)],
     "verse": [("ganjoor-no-new", None)],
     "side": [("hamrah", None)],
-    "darang": [(None, "darang")],
     "park": [("ParkShare", None)],
 }
 

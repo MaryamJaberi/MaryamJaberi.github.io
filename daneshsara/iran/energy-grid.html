@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ناترازی برق و گاز، خاموشی کارگاه‌ها و نقشهٔ نجات انرژی ایران | ویکی ایران | دانش‌سرا</title>
+<meta name="description" content="چرا کشوری روی دریای گاز و آفتاب دچار قطعی برق و مازوت‌سوزی می‌شود؟ محاسبه‌گر خسارت خاموشی برای کسب‌وکارها و نقشهٔ ۹۰ روزه و ۵ سالهٔ نجات شبکهٔ انرژی ایران.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+main.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 64px}
+.hero-box{
+  background:radial-gradient(90% 80% at 88% -10%, color-mix(in srgb,#C45C26 16%,transparent), transparent 60%),
+             radial-gradient(80% 70% at 10% 0%, color-mix(in srgb,#2B6E5C 14%,transparent), transparent 55%),
+             var(--surface);
+  border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-bottom:20px;
+}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:#C45C26;padding:3px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#C45C26 42%,var(--line));background:color-mix(in srgb,#C45C26 10%,var(--paper));margin-bottom:10px}
+.hero-box h1{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.3}
+.hero-box p{margin:0;color:var(--ink-2);line-height:1.95;max-width:74ch;font-size:.96rem}
+.chapter{background:var(--surface);border:1px solid var(--line);border-inline-start:5px solid var(--cc,#C45C26);border-radius:18px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:116px}
+@media(max-width:640px){.chapter{padding:16px 14px}}
+.ch-kicker{font-size:.76rem;font-weight:800;color:var(--cc,#C45C26);display:block;margin-bottom:4px}
+.chapter h2{margin:0 0 8px;font-size:clamp(1.22rem,3vw,1.6rem);line-height:1.35}
+.story-card{background:color-mix(in srgb,var(--cc,#C45C26) 6%,var(--paper));border:1px solid color-mix(in srgb,var(--cc,#C45C26) 28%,var(--line));border-radius:14px;padding:14px 16px;margin:12px 0 16px;line-height:1.92;font-size:.92rem;color:var(--ink-2)}
+.story-card b{color:var(--ink)}
+.lab-box{background:var(--paper);border:1.5px solid var(--line-strong);border-radius:16px;padding:16px 18px;margin-top:14px}
+.lab-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.lab-h h3{margin:0;font-size:1.04rem;color:var(--ink)}
+.lab-tag{font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--cc,#C45C26) 13%,var(--surface));color:var(--cc,#C45C26)}
+.sl-top{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:4px;gap:8px}
+.sl-row{margin-bottom:12px}
+.sl-row input[type=range]{width:100%;accent-color:var(--cc,#C45C26);cursor:pointer}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+.kcard{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;gap:3px}
+.kcard small{font-size:.75rem;color:var(--ink-3)}
+.kcard b{font-size:1.22rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tchip{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.tchip[aria-pressed="true"]{background:var(--cc,#C45C26);border-color:var(--cc,#C45C26);color:#fff}
+.out-box{margin-top:12px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:.87rem;line-height:1.88;color:var(--ink-2)}
+.out-box b{color:var(--ink)}
+.q-list{display:grid;gap:8px;margin:10px 0}
+.q-item{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:.86rem;line-height:1.75}
+.q-item input{margin-top:5px;width:18px;height:18px;accent-color:#2B6E5C;flex:none;cursor:pointer}
+.gtrack{height:14px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--line);overflow:hidden;margin:6px 0}
+.gfill{height:100%;border-radius:999px;transition:width .25s ease}
+.src-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.src-link{font-size:.76rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--primary);text-decoration:none}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="env">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ ایران</a><i>›</i><a href="../iran/">ویکی ایران</a><i>›</i><b>ناترازی برق و گاز، خاموشی کارگاه‌ها و نقشهٔ نجات انرژی ایران</b></span></nav><script src="../core/nav.js" defer></script>
+<main class="wrap">
+  <header class="hero-box">
+    <span class="kicker">لایهٔ ۲ و ۳ · زیرساخت انرژی، کارگاه‌ها و هوای پاک</span>
+    <h1>ناترازی برق و گاز در ایران: چرا کشورِ روی دریای گاز و آفتاب خاموش می‌شود؟</h1>
+    <p>تابستان برق کارخانه‌ها و خانه‌ها قطع می‌شود و زمستان گازشان — و برای سرپا نگه داشتن نیروگاه‌ها، <b>مازوتِ پرگوگرد</b> می‌سوزانند که هوای شهرها را سمی و مدارس را تعطیل می‌کند. اینجا هزینهٔ واقعیِ خاموشی را حساب می‌کنی، ریشهٔ پارادوکس انرژی را می‌بینی و نقشهٔ عملیِ نجات شبکه را می‌آزمایی.</p>
+  </header>
+
+  <nav class="ch-rail" aria-label="فصل‌های انرژی و برق">
+    <a href="#ch-loss"><i>۱</i>خسارتِ خاموشیِ تو</a>
+    <a href="#ch-why"><i>۲</i>چرا برق و گاز کم می‌آید؟</a>
+    <a href="#ch-fix"><i>۳</i>نقشهٔ ۹۰ روزه و ۵ ساله</a>
+    <a href="#ch-shelf"><i>۴</i>منابع و متخصصان</a>
+  </nav>
+
+  <section class="chapter" id="ch-loss" style="--cc:#C45C26">
+    <span class="ch-kicker">فصل ۱ · اثرِ ملموس روی کارگاه، مغازه و خانه</span>
+    <h2>خاموشیِ برنامه‌ریزی‌شده و ناگهانی دقیقاً چه هزینه‌ای بر کارگاه و خانوار تحمیل می‌کند؟</h2>
+    <div class="story-card">
+      <b>صحنهٔ واقعی در شهرک صنعتی:</b> یک کارگاه کوچک نجاری یا تولید قطعات با ۸ کارگر، در اوج تابستان دو روز در هفته برق ندارد و زمستان گاز سالنش قطع می‌شود. اجاره، بیمه و حقوق کارگر سر جایش هست اما تولید ۳۰٪ افت می‌کند — و همان کارگاه خرد یکی‌یکی به تعطیلی و تعدیل نیرو کشیده می‌شود.
+    </div>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>⚡ محاسبه‌گر اثرِ خاموشی روی کار و زندگی</h3>
+        <span class="lab-tag">تعاملی · آفلاین</span>
+      </div>
+      <div class="chip-row" id="bizType">
+        <button type="button" class="tchip" data-b="workshop" aria-pressed="true">کارگاه تولیدی / صنعت خرد</button>
+        <button type="button" class="tchip" data-b="shop" aria-pressed="false">مغازه، نانوایی یا داروخانه</button>
+        <button type="button" class="tchip" data-b="home" aria-pressed="false">خانواده و کارِ دورکاری</button>
+      </div>
+      <div class="sl-row">
+        <div class="sl-top"><span>میانگین ساعتِ قطعی برق در هفته:</span><b id="hrVal">۱۰ ساعت در هفته</b></div>
+        <input type="range" id="hrRange" min="2" max="36" step="2" value="10" aria-label="ساعت قطعی برق در هفته">
+      </div>
+      <div class="kpi-grid" id="lossKpis"></div>
+      <div class="out-box" id="lossNote"></div>
+    </div>
+    <div class="src-strip">
+      <a class="src-link" href="entries.html#electricity-deficit">پروندهٔ آماری ناترازی برق ایران ←</a>
+      <a class="src-link" href="entries.html#air-pollution-deaths">مرگ‌های ناشی از آلودگی هوا ←</a>
+      <a class="src-link" href="climate.html">پروندهٔ آب و اقلیم ایران ←</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-why" style="--cc:#8A5A2B">
+    <span class="ch-kicker">فصل ۲ · ۴ ریشهٔ پارادوکس انرژی</span>
+    <h2>چطور کشوری با دومین ذخایر گاز جهان و ۳۰۰ روز آفتابی دچار ناترازی ۲۰ هزار مگاواتی شد؟</h2>
+    <div class="lab-box">
+      <div class="chip-row" id="whyBtns">
+        <button type="button" class="tchip" data-w="0" aria-pressed="true">۱ · نیروگاه‌های فرسوده و تلفات شبکه</button>
+        <button type="button" class="tchip" data-w="1" aria-pressed="false">۲ · یارانهٔ پنهان و ساختمان‌های بی‌عایق</button>
+        <button type="button" class="tchip" data-w="2" aria-pressed="false">۳ · افت فشار پارس جنوبی و تحریم فناوری</button>
+        <button type="button" class="tchip" data-w="3" aria-pressed="false">۴ · مازوت‌سوزی و دومینوی آلودگی هوا</button>
+      </div>
+      <div class="out-box" id="whyOut"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-fix" style="--cc:#2B6E5C">
+    <span class="ch-kicker">فصل ۳ · نقشهٔ فنیِ خروج از خاموشی و دود</span>
+    <h2>چطور هم برقِ کارگاه‌ها را برگردانیم و هم مازوت‌سوزی را متوقف کنیم؟</h2>
+    <div class="lab-box">
+      <div class="lab-h">
+        <h3>☀️ شبیه‌سازِ بستهٔ نجاتِ برق و هوای پاک</h3>
+        <span class="lab-tag">اقدام‌ها را فعال کن</span>
+      </div>
+      <div class="q-list" id="fixList">
+        <label class="q-item"><input type="checkbox" data-mw="30" data-air="28" checked><span><b>۱ · نیروگاه‌های خورشیدیِ توزیع‌شده و پشت‌بامی (پتانسیل بالای فلات مرکزی):</b> ایران یکی از بالاترین تابش‌های خورشیدی جهان را دارد؛ خرید تضمینیِ شفاف از بخش خصوصی و نصب پنل در شهرک‌های صنعتی ظرف ۱۲ تا ۲۴ ماه اوجِ مصرفِ ظهرِ تابستان را پوشش می‌دهد.</span></label>
+        <label class="q-item"><input type="checkbox" data-mw="28" data-air="30"><span><b>۲ · نوسازی توربین‌های گازیِ قدیمی به سیکل ترکیبی + کاهش تلفات شبکه:</b> بدون سوزاندنِ حتی یک مترمکعب گاز اضافه، بازده نیروگاه‌ها از ~۳۴٪ به بالای ۵۵٪ می‌رسد و هزاران مگاوات آزاد می‌شود.</span></label>
+        <label class="q-item"><input type="checkbox" data-mw="22" data-air="24"><span><b>۳ · برنامهٔ ملی عایق‌سازیِ پنجره، موتورخانه و بخاریِ استاندارد (با وامِ ارزان برای خانوار):</b> بخش عظیمی از کسری گازِ زمستان از هدررفتِ حرارتیِ ساختمان‌های بی‌عایق است؛ عایق‌سازی سریع‌تر و ارزان‌تر از ساختِ نیروگاهِ جدید است.</span></label>
+        <label class="q-item"><input type="checkbox" data-mw="20" data-air="18"><span><b>۴ · تعرفهٔ پلکانیِ عادلانه (حفاظت از مصرفِ پایهٔ خانوار + اصلاح نرخِ پرمصرف‌های لوکس و استخراجِ رانتی):</b> درآمد حاصل مستقیم صرفِ نوسازی شبکه و کمک‌هزینهٔ عایق‌سازی دهک‌های پایین می‌شود.</span></label>
+      </div>
+      <div style="margin-top:12px">
+        <div class="sl-top"><span>پُر شدنِ شکافِ برق و توقف خاموشیِ کارگاه‌ها:</span><b id="mwPct">۳۰٪</b></div>
+        <div class="gtrack"><div class="gfill" id="mwBar" style="width:30%;background:#2B6E5C"></div></div>
+        <div class="sl-top"><span>کاهش مازوت‌سوزی و بهبود کیفیت هوای شهرها:</span><b id="airPct">۲۸٪</b></div>
+        <div class="gtrack"><div class="gfill" id="airBar" style="width:28%;background:#0A6B60"></div></div>
+      </div>
+      <div class="out-box" id="fixOut"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <button type="button" class="tchip" data-ds-share-card="1" style="border-color:var(--primary);color:var(--primary)">📤 ساخت کارت تصویری این پرونده (تلگرام/استوری)</button>
+      <a class="tchip" style="text-decoration:none" href="climate.html">پروندهٔ آب و فرونشست ←</a>
+      <a class="tchip" style="text-decoration:none" href="../sakht/fields.html#d-env">صندلی‌های برق و انرژی در روزِ بعد ←</a>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-shelf" style="--cc:#6b4a2f">
+    <span class="ch-kicker">فصل ۴ · کتابخانه، جاهای خالی و مهندسان انرژی مورد نیاز</span>
+    <h2>منابع انرژی و محیط‌زیست ایران</h2>
+    <div data-ds-shelf data-scope="env" data-title="قفسهٔ انرژی، آب، اقلیم و محیط‌زیست ایران"></div>
+  </section>
+</main>
+<script>
+(() => {
+  const fa = n => Number(n).toLocaleString("fa-IR");
+  let biz = "workshop";
+  const hr = document.getElementById("hrRange");
+  const BIZ_INFO = {
+    workshop: { mult: 2.8, unit: "ساعت کاریِ تولیدی (با توقف و راه‌اندازی مجدد خط)", risk: "خطرِ سوختنِ موتورها، جریمهٔ دیرکرد سفارش و تعدیل کارگران" },
+    shop:     { mult: 1.6, unit: "ساعتِ از دست رفتهٔ فروش و فسادِ یخچال/مواد غذایی", risk: "خراب‌شدنِ دارو و لبنیات، قطع کارت‌خوان و افتِ مستقیمِ دخلِ روزانه" },
+    home:     { mult: 1.3, unit: "ساعتِ قطعِ آبِ طبقات بالا، اینترنت و کولر/گرمایش", risk: "فشارِ گرما/سرما بر سالمندان و بیماران و از دست رفتنِ ساعات کار و تحصیل" }
+  };
+  function drawLoss() {
+    const h = Number(hr.value);
+    const info = BIZ_INFO[biz];
+    document.getElementById("hrVal").textContent = fa(h) + " ساعت در هفته";
+    const mHrs = Math.round(h * 4.3);
+    const effHrs = Math.round(mHrs * info.mult);
+    const pctWork = Math.min(85, Math.round((h / 48) * 100));
+    document.getElementById("lossKpis").innerHTML =
+      `<div class="kcard"><small>ساعات خاموشی در یک ماه</small><b>${fa(mHrs)} ساعت</b></div>` +
+      `<div class="kcard"><small>اثرِ واقعیِ توقف (با راه‌اندازی/اختلال)</small><b style="color:#C45C26">${fa(effHrs)} ساعت/ماه</b></div>` +
+      `<div class="kcard"><small>سهم از هفتهٔ کاریِ ۴۸ ساعته</small><b style="color:#9F1239">${fa(pctWork)}٪ هفته</b></div>`;
+    document.getElementById("lossNote").innerHTML = `<b>پیامد ملموس:</b> ${info.unit}. <b>ریسک اصلی:</b> ${info.risk}. خاموشی تنها یک ناراحتیِ ساده نیست؛ یک شوکِ مستقیم به تولید و اشتغالِ خرد است.`;
+  }
+  document.getElementById("bizType").addEventListener("click", e => {
+    const b = e.target.closest("[data-b]"); if (!b) return;
+    biz = b.dataset.b;
+    document.querySelectorAll("#bizType .tchip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    drawLoss();
+  });
+  hr.addEventListener("input", drawLoss);
+  drawLoss();
+
+  const WHY = [
+    "<b>۱ · نیروگاه‌های فرسوده و تلفات شبکه:</b> میانگین بازده بسیاری از نیروگاه‌های حرارتی ایران پایین است و حدود ۱۲ تا ۱۴ درصد برق تولیدی در شبکهٔ انتقال و توزیع هدر می‌رود (در حالی که در شبکه‌های مدرن این رقم زیر ۶٪ است). سال‌ها کمبود سرمایه‌گذاریِ سالانه، شکاف تولید و اوج مصرف را به حدود ۱۵ تا ۲۰ هزار مگاوات رسانده است.",
+    "<b>۲ · یارانهٔ پنهان و شدت انرژیِ بسیار بالا:</b> ایران یکی از بالاترین شدت‌های مصرف انرژی نسبت به تولید ناخالص داخلی را دارد. ساختمان‌های بی‌عایق، بخاری‌های غیراستاندارد و قیمت‌گذاریِ دستوریِ بدون بازطراحی، هم انگیزهٔ صرفه‌جویی را از بین برده و هم شرکت‌های برق را از توانِ نوسازی خالی کرده است.",
+    "<b>۳ · افت فشار میدان‌ها و انزوای فناوری:</b> میدان عظیم پارس جنوبی برای حفظ فشار تولید نیازمند سرمایه‌گذاری میلیاردی و فناوریِ توربوکمپرسورهای مدرن است؛ تحریم و خروج سرمایه باعث شده حتی در کشوری با دومین ذخایر گاز دنیا، در روزهای سرد زمستان بیش از ۲۵۰ میلیون مترمکعب کسری گاز روزانه رخ دهد.",
+    "<b>۴ · مازوت‌سوزی ← بحران سلامت عمومی:</b> وقتی گازِ نیروگاه‌ها در زمستان قطع می‌شود، سوزاندنِ مازوتِ پرگوگرد جایگزین می‌شود؛ نتیجهٔ مستقیمش جهشِ ذراتِ معلق PM2.5 و دی‌اکسید گوگرد در کلان‌شهرها و ده‌ها هزار مرگ زودرس سالانه است (منبع: برآوردهای IHME GBD و وزارت بهداشت)."
+  ];
+  const wb = document.getElementById("whyBtns"), wo = document.getElementById("whyOut");
+  const showWhy = i => {
+    wb.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === i)));
+    wo.innerHTML = WHY[i] || WHY[0];
+  };
+  wb.addEventListener("click", e => { const b = e.target.closest("[data-w]"); if (b) showWhy(Number(b.dataset.w)); });
+  showWhy(0);
+
+  const fl = document.getElementById("fixList");
+  function drawFix() {
+    let mw = 0, air = 0;
+    fl.querySelectorAll("input:checked").forEach(c => { mw += Number(c.dataset.mw); air += Number(c.dataset.air); });
+    document.getElementById("mwPct").textContent = fa(mw) + "٪";
+    document.getElementById("mwBar").style.width = mw + "%";
+    document.getElementById("airPct").textContent = fa(air) + "٪";
+    document.getElementById("airBar").style.width = air + "%";
+    document.getElementById("fixOut").innerHTML = mw >= 90
+      ? "<b>گذارِ پاک و پایدار:</b> ترکیبِ انرژی خورشیدیِ سریع، نوسازی سیکل ترکیبی و عایق‌سازیِ ساختمان‌ها هم خاموشی کارگاه‌ها را پایان می‌دهد و هم به مازوت‌سوزیِ کشنده خاتمه می‌دهد."
+      : "<b>توصیهٔ مهندسی:</b> ساخت نیروگاهِ جدید بدون عایق‌سازیِ مصرف و اصلاح تلفات شبکه مثل ریختنِ آب در سطلِ سوراخ است؛ هر چهار اهرم مکمل یکدیگرند.";
+  }
+  fl.addEventListener("change", drawFix);
+  drawFix();
+})();
+</script>
+</body>
+</html>

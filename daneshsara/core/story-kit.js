@@ -22,12 +22,14 @@
   css.id = "ds-story-kit-css";
   css.textContent = `
   /* نوارِ فصل‌های داستان */
-  .ds-rail{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:7px 9px;border-radius:14px;border:1px solid var(--line,#e5e1d8);background:color-mix(in srgb,var(--surface,#fff) 92%,var(--paper,#f7f4ef));margin:0 0 22px;position:sticky;top:52px;z-index:35;backdrop-filter:blur(8px)}
-  .ds-rail a{font:600 .78rem/1.4 inherit;min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-2,#5c574f);text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:background .15s,color .15s,border-color .15s}
+  .ds-rail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-radius:14px;border:1px solid var(--line,#e5e1d8);background:color-mix(in srgb,var(--surface,#fff) 94%,var(--paper,#f7f4ef));margin:0 0 22px;position:sticky;top:52px;z-index:35;backdrop-filter:blur(8px)}
+  .ds-rail a{font:600 .79rem/1.4 inherit;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink-2,#5c574f);text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex:none;transition:background .15s,color .15s,border-color .15s}
   .ds-rail a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.71rem;font-weight:800;background:var(--surface-subtle,#f1ede6);color:var(--ink-2,#5c574f);flex:none}
   .ds-rail a:hover{color:var(--primary,#0a6b60);background:color-mix(in srgb,var(--primary,#0a6b60) 8%,var(--surface,#fff));text-decoration:none}
-  .ds-rail a.on,.ds-rail a.on:hover,.ds-rail a.on:focus-visible{background:var(--primary,#0a6b60)!important;color:#fff!important;border-color:var(--primary,#0a6b60)!important;text-decoration:none}
+  .ds-rail a.on,.ds-rail a.on:hover,.ds-rail a.on:focus-visible{background:#0A6B60!important;color:#fff!important;border-color:#0A6B60!important;text-decoration:none}
   .ds-rail a.on i{background:rgba(255,255,255,.24)!important;color:#fff!important}
+  html[data-theme="dark"] .ds-rail a.on,html[data-theme="dark"] .ds-rail a.on:hover{background:#4FB3A6!important;color:#141210!important;border-color:#4FB3A6!important}
+  html[data-theme="dark"] .ds-rail a.on i{background:rgba(20,18,16,.22)!important;color:#141210!important}
   @media (max-width:760px){
     .ds-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:6px 8px;top:48px}
     .ds-rail::-webkit-scrollbar{display:none}
@@ -98,9 +100,9 @@
   `;
   document.head.appendChild(css);
 
-  /* ── ۲. ScrollSpy خودکار برای هر نوار فصل (.ds-rail) ── */
+  /* ── ۲. ScrollSpy خودکار برای هر نوار فصل (.ds-rail و .ch-rail) ── */
   function initRails() {
-    const rails = [...document.querySelectorAll(".ds-rail")];
+    const rails = [...document.querySelectorAll(".ds-rail, .ch-rail")];
     rails.forEach(rail => {
       const links = [...rail.querySelectorAll('a[href^="#"]')];
       const targets = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
@@ -137,6 +139,11 @@
   function detectDisc() {
     const attr = document.body.dataset.dsDisc || (document.querySelector("[data-ds-disc]") && document.querySelector("[data-ds-disc]").dataset.dsDisc);
     if (attr) return attr;
+    if (/^iran\/economy-banks/.test(PATH)) return "econ";
+    if (/^iran\/energy-grid|^iran\/climate/.test(PATH)) return "env";
+    if (/^sakht\/transitional-justice|^sakht\/constitution/.test(PATH)) return "law";
+    if (/^core\/literacy/.test(PATH)) return "tech";
+    if (/^psy\/body-sleep/.test(PATH)) return "health";
     if (/^sakht\/constitution/.test(PATH)) return "law";
     if (/^sakht\//.test(PATH)) return "sakht";
     if (/^simorgh\//.test(PATH)) return "simorgh";
@@ -163,7 +170,8 @@
 
     const disc = detectDisc();
     const probs = DISC_PROBLEMS[disc] || DISC_PROBLEMS.iran;
-    const libDisc = ["sakht", "simorgh", "iran"].includes(disc) ? "law" : disc;
+    const libDiscMap = { sakht: "policy", simorgh: "soc", iran: "econ" };
+    const libDisc = libDiscMap[disc] || disc;
     const probAnchor = ["sakht", "simorgh", "iran"].includes(disc) ? "" : ("#d-" + disc);
 
     fetch(ROOT + "data/library/needs-and-talent.json")
@@ -205,6 +213,7 @@
             <a class="ds-fbtn pri" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#needs">📚 کتاب و سخنرانی‌هایی که این بخش کم دارد</a>
             <a class="ds-fbtn" href="${ROOT}core/library.html?disc=${encodeURIComponent(libDisc)}#talent">👥 معرفی متخصص یا اعلام همکاری</a>
             <a class="ds-fbtn" href="${ROOT}core/hamyari.html#intake">✍️ یادداشت مشکل یا تجربهٔ واقعی (فقط روی دستگاه خودت)</a>
+            <button type="button" class="ds-fbtn" data-ds-share-card="1">📤 ساخت کارت تصویری (تلگرام/استوری)</button>
           </div>
           <p class="ds-finale-safe">🔒 نوشته‌هایت به جایی فرستاده نمی‌شود و فقط در همین مرورگر می‌ماند؛ هر کس این دستگاه را باز کند می‌تواند آن را بخواند. لطفاً برای امنیت افراد داخل ایران، هرگز نام واقعی یا مشخصات شناسایی‌شان را ثبت نکنید.</p>
         `;
@@ -215,6 +224,18 @@
         else host.appendChild(sec);
       });
   }
+
+  /* دکمهٔ عمومی ساخت کارت تصویری (بارگذاری تنبل share-card.js فقط هنگام کلیک) */
+  document.addEventListener("click", ev => {
+    const sb = ev.target.closest("[data-ds-share-card]");
+    if (!sb) return;
+    const open = () => window.DS_SHARE_CARD && window.DS_SHARE_CARD.openModal();
+    if (window.DS_SHARE_CARD) { open(); return; }
+    const s = document.createElement("script");
+    s.src = ROOT + "core/share-card.js";
+    s.onload = open;
+    document.head.appendChild(s);
+  });
 
   /* ── اجرای اولیه ── */
   const boot = () => { initRails(); mountUniversalFinale(); };

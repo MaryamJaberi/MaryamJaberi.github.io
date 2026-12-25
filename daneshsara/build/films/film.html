@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>فیلم‌های مفهومی دانش‌سرا</title>
+<style>
+@font-face{font-family:Vaz;src:url(../../core/fonts/vazirmatn-arabic-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:VazL;src:url(../../core/fonts/vazirmatn-latin-wght-normal.woff2);font-weight:100 900}
+body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script><script src="films1.js"></script><script src="films2.js"></script><script src="films3.js"></script>
+<script>
+window.ready=Promise.all([400,500,650,700,850].flatMap(w=>[document.fonts.load(w+" 40px Vaz","سلام"),document.fonts.load(w+" 40px VazL","Hello 12")]));
+const q=new URLSearchParams(location.search);
+if(q.get("c")&&!q.get("still"))ready.then(()=>{const id=q.get("c"),s=performance.now()-1000*(+q.get("t")||0);(function f(n){R(id,((n-s)/1000)%FILMS[id].T);requestAnimationFrame(f)})(performance.now())});
+</script>

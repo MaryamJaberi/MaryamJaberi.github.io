@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tik-Tak — case study — Maryam Jaberi</title>
-<meta name="description" content="Case study: a pass-the-phone party game a group can start in ten seconds, offline, in nine languages, and the language-learning game that grew out of it.">
+<meta name="description" content="Case study: a pass-the-phone party game a group can start in ten seconds, with no account, in nine languages, and the language-learning game that grew out of it.">
 <link rel="canonical" href="https://maryamjaberi.github.io/case/dour.html">
 <link rel="alternate" hreflang="en" href="https://maryamjaberi.github.io/case/dour.html">
 <link rel="alternate" hreflang="fa" href="https://maryamjaberi.github.io/fa/case/dour.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maryamjaberi.github.io/case/dour.html">
 <meta property="og:title" content="Tik-Tak — case study — Maryam Jaberi">
-<meta property="og:description" content="Case study: a pass-the-phone party game a group can start in ten seconds, offline, in nine languages, and the language-learning game that grew out of it.">
+<meta property="og:description" content="Case study: a pass-the-phone party game a group can start in ten seconds, with no account, in nine languages, and the language-learning game that grew out of it.">
 <meta property="og:image" content="https://maryamjaberi.github.io/assets/img/en/dour.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0E1A">
@@ -33,7 +33,6 @@
 <linearGradient id="g-verse" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A4E33"/><stop offset="1" stop-color="#D2A273"/></linearGradient>
 <linearGradient id="g-park" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E8FA6"/><stop offset="1" stop-color="#6FD6C8"/></linearGradient>
 <linearGradient id="g-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B7FD9"/><stop offset="1" stop-color="#7FD0F2"/></linearGradient>
-<linearGradient id="g-darang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8284B"/><stop offset="1" stop-color="#E8A24A"/></linearGradient>
 </defs>
 
 <!-- Teamweather: a weather report for a team's inner climate -->
@@ -60,8 +59,6 @@
 <!-- Side by Side: Hamrah, find a companion -->
 <symbol id="i-park" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#g-park)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 38V11h8.5a7.5 7.5 0 0 1 0 15H17"/></g><path d="M36 33l3 3-3 3M12 9" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-side" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#g-side)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="4.5"/><circle cx="31" cy="15" r="4.5"/><path d="M9 37v-6a8 8 0 0 1 16 0v6M23 31a8 8 0 0 1 16 0v6"/></g><path d="M24 22.5c-1.6-1.6-4 .4-2 2.4L24 27l2-2.1c2-2-.4-4-2-2.4z" fill="#fff"/></symbol>
-<!-- Darang: Persian ambiguity & rewrite tool -->
-<symbol id="i-darang" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="url(#g-darang)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24h10c3 0 5-7 10-7h4"/><path d="M22 24c3 0 5 7 10 7h4"/><path d="M33 14l3 3-3 3M33 28l3 3-3 3"/></g><circle cx="12" cy="24" r="2.4" fill="#fff"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to the case study</a>
@@ -81,7 +78,7 @@
 <div class="title-row" style="margin-top:22px"><svg class="ic lg" aria-hidden="true"><use href="#i-tik"/></svg><p class="aka" style="margin:0">Live as Dour and Dour: Language</p></div>
 <h1>A party game that starts in ten seconds</h1>
 <p class="lede">How I designed Tik-Tak, a word-guessing game for one phone passed around the room, and then reused its core loop so language practice feels like a game night.</p>
-<div class="overview"><div><span>My role</span>Game and product design, spec, QA, release</div><div><span>Platform</span>Installable web app (PWA), works offline</div><div><span>Languages</span>Nine, from Persian to Ukrainian</div><div><span>Status</span>Live; playtests with real groups next</div></div>
+<div class="overview"><div><span>My role</span>Game and product design, spec, QA, release</div><div><span>Platform</span>Installable web app (PWA)</div><div><span>Languages</span>Nine, from Persian to Ukrainian</div><div><span>Status</span>Live; playtests with real groups next</div></div>
 <div class="phones-fig" style="margin-top:40px"><img src="../assets/img/en/dour.webp" alt="Tik-Tak" width="390" height="780"><img src="../assets/img/en/lang.webp" alt="Polyglot Party" width="390" height="780"></div>
 <div class="links" style="margin-top:20px"><a class="btn solid sm" href="https://maryamjaberi.github.io/Dour/">Play Tik-Tak</a><a class="textlink" href="https://maryamjaberi.github.io/Language-Learning-Party-Game/">Play Polyglot Party</a></div>
 </div>
@@ -93,16 +90,16 @@
 <section class="chapter" aria-labelledby="c3"><h2 id="c3">Decisions</h2><div class="body"><div class="decision"><div><b>Teams sit opposite each other</b>The phone always passes to the other team, so nobody needs telling whose turn it is.</div><div class="no"><b>Instead of</b>A turn indicator nobody reads mid-round.</div></div>
 <div class="decision"><div><b>Undo without pausing</b>A floating undo button fixes an accidental tap while the clock keeps running.</div><div class="no"><b>Instead of</b>A pause-and-confirm dialog that kills the round's energy.</div></div>
 <div class="decision"><div><b>Sound that doesn't stress</b>A soft wooden tick through the round (hence the name), and a short alarm only in the last five seconds.</div><div class="no"><b>Instead of</b>A constant beep that makes people anxious.</div></div>
-<div class="decision"><div><b>Difficulty as content</b>Easy single words, medium two-word terms, hard proverbs and idioms.</div><div class="no"><b>Instead of</b>Shorter timers for "hard", which only makes it frantic.</div></div>
+<div class="decision"><div><b>Difficulty as content</b>Easy single words, medium short terms, hard longer phrases, proverbs and idioms.</div><div class="no"><b>Instead of</b>Shorter timers for "hard", which only makes it frantic.</div></div>
 <div class="decision"><div><b>No account needed</b>Open and play. Cloud sign-in is optional, for keeping history.</div><div class="no"><b>Instead of</b>Sign-up first, which loses the group before round one.</div></div></div></section>
 <section class="chapter" aria-labelledby="c4"><h2 id="c4">Build and test</h2><div class="body"><p>I wrote rules, screens and edge cases as a spec, built it with AI coding tools, and tested every release against my own ten-scenario checklist: startup, sound, no repeated words, timer, turn handover, winner screen, mobile layout, pause and reset, install, and offline play.</p>
 <p>Writing the checklist before the build meant every bug report pointed to a scenario, and every fix could be checked against the same one.</p></div></section>
 <section class="chapter" aria-labelledby="c5"><h2 id="c5">Polyglot Party</h2><div class="body"><p>Guessing a word from a teammate's description is exactly what a language learner needs to practise. So I rebuilt the loop as Polyglot Party:</p>
-<ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A1 to C1.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
-<p>The next design problem is difficulty: I'm specifying an adaptive algorithm that makes cards harder or easier per player, so rounds stay close.</p></div></section>
-<section class="chapter" aria-labelledby="c6"><h2 id="c6">Result and next</h2><div class="body"><p>Both games are live as installable web apps, and Dour is also available on <a class="textlink" href="https://play.google.com/store/apps/details?id=com.solonovate.dour" target="_blank" rel="noopener">Google Play</a>. Next come structured playtests with real groups, measuring:</p>
+<ul><li>Cards with real vocabulary and phrases, levelled by CEFR from A0 to C2.</li><li>Up to four learning languages at once, so a mixed group can play together.</li><li>Group, two-player duel and solo modes, with spaced review of mistakes.</li><li>A freemium model where the free version keeps most features; I wrote the revenue model and the epics with user stories.</li></ul>
+<p>In solo mode, an adaptive engine now makes cards harder or easier for the player. The next step is testing with real groups.</p></div></section>
+<section class="chapter" aria-labelledby="c6"><h2 id="c6">Result and next</h2><div class="body"><p>Both games are live as installable web apps, and Polyglot Party (Dour: Language) is also available on <a class="textlink" href="https://play.google.com/store/apps/details?id=com.solonovate.dour" target="_blank" rel="noopener">Google Play</a>. A Tik-Tak game keeps going if the connection drops, but opening it with no connection does not work yet; that is the next build step. After it come structured playtests with real groups, measuring:</p>
 <ul><li>Rounds per session, and how many groups play again within a week.</li><li>How often undo is used, and where: a map of where taps go wrong.</li><li>The round where players stop, to tune length and difficulty.</li></ul>
-<div class="beta-box"><b>Join the Android closed test (Dour)</b><ol><li>First, join the tester group: <a href="https://groups.google.com/g/language-learning-party-game-dour" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour" target="_blank" rel="noopener">Join on Android</a> · <a href="https://play.google.com/apps/testing/io.github.maryamjaberi.dour" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
+<div class="beta-box"><b>Join the Android closed test of Tik-Tak (Dour)</b><ol><li>First, join the tester group: <a href="https://groups.google.com/g/language-learning-party-game-dour" target="_blank" rel="noopener">Google Group</a></li><li>Then join the test: <a href="https://play.google.com/store/apps/details?id=io.github.maryamjaberi.dour" target="_blank" rel="noopener">Join on Android</a> · <a href="https://play.google.com/apps/testing/io.github.maryamjaberi.dour" target="_blank" rel="noopener">Join on the web</a></li></ol></div>
 <h3>What I'd do differently</h3><p>I added nine languages before testing with a single group, and word lists of uneven quality are now a risk. Next time I'd prove the loop in one or two languages first, then expand.</p></div></section>
 <div class="next-case"><p class="small">Next case study</p><h2 style="margin:0 0 16px"><a href="chrono-atlas.html" style="text-decoration:none">From the Big Bang to 1,000 years ahead</a></h2><a class="textlink" href="chrono-atlas.html">Read it</a></div>
 </div>
