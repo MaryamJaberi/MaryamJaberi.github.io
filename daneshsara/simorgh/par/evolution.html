@@ -68,75 +68,18 @@
 <style>
 :root{
   direction:rtl;
-  --lajvard:#1B3A6B;
-  --firuze:#177E82;
-  --shangarf:#B5301F;
-  --zar:#B8862B;
-  --ground:#EDEEF1;
-  --surface:#F7F8FA;
-  --surface-2:#E3E6EC;
-  --line:#C9CFDA;
-  --text:#141A24;
-  --muted:#5A657A;
-  --mafia:#B5301F;
-  --city:#177E82;
-  --indie:#B8862B;
-  --paper:#F7F8FA;
-  --ink:#141A24;
-  --ink-2:#394357;
-  --ink-3:#5A657A;
-  --surface-subtle:#E3E6EC;
-  --line-strong:#B8C0CE;
-  --primary:#177E82;
-  --shadow:0 1px 2px rgba(20,26,36,.06),0 8px 24px rgba(20,26,36,.07);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --lajvard:#7FA8E0;
-    --firuze:#4CC5C9;
-    --shangarf:#E8705C;
-    --zar:#E0B457;
-    --ground:#0E1218;
-    --surface:#151B24;
-    --surface-2:#1D2532;
-    --line:#2C3646;
-    --text:#E7EBF2;
-    --muted:#94A0B4;
-    --mafia:#E8705C;
-    --city:#4CC5C9;
-    --indie:#E0B457;
-    --paper:#151B24;
-    --ink:#E7EBF2;
-    --ink-2:#C6D0DF;
-    --ink-3:#94A0B4;
-    --surface-subtle:#1D2532;
-    --line-strong:#3B475C;
-    --primary:#4CC5C9;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  }
-}
-:root[data-theme="dark"]{
-  --lajvard:#7FA8E0;
-  --firuze:#4CC5C9;
-  --shangarf:#E8705C;
-  --zar:#E0B457;
-  --ground:#0E1218;
-  --surface:#151B24;
-  --surface-2:#1D2532;
-  --line:#2C3646;
-  --text:#E7EBF2;
-  --muted:#94A0B4;
-  --mafia:#E8705C;
-  --city:#4CC5C9;
-  --indie:#E0B457;
-  --paper:#151B24;
-  --ink:#E7EBF2;
-  --ink-2:#C6D0DF;
-  --ink-3:#94A0B4;
-  --surface-subtle:#1D2532;
-  --line-strong:#3B475C;
-  --primary:#4CC5C9;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  --lajvard:var(--sm-ac,#5B4B8A);
+  --firuze:var(--primary,#0A6B60);
+  --shangarf:var(--err,#9F1239);
+  --zar:var(--sm-gold,#B07A22);
+  --ground:var(--paper);
+  --surface-2:var(--surface-subtle);
+  --text:var(--ink);
+  --muted:var(--ink-2);
+  --mafia:var(--err,#9F1239);
+  --city:var(--primary,#0A6B60);
+  --indie:var(--sm-gold,#B07A22);
+  --shadow:0 2px 12px rgba(28,25,21,.05);
 }
 html{direction:rtl;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
@@ -580,58 +523,26 @@ footer.site p{margin:0 0 8px}
 </head>
 <body>
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>تحول میز مافیای پیوستهٔ ایران (صفویه و مشروطه تا ۱۴۰۵ و ۵ آینده)</b></span></nav><script src="../../core/nav.js" defer></script>
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
+<header class="hero" style="background:var(--surface);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="padding:18px 18px 12px">
+    <div class="hero-top" style="align-items:center;gap:10px">
       <div>
-        <div class="kicker-row">
-          <span class="kicker">روایت پیوسته: صفویه و مشروطه تا آذر ۱۴۰۵ + ۵ آینده</span>
-          <span class="kicker gold">۱۱۴۰ ترنسکریپت از ۱۰ کانال · نظریهٔ بازی و آزمایشگاه ۲۰۰ شهروند</span>
-        </div>
-        <h1>مافیا در ایران از کجا آمد و چطور میز را عوض کنیم؟</h1>
-        <p class="dek">
-          روی این میزِ زنده، تبار پیوستهٔ <strong>مافیای جمهوری اسلامی</strong> را از شبکهٔ مالی–فقهیِ در سایه (صفویه، مشروطه، رضاشاه، مصدق و پهلوی دوم) تا تسخیر دولت در ۱۳۵۷، آبان ۹۸، جنگ‌های ۱۴۰۴–۱۴۰۵ و <strong>۵ میز احتمالی آینده</strong> قدم‌به‌قدم دنبال کنید.
-        </p>
+        <h1 style="margin:0 0 4px;font-size:clamp(1.6rem,3.4vw,2.2rem)">تاریخِ ۱۰۰ سالهٔ میز مافیا و ۵ آیندهٔ ایران</h1>
+        <p class="dek" style="margin:0;font-size:.88rem;line-height:1.75">از صفویه و مشروطه تا ۱۳۵۷، آبان ۹۸، ۲۸ جنگ و امروز ۱۴۰۵ — هر ایستگاه را بزن تا ترکیب میز را ببینی.</p>
       </div>
-      <div class="hero-actions">
-        <a href="../index.html" class="btn">← خانهٔ سیمرغ</a>
-        <a href="../sim.html" class="btn primary">▶ بازی سه‌حالتهٔ شهر</a>
-        <button id="btnMethod" type="button" class="btn">منابع و روش‌شناسی (۱۱۴۰ ترنسکریپت)</button>
+      <div class="hero-actions" style="flex:none">
+        <span id="kpiTotalRoles" hidden></span>
+        <button id="btnMethod" type="button" class="btn" style="border-radius:999px;font-size:.78rem">روش‌شناسی و منابع</button>
       </div>
     </div>
 
-    <div class="kpi-strip">
-      <div class="kpi-cell"><div class="k">ایستگاه‌های زمانی و آینده</div><div class="v num">۱۵ + ۵ = ۲۰</div><div class="sub">۱۵ مقطع تاریخی (صفویه و مشروطه تا ۱۴۰۵) + ۵ آینده</div></div>
-      <div class="kpi-cell"><div class="k">پشتوانهٔ دیتابیس سیمرغ</div><div class="v num">۱۱۴۰ ترنسکریپت</div><div class="sub">۱۰ کانال (از جمله کل پادکست فیوز) + ویکی تاریخ و روان</div></div>
-      <div class="kpi-cell"><div class="k">نقش‌های اجتماعی–تاریخی</div><div class="v num" id="kpiTotalRoles">—</div><div class="sub">مافیای در سایه، مافیای حاکم، ۴۷ نقش امروز و نهادهای آینده</div></div>
-      <div class="kpi-cell"><div class="k">شفافیت و چندصدایی</div><div class="v" style="font-size:1.12rem;padding-top:4px">🟢 مستند · 🟡 برآورد · 🔵 مدل</div><div class="sub">اختلاف‌نظرهای تاریخی با نام گوینده و پیوند مستقیم ویدیو</div></div>
-    </div>
-
-    <div class="act-ribbon" aria-label="سه پردهٔ داستان">
-      <button type="button" class="act-card" style="--ac:var(--mafia)" data-wp="shadow-roots">
-        <small>پردهٔ ۱ · ریشه در سایه (پیش از ۵۷)</small>
-        <b>آدم‌های مافیا از کجا آمدند؟</b>
-        <span>از خمس و حوزهٔ قم در عصر رضاشاه تا سه‌بال عصر مصدق و اتحاد سرخ‌وسیاه.</span>
-      </button>
-      <button type="button" class="act-card" style="--ac:var(--lajvard)" data-wp="today-lock">
-        <small>پردهٔ ۲ · تسخیر، جنگ‌ها و قفل ۱۴۰۵</small>
-        <b>چطور کارتلِ امروز شکل گرفت و قفل شد؟</b>
-        <span>از ۱۳۵۷ و آبان ۹۸ تا ۲۸ جنگ ایران و جهان و میز ۴۷ نقشیِ امروز.</span>
-      </button>
-      <button type="button" class="act-card" style="--ac:var(--city)" data-wp="mech-design">
-        <small>پردهٔ ۳ · شکستن قفل و ۵ آینده</small>
-        <b>کدام ۱۰ نهادِ مدنی قواعد بازی را برمی‌گرداند؟</b>
-        <span>آزمون زندهٔ ۲۰۰ شهروند، مونت‌کارلو و ۵ سناریوی پساجنگ.</span>
-      </button>
-    </div>
-
-    <nav class="tabs" role="tablist" aria-label="فصل‌های اطلس">
-      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">فصل ۱ · میزِ مافیا در هر دوره</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">فصل ۲ · آبان ۹۸ و ۲۸ جنگ ایران و جهان</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">فصل ۳ · چرا وضع موجود قفل است؟</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">فصل ۴ · آزمایشگاه ۲۰۰ شهروند</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">فصل ۵ · مسیر تاریخی و عمر نقش‌ها</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">فصل ۶ · جمعیت، مقایسه و ۵ آینده</button>
+    <nav class="tabs" role="tablist" aria-label="بخش‌های اطلس تاریخ" style="padding:12px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="venn">میز مافیا (۲۰ ایستگاه)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wars">آبان ۹۸ و ۲۸ جنگ</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="systems">چرا وضع موجود قفل است؟</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="abm">آزمایشگاه ۲۰۰ شهروند</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="lifecycle">عمر نقش‌ها</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="compare">مقایسه و ۵ آینده</button>
     </nav>
   </div>
 </header>
@@ -644,19 +555,17 @@ footer.site p{margin:0 0 8px}
     <!-- Era Filter & Timeline Scrubber -->
     <div class="evo-panel evo-panel-tight">
       <div class="row-bar">
-        <div class="chips" id="eraFilters">
+        <div class="chips" id="eraFilters" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none">
           <button class="chip" aria-pressed="true" data-ef="all">همه (۲۰)</button>
-          <button class="chip" aria-pressed="false" data-ef="shadow">مافیای در سایه (پیش از ۵۷)</button>
-          <button class="chip" aria-pressed="false" data-ef="king">عصر پهلوی و مشروطه</button>
-          <button class="chip" aria-pressed="false" data-ef="leader">رهبران ج.ا</button>
-          <button class="chip" aria-pressed="false" data-ef="president">رؤسای جمهور</button>
-          <button class="chip" aria-pressed="false" data-ef="protest">اعتراضات و جنگ</button>
+          <button class="chip" aria-pressed="false" data-ef="shadow">پیش از ۵۷</button>
+          <button class="chip" aria-pressed="false" data-ef="leader">دوران ج.ا</button>
+          <button class="chip" aria-pressed="false" data-ef="protest">اعتراض و جنگ</button>
           <button class="chip gold-dash" aria-pressed="false" data-ef="future">۵ میز آینده</button>
         </div>
-        <div class="chips">
-          <button id="btnPrevEra" type="button" class="btn">‹ قبلی</button>
-          <button id="btnPlayTour" type="button" class="btn primary">▶ پخش داستانِ تحول مافیا</button>
-          <button id="btnNextEra" type="button" class="btn">بعدی ›</button>
+        <div class="chips" style="flex:none">
+          <button id="btnPrevEra" type="button" class="btn" style="border-radius:999px">‹ قبلی</button>
+          <button id="btnPlayTour" type="button" class="btn primary" style="border-radius:999px">▶ پخش داستان</button>
+          <button id="btnNextEra" type="button" class="btn" style="border-radius:999px">بعدی ›</button>
         </div>
       </div>
 

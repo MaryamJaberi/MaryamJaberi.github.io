@@ -101,8 +101,22 @@ body{
 .sm-btn.pri:hover{filter:brightness(1.08)}
 .sm-btn.teal{background:var(--sm-teal);border-color:var(--sm-teal);color:#fff !important}
 
-/* Harmonize legacy oversized headings on par/* pages */
-.hero h1{font-size:clamp(1.8rem,4.2vw,2.75rem) !important;line-height:1.28 !important}
+/* Harmonize legacy oversized headings, unify tab/button accent across ALL Simorgh pages, hide duplicate legacy footers */
+.hero h1, main h1{font-size:clamp(1.65rem,3.6vw,2.35rem) !important;line-height:1.28 !important}
+.wrap{max-width:1100px !important}
+#ds-story-finale, footer.site{display:none !important}
+.tabs .tab[aria-selected="true"],
+.tabs .tab-btn[aria-selected="true"],
+.studio-tabs .stab[aria-selected="true"]{
+  background:var(--sm-ac) !important;
+  border-color:var(--sm-ac) !important;
+  color:#fff !important;
+}
+.tabs .tab, .tabs .tab-btn, .studio-tabs .stab{
+  border-radius:999px !important;
+  font-size:.82rem !important;
+  padding:6px 14px !important;
+}
 @media(max-width:640px){
   .sm-next-box{padding:15px}
 }
