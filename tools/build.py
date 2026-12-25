@@ -22,7 +22,7 @@ BETA_WEB = "https://play.google.com/apps/testing/io.github.maryamjaberi.dour"
 URL = {
     "tw": "wellbeing-check/", "planet": "iran-myth-atlas/", "tik": SITE + "Dour/",
     "poly": SITE + "Language-Learning-Party-Game/", "bazaar": "daneshsara/", "night": "mafia/",
-    "verse": SITE + "ganjoor-no/", "side": "https://index-alpha-one-81.vercel.app/", "darang": "darang/",
+    "verse": SITE + "ganjoor-no/", "side": "https://index-alpha-one-81.vercel.app/",
 }
 URL_CHRONO = SITE + "earth-through-time/"
 URL_TABAR = "daneshsara/tabar/"
@@ -36,18 +36,18 @@ CODE = {
 EN = dict(
     lang="en", dir="ltr", other="fa", other_label="فا", other_name="فارسی",
     title="Maryam Jaberi — Product Manager & Product Designer, Rotterdam",
-    desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; ten products of her own.",
+    desc="Maryam Jaberi, Product Manager and Product Designer in Rotterdam. Six years in product at search, streaming and education platforms with millions of users; nine products of her own.",
     skip="Skip to selected work",
     nav=dict(work="Work", how="How I work", xp="Experience", cv="CV", contact="Contact"),
     names=dict(tw="Teamweather", planet="Myth & Time Atlas", tik="Tik-Tak", poly="Polyglot Party",
                bazaar="Knowledge Bazaar", night="Night Shift", verse="Slow Verse", side="Side by Side",
-               darang="Pause", park="ParkShare"),
+               park="ParkShare"),
     kicker="Product Manager & Product Designer · Rotterdam",
     h1="I turn fuzzy ideas into <em>products people use.</em>",
     lede="Six years in product at search, streaming and education platforms with millions of users. These days I also build the first version myself, so a team can test an idea instead of debating it.",
     cta_work="Explore selected work", cta_cv="Download CV",
     avail="Open to Product Owner, PM & Product Designer roles · EU work permit",
-    dock_title="10 products I built",
+    dock_title="9 products I built",
     home_caption="Click any app to open it.",
     sky_caption="Rotterdam sky, live",
     copy_email="Copy email", copied="Copied!",
@@ -111,11 +111,10 @@ EN = dict(
     ],
     open_ganjoor="Open Ganjoor No", open_danesh="Open Daneshsara", open_simorgh="Simorgh",
     more_h="Product lab",
-    more_p="Four more live and code-only experiments — from full-stack Next.js community software to browser-native AI tools and neighbourly parking.",
+    more_p="Three more live and code-only experiments — from full-stack Next.js community software to a Mafia narrator's assistant and neighbourly parking.",
     more=[
         ("night", "Miz Khoda", "The Mafia narrator's assistant, all on one phone: deal roles, run the night, count the votes. 19 ready scenarios for 6 to 18 players, or build your own."),
         ("side", "Hamrah", "Find someone to work, learn or go out with — body doubling, language exchange and mentorship. Live MVP built with Next.js and Supabase; the next six releases are specified."),
-        ("darang", "Darang", "Paste one short Persian sentence, see every unintended reading with its ambiguity type, pick what you meant, and get two clean rewrites. Runs in the browser with your own API key."),
         ("park", "ParkShare", "A simple web app for one residential building: neighbours lend each other a parking spot for a few hours or days, for example for a guest. Booking is instant, with no approval step; owners set the limits, and a spot can be released early with one tap. A first version is built; next come the first residents."),
     ],
     how_h="How I work",
@@ -130,7 +129,7 @@ EN = dict(
             ("Design", ["UX research and usability testing", "Information architecture", "Data visualisation and information design", "Service and game design", "Prototyping"]),
             ("Education", ["MSc Industrial Engineering, 2023", "Google UX Design certificate", "IBM Product Manager certificate", "Agile and Scrum, IBM / SkillUp"])],
     jobs=[("2022 – now", "Independent product and game designer", "Rotterdam",
-           "Built ten products of my own: nine are live, one is built and shared as code. Founded SoloNovate to offer Teamweather to Dutch organisations."),
+           "Built nine products of my own: eight are live, one is built and shared as code. Founded SoloNovate to offer Teamweather to Dutch organisations."),
           ("2020 – 2022", "Product Manager, Search", "Hamrahe Aval (MCI), 1,000+ employees",
            "Led the shopping-search roadmap. Started Persian speech recognition from zero with 3,000 hours of validated audio. Onboarded 1,000+ retailers, launched answer boxes on 20+ services (+10% correct clicks) and cut cross-team release errors by 10%."),
           ("2018 – 2020", "Associate Product Manager", "Arshan Media (GapFilm)",
@@ -145,18 +144,18 @@ EN = dict(
 FA = dict(
     lang="fa", dir="rtl", other="en", other_label="EN", other_name="English",
     title="مریم جابری — مدیر محصول و طراح محصول، روتردام",
-    desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و ده محصول از خودش.",
+    desc="مریم جابری، مدیر محصول و طراح محصول در روتردام. شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش با میلیون‌ها کاربر؛ و نُه محصول از خودش.",
     skip="رفتن به نمونه‌کارها",
     nav=dict(work="کارها", how="روش کار", xp="سابقه", cv="رزومه", contact="تماس"),
     names=dict(tw="هوای تیم", planet="اطلس ایران‌زمین و زمان", tik="تیک‌تاک", poly="مهمانی زبان‌ها",
                bazaar="بازارچهٔ دانش", night="شب‌گردان", verse="شعرِ آهسته", side="شانه‌به‌شانه",
-               darang="درنگ", park="پارک‌شر"),
+               park="پارک‌شر"),
     kicker="مدیر محصول و طراح محصول · روتردام",
     h1="ایده‌های مبهم را به <em>محصولی واقعی</em> تبدیل می‌کنم.",
     lede="شش سال کار محصول در جست‌وجو، ویدیوی آنلاین و آموزش، با میلیون‌ها کاربر. این روزها نسخهٔ اول را هم خودم می‌سازم تا تیم به‌جای بحث دربارهٔ ایده، خودِ ایده را آزمایش کند.",
     cta_work="دیدن نمونه‌کارها", cta_cv="دانلود رزومه",
     avail="آمادهٔ همکاری در نقش‌های PO، مدیر محصول و طراح محصول · اجازهٔ کار در اروپا",
-    dock_title="۱۰ محصولی که ساخته‌ام",
+    dock_title="۹ محصولی که ساخته‌ام",
     home_caption="روی هر محصول بزنید تا باز شود.",
     sky_caption="آسمان زندهٔ روتردام",
     copy_email="کپی ایمیل", copied="کپی شد!",
@@ -220,11 +219,10 @@ FA = dict(
     ],
     open_ganjoor="باز کردن گنجور نو", open_danesh="باز کردن دانش‌سرا", open_simorgh="ویکی سیمرغ",
     more_h="آزمایشگاه محصول",
-    more_p="چهار تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا ابزار هوش مصنوعی در مرورگر و پارکینگ همسایگی.",
+    more_p="سه تجربهٔ زنده و کدباز دیگر — از پلتفرم فول‌استک Next.js تا دستیار گردانندهٔ مافیا و پارکینگ همسایگی.",
     more=[
         ("night", "میز خدا", "دستیار گردانندهٔ مافیا، همه روی یک گوشی: پخش نقش، اجرای شب، شمارش رأی. ۱۹ سناریوی آماده برای ۶ تا ۱۸ نفر، یا سناریوی خودتان."),
         ("side", "همراه", "کسی را پیدا کنید که با او کار کنید، زبان تمرین کنید یا منتور بگیرید. نسخهٔ اول زنده با Next.js و Supabase ساخته شده؛ شش انتشار بعدی مستند شده‌اند."),
-        ("darang", "درنگ", "یک جملهٔ کوتاه فارسی بنویسید تا خوانش‌های پنهان و نوع ابهام آن را نشان دهد؛ منظورتان را انتخاب کنید و دو بازنویسی روشن بگیرید. مستقیم در مرورگر و با کلید خودتان."),
         ("park", "ParkShare", "وب‌اپی ساده برای یک ساختمان مسکونی: همسایه‌ها جای پارکشان را برای چند ساعت یا چند روز، مثلاً برای مهمان، به هم قرض می‌دهند. رزرو فوری است و تأیید کسی لازم ندارد؛ صاحب جا محدودیت‌ها را تعیین می‌کند و اگر کار زودتر تمام شود، جا با یک ضربه آزاد می‌شود. نسخهٔ اول ساخته شده و قدم بعدی، اولین ساکنان است."),
     ],
     how_h="روش کار من",
@@ -239,7 +237,7 @@ FA = dict(
             ("مهارت‌های طراحی", ["پژوهش کاربر و تست کاربردپذیری", "معماری اطلاعات", "مصورسازی داده و طراحی اطلاعات", "طراحی خدمت و بازی", "نمونه‌سازی"]),
             ("تحصیلات", ["کارشناسی ارشد مهندسی صنایع، ۲۰۲۳", "گواهی طراحی UX گوگل", "گواهی مدیر محصول IBM", "اجایل و اسکرام، IBM / SkillUp"])],
     jobs=[("۲۰۲۲ تا امروز", "طراح مستقل محصول و بازی", "روتردام",
-           "ده محصول از خودم ساخته‌ام: نُه‌تا زنده و منتشرشده‌اند و یکی ساخته شده و کدش در دسترس است. SoloNovate را راه انداختم تا هوای تیم را به سازمان‌های هلندی عرضه کنم."),
+           "نُه محصول از خودم ساخته‌ام: هشت‌تا زنده و منتشرشده‌اند و یکی ساخته شده و کدش در دسترس است. SoloNovate را راه انداختم تا هوای تیم را به سازمان‌های هلندی عرضه کنم."),
           ("۲۰۲۰ تا ۲۰۲۲", "مدیر محصول جست‌وجو", "همراه اول، بیش از ۱۰۰۰ کارمند",
            "نقشهٔ راه جست‌وجوی خرید را رهبری کردم. تشخیص گفتار فارسی را از صفر با ۳۰۰۰ ساعت صدای اعتبارسنجی‌شده شروع کردم. بیش از ۱۰۰۰ فروشنده را وارد کردم، جعبه‌های پاسخ را در بیش از ۲۰ سرویس راه انداختم (۱۰٪ کلیک درست بیشتر) و خطاهای انتشار بین‌تیمی را ۱۰٪ کم کردم."),
           ("۲۰۱۸ تا ۲۰۲۰", "Associate Product Manager", "آرشان مدیا (گپ‌فیلم)",
@@ -320,11 +318,11 @@ from datetime import date, datetime, timedelta
 
 PULSE = json.loads((ROOT / "assets/pulse.json").read_text(encoding="utf-8")) if (ROOT / "assets/pulse.json").exists() else {"start": "2026-10-26", "rows": {}}
 LOOM_START = date.fromisoformat(PULSE["start"])
-LOOM_ROWS = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "darang", "park"]
+LOOM_ROWS = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "park"]
 # knot colours on the dark field: (few changes, many changes)
 KNOT = {"tw": ("#F7C04A", "#EE6F7C"), "planet": ("#8A8FF0", "#C3A8FF"), "tik": ("#F0509E", "#C59BFF"),
         "poly": ("#FF9A3C", "#F2457F"), "bazaar": ("#3FA982", "#8EE0B8"), "night": ("#9A7BE0", "#F2D06B"),
-        "verse": ("#B98258", "#E8C49A"), "side": ("#4A9EE8", "#9ADDF7"), "darang": ("#C84266", "#F0B864"),
+        "verse": ("#B98258", "#E8C49A"), "side": ("#4A9EE8", "#9ADDF7"),
         "park": ("#3FB6C9", "#9DE8EE")}
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 FA_MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
@@ -493,7 +491,7 @@ def home_page(t):
     out.append(f'<a class="skip" href="#work">{t["skip"]}</a>')
     out.append(nav(t, rel, "./", "fa/" if L == "en" else "../"))
     # hero
-    order = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "darang", "park"]
+    order = ["tw", "planet", "tik", "poly", "bazaar", "night", "verse", "side", "park"]
     def app_href(k):
         if k in NO_LIVE: return "#more"
         u = URL[k]
@@ -519,7 +517,7 @@ def home_page(t):
 <div class="dock-grid">
 {chr(10).join(dock_items)}
 </div>
-<p class="dock-foot"><span>{t["home_caption"]}</span><span>{"9 live · 1 code" if L == "en" else "۹ زنده · ۱ کد"}</span></p>
+<p class="dock-foot"><span>{t["home_caption"]}</span><span>{"8 live · 1 code" if L == "en" else "۸ زنده · ۱ کد"}</span></p>
 </div>
 </div>
 </div>
@@ -967,7 +965,7 @@ MOVED = {
     "earth-through-time": "earth-through-time", "earth-through-time-new": "earth-through-time", "chrono-atlas": "earth-through-time",
     "ganjoor-no": "ganjoor-no", "ganjoor-no-new": "ganjoor-no",
     "wellbeing-check": "wellbeing-check", "daneshsara": "daneshsara", "psychology-wiki": "psychology-wiki",
-    "darang": "darang", "iran-myth-atlas": "iran-myth-atlas", "simorgh": "daneshsara/simorgh",
+    "iran-myth-atlas": "iran-myth-atlas", "simorgh": "daneshsara/simorgh",
 }
 
 
@@ -985,7 +983,7 @@ def projects():
     en_p["bazaar"] = ("Daneshsara", "Interlinked Persian knowledge wikis across psychology, sociology, Tabar & genetics, philosophy, linguistics and history — plus public Simorgh, Iran and Sakht-e-Iran layers, with graded sources.")
     fa_p["bazaar"] = ("دانش‌سرا", "ویکی‌های به‌هم‌پیوستهٔ فارسی در روان‌شناسی، جامعه، تبار و ژنتیک، فلسفه، زبان‌شناسی و تاریخ، به همراه لایه‌های عمومی سیمرغ، ایران و ساخت ایران با منابع درجه‌بندی‌شده.")
     out = []
-    for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "darang", "park"]:
+    for k in ["tw", "tik", "poly", "planet", "bazaar", "night", "verse", "side", "park"]:
         u = URL.get(k)
         rec = {
             "key": k,

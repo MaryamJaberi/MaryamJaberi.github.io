@@ -10,7 +10,6 @@ const FLOWS={
  planet:['earth-through-time/',['۶۶ میلیون','انسان‌ها','پخش']],
  nightshift:['mafia/',['ورود و راه‌اندازی مسابقه']],
  teamweather:['wellbeing-check/',['Probeer de scan zelf']],
- darang:['darang/',['یک نمونهٔ آماده ببین']],
  slowverse:['ganjoor-no/',['مشاهده همه']],
 };
 (async()=>{const b=await chromium.launch();const out={};
