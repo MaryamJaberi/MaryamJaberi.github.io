@@ -243,13 +243,13 @@ def build_iran_layer2():
             need_msg = (
                 f'در رشتهٔ <b>{E(d["name"])}</b> هنوز دادهٔ آماریِ کافی در لایهٔ ایران ثبت نشده'
                 + (' (و ویکی پایهٔ این رشته هم در لایهٔ ۱ هنوز جای خالی دارد).' if not d['has_l1'] else '.')
-                + ' <a href="../core/hamyari.html#intake">ثبت داده یا منبع برای این جای خالی ←</a>'
+                + ' <a href="../core/hamyari.html#intake">یادداشت داده یا منبع برای این جای خالی ←</a>'
             )
             body += f'<div class="gap-box" style="margin-top:10px">{need_msg}</div>'
 
         body += (
             f'<div class="chip-links" style="margin-top:10px">'
-            f'<a href="../core/library.html?disc={did}#needs">📥 قفسه، جاهای خالی و آپلود منبع ({E(d["name"])}) ←</a>'
+            f'<a href="../core/library.html?disc={did}#needs">📚 قفسه و جاهای خالی ({E(d["name"])}) ←</a>'
             f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان مورد نیاز و معرفی ({E(d["name"])}) ←</a>'
             f'</div>'
         )
@@ -303,9 +303,9 @@ def build_iran_layer2():
     <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="problems.html">فصل بعد: لایهٔ ۳ (مشکل‌های امروز ما) ←</a>
   </div>
   <h2>کدام عددهای ایران هنوز خالی‌اند و چطور با هم کاملشان کنیم؟</h2>
-  <p class="ds-finale-lead">همانطور که در نمودار بالا دیدی، در ۸ رشتهٔ کلیدی (حقوق، اقتصاد، محیط‌زیست، سلامت، آموزش، فناوری، سیاست‌گذاری و روابط بین‌الملل) هنوز آمار و پژوهشِ کافی دربارهٔ ایران نداریم. هر گزارش رسمی، مقاله یا سخنرانیِ معتبری داری همین‌جا به قفسه اضافه کن:</p>
+  <p class="ds-finale-lead">همانطور که در نمودار بالا دیدی، در ۸ رشتهٔ کلیدی (حقوق، اقتصاد، محیط‌زیست، سلامت، آموزش، فناوری، سیاست‌گذاری و روابط بین‌الملل) هنوز آمار و پژوهشِ کافی دربارهٔ ایران نداریم. فهرست چیزهایی که کم داریم اینجاست:</p>
   <div class="ds-finale-cta">
-    <a class="ds-fbtn pri" href="../core/library.html?disc=econ#needs">📥 آپلود گزارش، کتاب یا سخنرانی دربارهٔ ایران</a>
+    <a class="ds-fbtn pri" href="../core/library.html?disc=econ#needs">📚 گزارش، کتاب و سخنرانی‌هایی که دربارهٔ ایران کم داریم</a>
     <a class="ds-fbtn" href="../core/library.html?disc=econ#talent">👥 معرفی پژوهشگر و متخصصِ داده‌های ایران</a>
     <a class="ds-fbtn" href="problems.html">ادامهٔ داستان: لایهٔ ۳ (مشکل‌های امروز ایران) ←</a>
   </div>
@@ -620,18 +620,18 @@ def build_problems_layer3():
                 f'<div class="gap-box" style="margin-top:10px">'
                 f'<b>اولویتِ جای خالی علمی:</b> این آسیب‌ها مستقیماً به رشتهٔ <b>{E(d["name"])}</b> تعلق دارند، اما هنوز ویکیِ پایهٔ این رشته در لایهٔ ۱ و پروندهٔ کاملش در لایهٔ ۲ ساخته نشده است. '
                 f'با توجه به شدت این گره‌ها، ساختن ویکی و داده‌های <b>{E(d["name"])}</b> در اولویت بعدی است. '
-                f'<a href="../core/hamyari.html#intake">پیشنهاد یا منبع برای این رشته ثبت کن ←</a></div>'
+                f'<a href="../core/hamyari.html#intake">پیشنهاد یا منبعی برای این رشته یادداشت کن ←</a></div>'
             )
         elif not cards:
             gap_html = (
                 f'<div class="gap-box">هنوز آسیبِ مستقلی در این دسته ثبت نشده است. '
-                f'<a href="../core/hamyari.html#intake">ثبت مشکل یا آسیب واقعی مردم در {E(d["name"])} ←</a></div>'
+                f'<a href="../core/hamyari.html#intake">یادداشت مشکل یا آسیب واقعی مردم در {E(d["name"])} ←</a></div>'
             )
 
         disc_actions = (
             f'<div class="chip-links" style="margin-top:10px">'
             f'<a href="../sakht/fields.html#d-{did}">🛠️ راه‌حل و صندلیِ {E(d["name"])} در لایهٔ ۴ ←</a>'
-            f'<a href="../core/library.html?disc={did}#needs">📥 آپلود منابعِ خالی ({E(d["name"])}) ←</a>'
+            f'<a href="../core/library.html?disc={did}#needs">📚 منابعی که کم داریم ({E(d["name"])}) ←</a>'
             f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان مورد نیاز ({E(d["name"])}) ←</a>'
             f'</div>'
         )
@@ -660,16 +660,16 @@ def build_problems_layer3():
         )
 
     lib_sec = f'''
-<section id="ds-story-finale" class="ds-finale" aria-label="ثبت مشکل مردم ایران و دعوت به همکاری">
+<section id="ds-story-finale" class="ds-finale" aria-label="یادداشت مشکل مردم ایران و دعوت به همکاری">
   <div class="ds-finale-top">
     <span class="ds-finale-kick">فصلِ پایانی · صدای مردم ایران، منابع خالی و رفتن به راه‌حل</span>
     <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="../sakht/fields.html">فصل بعد: لایهٔ ۴ (راه‌حل و ساخت فردا) ←</a>
   </div>
-  <h2>کدام گرهِ واقعیِ زندگی در ایران هنوز در این صفحه نیست؟ تو بنویس تا به نقشه اضافه شود</h2>
-  <p class="ds-finale-lead">مشکل‌هایی که مردم همین امروز در کوچه، خانه، مدرسه، بیمارستان و بازار تجربه می‌کنند، اولویتِ ساخت علم و قانون در دانش‌سرا را تعیین می‌کنند. هم می‌توانی همین‌جا کتاب/گزارش آپلود کنی و هم یک گرهِ جدید را بی‌نام ثبت کنی:</p>
+  <h2>کدام گرهِ واقعیِ زندگی در ایران هنوز در این صفحه نیست؟ تو چه می‌بینی؟</h2>
+  <p class="ds-finale-lead">مشکل‌هایی که مردم همین امروز در کوچه، خانه، مدرسه، بیمارستان و بازار تجربه می‌کنند، اولویتِ ساخت علم و قانون در دانش‌سرا را تعیین می‌کنند. می‌توانی ببینی چه کتاب و گزارشی کم داریم، یا یک گرهِ جدید را برای خودت یادداشت و کپی کنی. این سایت هنوز راهی برای فرستادن ندارد و نوشته‌ات روی دستگاه خودت می‌ماند:</p>
   <div class="ds-finale-cta">
-    <a class="ds-fbtn pri" href="../core/hamyari.html#intake">✍️ ثبت مشکل یا دردِ واقعی از ایران (بی‌نام)</a>
-    <a class="ds-fbtn" href="../core/library.html?disc=law#needs">📥 آپلود منبع برای علم‌های غایب</a>
+    <a class="ds-fbtn pri" href="../core/hamyari.html#intake">✍️ یادداشت یک مشکل واقعی (فقط روی دستگاه خودت)</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=law#needs">📚 منابعی که برای علم‌های غایب کم داریم</a>
     <a class="ds-fbtn" href="../core/library.html?disc=law#talent">👥 معرفی متخصص برای حل این گره‌ها</a>
     <a class="ds-fbtn" href="../sakht/fields.html">ادامهٔ داستان: لایهٔ ۴ (راه‌حل و ساخت فردا) ←</a>
   </div>
@@ -704,7 +704,7 @@ def build_problems_layer3():
     <a href="#act-domino"><i>۱</i>ماشینِ دومینوی بحران‌ها</a>
     <a href="#act-gapchart"><i>۲</i>کجا علم غایب است؟</a>
     <a href="#act-discs"><i>۳</i>همهٔ گره‌ها در ۱۵ رشته</a>
-    <a href="#ds-story-finale"><i>۴</i>ثبت مشکل و همکاری</a>
+    <a href="#ds-story-finale"><i>۴</i>یادداشت مشکل و همکاری</a>
   </nav>
 
   <section class="ds-act" id="act-domino" style="--ac:#2A6F7A">
@@ -942,7 +942,7 @@ def build_sakht_layer4():
         )
         disc_actions = (
             f'<div class="chip-links" style="margin-top:10px">'
-            f'<a href="../core/library.html?disc={did}#needs">📥 قفسه و آپلود منابعِ {E(d["name"])} ←</a>'
+            f'<a href="../core/library.html?disc={did}#needs">📚 قفسه و جاهای خالیِ {E(d["name"])} ←</a>'
             f'<a href="../core/library.html?disc={did}#talent">👥 متخصصان و رزومه‌های لازمِ {E(d["name"])} ←</a>'
             f'</div>'
         )
@@ -983,10 +983,10 @@ def build_sakht_layer4():
     <a class="ds-fbtn" style="min-height:32px;padding:3px 11px;font-size:.76rem" href="../simorgh/">فصل بعد: لایهٔ ۵ (سیمرغ و کنش جمعی) ←</a>
   </div>
   <h2>نقشهٔ فردا بدون متخصصِ داوطلب و منابعِ معتبر روی کاغذ می‌ماند</h2>
-  <p class="ds-finale-lead">اینجا می‌توانی مستقیم روی تبِ «متخصصان و منابع انسانی» بروی تا رزومهٔ لازمِ هر صندلی را ببینی، متخصصان شناخته‌شده را معرفی کنی، یا کتاب‌ها و گزارش‌های گذار را به قفسه اضافه کنی:</p>
+  <p class="ds-finale-lead">اینجا می‌توانی مستقیم روی تبِ «متخصصان و منابع انسانی» بروی تا رزومهٔ لازمِ هر صندلی را ببینی، متخصصان شناخته‌شده را ببینی، یا فهرست کتاب‌ها و گزارش‌های گذار را که کم داریم نگاه کنی:</p>
   <div class="ds-finale-cta">
     <a class="ds-fbtn pri" href="../core/library.html?disc=law#talent">👥 دیدن صندلی‌های خالی و معرفی متخصص</a>
-    <a class="ds-fbtn" href="../core/library.html?disc=law#needs">📥 آپلود سند و کتابِ گذار و قانون اساسی</a>
+    <a class="ds-fbtn" href="../core/library.html?disc=law#needs">📚 سند و کتاب‌هایی که دربارهٔ گذار و قانون اساسی کم داریم</a>
     <a class="ds-fbtn" href="constitution.html">⚖️ رأی و مشارکت در قانون اساسی</a>
     <a class="ds-fbtn" href="../simorgh/">ادامهٔ داستان: لایهٔ ۵ (سیمرغ) ←</a>
   </div>
@@ -1176,7 +1176,7 @@ def build_hamyari_page():
     <a href="#sofreh-sec"><i>۲</i>سفرهٔ محله (Too Good To Go)</a>
     <a href="#urgent"><i>۳</i>کمک فوری و سپر امروز</a>
     <a href="#gaps-sec"><i>۴</i>۴ سرویسِ جای خالی</a>
-    <a href="#intake"><i>۵</i>ثبت مشکل و همکاری</a>
+    <a href="#intake"><i>۵</i>یادداشت مشکل و همکاری</a>
   </nav>
 
   <section class="ds-act" id="act-eco" style="--ac:#2F6B4F">
@@ -1217,7 +1217,7 @@ def build_hamyari_page():
       <a class="card" href="../iran/tools/check.html"><h3>سنجش شایعه و پروپاگاندا پیش از بازنشر ←</h3><p>چطور ادعاهای وایرال‌شده و خبرهای بحران را سریع راستی‌آزمایی کنیم تا ابزار ترس نشویم.</p></a>
       <a class="card" href="../iran/tools/guess.html"><h3>تصویر واقعی ایران در عدد ←</h3><p>۲۳ عدد کلیدی با منبع که شکاف میان تصور و واقعیت را نشان می‌دهد.</p></a>
       <a class="card" href="../sakht/day.html"><h3>آمادگی خانگی و محلی برای روزهای بحران ←</h3><p>چک‌لیست عملی هر شهروند: شماره‌های ضروری، آب و دارو، خبرگیری از همسایهٔ سالمند.</p></a>
-      <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های بی‌نام برای کمک به راستی‌آزمایی، ترجمه و تکمیل جاهای خالی.</p></a>
+      <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های کم‌خطر برای کمک به راستی‌آزمایی، ترجمه و تکمیل جاهای خالی.</p></a>
     </div>
   </section>
 
@@ -1233,12 +1233,13 @@ def build_hamyari_page():
   </section>
 
   <section class="disc-sec" id="intake" style="--dc:#0A6B60">
-    <div class="disc-h"><h2>۵ · رساندن مشکل‌ها و نیازهای مردم ایران به دانش‌سرا</h2><span class="badge">بی‌ردیابی · خیلی ساده بنویس یا بگو</span></div>
-    <p class="disc-sub">اولویتِ علم‌ها از دلِ دردهای واقعی مردم بیرون می‌آید. هر مشکل، نیاز روزمره، لینک یا ایده‌ای داری خیلی ساده همین‌جا بنویس یا با میکروفون بگو (بدون نام واقعیِ افراد داخل ایران):</p>
+    <div class="disc-h"><h2>۵ · دفتر یادداشت مشکل‌ها و نیازهای مردم ایران</h2><span class="badge">فقط روی دستگاه خودت · فرستاده نمی‌شود</span></div>
+    <p class="disc-sub">اولویتِ علم‌ها از دلِ دردهای واقعی مردم بیرون می‌آید. هر مشکل، نیاز روزمره، لینک یا ایده‌ای داری خیلی ساده همین‌جا بنویس (بدون نام واقعیِ افراد داخل ایران).</p>
+    <p class="disc-sub" id="intake-truth" style="padding:10px 14px;border-radius:12px;border:1px solid var(--warn);background:var(--surface)"><b>پیش از نوشتن بدان:</b> این سایت هنوز راهی برای فرستادن ندارد. نوشته‌ات به دست دانش‌سرا نمی‌رسد؛ فقط در همین مرورگر ذخیره و در حافظهٔ کپی دستگاه گذاشته می‌شود، و هر کس این دستگاه را باز کند می‌تواند آن را بخواند. بعد از کارت «پاک کردن» را بزن. دکمهٔ «بگو» صدایت را در بعضی مرورگرها، مثل کروم، برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد؛ برای حرف حساس از آن استفاده نکن.</p>
     <div class="intake-box">
       <textarea id="inBody" placeholder="هر مشکل، نیاز، لینک یا پیشنهادی به ذهنت می‌رسد خیلی ساده بنویس یا دکمهٔ «بگو» را بزن…"></textarea>
       <div class="btn-row">
-        <button type="button" class="btn-p" id="btnAddProb">ثبت و کپی</button>
+        <button type="button" class="btn-p" id="btnAddProb">ذخیره در این مرورگر و کپی</button>
         <button type="button" class="btn-g" id="btnMicProb" hidden>🎙️ بگو (صوتی)</button>
         <button type="button" class="btn-g" id="btnCopyAll">کپی کل فهرست</button>
         <button type="button" class="btn-g" id="btnClearAll">پاک کردن</button>
@@ -1249,7 +1250,7 @@ def build_hamyari_page():
   </section>
 
   <section class="disc-sec" id="library" style="--dc:#6b4a2f">
-    <div class="disc-h"><h2>۶ · کتابخانه، جاهای خالی و متخصصانِ همیاری و معیشت</h2><span class="badge">قفسهٔ یکپارچه + آپلود</span></div>
+    <div class="disc-h"><h2>۶ · کتابخانه، جاهای خالی و متخصصانِ همیاری و معیشت</h2><span class="badge">قفسهٔ یکپارچه</span></div>
     <div data-ds-shelf data-scope="econ" data-title="قفسهٔ منابع، جاهای خالی و متخصصانِ همیاری، اقتصاد محلی و معیشت"></div>
   </section>
 </main>
@@ -1258,7 +1259,7 @@ def build_hamyari_page():
   const TRI = [
     "<p style='margin:0'><b>سفرهٔ محله (هم‌الگوی Too Good To Go):</b> <a href='sofreh.html'><b>ورود به شبیه‌ساز بستهٔ غافلگیری و نقشهٔ پایلوت ۴ هفته‌ای ←</b></a> — ببین چطور غذای سالمِ آخر شب با ۶۵٪ تخفیف هم به نفع خانوار است و هم به نفع نانوایی و کترینگ محله.</p>",
     "<p style='margin:0'><b>اول ایمنی و آرام‌کردنِ لحظه:</b> اگر در ایران هستی: <b>اورژانس ۱۱۵</b>، <b>اورژانس اجتماعی ۱۲۳</b>، <b>پلیس ۱۱۰</b>. اگر نفس‌تنگ یا وحشت‌زده‌ای، اول راهنمای آرام و گام‌به‌گامِ <a href='../psy/topics/crisis.html'><b>کمک فوری در بحران روانی ←</b></a> را باز کن و خودت را به یک آدمِ امن برسان.</p>",
-    "<p style='margin:0'><b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>ثبت بی‌نام مشکل مردم ایران</b></a> ساده بنویس یا بگو چه گره‌ای در زندگی مردم هست، یا برای یکی از <a href='#gaps-sec'><b>۴ سرویسِ جای خالی همیاری</b></a> همراه شو.</p>"
+    "<p style='margin:0'><b>مشکلی می‌بینی که اینجا نیست؟</b> پایین همین صفحه در <a href='#intake'><b>دفتر یادداشت</b></a> ساده بنویس چه گره‌ای در زندگی مردم هست (روی دستگاه خودت می‌ماند و فرستاده نمی‌شود)، یا برای یکی از <a href='#gaps-sec'><b>۴ سرویسِ جای خالی همیاری</b></a> همراه شو.</p>"
   ];
   const tb = document.getElementById("tri-btns"), to = document.getElementById("tri-out");
   if (tb && to) {{
@@ -1281,7 +1282,7 @@ def build_hamyari_page():
   const fmt=a=>a.map((x,i)=>`${{i+1}}. ${{x.body || x.title}}`).join("\\n\\n");
   function render(){{
     const a=load();
-    $("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><b>${{i+1}}.</b> ${{esc(x.body || x.title)}}</div>`).join(""):'<p class="disc-sub" style="margin:0">هنوز موردی روی این دستگاه ثبت نکرده‌ای.</p>';
+    $("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><b>${{i+1}}.</b> ${{esc(x.body || x.title)}}</div>`).join(""):'<p class="disc-sub" style="margin:0">هنوز چیزی روی این دستگاه ننوشته‌ای.</p>';
   }}
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const mb = $("btnMicProb");
@@ -1301,12 +1302,12 @@ def build_hamyari_page():
     if(!body){{$("inMsg").textContent="اول یک جمله بنویس یا با میکروفون بگو.";return;}}
     const a=load(); a.unshift({{title: body.slice(0, 70), body}}); save(a); render();
     $("inBody").value="";
-    try{{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="✓ ذخیره و کپی شد.";}}
-    catch(_){{$("inMsg").textContent="✓ ذخیره شد (دکمهٔ کپی را بزن).";}}
+    try{{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="✓ در همین مرورگر ذخیره و کپی شد. به جایی فرستاده نشد.";}}
+    catch(_){{$("inMsg").textContent="✓ در همین مرورگر ذخیره شد. به جایی فرستاده نشد.";}}
   }};
   $("btnCopyAll").onclick=async()=>{{
     const a=load(); if(!a.length){{$("inMsg").textContent="فهرست خالی است.";return;}}
-    try{{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="کل فهرست کپی شد؛ می‌توانی در صفحهٔ مشارکت یا گیت‌هاب ثبتش کنی.";}}
+    try{{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="کل فهرست کپی شد. به جایی فرستاده نشد.";}}
     catch(_){{$("inMsg").textContent="کپی خودکار ممکن نبود.";}}
   }};
   $("btnClearAll").onclick=()=>{{save([]); render(); $("inMsg").textContent="فهرست این مرورگر پاک شد.";}};

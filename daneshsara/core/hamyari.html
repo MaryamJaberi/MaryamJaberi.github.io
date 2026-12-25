@@ -90,7 +90,7 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
     <a href="#sofreh-sec"><i>۲</i>سفرهٔ محله (Too Good To Go)</a>
     <a href="#urgent"><i>۳</i>کمک فوری و سپر امروز</a>
     <a href="#gaps-sec"><i>۴</i>۴ سرویسِ جای خالی</a>
-    <a href="#intake"><i>۵</i>ثبت مشکل و همکاری</a>
+    <a href="#intake"><i>۵</i>یادداشت مشکل و همکاری</a>
   </nav>
 
   <section class="ds-act" id="act-eco" style="--ac:#2F6B4F">
@@ -131,7 +131,7 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
       <a class="card" href="../iran/tools/check.html"><h3>سنجش شایعه و پروپاگاندا پیش از بازنشر ←</h3><p>چطور ادعاهای وایرال‌شده و خبرهای بحران را سریع راستی‌آزمایی کنیم تا ابزار ترس نشویم.</p></a>
       <a class="card" href="../iran/tools/guess.html"><h3>تصویر واقعی ایران در عدد ←</h3><p>۲۳ عدد کلیدی با منبع که شکاف میان تصور و واقعیت را نشان می‌دهد.</p></a>
       <a class="card" href="../sakht/day.html"><h3>آمادگی خانگی و محلی برای روزهای بحران ←</h3><p>چک‌لیست عملی هر شهروند: شماره‌های ضروری، آب و دارو، خبرگیری از همسایهٔ سالمند.</p></a>
-      <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های بی‌نام برای کمک به راستی‌آزمایی، ترجمه و تکمیل جاهای خالی.</p></a>
+      <a class="card" href="contribute.html"><h3>تابلوی تصمیم‌ها، ممیزی منابع و مشارکت امن ←</h3><p>راه‌های کم‌خطر برای کمک به راستی‌آزمایی، ترجمه و تکمیل جاهای خالی.</p></a>
     </div>
   </section>
 
@@ -147,12 +147,13 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   </section>
 
   <section class="disc-sec" id="intake" style="--dc:#0A6B60">
-    <div class="disc-h"><h2>۵ · رساندن مشکل‌ها و نیازهای مردم ایران به دانش‌سرا</h2><span class="badge">بی‌ردیابی · خیلی ساده بنویس یا بگو</span></div>
-    <p class="disc-sub">اولویتِ علم‌ها از دلِ دردهای واقعی مردم بیرون می‌آید. هر مشکل، نیاز روزمره، لینک یا ایده‌ای داری خیلی ساده همین‌جا بنویس یا با میکروفون بگو (بدون نام واقعیِ افراد داخل ایران):</p>
+    <div class="disc-h"><h2>۵ · دفتر یادداشت مشکل‌ها و نیازهای مردم ایران</h2><span class="badge">فقط روی دستگاه خودت · فرستاده نمی‌شود</span></div>
+    <p class="disc-sub">اولویتِ علم‌ها از دلِ دردهای واقعی مردم بیرون می‌آید. هر مشکل، نیاز روزمره، لینک یا ایده‌ای داری خیلی ساده همین‌جا بنویس (بدون نام واقعیِ افراد داخل ایران).</p>
+    <p class="disc-sub" id="intake-truth" style="padding:10px 14px;border-radius:12px;border:1px solid var(--warn);background:var(--surface)"><b>پیش از نوشتن بدان:</b> این سایت هنوز راهی برای فرستادن ندارد. نوشته‌ات به دست دانش‌سرا نمی‌رسد؛ فقط در همین مرورگر ذخیره و در حافظهٔ کپی دستگاه گذاشته می‌شود، و هر کس این دستگاه را باز کند می‌تواند آن را بخواند. بعد از کارت «پاک کردن» را بزن. دکمهٔ «بگو» صدایت را در بعضی مرورگرها، مثل کروم، برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد؛ برای حرف حساس از آن استفاده نکن.</p>
     <div class="intake-box">
       <textarea id="inBody" placeholder="هر مشکل، نیاز، لینک یا پیشنهادی به ذهنت می‌رسد خیلی ساده بنویس یا دکمهٔ «بگو» را بزن…"></textarea>
       <div class="btn-row">
-        <button type="button" class="btn-p" id="btnAddProb">ثبت و کپی</button>
+        <button type="button" class="btn-p" id="btnAddProb">ذخیره در این مرورگر و کپی</button>
         <button type="button" class="btn-g" id="btnMicProb" hidden>🎙️ بگو (صوتی)</button>
         <button type="button" class="btn-g" id="btnCopyAll">کپی کل فهرست</button>
         <button type="button" class="btn-g" id="btnClearAll">پاک کردن</button>
@@ -163,7 +164,7 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   </section>
 
   <section class="disc-sec" id="library" style="--dc:#6b4a2f">
-    <div class="disc-h"><h2>۶ · کتابخانه، جاهای خالی و متخصصانِ همیاری و معیشت</h2><span class="badge">قفسهٔ یکپارچه + آپلود</span></div>
+    <div class="disc-h"><h2>۶ · کتابخانه، جاهای خالی و متخصصانِ همیاری و معیشت</h2><span class="badge">قفسهٔ یکپارچه</span></div>
     <div data-ds-shelf data-scope="econ" data-title="قفسهٔ منابع، جاهای خالی و متخصصانِ همیاری، اقتصاد محلی و معیشت"></div>
   </section>
 </main>
@@ -172,7 +173,7 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   const TRI = [
     "<p style='margin:0'><b>سفرهٔ محله (هم‌الگوی Too Good To Go):</b> <a href='sofreh.html'><b>ورود به شبیه‌ساز بستهٔ غافلگیری و نقشهٔ پایلوت ۴ هفته‌ای ←</b></a> — ببین چطور غذای سالمِ آخر شب با ۶۵٪ تخفیف هم به نفع خانوار است و هم به نفع نانوایی و کترینگ محله.</p>",
     "<p style='margin:0'><b>اول ایمنی و آرام‌کردنِ لحظه:</b> اگر در ایران هستی: <b>اورژانس ۱۱۵</b>، <b>اورژانس اجتماعی ۱۲۳</b>، <b>پلیس ۱۱۰</b>. اگر نفس‌تنگ یا وحشت‌زده‌ای، اول راهنمای آرام و گام‌به‌گامِ <a href='../psy/topics/crisis.html'><b>کمک فوری در بحران روانی ←</b></a> را باز کن و خودت را به یک آدمِ امن برسان.</p>",
-    "<p style='margin:0'><b>صدای تو نقشهٔ دانش‌سرا را هدایت می‌کند:</b> پایین همین صفحه در <a href='#intake'><b>ثبت بی‌نام مشکل مردم ایران</b></a> ساده بنویس یا بگو چه گره‌ای در زندگی مردم هست، یا برای یکی از <a href='#gaps-sec'><b>۴ سرویسِ جای خالی همیاری</b></a> همراه شو.</p>"
+    "<p style='margin:0'><b>مشکلی می‌بینی که اینجا نیست؟</b> پایین همین صفحه در <a href='#intake'><b>دفتر یادداشت</b></a> ساده بنویس چه گره‌ای در زندگی مردم هست (روی دستگاه خودت می‌ماند و فرستاده نمی‌شود)، یا برای یکی از <a href='#gaps-sec'><b>۴ سرویسِ جای خالی همیاری</b></a> همراه شو.</p>"
   ];
   const tb = document.getElementById("tri-btns"), to = document.getElementById("tri-out");
   if (tb && to) {
@@ -195,7 +196,7 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
   const fmt=a=>a.map((x,i)=>`${i+1}. ${x.body || x.title}`).join("\n\n");
   function render(){
     const a=load();
-    $("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><b>${i+1}.</b> ${esc(x.body || x.title)}</div>`).join(""):'<p class="disc-sub" style="margin:0">هنوز موردی روی این دستگاه ثبت نکرده‌ای.</p>';
+    $("savedList").innerHTML=a.length?a.map((x,i)=>`<div class="saved-item"><b>${i+1}.</b> ${esc(x.body || x.title)}</div>`).join(""):'<p class="disc-sub" style="margin:0">هنوز چیزی روی این دستگاه ننوشته‌ای.</p>';
   }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const mb = $("btnMicProb");
@@ -215,12 +216,12 @@ details.more summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(-
     if(!body){$("inMsg").textContent="اول یک جمله بنویس یا با میکروفون بگو.";return;}
     const a=load(); a.unshift({title: body.slice(0, 70), body}); save(a); render();
     $("inBody").value="";
-    try{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="✓ ذخیره و کپی شد.";}
-    catch(_){$("inMsg").textContent="✓ ذخیره شد (دکمهٔ کپی را بزن).";}
+    try{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="✓ در همین مرورگر ذخیره و کپی شد. به جایی فرستاده نشد.";}
+    catch(_){$("inMsg").textContent="✓ در همین مرورگر ذخیره شد. به جایی فرستاده نشد.";}
   };
   $("btnCopyAll").onclick=async()=>{
     const a=load(); if(!a.length){$("inMsg").textContent="فهرست خالی است.";return;}
-    try{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="کل فهرست کپی شد؛ می‌توانی در صفحهٔ مشارکت یا گیت‌هاب ثبتش کنی.";}
+    try{await navigator.clipboard.writeText(fmt(a)); $("inMsg").textContent="کل فهرست کپی شد. به جایی فرستاده نشد.";}
     catch(_){$("inMsg").textContent="کپی خودکار ممکن نبود.";}
   };
   $("btnClearAll").onclick=()=>{save([]); render(); $("inMsg").textContent="فهرست این مرورگر پاک شد.";};
