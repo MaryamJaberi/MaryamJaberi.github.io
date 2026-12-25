@@ -22,6 +22,30 @@ ORDER_19 = [
 BANNED_TAGS = {'رابطه سمی'}
 CRISIS_SLUGS = {'gaslight', 'narcissism', 'maybe', 'quarrel', 'roles', 'glass', 'line', 'guilt-collage', 'body-alarm'}
 
+PLAYLISTS = {
+    'relations': 'روابط، کنترل و مرزبندیِ سالم',
+    'brain': 'مغز، حافظه، عادت و سوگیری‌ها',
+    'resilience': 'اضطراب، نشخوار، شفقت و تاب‌آوری',
+    'society': 'جامعه، فلسفه و تفکر نقادانه',
+}
+PLAYLIST_IDS = {
+    'relations': 'PLM16DBdUEF-U',
+    'brain': 'PLAPNT3ZpekbI',
+    'resilience': 'PLNT75ZpWrFP8',
+    'society': 'PLKBWgCnsaoQs',
+}
+SLUG_PLAYLIST = {
+    'gaslight': 'relations', 'narcissism': 'relations', 'maybe': 'relations',
+    'quarrel': 'relations', 'roles': 'relations', 'pedestal': 'relations',
+    'glass': 'relations', 'line': 'relations', 'guilt-collage': 'relations',
+    'healthy-boundaries': 'relations',
+    'fade': 'brain', 'memory': 'brain', 'balloon': 'brain', 'echo': 'brain',
+    'slide': 'brain', 'pause': 'brain', 'addiction-craving': 'brain', 'body-alarm': 'brain',
+    'loop': 'resilience', 'step': 'resilience', 'rumination-worry': 'resilience',
+    'inner-critic-compassion': 'resilience',
+    'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'trade-dopamine': 'society',
+}
+
 def clean_tags(tags, extra=()):
     out = []
     for t in list(tags) + list(extra):
@@ -88,6 +112,9 @@ def main():
             'readyMp4': True,
             'durationSec': dur,
             'topic': m.get('topic', 'psy'),
+            'playlistKey': SLUG_PLAYLIST.get(slug, 'brain'),
+            'playlistId': PLAYLIST_IDS[SLUG_PLAYLIST.get(slug, 'brain')],
+            'playlistTitle': PLAYLISTS[SLUG_PLAYLIST.get(slug, 'brain')],
             'title': title,
             'description': '\n'.join(desc_lines),
             'tags': clean_tags(y.get('tagsFa', []), ['دانشسرا', 'روانشناسی علمی', 'Shorts']),
@@ -116,6 +143,9 @@ def main():
             'artReady': ep.get('artReady', False),
             'durationSec': ep.get('durationSec', 35),
             'topic': 'psy',
+            'playlistKey': SLUG_PLAYLIST.get(slug, 'brain'),
+            'playlistId': PLAYLIST_IDS[SLUG_PLAYLIST.get(slug, 'brain')],
+            'playlistTitle': PLAYLISTS[SLUG_PLAYLIST.get(slug, 'brain')],
             'title': title,
             'description': ep['youtubeDescription'],
             'tags': clean_tags(ep.get('tags', []), ['دانشسرا', 'روانشناسی علمی', 'Shorts']),
@@ -151,11 +181,13 @@ def main():
 
     payload = {
         'version': 1,
-        'channel': {'title': 'SoloNovate', 'handle': '@solonovate', 'id': 'UCdfaqofS4wpS-4w-7o5bfFw'},
+        'channel': {'title': 'دانش‌سرا | علمِ ساده و همدلانه', 'handle': '@daneshsara_ir', 'id': 'UCdfaqofS4wpS-4w-7o5bfFw'},
+        'playlists': {k: {'id': PLAYLIST_IDS[k], 'title': PLAYLISTS[k]} for k in PLAYLISTS},
         'strategy': {
             'week1Cadence': '2 Shorts/day (12:30 & 21:30 Tehran / 10:00 & 19:00 Europe/Amsterdam) — prevents seed-audience cannibalization on a fresh 0-sub channel',
             'week2Cadence': 'A/B test 3 Shorts/day (11:00, 17:00, 21:30 Tehran) vs Week 1 retention-weighted reach',
-            'weeklyCritique': 'Every Sunday 20:00 CET (22:30 Tehran) — full analytics + content critique + meta-thinking critique'
+            'dailyReport': 'Every day at 21:00 Europe/Amsterdam (23:30 Tehran) — channel + playlist-level analytics and comment digest',
+            'weeklyCritique': 'Every Sunday 20:00 CET (22:30 Tehran) — full analytics + playlist breakdown + content critique + meta-thinking critique'
         },
         'counts': {
             'total': len(items),
