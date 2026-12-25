@@ -7,16 +7,16 @@
 <style>
 /* Layout: an atlas front page — a ring map of six domains is the hero; below it, the ways of seeing, the course path, and each domain as a band of topic columns holding page rows. Three layers only: domain, topic, page. */
 :root{
-  --paper:#f5f6f3; --card:#ffffff; --ink:#1d2321; --muted:#5d6764; --rule:#d9dedb; --wash:#eceeeb; --link:#1f5d68;
+  --paper:#F7F4EF; --card:#FFFFFF; --ink:#1C1915; --muted:#5C574F; --rule:#E5E1D8; --wash:#F1EDE6; --link:#0A6B60;
   --d-feel:#2f6f8f; --d-self:#b2622a; --d-social:#7a4a8a; --d-work:#2f7a55; --d-health:#a3404f; --d-body:#6b7a2a;
   --f-display:"Markazi Text","Vazirmatn",serif; --f-body:"Vazirmatn",Tahoma,sans-serif; --f-latin:"Source Serif 4",Georgia,serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#121615; --card:#191e1d; --ink:#e4e9e7; --muted:#9ca6a3; --rule:#2c3432; --wash:#1f2524; --link:#79c3cd;
+  --paper:#141210; --card:#1C1915; --ink:#F7F4EF; --muted:#C9C3B8; --rule:#2E2A24; --wash:#25211C; --link:#4FB3A6;
   --d-feel:#6db3d4; --d-self:#e59a62; --d-social:#c08fd0; --d-work:#6cc394; --d-health:#e37b8a; --d-body:#b5c46a; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#121615; --card:#191e1d; --ink:#e4e9e7; --muted:#9ca6a3; --rule:#2c3432; --wash:#1f2524; --link:#79c3cd;
+  --paper:#141210; --card:#1C1915; --ink:#F7F4EF; --muted:#C9C3B8; --rule:#2E2A24; --wash:#25211C; --link:#4FB3A6;
   --d-feel:#6db3d4; --d-self:#e59a62; --d-social:#c08fd0; --d-work:#6cc394; --d-health:#e37b8a; --d-body:#b5c46a; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -282,11 +282,15 @@ table.xt button:hover,table.xt button[aria-pressed="true"]{opacity:1;box-shadow:
     <h1>ویکی روان‌شناسی</h1>
     <p class="lead">جواب ساده و مستند به پرسش‌های روزمره دربارهٔ حال، رابطه، درس و کار؛ هر صفحه با یک کار کوچک برای همین امروز. پایهٔ مطالب کلاس‌های دکتر آذرخش مکری است، کنار منبع‌های علمی دیگر.</p>
     <div class="srch" role="search">
-      <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">جست‌وجو در ویکی</label>
-      <input id="q" type="search" placeholder="جست‌وجو در ویکی (مثلاً فرسودگی یا امید)…" autocomplete="off" aria-controls="hits">
+      <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">جست‌وجو در ویکی روان‌شناسی</label>
+      <input id="q" type="search" placeholder="جست‌وجو در درس‌گفتارها و واژگان روان (مثلاً: اعتیاد، نشخوار، فرسودگی، شفقت)…" autocomplete="off" aria-controls="hits">
       <ul class="hits" id="hits" hidden></ul>
     </div>
-    <div class="nums"><div><b>۵۷۶</b><span>واژه</span></div><div><b>۲۸۰</b><span>مفهوم</span></div><div><b>۵۹۶</b><span>دانشمند</span></div><div><b>۸۵</b><span>صفحه</span></div></div>
+    <div class="acts">
+      <a class="pri" href="#psy-cinema">🎬 ۶ فیلم کوتاهِ علمی (۴۰ ثانیه‌ای)</a>
+      <a href="tools/">🧪 همهٔ ابزارهای تعاملی با راهنمای علمی</a>
+      <a href="topics/crisis.html" style="color:var(--err,#9F1239);border-color:color-mix(in srgb,var(--err,#9F1239) 40%,var(--rule))">کمک فوری (۱۱۵ و ۱۲۳)</a>
+    </div>
   </div>
   <div class="hq">
     <div class="eyebrow">پرسش‌هایی که این ویکی به آن‌ها جواب می‌دهد</div>
@@ -294,13 +298,60 @@ table.xt button:hover,table.xt button[aria-pressed="true"]{opacity:1;box-shadow:
   </div>
 </section>
 <!-- DS_STORY_START -->
-<nav class="ds-rail" aria-label="فصل‌های داستان روان‌شناسی">
-  <a href="#ds-wstory"><i>۱</i>آزمایشِ زندهٔ ذهن</a>
-  <a href="#dossier"><i>۲</i>پروندهٔ خودشیفتگی</a>
-  <a href="#tools"><i>۳</i>ابزارهای تعاملی</a>
-  <a href="#wiki-library"><i>۴</i>کتابخانه و جاهای خالی</a>
-  <a href="#ds-story-finale"><i>۵</i>گره‌های ایران و همکاری</a>
+<style>.ds-rail{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px;padding:10px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.ds-rail a{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:650}.ds-rail a:hover{border-color:var(--link);color:var(--link)}.ds-rail a i{font-style:normal;width:19px;height:19px;border-radius:50%;background:color-mix(in srgb,var(--link) 14%,var(--paper));color:var(--link);font-size:.72rem;font-weight:800;display:inline-grid;place-items:center}</style>
+<nav class="ds-rail" aria-label="فصل‌های ویکی روان‌شناسی">
+  <a href="#psy-cinema"><i>۱</i>سینمای کوتاه (۶ فیلم)</a>
+  <a href="#ds-wstory"><i>۲</i>آزمایشِ زندهٔ ذهن</a>
+  <a href="#dossier"><i>۳</i>پرونده‌های عمیق</a>
+  <a href="#tools"><i>۴</i>ابزارهای علمی</a>
+  <a href="#xwalk"><i>۵</i>پل میان‌رشته‌ای</a>
+  <a href="#wiki-library"><i>۶</i>کتابخانه</a>
 </nav>
+
+<section class="sec" id="psy-cinema" style="padding-top:26px">
+  <style>
+    .pcin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:13px}
+    .pcin-card{display:flex;gap:12px;align-items:center;padding:11px 13px;border-radius:16px;border:1px solid var(--rule);border-inline-start:4px solid var(--cc,#0A6B60);background:var(--card);color:var(--ink);text-decoration:none;transition:transform .14s,border-color .14s,box-shadow .14s}
+    .pcin-card:hover{transform:translateY(-2px);border-color:var(--cc,#0A6B60);box-shadow:0 10px 26px rgba(0,0,0,.08);text-decoration:none}
+    .pcin-th{width:70px;height:112px;border-radius:11px;overflow:hidden;flex:none;background:var(--wash);position:relative}
+    .pcin-th img{width:100%;height:100%;object-fit:cover;display:block}
+    .pcin-play{position:absolute;inset:auto auto 6px 6px;width:26px;height:26px;border-radius:50%;background:rgba(15,23,42,.82);color:#fff;font-size:.7rem;display:grid;place-items:center;padding-inline-start:2px}
+    .pcin-bd{display:grid;gap:4px;min-width:0}
+    .pcin-st{font-size:.71rem;font-weight:700;padding:1px 9px;border-radius:999px;justify-self:start;background:color-mix(in srgb,var(--cc,#0A6B60) 13%,var(--paper));color:var(--cc,#0A6B60)}
+    .pcin-bd b{font-size:.94rem;line-height:1.45;color:var(--ink)}
+    .pcin-bd span{font-size:.78rem;color:var(--muted);line-height:1.68}
+  </style>
+  <header>
+    <div><div class="eyebrow">پُلِ علمِ دقیق به تجربهٔ روزمره</div><h2>ویدیوهای کوتاهِ روان‌شناسی</h2></div>
+    <p>هر ویدیو در ۳۰ تا ۵۴ ثانیه یک سازوکارِ علمیِ مستند (کِنت بریج، آدرین ولز، پاول گیلبرت، گس‌لایتینگ و تنظیم بدن) را صمیمی و با موسیقی آرام روایت می‌کند و همین‌طور در صفحهٔ درس‌نامه و ابزارِ مرتبطِ خودش هم قابل تماشاست.</p>
+  </header>
+  <div class="pcin-grid">
+    <a class="pcin-card" href="../core/cinema.html?ep=addiction-craving" style="--cc:#C85A32">
+      <div class="pcin-th"><img src="../core/media/cinema/addiction-craving/s1.jpg" alt="" loading="lazy"><span class="pcin-play">▶</span></div>
+      <div class="pcin-bd"><span class="pcin-st">اعتیاد و وسوسه</span><b>دوپامین یعنی لذت نیست؛ یعنی «بخواه و بدو!»</b><span>تفاوت Wanting و Liking (کِنت بریج) و موج‌سواری روی وسوسه.</span></div>
+    </a>
+    <a class="pcin-card" href="../core/cinema.html?ep=rumination-worry" style="--cc:#B45309">
+      <div class="pcin-th"><img src="../core/media/cinema/rumination-worry/s1.jpg" alt="" loading="lazy"><span class="pcin-play">▶</span></div>
+      <div class="pcin-bd"><span class="pcin-st">اضطراب و فراشناخت</span><b>چرا مغز نشخوار و نگرانی را رها نمی‌کند؟</b><span>فراباورهای نگرانی (آدرین ولز) و اثر توپ ساحلی زیر آب.</span></div>
+    </a>
+    <a class="pcin-card" href="../core/cinema.html?ep=inner-critic-compassion" style="--cc:#0F766E">
+      <div class="pcin-th"><img src="../core/media/cinema/inner-critic-compassion/s1.jpg" alt="" loading="lazy"><span class="pcin-play">▶</span></div>
+      <div class="pcin-bd"><span class="pcin-st">شفقت به خود</span><b>آیا مهربانی با خود آدم را تنبل می‌کند؟</b><span>منتقد درون و مدل سه‌سیستمی پاول گیلبرت (تهدید، تلاش، آرامش).</span></div>
+    </a>
+    <a class="pcin-card" href="collage-guilt.html" style="--cc:#0A6B60">
+      <div class="pcin-th"><img src="media/collage-guilt/s1.jpg" alt="" loading="lazy"><span class="pcin-play">▶</span></div>
+      <div class="pcin-bd"><span class="pcin-st">کنترل و مرزبندی</span><b>حسِ گناهِ کاشته‌شده و گس‌لایتینگ</b><span>فرق وجدان سالم با گناه القایی پس از گفتن یک «نه» ساده.</span></div>
+    </a>
+    <a class="pcin-card" href="../core/cinema.html?ep=body-alarm" style="--cc:#C25E3A">
+      <div class="pcin-th"><img src="../core/media/cinema/body-alarm/s1.jpg" alt="" loading="lazy"><span class="pcin-play">▶</span></div>
+      <div class="pcin-bd"><span class="pcin-st">بدن و استرس</span><b>مغز در حالت هشدار: چرا بدنت هنوز وسط جنگ است؟</b><span>آمیگدال، محور HPA و خاموش‌کردن آژیر با زبانِ بدن و تنفس.</span></div>
+    </a>
+    <a class="pcin-card" href="../core/cinema.html?ep=healthy-boundaries" style="--cc:#1E7A74">
+      <div class="pcin-th"><img src="../core/media/cinema/healthy-boundaries/s1.jpg" alt="" loading="lazy"><span class="pcin-play">▶</span></div>
+      <div class="pcin-bd"><span class="pcin-st">روابط و مرزها</span><b>مرز گذاشتن یعنی طرد کردن نیست</b><span>تفاوت دیوار خشمِ ناشی از فرسودگی با دروازهٔ سالمِ ارتباطی.</span></div>
+    </a>
+  </div>
+</section>
 <section class="ds-act" id="ds-wstory" style="--ac:#0A6B60">
   <div class="ds-act-head">
     <span class="ds-act-kicker">فصل ۱ · روایتِ تعاملیِ ذهن و روابط</span>
@@ -335,24 +386,7 @@ table.xt button:hover,table.xt button[aria-pressed="true"]{opacity:1;box-shadow:
 })();
 </script><!-- DS_STORY_END -->
 
-<section class="sec door" id="door" aria-labelledby="door-h">
-  <style>.door .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-  .door .dc{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--surface,#fff)}
-  .door .dc h3{margin:0 0 8px;font-size:1.1rem}.door .dc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .door .dc a{display:flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:12px;background:var(--surface-subtle,#f4f1ea);color:inherit;text-decoration:none;line-height:1.6}
-  .door .dc a:hover{background:var(--primary-soft,#e6f2ef);color:var(--primary,#0a6b60)}
-  .door .sos{margin:12px 0 0;font-size:.9rem;color:var(--ink-2)}.door .sos a{color:var(--bad,#b3261e);font-weight:600}</style>
-  <header><div><div class="eyebrow">از اینجا شروع کن</div><h2 id="door-h">امروز دنبال چی هستی؟</h2></div><p>یکی را انتخاب کن. هر کدام سه صفحه دارد که با جواب کوتاه شروع می‌شوند.</p></header>
-  <div class="dg">
-    <div class="dc" style="border-top:4px solid var(--d-feel,#c0392b)"><h3>حالم</h3><ul><li><a href="topics/workshop.html">چرا نگرانی رها نمی‌شود؟</a></li><li><a href="topics/anhedonia.html">چرا دیگر از هیچ چیز لذت نمی‌برم؟</a></li><li><a href="topics/compassion.html">مهربانی با خود تنبلم نمی‌کند؟</a></li></ul></div>
-    <div class="dc" style="border-top:4px solid var(--d-social,#2f6f8f)"><h3>رابطه‌ام</h3><ul><li><a href="relations.html">مرزهای رابطه، سوگ و تاب‌آوری (جدید)</a></li><li><a href="narcissism.html">کنترل می‌شوم یا حساسم؟</a></li><li><a href="topics/conflict.html">دعوا را چطور جلو ببرم؟</a></li></ul></div>
-    <div class="dc" style="border-top:4px solid var(--d-work,#b07a1c)"><h3>درسم و کارم</h3><ul><li><a href="topics/habits.html">چطور یک عادت بد را ترک کنم؟</a></li><li><a href="lessons/s1.html">فرسوده‌ام: بیماری است یا مشکل کار؟</a></li><li><a href="topics/motivation.html">انگیزه‌ام کجا رفت؟</a></li></ul></div>
-    <div class="dc" style="border-top:4px solid var(--d-self,#6b4a8a)"><h3>کنجکاوم</h3><ul><li><a href="topics/happiness.html">پول چقدر خوشبختی می‌آورد؟</a></li><li><a href="topics/conspiracy.html">چرا باهوش‌ها هم توطئه را باور می‌کنند؟</a></li><li><a href="topics/jensen.html">هوش چقدر ارثی است؟</a></li></ul></div>
-  </div>
-  <p class="sos">اگر همین حالا حالت خیلی بد است یا در خطری، <a href="topics/crisis.html">صفحهٔ کمک فوری</a> را باز کن (ایران ۱۱۵ و ۱۲۳؛ کشورهای دیگر هم در همان صفحه).</p>
-</section>
-
-<nav class="dstools" aria-label="ابزارهای روان"><b>سه ابزار برای شروع</b><div class="r"><a href="tools/scales.html">خودسنجی: پرسشنامه‌ها با نتیجهٔ فوری</a><a href="tools/control-check.html">آیا در این رابطه کنترل هست؟</a><a href="tools/memory-journal.html">حافظه‌ات را اندازه بگیر</a><a href="tools/">همهٔ ۳۶ ابزار ←</a></div></nav>
+<!-- بخش‌های تکراری «امروز دنبال چی هستی» و «سه ابزار برای شروع» ادغام و حذف شدند تا صفحه خلوت، یکپارچه و بدون تکرار بماند -->
 <section class="sec" id="dossier">
   <style>.dossier{display:block;padding:22px 26px;border:1px solid var(--line);border-inline-start:5px solid var(--fam-psy);border-radius:18px;background:color-mix(in srgb,var(--fam-psy) 7%,var(--paper));text-decoration:none;color:inherit}
   .dossier:hover{border-color:var(--fam-psy)}.dossier b{display:block;font-size:1.25rem;color:var(--fam-psy);margin-bottom:8px}
@@ -412,7 +446,7 @@ table.xt button:hover,table.xt button[aria-pressed="true"]{opacity:1;box-shadow:
 </div>
 
 <div id="v-index" hidden></div>
-<footer class="foot">ویکی روان‌شناسی · ساختهٔ مریم جابری بر پایهٔ کلاس‌های دکتر آذرخش مکری · هر صفحه با رسیدن مطالب تازه کامل‌تر می‌شود.<br>بازبینی متخصص روان‌شناسی: در حال جذب بازبین؛ تا آن زمان این مطالب آموزش عمومی‌اند، نه تشخیص یا درمان. · آخرین بازنگری ساختار: ۲۶ آذر ۱۴۰۵ · <a href="about.html">این ویکی چطور ساخته می‌شود؟</a> · <a href="sources-guide.html">منابع روان‌شناسی</a></footer>
+<footer class="foot"><b>ویکی روان‌شناسی دانش‌سرا</b> · طراحی و گردآوری توسط مریم جابری بر پایهٔ درس‌گفتارها و کتاب‌های معرفی‌شده در کلاس‌های دکتر آذرخش مکری، در کنار ادبیات همتاداور (APA، Cochrane، WHO).<br>مرز علمی و بالینی: این سامانه برای <b>آموزش عمومی، سواد علمی، مقابله با شبه‌علم و خودآگاهیِ مبتنی بر شواهد</b> ساخته شده است و جایگزین ارزیابی یا درمان بالینی نیست؛ آمادهٔ همکاری و بازبینی تخصصیِ استادان و درمانگرانِ هم‌مسیر. · <a href="about.html">روش‌شناسی و ساختار</a> · <a href="sources-guide.html">راهنمای منابع و رده‌بندی اعتبار</a></footer>
 
  <section class="sec" id="wiki-library" style="scroll-margin-top:64px;max-width:var(--container,1160px);margin-inline:auto;padding-inline:16px">
   <h2 class="sh">📚 کتابخانهٔ روان‌شناسی</h2>

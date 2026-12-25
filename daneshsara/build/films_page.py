@@ -53,7 +53,7 @@ page = f'''<!doctype html>
 <div class="lg" role="group" aria-label="زبان ویدیو / Video language"><button type="button" data-l="fa" aria-pressed="true">فارسی</button><button type="button" data-l="en" aria-pressed="false" lang="en">English</button></div>
 <div class="fg">
 {cards}</div>
-<p><a href="../core/cinema.html">{two('سینمای دانش‌سرا: قصه‌های کوتاه با سبک‌های دیگر ←', 'Daneshsara Cinema: short stories in other styles (in Persian) →')}</a></p>
+<p><a href="../core/cinema.html">{two('همهٔ ویدیوهای کوتاه دانش‌سرا ←', 'All Daneshsara short videos (in Persian) →')}</a></p>
 <div class="note">{two('این ویدیوها برای آشنایی‌اند، نه تشخیص یا درمان. اگر در رابطه‌ای ترس، تهدید یا خشونت هست، اول <a href="../psy/topics/crisis.html">راهنمای کمک فوری</a> را ببین.', 'These films are an introduction, not diagnosis or treatment. If there is fear, threat or violence in a relationship, contact your local emergency or support service first.')}</div>
 </main>
 <script>

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "owner": "Maryam / Daneshsara",
+  "mission": "High-impact, empathetic, sustainably monetized Persian science channel with zero yellow content and zero unsourced claims.",
+  "guardrails": {
+    "zeroYellowContent": true,
+    "requireDaneshsaraSourceLink": true,
+    "requireNamedResearchOrPrimarySource": true,
+    "minEpistemicIntegrityScore": 9,
+    "minSampleSizeBeforeDeclaringWinner": 6,
+    "maxVariablesChangedPerWeek": 2,
+    "forbidShameOrRageBait": true,
+    "forbidClinicalDiagnosisOrCureClaims": true,
+    "protectIranianUserSafety": true
+  },
+  "schedule": {
+    "dailyCount": 3,
+    "baselineSlotsTehran": ["11:00", "17:00", "21:30"],
+    "baselineSlotsCET": ["08:30", "14:30", "19:00"],
+    "weeklyCritiqueDay": "Sunday",
+    "weeklyCritiqueTimeCET": "20:00",
+    "monetizationLadder": {
+      "shortsPerWeek": 21,
+      "longFormPerWeekTarget": 1,
+      "longFormTopicRule": "Derived from highest empathy+retention Shorts topic of previous week"
+    }
+  },
+  "weeks": [
+    {
+      "weekNumber": 1,
+      "status": "planned",
+      "hypothesis": "Posting 3 daily Shorts at 11:00, 17:00, and 21:30 Tehran time (08:30, 14:30, 19:00 CET) creates a clean baseline across morning commute, late-afternoon break, and evening prime time (Iran + Europe diaspora).",
+      "variableTested": "posting_hour",
+      "falsificationCriteria": "If any slot has <60% of the median 48h retention-weighted views across at least 6 videos, replace that slot in Week 2 with an alternative time (e.g., 08:30 or 23:00 Tehran).",
+      "metrics": null,
+      "contentCritique": null,
+      "metaThinkingCritique": null,
+      "yellowDriftAudit": null,
+      "nextWeekDecisions": []
+    }
+  ]
+}

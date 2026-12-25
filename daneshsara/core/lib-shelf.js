@@ -177,7 +177,6 @@
               <div class="dsl-case-h"><span>${esc(title)}</span><small class="dsl-cnt"></small></div>
               <div class="dsl-shelf"><div class="dsl-row"></div></div>
               <div class="dsl-foot">
-                <button type="button" class="dsl-more" hidden></button>
                 <a class="dsl-full" style="color:#f6efe4" href="${ROOT}atlas/library-plan.html">ورود به تالار کامل کتابخانه (${fa(totalCount)} اثر) ←</a>
               </div>
             </div>
@@ -329,7 +328,7 @@
         cntEl.textContent = `${fa(shown.length)} از ${fa(filt.length)} اثر موجود` + (gapSpines.length ? ` · ${fa(gapSpines.length)} جای خالی` : "");
         if (!combined.length) {
           row.innerHTML = `<span style="color:var(--ink-3);font-size:.84rem;padding:24px 8px">کتابی با این فیلتر پیدا نشد.</span>`;
-          moreBtn.hidden = true; drawSideItem(null); return;
+          drawSideItem(null); return;
         }
         if (!combined.some(x => x.id === sel)) sel = (shown[0] || combined[0]).id;
         row.innerHTML = combined.map(it => {
@@ -343,9 +342,6 @@
           const c = TIER_C[it.tr] || "#0A6B60";
           return `<button type="button" class="dsl-sp k-${esc(it.k)}${it.id === sel ? " on" : ""}" data-id="${esc(it.id)}" style="--c:${c};height:${h}px" title="${esc(it.t)} (${TIER_N[it.tr]} · ${fa(it.sc)}/۱۰۰)">${esc(it.t.slice(0, 24))}</button>`;
         }).join("");
-        const rem = filt.length - shown.length;
-        if (rem > 0) { moreBtn.hidden = false; moreBtn.textContent = `نمایش ${fa(Math.min(36, rem))} اثر بیشتر (${fa(rem)} باقی‌مانده)`; }
-        else moreBtn.hidden = true;
         drawSideItem(combined.find(x => x.id === sel) || combined[0]);
       }
 

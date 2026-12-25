@@ -9,6 +9,8 @@ R = os.path.abspath(HERE + '/..')
 EP_DIR = os.path.join(R, 'core', 'cinema', 'episodes')
 MEDIA_ROOT = os.path.join(R, 'core', 'media', 'cinema')
 OUT_PATH = os.path.join(R, 'core', 'cinema-episodes.json')
+YT_QUEUE_PATH = os.path.join(R, 'core', 'cinema', 'youtube-queue.json')
+BASE_LIVE_URL = 'https://maryamjaberi.github.io/daneshsara/'
 
 try:
     from PIL import Image
@@ -88,8 +90,60 @@ def main():
     json.dump({'version': 1, 'count': len(public_eps), 'episodes': public_eps},
               open(OUT_PATH, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
+    # Build ready-to-publish YouTube Shorts queue (title, description with live links, pinned comment, 3/day slots)
+    daily_slots = ['10:00', '16:00', '21:00']
+    yt_items = []
+    for idx, e in enumerate(public_eps):
+        target_rel = (e.get('targetPage') or '../index.html').replace('../', '')
+        sec_rel = (e.get('secondaryPage') or '').replace('../', '')
+        live_target = BASE_LIVE_URL + target_rel
+        live_watch = BASE_LIVE_URL + ('psy/collage-guilt.html' if e['slug'] == 'guilt-collage' else f"core/cinema.html?ep={e['slug']}")
+        dur = sum(sc.get('dur', 10) for sc in e.get('scenes', []))
+        yt_title = e['title']
+        if len(yt_title) > 92:
+            yt_title = yt_title[:89].rstrip(' ،؛:-') + '…'
+        lines_preview = '\n'.join(f"• {sc.get('line','')}" for sc in e.get('scenes', []) if sc.get('line'))
+        desc_parts = [
+            e.get('subtitle', ''),
+            '',
+            f"🔗 درس‌نامه و ابزارِ رایگانِ همین موضوع در دانش‌سرا:\n{live_target}",
+            f"🎬 نسخهٔ تعاملی + آینهٔ ۳۰ ثانیه‌ای:\n{live_watch}",
+        ]
+        if sec_rel:
+            desc_parts.append(f"📚 مطالعهٔ تکمیلی:\n{BASE_LIVE_URL + sec_rel}")
+        desc_parts += [
+            '',
+            'خلاصهٔ پرده‌ها:',
+            lines_preview,
+            '',
+            '— بدون تبلیغ، بدون ثبت‌نام، رایگان و مبتنی بر شواهد علمی (آموزشی، نه تشخیص بالینی).',
+            '#دانشسرا #روانشناسی_علمی #سلامت_روان #ایران #Shorts',
+        ]
+        yt_items.append({
+            'slug': e['slug'],
+            'order': e.get('order', idx + 1),
+            'artReady': e.get('artReady', False),
+            'durationSec': dur,
+            'suggestedDayOffset': idx // 3,
+            'suggestedTimeSlot': daily_slots[idx % 3],
+            'youtubeTitle': yt_title,
+            'youtubeDescription': '\n'.join(desc_parts).strip(),
+            'pinnedComment': f"آینهٔ ۳۰ ثانیه‌ای و ابزارِ علمیِ همین موضوع را بی‌نام و رایگان اینجا ببینید 👇\n{live_target}",
+            'tags': ['دانشسرا', 'روانشناسی علمی', 'سلامت روان', 'آموزش علمی', 'ایران', 'Shorts'],
+            'liveTargetUrl': live_target,
+            'liveWatchUrl': live_watch,
+            'studioExportUrl': f"{live_watch}{'&' if '?' in live_watch else '?'}studio=1",
+        })
+    json.dump({
+        'version': 1,
+        'cadence': '3 videos/day',
+        'defaultSlots': daily_slots,
+        'count': len(yt_items),
+        'items': yt_items,
+    }, open(YT_QUEUE_PATH, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+
     ready = sum(1 for e in public_eps if e.get('artReady'))
-    print(f'Cinema compiled: {len(public_eps)} episodes ({ready} art-ready, {len(public_eps)-ready} waiting-for-art) -> core/cinema-episodes.json')
+    print(f'Cinema compiled: {len(public_eps)} episodes ({ready} art-ready, {len(public_eps)-ready} waiting-for-art) -> core/cinema-episodes.json & core/cinema/youtube-queue.json')
 
 if __name__ == '__main__':
     main()

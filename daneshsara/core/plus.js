@@ -486,4 +486,14 @@ function openSearch() {
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+
+/* بارگذاری خودکار ویدیوی کوتاه کنار محتوای مرتبطِ همان صفحه */
+(() => {
+  if (!/^core\/cinema\.html/.test(PATH) && !/^psy\/collage-guilt\.html/.test(PATH) && PATH !== "psy/" && PATH !== "psy/index.html" && PATH !== "index.html") {
+    const s = document.createElement("script");
+    s.src = ROOT + "core/cinema-embed.js";
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+})();
 })();
