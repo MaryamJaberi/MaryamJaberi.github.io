@@ -15,9 +15,8 @@ Repo layout and how to edit each part: [README.md](README.md). Persian brief: [d
 3. **Teamweather / Workplace Wellbeing Check (`wellbeing-check/`)** — Anonymous team climate survey & HR workshop planner (the three old `orgsvc.html` addresses are redirects).
 4. **Psychology Wiki (`psychology-wiki/`)** — Standalone psychology knowledge wiki.
 5. **Iran Myth Atlas (`iran-myth-atlas/`)** — Unified Iran-Zamin & Earth Myth Atlas static build.
-6. **Darang (`darang/`)** — Persian sentence ambiguity detector & rewriter (runs client-side with user's own API key).
-7. **Simorgh redirect (`simorgh/index.html`)** — Forwards old `/simorgh/` links to `/daneshsara/simorgh/par/` (added 2026-12-04, before the Simorgh repo is archived). Since 2026-12-22 that page forwards again to the Simorgh entry page, `/daneshsara/simorgh/`.
-8. **Synced Hosted Builds** (auto-synced every 6h by `.github/workflows/sync.yml` via `tools/sync.sh`; last synced commits in `tools/synced.json`):
+6. **Simorgh redirect (`simorgh/index.html`)** — Forwards old `/simorgh/` links to `/daneshsara/simorgh/par/` (added 2026-12-04, before the Simorgh repo is archived). Since 2026-12-22 that page forwards again to the Simorgh entry page, `/daneshsara/simorgh/`.
+7. **Synced Hosted Builds** (auto-synced every 6h by `.github/workflows/sync.yml` via `tools/sync.sh`; last synced commits in `tools/synced.json`):
    - `Dour/` ← `MaryamJaberi/Dour-new`
    - `Language-Learning-Party-Game/` ← `MaryamJaberi/Language-Learning-Party-Game-new`
    - `earth-through-time/` ← `MaryamJaberi/earth-through-time-new` (Chrono Atlas)
@@ -60,4 +59,4 @@ Repo layout and how to edit each part: [README.md](README.md). Persian brief: [d
 
 ## Live Link
 - Portfolio: https://maryamjaberi.github.io/
-- Sub-apps: `/wellbeing-check/`, `/daneshsara/`, `/iran-myth-atlas/`, `/Dour/`, `/Language-Learning-Party-Game/`, `/mafia/`, `/ganjoor-no/`, `/earth-through-time/`, `/darang/`, `/psychology-wiki/`
+- Sub-apps: `/wellbeing-check/`, `/daneshsara/`, `/iran-myth-atlas/`, `/Dour/`, `/Language-Learning-Party-Game/`, `/mafia/`, `/ganjoor-no/`, `/earth-through-time/`, `/psychology-wiki/`
