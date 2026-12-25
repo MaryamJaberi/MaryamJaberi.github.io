@@ -93,7 +93,7 @@ main.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
         <span class="c-time" id="timeLbl">۰:۰۰ / ۰:۵۴</span>
       </div>
       <div class="c-bar">
-        <button type="button" class="cbtn rec" id="btnExport">🎬 ضبط و دانلود ویدیو برای یوتیوب / ریلز</button>
+        <button type="button" class="cbtn rec" id="btnExport" hidden>🎬 ضبط و دانلود ویدیو برای یوتیوب / ریلز</button>
         <button type="button" class="cbtn" data-ds-share-card="1">📤 کارت تصویری</button>
       </div>
       <div class="rec-msg" id="recMsg"></div>
@@ -102,9 +102,9 @@ main.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
     <!-- Right: Story Context, 6 Scene Jumpers, and 30-Second Empathy Mirror -->
     <div class="info-col">
       <header class="hero-card">
-        <span class="kicker">سینمای کلاژِ حسی · قسمت ۱ از سریِ «این حس را کامل حس کن»</span>
+        <span class="kicker">ویدیوی کوتاهِ روان‌شناسی · روابط و مرزبندی</span>
         <h1>حسِ گناهِ کاشته‌شده: چرا بعد از یک «نه» ساده مثل مجرم عذاب وجدان می‌گیری؟</h1>
-        <p>بعضی زخم‌ها را با تعریفِ کتابی نمی‌شود فهمید؛ اول باید همان سنگینیِ روی سینه را شناخت و دید تنها نیستی. این فیلمِ کوتاهِ ۵۴ ثانیه‌ای با ۶ کلاژِ کاغذیِ دست‌ساز و موسیقی آرام ساخته شده تا اول آن احساس را صمیمی لمس کنی، بعد فرق «وجدانِ سالم» و «گناهِ کاشته‌شده» را ببینی و آخرش بروی سراغ ابزارِ ۲ دقیقه‌ایِ دانش‌سرا.</p>
+        <p>بعضی زخم‌ها را با تعریفِ کتابی نمی‌شود فهمید؛ اول باید همان سنگینیِ روی سینه را شناخت و دید تنها نیستی. این ویدیوی کوتاهِ ۵۴ ثانیه‌ای ساخته شده تا اول آن احساس را صمیمی لمس کنی، بعد فرق «وجدانِ سالم» و «گناهِ کاشته‌شده» را ببینی و آخرش بروی سراغ ابزارِ ۲ دقیقه‌ایِ دانش‌سرا.</p>
       </header>
 
       <div>
@@ -420,8 +420,17 @@ main.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
     startPlay();
   });
 
-  // One-click real video export (.webm) via Canvas captureStream + Web Audio MediaRecorder
+  // One-click real video export (.webm) — creator/studio mode only (?studio=1 or ?qa=1)
   const btnExp = document.getElementById("btnExport");
+  try {
+    const qs = new URLSearchParams(location.search);
+    const st = qs.get("studio") || qs.get("qa");
+    if (st === "1") localStorage.setItem("ds_studio", "1");
+    else if (st === "0") localStorage.removeItem("ds_studio");
+    if (btnExp && (st === "1" || localStorage.getItem("ds_studio") === "1" || localStorage.getItem("ds_qa") === "1")) {
+      btnExp.hidden = false;
+    }
+  } catch (_) {}
   let recording = false;
   btnExp.onclick = () => {
     if (recording) return;

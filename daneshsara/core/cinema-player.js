@@ -592,7 +592,7 @@ function selectEpisode(slug, pushUrl) {
   }
 
   document.title = `${ep.title} | سینمای دانش‌سرا`;
-  $("epKicker").textContent = `${ep.layer || "سینمای دانش‌سرا"} · استایل: ${ep.styleLabel || ep.style}`;
+  $("epKicker").textContent = ep.layer || "سینمای دانش‌سرا";
   $("epTitle").textContent = ep.title;
   $("epSub").textContent = ep.subtitle || "";
   $("btnPlay").textContent = `▶ پخش (${fa(totalDur)} ثانیه)`;
@@ -651,12 +651,13 @@ function renderGallery() {
   $("epGallery").innerHTML = episodes.map(ep => {
     const thumb = (ep.scenes && ep.scenes[0] && ep.scenes[0].img) ? ep.scenes[0].img : "";
     const on = curEp && curEp.slug === ep.slug;
+    const dur = (ep.scenes || []).reduce((s, x) => s + (x.dur || 10), 0) || 40;
+    const topicTag = (ep.layer || "").split("·").pop().trim() || "ویدیوی کوتاه";
     return `<button type="button" class="ep-tile${on ? " on" : ""}" data-ep="${esc(ep.slug)}" style="--ec:${ep.accent || "var(--primary)"}">
       <div class="ep-thumb">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy">` : `<span>🎬</span>`}</div>
       <div class="ep-meta">
-        <span class="ep-st">${esc(ep.styleLabel || ep.style)}</span>
+        <span class="ep-st">${esc(topicTag)} · ${fa(dur)} ثانیه</span>
         <b>${esc(ep.title)}</b>
-        <small>${esc(ep.layer || "")}</small>
       </div>
     </button>`;
   }).join("");
@@ -690,13 +691,29 @@ $("epGallery").addEventListener("click", e => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+/* Creator/Studio mode (?studio=1 or ?qa=1) + Embed mode (?embed=1) */
+(() => {
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("embed") === "1") document.body.classList.add("is-embed");
+  const st = qs.get("studio") || qs.get("qa");
+  try {
+    if (st === "1") localStorage.setItem("ds_studio", "1");
+    else if (st === "0") localStorage.removeItem("ds_studio");
+    const isCreator = st === "1" || localStorage.getItem("ds_studio") === "1" || localStorage.getItem("ds_qa") === "1";
+    const expBtn = $("btnExport");
+    if (expBtn && isCreator && qs.get("embed") !== "1") expBtn.hidden = false;
+  } catch (_) {}
+})();
+
 /* Boot */
 fetch("cinema-episodes.json")
   .then(r => r.json())
   .then(d => {
     episodes = Array.isArray(d.episodes) ? d.episodes : [];
-    const want = new URLSearchParams(location.search).get("ep");
+    const qs = new URLSearchParams(location.search);
+    const want = qs.get("ep");
     selectEpisode(want || (episodes[0] && episodes[0].slug), false);
+    if (qs.get("autoplay") === "1") setTimeout(() => { if (!playing) play(); }, 180);
   })
   .catch(() => {
     $("epTitle").textContent = "خطا در بارگذاری فهرست فیلم‌ها";
