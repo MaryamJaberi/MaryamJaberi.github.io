@@ -44,7 +44,7 @@ function injectStyles() {
 .ds-ce-btn:hover{filter:brightness(1.04);text-decoration:none}
 .ds-ce-stage{display:none;justify-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line,var(--rule,#e5e1d8))}
 .ds-ce-stage.open{display:grid}
-.ds-ce-frame{width:min(100%,350px);aspect-ratio:9/17.4;border:0;border-radius:14px;background:var(--paper,#f7f4ef)}
+.ds-ce-frame{width:min(100%,340px);height:668px;border:0;border-radius:14px;background:var(--paper,#f7f4ef);overflow:hidden}
 @media(max-width:560px){.ds-ce-top{align-items:flex-start}.ds-ce-th{width:66px;height:106px}}
 `;
   document.head.appendChild(st);

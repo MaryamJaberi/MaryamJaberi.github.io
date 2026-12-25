@@ -425,11 +425,12 @@ function renderFrame(t) {
     }
   }
 
-  /* 4. Top episode style badge */
+  /* 4. Top episode topic badge (no style jargon) */
   ctx.save();
   ctx.direction = "rtl";
   ctx.font = '700 22px "Vazirmatn", Tahoma, sans-serif';
-  const badgeTxt = `دانش‌سرا · ${curEp.styleLabel || "سینمای حسی"}`;
+  const topicPart = (curEp.layer || "").split("·").pop().trim();
+  const badgeTxt = topicPart ? `دانش‌سرا · ${topicPart}` : "دانش‌سرا";
   const bw = ctx.measureText(badgeTxt).width + 34;
   ctx.fillStyle = "rgba(15,20,24,.66)";
   roundRect(ctx, W - padX - bw, 44, bw, 42, 21); ctx.fill();
