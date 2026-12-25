@@ -1,0 +1,172 @@
+# -*- coding: utf-8 -*-
+"""Build unified Master YouTube Publishing Queue combining:
+  - All 19 rendered Persian .mp4 films from daneshsara/film/ (Claude's interactive films)
+  - All 7 Daneshsara Cinema episodes from core/cinema/youtube-queue.json
+Applies Daneshsara's Zero-Yellow Constitution (clean scientific tags, exact Daneshsara links,
+clinical/crisis boundary notes, and Week 1–2 scientific A/B cadence: 2 Shorts/day in Week 1,
+testing 2 vs 3 Shorts/day in Week 2).
+Run: python daneshsara/build/youtube_master_queue.py"""
+import json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(HERE + '/..')
+BASE = 'https://maryamjaberi.github.io/daneshsara/'
+
+ORDER_19 = [
+    'gaslight', 'fade', 'memory', 'crowd', 'narcissism', 'loop',
+    'step', 'cave', 'maybe', 'neighbours', 'echo', 'quarrel',
+    'line', 'balloon', 'roles', 'slide', 'pedestal', 'glass', 'pause'
+]
+
+# Remove pop-psych buzzwords like "رابطه سمی" in favor of dignified, accurate scientific tags
+BANNED_TAGS = {'رابطه سمی'}
+CRISIS_SLUGS = {'gaslight', 'narcissism', 'maybe', 'quarrel', 'roles', 'glass', 'line', 'guilt-collage', 'body-alarm'}
+
+def clean_tags(tags, extra=()):
+    out = []
+    for t in list(tags) + list(extra):
+        t = str(t).strip()
+        if t and t not in BANNED_TAGS and t not in out:
+            out.append(t)
+    return out[:10]
+
+def main():
+    yt19 = json.load(open(os.path.join(HERE, 'films', 'youtube.json'), encoding='utf-8'))
+    meta19 = json.load(open(os.path.join(HERE, 'films', 'meta.json'), encoding='utf-8'))['films']
+    places19 = json.load(open(os.path.join(HERE, 'films', 'places.json'), encoding='utf-8'))
+    cinema_q_path = os.path.join(R, 'core', 'cinema', 'youtube-queue.json')
+    cinema_q = json.load(open(cinema_q_path, encoding='utf-8')) if os.path.exists(cinema_q_path) else {'items': []}
+
+    # Map each of the 19 films to its primary Daneshsara page
+    home = {v[0]: p for p, v in reversed(places19['entries'].items())} | {
+        f[0]: p + ('' if '#' not in f[2] or ' ' in f[2] else f[2])
+        for p, v in places19['pages'].items() for f in v
+    }
+
+    # Preserve already-published status if master queue exists
+    out_path = os.path.join(R, 'core', 'cinema', 'master-youtube-queue.json')
+    prev_map = {}
+    if os.path.exists(out_path):
+        try:
+            old = json.load(open(out_path, encoding='utf-8'))
+            for it in old.get('items', []):
+                prev_map[it['id']] = {
+                    k: it[k] for k in ('status', 'youtubeVideoId', 'youtubeUrl', 'publishedAt', 'scheduledFor')
+                    if k in it
+                }
+        except Exception:
+            pass
+
+    items = []
+    # 1. All 19 ready HTTPS .mp4 films
+    for slug in ORDER_19:
+        y = yt19[slug]
+        m = meta19[slug]
+        title = y['fa'][0].strip()
+        if '#Shorts' not in title and len(title) <= 91:
+            title = f"{title} #Shorts"
+        target_rel = home.get(slug, 'psy/')
+        target_url = BASE + target_rel
+        dur = round(m['T'])
+        src_fa = (m.get('src') or [''])[0].strip()
+        desc_lines = [
+            y['fa'][1].strip(),
+            '',
+            *( [f"📚 منبع علمی: {src_fa}", ''] if src_fa else [] ),
+            f"🔗 درس‌نامه و ابزار رایگانِ همین موضوع در دانش‌سرا:\n{target_url}",
+        ]
+        if slug in CRISIS_SLUGS:
+            desc_lines.append(f"\n🆘 اگر در رابطه‌ای احساس ترس، تهدید یا ناامنی داری، اول راهنمای کمک فوری را ببین:\n{BASE}psy/topics/crisis.html")
+        desc_lines.append("\n— رایگان، بی‌نام، بدون تبلیغ و بر پایهٔ شواهد علمی (آموزشی، نه تشخیص بالینی).")
+        desc_lines.append("#دانشسرا #روانشناسی_علمی #علم_به_زبان_ساده #ایران #Shorts")
+
+        item_id = f"film-{slug}"
+        rec = {
+            'id': item_id,
+            'source': 'film-mp4',
+            'slug': slug,
+            'readyMp4': True,
+            'durationSec': dur,
+            'topic': m.get('topic', 'psy'),
+            'title': title,
+            'description': '\n'.join(desc_lines),
+            'tags': clean_tags(y.get('tagsFa', []), ['دانشسرا', 'روانشناسی علمی', 'Shorts']),
+            'categoryId': '27',
+            'language': 'fa',
+            'videoUrl': f"{BASE}film/{slug}-fa.mp4",
+            'thumbnailUrl': f"{BASE}film/{slug}-fa.jpg",
+            'daneshsaraUrl': target_url,
+            'status': 'queued',
+        }
+        rec.update(prev_map.get(item_id, {}))
+        items.append(rec)
+
+    # 2. All 7 Daneshsara Cinema episodes (queued right behind; ready once exported to mp4/webm)
+    for ep in cinema_q.get('items', []):
+        slug = ep['slug']
+        item_id = f"cinema-{slug}"
+        title = ep['youtubeTitle']
+        if '#Shorts' not in title and len(title) <= 91:
+            title = f"{title} #Shorts"
+        rec = {
+            'id': item_id,
+            'source': 'cinema',
+            'slug': slug,
+            'readyMp4': False,
+            'artReady': ep.get('artReady', False),
+            'durationSec': ep.get('durationSec', 35),
+            'topic': 'psy',
+            'title': title,
+            'description': ep['youtubeDescription'],
+            'tags': clean_tags(ep.get('tags', []), ['دانشسرا', 'روانشناسی علمی', 'Shorts']),
+            'categoryId': '27',
+            'language': 'fa',
+            'videoUrl': '',
+            'studioExportUrl': ep.get('studioExportUrl', ''),
+            'thumbnailUrl': f"{BASE}core/media/cinema/{slug}/s1.jpg" if ep.get('artReady') else '',
+            'daneshsaraUrl': ep['liveTargetUrl'],
+            'status': 'needs_mp4_export',
+        }
+        rec.update(prev_map.get(item_id, {}))
+        items.append(rec)
+
+    # Assign Week 1 (2/day: 12:30 & 21:30 Tehran = 10:00 & 19:00 Europe/Amsterdam) & Week 2 (A/B 2 vs 3/day)
+    w1_slots_ir = ['12:30', '21:30']
+    w1_slots_cet = ['10:00', '19:00']
+    w2_slots_ir = ['11:00', '17:00', '21:30']
+    w2_slots_cet = ['08:30', '14:30', '19:00']
+
+    for i, it in enumerate(items):
+        if i < 14:
+            it['plannedWeek'] = 1
+            it['plannedDayOffset'] = i // 2
+            it['plannedSlotTehran'] = w1_slots_ir[i % 2]
+            it['plannedSlotCET'] = w1_slots_cet[i % 2]
+        else:
+            j = i - 14
+            it['plannedWeek'] = 2
+            it['plannedDayOffset'] = 7 + (j // 3)
+            it['plannedSlotTehran'] = w2_slots_ir[j % 3]
+            it['plannedSlotCET'] = w2_slots_cet[j % 3]
+
+    payload = {
+        'version': 1,
+        'channel': {'title': 'SoloNovate', 'handle': '@solonovate', 'id': 'UCdfaqofS4wpS-4w-7o5bfFw'},
+        'strategy': {
+            'week1Cadence': '2 Shorts/day (12:30 & 21:30 Tehran / 10:00 & 19:00 Europe/Amsterdam) — prevents seed-audience cannibalization on a fresh 0-sub channel',
+            'week2Cadence': 'A/B test 3 Shorts/day (11:00, 17:00, 21:30 Tehran) vs Week 1 retention-weighted reach',
+            'weeklyCritique': 'Every Sunday 20:00 CET (22:30 Tehran) — full analytics + content critique + meta-thinking critique'
+        },
+        'counts': {
+            'total': len(items),
+            'readyMp4': sum(1 for x in items if x['readyMp4']),
+            'cinemaPendingExport': sum(1 for x in items if not x['readyMp4']),
+            'published': sum(1 for x in items if x.get('status') == 'published'),
+        },
+        'items': items,
+    }
+    json.dump(payload, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    print(f"Master queue written: {payload['counts']['total']} total ({payload['counts']['readyMp4']} ready .mp4, {payload['counts']['cinemaPendingExport']} cinema) -> core/cinema/master-youtube-queue.json")
+
+if __name__ == '__main__':
+    main()
