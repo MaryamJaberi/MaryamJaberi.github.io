@@ -347,9 +347,7 @@
           const c = TIER_C[it.tr] || "#0A6B60";
           return `<button type="button" class="dsl-sp k-${esc(it.k)}${it.id === sel ? " on" : ""}" data-id="${esc(it.id)}" style="--c:${c};height:${h}px" title="${esc(it.t)} (${TIER_N[it.tr]} · ${fa(it.sc)}/۱۰۰)">${esc(it.t.slice(0, 24))}</button>`;
         }).join("");
-        const rem = filt.length - shown.length;
-        if (rem > 0) { moreBtn.hidden = false; moreBtn.textContent = `نمایش ${fa(Math.min(36, rem))} اثر بیشتر (${fa(rem)} باقی‌مانده)`; }
-        else moreBtn.hidden = true;
+        moreBtn.hidden = true;
         drawSideItem(combined.find(x => x.id === sel) || combined[0]);
       }
 

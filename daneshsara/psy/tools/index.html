@@ -5,49 +5,172 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ابزارها | ویکی روان‌شناسی | دانش‌سرا</title>
-<meta name="description" content="ابزارهای ویکی روان‌شناسی: مرکز یادگیری، سنجش‌خانه، کاوشگر و مقایسهٔ مفهوم‌ها.">
+<meta name="description" content="مجموعهٔ دسته‌بندی‌شدهٔ ابزارهای تعاملی ویکی روان‌شناسی با توضیح علمی، روش کار و مرز بالینی روشن: آزمایش ذهن، سنجش شواهد، ابزارهای روابط و خشونت، و نقشه‌های پژوهش.">
 <link rel="stylesheet" href="../../core/design/tokens.css">
-<link rel="stylesheet" href="../../core/tools/tools.css">
+<link rel="stylesheet" href="../../core/fonts/fonts.css">
 <style>
-.what{font-size:1.05rem;color:var(--ink-2);max-width:68ch;margin:0 0 20px}
-.pill{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);min-height:40px;padding:6px 14px;font-size:.9rem;line-height:1.4}
-button.pill:hover{background:var(--surface-subtle);color:var(--ink)}
-.pill[aria-pressed=true],.pill.on{background:var(--primary-soft);border-color:var(--primary);color:var(--primary);font-weight:600}
-.pill:disabled{opacity:.4;cursor:default}
-button.btn2{min-height:44px}
-.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
-.field{display:grid;gap:4px;font-size:.85rem;color:var(--ink-2)} .field input,.field select{width:100%;min-height:44px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-details.fold{margin-bottom:14px} details.fold>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--ink-2);font-size:.9rem}
-.bar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;background:var(--line)} .bar i{display:block;min-width:4px}
-.bar .t1,.sw.t1{background:#2F7D4F}.bar .t2,.sw.t2{background:#3C6EA8}.bar .t3,.sw.t3{background:#8A6D1D}.bar .t4,.sw.t4{background:#8A2E2E}.bar .t0,.sw.t0{background:var(--ink-3)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;color:var(--ink-2);margin-top:6px} .legend .sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))} .cards>*{min-width:0}
-.ent{display:flex;flex-direction:column;gap:8px} .ent h3{margin:0;font-size:1.08rem;line-height:1.55} .ent h3 a{color:var(--ink);text-decoration:none} .ent h3 a:hover{color:var(--primary);text-decoration:underline}
-.en{color:var(--ink-3);font-size:.85rem;direction:ltr;text-align:start} .sum{margin:0;font-size:.95rem;color:var(--ink-2);line-height:1.85}
-.pts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px} .pts li{font-size:.9rem;padding:10px 12px;background:var(--surface-subtle);border-radius:10px;line-height:1.8} .pts .row{margin-top:6px;gap:6px}
-details>summary{cursor:pointer} .ent details summary{min-height:36px;display:flex;align-items:center;color:var(--primary);font-size:.9rem}
-.more{display:block;margin:22px auto 0}
-.count{color:var(--ink-2);font-size:.9rem;margin:6px 0 14px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;background:var(--fam-bio)}
-.note.foot{margin-top:36px}
-mark{background:color-mix(in srgb,var(--warn) 28%,transparent);color:inherit;border-radius:4px;padding:0 3px}
-.toolcards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.toolcard{display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--fam-bio)} .toolcard h3{margin:0;font-size:1.2rem} .toolcard p{margin:0;color:var(--ink-2);font-size:.95rem} .toolcard .btn{align-self:flex-start;margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
-.toolcard.psy{border-top-color:var(--fam-psy)}
-.tag{font-size:.75rem;color:var(--ink-3)}
-@media (max-width:600px){.ctrls{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--line-strong)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font,"Vazirmatn",Tahoma,sans-serif);line-height:1.85}
+main.wrap{max-width:1120px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 64px}
+h1,h2,h3{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-height:1.28;margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:6px}
+.lead{color:var(--ink-2);max-width:72ch;margin:0 0 16px;font-size:.94rem}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}
+.toolbar input{font:inherit;font-size:.88rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);flex:1 1 260px;min-width:0}
+.fchip{font:700 .8rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:6px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.fchip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.grp{margin:0 0 28px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);border-top:4px solid var(--gc,var(--primary));background:var(--surface)}
+.grp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:14px}
+.grp-head h2{font-size:1.42rem;color:var(--ink)}
+.grp-head p{margin:0;font-size:.85rem;color:var(--ink-2);width:100%}
+.gcnt{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--gc,var(--primary)) 13%,var(--paper));color:var(--gc,var(--primary))}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:11px}
+.tcard{
+  display:flex;flex-direction:column;gap:6px;padding:14px 15px;border-radius:14px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;
+  transition:border-color .14s,transform .12s;
+}
+.tcard:hover{border-color:var(--gc,var(--primary));transform:translateY(-1px);text-decoration:none}
+.tcard .utag{font-size:.71rem;font-weight:700;color:var(--gc,var(--primary))}
+.tcard h3{font-size:1.12rem;color:var(--ink)}
+.tcard p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.78}
+.tcard .diff{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:.74rem;color:var(--ink-3)}
+.tcard .diff b{color:var(--ink)}
+
+.clin-note{
+  margin-top:20px;padding:14px 18px;border-radius:14px;border:1px solid var(--line-strong);
+  border-inline-start:4px solid var(--primary);background:var(--surface);font-size:.84rem;line-height:1.85;color:var(--ink-2);
+}
 </style>
 <link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
 </head>
-<body>
+<body data-ds-disc="psy">
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../../index.html#rings">لایهٔ علم</a><i>›</i><a href="../../psy/">ویکی روان‌شناسی</a><i>›</i><b>ابزارها</b></span></nav><script src="../../core/nav.js" defer></script>
 <main class="wrap" id="main">
-<h1>ابزارهای روان</h1><p class="what">سی‌وشش ابزار برای یادگرفتن، آزمودن، سنجیدن، گشتن و مقایسه در ویکی روان‌شناسی.</p><div style="margin:0 0 14px"><input id="toolQ" type="search" placeholder="جست‌وجو میان ۳۶ ابزار (مثلاً: خشونت، خودشیفتگی، دلبستگی، حافظه)…" aria-label="جست‌وجو در ابزارها" style="font:inherit;font-size:.9rem;width:min(100%,460px);padding:9px 14px;border-radius:999px;border:1px solid var(--line-strong,#cfc9bc);background:var(--surface,#fff);color:var(--ink,#1c1915)"></div><div class="toolcards" id="toolCards"><article class="card toolcard psy"><span class="tag">تازه · دست‌به‌کار با دادهٔ واقعی</span><h3>دفتر میدانی حافظه</h3><p>فراخنای ارقام خودتان را اندازه بگیرید، منحنی فراموشی ابینگهاوس و تکرار ۲۰۱۵ آن را ببینید، و بیازمایید جای واژه در فهرست چه اثری دارد.</p><a class="btn" href="memory-journal.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>تلافی یا بخشش؟</h3><p>دو نفر، بارها و بارها. پنج شیوه از «همیشه بساز» تا «کینه»، با سوءتفاهم.</p><a class="btn" href="violence-titfortat.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>دو روایت از یک ماجرا</h3><p>یک ماجرای خودت، یک بار از جای کسی که رنجاند و یک بار از جای کسی که رنجید.</p><a class="btn" href="violence-two-stories.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>تماشاگر: الان چه کنم؟</h3><p>چهار موقعیت روزمره و پنج راه کم‌خطر برای کسی که می‌بیند.</p><a class="btn" href="violence-bystander.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>مرزی که جابه‌جا شد</h3><p>خط زمانِ اینکه برده‌داری، تنبیه بدنی کودک، تجاوز در ازدواج و کنترل اجباری کی جرم شدند.</p><a class="btn" href="violence-moving-line.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>دایرهٔ من تا کجاست؟</h3><p>پانزده مورد، از خانواده تا رودخانه، در چهار حلقهٔ اخلاقی.</p><a class="btn" href="violence-circle.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>خط را کجا می‌کشی؟</h3><p>پانزده موقعیت و سه تعریف خشونت: اول خودت خط بکش، بعد ببین تعریف باریک، سازمان جهانی بهداشت و گالتونگ هر کدام را کجا می‌گذارند.</p><a class="btn" href="violence-line.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>هشت کلید وجدان</h3><p>بیست جملهٔ آشنا و هشت راهی که بندورا برای خاموش‌کردن وجدان برشمرد. هر جمله کدام کلید را می‌زند؟</p><a class="btn" href="violence-switches.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>سرایت: چرا خشونت همه‌گیر می‌شود</h3><p>یک محلهٔ چهارصدنفره. آستانه، آغازگرها و زنجیره‌بُرها را تکان بده و ببین کی همه را می‌گیرد و کی خاموش می‌شود.</p><a class="btn" href="violence-spread.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خشونت</span><h3>پلکان آپارتاید</h3><p>ده پله از دسته‌بندی تا انکار، با نمونهٔ آفریقای جنوبی و اینکه در هر پله چه چیزی جلویش را می‌گیرد.</p><a class="btn" href="violence-stairs.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>هفت روز، هفت کار کوچک</h3><p>پنج وضعیت — در رابطه‌ای سخت، خودم کنترل‌گرم، تازه بیرون آمده‌ام، اطرافی‌ام، والدم — و برای هر کدام هفت کارِ تمام‌شدنی با دلیلش.</p><a class="btn" href="week.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>چه بگویم؟ جمله‌های لحظهٔ سخت</h3><p>دوازده موقعیت، و در هر کدام آنچه معمولاً می‌گوییم و چرا جواب نمی‌دهد، جایگزین‌ها در سه شدت، و قاعدهٔ پشتشان.</p><a class="btn" href="say.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>این مثل چیست؟ شش آنالوژی</h3><p>از هزینهٔ تعویض در اقتصاد تا تک‌کشتی در کشاورزی: شش قیاس ساختاری با جدول نگاشت، نقطهٔ شکست و یک پیش‌بینی آزمودنی.</p><a class="btn" href="analogies.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>آینهٔ نقش‌ها: چطور آن آدم نباشم</h3><p>شش نقشی که زندگی به ما می‌دهد — والد، شریک، رئیس، دوست، کمک‌کننده، فرزند بزرگسال — با تله‌های هر کدام و یک آزمایش کوچک برای همین هفته.</p><a class="btn" href="roles.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>آیا در این رابطه کنترل هست؟</h3><p>بیست‌وپنج جمله دربارهٔ یک رابطهٔ مشخص، از دو طرف: «با من چه می‌شود» و «من چه می‌کنم». نتیجه نُه الگوی رفتاری است، نه برچسب روی آدم‌ها.</p><a class="btn" href="control-check.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>مثلث قربانی، ظالم، ناجی</h3><p>سه گوشه، سود پنهان هر کدام، و شش گام برای بیرون آوردن یک موقعیت واقعی خودتان از مثلث.</p><a class="btn" href="triangle.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>جمله‌ساز: به‌جای این، آن</h3><p>پنجاه‌وچند جملهٔ آشنای کنترل‌گرانه و دفاعی، با توضیح اینکه چه می‌کند و چه جایگزینی دارد. جملهٔ خودتان را هم می‌شود آزمود.</p><a class="btn" href="sentences.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>قوس رابطه</h3><p>هفت مرحله از آغاز درخشان تا پس از پایان، در پنج نقش: زوج، خانواده، کار، گروه و آنلاین.</p><a class="btn" href="arc.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پروندهٔ خودشیفتگی و کنترل</span><h3>آنچه بر تن و روان می‌گذرد</h3><p>نقشهٔ تن و روان: چه چیزی تغییر می‌کند، با چه مقدار شواهد، و چه چیزی کمک می‌کند.</p><a class="btn" href="toll.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه</span><h3>نقشهٔ دلبستگی من</h3><p>دوازده جمله، دو محور اضطراب و اجتناب، و جای شما روی نقشه؛ برای چند رابطه کنار هم. آموزشی است، نه تشخیص. چیزی ذخیره یا فرستاده نمی‌شود.</p><a class="btn" href="attachment-map.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار موجود</span><h3>مرکز یادگیری روان</h3><p>یک مسیر انتخاب کنید؛ هر گام چند صفحهٔ ویکی و یک پرسش برای فکر کردن دارد، و برای هر درس سه پرسش با توضیح پس از پاسخ. پیشرفتتان فقط در همین مرورگر می‌ماند.</p><a class="btn" href="learn.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار موجود</span><h3>سنجش‌خانه</h3><p>پرسشنامه‌ها و ابزارهای سنجشی ویکی یک‌جا؛ پرسشنامه را پر کنید و نتیجه را فوراً ببینید. هیچ پاسخی جایی فرستاده نمی‌شود.</p><a class="btn" href="scales.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه</span><h3>کاوشگر روان</h3><p>مفهوم‌ها را بر اساس حوزه، ردهٔ منبع و پرچم اعتبار فیلتر کنید.</p><a class="btn" href="explore.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه</span><h3>مقایسهٔ نظریه‌ها و رویکردها</h3><p>دو مفهوم را کنار هم بگذارید و پشتوانه، گزاره‌ها و پیوندهایشان را ببینید.</p><a class="btn" href="compare-theories.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">تازه · پل روان و جامعه</span><h3>ریشه‌یابی آسیب</h3><p>تجربه‌های ناگوار کودکی (ACE): از ریشه‌های اجتماعی تا پیامد در بزرگسالی، با نقطه‌های عطف برای ایران.</p><a class="btn" href="../../miyan/roots.html#aces">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>آزمایشگاه روان</h3><p>پنج آزمایش کلاسیک ویکی؛ این بار خودتان آزمودنی هستید.</p><a class="btn" href="lab.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>اول حدس بزن</h3><p>شانزده یافتهٔ غافلگیرکننده؛ اول حدس بزنید، بعد پاسخ را ببینید.</p><a class="btn" href="guess.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>اندازهٔ اثر را ببین</h3><p>«تفاوت معنادار» یا «همبستگی ۰٫۳» در دنیای واقعی یعنی چه؟</p><a class="btn" href="effect.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>سنجهٔ اعتبار</h3><p>یافته‌های مشهور روی چهار پلهٔ اعتبار؛ کدام روی زمین سفت ایستاده؟</p><a class="btn" href="evidence.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>میدان مناظره</h3><p>شش پرسش بحث‌برانگیز با بهترین دلیل هر دو طرف و وزن شواهد.</p><a class="btn" href="debate.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>اطلس هیجان‌ها</h3><p>سیزده هیجان آشنا در چهار مرحله: چه روشنش می‌کند، چه حسی دارد، به چه کاری می‌کشاند.</p><a class="btn" href="emotions.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>همسایگی موضوع‌ها</h3><p>نقشهٔ گرمایی واژه و مفهوم مشترک میان موضوع‌های ویکی.</p><a class="btn" href="heat.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>شجره‌نامهٔ ایده‌ها</h3><p>چه کسی شاگرد چه کسی بود، چه کسی نقد یا تکرار کرد.</p><a class="btn" href="lineage.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>پل‌یاب مفهوم‌ها</h3><p>کوتاه‌ترین زنجیرهٔ پیوند میان هر دو مفهوم.</p><a class="btn" href="path.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>منشور رشته‌ها</h3><p>یک مفهوم، شش نگاه از رشته‌های مختلف.</p><a class="btn" href="prism.html">باز کردن</a></article><article class="card toolcard psy"><span class="tag">ابزار</span><h3>رود ایده‌ها</h3><p>از اندیشهٔ کهن تا کاربرد امروز.</p><a class="btn" href="river.html">باز کردن</a></article></div>
-<div class="note foot" role="note">این ابزار پیش‌نویس است و محتوای مدخل‌ها بازبینی نشده. برچسب‌های اعتبار فقط از ردهٔ منبعِ ثبت‌شده و پرچم‌های داده محاسبه می‌شوند، نه از ارزیابی تازه؛ برای تصمیم مهم به خود منبع‌ها برگردید.</div>
+  <h1>ابزارهای تعاملی ویکی روان‌شناسی</h1>
+  <p class="lead">هر ابزار یک سازوکارِ مشخصِ علمِ روان را ملموس و قابلِ تجربه می‌کند — با توضیح علمی، منبع و مرز بالینیِ روشن در بالای هر صفحه و بدون هم‌پوشانی. تمام پاسخ‌ها ۱۰۰٪ آفلاین روی دستگاه خودت می‌مانند.</p>
+
+  <div class="toolbar">
+    <input id="toolQ" type="search" placeholder="جست‌وجو در ابزارها (مثلاً: حافظه، اعتبار، اندازهٔ اثر، دلبستگی، خشونت، کنترل…)" aria-label="جست‌وجو در ابزارها">
+    <button type="button" class="fchip" data-g="" aria-pressed="true">همهٔ دسته‌ها</button>
+    <button type="button" class="fchip" data-g="exp" aria-pressed="false">۱ · آزمایش و خودسنجی</button>
+    <button type="button" class="fchip" data-g="sci" aria-pressed="false">۲ · روش علمی و شواهد</button>
+    <button type="button" class="fchip" data-g="prac" aria-pressed="false">۳ · روابط و خشونت</button>
+    <button type="button" class="fchip" data-g="map" aria-pressed="false">۴ · نقشه‌های پژوهش</button>
+  </div>
+
+  <!-- ۱ · آزمایش ذهن، هیجان و خودسنجی -->
+  <section class="grp" data-grp="exp" style="--gc:#0A6B60">
+    <div class="grp-head">
+      <h2>۱ · خودسنجی، آزمایش ذهن و هیجان</h2><span class="gcnt">۷ ابزار متمایز</span>
+      <p>ابزارهایی برای تجربهٔ مستقیمِ حافظه، توجه، هیجان، بدن و الگوهای دلبستگی روی ذهنِ خودت.</p>
+    </div>
+    <div class="tgrid">
+      <a class="tcard" href="scales.html"><span class="utag">روان‌سنجی آموزشی</span><h3>سنجش‌خانه (پرسشنامه‌های استاندارد)</h3><p>مجموعهٔ پرسشنامه‌های آموزشی ویکی با نمره‌گذاری فوری و توضیح زیرمقیاس‌ها روی مرورگر خودت.</p><div class="diff"><b>زاویهٔ یکتا:</b> مرجع واحدِ خودسنجی‌های عددی.</div></a>
+      <a class="tcard" href="lab.html"><span class="utag">۵ آزمایش کلاسیک</span><h3>آزمایشگاه روان (خودت آزمودنی باش)</h3><p>اثر استروپ، معمای بازتاب شناختی (CRT)، تنزیل زمانی، بازی اولتیماتوم و بازی اعتماد.</p><div class="diff"><b>زاویهٔ یکتا:</b> تجربهٔ واقعیِ آزمایش به‌جای خواندن نتیجه.</div></a>
+      <a class="tcard" href="memory-journal.html"><span class="utag">حافظه و یادگیری</span><h3>دفتر میدانی حافظه</h3><p>سنجش فراخنای ارقام، منحنی فراموشی ابینگهاوس (و تکرار ۲۰۱۵) و اثر جایگاه سریالی.</p><div class="diff"><b>زاویهٔ یکتا:</b> نمودارِ دادهٔ زندهٔ حافظهٔ خودت.</div></a>
+      <a class="tcard" href="emotions.html"><span class="utag">مدل گراس و بارت</span><h3>اطلس ۱۳ هیجان</h3><p>هر هیجان در ۴ لایه: ماشه، حس بدنی، میل به عمل و راهبرد علمی تنظیم هیجان.</p><div class="diff"><b>زاویهٔ یکتا:</b> نقشهٔ تنظیم هیجان بدون نصیحت کلی.</div></a>
+      <a class="tcard" href="body.html"><span class="utag">عصب‌شناسی و هورمون</span><h3>نقشهٔ بدن و روان</h3><p>محور استرس HPA، دوپامین، هورمون‌ها و اثر آن‌ها بر خلق و رفتار در دوره‌های زندگی.</p><div class="diff"><b>زاویهٔ یکتا:</b> پل مستقیم زیست‌شناسی به تجربهٔ روان.</div></a>
+      <a class="tcard" href="attachment-map.html"><span class="utag">الگوی بُعدی ECR-R</span><h3>نقشهٔ دلبستگی من</h3><p>۱۲ گزاره روی دو محور اضطراب و اجتناب برای مقایسهٔ چند رابطه کنار هم (نه برچسب ثابت).</p><div class="diff"><b>زاویهٔ یکتا:</b> دلبستگی به‌عنوان طیفِ رابطه‌محور.</div></a>
+      <a class="tcard" href="guess.html"><span class="utag">خطای پیش‌بینی</span><h3>اول حدس بزن (۱۶ یافتهٔ شگفت‌آور)</h3><p>اول حدس خودت را بزن، سپس نتیجهٔ واقعی پژوهش و دلیلِ خلافِ شهود بودنش را ببین.</p><div class="diff"><b>زاویهٔ یکتا:</b> یادگیری از راهِ سنجش شهود.</div></a>
+    </div>
+  </section>
+
+  <!-- ۲ · روش علمی، شواهد و ضدِشبه‌علم -->
+  <section class="grp" data-grp="sci" style="--gc:#5B4B8A">
+    <div class="grp-head">
+      <h2>۲ · روش علمی، شواهد و تفکر نقادانه</h2><span class="gcnt">۵ ابزار متمایز</span>
+      <p>سپرِ ضدِشبه‌علم: کدام یافته محکم است، «معناداری آماری» در عمل یعنی چه و دانشمندان سرِ چه اختلاف دارند؟</p>
+    </div>
+    <div class="tgrid">
+      <a class="tcard" href="evidence.html"><span class="utag">بحران تکرارپذیری</span><h3>سنجهٔ اعتبار یافته‌ها</h3><p>یافته‌های مشهور روی ۴ پله (محکم، مشروط، محل بحث، ردشده) با استناد به پروژهٔ بازتولید.</p><div class="diff"><b>زاویهٔ یکتا:</b> فیلترِ شفافیتِ اعتبار پژوهش‌ها.</div></a>
+      <a class="tcard" href="effect.html"><span class="utag">سواد آماری بصری</span><h3>اندازهٔ اثر (d و r) را ببین</h3><p>با دو منحنیِ زنده ببین همبستگی ۰٫۲ یا d=0.5 در دنیای واقعی چقدر هم‌پوشانی و تفاوت دارد.</p><div class="diff"><b>زاویهٔ یکتا:</b> درک شهودیِ اعداد پژوهش‌ها.</div></a>
+      <a class="tcard" href="debate.html"><span class="utag">چندصدایی علمی</span><h3>میدان مناظرهٔ ۶ پرسش داغ</h3><p>قوی‌ترین استدلال هر دو طرف در بحث‌های حل‌نشدهٔ روان‌شناسی همراه با وزن شواهد.</p><div class="diff"><b>زاویهٔ یکتا:</b> دیدن مرزهای واقعی دانشِ امروز.</div></a>
+      <a class="tcard" href="compare-theories.html"><span class="utag">تحلیل تطبیقی</span><h3>مقایسهٔ نظریه‌ها و رویکردها</h3><p>دو مفهوم یا رویکرد درمانی را ستون‌به‌ستون از نظر گزاره‌ها، شواهد و پیوندها مقایسه کن.</p><div class="diff"><b>زاویهٔ یکتا:</b> مقایسهٔ مستقیمِ هر جفت نظریه.</div></a>
+      <a class="tcard" href="explore.html"><span class="utag">پایش شواهد</span><h3>کاوشگر فیلتردار روان</h3><p>فیلتر کل مفاهیم ویکی بر پایهٔ حوزه، ردهٔ منبع و پرچمِ محل بحث.</p><div class="diff"><b>زاویهٔ یکتا:</b> جست‌وجوی پژوهش‌محور در کل مدخل‌ها.</div></a>
+    </div>
+  </section>
+
+  <!-- ۳ · ابزارهای عملیِ روابط، کنترل و پیشگیری از خشونت -->
+  <section class="grp" data-grp="prac" style="--gc:#A8481A">
+    <div class="grp-head">
+      <h2>۳ · ابزارهای عملیِ روابط، کنترل و پیشگیری از خشونت</h2><span class="gcnt">۱۸ ابزار در ۲ پرونده</span>
+      <p>ابزارهای غیرایدئولوژیک و غیربرچسبی: تمرکز روی <b>الگوی رفتاری</b>، مکالمهٔ سالم و مهار خشونت.</p>
+    </div>
+    <div class="tgrid">
+      <a class="tcard" href="control-check.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>آیا در این رابطه کنترل هست؟</h3><p>۲۵ گزارهٔ دوسویه («با من چه می‌شود» و «من چه می‌کنم»)؛ خروجی ۹ الگوی رفتاری است، نه برچسب.</p><div class="diff"><b>تفاوت:</b> سنجش دوسویهٔ الگوی رفتار.</div></a>
+      <a class="tcard" href="triangle.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>مثلث قربانی، ظالم، ناجی</h3><p>سود پنهانِ سه نقش کارپمن و ۶ گام برای بیرون آوردنِ یک موقعیت واقعی از مثلث.</p><div class="diff"><b>تفاوت:</b> شکستن چرخش نقش‌ها در تعارض.</div></a>
+      <a class="tcard" href="say.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>چه بگویم؟ (۱۲ موقعیت سخت)</h3><p>پاسخِ لحظهٔ بحران در ۳ شدتِ مختلف به همراه قاعدهٔ پشت هر پاسخ.</p><div class="diff"><b>تفاوت با جمله‌ساز:</b> سناریوهای فوریِ موقعیت‌محور.</div></a>
+      <a class="tcard" href="sentences.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>جمله‌ساز: کالبدشکافی ۵۰+ جمله</h3><p>تحلیل کارکرد پنهان جمله‌های کنترل‌گرانه/دفاعی و آزمونِ بازنویسی جملهٔ خودت.</p><div class="diff"><b>تفاوت با چه بگویم:</b> کالبدشکافیِ زبان و جمله.</div></a>
+      <a class="tcard" href="week.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>هفت روز، هفت کار کوچک</h3><p>برنامهٔ عملی ۷ روزه برای ۵ وضعیت متفاوت با دلیل علمیِ هر گام.</p><div class="diff"><b>تفاوت:</b> نقشهٔ روزبه‌روزِ فعال‌سازی رفتاری.</div></a>
+      <a class="tcard" href="arc.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>قوس ۷ مرحله‌ای رابطه</h3><p>ردیابی سیر تحول رابطه از آغاز تا پس از پایان در ۵ بافت (زوج، خانواده، کار، گروه، آنلاین).</p><div class="diff"><b>تفاوت:</b> نمای زمانی و طولی رابطه.</div></a>
+      <a class="tcard" href="toll.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>آنچه بر تن و روان می‌گذرد</h3><p>نقشهٔ پیامدهای استرس رابطه‌ای با تفکیک درجهٔ شواهد و راه‌های بازیابی.</p><div class="diff"><b>تفاوت:</b> پیوند مستقیم رابطه با علائم جسمی.</div></a>
+      <a class="tcard" href="roles.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>آینهٔ نقش‌ها: چطور آن آدم نباشم</h3><p>تله‌های قدرت در ۶ نقشِ خودمان (والد، مدیر، شریک، دوست…) با آزمایش هفتگی.</p><div class="diff"><b>تفاوت:</b> خودبازتابی به‌جای انگشت‌اشاره به دیگران.</div></a>
+      <a class="tcard" href="analogies.html"><span class="utag">پروندهٔ خودشیفتگی و کنترل</span><h3>شش آنالوژی ساختاری</h3><p>فهم کنترل از راه ۶ مدل اقتصادی و بوم‌شناختی همراه با نقطهٔ شکست هر قیاس.</p><div class="diff"><b>تفاوت:</b> مدل‌سازیِ سیستمی و میان‌رشته‌ای.</div></a>
+      <a class="tcard" href="violence-line.html"><span class="utag">پروندهٔ خشونت</span><h3>خط را کجا می‌کشی؟</h3><p>مقایسهٔ مرزِ خودت با سه تعریف علمی (باریک، سازمان جهانی بهداشت و گالتونگ).</p><div class="diff"><b>تفاوت:</b> دقتِ مفهومی در تعریف خشونت.</div></a>
+      <a class="tcard" href="violence-switches.html"><span class="utag">پروندهٔ خشونت</span><h3>هشت کلید وجدان (بندورا)</h3><p>شناسایی ۸ مکانیزم گسست اخلاقی در ۲۰ جملهٔ روزمرهٔ توجیه‌کنندهٔ آسیب.</p><div class="diff"><b>تفاوت:</b> کشفِ زبانِ خاموش‌کنندهٔ وجدان.</div></a>
+      <a class="tcard" href="violence-spread.html"><span class="utag">پروندهٔ خشونت</span><h3>سرایت: شبیه‌ساز ۴۰۰ نفره</h3><p>اثر آستانه، آغازگرها و زنجیره‌بُرها بر همه‌گیری یا مهار خشونت در محله.</p><div class="diff"><b>تفاوت:</b> مدل شبکه‌ای و ریاضیِ سرایت.</div></a>
+      <a class="tcard" href="violence-stairs.html"><span class="utag">پروندهٔ خشونت</span><h3>پلکان آپارتاید (۱۰ پله)</h3><p>از دسته‌بندی تا انکار به همراه ترمزهای بازدارنده در هر پله.</p><div class="diff"><b>تفاوت:</b> ردیابیِ پله‌به‌پلهٔ فاجعه و مهار آن.</div></a>
+      <a class="tcard" href="violence-titfortat.html"><span class="utag">پروندهٔ خشونت</span><h3>تلافی یا بخشش؟</h3><p>بازی تکرارشوندهٔ اکسلرود با حضور سوءتفاهم و نویز در ۵ راهبرد.</p><div class="diff"><b>تفاوت:</b> نظریهٔ بازی در چرخهٔ انتقام.</div></a>
+      <a class="tcard" href="violence-two-stories.html"><span class="utag">پروندهٔ خشونت</span><h3>دو روایت از یک ماجرا</h3><p>تجربهٔ شکافِ ادراکی (Magnitude Gap) از جای رنجاننده و رنجیده.</p><div class="diff"><b>تفاوت:</b> تمرین همدلیِ شناختی در تعارض.</div></a>
+      <a class="tcard" href="violence-bystander.html"><span class="utag">پروندهٔ خشونت</span><h3>تماشاگر: الان چه کنم؟ (۵D)</h3><p>۵ راه کم‌خطر برای مداخلهٔ ایمنِ شهروند در ۴ موقعیت روزمره.</p><div class="diff"><b>تفاوت:</b> کنشِ ایمن بدون قهرمان‌بازی.</div></a>
+      <a class="tcard" href="violence-moving-line.html"><span class="utag">پروندهٔ خشونت</span><h3>مرزی که جابه‌جا شد</h3><p>خط زمانِ جرم‌انگاریِ رفتارهایی که روزی عادی بودند.</p><div class="diff"><b>تفاوت:</b> چشم‌اندازِ تاریخیِ تغییر هنجارها.</div></a>
+      <a class="tcard" href="violence-circle.html"><span class="utag">پروندهٔ خشونت</span><h3>دایرهٔ اخلاقی من (سینگر)</h3><p>چینش ۱۵ گروه در ۴ حلقهٔ مراقبت و همدلی.</p><div class="diff"><b>تفاوت:</b> آینهٔ مرزِ شمول و طرد اخلاقی.</div></a>
+    </div>
+  </section>
+
+  <!-- ۴ · نقشه‌های دانش برای یادگیری، پژوهش و تدریس -->
+  <section class="grp" data-grp="map" style="--gc:#1E4E79">
+    <div class="grp-head">
+      <h2>۴ · مسیرهای یادگیری و نقشه‌های پژوهش (برای دانشجو و استاد)</h2><span class="gcnt">۹ ابزار مکمل</span>
+      <p>ابزارهای کلان‌نگر برای دیدن پیوند ۲۸۰ مفهوم، ۵۹۶ دانشمند و تاریخ ایده‌ها از چند زاویهٔ مکمل.</p>
+    </div>
+    <div class="tgrid">
+      <a class="tcard" href="learn.html"><span class="utag">دورهٔ ساختارمند</span><h3>مرکز یادگیری روان</h3><p>مسیرهای قدم‌به‌قدم مطالعه همراه با آزمونکِ بازیابی و توضیح پاسخ برای هر درس.</p><div class="diff"><b>زاویهٔ یکتا:</b> یادگیریِ ترتیبی با آزمونک.</div></a>
+      <a class="tcard" href="timeline.html"><span class="utag">تاریخ علم</span><h3>خط زمانی ایده‌ها</h3><p>سیر ایده‌ها در ۹ رشته از بقراط تا امروز با نشان‌گذاری یافته‌های ردشده.</p><div class="diff"><b>زاویهٔ یکتا:</b> نمای تاریخیِ خطی.</div></a>
+      <a class="tcard" href="graph.html"><span class="utag">گراف دانش</span><h3>شبکهٔ دنیای روان</h3><p>نقشهٔ شبکه‌ای ۲۸۰ مفهوم با پیوند مستقیم به درس‌نامه‌ها و منابع.</p><div class="diff"><b>زاویهٔ یکتا:</b> روابط گره‌به‌گرهٔ مفاهیم.</div></a>
+      <a class="tcard" href="land.html"><span class="utag">نقشهٔ فضایی</span><h3>سرزمین روان (۵۹۶ دانشمند)</h3><p>چیدمان قاره‌ای حوزه‌ها و ساکنانِ علمیِ هر شهر مفهومی.</p><div class="diff"><b>زاویهٔ یکتا:</b> نمای جغرافیایی و بصری.</div></a>
+      <a class="tcard" href="path.html"><span class="utag">پل‌یاب گراف</span><h3>پل‌یاب میان دو مفهوم</h3><p>کوتاه‌ترین زنجیرهٔ علمی میان هر دو مفهومِ دلخواه از رشته‌های مختلف.</p><div class="diff"><b>زاویهٔ یکتا:</b> کشفِ مسیرِ میان دو ایده.</div></a>
+      <a class="tcard" href="prism.html"><span class="utag">چندسطحی</span><h3>منشور ۶ رشته</h3><p>نگاهِ هم‌زمانِ روان‌شناسی، فلسفه، مغز، جامعه، اقتصاد و تکامل به یک مفهوم.</p><div class="diff"><b>زاویهٔ یکتا:</b> تبیینِ چندرشته‌ایِ یک پدیده.</div></a>
+      <a class="tcard" href="lineage.html"><span class="utag">تبارشناسی فکری</span><h3>شجره‌نامهٔ دانشمندان</h3><p>استادان، شاگردان، الهام‌ها و نقدهای میان نسل‌های پژوهشگران.</p><div class="diff"><b>زاویهٔ یکتا:</b> پیوندِ میانِ آدم‌های علم.</div></a>
+      <a class="tcard" href="river.html"><span class="utag">از نظریه تا درمان</span><h3>رود ایده‌ها</h3><p>مسیر تبدیل یک اندیشهٔ کهن به نظریه، مقیاس و درمانِ امروز.</p><div class="diff"><b>زاویهٔ یکتا:</b> پلِ اندیشه تا کاربرد بالینی.</div></a>
+      <a class="tcard" href="heat.html"><span class="utag">هم‌رخدادی</span><h3>همسایگی موضوع‌ها</h3><p>ماتریس گرماییِ واژه‌ها و مفاهیمِ مشترک میان موضوع‌های ویکی.</p><div class="diff"><b>زاویهٔ یکتا:</b> نمای آماریِ اشتراک موضوع‌ها.</div></a>
+    </div>
+  </section>
+
+  <div class="clin-note" role="note">
+    <b>اصل علمی و بالینیِ ویکی روان‌شناسی:</b> تمام ابزارهای این صفحه برای <b>آموزش عمومی، سواد علمی و خودآگاهیِ مبتنی بر شواهد</b> طراحی شده‌اند و جایگزین ارزیابی، تشخیص یا درمان توسط روان‌پزشک و روان‌شناس بالینی نیستند. هیچ داده‌ای روی سرور ذخیره نمی‌شود. اگر متخصص یا پژوهشگر هستید، خوشحال می‌شویم نقدها و پیشنهادهایتان را برای ارتقای دقت علمی دریغ نکنید.
+  </div>
 </main>
-<footer class="foot"><div class="wrap">دانش‌سرا · ابزارهای تعاملی ویکی روان‌شناسی (کاملاً آفلاین و بی‌ردیابی روی دستگاه خودت)</div></footer>
-<script>(()=>{const q=document.getElementById("toolQ"),c=document.getElementById("toolCards");if(!q||!c)return;const cards=[...c.children];q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();cards.forEach(el=>{el.style.display=!v||el.textContent.toLowerCase().includes(v)?"":"none";});});})();</script>
-<style id="ds-unify">:root{--paper:#F7F4EF;--bg:#F7F4EF;--card:#FFFFFF;--wash:#F1EDE6;--ink:#1C1915;--muted:#5C574F;--rule:#E8E4DC;--link:#0A6B60;--link-bg:#E6F2F0;--accent:#0A6B60;--accent-bg:#E6F2F0;--accent-ink:#fff;--f-display:"Vazirmatn","IRANSansX",Tahoma,system-ui,sans-serif;--f-body:"Vazirmatn","IRANSansX",Tahoma,system-ui,sans-serif}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141210;--bg:#141210;--card:#1C1915;--wash:#25211C;--ink:#F7F4EF;--muted:#C9C3B8;--rule:#2E2A24;--link:#4FB3A6;--link-bg:#0F2E2A;--accent:#4FB3A6;--accent-bg:#0F2E2A;--accent-ink:#141210}}:root[data-theme="dark"]{--paper:#141210;--bg:#141210;--card:#1C1915;--wash:#25211C;--ink:#F7F4EF;--muted:#C9C3B8;--rule:#2E2A24;--link:#4FB3A6;--link-bg:#0F2E2A;--accent:#4FB3A6;--accent-bg:#0F2E2A;--accent-ink:#141210}body{font-size:17px;background:var(--paper)}:root body h1{font-size:clamp(2rem,4.6vw,3rem)!important;line-height:1.35!important;letter-spacing:0!important;font-weight:800}h2{line-height:1.5!important;font-weight:700}h3{font-weight:700}</style>
-</body></html>
+<script>
+(() => {
+  const q = document.getElementById("toolQ");
+  const chips = [...document.querySelectorAll(".fchip")];
+  const grps = [...document.querySelectorAll(".grp")];
+  let curG = "";
+  function apply() {
+    const v = (q.value || "").trim().toLowerCase();
+    grps.forEach(g => {
+      const gOk = !curG || g.dataset.grp === curG;
+      let vis = 0;
+      g.querySelectorAll(".tcard").forEach(c => {
+        const hit = gOk && (!v || c.textContent.toLowerCase().includes(v));
+        c.style.display = hit ? "" : "none";
+        if (hit) vis++;
+      });
+      g.style.display = vis ? "" : "none";
+    });
+  }
+  q.addEventListener("input", apply);
+  chips.forEach(b => b.addEventListener("click", () => {
+    curG = b.dataset.g;
+    chips.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    apply();
+  }));
+})();
+</script>
+</body>
+</html>
