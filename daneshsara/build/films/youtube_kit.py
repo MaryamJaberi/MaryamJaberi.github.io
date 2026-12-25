@@ -2,7 +2,8 @@
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); rd = lambda f: json.load(open(os.path.join(H, f), encoding='utf-8'))
 Y, M = rd('youtube.json'), rd('meta.json')['films']
-ORDER = ['gaslight', 'fade', 'memory', 'narcissism', 'maybe', 'loop', 'step', 'crowd', 'neighbours', 'cave']
+P = rd('places.json'); HOME = {v[0]: p for p, v in reversed(P['entries'].items())} | {f[0]: p for p, v in P['pages'].items() for f in v}
+ORDER = ['gaslight', 'balloon', 'fade', 'line', 'memory', 'quarrel', 'pause', 'narcissism', 'echo', 'maybe', 'glass', 'loop', 'roles', 'step', 'slide', 'crowd', 'pedestal', 'neighbours', 'cave']
 SITE = 'https://maryamjaberi.github.io/daneshsara/'
 D = []
 for k in ORDER:
@@ -10,7 +11,7 @@ for k in ORDER:
     for i, l in enumerate(('fa', 'en')):
         tags = y['tags' + l.title()]
         src = ('منبع: ', 'Source: ')[i] + m['src'][i]
-        more = ('بیشتر بخوان: ', 'Read more (in Persian): ')[i] + SITE + y['pages'][0]
+        more = ('بیشتر بخوان: ', 'Read more (in Persian): ')[i] + SITE + HOME[k]
         o[l] = {'t': y[l][0], 'd': '\n\n'.join([y[l][1], src, more, ' '.join('#' + t.replace(' ', '_' if l == 'fa' else '') for t in tags[:3])]), 'g': (('دانش‌سرا', 'Daneshsara')[i]) + ', ' + ', '.join(tags)}
     D.append(o)
 T = open(os.path.join(H, 'youtube_kit.html'), encoding='utf-8').read()
