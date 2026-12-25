@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سامانهٔ ملیِ یکپارچهٔ گواهینامه و صلاحیتِ وسایل نقلیه (ایرانِ فردا) | دانش‌سرا</title>
+<meta name="description" content="طرح کامل ۷ مرحله‌ایِ سامانهٔ ملی آموزش، ارزیابی و دریافت انواع گواهینامه و صلاحیت وسایل نقلیه در ایران (جاده‌ای، موتورسیکلت، سنگین، ماشین‌آلات ویژه، ریلی، دریایی و هوانوردی) همراه با الگوبرداری از آلمان، هلند، بریتانیا و استرالیا و مسیرسنج تعاملی.">
+<link rel="stylesheet" href="../core/design/tokens.css">
+<link rel="stylesheet" href="../core/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font,"Vazirmatn",Tahoma,sans-serif);line-height:1.85}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:"Markazi Text","Vazirmatn",serif;font-weight:700;line-height:1.28;margin:0}
+
+/* Compact Clean Header (Daneshsara Layer 4 Style) */
+.pg-head{background:var(--surface);border-bottom:1px solid var(--line);padding:20px 0 12px}
+.pg-head h1{font-size:clamp(1.65rem,3.6vw,2.35rem);margin-bottom:6px}
+.pg-head p{margin:0;max-width:74ch;font-size:.9rem;color:var(--ink-2);line-height:1.8}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  font:700 .82rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
+  white-space:nowrap;flex:none;cursor:pointer;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);transition:.14s;
+}
+.tab:hover{border-color:var(--primary);color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+
+main{padding:22px 0 58px}
+.pane{display:none}.pane.on{display:grid;gap:18px}
+
+/* Reusable Cards & Grids */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:10px}
+.card.ac{border-inline-start:4px solid var(--cc,var(--primary))}
+.card h2{font-size:1.38rem;color:var(--ink)}
+.card h3{font-size:1.1rem;color:var(--ink)}
+.card p{margin:0;font-size:.87rem;color:var(--ink-2);line-height:1.88}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:13px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;font-size:.73rem;font-weight:700;
+  padding:2px 10px;border-radius:999px;justify-self:start;
+  background:color-mix(in srgb,var(--cc,var(--primary)) 13%,var(--paper));color:var(--cc,var(--primary));
+}
+.note{
+  padding:11px 14px;border-radius:12px;font-size:.83rem;line-height:1.82;
+  background:color-mix(in srgb,var(--cc,var(--primary)) 7%,var(--paper));
+  border:1px solid color-mix(in srgb,var(--cc,var(--primary)) 28%,var(--line));color:var(--ink-2);
+}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;line-height:1.7}
+th{background:var(--surface-subtle);font-weight:700;white-space:nowrap;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+
+/* Interactive Path Finder (Tab 1) */
+.finder-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.finder-grid{grid-template-columns:1fr}}
+.fld{display:grid;gap:5px}
+.fld label{font-size:.82rem;font-weight:700;color:var(--ink)}
+.fld select,.fld input{
+  font:inherit;font-size:.88rem;padding:8px 12px;border-radius:10px;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);width:100%;
+}
+.step-list{display:grid;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.step-list li{
+  display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:11px;
+  background:var(--paper);border:1px solid var(--line);font-size:.84rem;line-height:1.75;
+}
+.step-list i{
+  font-style:normal;width:23px;height:23px;border-radius:50%;flex:none;
+  background:var(--primary);color:#fff;font-size:.74rem;font-weight:800;display:grid;place-items:center;margin-top:2px;
+}
+
+/* Benchmark Country Selector */
+.ctry-bar{display:flex;flex-wrap:wrap;gap:7px}
+.cbtn{
+  font:700 .82rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line-strong);
+  background:var(--paper);color:var(--ink-2);cursor:pointer;
+}
+.cbtn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* Research Checklist */
+.chk-item{
+  display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--paper);font-size:.84rem;line-height:1.75;cursor:pointer;
+}
+.chk-item input{margin-top:4px;accent-color:var(--primary);width:16px;height:16px;flex:none}
+.chk-item.done{opacity:.65;text-decoration:line-through}
+
+.btn{
+  font:700 .83rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
+  min-height:38px;padding:6px 14px;border-radius:999px;text-decoration:none;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn:hover{border-color:var(--primary);color:var(--primary);text-decoration:none}
+.btn.pri:hover{color:#fff;filter:brightness(1.06)}
+</style>
+<link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+</head>
+<body data-ds-disc="tech">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ ساخت</a><i>›</i><a href="../sakht/">ساخت ایران</a><i>›</i><b>سامانهٔ ملیِ یکپارچهٔ گواهینامه و صلاحیتِ وسایل نقلیه (ایرانِ فردا)</b></span></nav><script src="../core/nav.js" defer></script>
+
+<header class="pg-head">
+  <div class="wrap">
+    <h1>سامانهٔ ملیِ یکپارچهٔ گواهینامه و صلاحیتِ وسایل نقلیه (ایرانِ فردا)</h1>
+    <p>سند کامل ۷ مرحله‌ای در لایهٔ «ساخت فردا»: تبدیلِ فرایندِ پراکندهٔ دریافت گواهینامه — از موتورسیکلت و خودرو تا ماشین‌آلات ویژه، لکوموتیو، شناور و هواپیما — به یک زیرساختِ شفاف، نسخه‌بندی‌شده، ضدِفساد و مبتنی بر صلاحیت واقعی (با الگوبرداری از آلمان، هلند، بریتانیا و استرالیا).</p>
+    <nav class="tabs" role="tablist" aria-label="بخش‌های طرح سامانه ملی گواهینامه">
+      <button type="button" class="tab" role="tab" data-tab="finder" aria-selected="true">۱ · مسیرسنج هوشمند (امتحان کن)</button>
+      <button type="button" class="tab" role="tab" data-tab="iran" aria-selected="false">۲ · مسئله و قوانین ایران (مراحل ۱ تا ۳)</button>
+      <button type="button" class="tab" role="tab" data-tab="global" aria-selected="false">۳ · مقایسهٔ جهانی: آلمان، هلند، بریتانیا و استرالیا (مرحلهٔ ۴)</button>
+      <button type="button" class="tab" role="tab" data-tab="arch" aria-selected="false">۴ · معماری ۳ لایه و سپر ضدِفساد (مراحل ۵ و ۶)</button>
+      <button type="button" class="tab" role="tab" data-tab="roadmap" aria-selected="false">۵ · نقشهٔ راه MVP و صندلی‌های تخصصی (مرحلهٔ ۷)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== TAB 1: INTERACTIVE PATH FINDER ==================== -->
+  <section class="pane on" id="p-finder">
+    <div class="finder-grid">
+      <div class="card">
+        <span class="pill">دستیار هوشمند مسیرِ صلاحیت</span>
+        <h2>کدام گواهینامه یا صلاحیت را می‌خواهی؟</h2>
+        <p>نوع وسیلهٔ نقلیه، سن و سابقه را انتخاب کن تا دقیقاً ببینی در کدام نظام قانونی قرار می‌گیری، چه پیش‌نیازی داری و سامانهٔ ایرانِ فردا چطور مسیرت را شفاف می‌کند:</p>
+
+        <div class="fld">
+          <label for="fType">۱ · خانواده و نوع وسیلهٔ نقلیه</label>
+          <select id="fType">
+            <option value="car3">🚗 خودرو سواری و وانت (پایه سه)</option>
+            <option value="moto_am">🛵 موتورسیکلت سبک تا ۵۰ سی‌سی / برقی ۴ کیلووات (الف‌م)</option>
+            <option value="moto_a1">🏍️ موتورسیکلت تا ۱۲۵ سی‌سی و ۱۱ کیلووات (الف۱)</option>
+            <option value="moto_a2">🏍️ موتورسیکلت میان‌رده تا ۳۵ کیلووات (الف۲)</option>
+            <option value="moto_a">🏍️ موتورسیکلت سنگین (الف)</option>
+            <option value="car2">🚐 خودرو نیمه‌سنگین تا ۶ تن یا ۲۶ نفر (پایه دو)</option>
+            <option value="car1">🚛 کامیون بالای ۶ تن و اتوبوس (پایه یک)</option>
+            <option value="special">🚜 ماشین‌آلات ویژه (لودر، بیل مکانیکی، لیفتراک، تراکتور)</option>
+            <option value="rail">🚆 لکوموتیورانی و صلاحیت عملیاتی ریلی</option>
+            <option value="marine_pro">⚓ دریانوردی حرفه‌ای و افسر کشتی (استاندارد STCW)</option>
+            <option value="marine_rec">🚤 قایق موتوری و شناور تفریحی</option>
+            <option value="aviation">✈️ خلبانی هواپیما و هلیکوپتر (PPL / CPL / ATPL)</option>
+          </select>
+        </div>
+
+        <div class="fld">
+          <label for="fAge">۲ · سن متقاضی (سال)</label>
+          <input type="number" id="fAge" min="14" max="85" value="22">
+        </div>
+
+        <div class="fld">
+          <label for="fPrior">۳ · گواهینامهٔ قبلیِ معتبر</label>
+          <select id="fPrior">
+            <option value="none">هیچ گواهینامهٔ قبلی ندارم</option>
+            <option value="a2_2y">گواهینامهٔ الف۲ (با دست‌کم ۲ سال سابقه)</option>
+            <option value="b3_1y">گواهینامهٔ پایه سه (با دست‌کم ۱ سال سابقه)</option>
+            <option value="b2_1y">گواهینامهٔ پایه دو (با دست‌کم ۱ سال سابقه)</option>
+            <option value="ppl">مجوز خلبانی خصوصی (PPL)</option>
+          </select>
+        </div>
+
+        <div class="note" style="--cc:var(--warn,#B45309)">
+          <b>تفکیک مهم:</b> سامانهٔ پیشنهادیِ ایرانِ فردا «جایگزینِ» مرجع صدور قانونی نیست؛ بلکه <b>مسیرسنج، آموزشِ نسخه‌بندی‌شده و شبیه‌سازِ تشخیص خطر</b> را یکپارچه می‌کند و شفاف به مراجع رسمی (راهور، سازمان بنادر، سازمان هواپیمایی، راه‌آهن) وصل می‌شود.
+        </div>
+      </div>
+
+      <div class="card ac" id="finderOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: STAGES 1-3 (IRAN PROBLEM, LAW, PROCESS) ==================== -->
+  <section class="pane" id="p-iran">
+    <div class="card ac" style="--cc:var(--primary)">
+      <span class="pill">مراحل ۱ تا ۳ · تعریف مسئله، نقشهٔ حقوقی و فرایند فعلی ایران</span>
+      <h2>مسئلهٔ واقعی چیست؟ نه «حفظ کردن تست» — نبودِ مسیر شفافِ صلاحیت</h2>
+      <p>در ایران، متقاضی برای گرفتن گواهینامه یا صلاحیت هدایت وسایل نقلیه میان ده‌ها منبع پراکنده (آموزشگاه‌ها، مراکز پزشکی، کتاب‌های قدیمی، اطلاعیه‌های پراکنده و تجربهٔ دوستان) سرگردان می‌شود. مهم‌تر از آن، حفظ‌کردن طوطی‌وارِ بانک سؤال باعث می‌شود فرد بدون درکِ خطرهای واقعی وارد جاده یا فضای عملیاتی شود.</p>
+      <div class="grid3" style="margin-top:4px">
+        <div class="note" style="--cc:#0A6B60"><b>مدل ۱ · مجوز عمومی رانندگی</b><br>خودرو (پایه ۳، ۲، ۱) و موتورسیکلت (الف‌م، الف۱، الف۲، الف). مسیر قانونی استاندارد، آموزشگاه مجاز، معاینه پزشکی، آزمون و صدور نزد راهور.</div>
+        <div class="note" style="--cc:#5B4B8A"><b>مدل ۲ · صلاحیت شغلی و عملیاتی</b><br>لکوموتیورانی ریلی و برخی ماشین‌آلات صنعتی. وابسته به جذب/استخدام، کارورزی تحت نظارت، آزمون عملیاتی و ارتقای پایهٔ سازمانی.</div>
+        <div class="note" style="--cc:#A8481A"><b>مدل ۳ · مجوز تخصصی بین‌المللی</b><br>دریانوردی (IMO / STCW — سامانهٔ «ناد») و هوانوردی (ICAO — PPL/CPL/ATPL/IR/Type Rating). نیازمند سلامت پزشکی دقیق، ساعات تجربه و تمدید دوره‌ای.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>نقشهٔ ۶ خانوادهٔ مجوز و نهادهای مسئول در ایران (با اصلاحیهٔ ۱۵ آذر ۱۴۰۲)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>حوزه</th><th>انواع مجوز / صلاحیت</th><th>مرجع اصلی</th><th>شرایط کلیدی مستند (اصلاحیهٔ ۱۴۰۲ و مقررات)</th><th>وضعیت شواهد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>جاده‌ای سبک</b></td><td>پایه سه · موتورسیکلت (الف‌م، الف۱، الف۲، الف)</td><td>پلیس راهور فراجا</td><td>پایه سه: ۱۸ سال · موتورسیکلت: الف‌م و الف۱ از ۱۶ سال (درون‌شهری)، الف۲ از ۱۸ سال، الف از ۲۱ سال با ۲ سال سابقه الف۲ (یا ۲۴+ بدون سابقه) · مادهٔ ۳۰: الزام سامانه یکپارچه</td><td>مستند قانونی</td></tr>
+            <tr><td><b>جاده‌ای حرفه‌ای</b></td><td>پایه دو (تا ۶ تن / ۲۶ نفر) · پایه یک (بالای ۶ تن / ۲۶+ نفر)</td><td>پلیس راهور فراجا</td><td>پایه دو: ۲۳ سال + ۱ سال سابقه پایه ۳ (معاف از آیین‌نامهٔ عمومی) · پایه یک: ۲۵ سال + ۱ سال سابقه پایه ۲ (آزمون نظری تخصصی الزامی است)</td><td>مستند قانونی</td></tr>
+            <tr><td><b>ماشین‌آلات ویژه</b></td><td>لودر، بیل مکانیکی، لیفتراک، تراکتور و ماشین‌آلات عمرانی</td><td>راهور + مراجع ایمنی کار</td><td>حداقل ۲۰ سال، سلامت جسمی و روانی، آموزش کاربری و قید نام ماشین مشخص در گواهینامه</td><td>نیازمند فهرست کامل مراکز</td></tr>
+            <tr><td><b>حمل‌ونقل ریلی</b></td><td>راهبری لکوموتیو و صلاحیت تخصصی ریلی</td><td>راه‌آهن و شرکت‌های کشش</td><td>جذب، آموزش نظری و عملی، سلامت روان/جسم، کارورزی تحت نظارت و صدور مجوز کاربری</td><td>نیازمند تفکیک مسیر آزاد/استخدامی</td></tr>
+            <tr><td><b>حمل‌ونقل دریایی</b></td><td>گواهی شایستگی دریانوردی (STCW) · قایق تفریحی</td><td>سازمان بنادر و دریانوردی</td><td>دارای سامانهٔ «ناد» (از ۱۴۰۲) برای ثبت آزمون، صدور اسناد، استعلام و پزشکان معتمد؛ قوانین شناورهای کوچک نیازمند استعلام</td><td>چارچوب حرفه‌ای مستند · تفریحی باز</td></tr>
+            <tr><td><b>هوانوردی</b></td><td>PPL · CPL · ATPL · IR · Type Rating</td><td>سازمان هواپیمایی کشوری</td><td>معاینه پزشکی هوانوردی، دروس زمینی، ساعات پرواز تحت نظارت، آزمون نظری و Check Ride مطابق ICAO</td><td>نیازمند متن جاری مقررات و فهرست مراکز</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="--cc:var(--warn,#B45309)">
+        <b>شفافیت هزینه و زمان (بدون تعمیمِ غیرعلمی):</b> در نمونهٔ گزارش‌شده از راهور استان قم (آبان ۱۴۰۵)، هزینهٔ پایه سه حدود ۱۱ میلیون، موتورسیکلت عادی حدود ۴ میلیون، پایه دو حدود ۱۸ میلیون و پایه یک حدود ۲۵ میلیون تومان اعلام شده است (آزمون مجدد آیین‌نامه ۱٬۰۰۰ و عملی ۱۶۱٬۰۰۰ تومان). این اعداد نمونهٔ یک استان‌اند و برای کل کشور نیاز به استعلام و محاسبه‌گر شفافِ شهری دارند.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>تفکیک ۶ بازیگر و ۹ نقطهٔ اصطکاک در تجربهٔ امروز متقاضی</h2>
+      <div class="grid2">
+        <div class="note" style="--cc:#0A6B60">
+          <b>۶ بازیگرِ مجزا (چرا پلتفرم نباید جای نهاد قانونی بنشیند):</b><br>
+          ۱. متقاضی · ۲. آموزشگاه مجاز (پرونده و آموزش) · ۳. پزشک معتمد · ۴. مربی عملی · ۵. افسر/ممتحن رسمی · ۶. مرجع صدور قانونی. نقش پلتفرم، <b>پل شفافِ آموزش، سنجش آمادگی واقعی و پیگیری</b> میان این ۶ بازیگر است.
+        </div>
+        <div class="note" style="--cc:#9F1239">
+          <b>۹ نقطهٔ اصطکاکِ اصلی:</b><br>
+          سردرگمی نقطهٔ شروع · دشواری مقایسهٔ کیفیت آموزشگاه‌ها · نقص مدارک و رفت‌وآمد اضافه · نامشخص‌بودن هزینهٔ نهایی (کلاس اضافه و آزمون مجدد) · آموزشِ حفظیِ خسته‌کننده · نبود چک‌لیست ضعف مهارت عملی · ترس از معیار نامشخص آزمون · ابهام پیگیری صدور · بی‌اطلاعی از تغییرات قوانین (مثل اصلاحیه ۱۴۰۲).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: STAGE 4 (INTERNATIONAL BENCHMARK — COMPLETED!) ==================== -->
+  <section class="pane" id="p-global">
+    <div class="card ac" style="--cc:#0A6B60">
+      <span class="pill">مرحلهٔ ۴ (تکمیل‌شده) · مقایسهٔ تطبیقیِ ۴ نظام برتر جهانی + ۳ استاندارد تخصصی</span>
+      <h2>بهترین کشورهای دنیا چطور گواهینامه می‌دهند — و چه چیزی را برای ایران برداریم؟</h2>
+      <p>روی هر کشور بزن تا سازوکار واقعی‌اش (بانک سؤال، آزمون خطر، شفافیت آموزشگاه، ایمنی تازه‌کاران) و درسِ مستقیمش برای ایرانِ فردا را ببینی:</p>
+      <div class="ctry-bar" id="ctryBar">
+        <button type="button" class="cbtn" data-c="de" aria-pressed="true">🇩🇪 آلمان (TÜV / DEKRA)</button>
+        <button type="button" class="cbtn" data-c="nl" aria-pressed="false">🇳🇱 هلند (CBR)</button>
+        <button type="button" class="cbtn" data-c="uk" aria-pressed="false">🇬🇧 بریتانیا (DVSA)</button>
+        <button type="button" class="cbtn" data-c="au" aria-pressed="false">🇦🇺 استرالیا (GLS پلکانی)</button>
+        <button type="button" class="cbtn" data-c="spec" aria-pressed="false">✈️⚓🚆 استانداردهای هوایی، دریایی و ریلی</button>
+      </div>
+      <div id="ctryOut" style="margin-top:6px"></div>
+    </div>
+
+    <div class="card">
+      <h2>جدول تطبیقی: کدام الگو همین فردا در ایران شدنی است و کدام اصلاحِ قانون می‌خواهد؟</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>الگوی موفق جهانی</th><th>کشور / استاندارد</th><th>اثر مستقیم روی ایمنی و کاهش فساد</th><th>امکان اجرا در ایرانِ فردا</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>بانک سؤال رسمی با نسخه‌بندی سالانه (فروردین/مهر)</b></td><td>آلمان (arge tp 21)</td><td>پایان جزوه‌های منسوخ؛ ثبت دقیق تاریخ و چرایی هر تغییر قانون</td><td><b>فوری (فاز ۱)</b> — نیازمند انتشار باز و نسخه‌بندی‌شدهٔ بانک سؤال</td></tr>
+            <tr><td><b>آزمون ویدیویی تشخیص خطر (Hazard Perception)</b></td><td>هلند (CBR) و بریتانیا (DVSA)</td><td>سنجش واکنش واقعی در ۸ ثانیه به‌جای حفظ طوطی‌وار؛ کاهش تصادفات سال اول</td><td><b>فاز ۱ و ۲</b> — شبیه‌ساز آنلاین آماده، ورود به آزمون رسمی با مصوبه</td></tr>
+            <tr><td><b>انتشار عمومی نرخ قبولی و امتیازِ هر آموزشگاه</b></td><td>هلند (CBR Rijschoolzoeker)</td><td>حذف آموزشگاه‌های بی‌کیفیت و رقابت سالم بر سر کیفیت مربی</td><td><b>فاز ۱ (شفافیت باز)</b> — قابل اجرا با دادهٔ تجمیعی بدون افشای فرد</td></tr>
+            <tr><td><b>گواهینامهٔ پلکانی تازه‌کاران (L → P1 → P2)</b></td><td>استرالیا و آلمان (Probezeit)</td><td>کاهش شدید مرگ‌ومیر رانندگان جوان ۱۸–۲۴ سال با محدودیت ۲ سال اول</td><td><b>فاز ۲ (اصلاح آیین‌نامه)</b> — نیازمند بازنگری آیین‌نامهٔ راهور</td></tr>
+            <tr><td><b>تفکیک کاملِ آموزش‌دهنده از نهادِ ممتحنِ دیجیتال</b></td><td>آلمان، هلند و بریتانیا</td><td>قطع رانت، سلیقه‌گرایی افسر/آموزشگاه و بازخورد دقیق خطاهای عملی</td><td><b>فاز ۱ و ۲</b> — فرم دیجیتال ارزیابی عملی با گزارش کتبی خطاها</td></tr>
+            <tr><td><b>گواهینامهٔ واحدِ لکوموتیوران + لاگِ دیجیتالِ STCW/ICAO</b></td><td>اروپا (2007/59/EC)، IMO، ICAO</td><td>مدیریت یکپارچهٔ تمدید سلامت پزشکی، ساعات پرواز/دریا و صلاحیت‌ها</td><td><b>فاز ۳ و ۴</b> — اتصال API به سامانهٔ ناد، سازمان هواپیمایی و راه‌آهن</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: STAGES 5 & 6 (ARCHITECTURE, ANTI-CORRUPTION, VALIDATION) ==================== -->
+  <section class="pane" id="p-arch">
+    <div class="card ac" style="--cc:#5B4B8A">
+      <span class="pill" style="--cc:#5B4B8A">مرحلهٔ ۵ (تکمیل‌شده) · معماریِ ۳ لایهٔ طلایی محصول و نهاد</span>
+      <h2>چطور یک سامانهٔ ملی بسازیم که نه انحصاری شود، نه فاسد و نه تکراری؟</h2>
+      <p>کلیدِ طراحی در ایرانِ فردا، <b>جداسازیِ سختِ ۳ لایه</b> از یکدیگر است تا هیچ نهادی هم‌زمان «فروشندهٔ کلاس»، «طراح آزمون» و «صادرکنندهٔ مجوز» نباشد:</p>
+      <div class="grid3">
+        <div class="note" style="--cc:#0A6B60">
+          <b>لایهٔ ۱ · آموزش و شبیه‌سازِ باز (رقابتی)</b><br>
+          مسیرسنج هوشمند، درس‌های تعاملی، ویدیوهای تشخیص خطر، تطبیق مشخصات فنی وسیله با کلاس گواهینامه و سنجش آمادگی واقعی — باز برای رقابت بخش خصوصی و آموزشگاه‌ها روی استانداردِ مشترک.
+        </div>
+        <div class="note" style="--cc:#5B4B8A">
+          <b>لایهٔ ۲ · بانک سؤال نسخه‌بندی‌شده و آزمونِ بی‌سلیقه</b><br>
+          انتشار عمومیِ نسخهٔ جاریِ قوانین و بانک سؤال با فهرست تغییرات (Changelog)، آزمون نظریِ دیجیتال با لاگ، و برگهٔ ارزیابیِ عملیِ استاندارد که دقیقاً بگوید متقاضی در کدام مهارت مردود شده است.
+        </div>
+        <div class="note" style="--cc:#2F6B4F">
+          <b>لایهٔ ۳ · صدور قانونی، سلامت و پایشِ صلاحیت</b><br>
+          نزد مراجع تخصصی (راهور، بنادر، هواپیمایی، راه‌آهن) باقی می‌ماند؛ اما با <b>پروندهٔ الکترونیکیِ شفاف</b> (مادهٔ ۳۰ اصلاحیهٔ ۱۴۰۲)، نوبت‌دهی آنلاین بدون دلال و یادآور تمدید سلامت/گواهینامه.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>۶ سازوکارِ ضدِفساد، ایمنی و عدالتِ جغرافیایی (مرحلهٔ ۶ — تکمیل‌شده)</h2>
+      <div class="grid2">
+        <div class="note" style="--cc:#9F1239"><b>۱. حذف «امضای طلایی» و رانتِ قبولی:</b> آزمون نظری ۱۰۰٪ تصادفی از بانک رسمیِ نسخه‌بندی‌شده؛ آزمون عملی با چک‌لیستِ امتیازیِ استاندارد و حق اعتراضِ ثبت‌شده.</div>
+        <div class="note" style="--cc:#0A6B60"><b>۲. کارنامهٔ عمومیِ آموزشگاه‌ها (الگوی هلند):</b> نمایش نرخ قبولیِ بار اول، هزینهٔ واقعی و نظرِ تأییدشدهٔ هنرجویان برای هر آموزشگاه تا رقابت روی کیفیت شکل بگیرد.</div>
+        <div class="note" style="--cc:#B45309"><b>۳. عدالت برای شهرهای کوچک و روستاها:</b> آموزش نظری و شبیه‌سازِ آفلاینِ کم‌حجم (PWA) + مراکز آزمونِ سیار یا منطقه‌ای تا مردم مناطق محروم مجبور به سفرهای پرهزینه نباشند.</div>
+        <div class="note" style="--cc:#5B4B8A"><b>۴. شفافیت کامل هزینه‌ها:</b> نمایش تفکیکیِ تعرفهٔ مصوب در برابر هزینه‌های جانبی (پزشکی، کلاس اضافه، آزمون مجدد) پیش از ثبت‌نام.</div>
+        <div class="note" style="--cc:#2F6B4F"><b>۵. حریم خصوصی و حداقلِ داده:</b> بخش آموزش و مسیرسنج بدون نیاز به کد ملی و شمارهٔ تماس کار می‌کند؛ احراز هویت فقط در درگاه رسمیِ صدور مجوز انجام می‌شود.</div>
+        <div class="note" style="--cc:#1E4E79"><b>۶. ردیابیِ زندهٔ تغییرات قانون:</b> هر زمان آیین‌نامه‌ای عوض شد (مثل اصلاحیهٔ ۱۴۰۲)، سامانه دقیقاً نشان می‌دهد چه چیزی تغییر کرده و آیا روی آزمون اثر دارد یا نه.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>چک‌لیستِ ۹گانهٔ اعتبارسنجیِ میدانی و حقوقی (کارهای باز پیش از کدنویسیِ سامانهٔ رسمی)</h2>
+      <p>هیچ بخش مجهولی را با حدس پر نمی‌کنیم؛ این ۹ پژوهش میدانی/حقوقی باید توسط تیم متخصص تکمیل شود (تیک‌ها روی دستگاه خودت ذخیره می‌شوند):</p>
+      <div id="chkBox" style="display:grid;gap:7px"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: STAGE 7 (4-PHASE MVP ROADMAP & SPECIALIST SEATS) ==================== -->
+  <section class="pane" id="p-roadmap">
+    <div class="card ac" style="--cc:#2F6B4F">
+      <span class="pill" style="--cc:#2F6B4F">مرحلهٔ ۷ (تکمیل‌شده) · نقشهٔ راهِ اجرای ۴ فازی از MVP تا سامانهٔ ملی</span>
+      <h2>چطور گام‌به‌گام و بدون شکستِ پروژه‌های دولتیِ سنگین اجرا کنیم؟</h2>
+      <p>به‌جای ساختنِ یک سامانهٔ عظیمِ شکست‌خورده در سال اول، یک «هستهٔ مشترک» می‌سازیم و ۴ فازِ قابلِ اندازه‌گیری را مرحله‌به‌مرحله بالا می‌آوریم:</p>
+      <div class="grid2">
+        <div class="card" style="background:var(--paper);border-top:4px solid #0A6B60">
+          <span class="pill">فاز ۱ · MVP جاده‌ای (ماه‌های ۱ تا ۴)</span>
+          <h3>خودرو پایه ۳ + موتورسیکلت ۴گانه + پایه ۲ و ۱</h3>
+          <p>۱. مسیرسنج هوشمند شرایط و نوع گواهینامه (با تطبیق سی‌سی/کیلووات موتور) · ۲. آموزش تعاملی + آزمون ویدیویی تشخیص خطر (الگوی هلند/بریتانیا) · ۳. محاسبه‌گر شفاف هزینه و زمان · ۴. دایرکتوری و مقایسهٔ کیفیت آموزشگاه‌ها.</p>
+        </div>
+        <div class="card" style="background:var(--paper);border-top:4px solid #5B4B8A">
+          <span class="pill" style="--cc:#5B4B8A">فاز ۲ · اتصال رسمی و تخصصیِ زمینی (ماه‌های ۵ تا ۹)</span>
+          <h3>ماشین‌آلات ویژه + حمل‌ونقل ریلی + API سامانهٔ راهور</h3>
+          <p>۱. اتصال به پروندهٔ الکترونیکی مادهٔ ۳۰ و پیگیری وضعیت صدور · ۲. ماژول ماشین‌آلات عمرانی/کشاورزی با تفکیک نوع دستگاه · ۳. مسیر صلاحیت شغلی لکوموتیوران و پیگیری کارورزی ریلی.</p>
+        </div>
+        <div class="card" style="background:var(--paper);border-top:4px solid #0369A1">
+          <span class="pill" style="--cc:#0369A1">فاز ۳ · حمل‌ونقل دریایی (ماه‌های ۱۰ تا ۱۴)</span>
+          <h3>دریانوردی حرفه‌ای (STCW) و شناورهای تفریحی</h3>
+          <p>۱. راهنمای کاملِ مدارک شایستگی، ساعات خدمت دریایی و پزشکان معتمد · ۲. اتصال مکمل به سامانهٔ «ناد» سازمان بنادر (بدون دوباره‌کاری) · ۳. استانداردسازی راهنمای قایق‌های تفریحی و ایمنی دریایی.</p>
+        </div>
+        <div class="card" style="background:var(--paper);border-top:4px solid #A8481A">
+          <span class="pill" style="--cc:#A8481A">فاز ۴ · هوانوردی و مدیریت مادام‌العمرِ صلاحیت (ماه‌های ۱۵+)</span>
+          <h3>PPL / CPL / ATPL + یادآورِ تمدیدِ سلامت و Type Rating</h3>
+          <p>۱. نقشهٔ شفاف مدارس پرواز مجاز، ساعات پرواز، هزینه‌ها و آزمون‌های سازمان هواپیمایی · ۲. دفترچهٔ دیجیتالِ پیگیری گواهی پزشکی هوانوردی، IR و تمدید دوره‌ای صلاحیت‌ها.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>صندلی‌های تخصصیِ مورد نیاز برای اجرای این طرح در ایرانِ فردا</h2>
+      <div class="grid3">
+        <div class="note" style="--cc:#0A6B60"><b>حقوق‌دان حمل‌ونقل و مقررات</b><br>تطبیق آیین‌نامه‌های راهور (۱۴۰۲)، IMO/STCW، ICAO و تدوین پیش‌نویس گواهینامهٔ پلکانی و شفافیت آموزشگاه‌ها.</div>
+        <div class="note" style="--cc:#5B4B8A"><b>متخصص ایمنی ترافیک و روان‌سنجی آزمون</b><br>طراحی بانک سؤال مفهومی، ویدیوهای تشخیص خطر (Hazard Perception) و چک‌لیست استانداردِ ارزیابی عملی.</div>
+        <div class="note" style="--cc:#2F6B4F"><b>معمار سامانهٔ دیجیتال و UX همگانی</b><br>طراحی هستهٔ ماژولارِ چندحوزه‌ای، دسترسی آفلاین برای مناطق کم‌برخوردار و حریم خصوصیِ بدونِ ردیابی.</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+        <a class="btn pri" href="fields.html">دیدن صندلی‌های تخصصی در ساختِ فردا ←</a>
+        <a class="btn" href="constitution.html">کارگاه قانون اساسی به زبان ساده</a>
+        <a class="btn" href="../core/city-watch.html">دیده‌بان مکان (نقاط حادثه‌خیز ایران)</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const fa = n => Number(n).toLocaleString("fa-IR");
+
+/* Tabs */
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  const t = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + t));
+}));
+
+/* Interactive Path Finder Data (All 6 Transport Families) */
+const PATHS = {
+  car3: {
+    title: "گواهینامهٔ پایه سه (خودرو سواری و وانت)",
+    model: "مدل ۱ · مجوز عمومی رانندگی", auth: "پلیس راهنمایی و رانندگی فراجا (راهور)",
+    minAge: 18, needPrior: null, color: "#0A6B60",
+    legal: "آیین‌نامهٔ صدور گواهینامه‌ها و اصلاحیهٔ ۱۵ آذر ۱۴۰۲ (مادهٔ ۳۰: پروندهٔ الکترونیکی یکپارچه).",
+    sampleCost: "نمونهٔ مستند قم (۱۴۰۵): حدود ۱۱ میلیون تومان + آزمون مجدد عملی ۱۶۱ هزار تومان (نیازمند استعلام شهری).",
+    steps: [
+      "احراز حداقل سن (۱۸ سال تمام) و انتخاب آموزشگاه مجاز با بررسی نرخ قبولی",
+      "تشکیل پروندهٔ الکترونیکی و معاینهٔ سلامت جسمی و بینایی نزد پزشک معتمد",
+      "آموزش نظری (آیین‌نامه + در سامانهٔ فردا: ویدیوهای تشخیص خطر)",
+      "قبولی در آزمون نظریِ دیجیتال و شروع تمرین عملی با مربی",
+      "قبولی در آزمون عملی نزد ممتحنِ رسمی (با گزارش شفاف خطاها در سامانهٔ فردا) و صدور مدرک"
+    ],
+    globalTip: "الگوی پیشنهادی برای ایرانِ فردا: اضافه کردن آزمون ویدیویی «تشخیص خطر» (هلند/بریتانیا) و گواهینامهٔ پلکانی ۲ سال اول برای تازه‌کاران (استرالیا)."
+  },
+  moto_am: {
+    title: "گواهینامهٔ موتورسیکلت الف‌م (تا ۵۰ سی‌سی یا برقی ۴ کیلووات)",
+    model: "مدل ۱ · مجوز عمومی رانندگی (طبقهٔ سنی سبک)", auth: "پلیس راهور فراجا",
+    minAge: 16, needPrior: null, color: "#0A6B60",
+    legal: "اصلاحیهٔ ۱۴۰۲: حداکثر سرعت ۴۵ کیلومتر بر ساعت · فقط مجاز در معابر درون‌شهری.",
+    sampleCost: "نمونهٔ مستند قم برای موتورسیکلت عادی: حدود ۴ میلیون تومان (طرح یک‌روزه برای دارندگان موتور واجد شرایط جداست).",
+    steps: [
+      "تطبیق مشخصات فنی موتورسیکلت (حجم ≤ ۵۰ سی‌سی یا برقی ≤ ۴ کیلووات)",
+      "تأیید سن ۱۶ سال تمام و معاینات پزشکی و بینایی",
+      "گذراندن آموزش ایمنی کلاه کاسکت، تعادل و مقررات درون‌شهری",
+      "قبولی در آزمون نظری و مهارت عملی و صدور گواهینامهٔ الف‌م"
+    ],
+    globalTip: "الگوی اروپا (کلاس AM): تفکیکِ دقیقِ توانِ موتور از روز اول باعث کاهش شدید تصادفِ نوجوانان می‌شود."
+  },
+  moto_a1: {
+    title: "گواهینامهٔ موتورسیکلت الف۱ (تا ۱۲۵ سی‌سی و ۱۱ کیلووات)",
+    model: "مدل ۱ · مجوز عمومی رانندگی", auth: "پلیس راهور فراجا",
+    minAge: 16, needPrior: null, color: "#0A6B60",
+    legal: "اصلاحیهٔ ۱۴۰۲: دوچرخ تا ۱۲۵ سی‌سی و ۱۱ کیلووات (برخی سه‌چرخ‌ها تا ۱۵ کیلووات) · معتبر در معابر درون‌شهری.",
+    sampleCost: "نمونهٔ مسیر عادی قم: حدود ۴ میلیون تومان (۱۰ جلسه نظری و عملی)؛ طرح تسهیل‌شده از طریق سامانهٔ ایرانیان موتور نیازمند بررسی فعال‌بودن.",
+    steps: [
+      "بررسی واجد شرایط بودن برای مسیر عادی یا طرح یک‌روزه (اصالت موتورسیکلت)",
+      "معاینهٔ پزشکی و احراز سن ۱۶ سال تمام",
+      "آموزش نظری، ترمزگیری ایمن، پیچ‌ها و تجهیزات حفاظتی",
+      "آزمون نظری + آزمون عملی و دریافت گواهینامهٔ الف۱"
+    ],
+    globalTip: "در سامانهٔ ایرانِ فردا، کاربر مدل موتورسیکلتش را انتخاب می‌کند و سیستم خودکار گروه درست (الف‌م تا الف) را مشخص می‌کند."
+  },
+  moto_a2: {
+    title: "گواهینامهٔ موتورسیکلت الف۲ (تا ۳۵ کیلووات)",
+    model: "مدل ۱ · مجوز عمومی رانندگی", auth: "پلیس راهور فراجا",
+    minAge: 18, needPrior: null, color: "#0A6B60",
+    legal: "اصلاحیهٔ ۱۴۰۲: حداکثر توان ۳۵ کیلووات و نسبت توان به وزن حداکثر ۰٫۲ · پیش‌نیاز ارتقا به موتورسنگین (الف).",
+    sampleCost: "نیازمند استعلام تعرفهٔ مصوب آموزشگاه‌های مجاز.",
+    steps: [
+      "احراز سن ۱۸ سال تمام و سلامت جسمی/روانی",
+      "آموزش نظری و مهارت عملیِ کنترل موتور میان‌رده در جاده و سرعت بالاتر",
+      "قبولی در آزمون‌های نظری و عملی و ثبت سابقه برای ارتقای آینده به الف"
+    ],
+    globalTip: "هم‌تراز کلاس A2 اتحادیه اروپا؛ امکان پیگیری خودکارِ تکمیل ۲ سال سابقه برای ارتقا به کلاس A."
+  },
+  moto_a: {
+    title: "گواهینامهٔ موتورسیکلت سنگین (کلاس الف)",
+    model: "مدل ۱ · مجوز ارتقایی رانندگی", auth: "پلیس راهور فراجا",
+    minAge: 21, needPrior: "a2_2y", priorAltAge: 24, color: "#B45309",
+    legal: "اصلاحیهٔ ۱۴۰۲: حداقل ۲۱ سال با ۲ سال سابقهٔ الف۲؛ متقاضیان ۲۴ ساله و بالاتر از شرط ۲ سال سابقه معاف‌اند.",
+    sampleCost: "نیازمند استعلام تعرفهٔ تخصصی موتور سنگین.",
+    steps: [
+      "احراز سن ۲۱ سال + ۲ سال سابقهٔ الف۲ (یا سن ۲۴+ مستقیم)",
+      "معاینات پزشکی کامل و ثبت‌نام در آموزش عملیِ موتورسیکلت سنگین",
+      "آزمون‌های تخصصیِ تعادل، ترمز اضطراری و کنترل سرعت و صدور مجوز الف"
+    ],
+    globalTip: "الگوی آلمان (کلاس A): آموزش الزامیِ مانورهای اضطراری و بزرگراه پیش از صدور مجوز موتور سنگین."
+  },
+  car2: {
+    title: "گواهینامهٔ پایه دو (تا ۶ تن یا ۲۶ سرنشین)",
+    model: "مدل ۱ · ارتقای رانندگی حرفه‌ای", auth: "پلیس راهور فراجا",
+    minAge: 23, needPrior: "b3_1y", color: "#1E4E79",
+    legal: "اصلاحیهٔ ۱۴۰۲: حداقل ۲۳ سال + ۱ سال سابقهٔ پایه سه (قبلاً ۲ سال بود) · معاف از آزمون آیین‌نامهٔ عمومی.",
+    sampleCost: "نمونهٔ مستند قم (۱۴۰۵): حدود ۱۸ میلیون تومان.",
+    steps: [
+      "احراز ۲۳ سال تمام و گذشت دست‌کم ۱ سال از دریافت پایه سه",
+      "معاینات پزشکی تخصصی (بینایی، شنوایی، سلامت روان)",
+      "گذراندن آموزش تخصصیِ خودروهای نیمه‌سنگین (نقاط کور، ترمز و بار)",
+      "قبولی در آزمون مهارت عملی (معاف از آیین‌نامه عمومی) و صدور پایه دو"
+    ],
+    globalTip: "سامانهٔ ایرانِ فردا تاریخِ دقیقِ رسیدن به سابقهٔ ۱ ساله را به دارندهٔ پایه سه یادآوری می‌کند و تغییر قانون ۱۴۰۲ را شفاف توضیح می‌دهد."
+  },
+  car1: {
+    title: "گواهینامهٔ پایه یک (کامیون بالای ۶ تن و اتوبوس)",
+    model: "مدل ۱ · رانندگی حرفه‌ای سنگین", auth: "پلیس راهور فراجا",
+    minAge: 25, needPrior: "b2_1y", color: "#1E4E79",
+    legal: "اصلاحیهٔ ۱۴۰۲: حداقل ۲۵ سال + ۱ سال سابقهٔ پایه دو · توجه: معافیت آیین‌نامه شامل پایه یک نمی‌شود و آزمون نظری تخصصی الزامی است!",
+    sampleCost: "نمونهٔ مستند قم (۱۴۰۵): حدود ۲۵ میلیون تومان.",
+    steps: [
+      "احراز ۲۵ سال تمام و گذشت دست‌کم ۱ سال از دریافت پایه دو",
+      "معاینات پزشکی سخت‌گیرانهٔ رانندگان حرفه‌ای سنگین",
+      "آموزش فنیِ ترمز بادی، بارگیری ایمن، نقاط کور و مقررات حمل‌ونقل سنگین",
+      "قبولی در آزمون نظریِ تخصصی + آزمون عملیِ وسایل نقلیه سنگین و صدور پایه یک"
+    ],
+    globalTip: "الگوی اروپا (کلاس C/D + کد ۹۵): آموزشِ دوره‌ایِ ایمنی و خستگیِ راننده (تاکوگراف) برای کاهش تصادفات جاده‌ای."
+  },
+  special: {
+    title: "گواهینامهٔ ویژه (لودر، بیل مکانیکی، لیفتراک، تراکتور)",
+    model: "مدل ۱ و ۲ · مجوز تخصصی کاربری", auth: "پلیس راهور + مراجع ایمنی کار",
+    minAge: 20, needPrior: null, color: "#7C3AED",
+    legal: "اصلاحیهٔ ۱۴۰۲: حداقل ۲۰ سال، سلامت جسمی و روانی، آموزش کاربری و درج دقیق نام دستگاه در گواهینامه.",
+    sampleCost: "نیازمند استعلام بر اساس نوع ماشین‌آلات و آموزشگاه مجاز.",
+    steps: [
+      "انتخاب دقیق نوع ماشین‌آلات (عمرانی، کارگاهی، کشاورزی) و بررسی محدودیت تردد جاده‌ای",
+      "احراز سن ۲۰ سال تمام و سلامت پزشکی",
+      "دورهٔ آموزش ایمنی کاربری و نگهداری دستگاه",
+      "قبولی در آزمون نظری و عملیِ کار با دستگاه و درج صلاحیت در گواهینامه"
+    ],
+    globalTip: "بخش باز تحقیق: تدوین فهرست جامع تمام ماشین‌آلات ویژه و تفکیک مجوز تردد جاده‌ای از گواهی ایمنی کارگاهی."
+  },
+  rail: {
+    title: "راهبری لکوموتیو و صلاحیت تخصصی ریلی",
+    model: "مدل ۲ · صلاحیت شغلی و عملیاتی (غیرمشابه خودرو)", auth: "شرکت راه‌آهن و شرکت‌های کشش",
+    minAge: 20, needPrior: null, color: "#5B4B8A",
+    legal: "نظام صلاحیت سازمانی (راهبری لکوموتیو): وابسته به جذب، آموزش تخصصی، کارورزی تحت نظارت و ارتقای پایهٔ شغلی.",
+    sampleCost: "معمولاً در قالب ساختار جذب و آموزش سازمانی (تفاوت دورهٔ آزاد و استخدامی نیازمند استعلام).",
+    steps: [
+      "فرایند جذب و احراز شرایط تحصیلی/سلامت جسمی و روان‌شناختیِ سخت‌گیرانه",
+      "دورهٔ آموزش نظری (علائم ریلی، ترمز قطار، مقررات سیر و حرکت)",
+      "آموزش عملی و شبیه‌ساز + دورهٔ کارورزیِ تحتِ نظارت روی خط",
+      "تأیید واحد آموزش و صدور مجوز کاربری و ارتقای تدریجی پایه"
+    ],
+    globalTip: "الگوی اتحادیه اروپا (Directive 2007/59/EC): گواهینامهٔ پایهٔ لکوموتیوران شخصی است و گواهی خط/ناوگان جداگانه ثبت می‌شود تا جابه‌جایی شغلی شفاف باشد."
+  },
+  marine_pro: {
+    title: "گواهی شایستگی دریانوردی حرفه‌ای (STCW)",
+    model: "مدل ۳ · مجوز تخصصی بین‌المللی", auth: "سازمان بنادر و دریانوردی (سامانهٔ «ناد»)",
+    minAge: 18, needPrior: null, color: "#0369A1",
+    legal: "مبتنی بر کنوانسیون بین‌المللی IMO STCW (ماده ۶): سن، سلامت، آموزش تخصصی، سابقهٔ خدمت دریایی و آزمون شایستگی.",
+    sampleCost: "خدمات ثبت آزمون و استعلام روی سامانهٔ «ناد» (از ۱۴۰۲) انجام می‌شود؛ هزینهٔ دوره‌ها بسته به رده متفاوت است.",
+    steps: [
+      "معاینهٔ سلامت نزد پزشکان معتمد ثبت‌شده در سامانهٔ ناد",
+      "گذراندن دوره‌های ایمنی پایه و تخصصی در مراکز مجاز دریانوردی",
+      "تکمیل سابقهٔ خدمت دریاییِ مستند (Sea Service Log)",
+      "ثبت‌نام آزمون شایستگی در سامانهٔ ناد و دریافت گواهی شایستگی STCW"
+    ],
+    globalTip: "سامانهٔ ایرانِ فردا جای «ناد» را نمی‌گیرد؛ بلکه با شبیه‌ساز ناوبری/مقررات COLREG و یادآورِ تمدید مدارک، مکمل آموزشی و پیگیری می‌شود."
+  },
+  marine_rec: {
+    title: "هدایت قایق موتوری و شناورهای تفریحی",
+    model: "مدل ۳ · مجوز تخصصی دریایی (بخش باز تحقیق)", auth: "سازمان بنادر و مراجع دریایی محلی",
+    minAge: 18, needPrior: null, color: "#0369A1",
+    legal: "هشدار شفافیت: مقررات یکپارچهٔ شناورهای تفریحی و قایق‌های کوچک در ایران هنوز به استعلام مستقیم از سازمان بنادر نیاز دارد.",
+    sampleCost: "نامشخص — در چک‌لیست ۹گانهٔ تحقیق برای تکمیل ثبت شده است.",
+    steps: [
+      "استعلام نوع شناور (توان موتور، طول قایق، آب‌های داخلی یا ساحلی)",
+      "بررسی الزام گواهی صلاحیت هدایت و مراکز مجاز آموزش ساحلی",
+      "آموزش ایمنی دریایی، هواشناسی و علائم راهبری",
+      "ارزیابی عملی و دریافت مجوزِ هدایت شناور تفریحی"
+    ],
+    globalTip: "الگوی آلمان (Sportbootführerschein Binnen/See): تفکیک شفاف مجوز آب‌های داخلی و دریا با آزمون استاندارد و بدون ابهام."
+  },
+  aviation: {
+    title: "خلبانی هواپیما و هلیکوپتر (PPL / CPL / ATPL)",
+    model: "مدل ۳ · مجوز تخصصی هوانوردی", auth: "سازمان هواپیمایی کشوری (مبتنی بر ICAO)",
+    minAge: 17, needPrior: null, color: "#A8481A",
+    legal: "استاندارد ICAO Annex 1: تفکیک مجوزهای پایه (PPL/CPL/ATPL) از صلاحیت‌های تکمیلی (IR و Type Rating) و کلاس پزشکی ۱ و ۲.",
+    sampleCost: "وابسته به ساعات پرواز و مرکز آموزش مجاز — نیازمند انتشار جدول شفاف مراکز مورد تأیید سازمان هواپیمایی.",
+    steps: [
+      "دریافت گواهی پزشکی هوانوردی (Class 2 برای PPL / Class 1 برای CPL و ATPL)",
+      "ثبت‌نام در مرکز آموزش پرواز مجاز و گذراندن دروس زمینی (هواشناسی، ناوبری، مکالمه رادیویی)",
+      "انجام ساعات پرواز آموزشیِ تحتِ نظارت و پروازهای مستقل (Solo)",
+      "قبولی در آزمون دانش نظری سازمان هواپیمایی + آزمون عملی پرواز (Check Ride)",
+      "اخذ صلاحیت‌های تکمیلی (IR / Type Rating) و مدیریت تمدید دوره‌ای در لاگ‌بوک دیجیتال"
+    ],
+    globalTip: "در سامانهٔ ایرانِ فردا: مقایسهٔ شفاف مراکز مجاز، لاگ‌بوک دیجیتالِ ساعات پرواز و هشدارِ خودکارِ انقضای گواهی پزشکی و Type Rating."
+  }
+};
+
+function renderFinder() {
+  const k = $("fType").value;
+  const age = Number($("fAge").value) || 0;
+  const prior = $("fPrior").value;
+  const p = PATHS[k];
+  let eligible = true, reasons = [];
+  if (age < p.minAge) { eligible = false; reasons.push(`حداقل سن قانونی برای این مجوز ${fa(p.minAge)} سال است (سن واردشده: ${fa(age)} سال).`); }
+  if (p.needPrior && prior !== p.needPrior) {
+    if (!(p.priorAltAge && age >= p.priorAltAge)) {
+      eligible = false;
+      const mapP = { a2_2y: "۲ سال سابقهٔ گواهینامهٔ الف۲ (یا سن ۲۴ سال و بالاتر)", b3_1y: "دست‌کم ۱ سال سابقهٔ پایه سه", b2_1y: "دست‌کم ۱ سال سابقهٔ پایه دو" };
+      reasons.push(`پیش‌نیاز قانونی: ${mapP[p.needPrior]}.`);
+    }
+  }
+  const el = $("finderOut");
+  el.style.setProperty("--cc", p.color);
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">
+      <span class="pill" style="--cc:${p.color}">${p.model}</span>
+      <span class="pill" style="--cc:${eligible ? "#2F6B4F" : "#9F1239"}">${eligible ? "✓ واجد شرایط اولیه" : "⚠️ پیش‌نیاز سنی یا سابقه‌ای باقی مانده"}</span>
+    </div>
+    <h2>${p.title}</h2>
+    ${reasons.length ? `<div class="note" style="--cc:#9F1239"><b>بررسی شرایط اولیه:</b> ${reasons.join(" ")}</div>` : ""}
+    <div class="grid2">
+      <div class="note" style="--cc:${p.color}"><b>مرجع قانونی:</b> ${p.auth}<br><b>مبنای مقررات:</b> ${p.legal}</div>
+      <div class="note" style="--cc:#B45309"><b>شفافیت هزینه/داده:</b> ${p.sampleCost}</div>
+    </div>
+    <h3 style="margin-top:4px">مسیر قدم‌به‌قدم (از شروع تا دریافت مجوز):</h3>
+    <ol class="step-list">${p.steps.map((s, i) => `<li><i>${fa(i+1)}</i><span>${s}</span></li>`).join("")}</ol>
+    <div class="note" style="--cc:#0A6B60"><b>ارتقای پیشنهادی در سامانهٔ ایرانِ فردا:</b> ${p.globalTip}</div>
+  `;
+}
+["fType","fAge","fPrior"].forEach(id => $(id).addEventListener("input", renderFinder));
+renderFinder();
+
+/* Stage 4: International Benchmark Data */
+const CTRYS = {
+  de: {
+    name: "🇩🇪 آلمان — نظام مرحله‌ای TÜV / DEKRA و بانک سؤال رسمیِ arge tp 21",
+    pts: [
+      ["بانک سؤال زنده و نسخه‌بندی‌شده", "بانک سؤال رسمی سالی دو بار (آوریل و اکتبر) به‌صورت شفاف به‌روز می‌شود و دقیقاً مشخص است چه سؤال‌های ویدیویی یا مقرراتی تازه اضافه شده‌اند."],
+      ["تفکیک کامل آموزشگاه از ممتحن", "آموزشگاه فقط آموزش می‌دهد (با حداقل ساعت نظری + رانندگی شب، بزرگراه و جاده)؛ اما آزمون توسط نهاد مستقل TÜV یا DEKRA و دیجیتال برگزار می‌شود."],
+      ["دورهٔ آزمایشی ۲ ساله (Probezeit)", "رانندهٔ تازه‌کار ۲ سال زیر پایش ایمنی است؛ تخلف جدی به‌جای صرفاً جریمه، به دورهٔ بازآموزی منجر می‌شود."]
+    ],
+    take: "درس طلایی برای ایران: «بانک سؤال رسمی با چنج‌لاگِ سالانه» و «ساعت‌های اجباریِ رانندگی شب و بزرگراه» به‌جای دورزدنِ تکراریِ چند خیابان خلوت."
+  },
+  nl: {
+    name: "🇳🇱 هلند — سازمان CBR، آزمون تشخیص خطر و شفافیتِ آموزشگاه‌ها",
+    pts: [
+      ["آزمون تشخیص خطر در ۸ ثانیه (Gevaarherkenning)", "بخش جداگانه‌ای از آزمون تئوری صرفاً می‌سنجد که آیا در یک صحنهٔ واقعی باید ترمز کنی، پا از گاز برداری یا ادامه دهی — حفظی نیست!"],
+      ["شفافیت عمومی نرخ قبولی آموزشگاه‌ها (Rijschoolzoeker)", "هر شهروند قبل از ثبت‌نام، نرخ قبولیِ واقعیِ بار اولِ هر آموزشگاه را روی سایت رسمی می‌بیند؛ آموزشگاهِ بی‌کیفیت خودبه‌خود حذف می‌شود."],
+      ["اعلام سلامت آنلاین (Gezondheidsverklaring)", "فرآیند پزشکی و رزرو آزمون شفاف و دیجیتال در یک پنل پیگیری می‌شود."]
+    ],
+    take: "درس طلایی برای ایران: «رتبه‌بندیِ عمومیِ نرخ قبولیِ آموزشگاه‌ها» سریع‌ترین ابزارِ ضدِفساد و ارتقای کیفیتِ مربیان بدون تحمیلِ هزینه به دولت است."
+  },
+  uk: {
+    name: "🇬🇧 بریتانیا — DVSA، آزمون ویدیویی ادراک خطر و بازخوردِ دقیق خطا",
+    pts: [
+      ["آزمون ویدیویی ادراک خطر (Hazard Perception)", "متقاضی ۱۴ کلیپ واقعیِ رانندگی را می‌بیند و لحظهٔ شکل‌گیری خطر (عابر، دوچرخه، خودرو) را کلیک می‌کند؛ هرچه زودتر تشخیص دهد امتیاز بیشتری می‌گیرد."],
+      ["پورتال یکپارچهٔ GOV.UK", "نوبت‌دهی، تغییر تاریخ، پیگیری پرونده و بررسی اعتبار گواهینامه ۱۰۰٪ شفاف و بدون واسطه و دلال انجام می‌شود."],
+      ["کارنامهٔ دقیقِ خطاهای عملی پس از آزمون", "در صورت مردودی، ممتحن دقیقا مشخص می‌کند کدام مهارت (مثلاً آینه، تقاطع یا پارک) مشکل داشته تا تمرین بعدی هدفمند باشد."]
+    ],
+    take: "درس طلایی برای ایران: دادن «گزارش کتبی و دیجیتال خطاها» پس از آزمون عملی، ترس و ابهام مردودی را از بین می‌برد و سلیقه‌گرایی را مهار می‌کند."
+  },
+  au: {
+    name: "🇦🇺 استرالیا — نظام گواهینامهٔ پلکانی (Graduated Licensing: L → P1 → P2 → Full)",
+    pts: [
+      ["دفترچهٔ ثبت ساعت رانندگی (Logbook)", "رانندهٔ تازه‌کار (L) باید ساعت مشخصی رانندگیِ ثبت‌شده (شامل رانندگی در شب) را با همراه مجاز تکمیل کند تا تجربهٔ واقعی بسازد."],
+      ["مراحل میانی P1 و P2", "پس از قبولی اول، بلافاصله تمام اختیارات آزاد نمی‌شود؛ برای ۱ تا ۲ سال محدودیت سرعت و سخت‌گیری بیشتر روی تخلفات اعمال می‌شود."],
+      ["کاهش مستند تصادفات مرگبار جوانان", "تحقیقات متعدد نشان داده نظام پلکانی مرگ‌ومیر رانندگان جوان را به‌طور چشمگیری کاهش داده است."]
+    ],
+    take: "درس طلایی برای ایران: برای رانندگان ۱۸ تا ۲۲ سال، عبورِ پلکانی از سال اولِ آزمایشی جان هزاران جوان را در جاده‌های ایران نجات می‌دهد."
+  },
+  spec: {
+    name: "✈️⚓🚆 استانداردهای بین‌المللی هوانوردی (ICAO)، دریانوردی (IMO STCW) و ریلی اروپا",
+    pts: [
+      ["هوانوردی (ICAO Annex 1)", "مدیریت چرخهٔ کامل صلاحیت: سلامت پزشکی کلاس ۱/۲، دانش نظری، ساعات پرواز، Check Ride، صلاحیت IR و Type Rating و تمدید دوره‌ای."],
+      ["دریانوردی (IMO STCW)", "پیوندِ اجباریِ آموزش تخصصی، سابقهٔ خدمت دریاییِ ثبت‌شده (Sea Service) و آزمون شایستگی — در ایران با سامانهٔ «ناد» هم‌افزایی می‌شود."],
+      ["ریلی (EU Directive 2007/59/EC)", "جداکردن «گواهینامهٔ پایهٔ لکوموتیوران» (متعلق به فرد) از «گواهی خط و ناوگان» (وابسته به شرکت بهره‌بردار) برای شفافیت و ایمنی."]
+    ],
+    take: "درس طلایی برای ایران: معماری سامانه باید «چندمدلی» باشد تا در کنار خودرو و موتور، مسیرهای حرفه‌ایِ ریلی، دریایی و هوایی را بدون تحمیلِ الگوی غلط پشتیبانی کند."
+  }
+};
+
+function renderCtry(k) {
+  const c = CTRYS[k] || CTRYS.de;
+  $("ctryOut").innerHTML = `
+    <div style="display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line)">
+      <h3 style="font-size:1.18rem">${c.name}</h3>
+      <div class="grid3">${c.pts.map(([h, t]) => `<div class="note" style="--cc:var(--primary)"><b>${h}</b><br>${t}</div>`).join("")}</div>
+      <div class="note" style="--cc:#2F6B4F"><b>${c.take}</b></div>
+    </div>`;
+}
+$("ctryBar").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]"); if (!b) return;
+  $("ctryBar").querySelectorAll("[data-c]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderCtry(b.dataset.c);
+});
+renderCtry("de");
+
+/* Stage 6: 9-Item Open Research Validation Checklist (Saved locally) */
+const CK_KEY = "ds_licensing_ck_v1";
+const ITEMS = [
+  ["حقوقی", "استخراج آخرین نسخهٔ تجمیعی آیین‌نامهٔ صدور گواهینامه و اصلاحات بعد از آذر ۱۴۰۲"],
+  ["نهادی", "استعلام وضعیت اجراییِ «سامانهٔ یکپارچهٔ خدمات صدور گواهینامه» موضوع مادهٔ ۳۰ راهور"],
+  ["میدانی", "جمع‌آوری هزینه، زمان انتظار و تجربهٔ واقعیِ پایه سه در حداقل ۵ شهرِ مختلف (تهران و شهرستان‌ها)"],
+  ["حقوقی", "تدوین فهرست کامل ماشین‌آلات ویژه، مراکز آموزشی مجاز و تفکیک مجوز جاده‌ای از کارگاهی"],
+  ["دریایی", "استعلام مقررات رسمی قایق‌های موتوری و شناورهای تفریحی از سازمان بنادر"],
+  ["هوانوردی", "تطبیق متن جاری مقررات ملی Personnel Licensing و فهرست مراکز آموزش پرواز مجاز"],
+  ["ریلی", "بررسی دقیق تفاوت مسیر استخدامی با دورهٔ آزاد در نظام صلاحیت لکوموتیورانان"],
+  ["دیجیتال", "ممیزی خدمات فعلی سامانهٔ «ناد» و سامانهٔ «ایرانیان موتور» برای جلوگیری از دوباره‌کاری"],
+  ["میدانی", "مصاحبهٔ ساختاریافته با متقاضیان، مردودشدگان، مربیان و مدیران آموزشگاه‌ها"]
+];
+let done = {};
+try { done = JSON.parse(localStorage.getItem(CK_KEY) || "{}"); } catch (_) {}
+function renderChk() {
+  $("chkBox").innerHTML = ITEMS.map(([tag, txt], i) => `
+    <label class="chk-item${done[i] ? " done" : ""}">
+      <input type="checkbox" data-ci="${i}" ${done[i] ? "checked" : ""}>
+      <span><b>[${tag}]</b> ${txt}</span>
+    </label>`).join("");
+}
+$("chkBox").addEventListener("change", e => {
+  const c = e.target.closest("[data-ci]"); if (!c) return;
+  done[c.dataset.ci] = c.checked;
+  try { localStorage.setItem(CK_KEY, JSON.stringify(done)); } catch (_) {}
+  renderChk();
+});
+renderChk();
+})();
+</script>
+</body>
+</html>
