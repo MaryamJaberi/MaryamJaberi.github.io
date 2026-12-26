@@ -52,7 +52,7 @@ details.sci summary{cursor:pointer;font-weight:700}
 .say{background:none;font-size:1.06rem;line-height:2}.night-step{border:0;background:none;padding:8px 0}
 .tele-steps button{font-size:.92rem;min-height:42px;border-radius:11px}.tele-steps button[aria-pressed=true]{background:var(--sm-deep);border-color:var(--sm-deep)}
 button.btn,button.ghost{min-height:44px;font-size:.92rem}
-</style>
+button.btn.gold{background:#8A5E14}</style>
 <link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
@@ -104,6 +104,7 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
       <div style="margin-top:12px">
         <label for="names" class="small" style="display:block;margin-bottom:4px">اسامی شرکت‌کنندگان (۶ تا ۱۲ نفر — بهترین حالت ۸ تا ۱۰ نفر، جداشده با ویرگول یا خط جدید):</label>
         <textarea id="names" rows="2">سارا، امید، نیما، مریم، آرش، لیلا، پرهام، نگار، کیان، هستی</textarea>
+        <p id="namesMsg" class="small" role="status" style="color:var(--sm-warm);font-weight:700;min-height:1.6em;margin:6px 0 0"></p>
       </div>
       <div id="openBanner" class="banner" hidden></div>
       <div id="dealt" class="grid2" style="margin-top:12px"></div>
@@ -195,7 +196,7 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
   <!-- TAB 5: SCREEN SHARE SLIDE + 14-DAY GROUP START BOARD -->
   <section class="pane" id="pane-share" hidden>
     <div class="card">
-      <span class="badge" style="background:var(--gold)">این صفحه را ۲ دقیقه در آغازِ میت به اشتراک بگذار</span>
+      <span class="badge" style="background:#8A5E14">این صفحه را ۲ دقیقه در آغازِ میت به اشتراک بگذار</span>
       <h2 style="margin-top:8px">قوانین سادهٔ «مافیای وارونه»</h2>
       <div class="grid3">
         <div class="role-card"><b>۱ · مافیا از اول معلوم است</b><p class="small" style="margin:0">کارت «هستهٔ سخت» و «سانسورچی» رو است؛ قرار نیست دنبال مافیا بگردیم، قرار است بفهمیم چطور هم‌زمان شویم!</p></div>
@@ -210,13 +211,13 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
           <span class="badge" style="background:var(--ok)">دقیقهٔ ۷۵ تا ۹۰ · شروع دسته‌جمعی ۱۴ روزه</span>
           <h2 style="margin-top:6px">اگر امشب چسبید: فقط ۲ ساعت در دو هفته، همیشه دوتایی!</h2>
         </div>
-        <div style="min-width:220px"><input type="text" id="nextDate" placeholder="قرار دورهمی دوم (مثلاً ۱۴ روز بعد ساعت ۲۰)"></div>
+        <div style="min-width:220px"><input type="text" aria-label="قرار دورهمی دوم" id="nextDate" placeholder="قرار دورهمی دوم (مثلاً ۱۴ روز بعد ساعت ۲۰)"></div>
       </div>
       <div class="grid2">
-        <div class="role-card"><b>جفت ۱ · بهتر کردن بازی و گردانندگی دور دوم (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">اصلاح ۳ نکته از بازی امشب + یکی از دو نفر گردانندهٔ دور بعدی می‌شود.</p><div class="grid2"><input type="text" data-q="q1a" placeholder="نفر اول"><input type="text" data-q="q1b" placeholder="نفر دوم"></div></div>
-        <div class="role-card"><b>جفت ۲ · خواندن و چک کردن ۵ صفحهٔ سایت (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">پیدا کردن ایراد، متن سخت یا منبع ضعیف در فقط ۵ صفحهٔ دانش‌سرا.</p><div class="grid2"><input type="text" data-q="q2a" placeholder="نفر اول"><input type="text" data-q="q2b" placeholder="نفر دوم"></div></div>
-        <div class="role-card"><b>جفت ۳ · دعوت جمع بعدی (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">دعوت ۳ مهمان تازه برای شب دوم تا حلقه بزرگ‌تر شود.</p><div class="grid2"><input type="text" data-q="q3a" placeholder="نفر اول"><input type="text" data-q="q3b" placeholder="نفر دوم"></div></div>
-        <div class="role-card"><b>گزینهٔ ۴ · فقط مهمان و بازیکن (کاملاً محترم!)</b><p class="small" style="margin:0">الان وقت کار ندارم ولی حتماً برای شب بازی بعدی خبرم کنید.</p><input type="text" data-q="q4" placeholder="اسامی دوستانِ میز…"></div>
+        <div class="role-card"><b>جفت ۱ · بهتر کردن بازی و گردانندگی دور دوم (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">اصلاح ۳ نکته از بازی امشب + یکی از دو نفر گردانندهٔ دور بعدی می‌شود.</p><div class="grid2"><input type="text" aria-label="جفت ۱، نفر اول" data-q="q1a" placeholder="نفر اول"><input type="text" aria-label="جفت ۱، نفر دوم" data-q="q1b" placeholder="نفر دوم"></div></div>
+        <div class="role-card"><b>جفت ۲ · خواندن و چک کردن ۵ صفحهٔ سایت (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">پیدا کردن ایراد، متن سخت یا منبع ضعیف در فقط ۵ صفحهٔ دانش‌سرا.</p><div class="grid2"><input type="text" aria-label="جفت ۲، نفر اول" data-q="q2a" placeholder="نفر اول"><input type="text" aria-label="جفت ۲، نفر دوم" data-q="q2b" placeholder="نفر دوم"></div></div>
+        <div class="role-card"><b>جفت ۳ · دعوت جمع بعدی (۲ نفر · ۲ ساعت)</b><p class="small" style="margin:0">دعوت ۳ مهمان تازه برای شب دوم تا حلقه بزرگ‌تر شود.</p><div class="grid2"><input type="text" aria-label="جفت ۳، نفر اول" data-q="q3a" placeholder="نفر اول"><input type="text" aria-label="جفت ۳، نفر دوم" data-q="q3b" placeholder="نفر دوم"></div></div>
+        <div class="role-card"><b>گزینهٔ ۴ · فقط مهمان و بازیکن (کاملاً محترم!)</b><p class="small" style="margin:0">الان وقت کار ندارم ولی حتماً برای شب بازی بعدی خبرم کنید.</p><input type="text" aria-label="اسامی دوستانِ میز…" data-q="q4" placeholder="اسامی دوستانِ میز…"></div>
       </div>
       <div style="margin-top:12px"><button type="button" class="btn ok" id="copyCohort">کپی خلاصهٔ قرارِ امشب برای گروه 📋</button></div>
     </div>
@@ -236,6 +237,7 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
 
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    try { history.replaceState(null, '', '#tab-' + b.dataset.tab); } catch (_) {}
     document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== 'pane-' + b.dataset.tab);
   }));
 
@@ -257,7 +259,10 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
   const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   $('shuffleBtn').onclick = () => {
     const names = $('names').value.split(/[\n,،]+/).map(x => x.trim()).filter(Boolean);
-    if (names.length < 6) { alert('حداقل ۶ اسم وارد کن (بهترین حالت ۸ تا ۱۰ نفر است).'); return; }
+    const say = m => { $('namesMsg').textContent = m; };
+    if (names.length < 6) { say(names.length ? `${fa(names.length)} اسم نوشته‌ای؛ دست‌کم ۶ نفر لازم است. ۸ تا ۱۰ نفر بهترین حالت است.` : 'اول اسم مهمان‌ها را بنویس؛ دست‌کم ۶ نفر.'); $('names').focus(); return; }
+    const cnt = {}; names.forEach((n, i) => { cnt[n] = (cnt[n] || 0) + 1; if (cnt[n] > 1) names[i] = `${n} ${fa(cnt[n])}`; });
+    say(names.length > 12 ? 'بیشتر از ۱۲ نفر شدید؛ بازی کند می‌شود. بهتر است دو میز بچینید.' : Object.values(cnt).some(v => v > 1) ? 'اسم تکراری داشتیم؛ شماره گذاشتیم تا پیام‌ها قاطی نشود.' : '');
     const deck = ROLES.slice(0, 6);
     while (deck.length < names.length) deck.push(ROLES[6]);
     const dealt = shuffle(deck.slice(0, names.length)).map((r, i) => ({ name: names[i], r }));
@@ -281,12 +286,12 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
   });
 
   const TELE = [
-    { k: '۱ · شروع (۱۰ دقیقه)', say: '«خوش اومدید! امشب ۴۵ دقیقه بازی مافیای وارونه رو تست می‌کنیم و بعدش ۲۰ دقیقه نقدش می‌کنیم. تنها فرقش با مافیای عادی اینه که دو نفر مافیا از اول معلوم‌اند — اما چراغ شهر خاموشه!»', ask: 'تب ۵ (قوانین ساده) را ۲ دقیقه روی صفحه به اشتراک بگذار، نام دو کارت آشکار را بگو و چک کن همه پیام خصوصی نقششان را گرفته باشند.' },
-    { k: '۲ · بحث روز', say: '«صبح بخیر شهر! اتفاقِ غیرمنتظرهٔ امروز رو می‌کشم… هر نفر ۴۵ ثانیه وقت داره. حواستون باشه دعوای داخلی وقت شهر رو می‌سوزونه!»', ask: 'تایمر ۴۵ ثانیه را بزن و در تب ۳ هر اتهام داخلی یا پل‌سازی را با یک کلیک ثبت کن.' },
+    { k: '۱ · شروع (۱۰ دقیقه)', say: '«خوش اومدید! امشب ۴۵ دقیقه بازی مافیای وارونه رو تست می‌کنیم و بعدش ۲۰ دقیقه نقدش می‌کنیم. تنها فرقش با مافیای عادی اینه که دو نفر مافیا از اول معلوم‌اند — اما چراغ شهر خاموشه!»', ask: '«قانون‌ها و بعد از بازی» را ۲ دقیقه روی صفحه به اشتراک بگذار، نام دو کارت آشکار را بگو و چک کن همه پیام خصوصی نقششان را گرفته باشند.' },
+    { k: '۲ · بحث روز', say: '«صبح بخیر شهر! اتفاقِ غیرمنتظرهٔ امروز رو می‌کشم… هر نفر ۴۵ ثانیه وقت داره. حواستون باشه دعوای داخلی وقت شهر رو می‌سوزونه!»', ask: 'تایمر ۴۵ ثانیه را بزن و در «آینهٔ جمع» هر اتهام داخلی یا پل‌سازی را با یک کلیک ثبت کن.' },
     { k: '۳ · رأی مخفی هم‌زمانی', say: '«پایان روز! الان همه فقط یک کلمه در پیام خصوصی برای من بفرستید: «سکوت» یا «همراهی». اگر هم‌زمان به نصاب برسید شهر می‌بره!»', ask: 'اگر تعداد «همراهی» به نصاب رسید: برد سیمرغ! اگر کمتر بود: بگو چند نفر نوشتند و وارد شب شو.' },
     { k: '۴ · شب (نوبت ۱ تا ۳)', say: '«شب می‌شه؛ همه میکروفون‌ها بسته و چشم‌ها بسته. نوبت اول (هستهٔ سخت و سانسورچی)، بعد نوبت دوم (پل‌ساز و مأمور ناچار)، و آخر نبض‌سنج در پیام خصوصی پیام بدن.»', ask: 'ببین آیا پل‌ساز یا چرخش مأمور ناچار شلیک امشب را خنثی کرد یا نه.' },
-    { k: '۵ · آینهٔ جمعی (۲۰ دقیقه)', say: '«بازی تموم شد! قبل از هر چیز ببینیم آینهٔ امشب چی می‌گه… دور اول چرا نوشتید سکوت؟ کجا وقتمون سر دعوای با خودمون رفت؟»', ask: 'نوار تب ۳ را روی صفحه به اشتراک بگذار و بگذار مهمان‌ها ۱۵ دقیقه آزادانه حرف بزنند (خودت شنونده باش!).' },
-    { k: '۶ · شروع ۱۴ روزه (۱۵ دقیقه)', say: '«اگه انرژی امشب چسبید، هیچ کار سنگینی نمی‌خوام: فقط ۲ ساعت در کل دو هفته، همیشه دوتایی! گزینهٔ ۴ (فقط بازیکن) هم کاملاً محترمه.»', ask: 'تب ۵ را روی صفحه به اشتراک بگذار، اسامی جفت‌ها و تاریخ دقیق شب دوم را همان لحظه پر کن و خلاصه را در گروه بفرست.' }
+    { k: '۵ · آینهٔ جمعی (۲۰ دقیقه)', say: '«بازی تموم شد! قبل از هر چیز ببینیم آینهٔ امشب چی می‌گه… دور اول چرا نوشتید سکوت؟ کجا وقتمون سر دعوای با خودمون رفت؟»', ask: 'نوار «آینهٔ جمع» را روی صفحه به اشتراک بگذار و بگذار مهمان‌ها ۱۵ دقیقه آزادانه حرف بزنند (خودت شنونده باش!).' },
+    { k: '۶ · شروع ۱۴ روزه (۱۵ دقیقه)', say: '«اگه انرژی امشب چسبید، هیچ کار سنگینی نمی‌خوام: فقط ۲ ساعت در کل دو هفته، همیشه دوتایی! گزینهٔ ۴ (فقط بازیکن) هم کاملاً محترمه.»', ask: '«قانون‌ها و بعد از بازی» را روی صفحه به اشتراک بگذار، اسامی جفت‌ها و تاریخ دقیق شب دوم را همان لحظه پر کن و خلاصه را در گروه بفرست.' }
   ];
   let tIdx = 0;
   function renderTele() {
@@ -296,6 +301,9 @@ button.btn,button.ghost{min-height:44px;font-size:.92rem}
   }
   $('teleSteps').onclick = e => { const b = e.target.closest('button'); if (b) { tIdx = +b.dataset.i; renderTele(); } };
   renderTele();
+
+  const fromHash = () => { const b = document.querySelector(`.tabs button[data-tab="${location.hash.replace(/^#tab-/, '').replace(/[^a-z]/g, '')}"]`); if (b) b.click(); };
+  addEventListener('hashchange', fromHash); setTimeout(fromHash, 0);
 
   let acc = 0, brg = 0;
   function renderMeter() {

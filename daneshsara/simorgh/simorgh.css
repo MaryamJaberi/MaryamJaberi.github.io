@@ -165,3 +165,18 @@ details.sm-more{background:none!important;border-inline:0!important;border-radiu
 /* متن روی دکمهٔ بنفش روشن در حالت تاریک */
 :root[data-theme="dark"] .sm-btn.pri,:root[data-theme="dark"] #bar #bpresent{color:#17131F!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sm-btn.pri,:root:not([data-theme="light"]) #bar #bpresent{color:#17131F!important}}
+
+/* متن سفید روی رنگ‌های روشنِ حالت تاریک خوانا نیست */
+:root[data-theme="dark"] :is(.cta a.main,.chip.on,.chip[aria-pressed="true"],.btn.primary,button.btn.ok,button.btn.err,.badge[style*="--"],#btnDemoPoll,.readbar button[aria-pressed="true"]){color:#14110F!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.cta a.main,.chip.on,.chip[aria-pressed="true"],.btn.primary,button.btn.ok,button.btn.err,.badge[style*="--"],#btnDemoPoll,.readbar button[aria-pressed="true"]){color:#14110F!important}}
+/* نمودار نواری در گوشی کوچک یا قلم درشت */
+@media (max-width:480px){.gaps div{grid-template-columns:minmax(0,1fr) auto!important}.gaps i{grid-column:1/-1;grid-row:2}}
+:is(.fig,.figs>*,.finds>*){min-width:0}
+
+/* متن فارسی: شماره‌های فارسی، بدون فاصلهٔ حروف، شکل‌ها هم‌عرض متن */
+html:lang(fa) :is(main,.essay,.sm-more,#src) ol:not([style*="list-style"]):not(.sm-steps ol){list-style-type:persian}
+html:lang(fa) :is(.chip,.step){letter-spacing:0!important}
+figure.fig{margin-inline:0}
+.stat .big{display:block;font:700 clamp(2rem,6vw,2.8rem)/1.3 "Markazi Text",var(--font);color:var(--sm-ac)}
+
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#14110F!important}

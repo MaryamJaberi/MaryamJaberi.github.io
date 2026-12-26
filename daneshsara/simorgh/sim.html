@@ -95,12 +95,12 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
       <div class="gr-s">
         <div class="gr-n"><b id="grN"></b><span>نفر از ۴۰۰ نفر همراه‌اند</span></div>
         <p id="granExplain" aria-live="polite"></p>
-        <label class="sl"><span>مردم چقدر همدیگر را می‌بینند؟ <output id="outVis"></output></span><input type="range" id="slVis" min="5" max="100" value="35"><small><span>خبر نمی‌رسد</span><span>همه از هم خبر دارند</span></small></label>
+        <label class="sl"><span>مردم چقدر همدیگر را می‌بینند؟ <output id="outVis"></output></span><input type="range" id="slVis" aria-label="مردم چقدر همدیگر را می‌بینند" min="5" max="100" value="35"><small><span>خبر نمی‌رسد</span><span>همه از هم خبر دارند</span></small></label>
         <div class="row"><button type="button" class="sm-btn pri" id="btnGranCascade">فقط همین را عوض کن</button><button type="button" class="sm-btn" id="btnGranRun">شهر تازه</button></div>
         <details class="sm-more"><summary>دو چیز دیگر را هم عوض کن</summary>
           <div>
-          <label class="sl"><span>ترس و هزینهٔ هر نفر <output id="outFear"></output></span><input type="range" id="slFear" min="15" max="85" value="36"></label>
-          <label class="sl"><span>آدم‌ها چقدر با هم فرق دارند؟ <output id="outSpread"></output></span><input type="range" id="slSpread" min="5" max="45" value="24"></label>
+          <label class="sl"><span>ترس و هزینهٔ هر نفر <output id="outFear"></output></span><input type="range" id="slFear" aria-label="ترس و هزینهٔ هر نفر" min="15" max="85" value="36"></label>
+          <label class="sl"><span>آدم‌ها چقدر با هم فرق دارند؟ <output id="outSpread"></output></span><input type="range" id="slSpread" aria-label="آدم‌ها چقدر با هم فرق دارند" min="5" max="45" value="24"></label>
           </div>
         </details>
       </div>
@@ -108,7 +108,7 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
     <details class="sm-more"><summary>این شهر چطور کار می‌کند؟</summary>
       <p class="rd">هر نقطه یک نفر است و یک آستانه دارد؛ مثلاً «اگر ببینم سی درصد مردم همراه‌اند، من هم می‌آیم». برنامه از کسانی شروع می‌کند که آستانهٔ خیلی پایینی دارند و بعد نوبت بقیه می‌شود، ولی هر کس فقط بخشی از همراهی واقعی را می‌بیند. این مدل را مارک گرانووتر ساخت و تیمور کوران با آن انقلاب‌های ناگهانی را توضیح داد. ساده است و آینده را پیش‌بینی نمی‌کند. <a href="../soc/#threshold-models-of-collective-behaviour">مدل آستانه در ویکی جامعه</a>، <a href="../soc/#preference-falsification">پنهان کردن نظر</a>.</p>
     </details>
-    <p class="after">پس چه چیزی باعث می‌شود همدیگر را ببینیم؟ <button type="button" class="lnk" data-open="city">در بازی شهر امتحان کن ←</button></p>
+    <p class="after">پس چه چیزی باعث می‌شود همدیگر را ببینیم؟ <button type="button" class="lnk" data-open="city">در بازی شهر امتحان کن ←</button></p>
   </section>
 
   <!-- ۲: بازی شهر -->
@@ -127,6 +127,7 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
         <button type="button" class="lnk" id="btnReset">از اول</button>
       </div>
       <div class="two" id="sumBars"></div>
+        <p id="goalTxt" style="margin:10px 0 0;font-size:.94rem;color:var(--ink-2);line-height:1.85"></p>
       <details class="sm-more"><summary>وضعیت با جزئیات <small id="fogTxt"></small></summary>
         <div class="gm-m"><div><h4 id="grpA"></h4><div id="cMeters"></div></div><div><h4 id="grpB"></h4><div id="rMeters"></div></div></div>
       </details>
@@ -146,7 +147,7 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
       </ul>
       <div id="pageSources" class="src-row"></div>
     </details>
-    <p class="after">با دوستانت هم می‌شود بازی کرد: <a href="meet.html">دورهمی ۹۰ دقیقه‌ای ←</a></p>
+    <p class="after">با دوستانت هم می‌شود بازی کرد: <a href="meet.html">دورهمی ۹۰ دقیقه‌ای ←</a></p>
   </section>
 
   <!-- ۳: حدود استعاره -->
@@ -391,8 +392,23 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
       : mode === "act2"
         ? (s.K * .25 + s.T * .25 + s.O * .25 + s.G * .25)
         : (s.K * .24 + s.T * .22 + s.O * .24 + s.G * .20 + (100 - s.fog) * .10);
-    return clamp(Math.round(sc / 72 * 30), 3, 30);
+    /* سی پَر فقط وقتی کامل می‌شود که شرط برد هم برقرار باشد */
+    const g = GOALS[mode], near = g.reduce((a, [k, op, v]) => a + (op === "<" ? clamp((100 - s[k]) / (100 - v), 0, 1) : clamp(s[k] / v, 0, 1)), 0) / g.length;
+    return Math.max(3, Math.min(29, Math.round(30 * (Math.min(1, sc / 72) * .5 + near * .5))));
   }
+  /* شرط برد هر بازی؛ همان عددهای checkEnd */
+  const GOALS = {
+    act1: [["R", "<", 40], ["E", "<", 40], ["G", ">", 30]],
+    act2: [["H", "<", 35], ["R", "<", 35], ["E", "<", 35], ["G", ">", 55], ["K", ">", 55]],
+    shadow57: [["K", ">", 50], ["G", ">", 48]]
+  };
+  const lblOf = k => (CONFIGS[mode].cMeters.concat(CONFIGS[mode].rMeters).find(x => x[0] === k) || [k, k])[1];
+  const goalTxt = () => "برای بردن: " + GOALS[mode].map(([k, op, v]) => `${lblOf(k)} ${op === "<" ? "زیر" : "بالای"} ${fa(v)}٪`).join("، ") + (mode === "shadow57" ? "، و توان مافیا زیر ۴۸٪" : "") + "." + (mode === "act2" ? " اگر یکی از سه خطر از ۸۲٪ بگذرد، همان‌جا می‌بازی." : "");
+  const missTxt = () => {
+    const m = GOALS[mode].filter(([k, op, v]) => op === "<" ? s[k] > v : s[k] < v).map(([k, op, v]) => `«${lblOf(k)}» ${fa(Math.round(s[k]))}٪ است و باید ${op === "<" ? "زیر" : "بالای"} ${fa(v)}٪ باشد`);
+    if (mode === "shadow57") { const M = Math.round((s.H + s.R + s.E) / 3); if (M > 48) m.push(`توان مافیا ${fa(M)}٪ است و باید زیر ۴۸٪ باشد`); }
+    return m.length ? `<p style="margin:10px 0 0"><b>چه چیزی مانده بود؟</b> ${m.slice(0, 3).join("؛ ")}.</p>` : "";
+  };
   function drawSimorgh(lit) {
     let out = `<circle cx="170" cy="72" r="13" fill="${lit >= 24 ? '#C59B27' : '#5B4B8A'}" opacity="${(.28 + lit / 30 * .72).toFixed(2)}"/>`;
     for (let i = 0; i < 30; i++) {
@@ -412,6 +428,7 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
     $("topTitle").textContent = cfg.title;
     $("fCount").textContent = `${fa(lit)} از ۳۰ پَر`;
     const useFuzzy = mode === "act1" && s.fog > 16;
+    $("goalTxt").textContent = goalTxt();
     $("fogTxt").textContent = useFuzzy ? "چون مردم همدیگر را خوب نمی‌بینند، عددهای شهر تقریبی است" : "";
     $("rd").textContent = `نوبت ${fa(Math.min(round, maxRounds))} از ${fa(maxRounds)}`;
     $("dots").innerHTML = Array.from({ length: maxRounds }, (_, i) => `<i class="${i < round ? "on" : ""}"></i>`).join("");
@@ -445,9 +462,9 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
       $("end").innerHTML = `
         <div class="end" style="--k:${res.col}">
           <h2>${res.h}</h2>
-          <p style="margin:0;max-width:72ch">${res.p}</p>
+          <p style="margin:0;max-width:72ch">${res.p}</p>${res.win ? "" : missTxt()}
           <div class="row">
-            ${res.goAct2 ? `<button type="button" class="sm-btn pri" id="goAct2Btn">حالا صد روز بعدش را بازی کن ←</button>` : ""}
+            ${res.goAct2 ? `<button type="button" class="sm-btn pri" id="goAct2Btn">حالا صد روز بعدش را بازی کن ←</button>` : ""}
             <button type="button" class="sm-btn" id="replayBtn">دوباره بازی کن</button>
           </div>
           <details class="sm-more"><summary>منبع‌ها</summary><div class="src-row">${srcPills(res.refs)}</div></details>
@@ -561,5 +578,6 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 var(--s2)}
 })();
 </script>
 <script id="sm-shell-js" src="simorgh-shell.js" defer></script>
+<noscript><p style="max-width:62ch;margin:24px auto;padding:0 18px;line-height:1.9">این صفحه برای کار کردن به جاوااسکریپت نیاز دارد. اگر مرورگرت آن را بسته، «کارت قدم تو» و «دو ایران» بدون آن هم خوانده می‌شوند: <a href="par/gam.html">کارت قدم تو</a> · <a href="par/two-irans.html">دو ایران</a></p></noscript>
 </body>
 </html>

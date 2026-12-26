@@ -25,7 +25,7 @@ h1,h2,h3{font-family:"Markazi Text",var(--font);line-height:1.28}
 .res{position:sticky;top:64px}.res h3{font-size:1.35rem;margin:0 0 8px}
 .n{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
 .n b{font-size:1.02rem}.n .bar{grid-column:1/-1;height:8px;border-radius:3px;background:var(--line);overflow:hidden}.n .bar i{display:block;height:100%;background:var(--k)}
-.o{font-size:.88rem;font-weight:700;color:var(--k);background:none;padding:0;border:0;white-space:nowrap}
+.o{font-size:.88rem;font-weight:700;color:color-mix(in srgb,var(--k) 62%,var(--ink));background:none;padding:0;border:0;white-space:nowrap}
 #sum{line-height:1.95;margin:12px 0 0}
 .box{overflow-x:auto;border:0;background:none;padding:0}
 #grid{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
@@ -54,7 +54,7 @@ h1,h2,h3{font-family:"Markazi Text",var(--font);line-height:1.28}
 .cq>p{margin:0 0 20px;padding-inline-start:220px;line-height:1.95;max-width:calc(70ch + 220px)}
 .pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:4px 28px;padding:13px 0;border-top:1px solid var(--line);font-size:.94rem;line-height:1.85}.pm.h{border:0;color:var(--ink-3);font-size:.86rem;padding-bottom:4px}
 @media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}.res{position:static}.cr{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:10px}.cr.ax{margin:0}.cq>summary{grid-template-columns:minmax(0,1fr) auto}.cq>summary span{grid-column:1}.cq>summary::after{grid-row:1;grid-column:2}.cq>p{padding:0}.pm{grid-template-columns:minmax(0,1fr)}.pm.h{display:none}.pm b+span::before{content:"نشانه: ";color:var(--ink-3)}.pm span+span::before{content:"چاره: ";color:var(--ink-3)}}
-</style>
+.cq summary b{color:color-mix(in srgb,var(--k) 60%,var(--ink))!important}</style>
 <link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
@@ -101,7 +101,7 @@ h1,h2,h3{font-family:"Markazi Text",var(--font);line-height:1.28}
     <div id="pathsGrid"></div>
 
     <h2 class="gap-t">بیشتر بدان</h2>
-    <details class="sm-more"><summary>دی ۱۴۰۴ آن‌همه آدم آمد؛ چرا نشد؟</summary><p class="rd">در دی ۱۴۰۴ طبق پیمایش گمان (~۲۵٪ نمونه، یعنی چند برابر آستانهٔ ۳٫۵٪)، ترس خصوصی تاحد زیادی شکست، اما سه قفلِ دیگر باقی ماند: <strong>۱)</strong> قطع ۸۸روزهٔ اینترنت (طولانی‌ترین خاموشی سراسریِ ثبت‌شده) موجِ کوتاه را پیش از تبدیل به اعتصابِ پایدار برید؛ <strong>۲)</strong> در اقتصاد ۶۰٪ غیررسمی، صندوق پشتیبانیِ اعتصاب وجود نداشت؛ <strong>۳)</strong> تضمینِ حقوقیِ مکتوب برای چرخشِ ستون‌های میانی (عدالت در دادگاه بدون انتقام) هنوز آماده نبود. پیوند به لایهٔ ۴: <a href="../sakht/constitution.html">کارگاه قانون اساسی ساده و میثاق ۶ بندی ←</a></p></details>
+    <details class="sm-more"><summary>دی ۱۴۰۴ آن‌همه آدم آمد؛ چرا نشد؟</summary><p class="rd">در دی ۱۴۰۴ طبق پیمایش گمان (~۲۵٪ نمونه، یعنی چند برابر آستانهٔ ۳٫۵٪)، ترس خصوصی تاحد زیادی شکست، اما سه قفلِ دیگر باقی ماند: <strong>۱)</strong> قطع ۸۸روزهٔ اینترنت (طولانی‌ترین خاموشی سراسریِ ثبت‌شده) موجِ کوتاه را پیش از تبدیل به اعتصابِ پایدار برید؛ <strong>۲)</strong> در اقتصاد ۶۰٪ غیررسمی، صندوق پشتیبانیِ اعتصاب وجود نداشت؛ <strong>۳)</strong> تضمینِ حقوقیِ مکتوب برای چرخشِ ستون‌های میانی (عدالت در دادگاه بدون انتقام) هنوز آماده نبود. پیوند به لایهٔ ۴: <a href="../sakht/constitution.html">کارگاه قانون اساسی ساده و میثاق ۶ بندی ←</a></p></details>
     <details class="sm-more"><summary>حکومت روی چه کسانی ایستاده؟ <small>شش ستون قدرت</small></summary>
       <p class="rd">تغییر کم‌هزینه با حذف آدم‌ها نمی‌آید؛ با این می‌آید که ماندن کنار حکومت دیگر برایشان نیرزد.</p>
       <div class="two-c" id="pillarsGrid"></div></details>
@@ -229,5 +229,6 @@ const h = (location.hash || "").replace(/^#(tab-)?/, "");
 if (h === "paths" || h === "critique") openTab(h);
 </script>
 <script id="sm-shell-js" src="simorgh-shell.js" defer></script>
+<noscript><p style="max-width:62ch;margin:24px auto;padding:0 18px;line-height:1.9">این صفحه برای کار کردن به جاوااسکریپت نیاز دارد. اگر مرورگرت آن را بسته، «کارت قدم تو» و «دو ایران» بدون آن هم خوانده می‌شوند: <a href="par/gam.html">کارت قدم تو</a> · <a href="par/two-irans.html">دو ایران</a></p></noscript>
 </body>
 </html>

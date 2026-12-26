@@ -43,7 +43,7 @@
   const msg = document.createElement("span");
   const b = document.createElement("button");
   b.type = "button";
-  b.style.cssText = "font:inherit;margin-inline-start:8px;padding:2px 10px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;cursor:pointer";
+  b.style.cssText = "font:inherit;margin-inline-start:8px;padding:7px 14px;min-height:40px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;cursor:pointer";
   const paint = () => { const l = lang(), x = TX[l]; note.setAttribute("dir", l === "fa" || l === "ar" ? "rtl" : "ltr"); note.setAttribute("lang", l); msg.textContent = x[2]; b.textContent = x[3]; };
   b.addEventListener("click", () => { const c = cite(); (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => { b.textContent = TX[lang()][4]; }, () => { b.textContent = c; }); });
   note.append(msg, b); paint();

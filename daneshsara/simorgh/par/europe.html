@@ -247,7 +247,7 @@ th{background:var(--surface-subtle);font-weight:700}
 footer.site{display:none!important}
 
 #story{padding:8px 0 40px}#story .sl{border:0;box-shadow:none;background:none;padding:6px 0 18px;margin:0}#story details .sl h2,#story details .sl .sub{display:none}main{max-width:1100px}#brand,#btests,#btheme{display:none!important}body.presenting .sm-head,body.presenting #sm-rail-wrap,body.presenting #sm-next{display:none}
-#bar .btn{background:none;color:var(--ink);border:1px solid var(--line)}#bar .btn.on{background:var(--sm-deep);color:#fff}#bar #bpresent{background:var(--sm-ac,#5B4B8A);color:#fff;border-color:transparent}</style>
+#bar .btn{background:none;color:var(--ink);border:1px solid var(--line)}#bar .btn.on{background:var(--sm-deep);color:#fff}#bar #bpresent{background:var(--sm-ac,#5B4B8A);color:#fff;border-color:transparent}#story .sl .sub,#pslide .sub{color:color-mix(in srgb,var(--sm-gold) 60%,var(--ink))}.sl .step{color:var(--ink)!important;background:color-mix(in srgb,var(--sm-gold) 22%,var(--paper))!important}#dots button{min-width:16px;min-height:28px;background-clip:content-box;padding:10px 3px}#story .sl b,#pslide b{color:color-mix(in srgb,var(--sm-gold) 55%,var(--ink))!important}#src h3{color:var(--ink)!important}</style>
 <link id="sm-unified-css" rel="stylesheet" href="../simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
 </head>
@@ -697,7 +697,7 @@ function slideHTML(s,i,total){
     + '<span class="step">'+(state.lang==="fa"
         ? num(i+1)+" از "+num(total)
         : num(i+1)+" / "+num(total))+'</span>'
-    + '<h2 id="ds-s2">'+esc(c.t||"")+'</h2>'
+    + '<h2>'+esc(c.t||"")+'</h2>'
     + (c.sub?'<p class="sub">'+esc(c.sub)+'</p>':"")
     + '<ul>'+lis+'</ul>'
     + (c.notes?'<div class="notes">'+esc(c.notes)+'</div>':"")

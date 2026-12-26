@@ -169,7 +169,7 @@ main{padding:20px 0 56px}
 }
 .chip:hover{border-color:var(--firuze);color:var(--text)}
 .chip[aria-pressed="true"]{background:var(--lajvard);border-color:var(--lajvard);color:#fff}
-.chip.gold-dash{border-style:dashed;border-color:var(--zar);color:var(--zar)}
+.chip.gold-dash{border-style:dashed;border-color:var(--zar);color:color-mix(in srgb,var(--zar) 55%,var(--ink))}
 .chip.gold-dash[aria-pressed="true"]{background:var(--zar);border-color:var(--zar);color:#12161f}
 
 .era-strip{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:thin}
@@ -249,7 +249,7 @@ svg.venn{display:block;width:100%;max-width:100%;height:auto}
 .badge{font-size:.82rem;font-weight:700;padding:.2em .7em;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
 .b-m{background:color-mix(in srgb,var(--mafia) 15%,var(--surface));color:var(--mafia);border:1px solid color-mix(in srgb,var(--mafia) 45%,transparent)}
 .b-c{background:color-mix(in srgb,var(--city) 15%,var(--surface));color:var(--city);border:1px solid color-mix(in srgb,var(--city) 45%,transparent)}
-.b-i{background:color-mix(in srgb,var(--indie) 16%,var(--surface));color:var(--indie);border:1px solid color-mix(in srgb,var(--indie) 48%,transparent)}
+.b-i{background:color-mix(in srgb,var(--indie) 16%,var(--surface));color:color-mix(in srgb,var(--indie) 55%,var(--ink));border:1px solid color-mix(in srgb,var(--indie) 48%,transparent)}
 .b-p{background:color-mix(in srgb,var(--lajvard) 15%,var(--surface));color:var(--lajvard);border:1px solid color-mix(in srgb,var(--lajvard) 45%,transparent)}
 .dossier h3{font-size:1.55rem;margin-bottom:4px}
 .kv-box{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.82rem;line-height:1.75}
@@ -451,7 +451,7 @@ footer.site p{margin:0 0 8px}
 .thinkers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
 .thinker-card{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--tc,var(--firuze));border-radius:12px;padding:12px 14px;font-size:.81rem;line-height:1.8}
 .thinker-card h4{font-size:1.08rem;margin:0 0 5px;color:var(--text)}
-.thinker-card small{display:block;font-size:.82rem;font-weight:700;color:var(--tc,var(--firuze));margin-bottom:4px}
+.thinker-card small{display:block;font-size:.82rem;font-weight:700;color:color-mix(in srgb,var(--tc,var(--firuze)) 58%,var(--ink));margin-bottom:4px}
 
 /* Story Hero Acts, Chapter Pager & Unified Finale */
 .act-ribbon{
@@ -465,7 +465,7 @@ footer.site p{margin:0 0 8px}
   display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow);
 }
 .act-card:hover{border-color:var(--ac,var(--firuze));transform:translateY(-2px)}
-.act-card small{font-size:.82rem;font-weight:800;color:var(--ac,var(--firuze))}
+.act-card small{font-size:.82rem;font-weight:800;color:color-mix(in srgb,var(--ac,var(--firuze)) 58%,var(--ink))}
 .act-card b{font-size:.94rem;line-height:1.45}
 .act-card span{font-size:.82rem;color:var(--muted);line-height:1.6}
 .board-toolbar{
@@ -587,7 +587,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
   .board .venn{display:none}.vlist{display:block}
   .vlist h4{font:700 .92rem/1.5 var(--font);color:var(--ink-3);margin:16px 0 6px}
   .vlist div{display:flex;flex-wrap:wrap;gap:7px}
-  .vlist button{font:600 .9rem/1.4 var(--font);min-height:42px;padding:6px 13px;border-radius:9px;border:0;background:var(--k);color:#fff;cursor:pointer}
+  .vlist button{font:600 .9rem/1.4 var(--font);min-height:42px;padding:6px 13px;border-radius:9px;border:0;background:color-mix(in srgb,var(--k) 50%,#14110F);color:#fff;cursor:pointer}
   .vlist button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
   .era-g{grid-template-columns:minmax(0,1fr);min-height:0}
   .tline figcaption small{margin-inline-start:0;flex-basis:100%}
@@ -616,7 +616,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
 .cond-card{border:0;background:none;padding:0}.cond-btn{font-size:.92rem;min-height:42px}.cond-grid{gap:22px 28px}
 .match-card{border:0;border-inline-start:4px solid var(--lajvard);border-radius:0;background:none}
 .kv-box{font-size:.92rem;background:none;padding-inline:0}
-</style>
+.war-tl button,.vlist button{white-space:normal}.btn.gold{background:#8A5E14!important;color:#fff!important}code,code *{font-family:var(--font)!important;letter-spacing:0}@media(max-width:700px){.viz-box:has(svg)::before,.board-card:has(svg)::before{content:"↔ برای دیدن بقیهٔ شکل، آن را به کنار بکش";display:block;position:sticky;inset-inline-start:0;width:max-content;max-width:80vw;font-size:.84rem;color:var(--ink-2);margin-bottom:6px}}</style>
 
 <link id="sm-unified-css" rel="stylesheet" href="../simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
@@ -655,7 +655,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
       <div class="era-nav">
         <button id="btnPrevEra" type="button" class="sm-btn">→ قبلی</button>
         <span id="eraPos"></span>
-        <button id="btnNextEra" type="button" class="sm-btn pri">بعدی ←</button>
+        <button id="btnNextEra" type="button" class="sm-btn pri">بعدی ←</button>
         <button id="btnPlayTour" type="button" class="tab-link">پخش خودکار</button>
         <button id="btnToday" type="button" class="tab-link">برو به امروز</button>
       </div>
@@ -894,7 +894,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
           <p class="sec-sub" style="margin-bottom:0">هر سطر یک نقش اجتماعی یا تاریخی و هر ستون یک نقطهٔ عطف است. روی هر خانه بزنید تا به همان میز و همان نقش بروید.</p>
         </div>
         <div class="chips">
-          <input id="lcSearch" type="search" class="search-in" placeholder="فیلتر نام نقش…">
+          <input aria-label="جست‌وجوی نقش" id="lcSearch" type="search" class="search-in" placeholder="فیلتر نام نقش…">
           <div class="chips" id="lcFilters">
             <button class="chip" aria-pressed="true" data-lf="all">همه</button>
             <button class="chip" aria-pressed="false" data-lf="extinct">حذف/منقرض‌شده</button>
@@ -929,7 +929,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
           
           <p class="sec-sub" style="margin-bottom:0">بالا: رشد جمعیت و ترکیب بلوک‌ها (ستونی) در کنار منحنی قدرت وتو/شپلی هستهٔ سخت در برابر شهر (🔵 مدل). روی هر ستون بزنید تا جدول جزئیات همان دوره باز شود.</p>
         </div>
-        <select id="demoEraSelect" class="sel-box" style="width:auto;min-width:250px"></select>
+        <select aria-label="انتخاب دوره" id="demoEraSelect" class="sel-box" style="width:auto;min-width:250px"></select>
       </div>
 
       <div class="two-col" style="margin:10px 0 14px">
@@ -996,7 +996,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
             <h2 class="sec-h">آبان ۹۸: چند نفر کشته شدند؟</h2>
           </div>
           <div class="chips">
-            <button type="button" class="btn primary" id="btnJumpAban98">میز آبان ۹۸ را ببین ←</button>
+            <button type="button" class="btn primary" id="btnJumpAban98">میز آبان ۹۸ را ببین ←</button>
             <a class="btn" href="../../tarikh/entries.html#aban-1398-november-2019">مدخل کامل در ویکی تاریخ ↗</a>
           </div>
         </div>
@@ -1059,7 +1059,7 @@ details.sm-inline p{margin:4px 0 10px;font-size:.94rem;line-height:1.95}
           <button type="button" class="chip" aria-pressed="false" data-wf="modern">سدهٔ ۲۰ و ۲۱ (از ۱۹۱۴ تا ۱۴۰۵)</button>
           <button type="button" class="chip" aria-pressed="false" data-wf="c21">سدهٔ ۲۱ (۲۰۰۱ تا ۱۴۰۵)</button>
         </div>
-        <input id="warsSearch" type="search" class="search-in" placeholder="جست‌وجوی نام جنگ، سال یا اثر بر مافیا…">
+        <input aria-label="جست‌وجو در جنگ‌ها" id="warsSearch" type="search" class="search-in" placeholder="جست‌وجوی نام جنگ، سال یا اثر بر مافیا…">
       </div>
 
       <div id="warsDualGrid" class="wars-dual"></div>
@@ -1211,7 +1211,7 @@ const ROLE_META = {
   "کمیته‌های انقلاب": { cat:"hist", desc:"شبکه‌های مسلح محله‌محور از ۱۳۵۷ تا ادغام در نیروی انتظامی (۱۳۷۰).", power:"کنترل فوری محلات و برخورد سریع خیابانی.", weak:"تبدیل کارکردش به بسیج و نیروی انتظامی رسمی.", src:"سعید امیرارجمند" },
   "ارتش متعارف": { cat:"hist", desc:"ارتش جمهوری اسلامی پس از تصفیهٔ ۵۸ و احیا در جنگ ۸ساله؛ متمایز از سپاه.", power:"دفاع سرزمینی و بدنهٔ سرباز وظیفه.", weak:"قرار گرفتن در سایهٔ بودجه و نفوذ سیاسی سپاه.", src:"IISS؛ امیرارجمند" },
 
-  /* 47 Sociological Roles from roles.html */
+  /* 47 Sociological Roles from «۵۱ نقش میز» */
   "پدرخوانده": { cat:"cur", desc:"هستهٔ نهایی تصمیم (ولایت فقیه)؛ خمینی (۵۸–۶۸)، علی خامنه‌ای (۶۸–۱۴۰۴)، و از اسفند ۱۴۰۴ (مارس ۲۰۲۶) مجتبی خامنه‌ای پس از ترور پدرش.", power:"وتوی مطلق، فرماندهی کل قوا و تعیین خطوط قرمز.", weak:"جانشینی؛ پس از اسفند ۱۴۰۴ (ممیزی f-2) انسجام مطلق گذشته محل تردید و قدرت عملی بیشتر با سپاه تقسیم شده است.", src:"roles.html؛ رویترز/ویکی‌پدیا ۲۰۲۶؛ چتم هاوس" },
   "سپاه": { cat:"cur", desc:"بازوی مسلح و هم‌زمان بزرگ‌ترین بنگاه اقتصادی-پیمانکاری (از قرارگاه‌ها تا موشکی و اطلاعاتی).", power:"انحصار سلاح سنگین، امنیت داخلی، نفوذ منطقه‌ای و شبکهٔ اقتصادی.", weak:"دوگانگی انگیزه (ایدئولوژی در برابر دارایی) و فشار تحریم‌ها و جنگ ۱۴۰۴–۱۴۰۵.", src:"roles.html؛ IISS 2026؛ گروه بحران" },
   "بسیج": { cat:"cur", desc:"شبکهٔ محله؛ فاصلهٔ عظیم میان عضویت ادعایی (۱۲٫۶م) و هستهٔ فعال (۴۰۰–۶۰۰هزار).", power:"حضور محلی سریع، شناسایی و کنترل خرد روزمره.", weak:"عضویت ابزاری (وام/سهمیه) زیر فشار تورم ۸۷٫۹٪ در حال ریزش است.", src:"roles.html؛ DIA؛ ISW" },
@@ -1295,7 +1295,7 @@ const ERAS = [
     ],
     simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: تولد «دولت در سایه» — شبکهٔ فقهیِ مستقل از بودجهٔ شاه پیش از دولت مدرن",
     summary:"پیش از رضاشاه، شبکهٔ روحانیت طی ۵۰۰ سال از راه وقف صفوی، مهاجرت به عتبات پس از نادرشاه، پیروزی اصولی‌ها (وحید بهبهانی ← تقلید و خمس)، محاکم شرع و فتوای جهاد قاجار به نهادی فرامرزی و مالی‌مستقل بدل شد. در مشروطهٔ ۱۲۸۵ این شبکه دوپاره شد: علمای مشروطه‌خواه (آخوند خراسانی) در برابر جناح مشروعه (شیخ فضل‌الله نوری) که اصل دوم متمم را نشاند و بذر تصفیه‌حساب ۱۳۵۷ را کاشت.",
-    sources:"دو ایران (two-irans.html) · غریب‌دوست (4Xq-ulklUAw) · صالحی (ublmZ88_eKU) · صحافی (HB5LlKZPLbA) · خزایی و زال‌پور (GpiDMjF0eug)",
+    sources:"دو ایران · غریب‌دوست (4Xq-ulklUAw) · صالحی (ublmZ88_eKU) · صحافی (HB5LlKZPLbA) · خزایی و زال‌پور (GpiDMjF0eug)",
     dramaticFilter:["مأمور گزینش و مجوز","جذب‌کننده با امتیاز","رانت‌خوار (نمایشی)","همراه ناآگاه","شهروند عادی","ثبت‌کنندهٔ وقایع","سنجندهٔ اعتبار","ضامن","مترجم","قدرت خارجی"],
     roles:[
       {n:"فقهای صفوی و نظام خمس",z:"M",f:"mafia",cnt:"هستهٔ عتبات و حوزه‌ها (خمس + وقف + اوده)",tier:"🟢",note:"استقلال مالی کامل از دربار پس از پیروزی اصولی‌ها (بهبهانی/انصاری)"},
@@ -1563,7 +1563,7 @@ const ERAS = [
     ],
     simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: انجماد جنگی — بسیج توده‌ای، اقتصاد کوپنی و حذف کامل اپوزیسیون داخلی",
     summary:"در دوران ریاست‌جمهوری علی خامنه‌ای و نخست‌وزیری میرحسین موسوی، جنگ ایران و عراق ابزار تثبیت کامل نظام و ساخت نقش‌های نهادی (سپاه، بسیج، بنیادها و وزارت اطلاعات ۱۳۶۳) شد. بزرگ‌ترین کوهورت تاریخ ایران متولد شد (۱٫۹۵۷ میلیون در ۱۳۶۵). هم‌زمان حزب توده (۱۳۶۲) و زندانیان سیاسی (۱۳۶۷) حذف شدند و آیت‌الله منتظری (جانشین رهبری) در فروردین ۱۳۶۸ کنار گذاشته شد.",
-    sources:"roles.html و game.html (شب دوم) · timeline.html · سرشماری ۱۳۶۵ · آبراهامیان · باقر معین",
+    sources:"roles.html و متن بازی (شب دوم) · خط زمان · سرشماری ۱۳۶۵ · آبراهامیان · باقر معین",
     dramaticFilter:["روایت‌ساز رسمی","مأمور گزینش و مجوز","جذب‌کننده با امتیاز","بازجو و پرونده‌ساز","خبرچین و شنود","همراه ناآگاه","مأمور ناچار","شهروند عادی","رابط داخل و خارج","ثبت‌کنندهٔ وقایع","شاهد","ضامن","قدرت خارجی"],
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله خمینی (ولایت مطلقه در ۶۶)",tier:"🟢",note:"اوج اقتدار کاریزماتیک تا خرداد ۱۳۶۸"},
@@ -1653,13 +1653,13 @@ const ERAS = [
       {k:"نرخ شهرنشینی",v:"≈۶۶٪"},
       {k:"قبولی زنان در کنکور ۱۳۸۱",v:"۶۲٪ (جهش تاریخی آموزش عالی)"},
       {k:"دانشجویان",v:"≈۲٫۱ میلیون نفر"},
-      {k:"خوداظهاری طبقهٔ متوسط",v:"۷۸٫۷٪ (پیمایش ۲۰۰۵ در roles.html)"},
+      {k:"خوداظهاری طبقهٔ متوسط",v:"۷۸٫۷٪ (پیمایش ۲۰۰۵ در «۵۱ نقش میز»)"},
       {k:"رأی ۲ خرداد ۷۶",v:"≈۲۰ میلیون رأی (مشارکت ۸۰٪)"},
       {k:"تشکل‌های مدنی",v:"تولد کانون صنفی معلمان (۱۳۷۸)"}
     ],
     simorghState:"testing", simorghLabel:"حلقهٔ سیمرغ: آزمون تغییر از درون صندوق — رشد جامعهٔ مدنی در برابر وتوی انتصابی",
     summary:"۲ خرداد ۱۳۷۶ نخستین تلاشِ گستردهٔ شهر برای تغییر قواعد از درونِ خودِ بازی بود. مطبوعات مستقل، نهادهای مدنی و «اصلاح‌طلب» متولد شدند و زنان در ۱۳۸۱ به ۶۲٪ قبولی کنکور رسیدند. اما توقیف فله‌ای مطبوعات، قتل‌های زنجیره‌ای، سرکوب ۱۸ تیر ۱۳۷۸ و ردصلاحیت‌های گستردهٔ مجلس هفتم نشان داد دولت انتخابی بر بازوی مسلح و قضایی کنترلی ندارد و نقش «منتقد مجاز» شکل گرفت.",
-    sources:"roles.html و game.html (شب سوم) · timeline.html · مرکز آمار · بریتانیکا",
+    sources:"roles.html و متن بازی (شب سوم) · خط زمان · مرکز آمار · بریتانیکا",
     dramaticFilter:["روایت‌ساز رسمی","مأمور گزینش و مجوز","جذب‌کننده با امتیاز","بازجو و پرونده‌ساز","خبرچین و شنود","همراه ناآگاه","منتقد مجاز","مأمور ناچار","مردد درون نظام","رانت‌خوار (نمایشی)","نمایندهٔ بین‌المللی","صاحب زیرساخت","شهروند عادی","آمارگر مستقل","صدای پرمخاطب","رابط داخل و خارج","ثبت‌کنندهٔ وقایع","شاهد","سنجندهٔ اعتبار","رصدگر اقتصاد","حامی و پوشش‌دهنده","ضامن","مترجم","ناظر مستقل","قدرت خارجی"],
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله علی خامنه‌ای (تثبیت وتوی نهادی)",tier:"🟢",note:"حکم حکومتی و مهار اصلاحات پارلمانی"},
@@ -1675,7 +1675,7 @@ const ERAS = [
       {n:"تکنوکرات",z:"MC",f:"city",cnt:"مدیران برنامهٔ سوم توسعه",tier:"🟡",note:"اصلاحات اداری و ارزی محدود"},
       {n:"رانت‌خوار",z:"MI",f:"mafia",cnt:"شبکهٔ بنیادها و امتیازات وارداتی",tier:"🟡",note:"مقاومت در برابر شفافیت مالی"},
       {n:"طبقهٔ متوسط",z:"C",f:"city",cnt:"≈۲۵–۳۰ میلیون (خوداظهاری ۷۸٫۷٪ در ۲۰۰۵)",tier:"🟢",note:"اوج امید به جامعهٔ مدنی و مطبوعات"},
-      {n:"زن تحصیل‌کرده",z:"C",f:"city",cnt:"۶۲٪ قبولی‌های کنکور ۱۳۸۱ (roles.html)",tier:"🟢",note:"جهش تاریخی آموزش عالی زنان"},
+      {n:"زن تحصیل‌کرده",z:"C",f:"city",cnt:"۶۲٪ قبولی‌های کنکور ۱۳۸۱",tier:"🟢",note:"جهش تاریخی آموزش عالی زنان"},
       {n:"دهه‌شصتی",z:"C",f:"city",cnt:"ورود موج اول به دانشگاه‌ها",tier:"🟢",note:"بدنهٔ اصلی جنبش دانشجویی ۱۸ تیر ۷۸"},
       {n:"معلم و پرستار",z:"C",f:"city",cnt:"تأسیس کانون‌های صنفی معلمان (۱۳۷۸)",tier:"🟢",note:"تولد سازمان‌یافته‌ترین شبکهٔ صنفی شهر"},
       {n:"پژوهشگر",z:"CI",f:"city",cnt:"رونق مطبوعات، وبلاگستان فارسی و جامعه‌شناسی",tier:"🟢",note:"تولد نسل جدید روزنامه‌نگاران و وبلاگ‌نویسان"},
@@ -1709,7 +1709,7 @@ const ERAS = [
     ],
     simorghState:"fragile", simorghLabel:"حلقهٔ سیمرغ: بسیج میلیونی بی‌خشونت ۸۸ — اما سوختن کارت اصلاح و انباشت تحریم‌ها",
     summary:"دورهٔ احمدی‌نژاد با بزرگ‌ترین درآمد نفتی تاریخ، واگذاری پروژه‌ها به قرارگاه‌ها و تحریم‌های سنگین شورای امنیت همراه بود. ورود دهه‌شصتی‌ها به بازارِ بی‌ظرفیت و انتخابات مناقشه‌برانگیز ۱۳۸۸ به راهپیمایی‌های میلیونی «جنبش سبز» انجامید؛ سرکوب و حصر رهبران آن، به روایت «پَرِ سیمرغ» (شب چهارم)، کارت اصلاح از درون را برای بخشی بزرگ از جامعه سوزاند و نقش‌های «کاسب تحریم»، «فارغ‌التحصیل بیکار» و «دکتر شب سایبری» را متولد کرد.",
-    sources:"roles.html و game.html (شب چهارم) · سرشماری ۱۳۹۰ · بریتانیکا · ویکی‌پدیا",
+    sources:"roles.html و متن بازی (شب چهارم) · سرشماری ۱۳۹۰ · بریتانیکا · ویکی‌پدیا",
     dramaticFilter:["روایت‌ساز رسمی","مأمور گزینش و مجوز","جذب‌کننده با امتیاز","بازجو و پرونده‌ساز","خبرچین و شنود","همراه ناآگاه","منتقد مجاز","مأمور ناچار","مردد درون نظام","رانت‌خوار (نمایشی)","نمایندهٔ بین‌المللی","صاحب زیرساخت","شهروند عادی","آمارگر مستقل","صدای پرمخاطب","رابط داخل و خارج","ثبت‌کنندهٔ وقایع","شاهد","سنجندهٔ اعتبار","رصدگر اقتصاد","حامی و پوشش‌دهنده","ضامن","مترجم","ناظر مستقل","حساب پرسروصدا","قدرت خارجی"],
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله علی خامنه‌ای (موضع مستقیم در ۸۸)",tier:"🟢",note:"عبور از نقش داورِ بالای جناح‌ها"},
@@ -1763,7 +1763,7 @@ const ERAS = [
     ],
     simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: شکاف اقتصادیِ برگشت‌ناپذیر (۱۳۹۷) و قطع اینترنت سراسری (آبان ۹۸)",
     summary:"دولت روحانی با برجام (۱۳۹۴) امید موقتی ساخت، اما خروج آمریکا (۱۳۹۷) و تحریم‌های حداکثری به «نقطهٔ شکست نان» انجامید: نرخ فقر در دو سال ۸ واحد پرید و روی ۳۰٪ تثبیت شد و طبقهٔ متوسط از ۸۴٪ سناریوی بی‌تحریم به ۵۶٪ سقوط کرد. اعتراضات دی ۱۳۹۶ (عبور از اصولگرا/اصلاح‌طلب با نقش تلگرام)، اعتصاب کامیون‌داران و خیزش خونین آبان ۱۳۹۸ (بنزین و قطعی کامل اینترنت) محور اعتراض را به شهرهای کوچک، حاشیه‌نشینان و کارگران غیررسمی برد.",
-    sources:"roles.html و game.html (شب پنجم) · timeline.html · سرشماری ۱۳۹۵ · بانک جهانی · گَمان ۱۳۹۹",
+    sources:"roles.html و متن بازی (شب پنجم) · خط زمان · سرشماری ۱۳۹۵ · بانک جهانی · گَمان ۱۳۹۹",
     dramaticFilter:["روایت‌ساز رسمی","مأمور گزینش و مجوز","جذب‌کننده با امتیاز","بازجو و پرونده‌ساز","خبرچین و شنود","همراه ناآگاه","منتقد مجاز","مأمور ناچار","مردد درون نظام","رانت‌خوار (نمایشی)","نمایندهٔ بین‌المللی","صاحب زیرساخت","میانجی","شهروند عادی","آمارگر مستقل","صدای پرمخاطب","رابط داخل و خارج","ثبت‌کنندهٔ وقایع","شاهد","سنجندهٔ اعتبار","رصدگر اقتصاد","حامی و پوشش‌دهنده","ضامن","مترجم","ناظر مستقل","حساب پرسروصدا","قدرت خارجی"],
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله علی خامنه‌ای (حمایت از سهمیه‌بندی ۹۸)",tier:"🟢",note:"بسته‌شدن تدریجی امکان رقابت انتخاباتی"},
@@ -1781,7 +1781,7 @@ const ERAS = [
       {n:"رانت‌خوار",z:"MI",f:"mafia",cnt:"بهرهٔ کلان از ارز ۴۲۰۰ تومانی (۱۳۹۷)",tier:"🟢",note:"تبدیل بحران ارزی به حاشیهٔ سود"},
       {n:"کاسب تحریم",z:"MI",f:"indie",cnt:"گسترش عظیم پس از خروج آمریکا از برجام",tier:"🟡",note:"اقتصاد موازی فروش نفت و صرافی"},
       {n:"بازار خرافه",z:"MI",f:"mafia",cnt:"رشد صفحات اینستاگرامی فال و رمالی",tier:"🟡",note:"پرکردن خلأ نهاد دینیِ فرسوده"},
-      {n:"طبقهٔ متوسط",z:"C",f:"city",cnt:"سقوط از ۸۴٪ (بی‌تحریم) به ۵۶٪ (≈۲۰+ میلیون سقوط‌کرده)",tier:"🟢",note:"تجربهٔ جمعی «از دست دادن» (roles.html)"},
+      {n:"طبقهٔ متوسط",z:"C",f:"city",cnt:"سقوط از ۸۴٪ (بی‌تحریم) به ۵۶٪ (≈۲۰+ میلیون سقوط‌کرده)",tier:"🟢",note:"تجربهٔ جمعی «از دست دادن»"},
       {n:"کارگر غیررسمی",z:"C",f:"city",cnt:"≈۶۰٪ اشتغال (اسنپ، روزمزد، کامیون‌داران)",tier:"🟢",note:"اعتصاب کامیون‌داران ۹۷ و شورش بنزین ۹۸"},
       {n:"حاشیه‌نشین",z:"C",f:"city",cnt:"≈۱۵–۲۰ میلیون (موتور اصلی آبان ۹۸)",tier:"🟡",note:"انفجار در ماهشهر، کرج، اسلامشهر، شیراز"},
       {n:"بازنشسته",z:"C",f:"city",cnt:"آغاز موج منظم تجمعات ماهانهٔ صنفی",tier:"🟢",note:"پایدارترین و کم‌خشونت‌ترین اعتراض"},
@@ -1790,7 +1790,7 @@ const ERAS = [
       {n:"شهر کوچک",z:"C",f:"city",cnt:"کانون خیزش دی ۹۶ (بیش از ۱۰۰ شهر)",tier:"🟢",note:"عبور اعتراض از پنج کلان‌شهر"},
       {n:"معلم و پرستار",z:"C",f:"city",cnt:"اعتصاب‌ها و تحصن‌های هماهنگ ۹۷–۹۸",tier:"🟢",note:"تقویت شبکهٔ صنفی سراسری"},
       {n:"دیاسپورا",z:"CI",f:"city",cnt:"≈۱٫۸ تا ۳٫۵ میلیون (فرار مغزها)",tier:"🟡",note:"شتاب مهاجرت پزشکان، مهندسان و دانشجویان"},
-      {n:"رسانهٔ خارج",z:"CI",f:"indie",cnt:"کانال‌های تلگرامی (آمدنیوز و…) + ماهواره",tier:"🟢",note:"نقش مستقیم تلگرام در هماهنگی دی ۹۶ (didgah.html)"},
+      {n:"رسانهٔ خارج",z:"CI",f:"indie",cnt:"کانال‌های تلگرامی (آمدنیوز و…) + ماهواره",tier:"🟢",note:"نقش مستقیم تلگرام در هماهنگی دی ۹۶"},
       {n:"بازیگر خارجی",z:"I",f:"indie",cnt:"برجام ۹۴ ← فشار حداکثری ۹۷ ← ترور سلیمانی ۹۸",tier:"🟢",note:"شوک اقتصادی و نظامی مستقیم"}
     ],
     born:["کارگر غیررسمی","بازنشسته","پساادینی","بازار خرافه","ضابط خُرد"],
@@ -1869,7 +1869,7 @@ const ERAS = [
     ],
     simorghState:"testing", simorghLabel:"حلقهٔ سیمرغ: بازتعریف نقش‌ها (زن و نسل زد) و همبستگی چهارگوش کشور — همچنان بدون فرایند",
     summary:"با یکدست‌سازی قوا و انتخاب ابراهیم رئیسی، مرگ مهسا امینی (شهریور ۱۴۰۱) میز را بازتعریف کرد. زنِ شهریِ تحصیل‌کرده و نسل زد سوژهٔ محوری شدند، پیوند سقز، سنندج، زاهدان، تبریز و تهران پروندهٔ تجزیه‌طلبی را تا حد زیادی تضعیف کرد و پیمایش ۱۴۰۲ خودِ حکومت موافقت ۷۲٫۹٪ با جدایی دین از حکومت را ثبت کرد. دوران رئیسی با سقوط بالگرد در اردیبهشت ۱۴۰۳ پایان یافت.",
-    sources:"roles.html و game.html (شب ششم) · پیمایش ملی ۱۴۰۲ · کدیور · بانک جهانی · بریتانیکا",
+    sources:"roles.html و متن بازی (شب ششم) · پیمایش ملی ۱۴۰۲ · کدیور · بانک جهانی · بریتانیکا",
     dramaticFilter:null, // all 27 active!
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله علی خامنه‌ای (یکدست‌سازی قوا)",tier:"🟢",note:"حذف کامل رقابت انتخاباتی در ۱۴۰۰"},
@@ -1937,7 +1937,7 @@ const ERAS = [
     ],
     simorghState:"testing", simorghLabel:"حلقهٔ سیمرغ: عبور از ترس و نبود چرخهٔ انتقام — دریچه باز، فرایند غایب",
     summary:"پس از مرگ رئیسی، مسعود پزشکیان انتخاب شد اما زیر فشار ناترازی انرژی، تعطیلی صنایع و سقوط ریال، اختیارات محدودی داشت. در ۷ دی ۱۴۰۴ (۲۸ دسامبر ۲۰۲۵) اعتصاب بازاریان تهران به گسترده‌ترین خیزش پس از ۵۷ در بیش از ۲۰۰ شهر و ۳۱ استان تبدیل شد. در ۱۸–۱۹ دی قطعی کامل اینترنت و سرکوب بی‌سابقه رخ داد (HRANA، رویترز، عفو بین‌الملل). پس از آن دو پدیدهٔ ساختاری شکل گرفت: «رقص بر مزار» (گذر از ترس بدون چرخهٔ انتقام) و چرخش حاکمیت در بهمن ۱۴۰۴ به نمادهای ملی («معمار ماندن»).",
-    sources:"roles.html و game.html (شب هفتم) · رویترز/بی‌بی‌سی/ویکی‌پدیا ۲۰۲۶ · HRANA · عفو بین‌الملل · تصمیم EU ۲۰۲۶/۴۲۱",
+    sources:"roles.html و متن بازی (شب هفتم) · رویترز/بی‌بی‌سی/ویکی‌پدیا ۲۰۲۶ · HRANA · عفو بین‌الملل · تصمیم EU ۲۰۲۶/۴۲۱",
     dramaticFilter:null,
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"آیت‌الله علی خامنه‌ای (ماه‌های پایانی حیات)",tier:"🟢",note:"تکیهٔ مطلق بر دستگاه امنیتی در دی ۱۴۰۴"},
@@ -2002,7 +2002,7 @@ const ERAS = [
     ],
     simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: میزِ ۴۷نقشی قفل‌شده — فرضِ «رأسِ منسجم» (ممیزی f-2) پس از جنگ و جانشینی لرزان‌تر شده",
     summary:"این میز کاملِ امروز (آذر ۱۴۰۵ / دسامبر ۲۰۲۶) با هر ۴۷ نقش اجتماعیِ دفترچهٔ نقش‌هاست — به‌روزشده با رویدادهای پس از اسفند ۱۴۰۴: در ۲۸ فوریهٔ ۲۰۲۶ (۹ اسفند ۱۴۰۴) حملات آمریکا و اسرائیل به کشته شدن علی خامنه‌ای و آغاز جنگ و محاصرهٔ دریایی انجامید و مجلس خبرگان در مارس ۲۰۲۶ مجتبی خامنه‌ای را رهبر سوم معرفی کرد. به تحلیل چتم هاوس، گروه بحران و شورای آتلانتیک، اقتدار عملی بیشتر به سپاه و شعام متکی شده، دولت پزشکیان زیر تورم ۸۷٫۹٪ به‌دنبال خروج از «نه جنگ، نه صلح» است، و اکثریتِ ۸۰–۸۵ درصدی همچنان روی «نخواستن» اجماع دارد اما بدون فرایند تأسیس قفل مانده است.",
-    sources:"پَرِ سیمرغ (roles.html, map.html, status.html ممیزی f-2) · مرکز آمار · IISS 2026 · رویترز/ویکی‌پدیا ۲۰۲۶ · چتم هاوس · گروه بحران · شورای آتلانتیک",
+    sources:"پَرِ سیمرغ («۵۱ نقش میز», map.html, status.html ممیزی f-2) · مرکز آمار · IISS 2026 · رویترز/ویکی‌پدیا ۲۰۲۶ · چتم هاوس · گروه بحران · شورای آتلانتیک",
     dramaticFilter:null, // All 27 characters active — 100% matching map.html!
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"مجتبی خامنه‌ای + حلقهٔ بیت و شعام (از مارس ۲۰۲۶)",tier:"🟢",note:"جانشینی جنگی در اسفند ۰۴؛ اقتدار عملی بیشتر به سپاه متکی است (ممیزی f-2)"},
@@ -2137,14 +2137,14 @@ const ERAS = [
     popM:88.5, popLabel:"≈۸۸٫۵ میلیون (سالمندی سریع)", shares:{m:12,c:79,i:9},
     metrics:[
       {k:"تلفات مستقیم / آواره",v:"مرگ‌های «آرام» · مهاجرت داوطلبانهٔ فزاینده (🔵 مدل)"},
-      {k:"بازدهِ ده‌سالهٔ خالص",v:"−۴۰۰ تا −۶۰۰ میلیارد دلار هزینهٔ فرصت (game.html)"},
+      {k:"بازدهِ ده‌سالهٔ خالص",v:"−۴۰۰ تا −۶۰۰ میلیارد دلار هزینهٔ فرصت"},
       {k:"مدت نااطمینانی",v:"نامحدود (افت پیوسته بدون کف مشخص)"},
       {k:"سالمندی تا ۱۴۱۵",v:"جهش به ۱۷–۲۰٪ جمعیت"},
       {k:"باروری",v:"۱٫۳ تا ۱٫۵ (بسته‌شدن پنجرهٔ جمعیتی)"},
       {k:"واسطهٔ کلیدی",v:"میانجی‌های قطر، پاکستان و عمان"}
     ],
     simorghState:"locked", simorghLabel:"حلقهٔ سیمرغ: باز و فرساینده — «هیچ‌کس نمی‌برد» اما شوکِ ناگهانی به تعویق می‌افتد",
-    summary:"این میز ادامهٔ منطق «راه صفر» در پَرِ سیمرغ و تحلیل‌های «سرپا ماندنِ فرسایشی» است: با میانجی‌گری قطر و پاکستان توافق محدودی برای آتش‌بس و کاهش تنش هرمز شکل می‌گیرد تا بخشی از فشار ارزی کم شود، اما شکاف دولت-ملت حل نمی‌شود. نتیجه، تداوم قفل فعلی با هزینهٔ فرصتِ ده‌سالهٔ ۴۰۰ تا ۶۰۰ میلیارد دلار (مدل game.html)، سقوط باروری، سالمندی ۵برابری و خروج پیوستهٔ نخبگان است.",
+    summary:"این میز ادامهٔ منطق «راه صفر» در پَرِ سیمرغ و تحلیل‌های «سرپا ماندنِ فرسایشی» است: با میانجی‌گری قطر و پاکستان توافق محدودی برای آتش‌بس و کاهش تنش هرمز شکل می‌گیرد تا بخشی از فشار ارزی کم شود، اما شکاف دولت-ملت حل نمی‌شود. نتیجه، تداوم قفل فعلی با هزینهٔ فرصتِ ده‌سالهٔ ۴۰۰ تا ۶۰۰ میلیارد دلار (مدل متن بازی)، سقوط باروری، سالمندی ۵برابری و خروج پیوستهٔ نخبگان است.",
     sources:"game.html (راه صفر و دفتر هفتم) · گروه بین‌المللی بحران · بنیاد کارنگی",
     dramaticFilter:null,
     conditions:[
@@ -2153,7 +2153,7 @@ const ERAS = [
       "باقی‌ماندن اکثریتِ ۸۰ درصدی در تعادل «صبر می‌کنم چون بقیه صبر می‌کنند» (شکار گوزن)",
       "ادامهٔ پراکندگی نخبگان اپوزیسیون و نبود نقطهٔ کانونی مورد اجماع"
     ],
-    counterArgs:"نقد تحلیلی: فاصلهٔ موج‌های اعتراضی از ۷۲ سال به چهار موج در ۸ سال کوتاه شده (timeline.html)؛ بنابراین وضعیت فرسایش بلند به‌سختی باثبات می‌ماند و زیر هر شوک ارزی یا انرژی دوباره مستعد انفجار است.",
+    counterArgs:"نقد تحلیلی: فاصلهٔ موج‌های اعتراضی از ۷۲ سال به چهار موج در ۸ سال کوتاه شده؛ بنابراین وضعیت فرسایش بلند به‌سختی باثبات می‌ماند و زیر هر شوک ارزی یا انرژی دوباره مستعد انفجار است.",
     roles:[
       {n:"پدرخوانده",z:"M",f:"mafia",cnt:"مجتبی خامنه‌ای (تثبیت تدریجی پس از آتش‌بس)",tier:"🔵",note:"خریدن زمان با کاهش تنش خارجی"},
       {n:"سپاه",z:"M",f:"mafia",cnt:"≈۱۹۰ هزار (حفظ امپراتوری اقتصادی-نظامی)",tier:"🔵",note:"تنظیم‌کنندهٔ سقف نرمش دیپلماتیک"},
@@ -2200,7 +2200,7 @@ const ERAS = [
     tags:["سناریوی آینده","منبع: پَرِ سیمرغ (راه یکم و میز نقد) · اودانل و اشمیتر · چنووث"],
     popM:88.0, popLabel:"≈۸۸ میلیون (بازگشت تدریجی سرمایه و تخصص)", shares:{m:5,c:86,i:9},
     metrics:[
-      {k:"تلفات مستقیم (بازهٔ مدل)",v:"۱٬۰۰۰ تا ۱۵٬۰۰۰ (game.html · قیاس آفریقای جنوبی/لهستان)"},
+      {k:"تلفات مستقیم (بازهٔ مدل)",v:"۱٬۰۰۰ تا ۱۵٬۰۰۰ (متن بازی · قیاس آفریقای جنوبی/لهستان)"},
       {k:"آوارگی (بازهٔ مدل)",v:"کمتر از ۵۰۰ هزار نفر"},
       {k:"افت GDP / بازسازی",v:"۵–۱۲٪ (۱–۲ سال) · ۳۰–۶۰ میلیارد دلار"},
       {k:"بازدهِ ده‌سالهٔ خالص",v:"+۴۰۰ تا +۸۰۰ میلیارد دلار (🔵 مدل)"},
@@ -2217,7 +2217,7 @@ const ERAS = [
       "اجرای اعتصاب هماهنگ در گلوگاه‌های رسمی اقتصاد (انرژی، حمل‌ونقل، بانک، آموزش، بازار) با پشتیبانی صندوق",
       "نگه‌داشتن خشونت در حداقل ممکن و تضمین حقوقیِ قابل‌اتکا برای مجریان رده‌پایین و حفاظت از زیرساخت‌ها"
     ],
-    counterArgs:"نقدهای ثبت‌شده در «میز نقد» (game.html): ۱) واقع‌گرای درون‌حاکمیتی: تعهدِ عدالت انتقالی پیش از قدرت، ضمانت اجرای کامل ندارد و منفعت و پرونده در هم قفل‌اند؛ ۲) چپ کارگری: اکثریت ۸۰٪ منافع طبقاتی متضاد دارد؛ ۳) نسل زد داخل: افق ۶۰۰روزه در فشار معیشتی طولانی است و سازوکار امن مشارکت داخل ضروری است.",
+    counterArgs:"نقدهای ثبت‌شده در «میز نقد»: ۱) واقع‌گرای درون‌حاکمیتی: تعهدِ عدالت انتقالی پیش از قدرت، ضمانت اجرای کامل ندارد و منفعت و پرونده در هم قفل‌اند؛ ۲) چپ کارگری: اکثریت ۸۰٪ منافع طبقاتی متضاد دارد؛ ۳) نسل زد داخل: افق ۶۰۰روزه در فشار معیشتی طولانی است و سازوکار امن مشارکت داخل ضروری است.",
     roles:[
       {n:"مؤمن عمیق",z:"M",f:"mafia",cnt:"≈۵–۸٪ (اقلیت عقیدتیِ قانونی)",tier:"🔵",note:"در نظم تازه به‌عنوان اقلیت قانونی می‌ماند"},
       {n:"نهاد حقیقت و آشتی",z:"MC",f:"city",cnt:"کمیتهٔ چندصداییِ داخل و خارج (نیمی زن)",tier:"🔵",note:"عدالت بدون انتقام با تفکیک آمر از مجری"},
@@ -2267,7 +2267,7 @@ const ERAS = [
     tags:["سناریوی آینده","منبع: پَرِ سیمرغ (راه دوم) · تحلیل‌های شوک تجمعی ۲۰۲۶"],
     popM:87.0, popLabel:"≈۸۷ میلیون (مهاجرت ۰٫۵–۲م در مدل)", shares:{m:4,c:76,i:20},
     metrics:[
-      {k:"تلفات مستقیم (بازهٔ مدل)",v:"۵٬۰۰۰ تا ۵۰٬۰۰۰ (game.html)"},
+      {k:"تلفات مستقیم (بازهٔ مدل)",v:"۵٬۰۰۰ تا ۵۰٬۰۰۰"},
       {k:"آوارگی (بازهٔ مدل)",v:"۰٫۵ تا ۲ میلیون نفر"},
       {k:"افت GDP / بازسازی",v:"۱۵–۲۵٪ (۲–۳ سال) · ۸۰–۱۵۰ میلیارد دلار"},
       {k:"بازدهِ ده‌سالهٔ خالص",v:"+۵۰ تا +۳۰۰ میلیارد دلار (🔵 مدل)"},
@@ -2329,7 +2329,7 @@ const ERAS = [
     popM:80.0, popLabel:"≈۷۷–۸۲ میلیون (۳ تا ۱۰ میلیون آواره در مدل)", shares:{m:15,c:55,i:30},
     metrics:[
       {k:"تلفات مستقیم (بازهٔ مدل)",v:"۱۰۰ هزار تا >۱ میلیون · میانه ≈۲۵۰هزار (میز نقد)"},
-      {k:"آواره و مهاجر اجباری",v:"۳ تا ۱۰ میلیون نفر (game.html)"},
+      {k:"آواره و مهاجر اجباری",v:"۳ تا ۱۰ میلیون نفر"},
       {k:"افت GDP / بازسازی",v:"۴۰–۷۰٪ (۵+ سال) · ۲۵۰–۵۰۰ میلیارد دلار"},
       {k:"بازدهِ ده‌سالهٔ خالص",v:"−۶۰۰ تا −۱٬۲۰۰ میلیارد دلار (🔵 مدل)"},
       {k:"مدت ناامنی / بازگشت",v:"۱۰–۲۰ سال ناامنی · ۱۵–۲۵ سال بازگشت"},
@@ -2345,7 +2345,7 @@ const ERAS = [
       "انحلال یک‌بارهٔ بوروکراسی و نیروهای نظامی بدون برنامهٔ استمرار نهادی",
       "تبدیل خلأ امنیتی به میدان جنگ نیابتی قدرت‌های منطقه‌ای و گروه‌های مسلح"
     ],
-    counterArgs:"عوامل بازدارنده در ایران (ثبت‌شده در roles.html و game.html): ۱) همبستگی ملیِ ریشه‌دار و بافت ۲۹٪ چندقومیتی که پایگاه تجزیه‌طلبی را بسیار ضعیف‌تر از سوریه و عراق کرده؛ ۲) رفتار کم‌خشونت مشاهده‌شده در ۱۴۰۱ و «رقص بر مزار» دی ۱۴۰۴ که نشان می‌دهد جامعه از چرخهٔ انتقام پرهیز می‌کند.",
+    counterArgs:"عوامل بازدارنده در ایران (ثبت‌شده در «۵۱ نقش میز» و متن بازی): ۱) همبستگی ملیِ ریشه‌دار و بافت ۲۹٪ چندقومیتی که پایگاه تجزیه‌طلبی را بسیار ضعیف‌تر از سوریه و عراق کرده؛ ۲) رفتار کم‌خشونت مشاهده‌شده در ۱۴۰۱ و «رقص بر مزار» دی ۱۴۰۴ که نشان می‌دهد جامعه از چرخهٔ انتقام پرهیز می‌کند.",
     roles:[
       {n:"بازیگر خارجی",z:"MCI",f:"indie",cnt:"قدرت‌های جهانی و منطقه‌ای (تعیین‌کنندهٔ مستقیم)",tier:"🔵",note:"جابه‌جایی از بیرون (I) به مرکز میز (MCI)"},
       {n:"بازیگر مسلح محلی",z:"I",f:"indie",cnt:"گروه‌های مسلح و شبه‌نظامیان رقیب",tier:"🔵",note:"تجزیهٔ انحصار سلاح در قلمرو"},
@@ -2355,7 +2355,7 @@ const ERAS = [
       {n:"رانت‌خوار",z:"MI",f:"mafia",cnt:"خروج سرمایه و انتقال دارایی به خارج",tier:"🔵",note:"فرار سرمایه"},
       {n:"مؤمن عمیق",z:"M",f:"mafia",cnt:"بخش هسته‌ای در تقابل مسلحانه",tier:"🔵",note:"جنگ موجودیتی"},
       {n:"قاضی و زندانبان",z:"M",f:"mafia",cnt:"مقاومت تا آخرین لحظه در ترس از انتقام",tier:"🔵",note:"بسته‌شدن هر راه مصالحه"},
-      {n:"آواره و مهاجر اجباری",z:"CI",f:"city",cnt:"۳ تا ۱۰ میلیون آواره (بازهٔ مدل‌شده در game.html)",tier:"🔵",note:"بحران انسانی در مرزها و کلان‌شهرها"},
+      {n:"آواره و مهاجر اجباری",z:"CI",f:"city",cnt:"۳ تا ۱۰ میلیون آواره (بازهٔ مدل‌شده در متن بازی)",tier:"🔵",note:"بحران انسانی در مرزها و کلان‌شهرها"},
       {n:"خانوادهٔ داغدار",z:"C",f:"city",cnt:"بازهٔ مدل‌شده: صدها هزار قربانی",tier:"🔵",note:"خطر جایگزینی «رقص بر مزار» با چرخهٔ انتقام"},
       {n:"حاشیه‌نشین",z:"C",f:"city",cnt:"بی‌پناه‌ترین لایه در فروپاشی خدمات و غذا",tier:"🔵",note:"تشدید فقر مطلق"},
       {n:"سالمند",z:"C",f:"city",cnt:"فروپاشی کامل صندوق‌ها و درمان",tier:"🔵",note:"آسیب‌پذیری شدید انسانی"},
@@ -3069,7 +3069,7 @@ function renderEraHeader() {
         <p class="yr">${e.isFuture ? "آیندهٔ ممکن، نه پیش‌بینی" : e.years}</p>
         <h2>${g[1]}</h2>
         <p class="gist">${g[2]}</p>
-        <details class="sm-inline"><summary>بیشتر بخوان</summary><p>${e.summary}</p>${ERA_WAR_CONTEXT[e.id] ? `<p><b>جنگ در این دوره:</b> ${ERA_WAR_CONTEXT[e.id]} <button type="button" class="tab-link" data-open-wars>همهٔ جنگ‌ها ←</button></p>` : ""}${(e.metrics || []).length ? `<dl class="mx">${e.metrics.map(m => `<div><dt>${m.k}</dt><dd>${m.v}</dd></div>`).join("")}</dl>` : ""}<p class="muted">منبع: ${e.sources}</p></details>
+        <details class="sm-inline"><summary>بیشتر بخوان</summary><p>${e.summary}</p>${ERA_WAR_CONTEXT[e.id] ? `<p><b>جنگ در این دوره:</b> ${ERA_WAR_CONTEXT[e.id]} <button type="button" class="tab-link" data-open-wars>همهٔ جنگ‌ها ←</button></p>` : ""}${(e.metrics || []).length ? `<dl class="mx">${e.metrics.map(m => `<div><dt>${m.k}</dt><dd>${m.v}</dd></div>`).join("")}</dl>` : ""}<p class="muted">منبع: ${e.sources}</p></details>
       </div>
       <div class="gap">
         <p>سهم مردم</p>
@@ -3340,7 +3340,7 @@ function renderDeltasAndFuture() {
         <h3 style="font-size:1.35rem;color:var(--zar)">در چه شرایط ساختاری به «${e.short}» می‌رسیم؟</h3>
         <div class="chips">
           <span class="badge b-i">مدل تحلیلی — بدون احتمال ساختگی</span>
-          <button type="button" class="btn primary" data-launch-abm="${presetMap[e.id] || "today"}">آزمون در شبیه‌ساز ۲۰۰ عامل (ABM) ←</button>
+          <button type="button" class="btn primary" data-launch-abm="${presetMap[e.id] || "today"}">آزمون در شبیه‌ساز ۲۰۰ عامل (ABM) ←</button>
         </div>
       </div>
       <div class="two-col">
@@ -3637,7 +3637,7 @@ function renderGameTree() {
   expl.innerHTML = (isDes
     ? `<strong>استقرای معکوس (Backward Induction) در قواعد بازطراحی‌شده:</strong> (گام ۳) چون <b>کمیتهٔ حقیقت و آشتی</b> تضمین معتبر داده و کنش کم‌خشونت است، لولای MC بین اطاعت (۴−) و ریزش خاموش (۵+)، <b>ریزش خاموش</b> را انتخاب می‌کند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با دانستن اینکه سرکوب شکست می‌خورد (۷−)، <b>پیمان گذار (+۲)</b> را بر سرکوب ترجیح می‌دهد. ← (گام ۱) جامعه با پشتوانهٔ <b>صندوق اعتصاب و نهاد آمار و شفافیت مستقل</b> می‌داند هماهنگی به پیمان می‌رسد (+۹ در برابر ۳−)؛ پس <b>تعادل کامل زیربازی (SPE) از قفل به «گذار میثاقی» جابه‌جا می‌شود.</b>`
     : `<strong>استقرای معکوس (Backward Induction) در قواعد امروز (آذر ۱۴۰۵):</strong> (گام ۳) در نبود عدالت انتقالی معتبر و به‌دلیل ترس از انتقام، لولای MC بین اطاعت (+۲) و ریزش (۵−)، <b>اطاعت</b> را برمی‌گزیند (خط‌چین طلایی). ← (گام ۲) هستهٔ سخت با اتکا به اطاعت MC، <b>سرکوب (+۴)</b> را بر مصالحه (۴−) ترجیح می‌دهد. ← (گام ۱) جامعه با پیش‌بینی سرکوب (۷− در برابر ۲−)، <b>صبر و سکوت</b> را انتخاب می‌کند؛ در نتیجه <b>تعادل کامل زیربازی (SPE) در «قفل و فرسایش» تثبیت می‌شود.</b>`)
-    + ` <button type="button" class="btn primary" style="margin-inline-start:10px;padding:.24em .75em" id="btnTreeToAbm">شبیه‌سازی همین قواعد در ABM ←</button>`;
+    + ` <button type="button" class="btn primary" style="margin-inline-start:10px;padding:.24em .75em" id="btnTreeToAbm">شبیه‌سازی همین قواعد در ABM ←</button>`;
   document.getElementById("btnTreeToAbm").addEventListener("click", () => launchAbmPreset(isDes ? "simorgh" : "today"));
 }
 
@@ -3678,7 +3678,7 @@ function renderSystemsTab() {
     <div class="d-item" style="margin-bottom:8px">
       <strong>${h.name}</strong>
       <div style="font-size:.82rem;margin-top:3px"><span style="color:var(--city);font-weight:700">عامل کلیدی:</span> ${h.ok}</div>
-      <div style="font-size:.82rem"><span style="color:var(--zar);font-weight:700">هزینهٔ انسانی:</span> ${h.cost}</div>
+      <div style="font-size:.82rem"><span style="color:color-mix(in srgb,var(--zar) 55%,var(--ink));font-weight:700">هزینهٔ انسانی:</span> ${h.cost}</div>
       <div class="muted" style="font-size:.82rem"><strong style="color:var(--mafia)">الگوی شکست/هشدار:</strong> ${h.fail}</div>
     </div>
   `).join("");
@@ -4124,7 +4124,7 @@ function renderPhaseSpace() {
     ti.textContent = `${e.short} — جمعیت: ${faN(e.popM)}م · شپلی حاکم: ${faN(g.shapley.m)}٪ · هماهنگی مدنی: ${faN(g.coord)}٪`;
     grp.appendChild(ti);
     const pick = () => {
-      document.getElementById("phaseNote").innerHTML = `<strong>${e.title}</strong> — قدرت وتوی هسته: <strong class="num">${faN(g.shapley.m)}٪</strong> · هماهنگی مدنی: <strong class="num">${faN(g.coord)}٪</strong> · نوع بازی: ${g.gameType}. <button type="button" class="btn primary" style="margin-inline-start:10px;padding:.25em .75em" id="btnJumpFromPhase">باز کردن این میز روی نمودار ون ←</button>`;
+      document.getElementById("phaseNote").innerHTML = `<strong>${e.title}</strong> — قدرت وتوی هسته: <strong class="num">${faN(g.shapley.m)}٪</strong> · هماهنگی مدنی: <strong class="num">${faN(g.coord)}٪</strong> · نوع بازی: ${g.gameType}. <button type="button" class="btn primary" style="margin-inline-start:10px;padding:.25em .75em" id="btnJumpFromPhase">باز کردن این میز روی نمودار ون ←</button>`;
       document.getElementById("btnJumpFromPhase").addEventListener("click", () => { setEra(e.idx); switchTab("venn"); });
     };
     grp.addEventListener("click", pick);
@@ -4347,7 +4347,7 @@ function renderFutureLab() {
       <div class="match-card">
         <div class="row-bar">
           <div class="chips"><span class="badge b-p">${m.level}</span><h3 style="font-size:1.25rem">${era.title}</h3></div>
-          <button type="button" class="btn primary" data-open-future="${era.idx}">مشاهدهٔ این میز روی نمودار ون ←</button>
+          <button type="button" class="btn primary" data-open-future="${era.idx}">مشاهدهٔ این میز روی نمودار ون ←</button>
         </div>
         <p style="font-size:.88rem;margin:8px 0">${m.reason}</p>
         <div class="two-col" style="margin-top:6px">
@@ -4679,7 +4679,7 @@ function renderWarsTab() {
         <p>${w.impact}</p>
         <p><b>چه کسانی جنگیدند؟</b> ${w.parties}</p>
         <p><b>چند نفر؟</b> ${w.toll}</p>
-        <p class="muted">منبع: ${w.src}${ei >= 0 ? ` <button type="button" class="tab-link" data-jump-era="${ei}">میز همان دوره ←</button>` : ""}</p>
+        <p class="muted">منبع: ${w.src}${ei >= 0 ? ` <button type="button" class="tab-link" data-jump-era="${ei}">میز همان دوره ←</button>` : ""}</p>
       </details>
     `;
   };
@@ -4743,9 +4743,17 @@ function renderMethodCorpus() {
 }
 
 const modal = document.getElementById("methodModal");
-document.getElementById("btnMethod").addEventListener("click", () => modal.classList.remove("hidden"));
-document.getElementById("btnCloseMethod").addEventListener("click", () => modal.classList.add("hidden"));
-modal.addEventListener("click", ev => { if (ev.target === modal) modal.classList.add("hidden"); });
+const closeMethod = () => { if (modal.classList.contains("hidden")) return; modal.classList.add("hidden"); document.getElementById("btnMethod").focus({ preventScroll: true }); };
+document.getElementById("btnMethod").addEventListener("click", () => { modal.classList.remove("hidden"); document.getElementById("btnCloseMethod").focus(); });
+document.getElementById("btnCloseMethod").addEventListener("click", closeMethod);
+modal.addEventListener("click", ev => { if (ev.target === modal) closeMethod(); });
+document.addEventListener("keydown", ev => {
+  if (modal.classList.contains("hidden")) return;
+  if (ev.key === "Escape") { closeMethod(); return; }
+  if (ev.key !== "Tab") return;
+  const f = [...modal.querySelectorAll("button,a[href],summary,input,[tabindex='0']")].filter(e => e.getClientRects().length), a = f[0], z = f[f.length - 1];
+  if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+});
 
 renderMethodCorpus();
 initSelects();
@@ -4760,5 +4768,6 @@ setEra(0); /* قصه از اول شروع می‌شود؛ دکمهٔ «برو ب
 fromHash(); addEventListener("hashchange", fromHash);
 </script>
 <script id="sm-shell-js" src="../simorgh-shell.js" defer></script>
+<noscript><p style="max-width:62ch;margin:24px auto;padding:0 18px;line-height:1.9">این صفحه برای کار کردن به جاوااسکریپت نیاز دارد. اگر مرورگرت آن را بسته، «کارت قدم تو» و «دو ایران» بدون آن هم خوانده می‌شوند: <a href="../par/gam.html">کارت قدم تو</a> · <a href="../par/two-irans.html">دو ایران</a></p></noscript>
 </body>
 </html>

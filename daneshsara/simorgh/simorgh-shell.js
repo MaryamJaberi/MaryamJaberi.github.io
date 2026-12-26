@@ -175,6 +175,22 @@ function mountSteps() {
   addEventListener("hashchange", toHash); addEventListener("popstate", toHash);
   draw(); if (location.hash) setTimeout(toHash, 0);
 }
+/* زبانهٔ انتخاب‌شده در گوشی همیشه دیده شود */
+function showTab(b) {
+  const r = b && b.parentElement; if (!r || r.scrollWidth <= r.clientWidth) return;
+  r.scrollLeft += b.getBoundingClientRect().left - r.getBoundingClientRect().left - (r.clientWidth - b.offsetWidth) / 2;
+}
+function mountTabs() {
+  const Q = '[role=tab]';
+  $$(Q).forEach(b => new MutationObserver(() => { if (b.getAttribute("aria-selected") === "true") showTab(b); }).observe(b, { attributes:true, attributeFilter:["aria-selected"] }));
+  $$(Q + '[aria-selected="true"]').forEach(showTab);
+  document.addEventListener("keydown", e => {
+    const b = e.target.closest && e.target.closest(Q); if (!b || !/^Arrow(Left|Right)$/.test(e.key)) return;
+    const all = $$(Q, b.parentElement), rtl = getComputedStyle(b.parentElement).direction === "rtl";
+    const n = all[(all.indexOf(b) + ((e.key === "ArrowLeft") === rtl ? 1 : -1) + all.length) % all.length];
+    if (n && n !== b && !e.defaultPrevented) { e.preventDefault(); n.focus(); n.click(); }
+  });
+}
 function openAround(t) { for (let e = t; e; e = e.parentElement) if (e.tagName === "DETAILS") e.open = true; }
 
 /* ── ۵: واژه‌های سخت، به زبان ساده ── */
@@ -252,7 +268,7 @@ function mountTerms() {
   }).observe(m, { childList:true, subtree:true });
 }
 
-function mount() { mountRail(); mountSteps(); mountNext(); mountTerms();
+function mount() { mountRail(); mountSteps(); mountTabs(); mountNext(); mountTerms();
   addEventListener("hashchange", () => { const t = document.getElementById(location.hash.slice(1)); if (t) openAround(t); });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);

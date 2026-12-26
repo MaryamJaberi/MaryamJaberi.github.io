@@ -39,8 +39,8 @@ h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:var(--s5) 0 var(--s2)}
 }
 .ccard.hi{box-shadow:0 0 0 2.5px var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--surface))}
 .ctop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
-.cval{font-size:1.08rem;font-weight:800;color:var(--tc,var(--ac))}
-.tbadge{font-size:.84rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--ac)) 13%,var(--paper));color:var(--tc,var(--ac))}
+.cval{font-size:1.08rem;font-weight:800;color:color-mix(in srgb,var(--tc,var(--ac)) 62%,var(--ink))}
+.tbadge{font-size:.84rem;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--tc,var(--ac)) 13%,var(--paper));color:color-mix(in srgb,var(--tc,var(--ac)) 62%,var(--ink))}
 .tbadge.ct{background:color-mix(in srgb,var(--err) 12%,var(--paper));color:var(--err)}
 .cmeta{font-size:.84rem;color:var(--ink-2);display:grid;gap:3px;padding-top:6px;border-top:1px dashed var(--line)}
 .cacts{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
@@ -120,7 +120,7 @@ button.dot:hover::before{transform:scale(1.35)}
 .deb-side{background:none!important;border:0!important;border-inline-start:3px solid var(--sm-ac)!important;border-radius:0!important;font-size:.94rem!important;line-height:1.9}.deb-side.b{border-color:var(--sm-gold)!important}
 .step-box b{font-size:.98rem}.ibtn{font-size:.94rem}.ibtn small{font-size:.84rem!important;line-height:1.6}
 @media(max-width:700px){.dr{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0 8px}.dt{min-height:36px}.cl>summary{grid-template-columns:18px minmax(0,1fr);gap:2px 10px}.cl .v:empty{display:none}.cl .s{grid-column:2}.cl>div{padding-inline-start:28px}.au{grid-template-columns:minmax(0,1fr);gap:0}.dl li{grid-template-columns:minmax(0,1fr)}}
-</style>
+.step-box b{color:color-mix(in srgb,var(--sm-ac) 70%,var(--ink))!important}.search{max-width:100%;box-sizing:border-box}#btnWeakFirst[aria-pressed="true"],#btnAllOrder[aria-pressed="true"]{background:var(--sm-ac)!important;border-color:var(--sm-ac)!important}</style>
 <link id="sm-unified-css" rel="stylesheet" href="../simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
 </head>
@@ -261,12 +261,12 @@ button.dot:hover::before{transform:scale(1.35)}
     let list = CLAIMS.filter(c => {
       if (st.topic !== "all" && c.topic !== st.topic) return false;
       if (st.contested && !c.contested) return false;
-      return !q || `${c.id} ${c.fa} ${c.value} ${c.source} ${c.falsifier} ${c.note || ""} ${c.period || ""}`.toLowerCase().includes(q);
+      return !q || smHit(`${c.id} ${c.fa} ${c.value} ${c.source} ${c.falsifier} ${c.note || ""} ${c.period || ""}`, q);
     });
     if (st.chrono) list = [...list].sort((a, b) => (a.sort || 9999) - (b.sort || 9999));
     const i = list.findIndex(c => c.id === openId); if (i >= shown) shown = i + 3;
     $("cCount").textContent = `${st.topic === "all" ? "" : TOPICS[st.topic] + "، "}${fa(list.length)} ادعا`;
-    $("cMore").hidden = list.length <= shown; $("cMore").textContent = `${fa(list.length - shown)} ادعای دیگر را هم نشان بده`;
+    $("cMore").hidden = list.length <= shown; $("cMore").textContent = `${fa(Math.max(0, list.length - shown))} ادعای دیگر را هم نشان بده`;
     $("claimsHost").innerHTML = list.slice(0, shown).map(c => {
       const [tl, tc] = TIER_META[c.tier] || TIER_META[2];
       const v = c.value && c.value !== "کیفی" ? c.value : "";
@@ -277,7 +277,7 @@ button.dot:hover::before{transform:scale(1.35)}
           <p><b>از کجا آمده؟</b> ${esc(c.source)}</p>
           <p><b>چه چیزی ردش می‌کند؟</b> ${esc(c.falsifier)}</p>
           ${c.note ? `<p><b>هشدار خودمان:</b> ${esc(c.note)}</p>` : ""}
-          <button type="button" class="lnk" data-insp="${esc(c.id)}">خودم بررسی‌اش می‌کنم ←</button>
+          <button type="button" class="lnk" data-insp="${esc(c.id)}">خودم بررسی‌اش می‌کنم ←</button>
         </div>
       </details>`;
     }).join("") || `<p>چیزی پیدا نشد. واژهٔ دیگری امتحان کن.</p>`;
@@ -303,6 +303,9 @@ button.dot:hover::before{transform:scale(1.35)}
   });
 
   /* TAB 2: ARGUMENT GRAPH */
+  const smN = s => String(s || "").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/ي|ى/g, "ی").replace(/ك/g, "ک").replace(/[أإآ]/g, "ا").replace(/ۀ|ة/g, "ه").replace(/[\u200c\u200f\u00a0]+/g, " ").replace(/[٠-٩]/g, d => "۰۱۲۳۴۵۶۷۸۹"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\s+/g, " ").trim();
+  const SYN = [["گران", "تورم", "معیشت", "قیمت"], ["سکوت", "ساکت", "ترجیح پنهان", "تحریف ترجیح"], ["ترس", "هراس", "امنیت", "خطر"], ["خشونت", "کتک", "جنگ"], ["دود", "آلودگی"], ["کار", "بیکار", "شغل"], ["اجاره", "مسکن", "خانه"], ["افسرد", "روان", "تنهایی"], ["مواد", "اعتیاد"], ["بسیج", "سپاه", "سرکوب"], ["فیلتر", "اینترنت", "رسانه"], ["زن", "جنسیت"], ["دارو", "درمان", "بیمار"]].map(g => g.map(smN));
+  const smHit = (text, q) => { const t = smN(text), k = smN(q); if (!k || t.includes(k)) return true; const w = k.split(" "); if (w.length > 1 && w.every(x => t.includes(x))) return true; const g = SYN.find(g => g.some(x => k === x || (x.length > 2 && k.startsWith(x)))); return !!g && g.some(x => (" " + t).includes(" " + x)); };
   const LCOL = ["#5B4B8A", "#0A6B60", "#2A6F7A", "#B07A22", "#9F1239"];
   function renderArgMap() {
     const A = window.SimorghArg; if (!A) return;
@@ -337,7 +340,7 @@ button.dot:hover::before{transform:scale(1.35)}
         ${fa(t1)} سند دست‌اول، ${fa(t2)} پژوهش، ${fa(t3)} برآورد
       </div>
       <div class="cacts">
-        <a class="sbtn pri" href="${esc(n.href)}">باز کردن بخش مرتبط ←</a>
+        <a class="sbtn pri" href="${esc(n.href)}">باز کردن بخش مرتبط ←</a>
       </div>
       ${rel.slice(0, 6).map(c => `<div style="font-size:.8rem;padding:7px 10px;border-radius:9px;background:var(--paper);border:1px solid var(--line)"><b>${esc(c.value || c.id)}</b> — ${esc(c.fa)}</div>`).join("")}`;
 
@@ -377,7 +380,7 @@ button.dot:hover::before{transform:scale(1.35)}
           `<button type="button" class="chip" aria-pressed="${sv.v === k}" data-ver="${k}">${lbl}</button>`
         ).join("")}
       </div>
-      <textarea id="inspNote" class="note-in" placeholder="یادداشت، منبعِ تازه یا دلیل اصلاح را اینجا بنویس (فقط روی دستگاه خودت ذخیره می‌شود)…">${esc(sv.note || "")}</textarea>
+      <textarea id="inspNote" aria-label="یادداشت تو دربارهٔ این ادعا" class="note-in" placeholder="یادداشت، منبعِ تازه یا دلیل اصلاح را اینجا بنویس (فقط روی دستگاه خودت ذخیره می‌شود)…">${esc(sv.note || "")}</textarea>
       <div class="cacts">
         <button type="button" class="sbtn pri" id="btnSaveInsp">نگه دار</button>
         <button type="button" class="sbtn" id="btnCopyInsp">کپی کن تا بفرستی</button>
@@ -463,5 +466,6 @@ button.dot:hover::before{transform:scale(1.35)}
 })();
 </script>
 <script id="sm-shell-js" src="../simorgh-shell.js" defer></script>
+<noscript><p style="max-width:62ch;margin:24px auto;padding:0 18px;line-height:1.9">این صفحه برای کار کردن به جاوااسکریپت نیاز دارد. اگر مرورگرت آن را بسته، «کارت قدم تو» و «دو ایران» بدون آن هم خوانده می‌شوند: <a href="../par/gam.html">کارت قدم تو</a> · <a href="../par/two-irans.html">دو ایران</a></p></noscript>
 </body>
 </html>
