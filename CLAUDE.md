@@ -13,8 +13,8 @@
 - `strategy-leadership-expert` (`.claude/agents/strategy-leadership-expert.md`) keeps the strategy document (diagnosis, guiding policy, power map, negotiation sheets, delegation ladder, crisis playbook, decision journal) current. Run it after a gate condition is met or missed, after a pilot or partner conversation, and when a new partner, hire or market appears. That document and the simple guide carry **no numbers for time or money**; numbers live only in the business plan.
 - **The command-room dashboard («اتاق فرمان») must always be current.** Any session that creates or materially changes a document, tool or open decision for this product updates the dashboard dataset in the same session (ids and steps under `dashboard` in `docs/teamweather/docs-agents/state.json` in the private repo `daneshsara-private`). Do not commit the dashboard's list to this public repo.
 
-## Daneshsara Cinema & YouTube Shorts (`daneshsara/core/cinema/` & `daneshsara/film/`)
+## Daneshsara Cinema, YouTube Shorts & UI/UX (`daneshsara/`)
 
-- **Always read `daneshsara/core/cinema/STYLE_BIBLE.md` before creating or planning any video, Short, episode JSON, or visual scene.**
-- Follow the anti-repetition rule: never use the same art style, color palette, Persian font pair, or sound bed on two consecutive videos. Rotate across the 16 styles (or introduce a fresh one) and pair minimal music with matching tactile Foley SFX.
-- Treat `STYLE_BIBLE.md` as a living playbook: whenever you discover or invent a stronger visual style, color combination, Persian typography pairing, or motion/pacing pattern, upgrade `STYLE_BIBLE.md` and log the addition in its `Upgrade Log`.
+- **Always read `daneshsara/core/cinema/STYLE_BIBLE.md` before creating or planning any video, Short, episode JSON, visual scene, or interactive UI/UX page.**
+- Follow the anti-repetition rule: never use the same art style, UI/UX system, color palette, Persian font pair, or sound bed on two consecutive videos or pages. Rotate across the 16 visual styles and 6 UI/UX systems (or introduce a fresh one), follow RTL Persian UX rules, and pair minimal music with matching tactile Foley SFX in videos.
+- Treat `STYLE_BIBLE.md` as a living playbook: whenever you discover or invent a stronger visual style, UI/UX pattern, color combination, Persian typography pairing, or motion/pacing recipe, upgrade `STYLE_BIBLE.md` and log the addition in its `Upgrade Log`.
