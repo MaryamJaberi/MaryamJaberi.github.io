@@ -27,7 +27,19 @@
     "week1Cadence": "2 Shorts/day (12:30 & 21:30 Tehran / 10:00 & 19:00 Europe/Amsterdam) — prevents seed-audience cannibalization on a fresh 0-sub channel",
     "week2Cadence": "A/B test 3 Shorts/day (11:00, 17:00, 21:30 Tehran) vs Week 1 retention-weighted reach",
     "dailyReport": "Every day at 21:00 Europe/Amsterdam (23:30 Tehran) — channel + playlist-level analytics and comment digest",
-    "weeklyCritique": "Every Sunday 20:00 CET (22:30 Tehran) — full analytics + playlist breakdown + content critique + meta-thinking critique"
+    "weeklyCritique": "Every Sunday 20:00 CET (22:30 Tehran) — full analytics + playlist breakdown + content critique + meta-thinking critique",
+    "quotaGuardrail": {
+      "uploadQuotaUnits": 1600,
+      "dailyResetCET": "09:00",
+      "dailyResetTehran": "11:30",
+      "maxUploadsPer24hWeek1": 2,
+      "maxUploadsPer24hWeek2": 3,
+      "avoidBulkUploadSpikes": true,
+      "skipUploadIfTodaySlotsFilled": true,
+      "on429Policy": "retry_once_after_65s_then_defer_to_next_0900_CET_reset",
+      "analyticsLatencyHours": "24-48",
+      "batchVideoStatsRead": true
+    }
   },
   "counts": {
     "total": 35,
