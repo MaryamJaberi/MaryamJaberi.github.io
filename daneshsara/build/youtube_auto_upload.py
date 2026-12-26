@@ -15,7 +15,7 @@ REPO_DS = os.path.abspath(os.path.join(HERE, ".."))
 QUEUE_PATH = os.path.join(REPO_DS, "core", "cinema", "master-youtube-queue.json")
 FILM_DIR = os.path.join(REPO_DS, "film")
 
-SECRETS_DIR = os.path.join(os.path.expanduser("~"), ".gemini", "config", "secrets", "youtube")
+SECRETS_DIR = os.path.join(os.path.expanduser("~"), ".gemini", "antigravity", "scratch", "youtube-secrets")
 CLIENT_SECRET_PATH = os.path.join(SECRETS_DIR, "client_secret.json")
 TOKEN_PATH = os.path.join(SECRETS_DIR, "token.json")
 
