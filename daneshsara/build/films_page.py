@@ -3,7 +3,7 @@
 ورودی: build/films/places.json (جای هر ویدیو در متن و جمله‌های دو طرفش)، build/films/youtube.json (عنوان و توضیح) و build/films/meta.json (زمان و متن؛ خروجی `node render.cjs x meta fa`).
 خروجی: film/index.html و core/films.js.   python3 build/films_page.py
 برای افزودن یک ویدیو: صحنه در build/films/films*.js، یک مدخل در youtube.json، یک سطر در places.json، رندر، بعد همین اسکریپت.
-ویدیوهای تازه (از ۲۶ دسامبر ۲۰۲۶) در build/films/craft/ ساخته می‌شوند؛ راهنما در craft/README.md."""
+ویدیوهای تازه (از ۲۶ دسامبر ۲۰۲۶) در build/films/craft/ ساخته می‌شوند؛ راهنما در craft/README.md. ویدیوهای cave و neighbours با shadows و lunch جایگزین شدند؛ فایلشان می‌ماند ولی جایی نشان داده نمی‌شود."""
 import html, json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/..'); E = html.escape
 Y = json.load(open(H + '/films/youtube.json', encoding='utf-8')); M = json.load(open(H + '/films/meta.json', encoding='utf-8'))['films']
@@ -11,7 +11,7 @@ SRC = ''.join(open(f'{H}/films/films{i}.js', encoding='utf-8').read() for i in (
 PL = json.load(open(H + '/films/places.json', encoding='utf-8'))
 C = {k: v for k, v in json.load(open(H + '/films/craft/films.json', encoding='utf-8')).items() if k != '_'}   # ویدیوهای پکیجی: فقط فارسی، هر کدام با سبک خودش
 fa = lambda n: str(n).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
-ORDER = ['gaslight', 'fade', 'memory', 'narcissism', 'maybe', 'loop', 'step', 'crowd', 'neighbours', 'cave', 'quarrel', 'roles', 'pedestal', 'glass', 'line', 'balloon', 'echo', 'slide', 'pause']
+ORDER = ['gaslight', 'fade', 'memory', 'narcissism', 'maybe', 'loop', 'step', 'crowd', 'quarrel', 'roles', 'pedestal', 'glass', 'line', 'balloon', 'echo', 'slide', 'pause']
 HOME = {v[0]: p for p, v in reversed(PL['entries'].items())} | {f[0]: p + ('' if '#' not in f[2] or ' ' in f[2] else f[2]) for p, v in PL['pages'].items() for f in v}
 WIKI = {'psy': ('روان', 'Psychology'), 'soc': ('جامعه', 'Society'), 'phil': ('فلسفه', 'Philosophy')}
 def lines(k, l):                                      # متن کامل ویدیو به ترتیب زمان، برای خواندن و صفحه‌خوان
@@ -39,7 +39,7 @@ for k in ORDER:
 '''
 for k, f in C.items():
     cards += f'''<article class="f" id="{k}"><video controls playsinline preload="none" poster="{k}-fa.jpg" src="{k}-fa.mp4" aria-label="{E(f['name'])}"></video>
-<h2>{E(f['name'])}</h2><span class="w">ویکی روان · {fa(f['T'])} ثانیه</span>
+<h2>{E(f['name'])}</h2><span class="w">ویکی {WIKI[HOME[k].split('/')[0]][0]} · {fa(f['T'])} ثانیه</span>
 <p>{E(Y[k]['fa'][1])}</p><a class="go" href="../{HOME[k]}">بیشتر دربارهٔ این مفهوم ←</a>
 <details><summary>متن ویدیو</summary><p>{E(craft_lines(f))}</p></details></article>
 '''

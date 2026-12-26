@@ -7,7 +7,7 @@ const layer = (w = W, h = H) => { const c = document.createElement("canvas"); c.
 const FONTS = { Marhey: ["marhey", 700], Gulzar: ["gulzar", 400], Lalezar: ["lalezar", 400], "El Messiri": ["el-messiri", 700], Mikhak: ["mikhak", 600], Estedad: ["estedad", 600], Vazirmatn: ["../../../core/fonts/vazirmatn", 600] };
 // اندازه و فاصلهٔ سطر هر فونت تیتر (نستعلیق سطر بلندتری می‌خواهد)
 const TITLE = { Marhey: [84, 1.42], Gulzar: [88, 1.95], Lalezar: [112, 1.22], "El Messiri": [92, 1.36] };
-const SPEED = { clay: 10, felt: 12, risograph: 8, cyanotype: 30 };     // تعداد حرکت در ثانیه؛ عدد کم = حس دست‌ساز
+const SPEED = { clay: 10, felt: 12, risograph: 8, cyanotype: 30, lantern: 24 };     // تعداد حرکت در ثانیه؛ عدد کم = حس دست‌ساز
 window.ready = (async () => {
   Object.assign(F, await (await fetch("films.json")).json()); Object.assign(P, await (await fetch("packages.json")).json()); delete F._;
   for (const [n, [f, w]] of Object.entries(FONTS)) for (const [s, r] of [["arabic", "U+0600-06FF,U+200C-200F,U+FB50-FEFF"], ["latin", "U+0000-00FF,U+2000-200B,U+2010-206F"]]) {
@@ -15,7 +15,7 @@ window.ready = (async () => {
     document.fonts.add(await face.load());
   }
   for (const id in F) NOTES[id] = await (await fetch(`notes/${id}.json`)).json();      // هر نُتی که score.py نواخته
-  for (const id in F) ART[id] = await Promise.all([1, 2].map(async k => createImageBitmap(await (await fetch(`art/${id}-${k}.jpg`)).blob())));
+  for (const id in F) if (!F[id].seats) ART[id] = await Promise.all([1, ...(F[id].cuts || [0]).map((_, i) => i + 2)].map(async k => createImageBitmap(await (await fetch(`art/${id}-${k}.jpg`)).blob())));
   const [g, x] = layer(270, 480), d = x.createImageData(270, 480); for (let i = 0; i < d.data.length; i += 4) { const v = 255 * rnd(i * .37); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); TEX.grain = g;
 })();
 const cam = (K, t) => { let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; const a = K[i], b = K[Math.min(i + 1, K.length - 1)], k = b[0] > a[0] ? sm((t - a[0]) / (b[0] - a[0])) : 0; return [1, 2, 3].map(j => mix(a[j], b[j], k)); };
@@ -67,6 +67,8 @@ function signature(f, id, p, t, y) {
     if (f.style === "clay") { const b = Math.abs(Math.cos(Math.min(e.a, 1.2) * 6.5)) * Math.exp(-e.a * 2.4); X.globalAlpha = 1 - sm((e.a - .9) / .5); ball(x, y - 70 * (e.a < .02 ? 1 : b), 20 - 8 * e.p, p.colors[2]); X.globalAlpha = 1; }
     if (f.style === "felt") thread(x, y, -1.1, 46 * Math.min(1, e.a / .08), p.colors[1], h ** .5 * (1 - sm((e.a - 1) / .5)));
     if (f.style === "risograph") dots(x, y, 34 + 34 * h, p.colors[e.t > f.swap ? 1 : 2], .9 * h ** .5);
+    if (f.style === "geo" && e.a < 1) guest(e.s, x, y - 50 * Math.sin(Math.PI * cl(e.a / .5)), .42, p, 0, 0, 1, t);
+    if (f.style === "lantern") spark(x, y - 60 * e.a - 30 * e.p, 16 + 8 * (1 - e.p), p.colors[3], h ** .6);
     if (f.style === "cyanotype") { ring(x, y, 10 + 55 * (1 - Math.exp(-e.a * 2)), p.colors[3], h ** .6); ring(x, y, 5, p.colors[2], h ** .5, 8); } }
 }
 
@@ -115,7 +117,48 @@ const EXTRA = {
       if (k >= 1) { const e = q[60]; X.lineWidth = 6; X.beginPath(); X.arc(e[0], e[1], 26 + 5 * Math.sin(t * 4), 0, 7); X.stroke(); } X.beginPath(); X.arc(q[0][0], q[0][1], 11, 0, 7); X.fill(); X.restore(); }
   }
 };
+// سایه‌بازی: چند صحنه، هر کدام با منبع نور خودش. نور و صدا با هم باز و بسته می‌شوند (syn.open)
+const open = (f, t) => { const K = f.syn.open; let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++; return mix(K[i][1], K[i + 1][1], sm((t - K[i][0]) / (K[i + 1][0] - K[i][0]))); };
+function spark(x, y, r, col, a) { if (a <= 0) return; X.save(); X.globalCompositeOperation = "lighter"; const g = X.createRadialGradient(x, y, 0, x, y, r * 3.2); g.addColorStop(0, col); g.addColorStop(.3, col + "88"); g.addColorStop(1, col + "00"); X.globalAlpha = a; X.fillStyle = g; X.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); X.restore(); }
+function lantern(f, id, p, t) {
+  const n = f.cuts.filter(c => t >= c).length, a = n ? f.cuts[n - 1] : -9, z = f.cuts[n] ?? 1e9, C = place(cam(f.cam, Math.min(t, z - .1))), [cx, cy, s] = C, to = ([x, y]) => [(x - cx) * s, (y - cy) * s], k = open(f, t), N = on(id, t, 2).filter(e => e.k === "n" && e.t >= a);
+  img(X, ART[id][n], C);
+  let glow = .1 * rnd(Math.floor(t * 9)); for (const e of N) glow += .34 * e.v * hit(e.a, 3.2);      // هر نُت شعله را بلند می‌کند
+  const [lx, ly] = to(f.syn.source[n]), R0 = (n === 4 && k < .5 ? 420 : 760) * s ** .5, g = X.createRadialGradient(lx, ly, 0, lx, ly, R0); g.addColorStop(0, p.colors[3]); g.addColorStop(1, p.colors[3] + "00"); X.save(); X.globalCompositeOperation = "soft-light"; X.globalAlpha = Math.min(.75, glow); X.fillStyle = g; X.fillRect(0, 0, W, H); X.restore();
+  if (k < .98) { const [vx, vy] = to(n === 4 ? [232, 1270] : [540, 1080]), v = X.createRadialGradient(vx, vy, 430, vx, vy, 1180); v.addColorStop(0, p.colors[0] + "00"); v.addColorStop(1, p.colors[0] + Math.round(230 * (1 - k)).toString(16).padStart(2, "0")); X.fillStyle = v; X.fillRect(0, 0, W, H); }      // تا وقتی فقط سایه می‌بینیم، دورِ تصویر تاریک و صدا خفه است
+  for (const e of N) { const r = 26 - 14 * e.p, h = hit(e.a, 1.1);
+    if (n === 1) { const u = cl(e.a / 1.25), [A, B, D] = f.syn.beam, q = u < .5 ? [mix(A[0], B[0], u * 2), mix(A[1], B[1], u * 2)] : [mix(B[0], D[0], u * 2 - 1), mix(B[1], D[1], u * 2 - 1)]; if (u < 1) spark(...to(q), r * s, p.colors[u < .5 ? 3 : 1], .95); else { const [x, y] = to(D), w = (e.a - 1.25) / .75; ring(x, y, (90 + 90 * w) * s, p.colors[3], .7 * (1 - w), 6); } }      // نُت از آتش می‌آید، به اسب چوبی می‌خورد و سایه می‌شود
+    else if (n === 2 || n === 4 && k > .5) spark(540 + (rnd(e.t * 7) - .5) * 900, mix(1640, 760, e.p) - 170 * e.a, r, p.colors[rnd(e.t) > .5 ? 3 : 2], h);      // بیرون غار صداها آزاد در هوا پخش می‌شوند
+    else { const [x, y] = to(f.syn.source[n]); if (n === 3) spark(x + 40 * Math.sin(e.t * 9 + e.a * 3), y - (120 + 260 * e.p) * e.a, r * .7, p.colors[3], h); } }
+  const d = t - a, q = n === 2 ? 1 - sm(d / 1.3) : Math.max(n ? 1 - sm(d / .45) : 1 - sm(t / .9), sm((t - z + .3) / .3) * (z < f.end ? 1 : 0)); if (q > 0) { X.globalAlpha = q; X.fillStyle = p.colors[n === 2 && d < 1.3 ? 3 : 0]; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }      // بیرون آمدن از غار: نور چشم را می‌زند
+  X.save(); X.globalAlpha = .07; X.globalCompositeOperation = "overlay"; X.drawImage(TEX.grain, 0, 0, W, H); X.restore();
+}
+// سالن ناهار: مدل شلینگ با گردها و چهارگوش‌ها. هر نُت را یکی از خودشان می‌زند و همان لحظه می‌پرد
+const CELL = 138, seat = i => [57 + (i % 7 + .5) * CELL, 610 + (Math.floor(i / 7) + .5) * CELL];
+const near = i => { const o = []; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const x = i % 7 + a, y = Math.floor(i / 7) + b; if ((a || b) && x >= 0 && x < 7 && y >= 0 && y < 8) o.push(y * 7 + x); } return o; };
+function guest(k, x, y, s, p, sad, hop, seed, t, tilt = 0) {
+  X.save(); X.translate(x, y); X.fillStyle = p.colors[3] + "38"; X.beginPath(); X.ellipse(0, 52 * s, 44 * s * (1 - hop * .35), 11 * s, 0, 0, 7); X.fill(); X.translate(0, -46 * hop * s); X.rotate((rnd(seed) - .5) * .12 + tilt); X.scale(s * (1 - .06 * hop), s * (1 + .1 * hop));
+  X.fillStyle = p.colors[k === "O" ? 1 : 2]; X.beginPath(); k === "O" ? X.arc(0, 0, 50, 0, 7) : X.roundRect(-47, -47, 94, 94, 12); X.fill(); X.strokeStyle = X.fillStyle = k === "O" ? p.colors[0] : p.colors[3]; X.lineWidth = 6; X.lineCap = "round";
+  const b = (t * .31 + rnd(seed + 5)) % 1 < .03; for (const e of [-17, 17]) { X.beginPath(); b ? (X.moveTo(e - 6, -8), X.lineTo(e + 6, -8), X.stroke()) : (X.arc(e, -8, 6.5, 0, 7), X.fill()); }
+  const m = mix(11, -8, sad); X.beginPath(); X.moveTo(-14, 16 + 5 * sad); X.quadraticCurveTo(0, 16 + 5 * sad + m, 14, 16 + 5 * sad); X.stroke(); X.restore();
+}
+function hall(f, id, p, t) {
+  const C = place(cam(f.cam, t)), [cx, cy, z] = C, g = [...f.seats.join("")], when = {}, N = on(id, t, .7).filter(e => e.k === "n"), D = i => i < 2 ? 1.25 : .55; let fly = [];
+  f.moves.forEach(([a, i, j], n) => { if (t >= a + D(n)) { g[j] = g[i]; g[i] = "."; when[j] = a + D(n); } else if (t >= a) { fly.push([g[i], i, j, (t - a) / D(n)]); g[i] = "."; } });
+  const lone = i => { const o = near(i).filter(j => g[j] !== "."); return o.filter(j => g[j] === g[i]).length * 2 < o.length; }, fo = f.syn.focus.find(q => t >= q[0] && t < q[1]), fk = fo ? sm((t - fo[0]) / .6) * (1 - sm((t - fo[1] + .4) / .4)) : 0;
+  X.fillStyle = p.colors[0]; X.fillRect(0, 0, W, H); X.save(); X.scale(z, z); X.translate(-cx, -cy);
+  X.fillStyle = p.colors[2] + "40"; X.beginPath(); X.roundRect(30, 583, 1020, 1158, 50); X.fill();
+  for (let i = 0; i < 56; i++) { const [x, y] = seat(i); X.fillStyle = p.colors[0]; X.beginPath(); X.arc(x, y + 6, 62, 0, 7); X.fill(); }
+  for (let i = 0; i < 56; i++) { if (g[i] === ".") continue; const [x, y] = seat(i), n = N.find(e => e.i === i), hop = n ? Math.sin(Math.PI * cl(n.a / .34)) * Math.min(1, .5 + n.v * .5) : 0, dim = fo && i !== fo[2] ? (g[i] === g[fo[2]] && near(fo[2]).includes(i) ? 0 : near(fo[2]).includes(i) ? .35 : .8) * fk : 0;
+    X.globalAlpha = 1 - dim; guest(g[i], x, y, 1 + (fo && i === fo[2] ? .1 * fk : 0), p, t > 31 ? 0 : fo && i === fo[2] ? fk : lone(i) ? .75 : 0, hop, i, t); X.globalAlpha = 1; }
+  if (fk) { const [x, y] = seat(fo[2]); X.strokeStyle = p.colors[3]; X.lineWidth = 7; X.setLineDash([20, 15]); X.lineDashOffset = -t * 22; X.globalAlpha = fk; const x1 = Math.max(x - 1.5 * CELL, 50), y1 = y - 1.5 * CELL; X.beginPath(); X.roundRect(x1, y1, x + 1.5 * CELL - x1, 3 * CELL, 40); X.stroke(); X.setLineDash([]); X.globalAlpha = 1; }      // دور همسایه‌هایش خط‌چین
+  for (const [k, i, j, u] of fly) { const [a, b] = seat(i), [c, d] = seat(j), v = sm(u), lift = Math.sin(Math.PI * v); guest(k, mix(a, c, v), mix(b, d, v) - 90 * lift, 1 + .22 * lift, p, 0, 0, i, t, .25 * lift * Math.sign(c - a || 1)); }
+  X.restore(); const o = 1 - sm(t / .5); if (o) { X.globalAlpha = o; X.fillStyle = p.colors[0]; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+  X.save(); X.globalAlpha = .09; X.globalCompositeOperation = "overlay"; X.drawImage(TEX.grain, 0, 0, W, H); X.restore();
+}
 function scene(f, id, p, t) {
+  if (f.style === "lantern") return lantern(f, id, p, t);
+  if (f.style === "geo") return hall(f, id, p, t);
   const st = f.style, fps = SPEED[st] || 12, ts = Math.floor(t * fps + 1e-6) / fps, n = Math.round(ts * fps), [A, B] = ART[id], j = { clay: 2.2, felt: .9, risograph: 2.6 }[st] || 0;
   const at = u => { const c = cam(f.cam, u < f.swap ? Math.min(u, f.swap - .1) : u); return place([c[0] + (rnd(n) - .5) * j, c[1] + (rnd(n + 50) - .5) * j, c[2]]); };
   const C = at(ts), d = ts - f.swap;
@@ -135,7 +178,7 @@ function scene(f, id, p, t) {
   if (st === "risograph" || st === "cyanotype") { X.save(); X.globalAlpha = st === "risograph" ? .13 : .06; X.globalCompositeOperation = "overlay"; X.translate(-rnd(n) * 200, -rnd(n + 3) * 300); X.imageSmoothingEnabled = false; X.drawImage(TEX.grain, 0, 0, 1350, 2400); X.restore(); }
 }
 function endcard(f, id, p, t) {
-  const k = sm((t - f.end) / .9), st = f.style, y = mix(H + 160, 770, k), c = p.colors, dark = st === "cyanotype" || st === "felt"; if (k <= 0) return;
+  const k = sm((t - f.end) / .9), st = f.style, y = mix(H + 160, 770, k), c = p.colors, dark = st === "cyanotype" || st === "felt" || st === "lantern"; if (k <= 0) return;
   X.save(); X.shadowColor = "#0008"; X.shadowBlur = 40; X.shadowOffsetY = -10; X.fillStyle = c[0]; if (st === "clay") { X.beginPath(); X.roundRect(-40, y, W + 80, H, 90); } else if (st === "cyanotype") { X.beginPath(); X.rect(-9, y, W + 18, H); } else edge(X, y, st === "risograph" ? 60 : 16, st === "risograph" ? 13 : 30, 11); X.fill(); X.restore();
   X.save(); X.translate(0, y - 770); X.globalAlpha = .1; X.globalCompositeOperation = "overlay"; X.drawImage(TEX.grain, 0, 850, W, 1400); X.globalAlpha = 1; X.globalCompositeOperation = "source-over";
   if (st === "felt") { X.strokeStyle = c[1]; X.lineWidth = 7; X.lineCap = "round"; X.setLineDash([28, 18]); X.beginPath(); X.moveTo(30, 818); X.lineTo(1050, 818); X.stroke(); X.setLineDash([]); }

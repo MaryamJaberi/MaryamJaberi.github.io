@@ -4,7 +4,7 @@ H = os.path.dirname(os.path.abspath(__file__)); rd = lambda f: json.load(open(os
 Y, M = rd('youtube.json'), rd('meta.json')['films']
 C = {k: v for k, v in rd('craft/films.json').items() if k != '_'}
 P = rd('places.json'); HOME = {v[0]: p for p, v in reversed(P['entries'].items())} | {f[0]: p for p, v in P['pages'].items() for f in v}
-ORDER = ['gaslight', 'balloon', 'fade', 'line', 'memory', 'quarrel', 'pause', 'narcissism', 'echo', 'maybe', 'glass', 'loop', 'roles', 'step', 'slide', 'crowd', 'pedestal', 'neighbours', 'cave']
+ORDER = ['gaslight', 'balloon', 'fade', 'line', 'memory', 'quarrel', 'pause', 'narcissism', 'echo', 'maybe', 'glass', 'loop', 'roles', 'step', 'slide', 'crowd', 'pedestal']
 SITE = 'https://maryamjaberi.github.io/daneshsara/'
 D = []
 for k in ORDER:

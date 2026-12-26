@@ -1,4 +1,4 @@
-"""قانون عدم تکرار: دو ویدیوی پشت‌سرهم نباید سبک، پالت، فونت یا صدای یکسان داشته باشند.   python3 check.py"""
+"""قانون عدم تکرار: دو ویدیوی پشت‌سرهم نباید سبک، پالت، فونت یا صدای یکسان داشته باشند. و آزمون مفهوم: هر ویدیو باید در ../concept.json قبول شده باشد.   python3 check.py"""
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); P = json.load(open(f"{H}/packages.json")); F = {k: v for k, v in json.load(open(f"{H}/films.json")).items() if k != "_"}
 def lum(h): return sum(w * (c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4) for w, c in zip((.2126, .7152, .0722), (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))))
@@ -17,6 +17,12 @@ for (a, x), (b, y) in zip(L, L[1:]):
     p, q = P[x["style"]], P[y["style"]]
     for n, same in {"سبک": x["style"] == y["style"], "پالت": p["wada"] == q["wada"] or set(p["colors"]) == set(q["colors"]), "فونت تیتر": p["fonts"][0] == q["fonts"][0], "فونت متن": p["fonts"][1] == q["fonts"][1], "موسیقی": p["music"] == q["music"], "صدای محیطی": p["ambience"] == q["ambience"]}.items():
         if same: bad.append(f"{a} و {b}: {n} یکسان است")
+C = json.load(open(f"{H}/../concept.json"))
+for i in dict.fromkeys([*F, *(k for k in C if k not in ("_", "q"))]):
+    c = C.get(i)
+    if not c: bad.append(f"{i}: در concept.json ارزیابی نشده"); continue
+    if c.get("replaced_by"): continue
+    if len(c["s"]) != len(C["q"]) or sum(c["s"]) < 9 or 0 in c["s"] or not c["say"]: bad.append(f"{i}: مفهومش نمی‌رسد (نمره {sum(c['s'])} از ۱۲)؛ جمع دست‌کم ۹ و بدون صفر لازم است")
 if __name__ == "__main__":
     if "--prompts" in sys.argv: print("\n\n".join(f"{i}: {prompt(f)}" for i, f in F.items()))
     print("\n".join(bad) or f"درست: {len(F)} ویدیو، هیچ دو تای پشت‌سرهم یکسان نیستند"); sys.exit(bool(bad))
