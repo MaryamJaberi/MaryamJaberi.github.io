@@ -41,9 +41,11 @@ SLUG_PLAYLIST = {
     'healthy-boundaries': 'relations',
     'fade': 'brain', 'memory': 'brain', 'balloon': 'brain', 'echo': 'brain',
     'slide': 'brain', 'pause': 'brain', 'addiction-craving': 'brain', 'body-alarm': 'brain',
+    'pseudoscience-bullshit': 'brain',
     'loop': 'resilience', 'step': 'resilience', 'rumination-worry': 'resilience',
-    'inner-critic-compassion': 'resilience',
+    'inner-critic-compassion': 'resilience', 'trauma-resilience': 'resilience',
     'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'trade-dopamine': 'society',
+    'social-trust-iran': 'society',
 }
 
 def clean_tags(tags, extra=()):
@@ -128,18 +130,21 @@ def main():
         rec.update(prev_map.get(item_id, {}))
         items.append(rec)
 
-    # 2. All 7 Daneshsara Cinema episodes (queued right behind; ready once exported to mp4/webm)
+    # 2. All Daneshsara Cinema episodes (auto-detect rendered film/<slug>-fa.mp4!)
     for ep in cinema_q.get('items', []):
         slug = ep['slug']
         item_id = f"cinema-{slug}"
         title = ep['youtubeTitle']
         if '#Shorts' not in title and len(title) <= 91:
             title = f"{title} #Shorts"
+        mp4_path = os.path.join(R, 'film', f'{slug}-fa.mp4')
+        jpg_path = os.path.join(R, 'film', f'{slug}-fa.jpg')
+        has_mp4 = os.path.exists(mp4_path)
         rec = {
             'id': item_id,
-            'source': 'cinema',
+            'source': 'cinema-mp4' if has_mp4 else 'cinema',
             'slug': slug,
-            'readyMp4': False,
+            'readyMp4': has_mp4,
             'artReady': ep.get('artReady', False),
             'durationSec': ep.get('durationSec', 35),
             'topic': 'psy',
@@ -151,13 +156,16 @@ def main():
             'tags': clean_tags(ep.get('tags', []), ['دانشسرا', 'روانشناسی علمی', 'Shorts']),
             'categoryId': '27',
             'language': 'fa',
-            'videoUrl': '',
+            'videoUrl': f"{BASE}film/{slug}-fa.mp4" if has_mp4 else '',
             'studioExportUrl': ep.get('studioExportUrl', ''),
-            'thumbnailUrl': f"{BASE}core/media/cinema/{slug}/s1.jpg" if ep.get('artReady') else '',
+            'thumbnailUrl': f"{BASE}film/{slug}-fa.jpg" if os.path.exists(jpg_path) else (f"{BASE}core/media/cinema/{slug}/s1.jpg" if ep.get('artReady') else ''),
             'daneshsaraUrl': ep['liveTargetUrl'],
-            'status': 'needs_mp4_export',
+            'status': 'queued' if has_mp4 else 'needs_mp4_export',
         }
-        rec.update(prev_map.get(item_id, {}))
+        prev = prev_map.get(item_id, {})
+        if prev.get('status') == 'needs_mp4_export' and has_mp4:
+            prev = {k: v for k, v in prev.items() if k != 'status'}
+        rec.update(prev)
         items.append(rec)
 
     # Assign Week 1 (2/day: 12:30 & 21:30 Tehran = 10:00 & 19:00 Europe/Amsterdam) & Week 2 (A/B 2 vs 3/day)

@@ -709,11 +709,25 @@ $("epGallery").addEventListener("click", e => {
 /* Boot */
 fetch("cinema-episodes.json")
   .then(r => r.json())
-  .then(d => {
+  .then(async d => {
     episodes = Array.isArray(d.episodes) ? d.episodes : [];
     const qs = new URLSearchParams(location.search);
-    const want = qs.get("ep");
+    const want = qs.get("ep") || qs.get("render_slug");
     selectEpisode(want || (episodes[0] && episodes[0].slug), false);
+    if (qs.get("render_slug")) {
+      /* Deterministic local MP4 batch renderer mode (only active on localhost render server) */
+      const fps = Number(qs.get("fps") || 24);
+      try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (_) {}
+      await Promise.all((loadedImgs || []).map(im => !im || im.complete ? Promise.resolve() : new Promise(res => { im.onload = res; im.onerror = res; setTimeout(res, 4000); })));
+      const totalFrames = Math.ceil(totalDur * fps);
+      for (let i = 0; i < totalFrames; i++) {
+        renderFrame(i / fps);
+        const rgba = ctx.getImageData(0, 0, cv.width, cv.height).data;
+        await fetch("/__render_frame?i=" + i, { method: "POST", body: rgba });
+      }
+      await fetch("/__render_done?frames=" + totalFrames + "&dur=" + totalDur, { method: "POST" });
+      return;
+    }
     if (qs.get("autoplay") === "1") setTimeout(() => { if (!playing) play(); }, 180);
   })
   .catch(() => {
