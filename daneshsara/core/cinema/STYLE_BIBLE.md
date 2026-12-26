@@ -1,6 +1,6 @@
 # کتابچهٔ زندهٔ سبک‌شناسی، رنگ، تایپوگرافی و صدای سینمای دانش‌سرا (`STYLE_BIBLE`)
 
-> **نسخه:** `1.1` · **آخرین به‌روزرسانی:** `2026-12-26`  
+> **نسخه:** `1.2` · **آخرین به‌روزرسانی:** `2026-12-26`  
 > **قانون طلاییِ تنوع (Anti-Repetition Rule):** هیچ دو ویدیو یا صفحهٔ تعاملیِ پشت‌سرهمی در دانش‌سرا نباید **استایل تصویرسازی/UI، پالت رنگ، جفت‌فونت فارسی یا بافت صوتیِ** یکسان داشته باشند. این فایل یک **سند زنده** است و هر دو دستیار (**Claude** و **Antigravity**) موظف‌اند هنگام ساخت ویدیو و طراحی UI/UX از آن استفاده کنند و با هر ایدهٔ بصری/تعاملیِ تازه، آن را ارتقا دهند.
 
 ---
@@ -8,7 +8,7 @@
 ## ۱) قوانینِ کارگردانیِ هنری (برای Claude و Antigravity)
 
 1. **چرخشِ اجباریِ ۴ بُعد:** پیش از ساخت هر قسمت یا فیلم جدید، آخرین قسمت‌های صف (`daneshsara/core/cinema/episodes/` و `master-youtube-queue.json`) را ببین و یک ترکیبِ تازه از **(استایل تصویر + پالت رنگ + جفت‌فونت فارسی + لایهٔ صوتی)** انتخاب کن.
-2. **قانونِ حداکثر ۴ رنگ:** هر ویدیو فقط یک پالتِ ۴ رنگ دارد: `bg` (پس‌زمینه)، `primary` (رنگ غالب)، `accent` (نقطهٔ کانونی)، و `ink` (متن با کنتراست بالا برای خواناییِ موبایل).
+2. **قانونِ حداکثر ۴ رنگ:** هر ویدیو فقط یک پالتِ ۴ رنگ دارد: `bg` (پس‌زمینه)، `primary` (رنگ غالب)، `accent` (نقطهٔ کانونی)، و `ink` (متن با کنتراست بالا برای خواناییِ موبایل؛ دست‌کم `4.5:1` روی `bg`).
 3. **قانونِ صفر نوشته روی تصویر:** در همهٔ پرامپت‌های انگلیسیِ تصویرسازی، حتماً `9:16 vertical, zero text, no letters, no watermark` قید شود تا تایپوگرافیِ فارسیِ تمیز در لایهٔ ویدیو/پلیر قرار بگیرد.
 4. **قانونِ صدای دولایه (Music + Foley):** برای اینکه ویدیو زنده و ملموس شود، موسیقی مینیمال را با یک **صدای محیطیِ واقعی (Foley)** هم‌جنسِ تصویر ترکیب کن (مثلاً صدای پاره/ورق‌زدن کاغذ برای کلاژ، خش‌خش ماژیک برای دفترچه، صدای باران یا فنجان چای برای آبرنگ).
 5. **قاعدهٔ آپگریدِ مداوم:** بعد از هر ۴ تا ۶ ویدیوی جدید یا پس از جلسهٔ نقدِ هفتگی، دست‌کم یک سبک، پالتِ رنگ، حرکتِ دوربین یا ترفندِ تایپوگرافیِ تازه به این فایل اضافه و در بخش «تاریخچهٔ ارتقا» ثبت شود.
@@ -39,9 +39,24 @@
 | `cyanotype-blueprint` | سیانوتایپ و نقشهٔ آبیِ علمی | `#0B2545 · #134074 · #8DA9C4 · #EEF4ED` | `Estedad` (Bold) + `Vazirmatn` | سینثِ آرام + صدای مداد/خط‌کش | `Artisanal Prussian blue cyanotype botanical and scientific blueprint print, delicate white sun-exposed silhouettes and fine technical lines on textured paper, 9:16 vertical, zero text` |
 | `charcoal-gold` | زغال و ورقِ طلا (تأمل و فلسفه) | `#141414 · #2B2B2B · #D4AF37 · #F2EDE4` | `Gulzar` + `Vazirmatn` | ویولن‌سل تک‌نوازی / پیانوی عمیق | `Expressive charcoal drawing on dark textured paper with a single delicate kintsugi gold-leaf accent, dramatic chiaroscuro lighting, poetic minimalism, 9:16 vertical, zero text` |
 | `botanical-ink` | دایرةالمعارفِ گیاه‌شناسیِ کلاسیک | `#F4ECD8 · #2D4A3E · #8C4A32 · #1E1E1E` | `Amiri` + `Mikhak` | صدای طبیعت ملایم + پیانو | `Vintage 19th-century botanical encyclopedia ink engraving with delicate muted watercolor washes on aged parchment paper, scientific calm elegance, 9:16 vertical, zero text` |
-| `bauhaus-poster` | پوستر هندسیِ باهاوس | `#F7F3E9 · #D62828 · #003049 · #FCBF49` | `Lalezar` + `Estedad` | پرکاشن ریتمیکِ کوتاه + کلیک | `Modernist Bauhaus geometric editorial poster art, bold clean circles arches and triangles in muted crimson navy and ochre on warm paper grain, 9:16 vertical, zero text` |
-| `ceramic-tile` | کاشی و لعابِ ایرانی | `#F8F4EC · #0E7C7B · #17BEBB · #D49A3A` | `El Messiri` + `Vazirmatn` | سه‌تار یا قانونِ مینیمال | `Hand-painted Persian glazed ceramic tile illustration, subtle crackle glaze texture, turquoise lapis and saffron motifs, warm sunlit courtyard mood, 9:16 vertical, zero text` |
-| `modern-ukiyoe` | چاپ چوبیِ مدرن (اوکی‌یوئه) | `#F3E9DC · #264653 · #E76F51 · #E9C46A` | `Gulzar` + `Mikhak` | فلوت چوبی + صدای موج/باد | `Contemporary Japanese ukiyo-e woodblock print illustration, flowing stylized waves and serene figures, subtle washi paper fibers, calm indigo and persimmon palette, 9:16 vertical, zero text` |
+| `bauhaus-poster` | پوستر هندسیِ باهاوس | `#F7F3E9 · #D62828 · #FCBF49 · #003049` | `Lalezar` + `Estedad` | پرکاشن ریتمیکِ کوتاه + کلیک | `Modernist Bauhaus geometric editorial poster art, bold clean circles arches and triangles in muted crimson navy and ochre on warm paper grain, 9:16 vertical, zero text` |
+| `ceramic-tile` | کاشی و لعابِ ایرانی | `#F8F4EC · #17BEBB · #D49A3A · #0E7C7B` | `El Messiri` + `Vazirmatn` | سه‌تار یا قانونِ مینیمال | `Hand-painted Persian glazed ceramic tile illustration, subtle crackle glaze texture, turquoise lapis and saffron motifs, warm sunlit courtyard mood, 9:16 vertical, zero text` |
+| `modern-ukiyoe` | چاپ چوبیِ مدرن (اوکی‌یوئه) | `#F3E9DC · #E76F51 · #E9C46A · #264653` | `Gulzar` + `Mikhak` | فلوت چوبی + صدای موج/باد | `Contemporary Japanese ukiyo-e woodblock print illustration, flowing stylized waves and serene figures, subtle washi paper fibers, calm indigo and persimmon palette, 9:16 vertical, zero text` |
+
+### ج) پکیج‌های دومِ همین سبک‌ها (نسخهٔ `1.2`، با رنگ‌های واقعیِ سانزو وادا)
+
+هر سبک می‌تواند چند پکیج داشته باشد. این چهار پکیج در ویدیوهای صفحهٔ «ترک عادت بد» ساخته و دیده شده‌اند. عددِ ستون دوم، شمارهٔ ترکیب در کتاب وادا است.
+
+| کد سبک | وادا | پالت رنگ (`bg · primary · accent · ink`) | فونت (تیتر + متن) | موسیقی + صدای واقعی | حرکتِ ویژه | نمونه |
+| --- | --- | --- | --- | --- | --- | --- |
+| `clay-stopmotion` | 303 | `#FBE6A0 · #B6BFC1 · #F15A30 · #253122` | `Marhey` + `Estedad` | ماریمبا + تیک‌تاک ساعت، شیشه، مداد | ۱۰ حرکت در ثانیه؛ یک «نوار نیرو»ی خمیری که خالی می‌شود | `film/less-fa.mp4` |
+| `felt-embroidery` | 325 | `#112F2C · #E2B540 · #DA525D · #FBE6A0` | `Gulzar` + `Mikhak` | جعبهٔ موسیقی + باران، پارچه، قیچی | دوربین راهِ دوخته‌شده را دنبال می‌کند؛ کوکِ متحرک زیر تیتر | `film/middle-fa.mp4` |
+| `risograph-print` | 276 | `#FDD4BD · #F37F94 · #AFD472 · #111314` | `Lalezar` + `Vazirmatn` | پیانوی الکتریک + کاغذ و ورق زدن | پاره شدنِ کاغذ از پایین به بالا؛ سایهٔ صورتیِ جابه‌جا زیر تیتر | `film/fresh-fa.mp4` |
+| `cyanotype-blueprint` | 151 | `#064F6E · #064F6E · #F99D1B · #F5ECC2` | `El Messiri` + `Estedad` | زنگِ شیشه‌ای + شب و جیرجیرک، مداد | ظاهر شدنِ چاپ در نور؛ راه‌ها با خط‌چین کشیده می‌شوند | `film/room-fa.mp4` |
+
+**دستور ساخت:** دو تصویر از یک صحنه بساز (پیش و پس از تغییر) و دوربین را میانشان حرکت بده؛ تغییر خودش مفهوم را نشان می‌دهد. جزئیات و پرامپت‌های کامل در `daneshsara/build/films/craft/README.md` است.
+
+**بررسی خودکار:** `python3 daneshsara/build/films/craft/check.py` اگر دو ویدیوی پشت‌سرهمِ آن پوشه سبک، پالت، فونت یا صدای یکسان داشته باشند، یا متن کم‌کنتراست باشد، خطا می‌دهد.
 
 ---
 
@@ -119,3 +134,4 @@
 | --- | --- | --- |
 | `1.0` | `2026-12-26` | ایجاد نسخهٔ اولیه با ۱۶ سبکِ بصری (۸ پایه + ۸ نسل دوم)، پالت‌های ۴رنگی، جفت‌فونت‌های فارسی، لایهٔ صوتی دولایه (Music + Foley)، لینک‌های مرجع رایگان و قانونِ عدم‌تکرار. |
 | `1.1` | `2026-12-26` | افزودن بخش جامعِ **استایل‌های طراحی UI/UX** (۶ سیستمِ طراحیِ متمایز برای صفحات و ابزارهای دانش‌سرا، اصولِ UX فارسیِ RTL و ۶ لینک مرجعِ UI/UX). |
+| `1.2` | `2026-12-26` | چهار پکیجِ دوم با پالت‌های واقعیِ سانزو وادا، جفت‌فونت‌ها و صداهای ضبط‌شدهٔ تازه؛ روشِ «دو تصویر از یک صحنه»؛ بررسیِ خودکارِ عدم‌تکرار؛ و جابه‌جاییِ رنگِ متن در `bauhaus-poster`، `ceramic-tile` و `modern-ukiyoe` (همان چهار رنگ)، چون متنِ زرد روی زمینهٔ روشن خوانده نمی‌شد. |
