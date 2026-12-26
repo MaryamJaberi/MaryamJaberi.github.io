@@ -65,6 +65,8 @@
 ---
 
 ## بخش ۳ · فایل‌های مرجعِ این سیستم
-- `daneshsara/core/cinema/youtube-queue.json`: صفِ آمادهٔ انتشار (تیتر، توضیحات، لینک‌های دانش‌سرا، کامنت پین‌شده، ساعت پیشنهادی).
+- `daneshsara/core/cinema/LEARNINGS.md`: دانش‌نامهٔ زندهٔ یادگیری از بازخوردها و کامنت‌های یوتیوب (مشترکِ Antigravity و Claude — خواندنِ اجباری پیش از ساخت هر ویدیوی جدید).
+- `daneshsara/core/cinema/daily-youtube-reports.json`: گزارش‌های روزانهٔ کانال و هر ۴ پلی‌لیست.
+- `daneshsara/core/cinema/master-youtube-queue.json`: صفِ یکپارچهٔ انتشار (تیتر، توضیحات، منبع، لینک‌های دانش‌سرا، پلی‌لیست و وضعیت انتشار).
 - `daneshsara/core/cinema/experiment-ledger.json`: دفترچهٔ ثبتِ آزمایش‌ها، آمار هفتگی و نقدِ خود و نقدِ طرزِ فکر.
-- `daneshsara/core/cinema/README.md`: راهنمای تولیدِ کم‌توکنِ مشترکِ Antigravity و Claude.
+- `daneshsara/core/cinema/STYLE_BIBLE.md` و `README.md`: کتابچهٔ سبک‌شناسی، سینستزیا و الگوی روایتِ ۴ پرده‌ایِ مشترکِ Antigravity و Claude.
