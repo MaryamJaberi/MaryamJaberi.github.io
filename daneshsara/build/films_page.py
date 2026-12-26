@@ -34,6 +34,25 @@ for k in ORDER:
 <p>{two(E(y['fa'][1]), E(y['en'][1]))}</p><a class="go" href="../{HOME[k]}">{two('بیشتر دربارهٔ این مفهوم ←', 'Read more (in Persian) →')}</a>
 <details><summary>{two('متن ویدیو', 'Transcript')}</summary>{two(E(lines(k, 0)), E(lines(k, 1)), 'p')}</details></article>
 '''
+# Append all rendered Daneshsara Cinema Persian MP4 episodes right alongside them
+cine_path = os.path.join(R, 'core', 'cinema-episodes.json')
+cine_count = 0
+if os.path.exists(cine_path):
+    for ep in json.load(open(cine_path, encoding='utf-8')).get('episodes', []):
+        slug = ep['slug']
+        if not os.path.exists(os.path.join(R, 'film', f'{slug}-fa.mp4')):
+            continue
+        cine_count += 1
+        T = sum(sc.get('dur', 10) for sc in ep.get('scenes', [])) or 35
+        target = (ep.get('targetPage') or '../psy/').replace('../', '')
+        topic = (ep.get('layer') or 'روان‌شناسی').split('·')[-1].strip()
+        poster_attr = f' poster="{slug}-fa.jpg"' if os.path.exists(os.path.join(R, 'film', f'{slug}-fa.jpg')) else ''
+        transcript = ' '.join((sc.get('line', '') + ' ' + sc.get('sub', '')).strip() for sc in ep.get('scenes', []))
+        cards += f'''<article class="f" id="{slug}"><video controls playsinline preload="none"{poster_attr} src="{slug}-fa.mp4" aria-label="{E(ep['title'])}"></video>
+<h2>{E(ep['title'])}</h2><span class="w">{E(topic)} · {fa(T)} ثانیه</span>
+<p>{E(ep.get('subtitle', ''))}</p><a class="go" href="../{E(target)}">بیشتر دربارهٔ این مفهوم ←</a>
+<details><summary>متن ویدیو</summary><p>{E(transcript)}</p></details></article>
+'''
 page = f'''<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
