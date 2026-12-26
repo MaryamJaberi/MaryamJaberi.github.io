@@ -9,11 +9,12 @@
 | `art/` | دو تصویر برای هر ویدیو: پیش و پس از تغییر |
 | `craft.js` | کشیدن هر لحظه روی بوم؛ پیش‌نمایش: `craft.html?c=less` از یک سرور محلی |
 | `score.py` | موسیقی (ساخته‌شده) و صدای واقعی (`snd/`، مجوز CC0) |
+| `notes/` | فهرست نُت‌ها که `score.py` می‌نویسد و `craft.js` از رویش تصویر را تکان می‌دهد؛ دستی ویرایش نکن |
 | `check.py` | قانون عدم‌تکرار؛ با `--prompts` پرامپت کامل تصویرها را هم می‌نویسد |
 
 ## افزودن یک ویدیو
 1. سبکی انتخاب کن که با ویدیوی قبلی فرق دارد. اگر در `packages.json` نیست، اضافه‌اش کن و در `STYLE_BIBLE.md` ثبت کن.
 2. دو تصویر 9:16 بدون نوشته بساز و در `art/<id>-1.jpg` و `-2.jpg` بگذار.
-3. یک مدخل در `films.json`، یکی در `../youtube.json` و یک سطر در `../places.json` بنویس.
-4. `python3 check.py` سپس `python3 score.py out` و `node render.cjs out <id>`. برای دیدن چند لحظه: `node render.cjs out <id> 2,10,30`.
+3. یک مدخل در `films.json` (کلید `syn` می‌گوید صدا و تصویر چطور به هم وصل‌اند؛ جدولش در STYLE_BIBLE بخش ۴ است)، یکی در `../youtube.json` و یک سطر در `../places.json` بنویس.
+4. `python3 check.py` سپس `python3 score.py out` (اول صدا، چون نُت‌ها را برای تصویر می‌نویسد) و `node render.cjs out <id>`. برای دیدن چند لحظه: `node render.cjs out <id> 2,10,30`.
 5. نسخهٔ 720p و پوستر را در `film/` بگذار، بعد `python3 build/films_page.py` و `python3 build/youtube_master_queue.py`.
