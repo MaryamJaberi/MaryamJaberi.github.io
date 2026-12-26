@@ -51,7 +51,7 @@ FILMS.pedestal = {
   T: 35.5, accent: "#f3c667", coat: GOLD, hair: "short", name: ["ستایش یا گرما؟", "Praise or warmth?"], topic: "psy",
   def: ["«تو از همه بهتری» با «دوستت دارم» یکی نیست.", "“You're better than everyone” is not the same as “I love you”."],
   src: ["بروملمن و همکاران، ۲۰۱۵، پژوهش طولی روی ۵۶۵ کودک. این یک عامل است، نه همهٔ ماجرا.", "Brummelman et al., 2015, a longitudinal study of 565 children. One factor, not the whole story."],
-  cap: [[.4, 3.2, "دو کودک.\nدو جور دوست داشتن.", "Two children.\nTwo ways of being loved."], [9.8, 13, "هر بار بالاتر.\nهر بار تنهاتر.", "Higher each time.\nLonelier each time."], [13.5, 16.6, "و حالا می‌ترسد\nپایین بیفتد.", "And now they are\nafraid of falling."], [23.8, 28.6, "یکی باید همیشه\nبالاتر باشد.\nدیگری فقط باید باشد.", "One must always be above.\nThe other can simply be."]],
+  cap: [[.4, 3.2, "دو کودک.\nدو جور دوست داشتن.", "Two children.\nTwo ways of being loved."], [9.8, 13, "هر بار بالاتر.\nهر بار تنهاتر.", "Higher each time.\nLonelier each time."], [13.5, 16.6, "و حالا می‌ترسد\nپایین بیفتد.", "And now they are\nafraid of falling."], [23.8, 28.6, "به‌جای «تو بهترینی» بگو:\n«دوستت دارم،\nحتی وقتی نشد.»", "One must always be above.\nThe other can simply be."]],
   music: { ch: WARM, warm: 17.4, dyn: [[0, .6], [13, .4], [18, .9], [35, .8]] },
   cues: [[4, "pop"], [6, "pop"], [8, "pop"], [13.8, "low"], [15, "heart"], [18.2, "thump"], [20, "warm"], [22, "chime"]],
   draw(t) {
@@ -71,7 +71,7 @@ FILMS.glass = {
   T: 35, accent: "#a6d98b", coat: PLUM, hair: "long", name: ["کنترل به اسم دلسوزی", "Control that calls itself care"], topic: "psy",
   def: ["از خودت بپرس: کنار من قوی‌تر می‌شود یا وابسته‌تر؟", "Ask yourself: next to me, do they grow stronger or more dependent?"],
   src: ["محک استقلال، الهام از اریک فروم، «هنر عشق ورزیدن»، ۱۹۵۶", "The independence test, after Erich Fromm, The Art of Loving, 1956"],
-  cap: [[.4, 3, "دوستش داشتی.", "You loved it."], [3.6, 6.4, "باد آمد. ترسیدی.", "The wind came.\nYou got scared."], [7, 10, "رویش شیشه گذاشتی.\nاسمش را گذاشتی محافظت.", "You put glass over it.\nYou called it protection."], [12.4, 15.6, "قد کشید.\nشیشه نکشید.", "It grew.\nThe glass didn't."], [16.2, 19.4, "کنار تو قوی‌تر می‌شود\nیا کوچک‌تر؟", "Next to you, does it\ngrow or shrink?"], [21.2, 23.8, "باد هنوز هست.", "The wind is still there."], [24.4, 28.2, "ولی حالا ریشه دارد.\nو تو هنوز کنارشی.", "But now it has roots.\nAnd you're still beside it."]],
+  cap: [[.4, 3, "نهالی را\nدوست داشتی.", "You loved it."], [3.6, 6.4, "باد آمد. ترسیدی.", "The wind came.\nYou got scared."], [7, 10, "رویش شیشه گذاشتی.\nاسمش را گذاشتی محافظت.", "You put glass over it.\nYou called it protection."], [12.4, 15.6, "قد کشید.\nشیشه نکشید.", "It grew.\nThe glass didn't."], [16.2, 19.4, "حالا به‌جای نهال،\nبچه‌ات یا همسرت را\nبگذار.", "Next to you, does it\ngrow or shrink?"], [21.2, 23.8, "باد هنوز هست.", "The wind is still there."], [24.4, 28.2, "ولی حالا ریشه دارد.\nو تو هنوز کنارشی.", "But now it has roots.\nAnd you're still beside it."]],
   music: { ch: WARM, warm: 20.4, dyn: [[0, .7], [8, .5], [16, .35], [21, 1], [35, .8]] },
   cues: [[3.6, "whoosh"], [7.6, "chime"], [12.6, "low"], [16.4, "heart"], [17.6, "heart"], [20, "rise"], [21.4, "whoosh"], [22.4, "chime"]],
   draw(t) {

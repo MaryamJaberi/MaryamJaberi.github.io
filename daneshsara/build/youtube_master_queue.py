@@ -22,6 +22,8 @@ ORDER_19 = [
 BANNED_TAGS = {'رابطه سمی'}
 CRISIS_SLUGS = {'gaslight', 'narcissism', 'maybe', 'quarrel', 'roles', 'glass', 'line', 'guilt-collage', 'body-alarm'}
 
+REPLACED = {'cave': 'shadows', 'neighbours': 'lunch'}   # نسخهٔ تازهٔ همان مفهوم؛ نسخهٔ قدیمی فقط برای سابقهٔ انتشار در صف می‌ماند
+
 PLAYLISTS = {
     'relations': 'روابط، کنترل و مرزبندیِ سالم',
     'brain': 'مغز، حافظه، عادت و سوگیری‌ها',
@@ -45,7 +47,7 @@ SLUG_PLAYLIST = {
     'loop': 'resilience', 'step': 'resilience', 'rumination-worry': 'resilience',
     'inner-critic-compassion': 'resilience', 'trauma-resilience': 'resilience',
     'less': 'brain', 'middle': 'brain', 'fresh': 'brain', 'room': 'brain',
-    'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'trade-dopamine': 'society',
+    'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'shadows': 'society', 'lunch': 'society', 'trade-dopamine': 'society',
     'social-trust-iran': 'society',
 }
 
@@ -87,7 +89,7 @@ def main():
     items = []
     # 1. All 19 ready HTTPS .mp4 films; the one-style-each craft films (Persian only) are appended after the cinema episodes
     PK = json.load(open(os.path.join(HERE, 'films', 'craft', 'packages.json'), encoding='utf-8'))
-    craft = {k: {'T': v['T'], 'src': [v['src']], 'topic': 'psy', 'style': PK[v['style']]['bible']} for k, v in json.load(open(os.path.join(HERE, 'films', 'craft', 'films.json'), encoding='utf-8')).items() if k != '_'}
+    craft = {k: {'T': v['T'], 'src': [v['src']], 'topic': home[k].split('/')[0], 'style': PK[v['style']]['bible']} for k, v in json.load(open(os.path.join(HERE, 'films', 'craft', 'films.json'), encoding='utf-8')).items() if k != '_'}
     meta19.update(craft); craft_items = []
     for slug in ORDER_19 + list(craft):
         y = yt19[slug]
@@ -95,7 +97,7 @@ def main():
         title = y['fa'][0].strip()
         if '#Shorts' not in title and len(title) <= 91:
             title = f"{title} #Shorts"
-        target_rel = home.get(slug, 'psy/')
+        target_rel = home.get(REPLACED.get(slug, slug), 'psy/')
         target_url = BASE + target_rel
         dur = round(m['T'])
         src_fa = (m.get('src') or [''])[0].strip()
@@ -132,6 +134,8 @@ def main():
             'status': 'queued',
         }
         rec.update(prev_map.get(item_id, {}))
+        if slug in REPLACED: rec['replacedBy'] = f'film-{REPLACED[slug]}'
+        if slug in REPLACED and rec['status'] == 'queued': rec['status'] = 'replaced'   # دیگر منتشر نشود
         if slug in craft: rec['style'] = craft[slug]['style']
         (craft_items if slug in craft else items).append(rec)
 
