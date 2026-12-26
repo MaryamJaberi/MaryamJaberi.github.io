@@ -27,7 +27,10 @@
 1. فایل‌های `episodes/*.json` را که `"artStatus": "needs-art"` دارند می‌خواند.
 2. با ابزار `image-generator` هر ۴ فریم را **در یک نوبت به‌صورت موازی** تولید می‌کند.
 3. تصاویر را در `daneshsara/core/media/cinema/<slug>/s1.jpg..s4.jpg` می‌گذارد و `artStatus` را به `"ready"` تغییر می‌دهد.
-4. `python daneshsara/build/cinema_build.py` را اجرا می‌کند (خودکار تصاویر را به `720×1280` بهینه می‌کند و `core/cinema-episodes.json` را می‌سازد)، گیت QA را می‌زند و پوش می‌کند.
+4. `node daneshsara/build/render_cinema_mp4.mjs <slug>` و سپس `python daneshsara/build/cinema_build.py` را اجرا می‌کند:
+   - فایل `.mp4` فارسی (`film/<slug>-fa.mp4`) را می‌سازد،
+   - خودکار `film/index.html` (گالری یکپارچهٔ همهٔ ویدیوها)، `core/cinema-episodes.json` (پخش خودکار کنار صفحهٔ مرتبط از طریق `core/cinema-embed.js`) و `master-youtube-queue.json` (صف یوتیوب و پلی‌لیست‌ها) را همگام می‌کند.
+   - **قانون مشترک برای هر دو مسیر (ویدیوهای `build/films/` کلاد و ویدیوهای `core/cinema/episodes/`):** همهٔ ویدیوها باید صددرصد فارسی باشند، نام استایل در رابط کاربری عمومی نمایش داده نشود، دکمهٔ ضبط یوتیوب فقط در حالت `?studio=1` باشد، و هر ویدیو هم در `film/index.html` و هم کنار صفحهٔ محتواییِ مرتبطش نمایش داده شود.
 
 ---
 

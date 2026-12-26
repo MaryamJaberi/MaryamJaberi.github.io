@@ -45,6 +45,7 @@ function injectStyles() {
 .ds-ce-stage{display:none;justify-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line,var(--rule,#e5e1d8))}
 .ds-ce-stage.open{display:grid}
 .ds-ce-frame{width:min(100%,340px);height:668px;border:0;border-radius:14px;background:var(--paper,#f7f4ef);overflow:hidden}
+.ds-ce-vid{width:min(100%,320px);aspect-ratio:9/16;border-radius:14px;background:#15121c;display:block}
 @media(max-width:560px){.ds-ce-top{align-items:flex-start}.ds-ce-th{width:66px;height:106px}}
 `;
   document.head.appendChild(st);
@@ -104,8 +105,14 @@ function mount(ep) {
     open = !open;
     if (open) {
       stage.classList.add("open");
-      stage.innerHTML = `<iframe class="ds-ce-frame" src="${esc(embedUrl)}" title="${esc(ep.title)}" allow="autoplay" loading="lazy"></iframe>
+      if (ep.mp4) {
+        const mp4Url = ROOT + ep.mp4;
+        stage.innerHTML = `<video class="ds-ce-vid" controls autoplay playsinline${thumb ? ` poster="${esc(thumb)}"` : ""} src="${esc(mp4Url)}" aria-label="${esc(ep.title)}"></video>
+        <button type="button" class="ds-ce-btn" data-ce-toggle="1">✕ بستن ویدیو</button>`;
+      } else {
+        stage.innerHTML = `<iframe class="ds-ce-frame" src="${esc(embedUrl)}" title="${esc(ep.title)}" allow="autoplay" loading="lazy"></iframe>
         <button type="button" class="ds-ce-btn" data-ce-toggle="1">✕ بستن پخش‌کننده</button>`;
+      }
       if (toggleBtn) toggleBtn.textContent = "✕ بستن ویدیو";
     } else {
       stage.classList.remove("open");

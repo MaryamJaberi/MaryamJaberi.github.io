@@ -69,7 +69,7 @@ page = f'''<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ویدیوهای یک‌دقیقه‌ای: مفهوم‌ها را حس کن | دانش‌سرا</title>
-<meta name="description" content="{fa(len(ORDER) + len(C))} ویدیوی کوتاه از روان‌شناسی، جامعه‌شناسی و فلسفه: گازلایتینگ، حافظهٔ کاذب، نشخوار فکری، تمثیل غار و مفهوم‌های دیگر، طوری که خودت تجربه‌شان کنی.">
+<meta name="description" content="{fa(len(ORDER) + len(C) + cine_count)} ویدیوی کوتاه از روان‌شناسی، جامعه‌شناسی و فلسفه: گازلایتینگ، حافظهٔ کاذب، اعتیاد، نشخوار فکری، شفقت به خود، اعتماد اجتماعی، تاب‌آوری و مفهوم‌های دیگر، طوری که خودت تجربه‌شان کنی.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>{css}</style>
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">

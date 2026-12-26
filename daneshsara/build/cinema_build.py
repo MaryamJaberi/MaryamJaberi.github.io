@@ -77,6 +77,8 @@ def main():
                     sc['img'] = ''
                     has_all = False
         data['artReady'] = bool(has_all and len(data.get('scenes', [])) > 0)
+        mp4_rel = f'film/{slug}-fa.mp4'
+        data['mp4'] = mp4_rel if os.path.exists(os.path.join(R, mp4_rel)) else ''
         eps.append(data)
 
     eps.sort(key=lambda x: (x.get('order', 999), x.get('slug', '')))
@@ -144,6 +146,12 @@ def main():
 
     ready = sum(1 for e in public_eps if e.get('artReady'))
     print(f'Cinema compiled: {len(public_eps)} episodes ({ready} art-ready, {len(public_eps)-ready} waiting-for-art) -> core/cinema-episodes.json & core/cinema/youtube-queue.json')
+    # Auto-sync unified film/index.html gallery & master-youtube-queue.json so every video appears everywhere automatically
+    import subprocess
+    for script in ('films_page.py', 'youtube_master_queue.py'):
+        sp = os.path.join(HERE, script)
+        if os.path.exists(sp):
+            subprocess.run([sys.executable, sp], check=False)
 
 if __name__ == '__main__':
     main()
