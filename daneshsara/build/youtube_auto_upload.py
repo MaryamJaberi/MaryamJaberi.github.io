@@ -153,8 +153,16 @@ def verify_channel(access_token):
     sn = c.get("snippet", {})
     return f"{sn.get('title')} ({sn.get('customUrl')}) [id={c.get('id')}]"
 
-def upload_mp4(access_token, mp4_path, item, privacy="public"):
+def upload_mp4(access_token, mp4_path, item, privacy="public", publish_at=""):
     file_size = os.path.getsize(mp4_path)
+    status_obj = {
+        "privacyStatus": "private" if publish_at else privacy,
+        "embeddable": True,
+        "publicStatsViewable": True,
+        "selfDeclaredMadeForKids": False,
+    }
+    if publish_at:
+        status_obj["publishAt"] = publish_at
     meta = {
         "snippet": {
             "title": item["title"][:100],
@@ -164,12 +172,7 @@ def upload_mp4(access_token, mp4_path, item, privacy="public"):
             "defaultLanguage": item.get("language", "fa"),
             "defaultAudioLanguage": item.get("language", "fa"),
         },
-        "status": {
-            "privacyStatus": privacy,
-            "embeddable": True,
-            "publicStatsViewable": True,
-            "selfDeclaredMadeForKids": False,
-        },
+        "status": status_obj,
     }
     init_url = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
     _, hdrs, _ = http_json(
@@ -236,6 +239,7 @@ def main():
     ap.add_argument("--next", action="store_true", help="Upload next queued video and add to playlist")
     ap.add_argument("--slug", default="", help="Upload a specific slug from master-youtube-queue.json")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--publish-at", default="", help="Optional ISO-8601 UTC schedule time (e.g. 2026-12-27T18:00:00Z)")
     args = ap.parse_args()
 
     if args.auth:
@@ -263,12 +267,13 @@ def main():
         print("DRY_RUN_OK (pass --next to upload live).")
         return
 
-    res = upload_mp4(token, mp4_path, item, privacy=args.privacy)
+    res = upload_mp4(token, mp4_path, item, privacy=args.privacy, publish_at=args.publish_at)
     vid = res.get("id")
     if not vid:
         raise RuntimeError(f"Upload response missing video id: {res}")
     short_url = f"https://youtube.com/shorts/{vid}"
-    print(f"UPLOADED_OK: {short_url} (privacy={args.privacy})")
+    actual_priv = (res.get("status") or {}).get("privacyStatus", args.privacy)
+    print(f"UPLOADED_OK: {short_url} (privacy={actual_priv}, publishAt={args.publish_at or 'NOW'})")
 
     if item.get("playlistId"):
         try:
@@ -277,10 +282,14 @@ def main():
         except Exception as ex:
             print(f"WARN_PLAYLIST: {ex}")
 
-    item["status"] = "published"
+    if args.publish_at:
+        item["status"] = "scheduled"
+        item["scheduledFor"] = args.publish_at
+    else:
+        item["status"] = "published"
+        item["publishedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     item["youtubeVideoId"] = vid
     item["youtubeUrl"] = short_url
-    item["publishedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     q["counts"]["published"] = sum(1 for x in q["items"] if x.get("status") == "published")
     q["counts"]["scheduled"] = sum(1 for x in q["items"] if x.get("status") == "scheduled")
     json.dump(q, open(QUEUE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
