@@ -135,14 +135,16 @@ def main():
         if slug in craft: rec['style'] = craft[slug]['style']
         (craft_items if slug in craft else items).append(rec)
 
-    # 1b. Claude's new Persian-only Craft films (build/films/craft/films.json)
+    # 1b. Claude's new Persian-only Craft films (build/films/craft/films.json) — deduplicated against items above
+    seen_slugs = {it['slug'] for it in items}
     craft_path = os.path.join(HERE, 'films', 'craft', 'films.json')
     if os.path.exists(craft_path):
         craft = {k: v for k, v in json.load(open(craft_path, encoding='utf-8')).items() if k != '_'}
         for slug, cf in craft.items():
             mp4_path = os.path.join(R, 'film', f'{slug}-fa.mp4')
-            if not os.path.exists(mp4_path) or slug not in yt19:
+            if slug in seen_slugs or not os.path.exists(mp4_path) or slug not in yt19:
                 continue
+            seen_slugs.add(slug)
             y = yt19[slug]
             title = y['fa'][0].strip()
             if '#Shorts' not in title and len(title) <= 91:
