@@ -4,159 +4,95 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>هستهٔ ۵ نفره، ۳۰ نقش سازنده و ۱۰ نهادِ مدنیِ نساخته | ویکی سیمرغ | دانش‌سرا</title>
+<title>گروه پنج‌نفره | سیمرغ | دانش‌سرا</title>
 <meta name="description" content="کارگاه سازماندهی افقی بدون فردمحوری: سازندهٔ هستهٔ ۵ نفره، ۳۰ نقش سازنده با گامِ امن امروز تا ۱۰۰ روز اول، و چک‌لیست ۱۰ نهاد مدنی نساخته متصل به لایهٔ ۴.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <link rel="stylesheet" href="../core/fonts/fonts.css">
 <style>
-:root{--c:#B07A22;--teal:#0A6B60;--ok:#2F6B4F;--err:#9F1239}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);overflow-x:clip}
-main{padding-block:var(--s5) var(--s12)}
+*{box-sizing:border-box}body{margin:0}
 h1,h2,h3{font-family:"Markazi Text",var(--font);line-height:1.28}
-h1{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:var(--s2) 0 var(--s2)}
-.lead{color:var(--ink-2);max-width:70ch;line-height:1.9;margin:0 0 var(--s4);font-size:.96rem}
-
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.tab{font:inherit;font-size:.88rem;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-2)}
-.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
-.panel[hidden]{display:none}
-
-.safety-banner{
-  padding:12px 16px;border-radius:14px;margin:0 0 16px;
-  border:1.5px solid color-mix(in srgb,var(--ok) 45%,var(--line));
-  background:color-mix(in srgb,var(--ok) 7%,var(--surface));font-size:.85rem;line-height:1.85;
-}
-.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--s4)}
-.flt button{font:inherit;font-size:.86rem;min-height:38px;padding:5px 14px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
-.flt button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;font-weight:650}
-
-.squad-box{margin:0 0 18px;padding:16px 18px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--surface));display:grid;gap:10px}
-.squad-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.squad-head h2{margin:0;font-size:1.3rem}
-.squad-slots{display:flex;flex-wrap:wrap;gap:6px}
-.slot{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:650;background:var(--surface);border:1px solid var(--line-strong)}
-.slot button{border:0;background:none;color:var(--ink-3);cursor:pointer;font-weight:800;padding:0 2px}
-.slot.empty{border-style:dashed;color:var(--ink-3);font-weight:400}
-.sq-meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}
-.sq-m{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem}
-.sq-m b{display:block;font-size:.95rem;color:var(--c)}
-.sq-btn{font:inherit;font-size:.82rem;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--c);background:var(--c);color:#fff;cursor:pointer}
-.sq-btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
-
-.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:18px;align-items:start}
-@media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}}
-.fam{margin:0 0 var(--s4)}.fam h2{font-size:1.1rem;margin:0 0 8px;color:var(--k)}
-.bs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.b{font:inherit;text-align:start;display:grid;gap:4px;padding:11px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--k);background:var(--surface);color:var(--ink);cursor:pointer;line-height:1.55;min-height:82px;align-content:start}
-.b b{font-size:.92rem}.b small{color:var(--ink-3);font-size:.75rem}
-.b[aria-pressed=true]{box-shadow:0 0 0 2px var(--k)}
-.b.off{opacity:.3}
-.card{position:sticky;top:56px;padding:18px;border-radius:16px;border:2px solid var(--k,var(--c));background:var(--surface);display:grid;gap:10px;line-height:1.8;max-height:calc(100vh - 70px);overflow:auto}
-@media (max-width:900px){.card{position:static;max-height:none}}
-.card h2{margin:0;font-size:1.45rem;color:var(--k)}
-.card .goal{font-size:1rem;font-weight:700}
-.st{padding:10px 12px;border-radius:12px;background:var(--surface-subtle);border-inline-start:4px solid var(--k);font-size:.9rem}
-.st small{display:block;color:var(--ink-3);font-size:.75rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips a,.chips span{font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--ink-2);text-decoration:none}
-.chips a:hover{border-color:var(--k);color:var(--k)}
-.card h3{margin:6px 0 0;font-size:.86rem;color:var(--ink-3);font-weight:700}
-.card ul{margin:0;padding-inline-start:18px;font-size:.86rem;color:var(--ink-2)}
-.trap-box{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#9F1239 7%,var(--paper));border-inline-start:4px solid #9F1239;font-size:.83rem;line-height:1.8}
-.gift-box{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#2F6B4F 8%,var(--paper));border-inline-start:4px solid #2F6B4F;font-size:.83rem;line-height:1.8}
-.src-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.src-pill{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);text-decoration:none}
-.src-pill b{color:var(--ink)}
-
-/* Tab 2: 10 Unbuilt Civic Institutions */
-.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.inst-card{
-  padding:15px 17px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--teal);
-  background:var(--surface);display:grid;gap:6px;font-size:.86rem;line-height:1.8;
-}
-.inst-card b{font-size:1rem;color:var(--ink)}
-.inst-card small{font-size:.74rem;font-weight:700;color:var(--teal)}
-.inst-card .test{padding:8px 10px;border-radius:10px;background:var(--paper);font-size:.8rem;color:var(--ink-2)}
+.panel[hidden]{display:none}.panel h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 8px}
+.rd{max-width:66ch;line-height:1.95;margin:0 0 18px}.after{margin-top:26px}
+.lnk{font:650 .92rem/1.5 var(--font);background:none;border:0;padding:0;color:var(--sm-teal);cursor:pointer;min-height:44px}.lnk:hover{text-decoration:underline}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.seat{min-height:104px;border-radius:16px;border:2px dashed var(--line-strong);display:grid;place-items:center;text-align:center;padding:10px;color:var(--ink-3);font-size:.92rem;line-height:1.6}
+.seat.on{border:0;background:var(--k);color:#fff;font-weight:700;font-size:1rem;position:relative;cursor:pointer;font-family:var(--font)}
+.seat.on small{display:block;color:#fff;font-weight:400;font-size:.82rem;opacity:.85}
+.chk{display:flex;flex-wrap:wrap;gap:6px 28px;margin:18px 0 6px;font-size:.95rem}
+.chk span{color:var(--ink-3)}.chk span.ok{color:var(--sm-ok);font-weight:700}
+#sqAdvice{margin:0;max-width:70ch;line-height:1.95}
+.tbtn{display:flex;gap:22px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px 52px;align-items:start;margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+.only{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:.94rem;cursor:pointer}.only input{width:20px;height:20px;accent-color:var(--sm-ac)}
+.fam{display:grid;grid-template-columns:138px minmax(0,1fr);gap:8px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.fam h3{font:700 .94rem/1.6 var(--font);color:var(--k);margin:8px 0 0}
+.bs{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:600 .93rem/1.4 var(--font);min-height:42px;padding:7px 14px;border-radius:11px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+.b:hover,.b[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.b.in{background:var(--k);border-color:var(--k);color:#fff}.b.off{display:none}
+.role{position:sticky;top:64px;border-inline-start:4px solid var(--k);padding-inline-start:22px;scroll-margin-top:60px}
+.role h2{font-size:1.9rem;margin:0 0 4px;color:var(--k)}.role .goal{font-size:1.04rem;margin:0 0 14px;line-height:1.85}
+.role dl{margin:16px 0}.role dt{font-size:.86rem;font-weight:700;color:var(--k)}.role dd{margin:0 0 12px;line-height:1.85}
+.role ul{margin:0;padding-inline-start:18px;font-size:.94rem;line-height:1.9}.role p{font-size:.94rem;line-height:1.9;margin:0 0 8px}
+.links{display:grid;gap:2px}.links a{min-height:34px;display:flex;align-items:center;font-size:.93rem}
+@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr)}.role{position:static}.fam{grid-template-columns:minmax(0,1fr)}.fam h3{margin:0}}
+@media(max-width:640px){.seats{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.seat{grid-column:span 2;min-height:84px;font-size:.86rem!important;padding:6px}.seat:nth-child(n+4){grid-column:span 3}}
 </style>
 <link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
 <body data-ds-disc="soc">
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>هستهٔ ۵ نفره، ۳۰ نقش سازنده و ۱۰ نهادِ مدنیِ نساخته</b></span></nav><script src="../core/nav.js" defer></script>
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>گروه پنج‌نفره</b></span></nav><script src="../core/nav.js" defer></script>
 <main class="wrap" id="main">
-  <h1>هستهٔ ۵ نفره، ۳۰ نقش سازنده و ۱۰ نهادِ مدنیِ نساخته</h1>
-  <p class="lead">به‌جای سازمان‌های هرمیِ آسیب‌پذیر و انتظار برای یک منجی، کنش جمعیِ پایدار از حلقه‌های افقیِ ۵ نفره و نهادهای مستقل ساخته می‌شود. اینجا هم هستهٔ ۵ نفره‌ات را بچین و محکش بزن، هم ۱۰ نهادِ کلیدیِ نساخته را که مستقیماً به <a href="../sakht/constitution.html">قانون اساسی</a> و <a href="../sakht/fields.html">صندلی‌های لایهٔ ۴</a> وصل‌اند بشناس.</p>
+  <header class="sm-head">
+    <p class="q">پرسش ۴ · سهم من</p>
+    <h1>گروه پنج‌نفره‌ات را بچین</h1>
+    <p class="ans">گروهی که به یک نفر وابسته باشد، با رفتن همان یک نفر تمام می‌شود. پنج نفر با پنج توانایی متفاوت، دوام بیشتری دارند.</p>
+    <p class="do">اینجا اسم کسی را ننویس؛ فقط نقش‌ها را انتخاب کن. انتخابت با بستن صفحه پاک می‌شود.</p>
+  </header>
 
-  <div class="safety-banner">
-    <strong>🛡️ اصل اول (ایمنی پیش از هر چیز):</strong> هیچ انتخابی در این صفحه به هیچ سروری ارسال نمی‌شود. هرگز فهرستی از نام افراد (موافق یا مخالف) نگه ندار، نقش‌ها را به آدم‌های واقعی برچسب نزن، و اگر داخل ایران هستی فقط روی گام‌های قانونی، محلی و بی‌خطر بمان. برای ایمنی دیجیتال ← <a href="../core/literacy.html">سپر دیجیتال</a>.
+  <div class="tabs" role="tablist" aria-label="بخش‌های این صفحه">
+    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="squad">گروه من</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="unbuilt">ده نهادی که نداریم</button>
   </div>
 
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="squad">۱ · سازندهٔ هستهٔ ۵ نفره و ۳۰ نقش سازنده</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="unbuilt">۲ · ۱۰ نهادِ مدنیِ نساخته (کلید شکستن ۶ قفل)</button>
-  </div>
-
-  <!-- TAB 1: 5-PERSON HORIZONTAL CORE & 30 CONSTRUCTIVE ROLES -->
   <section class="panel" id="panel-squad">
-    <section class="squad-box" aria-label="سازنده هسته افقی ۵ نفره">
-      <div class="squad-head">
-        <div>
-          <h2>سازندهٔ «هستهٔ افقی ۵ نفره» (بدون فردمحوری)</h2>
-          <div style="font-size:.82rem;color:var(--ink-2)">۵ نقش مکمل از فهرست پایین انتخاب کن تا تاب‌آوری تیم را در برابر فرسودگی، شایعه و چالش‌های ۱۰۰ روز اول بسنجی:</div>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button type="button" class="sq-btn ghost" id="sqSample">چیدمان پیشنهادی</button>
-          <button type="button" class="sq-btn ghost" id="sqClear">پاک کردن</button>
-        </div>
-      </div>
-      <div class="squad-slots" id="sqSlots"></div>
-      <div class="sq-meters" id="sqMeters"></div>
-      <div id="sqAdvice" style="font-size:.84rem;line-height:1.8;color:var(--ink-2)"></div>
-      <div id="sqSources" class="src-row"></div>
-    </section>
-
-    <div class="flt">
-      <button type="button" id="fAll" aria-pressed="true">همهٔ ۳۰ نقش سازنده</button>
-      <button type="button" id="fOpen" aria-pressed="false">فقط ۱۲ نقشِ بدون نیاز به تخصص</button>
+    <div class="team">
+      <div class="seats" id="sqSlots"></div>
+      <div class="chk" id="sqMeters"></div>
+      <p id="sqAdvice" aria-live="polite"></p>
+      <div class="tbtn"><button type="button" class="lnk" id="sqSample">یک نمونه نشانم بده</button><button type="button" class="lnk" id="sqClear">از اول</button></div>
     </div>
-
     <div class="lay">
-      <div id="fams"></div>
-      <aside class="card" id="card" aria-live="polite"></aside>
-    </div>
-  </section>
-
-  <!-- TAB 2: 10 MISSING CIVIC INSTITUTIONS (RESCUED FROM e/ten-unbuilt-roles.json) -->
-  <section class="panel" id="panel-unbuilt" hidden>
-    <p class="lead">تحلیلِ ساختاریِ میز امروز نشان می‌دهد جامعه ۶ قفل دارد و دلیل اصلیِ پراکنده ماندن اکثریت، نبودنِ <strong>۱۰ نهادِ مدنیِ مستقل از اشخاص</strong> است. معیار هر نهاد این است که اگر بنیان‌گذارش کنار رفت، خودِ نهاد همچنان کار کند:</p>
-    <div class="inst-grid" id="instGrid"></div>
-    <div style="margin-top:18px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
-      <span style="font-size:.88rem">این ۱۰ نهاد دقیقاً پلِ میان لایهٔ سیمرغ و <a href="../sakht/fields.html">۱۵ صندلی تخصصی لایهٔ ۴</a> هستند.</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="sq-btn" href="../sakht/constitution.html" style="text-decoration:none">کارگاه قانون اساسی ساده ←</a>
-        <a class="sq-btn ghost" href="transitions.html" style="text-decoration:none">آزمایشگاه گذار و نقد ۹ جناح</a>
+      <div>
+        <h2>سی نقشی که هر جامعه لازم دارد</h2>
+        <label class="only"><input type="checkbox" id="fOpen"> فقط نقش‌هایی که تخصص نمی‌خواهد</label>
+        <div id="fams"></div>
       </div>
+      <aside class="role" id="card" aria-live="polite"></aside>
     </div>
   </section>
 
-  <section id="ds-story-finale" style="margin-top:28px">
-    <div data-ds-shelf data-scope="soc" data-title="منابع و متخصصانِ سازماندهی مدنی، نهادسازی و تاب‌آوری جمعی"></div>
+  <section class="panel" id="panel-unbuilt" hidden>
+    <h2>چرا پراکنده می‌مانیم؟</h2>
+    <p class="rd">چون این ده چیز را نداریم. هر کدام باید طوری ساخته شود که اگر سازنده‌اش رفت، خودش بماند. روی هر کدام بزن تا ببینی یعنی چه و از کجا بفهمیم کار می‌کند.</p>
+    <div id="instGrid"></div>
+    <p class="after">جای تخصصی این کارها: <a href="../sakht/fields.html">صندلی‌های متخصصان ←</a></p>
   </section>
 </main>
 
 <script src="assets/simorgh-sources.js"></script>
-<script src="../core/lib-shelf.js" defer></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 
 /* Tabs */
-document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-  document.querySelectorAll(".panel").forEach(p => { p.hidden = (p.id !== "panel-" + b.dataset.tab); });
-}));
+function openTab(n) {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x.dataset.tab === n)));
+  document.querySelectorAll(".panel").forEach(p => { p.hidden = (p.id !== "panel-" + n); });
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { openTab(b.dataset.tab); try { history.replaceState(null, "", "#tab-" + b.dataset.tab); } catch (_) {} }));
 
 /* 30 Constructive Roles (All plan.html dead links replaced with real Layer 1-4 & Hamyari bridges!) */
 const D = {
@@ -236,79 +172,49 @@ const FAM_META = {
 
 const KOF = {}; D.birds.forEach((f, i) => f[1].forEach(b => KOF[b] = FAM[i]));
 let sel = null, openOnly = false, squad = [];
-try { const sv = JSON.parse(localStorage.getItem("simorgh_rhizome_5") || "[]"); if (Array.isArray(sv)) squad = sv.filter(x => D.cards[x]).slice(0, 5); } catch (_) {}
-function saveSquad() { try { localStorage.setItem("simorgh_rhizome_5", JSON.stringify(squad)); } catch (_) {} }
+try { localStorage.removeItem("simorgh_rhizome_5"); } catch (_) {} /* دیگر چیزی روی دستگاه نمی‌ماند */
 function toggleSquad(b) {
-  const idx = squad.indexOf(b);
-  if (idx >= 0) squad.splice(idx, 1);
-  else if (squad.length < 5) squad.push(b);
-  saveSquad(); renderSquad(); card();
+  const i = squad.indexOf(b);
+  if (i >= 0) squad.splice(i, 1); else if (squad.length < 5) squad.push(b);
+  renderSquad(); list(); card();
 }
-
 function renderSquad() {
-  const slots = [];
-  for (let i = 0; i < 5; i++) {
-    if (squad[i]) slots.push(`<span class="slot" style="border-color:var(${KOF[squad[i]]})">${esc(squad[i])} <button type="button" data-rm="${esc(squad[i])}" aria-label="حذف">✕</button></span>`);
-    else slots.push(`<span class="slot empty">جای خالی ${i + 1}</span>`);
-  }
-  $("sqSlots").innerHTML = slots.join("");
-  const fams = new Set(squad.map(b => KOF[b])).size;
-  const openCnt = squad.filter(b => D.cards[b][5]).length;
-  const hasInst = squad.some(b => KOF[b] === "--fam-soc");
-  const hasCare = squad.some(b => KOF[b] === "--fam-psy" || KOF[b] === "--fam-hist");
-  const hasTruth = squad.some(b => KOF[b] === "--fam-hum");
-  const score = Math.min(100, squad.length * 10 + fams * 10 + (hasInst ? 10 : 0) + (hasCare ? 10 : 0) + (hasTruth ? 10 : 0) - (squad.length === 5 && fams <= 2 ? 20 : 0));
-  $("sqMeters").innerHTML = `
-    <div class="sq-m"><span>امتیاز تاب‌آوری افقی</span><b>${score} / ۱۰۰</b></div>
-    <div class="sq-m"><span>تنوع خانواده‌ها</span><b>${fams} از ۶ خانواده</b></div>
-    <div class="sq-m"><span>دسترسی عمومی</span><b>${openCnt} نقشِ بی‌نیاز از تخصص</b></div>
-    <div class="sq-m"><span>آمادگیِ ۱۰۰ روز اول</span><b>${hasInst && hasCare && hasTruth ? "متوازن ✓" : "ناقص"}</b></div>`;
-  const msgs = [];
-  if (!squad.length) msgs.push("روی هر نقش بزن و دکمهٔ «افزودن به هستهٔ ۵ نفره» را بزن (یا «چیدمان پیشنهادی» را امتحان کن).");
-  else {
-    if (squad.length < 5) msgs.push(`هنوز ${5 - squad.length} جای خالی در هسته داری.`);
-    if (!hasCare) msgs.push("⚠️ هشدار فرسودگی: هیچ «نگهبان جان» یا «سازندهٔ پیوند» نداری؛ هسته زیر فشار روانی سریع فرسوده می‌شود.");
-    if (!hasInst) msgs.push("⚠️ هشدار ۱۰۰ روز اول: هیچ «سازندهٔ نهاد» در هسته نیست؛ برای روز بعد به یک نقش حقوقی/نهادی نیاز داری.");
-    if (!hasTruth) msgs.push("⚠️ هشدار شایعه و سم‌پاشی: یک «راستی‌آزما» یا «پژوهشگر» اضافه کن تا عملیات روانی هسته را نپاشاند.");
-    if (squad.length === 5 && fams >= 4 && hasInst && hasCare && hasTruth) msgs.push("✅ عالی! این یک هستهٔ افقیِ متوازن است: هم امروزِ کم‌خطر را پوشش می‌دهد، هم ضدِ شایعه و فرسودگی است و هم در ۱۰۰ روز اول دوام می‌آورد.");
-  }
-  $("sqAdvice").textContent = msgs.join(" ");
-  if (window.SimorghSources && $("sqSources")) $("sqSources").innerHTML = window.SimorghSources.renderPillList(["sg-traps", "ds-civic", "im-dayafter", "psy-narc"], "");
+  $("sqSlots").innerHTML = [0,1,2,3,4].map(i => squad[i]
+    ? `<button type="button" class="seat on" style="--k:var(${KOF[squad[i]]})" data-rm="${esc(squad[i])}" aria-label="برداشتن ${esc(squad[i])}"><span>${esc(squad[i])}<small>برداشتن</small></span></button>`
+    : `<div class="seat">${i === squad.length ? "یک نقش از پایین انتخاب کن" : "خالی"}</div>`).join("");
+  const has = f => squad.some(b => f.includes(KOF[b]));
+  const care = has(["--fam-psy", "--fam-hist"]), inst = has(["--fam-soc"]), truth = has(["--fam-hum"]);
+  $("sqMeters").innerHTML = [[care, "کسی که از آدم‌ها مراقبت کند"], [truth, "کسی که جلوی شایعه را بگیرد"], [inst, "کسی که قانون و نهاد بسازد"]].map(([o, l]) => `<span class="${o ? "ok" : ""}">${o ? "✓" : "○"} ${l}</span>`).join("");
+  const miss = [[care, "زیر فشار زود خسته می‌شود"], [truth, "با یک شایعه از هم می‌پاشد"], [inst, "برای روز بعد برنامه‌ای ندارد"]].filter(x => !x[0]).map(x => x[1]);
+  $("sqAdvice").textContent = !squad.length ? "" : squad.length < 5 ? "" : miss.length ? `گروه پر است، ولی ${miss.join(" و ")}. یکی را بردار و نقش دیگری بگذار.` : "این گروه متعادل است: از خودش مراقبت می‌کند، فریب شایعه را نمی‌خورد و برای روز بعد هم به درد می‌خورد.";
 }
-
 function list() {
-  $("fams").innerHTML = D.birds.map((f, i) => `<div class="fam" style="--k:var(${FAM[i]})"><h2>${esc(f[0])}</h2><div class="bs">${f[1].map(b => { const c = D.cards[b]; const inSq = squad.includes(b); return `<button type="button" class="b${openOnly && !c[5] ? " off" : ""}" data-b="${esc(b)}" aria-pressed="${b === sel}"><b>${inSq ? "★ " : ""}${esc(b)}</b><small>${esc(c[0])}</small></button>`; }).join("")}</div></div>`).join("");
+  $("fams").innerHTML = D.birds.map((f, i) => `<div class="fam" style="--k:var(${FAM[i]})"><h3>${esc(f[0])}</h3><div class="bs">${f[1].map(b => `<button type="button" class="b${openOnly && !D.cards[b][5] ? " off" : ""}${squad.includes(b) ? " in" : ""}" data-b="${esc(b)}" aria-pressed="${b === sel}">${esc(b)}</button>`).join("")}</div></div>`).join("");
 }
 function card() {
-  const c = D.cards[sel], k = KOF[sel], fm = FAM_META[k] || {};
+  const c = D.cards[sel], k = KOF[sel], fm = FAM_META[k] || {}, inSq = squad.includes(sel);
   const tasks = D.tasks.filter(t => t[2] === sel), risks = D.risks.filter(r => r[2] === sel);
-  const inSq = squad.includes(sel);
   $("card").style.setProperty("--k", `var(${k})`);
   $("card").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <h2>${esc(sel)}</h2>
-      <button type="button" class="sq-btn${inSq ? " ghost" : ""}" id="btnToggleSq">${inSq ? "حذف از هسته ✕" : (squad.length >= 5 ? "هسته پر است (۵/۵)" : "+ افزودن به هستهٔ ۵ نفره")}</button>
-    </div>
-    <div class="goal">${esc(c[0])}</div>
-    <div class="chips">${c[1].map(x => `<a href="../iran/problems.html">${esc(x)}</a>`).join("")}${c[5] ? "<span>بدون نیاز به تخصص</span>" : "<span>با مهارت یا تخصص</span>"}<span>${esc(fm.dim || "")}</span></div>
-    <div class="st"><small>قدم امنِ همین امروز</small>${esc(c[2])}</div>
-    <div class="st"><small>روز تغییر</small>${esc(c[3])}</div>
-    <div class="st"><small>صد روز اول</small>${esc(c[4])}</div>
-    <div class="gift-box"><b>🌱 ظرفیت کلیدی:</b> ${esc(fm.gift || "")}</div>
-    <div class="trap-box"><b>⚠️ تلهٔ روان‌شناختی:</b> ${esc(fm.trap || "")}</div>
-    ${tasks.length ? `<h3>کارهای این نقش در روز بعد</h3><ul>${tasks.map(t => `<li>${esc(t[1])} <small>(${esc(t[0])})</small></li>`).join("")}</ul>` : ""}
-    ${risks.length ? `<h3>خطرهایی که این نقش مهار می‌کند</h3><ul>${risks.map(r => `<li><b>${esc(r[0])}:</b> ${esc(r[1])}</li>`).join("")}</ul>` : ""}
-    ${c[6].length ? `<h3>پیوند به لایه‌های ۱ تا ۴ و همیاری</h3><div class="chips">${c[6].map(l => `<a href="${l[1]}">${esc(l[0])} ←</a>`).join("")}</div>` : ""}`;
-  const b = $("btnToggleSq");
-  if (b) b.onclick = () => { if (inSq || squad.length < 5) { toggleSquad(sel); list(); } };
+    <h2>${esc(sel)}</h2>
+    <p class="goal">${esc(c[0])}</p>
+    <button type="button" class="sm-btn${inSq ? "" : " pri"}" id="btnToggleSq"${!inSq && squad.length >= 5 ? " disabled" : ""}>${inSq ? "از گروه بردار" : squad.length >= 5 ? "گروه پر است" : "به گروهم اضافه کن"}</button>
+    <dl><dt>همین امروز، بی‌خطر</dt><dd>${esc(c[2])}</dd><dt>روز تغییر</dt><dd>${esc(c[3])}</dd><dt>صد روز اول</dt><dd>${esc(c[4])}</dd></dl>
+    <details class="sm-more"><summary>بیشتر دربارهٔ این نقش</summary><div>
+      <p>${c[5] ? "تخصص لازم ندارد." : "مهارت یا تخصص می‌خواهد."}</p>
+      <p><b>به چه درد می‌خورد؟</b> ${esc(fm.gift || "")}</p><p><b>مراقب چه باشد؟</b> ${esc(fm.trap || "")}</p>
+      ${tasks.length ? `<ul>${tasks.map(t => `<li>${esc(t[0])}: ${esc(t[1])}</li>`).join("")}</ul>` : ""}
+      ${risks.length ? `<ul>${risks.map(r => `<li><b>${esc(r[0])}:</b> ${esc(r[1])}</li>`).join("")}</ul>` : ""}
+    </div></details>
+    ${c[6].length ? `<div class="links">${c[6].map(l => `<a href="${l[1]}">${esc(l[0].replace(/ \((لایهٔ [۰-۹]|همیاری)\)/, ""))} ←</a>`).join("")}</div>` : ""}`;
+  $("btnToggleSq").onclick = () => toggleSquad(sel);
 }
-function pick(b, scroll) { sel = b; try { history.replaceState(null, "", "#" + encodeURIComponent(b)); } catch (_) {} list(); card(); if (scroll && innerWidth < 900) $("card").scrollIntoView({behavior: "smooth", block: "start"}); }
+function pick(b, user) { sel = b; if (user) { try { history.replaceState(null, "", "#" + encodeURIComponent(b)); } catch (_) {} } list(); card(); if (user && innerWidth < 900) $("card").scrollIntoView({ behavior:"smooth", block:"start" }); }
 $("fams").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) pick(b.dataset.b, true); });
-$("sqSlots").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) { toggleSquad(b.dataset.rm); list(); } });
-$("sqSample").addEventListener("click", () => { squad = ["همسایه‌یار محله", "راستی‌آزما", "دادرسی و حقوق", "روان‌یار و سوگ‌یار", "اقتصاد و بودجه"]; saveSquad(); renderSquad(); list(); card(); });
-$("sqClear").addEventListener("click", () => { squad = []; saveSquad(); renderSquad(); list(); card(); });
-$("fAll").addEventListener("click", () => { openOnly = false; $("fAll").setAttribute("aria-pressed", true); $("fOpen").setAttribute("aria-pressed", false); list(); });
-$("fOpen").addEventListener("click", () => { openOnly = true; $("fAll").setAttribute("aria-pressed", false); $("fOpen").setAttribute("aria-pressed", true); list(); });
+$("sqSlots").addEventListener("click", e => { const b = e.target.closest("[data-rm]"); if (b) toggleSquad(b.dataset.rm); });
+$("sqSample").addEventListener("click", () => { squad = ["همسایه‌یار محله", "راستی‌آزما", "دادرسی و حقوق", "روان‌یار و سوگ‌یار", "اقتصاد و بودجه"]; renderSquad(); list(); card(); });
+$("sqClear").addEventListener("click", () => { squad = []; renderSquad(); list(); card(); });
+$("fOpen").addEventListener("change", e => { openOnly = e.target.checked; list(); });
 
 /* TAB 2: 10 UNBUILT CIVIC INSTITUTIONS (FROM e/ten-unbuilt-roles.json — PLAIN INSTITUTIONAL LANGUAGE) */
 const UNBUILT = [
@@ -324,15 +230,15 @@ const UNBUILT = [
   ["۱۰ · دبیرخانهٔ بی‌چهره و تعهدِ عدم‌انحصار", "قفل: بازتولید فردمحوری و دعوای رهبری", "چهره‌های شناخته‌شده‌ای که علنی متعهد می‌شوند در دولت انتقالی نامزد نشوند + دبیرخانه‌ای که فرآیند را جلو می‌برد نه خودش را.", "معیار کارکرد: اعمال «آزمون جانشینی» — قاعده برای همه یکسان است، نه برای یک فرد خاص."]
 ];
 $("instGrid").innerHTML = UNBUILT.map(([t, lock, d, test]) =>
-  `<div class="inst-card"><small>${lock}</small><b>${t}</b><span>${d}</span><div class="test"><b>✓ ${test.split(":")[0]}:</b>${test.split(":").slice(1).join(":")}</div></div>`
+  `<details class="sm-more"><summary>${t.replace(/^[۰-۹]+ · /, "")} <small>${lock.replace("قفل: ", "گره: ")}</small></summary><p class="rd">${d}</p><p class="rd"><b>از کجا بفهمیم کار می‌کند؟</b> ${test.split(":").slice(1).join(":")}</p></details>`
 ).join("");
 
-let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
-if (h === "unbuilt") {
-  document.querySelector('[data-tab="unbuilt"]').click();
+function fromHash() {
+  let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (_) {}
+  if (h === "unbuilt" || h === "tab-unbuilt") openTab("unbuilt");
+  else if (D.cards[h]) { openTab("squad"); pick(h); }
 }
-renderSquad();
-pick(D.cards[h] ? h : "همسایه‌یار محله", false);
+renderSquad(); pick("همسایه‌یار محله"); fromHash(); addEventListener("hashchange", fromHash);
 </script>
 <script id="sm-shell-js" src="simorgh-shell.js" defer></script>
 </body>

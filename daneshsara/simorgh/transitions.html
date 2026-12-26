@@ -4,208 +4,168 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>آزمایشگاه گذار، مدل هزینه و نقد ۹ جناح | ویکی سیمرغ | دانش‌سرا</title>
+<title>۱۸ کشور و ۵ مسیر | سیمرغ | دانش‌سرا</title>
 <meta name="description" content="مقایسهٔ ۱۸ تجربهٔ گذار جهانی، شبیه‌ساز «ایران به کدام شبیه‌تر است؟»، مدل هزینهٔ ۴+۱ مسیر گذار، ۶ ستون قدرت، واکاوی دی ۱۴۰۴، نقد ۹ جناح رقیب و ۱۱ سناریوی شکست.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <link rel="stylesheet" href="../core/fonts/fonts.css">
 <style>
 :root{--ok2:var(--ok,#2F6B4F);--frag:var(--warn,#B45309);--back:#8a5a9e;--war:var(--err,#9F1239);--ac:#A8481A}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);overflow-x:clip}
-main{padding-block:var(--s5) var(--s12)}
+body{margin:0}
 h1,h2,h3{font-family:"Markazi Text",var(--font);line-height:1.28}
-h1{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:var(--s2) 0 var(--s2)}
-h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:var(--s6) 0 var(--s2)}
-.lead{color:var(--ink-2);max-width:70ch;line-height:1.9;margin:0 0 var(--s4);font-size:.96rem}
-
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.tab{font:inherit;font-size:.87rem;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-2)}
-.tab[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
 .panel[hidden]{display:none}
-
-/* Tab 1: 18 Transitions + Nearest Neighbor */
-.box{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.85rem}
-th,td{padding:8px;text-align:center;border-bottom:1px solid var(--line)}
-th{font-weight:700;color:var(--ink-2);font-size:.75rem;background:var(--surface-subtle)}
-td:first-child,th:first-child{text-align:start;white-space:nowrap}
-tr[data-i]{cursor:pointer}tr[data-i]:hover td{background:var(--surface-subtle)}
-tr.on td{background:var(--primary-soft)}
-.d{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-strong);vertical-align:middle}
-.d1{background:color-mix(in srgb,var(--warn) 55%,transparent);border-color:var(--warn)}
-.d2{background:var(--err);border-color:var(--err)}
-.o{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;color:#fff;background:var(--k);white-space:nowrap}
-.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--ink-2);margin:8px 0}
-.leg span{display:inline-flex;align-items:center;gap:6px}
-.card{margin-top:12px;padding:16px 18px;border-radius:16px;border:2px solid var(--k,var(--line));background:var(--surface);line-height:1.9;display:grid;gap:6px}
-.card h3{margin:0;font-size:1.3rem}.card small{color:var(--ink-3)}
-.card .ls{padding:10px 12px;border-radius:12px;background:var(--surface-subtle);border-inline-start:4px solid var(--k)}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-@media (max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}}
-.sl{display:grid;gap:12px}
-.sl label{display:grid;gap:4px;font-size:.88rem}
-.sl b{font-weight:700}.sl output{color:var(--primary);font-size:.82rem}
-.sl input{width:100%;direction:ltr;accent-color:var(--primary);min-height:30px}
-.near{display:grid;gap:8px}
-.n{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--k)}
-.sum{padding:12px 14px;border-radius:12px;background:var(--surface-subtle);line-height:1.9;font-size:.9rem}
-.mat2x2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:14px 0 22px}
-.m2{padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--mc);background:var(--surface);font-size:.85rem;line-height:1.8}
-.m2 small{display:block;font-weight:700;color:var(--mc);font-size:.74rem;margin-bottom:3px}
-.m2 b{display:block;font-size:.98rem;margin-bottom:4px}
-.src-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.src-pill{display:inline-flex;align-items:center;gap:5px;font-size:.73rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-2);text-decoration:none}
-.src-pill:hover{border-color:var(--primary);color:var(--primary)}
-.src-pill b{color:var(--ink);font-weight:700}
-
-/* Tab 2: 4+1 Cost Model, 6 Pillars, Why Not Jan 2026 */
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.sc-card{padding:15px 17px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--k,var(--primary));background:var(--surface);display:grid;gap:6px;font-size:.85rem;line-height:1.8}
-.sc-card b{font-size:1.02rem;color:var(--ink)}
-.sc-card small{font-size:.74rem;font-weight:700;color:var(--k,var(--primary))}
-.kv-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
-.kv-mini span{padding:6px 8px;border-radius:8px;background:var(--paper);font-size:.77rem;line-height:1.55}
-.kv-mini span b{display:block;font-size:.71rem;color:var(--ink-3)}
-.callout{padding:15px 18px;border-radius:14px;border:1px solid var(--line);border-inline-start:4px solid var(--ac);background:var(--surface);font-size:.88rem;line-height:1.9;margin:14px 0}
-
-/* Tab 3: 9-Faction Critique + 11 Pre-mortem Failure Modes */
-.crit-shell{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:860px){.crit-shell{grid-template-columns:1fr}}
-.c-list{display:grid;gap:6px}
-.c-btn{text-align:right;font:inherit;cursor:pointer;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.84rem;font-weight:650}
-.c-btn[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
-.c-stage{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:grid;gap:10px;line-height:1.88}
-.c-box{padding:11px 13px;border-radius:12px;background:var(--paper);border-inline-start:4px solid var(--k,var(--primary));font-size:.86rem}
-.pm-card{padding:13px 15px;border-radius:13px;border:1px solid var(--line);border-inline-start:4px solid var(--err);background:var(--surface);display:grid;gap:5px;font-size:.84rem;line-height:1.8}
-.pm-card b{font-size:.95rem;color:var(--ink)}
-.pm-card .guard{padding:7px 10px;border-radius:9px;background:color-mix(in srgb,#2F6B4F 8%,var(--paper));font-size:.8rem;color:var(--ink)}
-.red{padding:12px 16px;border-radius:14px;border:1.5px dashed var(--warn);font-size:.85rem;line-height:1.9;margin-top:20px;background:var(--surface)}
+.panel h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 6px}.gap-t{margin-top:52px!important}
+.rd{max-width:68ch;margin:0 0 16px;line-height:1.95}.muted{font-size:.88rem;color:var(--ink-3);max-width:74ch;line-height:1.85;margin:12px 0}
+.lay{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.qf{border:0;margin:0 0 18px;padding:0}.qf legend{font-weight:700;margin-bottom:7px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line-strong);border-radius:12px;overflow:hidden}
+.seg button{font:500 .88rem/1.5 var(--font);min-height:46px;padding:7px 8px;border:0;border-inline-start:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.seg button:first-child{border-inline-start:0}.seg button[aria-pressed=true]{background:var(--sm-deep);color:#fff;font-weight:700}
+.res{position:sticky;top:64px}.res h3{font-size:1.35rem;margin:0 0 8px}
+.n{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.n b{font-size:1.02rem}.n .bar{grid-column:1/-1;height:8px;border-radius:3px;background:var(--line);overflow:hidden}.n .bar i{display:block;height:100%;background:var(--k)}
+.o{font-size:.88rem;font-weight:700;color:var(--k);background:none;padding:0;border:0;white-space:nowrap}
+#sum{line-height:1.95;margin:12px 0 0}
+.box{overflow-x:auto;border:0;background:none;padding:0}
+#grid{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
+#grid th{font-size:.84rem;font-weight:600;color:var(--ink-3);text-align:center;padding:8px 6px;background:none;vertical-align:bottom}#grid th:first-child,#grid td:first-child{text-align:start}
+#grid td{padding:9px 6px;border-top:1px solid var(--line);text-align:center}#grid tr[data-i]{cursor:pointer}#grid tr[data-i]:hover td{background:var(--surface)}
+#grid tr.on td{background:var(--surface);border-bottom:0}
+#grid .story td{text-align:start;background:var(--surface);border-top:0;padding:4px 14px 20px;white-space:normal;line-height:1.95}
+.story p{margin:0 0 8px;max-width:74ch}
+.d{width:14px;height:14px;border-radius:50%;display:inline-block;border:1.5px solid var(--line-strong);background:none;vertical-align:-2px}
+.d1{background:#D9A066;border-color:#D9A066}.d2{background:var(--sm-err);border-color:var(--sm-err)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.88rem;margin-bottom:8px}
+.q2{border-collapse:collapse;width:100%;max-width:820px;font-size:.92rem}.q2 th{font-weight:600;color:var(--ink-3);text-align:start;padding:8px 10px}.q2 td{border:1px solid var(--line-strong);padding:14px 16px;width:40%;vertical-align:top;line-height:1.8}.q2 td b{display:block;font-size:1.04rem}.q2 .g{background:color-mix(in srgb,var(--sm-ok) 12%,var(--surface))}.q2 .r{background:color-mix(in srgb,var(--sm-err) 10%,var(--surface))}
+.cost{margin:18px 0 8px}
+.cr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;min-height:50px}
+.cr>b{font-size:.98rem;line-height:1.5}
+.tr{position:relative;height:50px;background:repeating-linear-gradient(to left,var(--line-strong) 0 1px,transparent 1px 25%);border-inline-end:1px solid var(--line-strong)}
+.tr i{position:absolute;top:12px;height:26px;border-radius:5px;background:var(--k)}
+.tr span{position:absolute;top:12px;line-height:26px;font-size:.92rem;font-weight:700;white-space:nowrap;padding-inline:8px}
+.cr.ax{min-height:26px}.cr.ax .tr{height:26px;background:none;border:0}.cr.ax span{position:absolute;top:0;font-weight:500;font-size:.84rem;color:var(--ink-3);transform:translateX(50%);padding:0}.cr.ax span:last-child{transform:none;inset-inline-start:auto!important;inset-inline-end:0}.cr.ax span:first-child{transform:none}
+.cr.na .tr span{color:var(--ink-3);font-weight:500}
+.path p{margin:0 0 8px;line-height:1.95;max-width:70ch}
+.two-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px 48px}.two-c div{line-height:1.9;font-size:.95rem}.two-c b{display:block}
+.rm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px}.rm li{border-top:3px solid var(--sm-teal);padding-top:10px;margin:0}.rm small{color:var(--sm-teal);font-weight:700;font-size:.88rem;display:block}.rm p{margin:4px 0 0;font-size:.94rem;line-height:1.9}
+.cq>summary{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;cursor:pointer;list-style:none;align-items:baseline}.cq{border-top:1px solid var(--line)}.cq>summary::-webkit-details-marker{display:none}
+.cq>summary b{color:var(--k)}.cq>summary span{line-height:1.9;font-size:1.02rem}.cq>summary::after{content:"+";font-size:1.3rem;color:var(--sm-ac)}.cq[open]>summary::after{content:"−"}
+.cq>p{margin:0 0 20px;padding-inline-start:220px;line-height:1.95;max-width:calc(70ch + 220px)}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:4px 28px;padding:13px 0;border-top:1px solid var(--line);font-size:.94rem;line-height:1.85}.pm.h{border:0;color:var(--ink-3);font-size:.86rem;padding-bottom:4px}
+@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}.res{position:static}.cr{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:10px}.cr.ax{margin:0}.cq>summary{grid-template-columns:minmax(0,1fr) auto}.cq>summary span{grid-column:1}.cq>summary::after{grid-row:1;grid-column:2}.cq>p{padding:0}.pm{grid-template-columns:minmax(0,1fr)}.pm.h{display:none}.pm b+span::before{content:"نشانه: ";color:var(--ink-3)}.pm span+span::before{content:"چاره: ";color:var(--ink-3)}}
 </style>
 <link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
 <body data-ds-disc="soc">
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>آزمایشگاه گذار، مدل هزینه و نقد ۹ جناح</b></span></nav><script src="../core/nav.js" defer></script>
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>۱۸ کشور و ۵ مسیر</b></span></nav><script src="../core/nav.js" defer></script>
 <main class="wrap" id="main">
-  <h1>آزمایشگاه گذار، مدل هزینه و نقد ۹ جناح</h1>
-  <p class="lead">به‌جای آرزوپردازی یا مقاله‌های پراکنده، سه پرسشِ سختِ گذار را تعاملی بسنج: <strong>۱۸ تجربهٔ تاریخی</strong> چه می‌گویند؟ <strong>هزینهٔ انسانی و اقتصادیِ ۵ مسیر</strong> و <strong>۶ ستونِ قدرت</strong> چطور عمل می‌کنند؟ و <strong>۹ جناحِ منتقد</strong> چه ایرادهای جدی به این مدل می‌گیرند؟</p>
+  <header class="sm-head">
+    <p class="q">پرسش ۳ · از کدام راه؟</p>
+    <h1>کدام راه کم‌هزینه‌تر است؟</h1>
+    <p class="ans">از این هجده کشور، آن‌هایی که دموکراسی‌شان ماند سه چیز مشترک داشتند: تغییر با جنگ نیامد، گروه‌های مسلحِ بیرون از دولت زیاد نبودند، و مخالفان پراکنده و رقیب هم نبودند.</p>
+    <p class="do">اول حدس خودت را بزن، بعد هزینهٔ هر راه و حرف مخالفان ما را ببین.</p>
+  </header>
 
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="cases">۱ · ۱۸ تجربهٔ گذار و شبیه‌ساز شباهت</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="paths">۲ · ۵ مسیر، مدل هزینه، ۶ ستون قدرت و دی ۱۴۰۴</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="critique">۳ · میز نقد ۹ جناح رقیب و ۱۱ سناریوی شکست</button>
+  <div class="tabs" role="tablist" aria-label="بخش‌های این صفحه">
+    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="cases">ما شبیه کدام کشوریم؟</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="paths">هزینهٔ پنج راه</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="critique">مخالفان ما چه می‌گویند؟</button>
   </div>
 
-  <!-- TAB 1: 18 TRANSITIONS + ANALOG FINDER -->
   <section class="panel" id="panel-cases">
-    <div class="leg"><span><i class="d"></i> آسان‌کننده</span><span><i class="d d1"></i> میانه</span><span><i class="d d2"></i> سخت‌کننده</span></div>
+    <h2>ایران امروز را خودت توصیف کن</h2>
+    <p class="rd">شش پرسش. با هر جواب، نزدیک‌ترین کشورها عوض می‌شوند.</p>
+    <div class="lay"><div id="sl"></div><div class="res"><h3>نزدیک‌ترین کشورها به جواب تو</h3><div id="near"></div><p id="sum" aria-live="polite"></p></div></div>
+
+    <h2 class="gap-t">هجده کشور، ده سال بعد</h2>
+    <p class="rd">هر چه دایره‌های یک ردیف پررنگ‌تر، راهش سخت‌تر. روی هر کشور بزن تا داستانش را بخوانی.</p>
+    <div class="leg"><span><i class="d"></i> کار را آسان کرد</span><span><i class="d d1"></i> میانه</span><span><i class="d d2"></i> کار را سخت کرد</span></div>
     <div class="box"><table id="grid"></table></div>
-    <div class="card" id="card" aria-live="polite"></div>
+    <p class="muted">هجده نمونه برای حکم قطعی کم است و ترکیبِ جنگ، قطع اینترنت و بزرگی ایران کم‌سابقه است. از این جدول ایده بگیر، نه پیش‌بینی.</p>
 
-    <h2>ماتریس ۲×۲ مشروعیت × کارآمدی (درس «بهار دروغین» کرهٔ جنوبی)</h2>
-    <div class="mat2x2">
-      <div class="m2" style="--mc:#2F6B4F"><small>مشروع + کارآمد</small><b>دموکراسی‌های پایدار (نوردیک، کرهٔ پس از ۱۹۸۷)</b>حاکمیت قانون، اقتصاد رقابتی و گردش قدرت مسالمت‌آمیز.</div>
-      <div class="m2" style="--mc:#B45309"><small>اقتدارگرا + کارآمد</small><b>پارک چونگ‌هی (کرهٔ ۶۱–۷۹) و عصر رضاشاه</b>نوسازی پرشتاب بدون آزادی حزبی ← بحران جانشینی و خطر بازگشت یا کودتا.</div>
-      <div class="m2" style="--mc:#2A6F7A"><small>مشروع + کم‌کارآمد</small><b>آلنده (شیلی) و دولت‌های ضعیفِ پس از انقلاب</b>پایگاه مردمی بالا اما ناتوانی در مهار تورم و کف بقا ← آسیب‌پذیر در برابر کودتا.</div>
-      <div class="m2" style="--mc:#9F1239"><small>نامشروع + ناکارآمد</small><b>جمهوری اسلامی ۱۴۰۵ (بن‌بست فرسایشی)</b>از دست دادن هر دو پایه هم‌زمان ← ناپایداری ساختاری و نیاز فوری به ۷ رکن روز بعد (<a href="../sakht/fields.html">لایهٔ ۴</a>).</div>
-    </div>
-
-    <h2>اول حدس بزن: ایران امروز به کدام شبیه‌تر است؟</h2>
-    <p class="lead">شش لغزنده را آن‌طور که خودت وضعیت را می‌بینی بگذار تا ببینی تغییرِ کدام گره، سرنوشتِ گذار را بیشتر جابه‌جا می‌کند:</p>
-    <div class="lay"><div class="sl" id="sl"></div><div><div class="near" id="near"></div><div class="sum" id="sum" style="margin-top:10px"></div></div></div>
+    <details class="sm-more"><summary>چرا رفتن دیکتاتور کافی نیست؟ <small>محبوبیت و کارآمدی، دو چیز جدا</small></summary>
+      <p class="rd">حکومت برای ماندن دو پا لازم دارد: مردم قبولش داشته باشند، و کار کشور را راه بیندازد.</p>
+      <table class="q2"><thead><tr><th></th><th>کار کشور راه می‌افتد</th><th>کار کشور لنگ است</th></tr></thead><tbody>
+        <tr><th>مردم قبولش دارند</th><td class="g"><b>پایدار</b>کشورهای شمال اروپا، کرهٔ جنوبی پس از ۱۹۸۷</td><td><b>در خطر کودتا</b>شیلیِ آلنده و دولت‌های ضعیفِ پس از انقلاب</td></tr>
+        <tr><th>مردم قبولش ندارند</th><td><b>تا وقتی پول هست می‌ماند</b>کرهٔ پارک چونگ‌هی، دورهٔ رضاشاه</td><td class="r"><b>بن‌بست</b>جمهوری اسلامی امروز</td></tr></tbody></table>
+    </details>
   </section>
 
-  <!-- TAB 2: 4+1 PATHS COST MODEL + 6 PILLARS + WHY NOT JANUARY 2026 -->
   <section class="panel" id="panel-paths" hidden>
-    <h2 style="margin-top:0">مقایسهٔ هزینهٔ انسانی و اقتصادی در ۴+۱ مسیر (مدل برآوردی 🔵)</h2>
-    <p class="lead">همهٔ مسیرها هزینه دارند — حتی «ماندن در وضع موجود» هزینهٔ خاموش و سنگین دارد (تورم خوراک، پیری ۵ برابری جمعیت، افت دانشجو از ۴٫۸ به ۳٫۱۸ میلیون و فرسایش آبخوان‌ها). این ۵ مسیر را کنار هم ببین:</p>
-    <div class="grid-3" id="pathsGrid"></div>
+    <h2>هر راه چند جان می‌گیرد؟</h2>
+    <p class="rd">همهٔ راه‌ها هزینه دارند، حتی ماندن. ولی اندازه‌هایشان یکی نیست: هر خط عمودی ده برابرِ خط قبلی است.</p>
+    <div class="cost" id="costChart"></div>
+    <p class="muted">برآورد مدل ماست بر پایهٔ کشورهای مشابه، نه پیش‌بینی. برای ماندن و جنگ خارجی عددی نداریم که بشود از آن دفاع کرد. <a href="par/data.html#tab-audit">نقطه‌ضعف‌های این مدل</a></p>
+    <div id="pathsGrid"></div>
 
-    <div class="callout">
-      <strong>واکاوی دی ۱۴۰۴ (چرا با حضور چندبرابری از آستانهٔ ۳٫۵٪ چنووث، سیستم نریخت؟):</strong>
-      در دی ۱۴۰۴ طبق پیمایش گمان (~۲۵٪ نمونه، یعنی چند برابر آستانهٔ ۳٫۵٪)، ترس خصوصی تاحد زیادی شکست، اما سه قفلِ دیگر باقی ماند: <strong>۱)</strong> قطع ۸۸روزهٔ اینترنت (طولانی‌ترین خاموشی سراسریِ ثبت‌شده) موجِ کوتاه را پیش از تبدیل به اعتصابِ پایدار برید؛ <strong>۲)</strong> در اقتصاد ۶۰٪ غیررسمی، صندوق پشتیبانیِ اعتصاب وجود نداشت؛ <strong>۳)</strong> تضمینِ حقوقیِ مکتوب برای چرخشِ ستون‌های میانی (عدالت در دادگاه بدون انتقام) هنوز آماده نبود. پیوند به لایهٔ ۴: <a href="../sakht/constitution.html">کارگاه قانون اساسی ساده و میثاق ۶ بندی ←</a>
-    </div>
-
-    <h2>۶ ستونِ حمایتِ قدرت (نظریهٔ رضایتِ شارپ و نپستاد)</h2>
-    <p class="lead">گذارِ کم‌هزینه با «حذف آدم‌ها» رخ نمی‌دهد؛ با چرخشِ محاسبهٔ هزینه–فایده در این ۶ ستون (در سطح کلان و آماری، نه رصد افراد) رخ می‌دهد:</p>
-    <div class="grid-3" id="pillarsGrid"></div>
-
-    <h2>نقشهٔ راهِ بی‌نیاز از مجوز: ۹۰ روز ← ۹ ماه ← ۶۰۰ روز</h2>
-    <div class="grid-3">
-      <div class="sc-card" style="--k:#0A6B60"><small>فاز ۱ · ۹۰ روز نخست</small><b>میثاق ۶ بندی، دادهٔ باز و سپرِ ایمنی</b><span>تدوین مشارکتی قانون اساسی ساده (<a href="../sakht/constitution.html">لایهٔ ۴</a>)، انتشار داده‌های آفلاین برای روز قطعی اینترنت و شکل‌گیری هسته‌های افقی ۵ نفره (<a href="birds.html">هستهٔ ۵ نفره</a>).</span></div>
-      <div class="sc-card" style="--k:#B45309"><small>فاز ۲ · تا ماه نهم</small><b>پشتوانهٔ معیشتی و تنوع امضاکنندگان</b><span>صندوق‌های محلیِ شفاف (با متوسط دستمزد ۹۲ دلار/ماه، هر خانوادهٔ خارج می‌تواند یک کارگر را بدون فهرست اسامی پشتیبانی کند) + بیش از ۵۰٪ تنوع امضا بیرون از یک جناح.</span></div>
-      <div class="sc-card" style="--k:#2F6B4F"><small>فاز ۳ · تا روز ۶۰۰</small><b>آمادگیِ کاملِ ۱۵ صندلیِ روزِ بعد</b><span>تکمیل برنامه‌های ۹۰ روز اول برای آب، برق، دارو، بانک مرکزی و دادرسی (<a href="../sakht/fields.html">۱۵ صندلی لایهٔ ۴</a>) تا ترس از خلأ قدرت بریزد.</span></div>
-    </div>
+    <h2 class="gap-t">بیشتر بدان</h2>
+    <details class="sm-more"><summary>دی ۱۴۰۴ آن‌همه آدم آمد؛ چرا نشد؟</summary><p class="rd">در دی ۱۴۰۴ طبق پیمایش گمان (~۲۵٪ نمونه، یعنی چند برابر آستانهٔ ۳٫۵٪)، ترس خصوصی تاحد زیادی شکست، اما سه قفلِ دیگر باقی ماند: <strong>۱)</strong> قطع ۸۸روزهٔ اینترنت (طولانی‌ترین خاموشی سراسریِ ثبت‌شده) موجِ کوتاه را پیش از تبدیل به اعتصابِ پایدار برید؛ <strong>۲)</strong> در اقتصاد ۶۰٪ غیررسمی، صندوق پشتیبانیِ اعتصاب وجود نداشت؛ <strong>۳)</strong> تضمینِ حقوقیِ مکتوب برای چرخشِ ستون‌های میانی (عدالت در دادگاه بدون انتقام) هنوز آماده نبود. پیوند به لایهٔ ۴: <a href="../sakht/constitution.html">کارگاه قانون اساسی ساده و میثاق ۶ بندی ←</a></p></details>
+    <details class="sm-more"><summary>حکومت روی چه کسانی ایستاده؟ <small>شش ستون قدرت</small></summary>
+      <p class="rd">تغییر کم‌هزینه با حذف آدم‌ها نمی‌آید؛ با این می‌آید که ماندن کنار حکومت دیگر برایشان نیرزد.</p>
+      <div class="two-c" id="pillarsGrid"></div></details>
+    <details class="sm-more"><summary>از کجا شروع کنیم؟ <small>نود روز، نه ماه، ششصد روز</small></summary><ol class="rm"><li><small>۹۰ روز نخست</small><b>میثاق ۶ بندی، دادهٔ باز و سپرِ ایمنی</b><p>تدوین مشارکتی قانون اساسی ساده (<a href="../sakht/constitution.html">لایهٔ ۴</a>)، انتشار داده‌های آفلاین برای روز قطعی اینترنت و شکل‌گیری هسته‌های افقی ۵ نفره (<a href="birds.html">هستهٔ ۵ نفره</a>).</p></li><li><small>تا ماه نهم</small><b>پشتوانهٔ معیشتی و تنوع امضاکنندگان</b><p>صندوق‌های محلیِ شفاف (با متوسط دستمزد ۹۲ دلار/ماه، هر خانوادهٔ خارج می‌تواند یک کارگر را بدون فهرست اسامی پشتیبانی کند) + بیش از ۵۰٪ تنوع امضا بیرون از یک جناح.</p></li><li><small>تا روز ۶۰۰</small><b>آمادگیِ کاملِ ۱۵ صندلیِ روزِ بعد</b><p>تکمیل برنامه‌های ۹۰ روز اول برای آب، برق، دارو، بانک مرکزی و دادرسی (<a href="../sakht/fields.html">۱۵ صندلی لایهٔ ۴</a>) تا ترس از خلأ قدرت بریزد.</p></li></ol></details>
   </section>
 
-  <!-- TAB 3: 9-FACTION CRITIQUE + 11 PRE-MORTEM FAILURE MODES -->
   <section class="panel" id="panel-critique" hidden>
-    <h2 style="margin-top:0">میزِ نقدِ ۹ جناحِ رقیب (قوی‌ترین ایرادها به خودِ مدل سیمرغ)</h2>
-    <p class="lead">برای اینکه سیمرغ به حبابِ تأیید خودش تبدیل نشود، قوی‌ترین نقد ۹ طیف مختلف را بی‌سانسور آورده‌ایم و نشان داده‌ایم کدام بخش را پذیرفتیم و مدل را عوض کردیم (از جمله <strong>«آزمون جانشینی»</strong> که هر قاعده را برای همهٔ مدعیان یکسان می‌کند):</p>
-    <div class="crit-shell">
-      <div class="c-list" id="critList" role="tablist"></div>
-      <div class="c-stage" id="critStage" aria-live="polite"></div>
-    </div>
-
-    <h2>پیش‌مرگ (Pre-mortem): اگر ۲ سال دیگر این پروژه شکست بخورد، به کدام یک از این ۱۱ دلیل بوده؟</h2>
-    <p class="lead">به‌جای امیدِ سمی، ۱۱ سناریوی واقعی شکست را پیشاپیش نوشته‌ایم و برای هر کدام نشانهٔ هشدار و پادزهر گذاشته‌ایم:</p>
-    <div class="grid-2" id="pmGrid"></div>
-  </section>
-
-  <div class="red"><b>قیاس و مدل فرضیه می‌سازند، اثبات نمی‌کنند (درجهٔ اعتبار C / مدل 🔵):</b> ۱۸ نمونه برای حکم آماری کافی نیست و شرایط پساجنگ ۱۴۰۴–۱۴۰۵، قطع اینترنت و بزرگی ایران ترکیبی کم‌سابقه است. شواهد و ممیزیِ نقاط ضعف: <a href="par/data.html#tab-audit">دفتر ممیزی سیمرغ ←</a> · مبنای علمی: <a href="../soc/#pacted-transitions">ویکی جامعه ←</a></div>
-
-  <section id="ds-story-finale" style="margin-top:28px">
-    <div data-ds-shelf data-scope="soc" data-title="منابع و متخصصانِ مطالعات گذار، اقتصاد سیاسی و عدالت انتقالی"></div>
+    <h2>نُه گروه، نُه ایراد جدی</h2>
+    <p class="rd">قوی‌ترین حرفی را که هر گروه علیه سیمرغ دارد نوشته‌ایم. روی هر کدام بزن تا ببینی چه جوابی دادیم یا چه چیزی را عوض کردیم.</p>
+    <div id="critList"></div>
+    <h2 class="gap-t">اگر دو سال دیگر شکست خورده باشیم، چرا بوده؟</h2>
+    <p class="rd">یازده دلیل محتمل را از حالا نوشته‌ایم، با نشانه‌ای که باید حواسمان به آن باشد.</p>
+    <div id="pmGrid"></div>
   </section>
 </main>
 
 <script src="assets/simorgh-sources.js"></script>
-<script src="../core/lib-shelf.js" defer></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 
 /* Tabs */
+const TABS = ["cases", "paths", "critique"];
 function openTab(t) {
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
   document.querySelectorAll(".panel").forEach(p => { p.hidden = (p.id !== "panel-" + t); });
 }
-document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => openTab(b.dataset.tab)));
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { openTab(b.dataset.tab); try { history.replaceState(null, "", "#tab-" + b.dataset.tab); } catch (_) {} }));
+function fromHash() { const h = location.hash.replace("#tab-", ""); if (TABS.includes(h)) openTab(h); }
+fromHash(); addEventListener("hashchange", fromHash);
 
 /* TAB 1: 18 TRANSITIONS */
 const D = {"F": [["نیروهای مسلح", ["یکپارچه ماند", "شکاف خورد یا بی‌اعتبار شد", "فروپاشید یا چندسر شد"]], ["راه تغییر", ["مذاکره و توافق", "فروریختن با فشار مردم", "جنگ یا مداخلهٔ خارجی"]], ["گروه‌های مسلح غیردولتی", ["نبود", "کم", "زیاد"]], ["مخالفان", ["سازمان‌یافته و همراه", "متوسط", "پراکنده یا رقیب هم"]], ["درآمد نفت و رانت", ["ناچیز", "تا حدی", "زیاد"]], ["شکاف قومی و منطقه‌ای", ["کم", "متوسط", "زیاد"]]], "O": {"ok": "دموکراسی ماند", "frag": "شکننده", "back": "بازگشت استبداد", "war": "جنگ داخلی"}, "C": [["لهستان", "۱۹۸۹", [0, 0, 0, 0, 0, 0], "ok", "میزگرد حکومت و «همبستگی»، بعد انتخابات نیمه‌آزاد.", "ده سال سازمان‌دهی پیش از میزگرد؛ اتحادیه‌ای با میلیون‌ها عضو طرف مذاکره بود.", ["LS"]], ["اسپانیا", "۱۹۷۵–۷۸", [0, 0, 1, 1, 0, 1], "ok", "پس از مرگ فرانکو: قانون اصلاح سیاسی، انتخابات، پیمان مونکلوا، قانون اساسی.", "اصلاح از درون با قانون خود نظام؛ بهایش عفو ۱۹۷۷ و سکوت دربارهٔ گذشته بود.", ["LS"]], ["شیلی", "۱۹۸۸–۹۰", [0, 0, 0, 0, 0, 0], "ok", "همه‌پرسی «نه» به پینوشه؛ او تا ۱۹۹۸ فرمانده ارتش ماند.", "ائتلاف هفده حزب روی یک «نه»؛ عدالت دهه‌ها عقب افتاد.", ["LS", "HAY"]], ["آفریقای جنوبی", "۱۹۹۰–۹۴", [0, 0, 1, 0, 0, 2], "ok", "آزادی ماندلا، مذاکره، انتخابات ۱۹۹۴، کمیسیون حقیقت و آشتی.", "حقیقت در برابر عفو فردی؛ تضمین برای اقلیت حاکم پیشین.", ["HAY"]], ["پرتغال", "۱۹۷۴–۷۶", [1, 1, 0, 1, 0, 0], "ok", "افسران جوان حکومت را برداشتند؛ دو سال آشوب، بعد قانون اساسی.", "شروع با شکاف در ارتش؛ دورهٔ پرتلاطم با انتخابات مهار شد.", ["LS", "HUN"]], ["آرژانتین", "۱۹۸۳", [1, 1, 0, 1, 0, 0], "ok", "شکست در جنگ فالکلند، انتخابات، محاکمهٔ سران نظامی در ۱۹۸۵.", "ارتش بی‌اعتبار شد، پس دادگاه ممکن شد.", ["HUN", "HAY"]], ["چکسلواکی", "۱۹۸۹", [0, 1, 0, 1, 0, 1], "ok", "چند هفته تظاهرات و اعتصاب عمومی؛ حکومت کنار رفت.", "اعتصاب عمومی دو ساعته نشان داد جامعه کجاست؛ بعد پالایش مقام‌ها.", ["LS"]], ["اندونزی", "۱۹۹۸", [0, 1, 1, 1, 1, 2], "frag", "بحران مالی، استعفای سوهارتو، انتخابات ۱۹۹۹، خروج تدریجی ارتش از سیاست.", "کشوری بزرگ و چندقومی ماند، چون ارتش یکپارچه ماند و کم‌کم عقب نشست.", ["HUN2"]], ["رومانی", "۱۹۸۹", [1, 1, 0, 2, 0, 1], "frag", "قیام خونین، اعدام چائوشسکو؛ کادرهای پیشین قدرت را نگه داشتند.", "وقتی مخالفان سازمان ندارند، بخش دوم همان حکومت برنده می‌شود.", ["LS"]], ["تونس", "۲۰۱۱", [0, 1, 0, 1, 0, 0], "back", "فرار بن‌علی، قانون اساسی ۲۰۱۴ با توافق؛ در ۲۰۲۱ رئیس‌جمهور قدرت را قبضه کرد.", "توافق اسلام‌گرا و سکولار کار کرد؛ اقتصادِ درست‌نشده آن را فرسود.", ["SL13"]], ["مصر", "۲۰۱۱–۱۳", [0, 1, 0, 2, 1, 0], "back", "استعفای مبارک، انتخاب مرسی، کودتای ۲۰۱۳.", "ارتش دست‌نخورده ماند و مخالفان با هم کنار نیامدند.", ["SL13"]], ["کرهٔ جنوبی", "۱۹۷۹–۸۷", [1, 1, 0, 0, 0, 0], "ok", "پس از ترور پارک (۱۹۷۹)، «بهار دروغین سئول» با کودتای چون دوهوان و کشتار گوانگجو (۱۹۸۰) سرکوب شد؛ سرانجام ۱۰ میلیون امضا و هم‌صدایی ساعت ۶ عصر خرداد ۱۹۸۷ انتخابات مستقیم را قفل کرد.", "رفتنِ دیکتاتور اول ممکن است «بهار دروغین» بسازد؛ پافشاری مدنیِ فراقشری و خشونت‌پرهیز دموکراسی را تثبیت کرد.", ["SGK", "HUN"]], ["ایران (مشروطه)", "۱۲۸۵–۱۲۹۹", [2, 1, 2, 1, 0, 1], "back", "ائتلاف علمای مشروطه‌خواه (آخوند خراسانی) و روشنفکران، اما شکاف «مشروعه» شیخ فضل‌الله، اصل ۲ متمم و جنگ جهانی اول کشور را به فروپاشی و کودتای ۱۲۹۹ برد.", "پیروزیِ عملی بدون نظریه و نهادِ اجراییِ مقتدر.", ["TR_SH"]], ["ایران (۲۸ مرداد)", "۱۳۳۰–۱۳۳۲", [1, 2, 1, 2, 2, 0], "back", "جدال بر سر نفت و قانون اساسی، شکاف مصدق و کاشانی، ترورهای فداییان اسلام، ترس از توده و مداخلهٔ خارجی؛ اختلاف‌نظر جدی میان روایت کودتا و ضدکودتا.", "شکاف ایران‌گرایان (شاه و مصدق) و مصونیتِ ترور مذهبی، میدان ۵۷ را یکسره به شبکهٔ پنهان مسجد واگذار کرد.", ["TR_28M"]], ["ایران", "۱۳۵۷", [2, 1, 2, 1, 2, 1], "back", "ارتش فروریخت، گروه‌های مسلح، دادگاه‌های شتاب‌زده و همه‌پرسی ۴۰ روزه؛ مافیای در سایه دولت را تسخیر کرد.", "ائتلاف سرخ‌وسیاه فقط روی «نه» توافق داشت؛ سازمان‌یافته‌ترین و بی‌رحم‌ترین شبکه همهٔ شرکا را حذف کرد.", ["ABR", "TR_57"]], ["عراق", "۲۰۰۳", [2, 2, 2, 2, 2, 2], "war", "حملهٔ خارجی، انحلال ارتش و پاکسازی بعثی‌ها، شورش و جنگ فرقه‌ای.", "مجازات گروهی و انحلال ارتش دشمن مسلح ساخت.", ["DOB"]], ["لیبی", "۲۰۱۱", [2, 2, 2, 2, 2, 2], "war", "قیام و مداخلهٔ ناتو، انتخابات ۲۰۱۲، دوپاره‌شدن کشور در ۲۰۱۴.", "شبه‌نظامیان خلع سلاح نشدند؛ دولت هرگز انحصار سلاح را نگرفت.", ["SL13"]], ["سودان", "۲۰۱۹–۲۳", [2, 1, 2, 1, 1, 2], "war", "برکناری بشیر، شراکت نظامی و مدنی، کودتای ۲۰۲۱، جنگ از ۲۰۲۳.", "دو نیروی مسلح رقیب در یک کشور؛ شراکت با آن‌ها دوام نیاورد.", ["DW"]]], "S": {"LS": "Linz & Stepan (1996)", "HUN": "Huntington (1991)", "HUN2": "Aspinall (2005)", "HAY": "Hayner (2011)", "SL13": "Stepan & Linz (2013)", "DOB": "Dobbins et al., RAND (2009)", "ABR": "Abrahamian (2008)", "DW": "de Waal, LSE (2019)", "SGK": "سرگلزایی — کرهٔ جنوبی (دیتابیس ۱٬۱۴۰ ترنسکریپت)", "TR_SH": "صحافی و غریب‌دوست (رسانه پارسی)", "TR_28M": "چندصدایی ۲۸ مرداد (وکیلی، غنی‌نژاد، اتفاق، سوری)", "TR_57": "سوری و صبوری (دیتابیس ۱٬۱۴۰ ترنسکریپت)"}};
 const K = {ok: "--ok2", frag: "--frag", back: "--back", war: "--war"};
 const TR_PILLS = {"کرهٔ جنوبی": ["sg-korea"], "ایران (مشروطه)": ["sh-mashruteh", "gh-fiqh", "two-irans"], "ایران (۲۸ مرداد)": ["vk-28m", "gn-28m", "et-navab", "ft-sr-57"], "ایران": ["sr-khalkhali", "ds-redblack", "im-dayafter"]};
-let sel = 11, me = [1, 1, 1, 1, 1, 1];
-try { const s = JSON.parse(localStorage.getItem("ds-trans") || "null"); if (Array.isArray(s) && s.length === 6) me = s.map(v => Math.max(0, Math.min(2, +v || 0))); } catch (_) {}
+let sel = -1, me = [1, 1, 1, 1, 1, 1];
+try { localStorage.removeItem("ds-trans"); } catch (_) {} /* دیگر چیزی روی دستگاه نمی‌ماند */
 
+const Q = ["نیروهای مسلح چه می‌کنند؟", "تغییر از چه راهی می‌آید؟", "گروه مسلحِ بیرون از دولت هست؟", "مخالفان چقدر با هم‌اند؟", "پول نفت و رانت چقدر است؟", "شکاف قومی و منطقه‌ای چقدر است؟"];
+function story(c) {
+  const pills = (TR_PILLS[c[0]] && window.SimorghSources) ? `<details class="sm-more"><summary>پژوهشگرها چه می‌گویند؟</summary><div class="src-row">${window.SimorghSources.renderPillList(TR_PILLS[c[0]], "")}</div></details>` : "";
+  return `<tr class="story"><td colspan="8"><p>${esc(c[4])}</p><p><b>درسش برای ما:</b> ${esc(c[5])}</p><p class="muted">${c[2].map((v, j) => `${esc(D.F[j][0])}: ${esc(D.F[j][1][v])}`).join("، ")}.<br>منبع: ${c[6].map(k => esc(D.S[k])).join("؛ ")}</p>${pills}</td></tr>`;
+}
 function grid() {
-  $("grid").innerHTML = `<tr><th>کشور</th>${D.F.map(f => `<th>${esc(f[0])}</th>`).join("")}<th>ده سال بعد</th></tr>` +
-    D.C.map((c, i) => `<tr data-i="${i}" class="${i === sel ? "on" : ""}" tabindex="0"><td><b>${esc(c[0])}</b> <small style="color:var(--ink-3)">${c[1]}</small></td>${c[2].map((v, j) => `<td><i class="d d${v}" title="${esc(D.F[j][1][v])}"></i></td>`).join("")}<td><span class="o" style="--k:var(${K[c[3]]})">${D.O[c[3]]}</span></td></tr>`).join("");
+  $("grid").innerHTML = `<tr><th>کشور</th><th>ده سال بعد</th>${D.F.map(f => `<th>${esc(f[0])}</th>`).join("")}</tr>` +
+    D.C.map((c, i) => `<tr data-i="${i}" class="${i === sel ? "on" : ""}" tabindex="0" aria-expanded="${i === sel}"><td><b>${esc(c[0])}</b> <small style="color:var(--ink-3)">${c[1]}</small></td><td><span class="o" style="--k:var(${K[c[3]]})">${D.O[c[3]]}</span></td>${c[2].map((v, j) => `<td><i class="d d${v}" title="${esc(D.F[j][1][v])}"></i></td>`).join("")}</tr>${i === sel ? story(c) : ""}`).join("");
 }
-function card() {
-  const c = D.C[sel]; $("card").style.setProperty("--k", `var(${K[c[3]]})`);
-  const pills = (TR_PILLS[c[0]] && window.SimorghSources) ? `<div class="src-row">${window.SimorghSources.renderPillList(TR_PILLS[c[0]], "")}</div>` : "";
-  $("card").innerHTML = `<h3>${esc(c[0])} <small>${c[1]}</small> <span class="o">${D.O[c[3]]}</span></h3><div>${esc(c[4])}</div><div class="ls"><small>درس کلیدی</small><br>${esc(c[5])}</div>
-  <small>${c[2].map((v, j) => `${esc(D.F[j][0])}: ${esc(D.F[j][1][v])}`).join(" · ")}</small><small>منبع: ${c[6].map(k => esc(D.S[k])).join("؛ ")}</small>${pills}`;
-}
-function pick(i) { sel = i; grid(); card(); }
+function pick(i) { sel = sel === i ? -1 : i; grid(); }
 $("grid").addEventListener("click", e => { const r = e.target.closest("[data-i]"); if (r) pick(+r.dataset.i); });
-$("grid").addEventListener("keydown", e => { if (e.key === "Enter") { const r = e.target.closest("[data-i]"); if (r) pick(+r.dataset.i); } });
-function sliders() { $("sl").innerHTML = D.F.map((f, j) => `<label><b>${esc(f[0])}</b><input type="range" min="0" max="2" step="1" value="${me[j]}" data-j="${j}"><output id="o${j}">${esc(f[1][me[j]])}</output></label>`).join(""); }
+$("grid").addEventListener("keydown", e => { if (e.key === "Enter") { const r = e.target.closest("[data-i]"); if (r) { pick(+r.dataset.i); $("grid").querySelector(`[data-i="${r.dataset.i}"]`).focus(); } } });
+function choices() { $("sl").innerHTML = D.F.map((f, j) => `<fieldset class="qf"><legend>${Q[j]}</legend><div class="seg">${f[1].map((o, v) => `<button type="button" data-j="${j}" data-v="${v}" aria-pressed="${me[j] === v}">${esc(o)}</button>`).join("")}</div></fieldset>`).join(""); }
 function near() {
   const L = D.C.map((c, i) => [i, c[2].reduce((s, v, j) => s + Math.abs(v - me[j]), 0)]).sort((a, b) => a[1] - b[1]).slice(0, 4);
-  $("near").innerHTML = L.map(([i, d]) => { const c = D.C[i]; return `<div class="n" style="--k:var(${K[c[3]]})"><b>${esc(c[0])} <small style="font-weight:400;color:var(--ink-3)">${c[1]}</small></b><div class="bar"><i style="width:${Math.round(100 * (1 - d / 12))}%"></i></div><span class="o">${D.O[c[3]]}</span></div>`; }).join("");
-  const cnt = {}; L.forEach(([i]) => cnt[D.C[i][3]] = (cnt[D.C[i][3]] || 0) + 1);
-  const hard = me.map((v, j) => [v, j]).filter(([v]) => v === 2).map(([, j]) => D.F[j][0]);
-  $("sum").innerHTML = `از چهار نمونهٔ نزدیک: ${Object.keys(cnt).map(k => `<span class="o" style="--k:var(${K[k]})">${D.O[k]} ${"۰۱۲۳۴"[cnt[k]]}</span>`).join(" ")}<br>` +
-    (hard.length ? `سخت‌ترین گره‌ها در تصویر تو: <b>${hard.map(esc).join("، ")}</b>. هر کاری که یکی از این‌ها را یک پله پایین بیاورد، مسیر را عوض می‌کند.` : `در تصویر تو هیچ ویژگی در سخت‌ترین حالت نیست.`);
+  $("near").innerHTML = L.map(([i, d]) => { const c = D.C[i]; return `<div class="n" style="--k:var(${K[c[3]]})"><b>${esc(c[0])} <small style="font-weight:400;color:var(--ink-3)">${c[1]}</small></b><span class="o">${D.O[c[3]]}</span><div class="bar" title="شباهت"><i style="width:${Math.round(100 * (1 - d / 12))}%"></i></div></div>`; }).join("");
+  /* کدام یک قدم، بیشترین فاصله را از سرنوشت‌های بد می‌گیرد؟ */
+  const good = m => { const s = D.C.map(c => [c[2].reduce((x, v, j) => x + Math.abs(v - m[j]), 0), c[3]]).sort((a, b) => a[0] - b[0]).slice(0, 4); return s.filter(x => x[1] === "ok").length; };
+  const now = good(me); let best = null;
+  me.forEach((v, j) => { if (v > 0) { const m = [...me]; m[j]--; const g = good(m); if (g > now && (!best || g > best[1])) best = [j, g]; } });
+  const N = "۰۱۲۳۴";
+  $("sum").innerHTML = `از این چهار کشور، ${now ? `<b>${N[now]}</b> تا دموکراسی ماند` : "هیچ‌کدام دموکراسی نماند"}. ` + (best ? `اگر فقط «${esc(D.F[best[0]][0])}» یک پله بهتر شود (${esc(D.F[best[0]][1][me[best[0]] - 1])})، می‌شود <b>${N[best[1]]}</b> تا.` : me.some(v => v === 2) ? "با این جواب‌ها، یک تغییر تنها کافی نیست؛ چند چیز باید با هم عوض شود." : "");
 }
-$("sl").addEventListener("input", e => { const j = +e.target.dataset.j; me[j] = +e.target.value; $("o" + j).textContent = D.F[j][1][me[j]]; near(); try { localStorage.setItem("ds-trans", JSON.stringify(me)); } catch (_) {} });
-pick(11); sliders(); near();
+$("sl").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; me[+b.dataset.j] = +b.dataset.v; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); near(); });
+grid(); choices(); near();
 
 /* TAB 2: 5 PATHS COST MODEL & 6 PILLARS */
 const PATHS = [
@@ -215,23 +175,25 @@ const PATHS = [
   ["مسیر ۰ · تداومِ فرسایشیِ وضع موجود", "#5B4B8A", "روند فعلیِ ایران ۱۴۰۵", "فرسایش خاموشِ نسلی", "تورم خوراک >۱۰۰٪ · افت دانشجو ۴٫۸←۳٫۱۸M", "فرسایش آبخوان، پیری ۵ برابری و خروج نخبگان", "«بی‌هزینه» نیست؛ هزینهٔ آن هر سال به شکل فقر، مهاجرت متخصصان و بحرانِ غیرقابل بازگشتِ آب و صندوق‌ها پرداخت می‌شود."],
   ["مسیر ۴ · مداخلهٔ نظامیِ خارجی", "#7A4B2A", "پژوهش Downes & Monten", "تلفات غیرنظامی + بی‌ثباتی", "تخریب زیرساخت و دوقطبی شدید (۴۲٪ در برابر ۴۲٪)", "سابقهٔ تاریخی بسیار ضعیف در دموکراسی‌سازی", "در پژوهش تطبیقی، تغییرِ تحمیلی از بیرون به‌ندرت به دموکراسیِ پایدار رسیده و معمولاً مشروعیت داخلی را می‌سوزاند."]
 ];
-$("pathsGrid").innerHTML = PATHS.map(([t, col, cmp, hum, gdp, net, desc]) =>
-  `<div class="sc-card" style="--k:${col}"><small>${cmp}</small><b>${t}</b><span>${desc}</span>
-   <div class="kv-mini"><span><b>هزینهٔ انسانی (مدل)</b>${hum}</span><span><b>اثر اقتصادی</b>${gdp}</span></div>
-   <div style="font-size:.78rem;color:var(--ink-3)"><b>افق ۱۰ساله:</b> ${net}</div></div>`
-).join("");
+const NAMES = ["با توافق و بی‌خشونت", "سقوط ناگهانی", "جنگ داخلی", "ماندن در همین وضع", "حملهٔ خارجی"];
+const HUM = [[1000, 15000], [5000, 50000], [100000, 500000], null, null];
+const pos = v => (Math.log10(v) - 2) / 4 * 100; /* ۱۰۰ تا ۱ میلیون */
+$("costChart").innerHTML = PATHS.map((p, i) => HUM[i]
+  ? `<div class="cr" style="--k:${p[1]}"><b>${NAMES[i]}</b><div class="tr"><i style="inset-inline-start:${pos(HUM[i][0])}%;width:${pos(HUM[i][1]) - pos(HUM[i][0])}%"></i><span style="${i === 2 ? `inset-inline-end:${100 - pos(HUM[i][0])}%` : `inset-inline-start:${pos(HUM[i][1])}%`}">${p[3]}</span></div></div>`
+  : `<div class="cr na"><b>${NAMES[i]}</b><div class="tr"><span style="inset-inline-start:0">${i === 3 ? "عددی نداریم؛ آرام و پخش در یک نسل" : "عددی نداریم؛ کم‌تر به دموکراسی رسیده"}</span></div></div>`).join("") +
+  `<div class="cr ax"><b></b><div class="tr">${["۱۰۰","۱۰۰۰","۱۰ هزار","۱۰۰ هزار","۱ میلیون"].map((l, i) => `<span style="inset-inline-start:${i * 25}%">${l}</span>`).join("")}</div></div>`;
+$("pathsGrid").innerHTML = PATHS.map(([t, col, cmp, hum, gdp, net, desc], i) =>
+  `<details class="sm-more path"><summary><span style="color:${col}">●</span> ${NAMES[i]} <small>${cmp.replace("قیاس: ", "مثل ")}</small></summary><p>${desc}</p><p><b>اقتصاد:</b> ${gdp}</p><p><b>ده سال بعد:</b> ${net}</p></details>`).join("");
 
 const PILLARS = [
   ["۱ · نیروهای امنیتی و انتظامی", "چسبندگی از ترسِ انتقام و سرنوشتِ نامعلوم می‌آید. پادزهر: تفکیکِ علنیِ آمر از مجری و درس عراق ۲۰۰۳ (عدم انحلال کورِ ارتش)."],
   ["۲ · بدنهٔ اداری و تکنوکرات‌ها", "چرخِ آب، برق، بانک و بیمارستان روی دوش این‌هاست. تضمین امنیتِ شغلی و حرفه‌ای، آن‌ها را از هستهٔ سخت جدا می‌کند."],
   ["۳ · بازار، اصناف و اقتصادِ روزمره", "تورم و رانتِ خصولتی بازار را خسته کرده اما نبودِ صندوقِ پشتیبانی و ترس از آشوب مانع اعتصابِ پایدار است."],
-  ["۴ · نهادِ دینی و حوزوی", "۷۲٫۹٪ خواهان جدایی دین از حکومت‌اند (گمان)؛ تضمینِ آزادیِ دین و بی‌دینیِ برابر، نگرانیِ مؤمنانِ غیرحکومتی را می‌کاهد."],
+  ["۴ · نهادِ دینی و حوزوی", "۷۲٫۹٪ موافق جدایی دین از حکومت‌اند (پیمایش خودِ حکومت)؛ تضمینِ آزادیِ دین و بی‌دینیِ برابر، نگرانیِ مؤمنانِ غیرحکومتی را می‌کاهد."],
   ["۵ · رسانه و کنترلِ روایت", "با سانسور و قطع اینترنت کار می‌کند؛ هرچه ابزارهای آفلاین، راستی‌آزماییِ بی‌طرف و سنجش انتظار جمعی قوی‌تر شوند، این ستون سست‌تر می‌شود."],
   ["۶ · پشتیبانانِ بیرونی", "محاسبهٔ قدرت‌های خارجی با هزینهٔ دیپلماتیک و یکپارچگیِ پیامِ مدنیِ ایرانیان (← ارائهٔ دوزبانهٔ اروپا) تغییر می‌کند."]
 ];
-$("pillarsGrid").innerHTML = PILLARS.map(([t, d]) =>
-  `<div class="sc-card" style="--k:#0A6B60"><b>${t}</b><span>${d}</span></div>`
-).join("");
+$("pillarsGrid").innerHTML = PILLARS.map(([t, d]) => `<div><b>${t.replace(/^[۰-۹]+ · /, "")}</b>${d}</div>`).join("");
 
 /* TAB 3: 9-FACTION CRITIQUE + 11 PRE-MORTEM */
 const CRITS = [
@@ -245,19 +207,7 @@ const CRITS = [
   ["۸ · روش‌شناس و اقتصاددان", "«برخی عددهای اولیه مثل اهرم ۱ به ۱۰٬۰۰۰ یا مقایسهٔ ۵۰ میلیارد فرار مغزها با ۲۰ میلیارد نفت هم‌سنخ و مستند نبودند.»", "کاملاً پذیرفتیم و اصلاح شد: آن عددها حذف یا با ردهٔ اعتبار دقیق و شرط ابطال در دفتر ممیزی (<a href='par/data.html#tab-audit'>فصل m-4 و m-5</a>) ثبت شدند.", "#2A6F7A"],
   ["۹ · نسل زدِ داخل ایران", "«بخش زیادی از متن‌ها دربارهٔ ما نوشته شده اما بدونِ ما؛ افقِ ۶۰۰روزه برای جوانی که امروز زیر فشار است خیلی دور است.»", "پذیرفتیم: بخش «همیاری امروز» (سفرهٔ محله، سپر دیجیتال، کمک فوری) و گام‌های ۱۵ دقیقه‌ایِ بی‌خطر اضافه شد تا اثر پروژه از همین امروز ملموس باشد.", "#0f766e"]
 ];
-let curC = 0;
-function renderCrit() {
-  $("critList").innerHTML = CRITS.map((c, i) =>
-    `<button type="button" class="c-btn" role="tab" aria-selected="${i === curC}" data-ci="${i}">${c[0]}</button>`
-  ).join("");
-  const c = CRITS[curC];
-  $("critStage").innerHTML = `
-    <h3 style="margin:0;font-size:1.45rem">${c[0]}</h3>
-    <div class="c-box" style="--k:#9F1239"><strong>قوی‌ترین نقدِ این جناح:</strong><br>${c[1]}</div>
-    <div class="c-box" style="--k:${c[3]}"><strong>پاسخ و اصلاحِ اعمال‌شده در سیمرغ:</strong><br>${c[2]}</div>`;
-}
-$("critList").addEventListener("click", e => { const b = e.target.closest("[data-ci]"); if (b) { curC = +b.dataset.ci; renderCrit(); } });
-renderCrit();
+$("critList").innerHTML = CRITS.map(c => `<details class="cq" style="--k:${c[3]}"><summary><b>${c[0].replace(/^[۰-۹]+ · /, "")}</b><span>${c[1]}</span></summary><p>${c[2]}</p></details>`).join("");
 
 const PREMORTEM = [
   ["۱ · هیچ ستونی نچرخید", "نشانه: دوامِ کاملِ هستهٔ اداری و انتظامی زیر فشار.", "پادزهر: تضمینِ حقوقیِ مکتوب و پیشینی برای تفکیک آمر از مجری."],
@@ -272,9 +222,7 @@ const PREMORTEM = [
   ["۱۰ · فرسودگیِ داوطلبان و هسته‌ها", "نشانه: فشارِ «ناجی‌گری» و نبود مرز سالم در تیم‌های کوچک.", "پادزهر: هسته‌های ۵ نفرهٔ چرخشی و ابزارهای تاب‌آوری (لایهٔ ۱)."],
   ["۱۱ · موجِ وارونهٔ سکوت پس از سرکوب", "نشانه: ناامیدیِ فراگیر و ریزش اعتماد پس از یک شکستِ کوتاه.", "پادزهر: تمرکز بر خروجی‌های کوچکِ سنجش‌پذیر به‌جای وعدهٔ «هفتهٔ آینده»."]
 ];
-$("pmGrid").innerHTML = PREMORTEM.map(([t, sig, guard]) =>
-  `<div class="pm-card"><b>${t}</b><span>⚠️ ${sig}</span><div class="guard">🛡️ ${guard}</div></div>`
-).join("");
+$("pmGrid").innerHTML = `<div class="pm h"><span>چه شد؟</span><span>نشانه‌ای که باید دید</span><span>چاره</span></div>` + PREMORTEM.map(([t, a, b]) => `<div class="pm"><b>${t.replace(/^[۰-۹]+ · /, "")}</b><span>${a.replace("نشانه: ", "")}</span><span>${b.replace("پادزهر: ", "")}</span></div>`).join("");
 
 /* Support deep links #tab-paths / #tab-critique */
 const h = (location.hash || "").replace(/^#(tab-)?/, "");

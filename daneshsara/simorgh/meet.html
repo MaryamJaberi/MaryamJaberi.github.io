@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>میز مافیای وارونه (گوگل میت) | ویکی سیمرغ | دانش‌سرا</title>
+<title>دورهمی ۹۰ دقیقه‌ای | سیمرغ | دانش‌سرا</title>
 <meta name="description" content="راهنمای ساده و آماده برای اجرای یک شب بازی ۹۰ دقیقه‌ای «مافیای وارونه» روی گوگل میت با ۸ تا ۱۰ نفر: متن دعوت آماده، پخش نقش با پیام خصوصی، راهنمای گام‌به‌گام گرداننده، اتفاق‌های غیرمنتظرهٔ روز و تابلوی شروع جمعی ۱۴ روزه.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>
@@ -26,7 +26,7 @@ button.btn{font:inherit;font-size:.88rem;font-weight:700;padding:9px 16px;border
 button.btn.gold{background:var(--gold)} button.btn.ok{background:var(--ok)} button.btn.err{background:var(--err)}
 button.ghost{font:inherit;font-size:.84rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
 button.ghost:hover{border-color:var(--w)}
-.badge{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
+.badge{display:inline-block;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff}
 .banner{padding:12px 14px;border-radius:12px;border:1.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--surface));font-size:.9rem;line-height:1.85;margin-block:12px}
 .role-card{padding:13px 15px;border-radius:14px;border:1px solid var(--line-strong);background:var(--paper);display:grid;gap:8px;align-content:space-between}
 .role-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -46,33 +46,38 @@ table.mx th{background:var(--paper);font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 details.sci{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:.86rem}
 details.sci summary{cursor:pointer;font-weight:700}
+
+.card{background:none;border:0;border-radius:0;padding:0;margin:0 0 40px}.card h2{font-family:"Markazi Text",var(--font);font-size:clamp(1.5rem,3vw,2rem)}
+.small{font-size:.95rem;line-height:1.9}.role-card{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.say{background:none;font-size:1.06rem;line-height:2}.night-step{border:0;background:none;padding:8px 0}
+.tele-steps button{font-size:.92rem;min-height:42px;border-radius:11px}.tele-steps button[aria-pressed=true]{background:var(--sm-deep);border-color:var(--sm-deep)}
+button.btn,button.ghost{min-height:44px;font-size:.92rem}
 </style>
 <link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
 <body>
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>میز مافیای وارونه (گوگل میت)</b></span></nav><script src="../core/nav.js" defer></script>
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../simorgh/">ویکی سیمرغ</a><i>›</i><b>دورهمی ۹۰ دقیقه‌ای</b></span></nav><script src="../core/nav.js" defer></script>
 <main class="wrap" id="main">
-  <div>
-    <span class="pill">کاملاً محلی روی مرورگر خودت</span>
-    <span class="pill">مخصوص دورهمی آنلاین (گوگل میت · ۸ تا ۱۰ نفر)</span>
-    <span class="pill">۹۰ دقیقه بازی + شروع جمعی</span>
-  </div>
-  <h1>میز آنلاین «مافیای وارونه» (دورهمی سیمرغ)</h1>
-  <p class="lead">برای اینکه آدم‌ها از تنهایی دربیایند و با هم شروع کنند، بهترین راه «جلسهٔ کار» نیست؛ یک <strong>شبِ بازی ۹۰ دقیقه‌ای بدون اجبار</strong> است. در این بازی، همه از ثانیهٔ اول می‌دانند مافیا کیست — اما چراغ شهر خاموش است! بعد از بازی، جمع خودش می‌بیند چرا هماهنگ شدن سخت است و چه کار کوچکی از دستش برمی‌آید.</p>
+  <header class="sm-head">
+    <p class="q">پرسش ۲ · چرا قفل است؟</p>
+    <h1>دورهمی «مافیای وارونه»</h1>
+    <p class="ans">یک شب بازی ۹۰ دقیقه‌ای برای ۸ تا ۱۰ نفر، آنلاین یا حضوری. از همان اول همه می‌دانند مافیا کیست؛ سختی‌اش این است که شهر با هم هماهنگ شود.</p>
+    <p class="do">اگر تا حالا بازی نگردانده‌ای هم اشکالی ندارد؛ جمله‌به‌جمله نوشته‌ایم چه بگویی. اسم‌ها جایی فرستاده یا ذخیره نمی‌شود.</p>
+  </header>
 
   <div class="tabs" role="tablist" aria-label="بخش‌های میز گرداننده">
-    <button type="button" role="tab" aria-selected="true" data-tab="deal">۱ · دعوت و پخش نقش‌ها</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="tele">۲ · راهنمای گرداننده و نوبت شب</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="matrix">۳ · آینهٔ جمع و خواستهٔ هر گروه</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="friction">۴ · تایمر و اتفاقِ غیرمنتظرهٔ روز</button>
-    <button type="button" role="tab" aria-selected="false" data-tab="share">۵ · صفحهٔ اشتراک (قوانین و شروع ۱۴ روزه)</button>
+    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="deal">پیش از بازی</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tele">چه بگویم؟</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="matrix">آینهٔ جمع</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="friction">تایمر و کارت</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="share">قانون‌ها و بعد از بازی</button>
   </div>
 
   <!-- TAB 1: INVITE + ROLE DEALER -->
   <section class="pane" id="pane-deal">
     <div class="card">
-      <h2>گام اول: چطور ۸ تا ۱۰ نفر را دعوت کنیم؟ (متن‌های آمادهٔ کپی)</h2>
+      <h2>دعوت کن</h2>
       <p class="small">نکتهٔ کلیدی: هیچ‌وقت نگو «بیا یک پروژهٔ بزرگ شروع کنیم». فقط به یک شبِ ۹۰ دقیقه‌ای تست بازی و گپ دعوت کن!</p>
       <div class="grid2">
         <div class="role-card">
@@ -91,7 +96,7 @@ details.sci summary{cursor:pointer;font-weight:700}
     <div class="card">
       <div class="row" style="justify-content:space-between">
         <div>
-          <h2>گام دوم: بر زدن و فرستادنِ نقش در پیام خصوصی</h2>
+          <h2>نقش‌ها را پخش کن</h2>
           <p class="small" style="margin:0">این بخش را روی صفحهٔ میت به اشتراک نگذار! اسامی را بنویس، بر بزن و پیام خصوصی هر نفر را با یک کلیک کپی کن.</p>
         </div>
         <button type="button" class="btn" id="shuffleBtn">بر زدن نقش‌ها 🎲</button>
@@ -108,14 +113,14 @@ details.sci summary{cursor:pointer;font-weight:700}
   <!-- TAB 2: STEP-BY-STEP HOST GUIDE + NIGHT ORDER -->
   <section class="pane" id="pane-tele" hidden>
     <div class="card">
-      <h2>راهنمای گام‌به‌گامِ گرداننده (حتی اگر اولین بار است می‌گردانی!)</h2>
+      <h2>قدم‌به‌قدم</h2>
       <p class="small">روی هر مرحله بزن تا دقیقاً ببینی چه جمله‌ای بگویی و چه کار کنی:</p>
       <div class="tele-steps" id="teleSteps"></div>
       <div id="teleBody"></div>
     </div>
 
     <div class="card">
-      <h2>ترتیب بیداری در شب (۱ ← ۲ ← ۳)</h2>
+      <h2>شب چه کسی اول بیدار می‌شود؟</h2>
       <p class="small">در گوگل میت همه میکروفون‌ها را می‌بندند و چشم‌ها بسته است؛ فقط نقش‌های زیر به ترتیب در پیام خصوصی به گرداننده پیام می‌دهند:</p>
       <div class="night-step"><div class="night-num">۱</div><div><b>نوبت اول — هستهٔ سخت و سانسورچی (کارت‌های آشکار):</b> هستهٔ سخت می‌گوید کدام شهروندِ تنها را امشب حذف کند؛ سانسورچی هم یا یک نفر را برای فردا ساکت می‌کند یا در گزارش نبض‌سنج خطا می‌اندازد.</div></div>
       <div class="night-step"><div class="night-num">۲</div><div><b>نوبت دوم — پل‌ساز و مأمور ناچار (نقش دوپهلو):</b> پل‌ساز یک نفر را در برابر حذف بیمه می‌کند. بعد گرداننده از مأمور ناچار می‌پرسد: «اگر برنامهٔ روشن فردا و تضمین را دیدی و حس کردی اکثریت بیدارند، آیا شلیک امشب را بی‌سروصدا خنثی می‌کنی؟»</div></div>
@@ -126,7 +131,7 @@ details.sci summary{cursor:pointer;font-weight:700}
   <!-- TAB 3: MIRROR + WHAT EACH GROUP WANTS -->
   <section class="pane" id="pane-matrix" hidden>
     <div class="card">
-      <h2>آینهٔ زندهٔ جمع: دعوای داخلی در برابر همبستگی</h2>
+      <h2>امشب بیشتر دعوا کردیم یا پل ساختیم؟</h2>
       <p class="small">وسط بحثِ روز، هر بار کسی به شهروند دیگری تهمت زد یا برعکس راهِ همکاری و تضمین پیشنهاد داد یک کلیک بزن. دقیقهٔ ۵۵ این نوار را روی صفحه نشان بده تا جمع خودش را در آینه ببیند!</p>
       <div class="row" style="margin:10px 0">
         <button type="button" class="btn err" id="addAccuse">+۱ اتهام و دعوای داخلی میان شهروندان</button>
@@ -219,7 +224,7 @@ details.sci summary{cursor:pointer;font-weight:700}
 
   <details class="sci">
     <summary>برای پژوهشگران: نام علمی مفاهیم پشت این بازی در لایهٔ علم</summary>
-    <p class="small" style="margin:8px 0 0">«سکوت از سر تنهایی» ← <a href="../soc/#preference-falsification">تحریف ترجیحات (تیمور کوران)</a> · «قانون هم‌زمانی» ← <a href="../soc/#threshold-models-of-collective-behaviour">مدل آستانه (گرانووتر)</a> · «تضمین برای نقش‌های دوپهلو» ← <a href="../soc/#security-defection-credible-commitment">تعهد باورپذیر</a> و مذاکره مبتنی بر منافع · «اتفاق غیرمنتظرهٔ امروز» ← اصطکاک (کلاوزویتس).</p>
+    <p class="small" style="margin:8px 0 0">«سکوت از سر تنهایی» ← <a href="../soc/entries.html#preference-falsification">تحریف ترجیحات (تیمور کوران)</a> · «قانون هم‌زمانی» ← <a href="../soc/entries.html#threshold-models-of-collective-behaviour">مدل آستانه (گرانووتر)</a> · «تضمین برای نقش‌های دوپهلو» ← <a href="../soc/entries.html#security-defection-credible-commitment">تعهد باورپذیر</a> و مذاکره مبتنی بر منافع · «اتفاق غیرمنتظرهٔ امروز» ← اصطکاک (کلاوزویتس).</p>
   </details>
 </main>
 

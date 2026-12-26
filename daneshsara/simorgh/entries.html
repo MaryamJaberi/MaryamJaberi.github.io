@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="description" content="همهٔ آنچه دربارهٔ «پَرِ سیمرغ» ــ بازیِ میزِ مافیای ایران ــ ساخته شده، در یک جا و با یک نقشهٔ روشن: بازی و استعاره، شواهد و ادعاها، تاریخ، راهبرد، قدمِ هر">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>همهٔ مدخل‌ها | ویکی سیمرغ | دانش‌سرا</title>
+<title>همهٔ مدخل‌ها | سیمرغ | دانش‌سرا</title>
 <link rel="stylesheet" href="../core/design/tokens.css">
 <style>
 .lang{display:inline-flex;gap:2px;border:1px solid var(--line-strong);border-radius:var(--r-full);padding:2px}
@@ -66,7 +66,11 @@ ol.src a{color:var(--primary)}
 footer.foot{border-top:1px solid var(--line);padding-block:var(--s8);color:var(--ink-3);font-size:var(--small)}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root:not([data-theme=light]) .flag.contested,:root:not([data-theme=light]) .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}}
 :root[data-theme=dark] .flag.unreplicated{background:#3A1F1F;color:#F2B8B8;border-color:#6B3A3A} :root[data-theme=dark] .flag.contested,:root[data-theme=dark] .draft{background:#3A3010;color:#F0D78A;border-color:#6B5A2A}
-.nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}</style>
+.nf{border:1px solid var(--line-strong,var(--line));border-inline-start:4px solid #B45309;border-radius:var(--r-md);padding:var(--s4) var(--s5);margin-block:var(--s4);background:var(--surface)}.nf p{margin:4px 0 8px}.nextb{margin-top:var(--s6);border-top:1px solid var(--line);padding-top:var(--s3)}.nextb .nx{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:var(--s3);font-size:var(--small)}
+.search{margin:6px 0 24px}.search input{min-height:48px;font-size:1rem;width:100%;max-width:520px}
+.el{list-style:none;margin:0;padding:0}.el li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2px 28px;padding:11px 0;border-top:1px solid var(--line);margin:0}.el a{font-weight:650}.el span{color:var(--ink-2);font-size:.93rem;line-height:1.85}
+@media(max-width:700px){.el li{grid-template-columns:minmax(0,1fr)}}
+</style>
 <link id="sm-unified-css" rel="stylesheet" href="simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
 </head>
@@ -100,11 +104,11 @@ const urlOf = id => BY[id] ? "#" + id.split(":")[1] : (D.ext[id] ? D.ext[id].url
 function list(){
   const items = ITEMS.filter(c => (!fieldSel || c.field === fieldSel || c.parent === fieldSel) && (!q || JSON.stringify([c.title, c.summary, c.aliases]).toLowerCase().includes(q.toLowerCase())));
   const groups = FIELDS.filter(f => !fieldSel || f.id === fieldSel).map(f => ({f, items: items.filter(c => c.field === f.id || c.parent === f.id)})).filter(g => g.items.length);
-  return `<section class="hero"><h1>${esc(tx(ROOT.title))}</h1><p>${esc(tx(ROOT.summary))}</p><div><span class="draft">⚑ ${T("draft")} · ${fa(ITEMS.length)} ${T("concepts")}</span></div>
-    ${ROOT.links && ROOT.links.length ? `<div class="ppl">${ROOT.links.map(l => `<a class="chip" style="text-decoration:none" href="${urlOf(l.to)}">${esc(tx(l.note))} ↗</a>`).join("")}</div>` : ""}</section>
+  const one = c => { const s = tx(c.summary), i = s.search(/[.؛:](\s|$)/); return i > 24 ? s.slice(0, i) : s; };
+  const open = !!q || !!fieldSel;
+  return `<header class="sm-head">${L === "fa" ? `<p class="q">پرسش ۵ · از کجا معلوم؟</p><h1>همهٔ مدخل‌های سیمرغ</h1><p class="ans">${fa(ITEMS.length)} نوشتهٔ کوتاه، هر کدام با منبع. اگر دنبال چیز مشخصی هستی این‌جا پیدایش کن.</p>` : `<h1>${esc(tx(ROOT.title))}</h1><p class="ans">${esc(tx(ROOT.summary))}</p>`}</header>
    <div class="search"><input id="q" type="search" placeholder="${T("search")}" value="${esc(q)}" aria-label="${T("search")}"></div>
-   <div class="fields"><button data-f="" aria-pressed="${!fieldSel}">${T("all")}</button>${FIELDS.map(f => `<button data-f="${f.id}" aria-pressed="${fieldSel === f.id}">${esc(tx(f.title))}</button>`).join("")}</div>
-   ${groups.map(g => `<section class="fsec"><h2>${esc(tx(g.f.title))}</h2><p>${esc(tx(g.f.summary))}</p><div class="grid">${g.items.map(c => `<div class="card" data-go="${c.id}" tabindex="0" role="link"><div class="kick">${esc(tx(g.f.title))}</div><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.summary))}</p></div>`).join("")}</div></section>`).join("")}`;
+   ${groups.map(g => `<details class="sm-more"${open ? " open" : ""}><summary>${esc(tx(g.f.title))} <small>${fa(g.items.length)}</small></summary><ul class="el">${g.items.map(c => `<li><a href="#${c.id.split(":")[1]}">${esc(tx(c.title))}</a><span>${esc(one(c))}</span></li>`).join("")}</ul></details>`).join("") || `<p>${L === "fa" ? "چیزی پیدا نشد. واژهٔ کوتاه‌تری امتحان کن." : "Nothing found."}</p>`}`;
 }
 function detail(c){
   c = FULL[c.id] || c;

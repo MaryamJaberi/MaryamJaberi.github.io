@@ -4,6 +4,8 @@
    ========================================================================== */
 :root{
   --sm-ac:#5B4B8A;
+  --sm-deep:#3A2F61;
+  --t1:#2F6B4F; --t2:#96661A; --t3:#2B5C96;
   --sm-teal:var(--primary,#0A6B60);
   --sm-gold:#B07A22;
   --sm-warm:#A8481A;
@@ -12,12 +14,14 @@
 }
 :root[data-theme="dark"]{
   --sm-ac:#A998DE;
+  --t1:#6FBF95; --t2:#E0B457; --t3:#86B0E6;
   --sm-gold:#E0B457;
   --sm-warm:#E08A5E;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --sm-ac:#A998DE;
+    --t1:#6FBF95; --t2:#E0B457; --t3:#86B0E6;
     --sm-gold:#E0B457;
     --sm-warm:#E08A5E;
   }
@@ -34,61 +38,94 @@ body{
 :where(.label,.kicker,.eyebrow,.kick){letter-spacing:0 !important;text-transform:none !important}
 .wrap{max-width:1100px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 
-/* Persistent 5-Chapter Simorgh Journey Bar (below Daneshsara breadcrumb) */
-.sm-rail-wrap{
-  background:color-mix(in srgb,var(--surface) 96%,var(--paper));
-  border-bottom:1px solid var(--line);
+/* ── نوار فصل‌ها: یک ردیف آرام؛ فقط فصل جاری رنگ دارد ── */
+.sm-rail-wrap{background:var(--surface);border-bottom:1px solid var(--line)}
+.sm-rail,.sm-subbar{
+  max-width:1100px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;
 }
-.sm-rail{
-  max-width:1100px;margin:0 auto;padding:8px max(14px,env(safe-area-inset-left,0px));
-  display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;
-}
-.sm-rail::-webkit-scrollbar{display:none}
+.sm-rail::-webkit-scrollbar,.sm-subbar::-webkit-scrollbar,.sm-steps ol::-webkit-scrollbar{display:none}
 .sm-rail a{
-  font:600 .8rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
-  color:var(--ink-2);text-decoration:none;white-space:nowrap;flex:none;
-  padding:6px 12px;border-radius:999px;border:1px solid var(--line);
-  background:var(--paper);display:inline-flex;align-items:center;gap:6px;
-  transition:border-color .14s,background .14s,color .14s;
+  font:600 .9rem/1.4 var(--font);color:var(--ink-2);text-decoration:none;white-space:nowrap;flex:none;
+  min-height:46px;padding:0 12px;display:inline-flex;align-items:center;gap:7px;border-bottom:3px solid transparent;
 }
-.sm-rail a:hover{border-color:var(--sm-ac);color:var(--ink);text-decoration:none}
-.sm-rail a.on{
-  background:var(--sm-ac);border-color:var(--sm-ac);color:#fff !important;font-weight:700;
-}
-.sm-rail a i{
-  font-style:normal;width:19px;height:19px;border-radius:50%;
-  display:inline-grid;place-items:center;font-size:.7rem;font-weight:800;
-  background:color-mix(in srgb,var(--sm-ac) 14%,var(--surface));color:var(--sm-ac);
-}
-.sm-rail a.on i{background:rgba(255,255,255,.24);color:#fff}
-
-/* Optional Chapter Sub-Tool Strip (for companion tools inside a chapter) */
-.sm-subbar{
-  max-width:1100px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px)) 8px;
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
-}
-.sm-subbar span{font-size:.73rem;font-weight:700;color:var(--ink-3)}
+.sm-rail a:hover{color:var(--ink);text-decoration:none}
+.sm-rail a.on{color:var(--sm-ac);border-bottom-color:var(--sm-ac);font-weight:750}
+.sm-rail a i{font-style:normal;font-size:.8rem;font-weight:700;color:var(--ink-3)}
+.sm-rail a.on i{color:var(--sm-ac)}
+.sm-subbar{border-top:1px solid var(--line);gap:18px}
 .sm-subbar a{
-  font-size:.75rem;font-weight:650;padding:3px 10px;border-radius:999px;
-  border:1px dashed var(--line-strong);background:var(--surface);color:var(--ink-2);text-decoration:none;
+  font:500 .84rem/1.4 var(--font);color:var(--ink-2);text-decoration:none;white-space:nowrap;flex:none;
+  min-height:38px;display:inline-flex;align-items:center;
 }
-.sm-subbar a:hover{border-color:var(--sm-teal);color:var(--sm-teal)}
-.sm-subbar a.on{border-style:solid;border-color:var(--sm-teal);background:color-mix(in srgb,var(--sm-teal) 12%,var(--surface));color:var(--sm-teal)}
+.sm-subbar a:hover{color:var(--sm-teal)}
+.sm-subbar a.on{color:var(--ink);font-weight:750}
+.sm-subbar .sm-back{margin-inline-start:auto;color:var(--sm-teal)}
 
-/* Unified Next-Chapter Journey Footer on every Simorgh page */
-.sm-next{
-  max-width:1100px;margin:36px auto 44px;padding:0 max(16px,env(safe-area-inset-left,0px));
+/* ── سرصفحهٔ مشترک: پرسش، جواب کوتاه، کاری که این‌جا می‌کنی ── */
+.sm-head{padding:30px 0 22px}
+.sm-head .q{margin:0 0 4px;font-size:.88rem;font-weight:700;color:var(--sm-ac)}
+.sm-head h1{font-family:"Markazi Text",var(--font);font-weight:700;margin:0 0 10px;max-width:26ch}
+.sm-head .ans{margin:0;max-width:62ch;font-size:1.06rem;line-height:1.95;color:var(--ink)}
+.sm-head .do{margin:10px 0 0;max-width:62ch;font-size:.92rem;color:var(--ink-2);line-height:1.85}
+
+/* ── جزئیات تاشو ── */
+details.sm-more{border-top:1px solid var(--line);margin:18px 0 0}
+details.sm-more + details.sm-more{margin-top:0}
+details.sm-more:last-of-type{border-bottom:1px solid var(--line)}
+details.sm-more > summary{
+  cursor:pointer;list-style:none;min-height:50px;display:flex;align-items:center;gap:10px;
+  font-size:.96rem;font-weight:700;color:var(--ink);
 }
-.sm-next-box{
-  padding:18px 20px;border-radius:18px;border:1.5px solid var(--line-strong);
-  background:linear-gradient(135deg,color-mix(in srgb,var(--sm-ac) 6%,var(--surface)),var(--surface));
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+details.sm-more > summary::-webkit-details-marker{display:none}
+details.sm-more > summary::after{content:"+";margin-inline-start:auto;font-size:1.3rem;font-weight:400;color:var(--sm-ac);line-height:1}
+details.sm-more[open] > summary::after{content:"−"}
+details.sm-more > summary small{font-weight:400;color:var(--ink-3);font-size:.84rem}
+details.sm-more > summary:hover{color:var(--sm-ac)}
+details.sm-more > :not(summary):last-child{margin-bottom:20px}
+
+/* ── خواندن قدم‌به‌قدم ── */
+.sm-steps{
+  position:sticky;top:48px;z-index:20;max-width:1100px;margin:0 auto 18px;padding:0 max(16px,env(safe-area-inset-left,0px));
+  background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;
 }
-.sm-next-info{display:grid;gap:3px}
-.sm-next-info small{font-size:.75rem;font-weight:700;color:var(--sm-ac)}
-.sm-next-info b{font-size:1.05rem;color:var(--ink)}
-.sm-next-info span{font-size:.82rem;color:var(--ink-2)}
-.sm-next-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sm-steps ol{list-style:none;margin:0;padding:0;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.sm-steps li{flex:none;margin:0}
+.sm-steps button{font:600 .88rem/1.4 var(--font);background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-3);cursor:pointer;padding:0;min-height:46px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sm-steps button i{font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:inline-grid;place-items:center;font-size:.8rem}
+.sm-steps button:hover{color:var(--ink)}
+.sm-steps button[aria-current=step]{color:var(--sm-ac);border-bottom-color:var(--sm-ac)}
+.sm-steps button[aria-current=step] i{background:var(--sm-ac);border-color:var(--sm-ac);color:var(--paper)}
+.sm-steps .sm-all{font-weight:500;font-size:.82rem;flex:none;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.sm-steps .sm-all{display:none}}
+.sm-pager{max-width:1100px;margin:26px auto 0;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sm-pager[hidden]{display:none}
+.sm-pager small{color:var(--ink-3)}
+.sm-step:focus{outline:none}
+@media print{.sm-step[hidden]{content-visibility:visible!important;display:block!important}.sm-steps,.sm-pager,.sm-rail-wrap,.sm-next{display:none!important}details.sm-more::details-content{content-visibility:visible!important;display:block!important}}
+
+/* ── واژهٔ سخت ── */
+.sm-term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted var(--sm-ac);text-decoration-thickness:2px;text-underline-offset:5px;display:inline}
+.sm-term:hover{color:var(--sm-ac)}
+.sm-pop{position:absolute;z-index:900;width:min(320px,calc(100vw - 20px));background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 15px;font:400 .9rem/1.85 var(--font);box-shadow:var(--shadow-lg);text-align:start}
+.sm-pop b{display:block}.sm-pop p{margin:2px 0 0}
+.sm-pop a{color:inherit;text-decoration:underline;font-size:.84rem;display:inline-block;margin-top:6px}
+
+/* ── گام بعدی ── */
+.sm-next{max-width:1100px;margin:54px auto 40px;padding:0 max(16px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+.sm-go{display:grid;gap:4px;padding:24px 26px;border-radius:18px;background:var(--sm-deep);color:#fff;text-decoration:none}
+.sm-go:hover{color:#fff;text-decoration:none;filter:brightness(1.1)}
+.sm-go small{font-size:.86rem;color:#fff;opacity:.8}
+.sm-go b{font:700 clamp(1.35rem,3vw,1.8rem)/1.35 "Markazi Text",var(--font)}
+.sm-go span{font-size:.94rem;font-weight:650;margin-top:4px}
+.sm-mates{display:flex;flex-wrap:wrap;gap:8px 34px;align-items:baseline}
+.sm-mates small{color:var(--ink-3);font-size:.86rem;flex-basis:100%}
+.sm-mates a{text-decoration:none;color:var(--ink);display:grid}
+.sm-mates a b{color:var(--sm-teal);font-size:.96rem}.sm-mates a:hover b{text-decoration:underline}
+.sm-mates a span{font-size:.86rem;color:var(--ink-2)}
+
+/* پیوندهای تکراریِ آخر صفحه؛ جایشان «گام بعدی» است */
+.ux-endnav{display:none!important}
 .sm-btn{
   font:700 .83rem/1.4 var(--font,"Vazirmatn",Tahoma,sans-serif);
   min-height:40px;padding:7px 15px;border-radius:999px;text-decoration:none;
@@ -105,18 +142,26 @@ body{
 .hero h1, main h1{font-size:clamp(1.65rem,3.6vw,2.35rem) !important;line-height:1.28 !important}
 .wrap{max-width:1100px !important}
 #ds-story-finale, footer.site{display:none !important}
-.tabs .tab[aria-selected="true"],
-.tabs .tab-btn[aria-selected="true"],
-.studio-tabs .stab[aria-selected="true"]{
-  background:var(--sm-ac) !important;
-  border-color:var(--sm-ac) !important;
-  color:#fff !important;
+/* تب‌ها در همهٔ صفحه‌ها یک شکل: نوشتهٔ ساده با خط زیر */
+.tabs[role=tablist],.studio-tabs{display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:22px!important;padding:0!important;margin:14px 0 24px!important;border:0;border-bottom:1px solid var(--line)!important}
+.tabs[role=tablist]::-webkit-scrollbar,.studio-tabs::-webkit-scrollbar{display:none}
+.tabs .tab,.tabs .tab-btn,.studio-tabs .stab{
+  font:600 .94rem/1.4 var(--font)!important;background:none!important;color:var(--ink-3)!important;cursor:pointer;
+  border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;padding:0!important;min-height:48px;white-space:nowrap;flex:none;
 }
-.tabs .tab, .tabs .tab-btn, .studio-tabs .stab{
-  border-radius:999px !important;
-  font-size:.82rem !important;
-  padding:6px 14px !important;
-}
-@media(max-width:640px){
-  .sm-next-box{padding:15px}
-}
+.tabs .tab:hover,.tabs .tab-btn:hover,.studio-tabs .stab:hover{color:var(--ink)!important}
+.tabs .tab[aria-selected="true"],.tabs .tab-btn[aria-selected="true"],.studio-tabs .stab[aria-selected="true"]{color:var(--sm-ac)!important;border-bottom-color:var(--sm-ac)!important;font-weight:750!important}
+/* منبع‌ها: فهرست آرام، نه ردیف دکمه */
+.src-row{display:flex;flex-wrap:wrap;gap:4px 18px!important}
+.src-pill{border:0!important;background:none!important;padding:0!important;font-size:.84rem!important;min-height:32px;display:inline-flex;align-items:center;gap:5px;color:var(--ink-2)!important}
+.src-pill b{font-weight:600}
+.src-pill:hover{color:var(--sm-teal)!important;text-decoration:underline}
+@media(max-width:640px){details.sm-more>summary{flex-wrap:wrap;gap:0 10px;padding:10px 0;padding-inline-end:34px;position:relative}details.sm-more>summary small{flex-basis:100%}details.sm-more>summary::after{position:absolute;inset-inline-end:4px;top:14px}}
+main:has(>.sm-head){padding-top:0!important}
+.sm-head h1{font-size:clamp(1.8rem,4.2vw,2.7rem)!important}
+.wrap .sm-steps,.wrap .sm-pager{padding-inline:0}
+details.sm-more{background:none!important;border-inline:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+
+/* متن روی دکمهٔ بنفش روشن در حالت تاریک */
+:root[data-theme="dark"] .sm-btn.pri,:root[data-theme="dark"] #bar #bpresent{color:#17131F!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sm-btn.pri,:root:not([data-theme="light"]) #bar #bpresent{color:#17131F!important}}
