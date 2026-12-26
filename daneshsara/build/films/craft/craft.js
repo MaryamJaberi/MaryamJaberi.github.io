@@ -1,6 +1,6 @@
 // رندر ویدیو از films.json + packages.json.  R(id, t) یک فریم را روی بوم می‌کشد؛ بی‌حالت است، پس هر لحظه را جدا می‌شود کشید.
 const cv = document.getElementById("c"), X = cv.getContext("2d"), W = 1080, H = 1920;
-const F = {}, P = {}, ART = {}, TEX = {};
+const F = {}, P = {}, ART = {}, TEX = {}, NOTES = {};
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
 const rnd = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 const layer = (w = W, h = H) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
@@ -14,6 +14,7 @@ window.ready = (async () => {
     const u = n === "Vazirmatn" ? `${f}-${s}-wght-normal.woff2` : `fonts/${f}-${s}.woff2`, face = new FontFace(n, `url(${u})`, { weight: n === "Marhey" || n === "Gulzar" || n === "Lalezar" ? "400" : "100 900", unicodeRange: r });
     document.fonts.add(await face.load());
   }
+  for (const id in F) NOTES[id] = await (await fetch(`notes/${id}.json`)).json();      // هر نُتی که score.py نواخته
   for (const id in F) ART[id] = await Promise.all([1, 2].map(async k => createImageBitmap(await (await fetch(`art/${id}-${k}.jpg`)).blob())));
   const [g, x] = layer(270, 480), d = x.createImageData(270, 480); for (let i = 0; i < d.data.length; i += 4) { const v = 255 * rnd(i * .37); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); TEX.grain = g;
 })();
@@ -50,25 +51,63 @@ function text(f, p, t) {
 }
 const veil = (p, h = 720, a = .9) => { const g = X.createLinearGradient(0, 0, 0, h); g.addColorStop(0, p.colors[0] + Math.round(a * 255).toString(16).padStart(2, "0")); g.addColorStop(.6, p.colors[0] + Math.round(a * 190).toString(16).padStart(2, "0")); g.addColorStop(1, p.colors[0] + "00"); X.fillStyle = g; X.fillRect(0, 0, W, h); };
 
+// ——— پیوند صدا و تصویر ———
+// on(id, t): نُت‌هایی که همین حالا شنیده می‌شوند، با سنّشان. زیر = بالاتر، کوچک‌تر؛ بلندتر = بزرگ‌تر؛ خاموش شدن صدا = محو شدن شکل
+const on = (id, t, d = 2.4) => NOTES[id].filter(e => t >= e.t && t < e.t + d).map(e => ({ ...e, a: t - e.t }));
+const hit = (a, r = 3) => Math.min(1, a / .04) * Math.exp(-a * r);
+const spent = (f, t) => { const [a, z] = f.syn.drain, L = NOTES[Object.keys(F).find(i => F[i] === f)].filter(e => e.k === "n" && e.t >= a && e.t <= z); let s = 0; for (const e of L) s += sm((t - e.t) / .18); return s / L.length; };
+function curve(q, u) { u = cl(u) * (q.length - 1); const n = Math.min(Math.floor(u), q.length - 2), v = u - n, g = j => q[cl(j, 0, q.length - 1)]; return [0, 1].map(c => { const [A, B, D, E] = [g(n - 1), g(n), g(n + 1), g(n + 2)].map(e => e[c]); return .5 * (2 * B + (D - A) * v + (2 * A - 5 * B + 4 * D - E) * v * v + (3 * B - A - 3 * D + E) * v ** 3); }); }
+function ball(x, y, r, col) { X.save(); X.shadowColor = "#0008"; X.shadowBlur = r * .7; X.shadowOffsetY = r * .35; X.fillStyle = col; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.restore(); const g = X.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); g.addColorStop(0, "#fff8"); g.addColorStop(.45, "#fff0"); g.addColorStop(1, "#0003"); X.fillStyle = g; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); }
+function dots(x, y, R, col, a) { X.save(); X.globalCompositeOperation = "multiply"; X.globalAlpha = a; X.fillStyle = col; const s = 15; for (let j = -Math.ceil(R / s); j <= R / s; j++) for (let i = -Math.ceil(R / s); i <= R / s; i++) { const dx = (i + (j & 1) / 2) * s, dy = j * s * .87, d = Math.hypot(dx, dy) / R; if (d < 1) { X.beginPath(); X.arc(x + dx, y + dy, s * .62 * Math.sqrt(1 - d * d), 0, 7); X.fill(); } } X.restore(); }
+function ring(x, y, r, col, a, w = 5) { X.save(); X.globalAlpha = a; X.strokeStyle = col; X.lineWidth = w; X.beginPath(); X.arc(x, y, r, 0, 7); X.stroke(); X.restore(); }
+function thread(x, y, ang, len, col, a) { X.save(); X.translate(x, y); X.rotate(ang); X.globalAlpha = a; X.lineCap = "round"; X.shadowColor = "#000a"; X.shadowBlur = 7; X.shadowOffsetY = 4; X.strokeStyle = col; X.lineWidth = 11; X.beginPath(); X.moveTo(-len / 2, 0); X.lineTo(len / 2, 0); X.stroke(); X.shadowColor = "transparent"; X.strokeStyle = "#fff5"; X.lineWidth = 3; X.beginPath(); X.moveTo(-len / 2, -2); X.lineTo(len / 2, -2); X.stroke(); X.restore(); }
+// امضای کارت پایانی: موسیقی هر سبک با جنس خودش زیر تعریف می‌رقصد
+function signature(f, id, p, t, y) {
+  for (const e of on(id, t, 1.6)) { if (e.k !== "n") continue; const x = 540 + cl((e.p - .5) * 2.2, -1, 1) * 330, h = hit(e.a, 2.6);
+    if (f.style === "clay") { const b = Math.abs(Math.cos(Math.min(e.a, 1.2) * 6.5)) * Math.exp(-e.a * 2.4); X.globalAlpha = 1 - sm((e.a - .9) / .5); ball(x, y - 70 * (e.a < .02 ? 1 : b), 20 - 8 * e.p, p.colors[2]); X.globalAlpha = 1; }
+    if (f.style === "felt") thread(x, y, -1.1, 46 * Math.min(1, e.a / .08), p.colors[1], h ** .5 * (1 - sm((e.a - 1) / .5)));
+    if (f.style === "risograph") dots(x, y, 34 + 34 * h, p.colors[e.t > f.swap ? 1 : 2], .9 * h ** .5);
+    if (f.style === "cyanotype") { ring(x, y, 10 + 55 * (1 - Math.exp(-e.a * 2)), p.colors[3], h ** .6); ring(x, y, 5, p.colors[2], h ** .5, 8); } }
+}
+
 // چیزهای ویژهٔ هر سبک، در مختصات تصویر
 const EXTRA = {
-  clay(f, p, t, C) {                                  // نوار نیرو: هرچه بیشتر مقاومت می‌کند زودتر خالی می‌شود
-    const after = t > f.swap, v = after ? mix(1, .86, cl((t - f.swap) / 14)) : 1 - .93 * sm((t - 4) / 9.5), a = sm((t - 3.4) / .6) * (1 - sm((t - f.end + .4) / .4)); if (!a) return;
+  clay(f, p, t, C, N) {                                  // نوار نیرو: هرچه بیشتر مقاومت می‌کند زودتر خالی می‌شود
+    const after = t > f.swap, v = after ? mix(1, .86, cl((t - f.swap) / 14)) : 1 - .93 * spent(f, t), a = sm((t - 3.4) / .6) * (1 - sm((t - f.end + .4) / .4)); if (!a) return;
     const x = 190, y = 1590, w = 700, h = 86, r = 43; X.save(); X.globalAlpha = a; X.shadowColor = "#0007"; X.shadowBlur = 22; X.shadowOffsetY = 12;
     X.fillStyle = p.colors[3]; X.beginPath(); X.roundRect(x, y, w, h, r); X.fill(); X.shadowColor = "transparent";
     const q = Math.max((w - 24) * v, 62), col = after ? p.colors[0] : p.colors[2]; X.beginPath(); X.roundRect(x + 12, y + 12, q, h - 24, 31); X.fillStyle = col; X.fill(); X.clip();
     X.fillStyle = "#fff5"; X.fillRect(x + 30, y + 18, q - 40, 9); X.fillStyle = "#0002"; for (let i = 0; i < 14; i++) { X.beginPath(); X.ellipse(x + 30 + rnd(i) * 650, y + 24 + rnd(i + 9) * 40, 16, 5, rnd(i + 4) * 3, 0, 7); X.fill(); }
-    X.restore();
+    X.restore(); if (t > f.end) return;
+    const [cx, cy, z] = C, jx = (f.syn.jar[0] - cx) * z, jy = (f.syn.jar[1] - cy) * z;
+    for (const e of N) { if (e.k !== "n" || (!after && (e.t < f.syn.drain[0] || e.a > .62)) || (after && (e.t < f.swap || e.a > 1.3))) continue; const r = 50 - 32 * e.p;
+      if (!after) { const u = Math.floor(e.a / .62 * 9) / 9, sx = x + 12 + q; ball(mix(sx, jx, u), mix(y, jy, u) - Math.sin(u * Math.PI) * 170, r * (1 - .45 * u), p.colors[2]); }      // هر نُت، یک تکه نیرو که سمت شیرینی می‌پرد
+      else { const b = Math.abs(Math.cos(e.a * 7)) * Math.exp(-e.a * 2.6), ex = x + 60 + cl((e.p - .2) / .45) * (w - 120); X.save(); X.globalAlpha = 1 - sm((e.a - .8) / .5); ball(ex, y - r * .8 - 120 * b * e.v * Math.min(1, e.a / .03), r, p.colors[0]); X.restore(); } }       // حالا همان نیرو سبک روی نوار می‌پرد
   },
-  felt(f, p, t, C) {                                  // حلقهٔ نخ دور میانهٔ شل
+  felt(f, p, t, C, N) {                                  // حلقهٔ نخ دور میانهٔ شل
+    { const [x, y, z] = C;                             // هر نُت یک کوک است: مرتب در دو سر، کج و خارج از کوک در میانه
+      for (const e of N) { if (e.k !== "stitch" && e.k !== "flag") continue; if ((e.path === 1) !== (t > f.swap + .5)) continue;
+        const q = f.syn.paths[e.path], a = curve(q, e.u - .012), b = curve(q, e.u + .012), c = curve(q, e.u), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2 + e.loose * .9, pop = 1 + .5 * Math.exp(-e.a * 9) * Math.cos(e.a * 26), o = 1 - sm((e.a - 1.5) / .9);
+        thread((c[0] + e.loose * 26 - x) * z, (c[1] + Math.abs(e.loose) * 50 * e.a * e.a - y) * z, ang + e.loose * e.a * .7, 58 * z * pop * Math.min(1, e.a / .05), p.colors[e.loose ? 2 : 3], o);
+        if (e.k === "flag") for (let i = 0; i < 8; i++) { const r = 40 + 75 * (1 - Math.exp(-e.a * 6)), w = i * Math.PI / 4; thread((c[0] - x) * z + Math.cos(w) * r * z, (c[1] - y) * z + Math.sin(w) * r * z, w, 26 * z, p.colors[1], hit(e.a, 2.2)); } } }
     const k = sm((t - 10.6) / 1.6) * (1 - sm((t - 19.6) / .7)); if (!k) return; const [x, y, z] = C;
     X.save(); X.translate((462 - x) * z, (985 - y) * z); X.scale(z, z); X.strokeStyle = p.colors[2]; X.lineWidth = 6; X.lineCap = "round"; X.shadowColor = "#000a"; X.shadowBlur = 6; X.shadowOffsetY = 4; X.setLineDash([20, 13]); X.beginPath(); X.ellipse(0, 0, 205, 275, .12, -1.6, -1.6 + 6.283 * k); X.stroke(); X.restore();
   },
-  risograph(f, p, t, C) {                             // هاله‌ای دور جوانه وقتی تصویر به آن می‌رسد
+  risograph(f, p, t, C, N) {
+    { const [x, y, z] = C, B = t > f.swap + .5, [px, py, pw, ph] = f.syn.page[+B], [gx, gy] = f.syn.plant[+B];
+      for (const e of N) { if ((e.t > f.swap) !== B && e.k !== "fx") continue; const h = hit(e.a, 1.7);
+        if (e.k === "n") dots((px + (e.i / 1.5 - 1) * pw - x) * z, (py + (1 - e.i / 1.5) * ph * .8 + (B ? 0 : 46 * e.a) - y) * z, (92 - 14 * e.i) * z * (.55 + .45 * Math.min(1, e.a / .08)), p.colors[B ? 2 : 1], .95 * h);       // آکورد روی کاغذ چاپ می‌شود: بم پایین و بزرگ، زیر بالا و کوچک
+        if (e.k === "sprout") for (const i of [0, 1]) ring((gx - x) * z, (gy - y) * z, (30 + 150 * (1 - Math.exp(-e.a * 2.2)) - i * 26) * z, p.colors[2], h, 13);
+        if (e.k === "pulse" && e.a < .5) ring((gx - x) * z, (gy - y) * z, (95 + 60 * e.a) * z, p.colors[2], e.v * (1 - e.a * 2) * .9, 9);
+        if (e.k === "fx" && e.a < .6) { X.save(); X.globalCompositeOperation = "multiply"; X.globalAlpha = .4 * e.v * (1 - e.a / .6); X.drawImage(cv, 16 * Math.sin(e.a * 40), 10); X.restore(); } } }       // خش کاغذ، رنگ‌ها را از هم جابه‌جا می‌کند                             // هاله‌ای دور جوانه وقتی تصویر به آن می‌رسد
     const k = sm((t - 11) / 1) * (1 - sm((t - 13.9) / .4)); if (!k) return; const [x, y, z] = C;
-    X.save(); X.globalAlpha = k * .8; X.globalCompositeOperation = "multiply"; X.fillStyle = p.colors[2]; const cx = (776 - x) * z, cy = (1556 - y) * z; for (let i = 0; i < 26; i++) for (let j = 0; j < 26; j++) { const dx = (i - 12.5) * 22 + (j % 2) * 11, dy = (j - 12.5) * 19, d = Math.hypot(dx, dy) / 260; if (d < 1 && d > .38) { X.beginPath(); X.arc(cx + dx, cy + dy, 8.5 * (1 - d) * k + 1, 0, 7); X.fill(); } } X.restore();
+    X.save(); X.globalAlpha = k * .5; X.globalCompositeOperation = "multiply"; X.fillStyle = p.colors[2]; const cx = (776 - x) * z, cy = (1556 - y) * z; for (let i = 0; i < 26; i++) for (let j = 0; j < 26; j++) { const dx = (i - 12.5) * 22 + (j % 2) * 11, dy = (j - 12.5) * 19, d = Math.hypot(dx, dy) / 260; if (d < 1 && d > .38) { X.beginPath(); X.arc(cx + dx, cy + dy, 8.5 * (1 - d) * k + 1, 0, 7); X.fill(); } } X.restore();
   },
-  cyanotype(f, p, t, C) {                             // راه‌ها با مداد کشیده می‌شوند
+  cyanotype(f, p, t, C, N) {
+    { const [x, y, z] = C; X.save();
+      for (const e of N) { const h = hit(e.a, 1.1);
+        if (e.k === "n") { const [a, b] = f.syn.panes[e.i], cx = (a - x) * z, cy = (b - y) * z, g = X.createRadialGradient(cx, cy, 0, cx, cy, 60 * z); g.addColorStop(0, p.colors[3] + "e0"); g.addColorStop(.35, p.colors[3] + "70"); g.addColorStop(1, p.colors[3] + "00"); X.globalAlpha = Math.min(1, h * 1.5); X.fillStyle = g; X.fillRect(cx - 80 * z, cy - 80 * z, 160 * z, 160 * z); }       // چهار نُت، چهار شیشهٔ پنجره
+        if (e.k === "voice") for (const i of [0, .22]) if (e.a > i) ring((e.at[0] - x) * z, (e.at[1] - y) * z, (16 + (70 + 190 * e.v) * (1 - Math.exp(-(e.a - i) * 1.8))) * z, p.colors[e.hot ? 2 : 3], Math.min(1, hit(e.a - i, 1.7) * (.5 + 1.2 * e.v)), 8); } X.restore(); }      // هرچه نزدیک‌تر، بلندتر و موج بزرگ‌تر                            // راه‌ها با مداد کشیده می‌شوند
     const [x, y, z] = C;
     for (const [a, b, pts, hot] of f.lines) { const k = sm((t - a) / 1.5), o = 1 - sm((t - b + .3) / .4); if (k <= 0 || o <= 0) continue;
       const q = []; for (let i = 0; i <= 60; i++) { const u = i / 60 * (pts.length - 1), n = Math.min(Math.floor(u), pts.length - 2), v = u - n, g = j => pts[cl(j, 0, pts.length - 1)], cr = c => { const [A, B, D, E] = [g(n - 1), g(n), g(n + 1), g(n + 2)].map(e => e[c]); return .5 * (2 * B + (D - A) * v + (2 * A - 5 * B + 4 * D - E) * v * v + (3 * B - A - 3 * D + E) * v * v * v); }; q.push([(cr(0) - x) * z, (cr(1) - y) * z]); }
@@ -78,7 +117,7 @@ const EXTRA = {
 };
 function scene(f, id, p, t) {
   const st = f.style, fps = SPEED[st] || 12, ts = Math.floor(t * fps + 1e-6) / fps, n = Math.round(ts * fps), [A, B] = ART[id], j = { clay: 2.2, felt: .9, risograph: 2.6 }[st] || 0;
-  const at = u => { const c = cam(f.cam, u); return place([c[0] + (rnd(n) - .5) * j, c[1] + (rnd(n + 50) - .5) * j, c[2]]); };
+  const at = u => { const c = cam(f.cam, u < f.swap ? Math.min(u, f.swap - .1) : u); return place([c[0] + (rnd(n) - .5) * j, c[1] + (rnd(n + 50) - .5) * j, c[2]]); };
   const C = at(ts), d = ts - f.swap;
   img(X, d < 0 ? A : B, C);
   if (st === "clay" && d >= 0 && d < .7) { X.globalAlpha = 1 - (Math.floor(d * 10) + 1) / 8; img(X, A, at(f.swap - .1)); X.globalAlpha = 1; }   // عوض شدن قاب‌به‌قاب
@@ -90,7 +129,7 @@ function scene(f, id, p, t) {
     const [c, x] = layer(270, 480), k = sm(d / 1.8); x.fillStyle = "#000"; x.fillRect(0, 0, 270, 480); x.globalCompositeOperation = "destination-out"; x.filter = "blur(9px)"; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(rnd(i + 3) * 270, rnd(i + 70) * 480, Math.max(0, k * 1.5 - rnd(i + 7) * .5) * 110, 0, 7); x.fill(); } const [m, y] = layer(); img(y, A, at(f.swap - .1)); y.globalCompositeOperation = "destination-in"; y.drawImage(c, 0, 0, W, H); X.globalAlpha = 1 - sm((d - 1.3) / .5); X.drawImage(m, 0, 0); X.globalAlpha = 1;
   }
   if (st === "cyanotype" && t < 2) { X.globalAlpha = 1 - sm(t / 2); X.fillStyle = p.colors[3]; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }        // ظاهر شدن چاپ در نور
-  EXTRA[st]?.(f, p, t, C);
+  EXTRA[st]?.(f, p, t, C, on(id, t)); 
   // نور و بافت
   if (st === "clay") { X.fillStyle = `rgba(37,49,34,${.03 + .05 * rnd(n + 9)})`; X.fillRect(0, 0, W, H); if (d < 0) { const k = sm((t - 6) / 7), g = X.createRadialGradient(540, 1050, 420, 540, 1050, 1150); g.addColorStop(0, "#25312200"); g.addColorStop(1, "#253122" + Math.round(k * 190).toString(16).padStart(2, "0")); X.fillStyle = g; X.fillRect(0, 0, W, H); } }
   if (st === "risograph" || st === "cyanotype") { X.save(); X.globalAlpha = st === "risograph" ? .13 : .06; X.globalCompositeOperation = "overlay"; X.translate(-rnd(n) * 200, -rnd(n + 3) * 300); X.imageSmoothingEnabled = false; X.drawImage(TEX.grain, 0, 0, 1350, 2400); X.restore(); }
@@ -105,6 +144,7 @@ function endcard(f, id, p, t) {
   X.font = `${T === "El Messiri" ? 700 : 400} ${s}px "${T}"`; if (st === "risograph") { X.fillStyle = c[1]; X.fillText(f.name, 533, 1026); X.fillStyle = c[3]; } X.fillText(f.name, 540, T === "Gulzar" ? 990 : 1020);
   X.globalAlpha = sm((t - f.end - 1.2) / .5); X.font = `600 50px "${B}"`; let yy = 1150; for (const l of wrap(X, f.def, 880)) { X.fillText(l, 540, yy); yy += 78; }
   X.font = `500 33px "${B}"`; yy += 14; for (const l of wrap(X, f.src, 900)) { X.fillText(l, 540, yy); yy += 50; }
+  signature(f, id, p, t, 1575); X.globalAlpha = sm((t - f.end - 1.2) / .5); X.direction = "rtl";
   X.font = `400 62px "${T}"`; X.fillStyle = dark ? c[st === "felt" ? 1 : 2] : c[3]; X.fillText("دانش‌سرا", 540, 1690); X.fillStyle = c[3]; X.direction = "ltr"; X.font = `500 31px "Vazirmatn"`; X.fillText("maryamjaberi.github.io/daneshsara", 540, 1750); X.restore();
 }
 function R(id, t) {

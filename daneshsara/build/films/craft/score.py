@@ -34,32 +34,75 @@ def fx(k, rng):                          # هر صدا = چند ضبط پشت‌
     o = np.zeros(SR * 5)
     for n, d, g, r in L: x = rec(n, r); i = int(d * SR); o[i:i + len(x)] += x[:len(o) - i] * g
     return o
+def spline(q, u):                        # همان منحنی craft.js، تا صدا و خط روی تصویر یکی باشند
+    u = min(max(u, 0), 1) * (len(q) - 1); n = min(int(u), len(q) - 2); v = u - n; g = lambda j: q[min(max(j, 0), len(q) - 1)]
+    return [.5 * (2 * B + (D - A) * v + (2 * A - 5 * B + 4 * D - E) * v * v + (3 * B - A - 3 * D + E) * v ** 3) for A, B, D, E in zip(g(n - 1), g(n), g(n + 1), g(n + 2))]
+CMAJ = [m for m in range(24, 100) if m % 12 in (0, 2, 4, 5, 7, 9, 11)]
+def down(m, k): i = min(range(len(CMAJ)), key=lambda i: abs(CMAJ[i] - m)); return CMAJ[max(i - k, 0)]
+PENTA = [62, 65, 67, 69, 74, 77, 79, 81, 86, 89]
+sm = lambda x: (lambda c: c * c * (3 - 2 * c))(min(max(x, 0), 1))
 def score(fid, F, P, out):
-    T = F["T"]; N = int(T * SR); rng = np.random.default_rng(sum(map(ord, fid))); M = MUSIC[P["music"]]; Z = N + SR * 6; dry = np.zeros((2, Z)); wet = np.zeros((2, Z))
+    """صدا را می‌سازد و هر نُت را هم در notes/<id>.json می‌نویسد؛ craft.js از روی همان فهرست تصویر را تکان می‌دهد."""
+    T = F["T"]; N = int(T * SR); rng = np.random.default_rng(sum(map(ord, fid))); M = MUSIC[P["music"]]; Z = N + SR * 6; dry = np.zeros((2, Z)); wet = np.zeros((2, Z)); EV = []; S = F.get("syn", {}); sw = F["swap"]
     def put(x, t, g, pan=0., send=.4):
         i = int(max(t, 0) * SR)
         if i >= N: return
         x = x[:Z - i]
         for c, k in ((0, np.cos((pan + 1) * np.pi / 4)), (1, np.sin((pan + 1) * np.pi / 4))): dry[c, i:i + len(x)] += x * g * k; wet[c, i:i + len(x)] += x * g * k * send
-    bar = M["beat"] * len(M["pat"])
+    def play(m, t, g, kind="n", pan=None, send=None, **o):      # هر نُت: هم شنیده می‌شود هم دیده. p = زیری (۰ تا ۱)، v = بلندی
+        p = min(max((m - 48) / 48, 0), 1); put(M["note"](m), t, g, (p - .5) * .9 if pan is None else pan, M["rev"] if send is None else send)
+        if t < T: EV.append({"t": round(t, 3), "k": kind, "p": round(p, 3), "v": round(min(g / .2, 1.2), 2), **o})
+    bar = M["beat"] * len(M["pat"]); walking = lambda t: "walk" in S and t < F["end"] - .4
     for b in range(int(T / bar) + 1):
-        c = M["ch"][b % 4]; t0 = .3 + b * bar; warm = t0 > F["swap"]
+        c = M["ch"][b % 4]; t0 = .3 + b * bar; warm = t0 > sw
         t = tt(bar + 2.4); env = np.sin(np.pi * np.linspace(0, 1, len(t))) ** .7
         put(sum(np.sin(2 * np.pi * f(m) * (1 + e) * t) for m in c for e in (-.002, .0023)) / 8 * env, t0 - 1, M["pad"] * (1.35 if warm else 1), 0, .6)
         put(np.sin(2 * np.pi * f(c[0] - 12) * t) * env, t0 - .8, .09, 0, .1)
         for i, k in enumerate(M["pat"]):
-            if k is None or (not warm and M["beat"] < 1 and i % 2 and rng.random() < .55): continue      # نیمهٔ اول خلوت‌تر است
-            at = t0 + i * M["beat"] + rng.random() * .015
-            for j, m in enumerate(c if k == "all" else [c[k]]): put(M["note"](m + M["oct"]), at + j * .025, (.075 if k == "all" else .2) * rng.uniform(.8, 1), (j if k == "all" else k) * .22 - .3, M["rev"])
+            at = t0 + i * M["beat"]
+            if k is None or walking(at): continue
+            if k == "all":               # آکورد: پیش از تغییر از بالا به پایین می‌ریزد، پس از آن از پایین به بالا باز می‌شود
+                for j, m in enumerate(c if at > sw else c[::-1]): play(m, at + j * (.13 if at > sw else .09), .085, i=j if at > sw else 3 - j)
+                continue
+            m = c[k]; g = .2 * rng.uniform(.8, 1)
+            if "drain" in S and at < sw:
+                a, z = S["drain"]; q = min(max((at - a) / (z - a), 0), 1); m = down(m, round(11 * q)); g *= 1 - .45 * q
+                if at > z: continue      # نیرو تمام شد: سکوت
+            elif not warm and M["beat"] < 1 and i % 2 and rng.random() < .55: continue
+            play(m + M["oct"], at + rng.random() * .012, g, i=k)
         if M.get("pulse") and warm:
-            for i in range(int(bar / .5)): put(fade(np.sin(2 * np.pi * f(c[0] - 12) * tt(.22)) * np.exp(-tt(.22) * 14), .004), t0 + i * .5, .15 if i % 2 == 0 else .07, 0, .05)
+            for i in range(int(bar / .5)):
+                g = .15 if i % 2 == 0 else .07; put(fade(np.sin(2 * np.pi * f(c[0] - 12) * tt(.22)) * np.exp(-tt(.22) * 14), .004), t0 + i * .5, g, 0, .05); EV.append({"t": round(t0 + i * .5, 3), "k": "pulse", "p": 0, "v": round(g / .15, 2)})
+    def stitch(t, path, u, loose, g=.2, kind="stitch"):
+        x, y = spline(S["paths"][path], u); h = (1560 - y) / 1040; m = PENTA[min(max(round(h * 9), 0), 9)] + 12
+        play(m + (rng.uniform(-.42, .42) if loose else 0), t, g, kind, (x - 540) / 540, path=path, u=round(u, 4), loose=round(rng.uniform(-1, 1), 2) if loose else 0)
+    for a, z, path, u0, u1, loose in S.get("walk", []):
+        t = a
+        while t < z: stitch(t, path, u0 + (u1 - u0) * (t - a) / (z - a), loose, rng.uniform(.1, .15) if loose else .19); t += rng.uniform(.42, .95) if loose else .3125
+    if "flags" in S:                     # هر تکهٔ کوتاه: پنج کوک مرتب و یک پرچم
+        t, u0 = S["flags"][0], 0
+        for u1 in S["flags"][1]:
+            for i in range(5): stitch(t + i * .22, 1, u0 + (u1 - u0) * (i + .3) / 5.2, 0, .17)
+            stitch(t + 1.12, 1, u1, 0, .2, "flag"); play(93, t + 1.24, .07, "mute"); t += 1.7; u0 = u1
+    for i, t in enumerate(S.get("sprout", [])): play((76, 79, 84)[i], t, .17, "sprout", .3)
+    for v in S.get("voices", []):        # هر چیزی که نزدیک‌تر است بلندتر و بیشتر صدا می‌کند
+        for part_, (a, z) in enumerate(((5.6, sw - .6), (sw + 1.6, F["end"] - .3))):
+            t = a + (0 if v["hot"] else .6); g = v["loud"][part_]; near = g > .1
+            while t < z:
+                c = M["ch"][int(max(t - .3, 0) // bar) % 4]; pan = (v["at"][part_][0] - 540) / 600
+                for j, m in enumerate((c[1], c[1]) if v["hot"] else ((c[2] + 12, c[3] + 12) if near else (c[3] + 12,))): play(m, t + j * (.16 if v["hot"] else .3), g, "voice", pan, .35 if near else 2.2, hot=v["hot"], at=v["at"][part_])
+                t += (1.2 if v["hot"] else 2.4) if near else 4.8
+    for a, _, q, hot in F.get("lines", []):                         # صدای خط: بلندی خط، زیری صدا
+        t = tt(1.6); y = np.array([spline(q, sm(x / 1.5))[1] for x in np.linspace(0, 1.6, 200)]); hz = f(64) * 2 ** ((1250 - np.interp(t, np.linspace(0, 1.6, 200), y)) / 330)
+        put(np.sin(2 * np.pi * np.cumsum(hz) / SR + .25 * np.sin(2 * np.pi * 5 * t)) * np.sin(np.pi * np.linspace(0, 1, len(t))) ** .5, a, .075, (q[-1][0] - 540) / 700, 1)
     a = ambience(P["ambience"], N, rng); a *= np.interp(np.arange(N) / SR, [0, .8, F["end"], T - .3], [0, 1, .75, .3]); k = int(.011 * SR); dry[0, :N] += a; dry[1, k:N] += a[:N - k]
-    for t, n, g in F["snd"]: put(fx(n, rng), t, g * .34, rng.uniform(-.25, .25), .12)
+    for t, n, g in F["snd"]: put(fx(n, rng), t, g * .34, rng.uniform(-.25, .25), .12); EV.append({"t": t, "k": "fx", "n": n, "p": 0, "v": g})
     o = []
     for c in (0, 1): h = flt(rng.standard_normal(int(2.6 * SR)) * np.exp(-tt(2.6) * 2.8), 200, 4500); n = 1 << int(np.ceil(np.log2(Z + len(h)))); o.append(dry[c, :N] + np.fft.irfft(np.fft.rfft(wet[c], n) * np.fft.rfft(h, n), n)[:N] * .02)
     o = np.stack(o, 1); o = np.tanh(o / np.percentile(np.abs(o), 99.7) * .8); o *= .84 / np.abs(o).max(); z = int(1.4 * SR); o[-z:] *= np.linspace(1, 0, z)[:, None] ** 1.4
     with wave.open(f"{out}/{fid}.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o * 32767).astype("<i2").tobytes())
-    print(fid, P["music"], "+", P["ambience"], "| rms", round(20 * np.log10(np.sqrt((o ** 2).mean())), 1), "dB | محیط", round(20 * np.log10(np.sqrt((a ** 2).mean()) / np.sqrt((dry[:, :N] ** 2).mean())), 1), "dB")
+    os.makedirs(f"{HERE}/notes", exist_ok=True); EV.sort(key=lambda e: e["t"]); open(f"{HERE}/notes/{fid}.json", "w").write("[\n" + ",\n".join(json.dumps(e) for e in EV) + "\n]\n")
+    print(fid, P["music"], "+", P["ambience"], "|", len(EV), "رویداد | rms", round(20 * np.log10(np.sqrt((o ** 2).mean())), 1), "dB")
 if __name__ == "__main__":
     P = json.load(open(f"{HERE}/packages.json")); Fs = json.load(open(f"{HERE}/films.json"))
     for i in sys.argv[2:] or [k for k in Fs if k != "_"]: score(i, Fs[i], P[Fs[i]["style"]], sys.argv[1])
