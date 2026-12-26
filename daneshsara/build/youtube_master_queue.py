@@ -135,6 +135,54 @@ def main():
         if slug in craft: rec['style'] = craft[slug]['style']
         (craft_items if slug in craft else items).append(rec)
 
+    # 1b. Claude's new Persian-only Craft films (build/films/craft/films.json)
+    craft_path = os.path.join(HERE, 'films', 'craft', 'films.json')
+    if os.path.exists(craft_path):
+        craft = {k: v for k, v in json.load(open(craft_path, encoding='utf-8')).items() if k != '_'}
+        for slug, cf in craft.items():
+            mp4_path = os.path.join(R, 'film', f'{slug}-fa.mp4')
+            if not os.path.exists(mp4_path) or slug not in yt19:
+                continue
+            y = yt19[slug]
+            title = y['fa'][0].strip()
+            if '#Shorts' not in title and len(title) <= 91:
+                title = f"{title} #Shorts"
+            target_rel = home.get(slug, 'psy/')
+            target_url = BASE + target_rel
+            src_fa = (cf.get('src') or '').strip()
+            desc_lines = [
+                y['fa'][1].strip(),
+                '',
+                *([f"📚 منبع علمی: {src_fa}", ''] if src_fa else []),
+                f"🔗 درس‌نامه و ابزار رایگانِ همین موضوع در دانش‌سرا:\n{target_url}",
+                "\n— رایگان، بی‌نام، بدون تبلیغ و بر پایهٔ شواهد علمی (آموزشی، نه تشخیص بالینی).",
+                "#دانشسرا #روانشناسی_علمی #علم_به_زبان_ساده #ایران #Shorts",
+            ]
+            item_id = f"craft-{slug}"
+            pk = SLUG_PLAYLIST.get(slug, 'resilience')
+            rec = {
+                'id': item_id,
+                'source': 'craft-mp4',
+                'slug': slug,
+                'readyMp4': True,
+                'durationSec': round(cf.get('T', 40)),
+                'topic': cf.get('topic', 'psy'),
+                'playlistKey': pk,
+                'playlistId': PLAYLIST_IDS[pk],
+                'playlistTitle': PLAYLISTS[pk],
+                'title': title,
+                'description': '\n'.join(desc_lines),
+                'tags': clean_tags(y.get('tagsFa', []), ['دانشسرا', 'روانشناسی علمی', 'Shorts']),
+                'categoryId': '27',
+                'language': 'fa',
+                'videoUrl': f"{BASE}film/{slug}-fa.mp4",
+                'thumbnailUrl': f"{BASE}film/{slug}-fa.jpg",
+                'daneshsaraUrl': target_url,
+                'status': 'queued',
+            }
+            rec.update(prev_map.get(item_id, {}))
+            items.append(rec)
+
     # 2. All Daneshsara Cinema episodes (auto-detect rendered film/<slug>-fa.mp4!)
     for ep in cinema_q.get('items', []):
         slug = ep['slug']
