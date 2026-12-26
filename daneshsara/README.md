@@ -56,7 +56,7 @@ python3 daneshsara/build/all.py        # همهٔ سازنده‌ها به تر�
 - `narc_page.py` و `tabar_home.py` در `all.py` نیستند و جدا اجرا می‌شوند.
 - یک ویکی تنها: `python3 daneshsara/build/reader.py soc` (برای `phil`، `tabar` و `tarikh` هم همین‌طور).
 - بررسی پیوندها: `node daneshsara/build/linkcheck.js` (نیاز به Playwright).
-- ویدیوهای کوتاه داخل متن: ویدیو بخش جدا یا کادر جدا ندارد؛ هر کدام کنار همان قسمتی از صفحه می‌نشیند که روشنش می‌کند، با یک جمله پیش از آن و یک جمله که خواننده را به قدم بعدی می‌برد. جا و جمله‌ها در `build/films/places.json`، صحنه‌ها در `build/films/films1.js` تا `films3.js`، موسیقی در `score.py`، متن یوتوب در `youtube.json`. ساخت: `render.cjs` و `score.py`، سپس `python3 daneshsara/build/films_page.py`. صفحهٔ `film/` فقط نشانی کانال یوتوب است و در منو نیست.
+- ویدیوهای کوتاه داخل متن: ویدیو بخش جدا یا کادر جدا ندارد؛ هر کدام کنار همان قسمتی از صفحه می‌نشیند که روشنش می‌کند، با یک جمله پیش از آن و یک جمله که خواننده را به قدم بعدی می‌برد. جا و جمله‌ها در `build/films/places.json`، صحنه‌ها در `build/films/films1.js` تا `films3.js`، موسیقی در `score.py`، متن یوتوب در `youtube.json`. ساخت: `render.cjs` و `score.py`، سپس `python3 daneshsara/build/films_page.py`. صفحهٔ `film/` فقط نشانی کانال یوتوب است و در منو نیست. ویدیوهای تازه (فقط فارسی، هر کدام با یک سبک هنری کامل) در `build/films/craft/` ساخته می‌شوند؛ راهنما: `build/films/craft/README.md`.
 - خواندن کتاب از درایو: [`build/library/README.md`](build/library/README.md).
 
 **خط خودکار** (`.github/workflows/daneshsara.yml`): با هر push به `main` و هر Pull Request که `daneshsara/` را تغییر دهد، داده را اعتبارسنجی می‌کند و خواننده‌های ویکی را آزمایشی می‌سازد. اگر خطا باشد شکست می‌خورد. چیزی را commit نمی‌کند؛ صفحه‌های ساخته‌شده را خودت باید بسازی و بفرستی.

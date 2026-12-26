@@ -18,6 +18,8 @@ jobs:
       - run: pip install jsonschema
       - name: Validate data (schemas, cross-references, registry)
         run: python3 daneshsara/build/validate.py
+      - name: No two consecutive videos share style, palette, font or sound (STYLE_BIBLE)
+        run: python3 daneshsara/build/films/craft/check.py
       - name: Build wiki readers and the lands map
         run: |
           # فقط پوشه‌هایی که واقعاً ویکی‌اند (پوشهٔ concepts دارند)

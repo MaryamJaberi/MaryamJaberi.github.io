@@ -44,6 +44,7 @@ SLUG_PLAYLIST = {
     'pseudoscience-bullshit': 'brain',
     'loop': 'resilience', 'step': 'resilience', 'rumination-worry': 'resilience',
     'inner-critic-compassion': 'resilience', 'trauma-resilience': 'resilience',
+    'less': 'brain', 'middle': 'brain', 'fresh': 'brain', 'room': 'brain',
     'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'trade-dopamine': 'society',
     'social-trust-iran': 'society',
 }
@@ -84,8 +85,11 @@ def main():
             pass
 
     items = []
-    # 1. All 19 ready HTTPS .mp4 films
-    for slug in ORDER_19:
+    # 1. All 19 ready HTTPS .mp4 films; the one-style-each craft films (Persian only) are appended after the cinema episodes
+    PK = json.load(open(os.path.join(HERE, 'films', 'craft', 'packages.json'), encoding='utf-8'))
+    craft = {k: {'T': v['T'], 'src': [v['src']], 'topic': 'psy', 'style': PK[v['style']]['bible']} for k, v in json.load(open(os.path.join(HERE, 'films', 'craft', 'films.json'), encoding='utf-8')).items() if k != '_'}
+    meta19.update(craft); craft_items = []
+    for slug in ORDER_19 + list(craft):
         y = yt19[slug]
         m = meta19[slug]
         title = y['fa'][0].strip()
@@ -128,7 +132,8 @@ def main():
             'status': 'queued',
         }
         rec.update(prev_map.get(item_id, {}))
-        items.append(rec)
+        if slug in craft: rec['style'] = craft[slug]['style']
+        (craft_items if slug in craft else items).append(rec)
 
     # 2. All Daneshsara Cinema episodes (auto-detect rendered film/<slug>-fa.mp4!)
     for ep in cinema_q.get('items', []):
@@ -167,6 +172,8 @@ def main():
             prev = {k: v for k, v in prev.items() if k != 'status'}
         rec.update(prev)
         items.append(rec)
+
+    items += craft_items
 
     # Assign Week 1 (2/day: 12:30 & 21:30 Tehran = 10:00 & 19:00 Europe/Amsterdam) & Week 2 (A/B 2 vs 3/day)
     w1_slots_ir = ['12:30', '21:30']
