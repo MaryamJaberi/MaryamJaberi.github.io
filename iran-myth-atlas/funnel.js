@@ -356,17 +356,15 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
 function openFunnelForStory(sid) {
   funnelMode = 'story';
   funnelStoryId = sid;
-  history.pushState(null, '', '#funnel');
-  showPage('funnel');
-  renderFunnelPage();
+  if (typeof setPage === 'function') setPage('funnel', null, true);
+  else { history.pushState(null, '', '#funnel'); if (typeof showPage === 'function') showPage('funnel'); renderFunnelPage(); }
 }
 
 function openMotifGraphView(mcode) {
   funnelMode = 'motif';
   if (mcode) selectedMotifCode = mcode;
-  history.pushState(null, '', '#funnel');
-  showPage('funnel');
-  renderFunnelPage();
+  if (typeof setPage === 'function') setPage('funnel', null, true);
+  else { history.pushState(null, '', '#funnel'); if (typeof showPage === 'function') showPage('funnel'); renderFunnelPage(); }
 }
 
 function setFunnelMode(mode) {
@@ -375,7 +373,7 @@ function setFunnelMode(mode) {
 }
 
 function renderFunnelPage() {
-  const container = document.getElementById('page-funnel');
+  const container = document.getElementById('funnel-lab-host') || document.getElementById('page-funnel');
   if (!container || !DATA) return;
 
   const storiesSorted = [...DATA.myth.stories].sort((a, b) => {
@@ -393,10 +391,10 @@ function renderFunnelPage() {
             ببین هر قصه دقیقاً از <strong>کدام قوم، کدام زمان و کدام مکان</strong> شروع شده، به چه سمتی جریان یافته و هر تمدن چه قصه‌هایی را از اقوام قبلی گرفته یا به اقوام بعدی داده است.
           </div>
         </div>
-        <div class="stage-tabs">
-          <button class="${funnelMode === 'story' ? 'active' : ''}" onclick="setFunnelMode('story')">🔻 فانل زمانی یک قصه</button>
-          <button class="${funnelMode === 'macro' ? 'active' : ''}" onclick="setFunnelMode('macro')">🌐 شبکه کلان اقوام</button>
-          <button class="${funnelMode === 'motif' ? 'active' : ''}" onclick="setFunnelMode('motif')">🕸 گراف خودکار موتیف‌ها</button>
+        <div class="ma-tabs" role="tablist" style="margin-bottom:14px;">
+          <button type="button" class="ma-tab" role="tab" aria-selected="${funnelMode === 'story'}" onclick="setFunnelMode('story')">قیف زمانی یک قصه</button>
+          <button type="button" class="ma-tab" role="tab" aria-selected="${funnelMode === 'macro'}" onclick="setFunnelMode('macro')">شبکهٔ کلان اقوام</button>
+          <button type="button" class="ma-tab" role="tab" aria-selected="${funnelMode === 'motif'}" onclick="setFunnelMode('motif')">گراف خودکار موتیف‌ها</button>
         </div>
       </div>
 

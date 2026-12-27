@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="منظومه شمسی، گردش سیارات، اقیانوس تتیس و برخاستن فلات ایران">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c192c"/>
+      <stop offset="100%" stop-color="#172a45"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="earth" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky)"/>
+  <!-- Planetary orbits -->
+  <g fill="none" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1.3">
+    <ellipse cx="165" cy="270" rx="135" ry="65"/>
+    <ellipse cx="165" cy="270" rx="225" ry="105"/>
+    <ellipse cx="165" cy="270" rx="345" ry="160" stroke="#2dd4bf" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+    <ellipse cx="165" cy="270" rx="485" ry="225"/>
+    <ellipse cx="165" cy="270" rx="645" ry="295"/>
+  </g>
+  <!-- Sun -->
+  <circle cx="165" cy="270" r="105" fill="url(#sun)"/>
+  <circle cx="165" cy="270" r="38" fill="#fef3c7"/>
+  <!-- Inner planets -->
+  <circle cx="295" cy="252" r="6" fill="#cbd5e1"/>
+  <circle cx="372" cy="215" r="10" fill="#fbbf24"/>
+  <!-- Earth & Tethys/Iranian Plateau Highlight -->
+  <g transform="translate(505,270)">
+    <circle cx="0" cy="0" r="92" fill="#2dd4bf" fill-opacity="0.14"/>
+    <circle cx="0" cy="0" r="76" fill="url(#earth)" stroke="#5eead4" stroke-width="1.5"/>
+    <!-- Landmasses & Zagros uplift arc -->
+    <path d="M-42,-35 C-18,-48 16,-40 32,-16 C45,4 38,34 15,44 C-10,50 -36,36 -46,12 C-54,-8 -52,-25 -42,-35 Z" fill="#d97706" fill-opacity="0.55"/>
+    <path d="M-14,-8 C2,-18 22,-12 30,2 C18,12 2,14 -14,-8 Z" fill="#fbbf24" stroke="#fffbeb" stroke-width="1.5"/>
+    <!-- Moon -->
+    <circle cx="96" cy="-58" r="13" fill="#e2e8f0"/>
+    <circle cx="92" cy="-61" r="3" fill="#94a3b8" opacity="0.5"/>
+  </g>
+  <!-- Outer planets -->
+  <circle cx="640" cy="195" r="18" fill="#fb923c" opacity="0.88"/>
+  <g transform="translate(795,320) rotate(-18)">
+    <ellipse cx="0" cy="0" rx="34" ry="9" fill="none" stroke="#fcd34d" stroke-width="3" opacity="0.75"/>
+    <circle cx="0" cy="0" r="16" fill="#eab308"/>
+  </g>
+  <!-- Mountain uplift profile (Zagros / Alborz) at bottom right -->
+  <path d="M620,540 L690,465 L745,492 L805,432 L865,478 L920,448 L960,485 L960,540 Z" fill="#b45309" fill-opacity="0.35" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="1.5"/>
+</svg>
