@@ -57,6 +57,14 @@ for entry in "${PROJECTS[@]}"; do
   if [ "$folder" = "mafia" ] && [ -f "$tmp/index.html" ] && ! grep -q guard.js "$tmp/index.html"; then
     sed -i 's#</body>#<script defer src="/daneshsara/core/guard.js" data-note="off"></script>\n</body>#' "$tmp/index.html"
   fi
+  # Science Map puzzle bridge (Shadow-DOM isolated, <4 KB) for synced science/culture siblings
+  if [ "$folder" = "earth-through-time" ] || [ "$folder" = "ganjoor-no" ]; then
+    for h in "$tmp/index.html" "$tmp/tabar/index.html"; do
+      if [ -f "$h" ] && ! grep -q universe-bar.js "$h"; then
+        sed -i 's#</body>#<script defer src="/daneshsara/core/universe-bar.js"></script>\n</body>#' "$h"
+      fi
+    done
+  fi
   rm -rf "$folder" && mv "$tmp" "$folder" && chmod 755 "$folder"
   set_state "$repo" "$sha"
   echo "$repo -> $folder at $sha"

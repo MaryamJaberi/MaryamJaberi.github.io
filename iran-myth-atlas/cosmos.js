@@ -16,10 +16,15 @@ function renderMilestoneCard(m, storiesMap) {
     .map(st => `<a class="badge gold" href="#story/${esc(st.story_id)}">${esc(st.canonical_title)} ←</a>`)
     .join(" ");
 
-  const bioBits = (m.species_emerged || m.species_extinct) ? `
+  const timeLbl = m.time_label_fa || m.time_label || "";
+  const emerged = m.species_emerged_fa || m.species_emerged || "";
+  const extinct = m.species_extinct_fa || m.species_extinct || "";
+  const evidence = m.key_evidence_fa || m.scientific_evidence || "—";
+
+  const bioBits = (emerged || extinct) ? `
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font-size:.88rem;">
-      ${m.species_emerged ? `<span class="badge teal">پدیدار شد: ${esc(m.species_emerged)}</span>` : ""}
-      ${m.species_extinct ? `<span class="badge" style="color:var(--err);">منقرض شد: ${esc(m.species_extinct)}</span>` : ""}
+      ${emerged ? `<span class="badge teal">پدیدار شد: ${esc(emerged)}</span>` : ""}
+      ${extinct ? `<span class="badge" style="color:var(--err);">منقرض شد: ${esc(extinct)}</span>` : ""}
     </div>` : "";
 
   const takeaway = window.AtlasLessons?.COSMOS_TAKEAWAYS?.[m.milestone_id];
@@ -27,7 +32,7 @@ function renderMilestoneCard(m, storiesMap) {
     <article class="milestone-row">
       <img class="milestone-img" src="${esc(m.image_path || "img/cb_01.svg")}" alt="${esc(m.title_fa)}" loading="lazy" />
       <div>
-        <div class="milestone-time">${esc(m.time_label)}</div>
+        <div class="milestone-time">${esc(timeLbl)}</div>
         <h3>${esc(m.title_fa)}</h3>
         <p style="margin:4px 0 8px;color:var(--ink-2);">${esc(m.summary_fa)}</p>
         ${takeaway ? `<div class="takeaway-line"><strong>نکتهٔ کلیدی:</strong> ${esc(takeaway)}</div>` : ""}
@@ -36,7 +41,7 @@ function renderMilestoneCard(m, storiesMap) {
         <details class="ma-more">
           <summary>مدرک علمی و پیوند پژوهش <small>${esc(m.subtitle_fa || "")}</small></summary>
           <div class="ma-more-body">
-            <p style="margin:0 0 8px;color:var(--ink-2);"><strong>گواه علمی:</strong> ${esc(m.scientific_evidence || "—")}</p>
+            <p style="margin:0 0 8px;color:var(--ink-2);"><strong>گواه علمی:</strong> ${esc(evidence)}</p>
             ${m.external_link ? `<a class="ma-btn" href="${esc(m.external_link)}" target="_blank" rel="noopener">مشاهدهٔ منبع علمی ↗</a>` : ""}
           </div>
         </details>
@@ -69,6 +74,13 @@ function renderCosmosPage(DATA, openStoryById) {
     </header>
 
     <section data-ma-step="کیهان و جیمز وب">
+      <div class="lesson-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="display:block;color:var(--teal);">قطعهٔ ۱ از نقشهٔ بزرگ علم · خانهٔ اصلیِ زمین‌شناسی و قاره‌ها</strong>
+          <span style="font-size:.92rem;color:var(--ink-2);">اینجا پیش‌درآمد روایی را می‌خوانی؛ برای نقشه‌های واقعیِ حرکت قاره‌ها و ۳۲ ایستگاه زمین‌شناسی مستقیم به خانهٔ اصلی‌اش برو:</span>
+        </div>
+        <a class="ma-btn pri" href="../earth-through-time/index.html?lang=fa#era-big-bang">ورود به زمین در گذر زمان ←</a>
+      </div>
       <div id="cosmos-calendar-host"></div>
       <div class="panel-box">
         <h2>از بیگ‌بنگ تا زمین و گردش سیارات</h2>
@@ -78,6 +90,13 @@ function renderCosmosPage(DATA, openStoryById) {
     </section>
 
     <section data-ma-step="حیات و ۵ انقراض">
+      <div class="lesson-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="display:block;color:var(--teal);">خانهٔ اصلیِ درخت حیات و انقراض‌ها در نقشهٔ بزرگ علم</strong>
+          <span style="font-size:.92rem;color:var(--ink-2);">اینجا آزمایشگاه کوتاهِ ۵ انقراض را می‌بینی؛ برای نقشه‌های دوران پرمین، کامبرین و چیکسولوب به خانهٔ اصلی برو:</span>
+        </div>
+        <a class="ma-btn pri" href="../earth-through-time/index.html?lang=fa#era-end-permian">دیدن در زمین در گذر زمان ←</a>
+      </div>
       <div id="cosmos-extinction-host"></div>
       <div class="panel-box">
         <h2>از نخستین سلول (لوکا) تا پنج انقراض بزرگ و پستانداران</h2>
@@ -100,6 +119,16 @@ function renderCosmosPage(DATA, openStoryById) {
     </section>
 
     <section data-ma-step="زاگرس و ایران‌زمین">
+      <div class="lesson-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="display:block;color:var(--gold);">قطعهٔ ۲ از نقشهٔ بزرگ علم · خانهٔ اصلیِ تبار و DNA باستانی</strong>
+          <span style="font-size:.92rem;color:var(--ink-2);">برای نقشه‌های واقعی AADR (۱۷ هزار ژنوم باستانی)، غارهای زاگرس و رادیوکربن به اطلس تبار انسان برو، و برای ژنتیک مدرن به ویکی ژنتیک دانش‌سرا:</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="ma-btn pri" href="../earth-through-time/tabar/index.html#/iran">اطلس تبار انسان (زاگرس) ←</a>
+          <a class="ma-btn" href="../daneshsara/tabar/index.html">ویکی ژنتیک و تکامل ←</a>
+        </div>
+      </div>
       <div class="panel-box">
         <h2>انسان خردمند، زاگرس و تولد نخستین قصه‌ها</h2>
         ${humanItems.map(m => renderMilestoneCard(m, storiesMap)).join("")}

@@ -18,3 +18,8 @@
 - **Always read `daneshsara/core/cinema/STYLE_BIBLE.md` before creating or planning any video, Short, episode JSON, visual scene, or interactive UI/UX page.**
 - Follow the anti-repetition rule: never use the same art style, UI/UX system, color palette, Persian font pair, or sound bed on two consecutive videos or pages. Rotate across the 16 visual styles and 6 UI/UX systems (or introduce a fresh one), follow RTL Persian UX rules, and pair minimal music with matching tactile Foley SFX in videos.
 - Treat `STYLE_BIBLE.md` as a living playbook: whenever you discover or invent a stronger visual style, UI/UX pattern, color combination, Persian typography pairing, or motion/pacing recipe, upgrade `STYLE_BIBLE.md` and log the addition in its `Upgrade Log`.
+
+## Master Map of Science & Cross-Project Alignment (`SCIENCE_MAP_ALIGNMENT.md`)
+
+- **Always read `SCIENCE_MAP_ALIGNMENT.md` before adding new cosmology, evolution, genetics, history, myth, or poetry pages.**
+- Enforce the single-home rule (no duplicating `earth-through-time/`, `earth-through-time/tabar/`, `daneshsara/tabar/`, `iran-myth-atlas/`, or `ganjoor-no/`). Cross-project navigation uses only `daneshsara/core/universe.json` and the Shadow-DOM widget `daneshsara/core/universe-bar.js` (injected post-sync via `tools/sync.sh` for synced siblings).

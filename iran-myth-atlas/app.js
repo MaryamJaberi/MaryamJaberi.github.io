@@ -622,8 +622,13 @@ function renderStoryDetailPage(storyId) {
             ${st.sefaria_url ? `<p style="margin:0 0 10px;"><a href="${esc(st.sefaria_url)}" target="_blank" rel="noopener">متن مرجع در سفاریا (${esc(st.sefaria_ref || "Sefaria")}) ↗</a></p>` : ""}
             ${(st.verses || []).length ? `
               <div class="subcard">
-                <strong style="display:block;margin-bottom:6px;">ابیات مستند در گنجور:</strong>
-                ${st.verses.map(v => `<p style="margin:4px 0;font-family:var(--font-display);font-size:1.15rem;">${esc(v.text || v.verse || v)}</p>`).join("")}
+                <strong style="display:block;margin-bottom:6px;">ابیات مستند در گنجور نو (با خوانش صوتی و وزن):</strong>
+                ${st.verses.map(v => {
+                  const txt = typeof v === "string" ? v : (v.text || v.verse || "");
+                  const pid = (v && (v.poem_id || v.ganjoor_id)) || "";
+                  const gUrl = pid ? `../ganjoor-no/#/poem/${pid}` : (v && v.ganjoor_url ? v.ganjoor_url : "");
+                  return `<p style="margin:6px 0;font-family:var(--font-display);font-size:1.18rem;">${esc(txt)}${gUrl ? ` <a href="${esc(gUrl)}" target="_blank" rel="noopener" style="font-family:var(--font);font-size:.82rem;margin-inline-start:8px;">شنیدن و خواندن در گنجور نو ↗</a>` : ""}</p>`;
+                }).join("")}
               </div>` : ""}
           </div>
         </details>
