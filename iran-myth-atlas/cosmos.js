@@ -22,13 +22,15 @@ function renderMilestoneCard(m, storiesMap) {
       ${m.species_extinct ? `<span class="badge" style="color:var(--err);">منقرض شد: ${esc(m.species_extinct)}</span>` : ""}
     </div>` : "";
 
+  const takeaway = window.AtlasLessons?.COSMOS_TAKEAWAYS?.[m.milestone_id];
   return `
     <article class="milestone-row">
-      <img class="milestone-img" src="${esc(m.image_path || "img/cosmos_jwst_bigbang.svg")}" alt="${esc(m.title_fa)}" loading="lazy" />
+      <img class="milestone-img" src="${esc(m.image_path || "img/cb_01.svg")}" alt="${esc(m.title_fa)}" loading="lazy" />
       <div>
         <div class="milestone-time">${esc(m.time_label)}</div>
         <h3>${esc(m.title_fa)}</h3>
         <p style="margin:4px 0 8px;color:var(--ink-2);">${esc(m.summary_fa)}</p>
+        ${takeaway ? `<div class="takeaway-line"><strong>نکتهٔ کلیدی:</strong> ${esc(takeaway)}</div>` : ""}
         ${bioBits}
         ${linked ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${linked}</div>` : ""}
         <details class="ma-more">
@@ -67,14 +69,16 @@ function renderCosmosPage(DATA, openStoryById) {
     </header>
 
     <section data-ma-step="کیهان و جیمز وب">
+      <div id="cosmos-calendar-host"></div>
       <div class="panel-box">
         <h2>از بیگ‌بنگ تا زمین و گردش سیارات</h2>
-        <p style="margin:0 0 14px;color:var(--ink-2);">هر مقطع علمی از نخستین نور کیهان (تابش زمینه کیهانی) تا تصاویر تلسکوپ جیمز وب و سرد شدن اقیانوس‌های زمین:</p>
+        <p style="margin:0 0 14px;color:var(--ink-2);">هر مقطع با تصویر اختصاصی و نکتهٔ کلیدی‌اش:</p>
         ${cosmosItems.map(m => renderMilestoneCard(m, storiesMap)).join("")}
       </div>
     </section>
 
     <section data-ma-step="حیات و ۵ انقراض">
+      <div id="cosmos-extinction-host"></div>
       <div class="panel-box">
         <h2>از نخستین سلول (لوکا) تا پنج انقراض بزرگ و پستانداران</h2>
         <p style="margin:0 0 14px;color:var(--ink-2);">هر جهش بزرگ در تاریخ حیات زمین — چه گونه‌هایی پدید آمدند و چه گونه‌هایی از میان رفتند:</p>
@@ -175,6 +179,10 @@ function renderCosmosPage(DATA, openStoryById) {
     drawEra(Number(slider.value));
   }
 
+  if (window.AtlasLessons) {
+    window.AtlasLessons.renderCosmicCalendar(document.getElementById("cosmos-calendar-host"));
+    window.AtlasLessons.renderExtinctionLab(document.getElementById("cosmos-extinction-host"));
+  }
   S().mountSteps(el);
   S().annotateTerms(el);
 }
@@ -203,6 +211,10 @@ function renderLandsPage(DATA) {
     </header>
 
     <section data-ma-step="قصه‌های هر سرزمین">
+      <div class="lesson-card">
+        <strong style="display:block;color:var(--teal);margin-bottom:4px;">چرا فلات ایران چهارراه قصه‌های جهان شد؟</strong>
+        <p style="margin:0;color:var(--ink-2);font-size:.94rem;">فلات ایران دقیقاً میان بین‌النهرین و مصر در غرب، هند و چین در شرق، و استپ‌های اوراسیا در شمال قرار دارد. همین جغرافیا باعث شد هم بسیاری از قصه‌های هندوایرانی و شاهنامه اینجا ریشه بگیرند و هم قصه‌های جادهٔ ابریشم و خاورنزدیک از همین گذرگاه به شرق و غرب بروند.</p>
+      </div>
       <div class="panel-box">
         <h2>یک سرزمین را انتخاب کن</h2>
         <div class="search-bar">
@@ -394,6 +406,10 @@ function renderLandsPage(DATA) {
     drawEtyms("");
   }
 
+  if (window.AtlasLessons) {
+    window.AtlasLessons.renderCosmicCalendar(document.getElementById("cosmos-calendar-host"));
+    window.AtlasLessons.renderExtinctionLab(document.getElementById("cosmos-extinction-host"));
+  }
   S().mountSteps(el);
   S().annotateTerms(el);
 }
@@ -478,6 +494,10 @@ function renderSourcesPage(DATA) {
     ${S().renderNextHtml("sources")}
   `;
 
+  if (window.AtlasLessons) {
+    window.AtlasLessons.renderCosmicCalendar(document.getElementById("cosmos-calendar-host"));
+    window.AtlasLessons.renderExtinctionLab(document.getElementById("cosmos-extinction-host"));
+  }
   S().mountSteps(el);
   S().annotateTerms(el);
 }

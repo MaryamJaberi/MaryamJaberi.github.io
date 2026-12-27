@@ -187,6 +187,12 @@ function renderHomePage() {
     </header>
 
     <main class="wrap">
+      <section class="sec" id="home-quiz-sec" style="padding-top:34px;">
+        <h2>اول خودت امتحان کن: این قصه‌ها از کجا آمده‌اند؟</h2>
+        <p>چهار پرسش کوتاه تا در یک دقیقه ببینی قصه‌ها چطور در تاریخ سفر می‌کنند.</p>
+        <div id="home-quiz-host"></div>
+      </section>
+
       <section class="sec" id="roadmap">
         <h2>مسیر اطلس، پنج پرسش</h2>
         <p>به ترتیب از اول جهان بیا، یا مستقیم از پرسشی شروع کن که الان در ذهنت است.</p>
@@ -298,6 +304,7 @@ function renderHomePage() {
   `;
 
   mountHeroInteractiveSvg();
+  window.AtlasLessons?.mountHomeQuiz(document.getElementById("home-quiz-host"));
   mountHomeCompass(stories);
   S().annotateTerms(el);
 }
@@ -422,11 +429,11 @@ function mountHomeCompass(stories) {
 /* ==========================================================================
    کارت خلوت قصه
    ========================================================================== */
-function renderStoryCardHtml(st, showImage = false) {
+function renderStoryCardHtml(st, showImage = true) {
   const vars = getStoryVariants(st.story_id);
   const orig = vars[0];
   const hasIran = vars.some(v => v.is_iran);
-  const img = showImage ? STORY_IMAGES[st.story_id] : null;
+  const img = showImage ? (window.AtlasLessons ? window.AtlasLessons.getStoryArtSrc(st, vars) : STORY_IMAGES[st.story_id]) : null;
   return `
     <a class="story-card" href="#story/${esc(st.story_id)}">
       ${img ? `<img class="story-card-media" src="${esc(img)}" alt="${esc(st.canonical_title)}" loading="lazy" />` : ""}
@@ -439,7 +446,7 @@ function renderStoryCardHtml(st, showImage = false) {
         <p>${esc((st.core_summary || "").slice(0, 135))}${(st.core_summary || "").length > 135 ? "…" : ""}</p>
         <div class="story-card-foot">
           <span>${fa(vars.length)} نسخه در تاریخ</span>
-          <span style="color:var(--ac);font-weight:700;">مشاهده ←</span>
+          <span style="color:var(--ac);font-weight:700;">یادگیری و ریشه‌یابی ←</span>
         </div>
       </div>
     </a>`;
@@ -468,12 +475,28 @@ function renderStoriesPage() {
   if (!el || !DATA) return;
   const stories = DATA.myth.stories || [];
 
+  const paths = window.AtlasLessons?.LEARNING_PATHS || [];
+  const storiesMap = new Map(stories.map(s => [s.story_id, s]));
+
   el.innerHTML = `
     <header class="ma-head">
       <p class="q">پرسش ۲ از ۵ · قصه‌هایی که می‌شناسیم قبلاً در کجا بوده‌اند؟</p>
-      <h1>کتابخانهٔ ${fa(stories.length)} قصهٔ کهن جهان</h1>
-      <p class="ans">اسم هر قصه، قهرمان یا روایت آشنایی را که در ذهن داری بنویس (مثل نوح، موسی، سیاوش، سیندرلا، سیمرغ یا ادیپ) تا ریشهٔ تاریخی، نقشهٔ سفر و همتاهایش در تمدن‌های دیگر را ببینی.</p>
+      <h1>یادگیری با ${fa(stories.length)} قصهٔ کهن جهان</h1>
+      <p class="ans">به‌جای گشتن در یک بایگانیِ خشک، یکی از ۳ مسیر یادگیری زیر را انتخاب کن یا اسم قصهٔ آشنایی را بنویس (نوح، موسی، سیاوش، سیندرلا، سیمرغ، ادیپ) تا ریشه و تحولش را ببینی.</p>
     </header>
+
+    ${paths.length ? `
+      <div class="grid-3" style="margin-bottom:24px;">
+        ${paths.map(p => `
+          <div class="subcard" style="display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--ac);">
+            <h3 style="font-size:1.28rem;">${esc(p.title)}</h3>
+            <p style="margin:0;font-size:.9rem;color:var(--ink-2);">${esc(p.desc)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;">
+              ${p.ids.map(id => storiesMap.get(id)).filter(Boolean).map(st => `<a class="badge gold" href="#story/${esc(st.story_id)}">${esc(st.canonical_title.split("(")[0].trim())} ←</a>`).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>` : ""}
 
     <div class="search-bar">
       <input id="stories-search" class="search-input" type="search" value="${esc(searchQuery)}" placeholder="جست‌وجو: نوح، سیاوش، موسی، سیندرلا، رستم، ادیپ، ATU..." aria-label="جست‌وجوی قصه‌ها" />
@@ -510,7 +533,7 @@ function renderStoriesPage() {
 
     const grid = document.getElementById("stories-grid");
     grid.innerHTML = filtered.length
-      ? filtered.map(st => renderStoryCardHtml(st, false)).join("")
+      ? filtered.map(st => renderStoryCardHtml(st, true)).join("")
       : `<div class="panel-box"><p style="margin:0;">قصه‌ای با این عبارت پیدا نشد. واژهٔ ساده‌تری مثل «طوفان»، «آتش»، «سیاوش» یا «نوح» را امتحان کن.</p></div>`;
   };
 
@@ -551,7 +574,8 @@ function renderStoryDetailPage(storyId) {
     .filter(b => (b.story_a || b.story_id_a) === storyId || (b.story_b || b.story_id_b) === storyId)
     .slice(0, 6);
   const storiesMap = new Map((DATA.myth.stories || []).map(s => [s.story_id, s]));
-  const heroImg = STORY_IMAGES[storyId];
+  const heroImg = window.AtlasLessons ? window.AtlasLessons.getStoryArtSrc(st, vars) : STORY_IMAGES[storyId];
+  const lessonHtml = window.AtlasLessons ? window.AtlasLessons.buildStoryLessonHtml(st, vars, conns) : "";
 
   el.innerHTML = `
     <div style="padding-top:16px;">
@@ -566,6 +590,7 @@ function renderStoryDetailPage(storyId) {
     </header>
 
     <section data-ma-step="خلاصه و نام‌ها">
+      ${lessonHtml}
       <div class="panel-box">
         ${heroImg ? `<img src="${esc(heroImg)}" alt="${esc(st.canonical_title)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:16px;display:block;" />` : ""}
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
