@@ -14,13 +14,13 @@
     "protectIranianUserSafety": true
   },
   "schedule": {
-    "dailyCount": 3,
-    "baselineSlotsTehran": ["11:00", "17:00", "21:30"],
-    "baselineSlotsCET": ["08:30", "14:30", "19:00"],
+    "dailyCount": 2,
+    "baselineSlotsTehran": ["12:30", "21:30"],
+    "baselineSlotsCET": ["10:00", "19:00"],
     "weeklyCritiqueDay": "Sunday",
     "weeklyCritiqueTimeCET": "20:00",
     "monetizationLadder": {
-      "shortsPerWeek": 21,
+      "shortsPerWeek": 14,
       "longFormPerWeekTarget": 1,
       "longFormTopicRule": "Derived from highest empathy+retention Shorts topic of previous week"
     }
@@ -32,6 +32,22 @@
       "hypothesis": "Posting 3 daily Shorts at 11:00, 17:00, and 21:30 Tehran time (08:30, 14:30, 19:00 CET) creates a clean baseline across morning commute, late-afternoon break, and evening prime time (Iran + Europe diaspora).",
       "variableTested": "posting_hour",
       "falsificationCriteria": "If any slot has <60% of the median 48h retention-weighted views across at least 6 videos, replace that slot in Week 2 with an alternative time (e.g., 08:30 or 23:00 Tehran).",
+      "metrics": null,
+      "contentCritique": null,
+      "metaThinkingCritique": null,
+      "yellowDriftAudit": null,
+      "nextWeekDecisions": []
+    },
+    {
+      "weekNumber": 2,
+      "status": "proposed",
+      "proposedBy": "Maryam (idea), Claude (design), 2026-12-27",
+      "hypothesis": "Social videos that open on one person in a familiar group bring more viewers than personal videos; pairing each with a personal video on the same day gives the viewer something to do.",
+      "variableTested": "lens (social vs personal), see lenses.json",
+      "heldConstant": "2 Shorts/day; each lens alternates between the morning and night slot",
+      "falsificationCriteria": "With at least 6 videos per lens, each measured 48h after publishing: if the social median of engaged views is less than 1.5x the personal median, the hypothesis is rejected. If social wins on views but its average percentage viewed is lower than personal, do not shift the mix. The 1.5x bar is a judgement call, not a statistical test.",
+      "knownLimits": "crowd was the channel's first video; cave is an unclear version that was later remade as shadows. Report the result with and without these two.",
+      "blockedBy": "Only 5 social videos are published, scheduled or ready. At least one of clap, stair-lamp, ladder must be made to reach 6; all three to reach 8.",
       "metrics": null,
       "contentCritique": null,
       "metaThinkingCritique": null,
