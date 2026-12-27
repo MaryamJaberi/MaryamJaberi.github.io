@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Living Cartographic Observatory — UI Kit مشترک منظومهٔ «اطلس همه‌چیز» (v2)
+   پالت چهاررنگی رصدخانه: جوهر شب #142B3A · کاغذ #F4F0E7 · طلایی #D8A653 · فیروزه‌ای #63AFA4
+   سازگار با تم‌های روشن و تاریک دانش‌سرا، موبایل ۳۲۰px، کیبورد و حالت سبک اینترنت ضعیف
+   ========================================================================== */
+:root {
+  --obs-night: #142B3A;
+  --obs-paper: #F4F0E7;
+  --obs-gold: #B07A22;
+  --obs-gold-bright: #D8A653;
+  --obs-teal: #0A6B60;
+  --obs-teal-soft: #63AFA4;
+  --obs-purple: #5B4B8A;
+  --obs-slate: #2A6F7A;
+  --obs-ink: var(--ink, #142B3A);
+  --obs-ink-2: var(--ink-2, #3D4E59);
+  --obs-ink-3: var(--ink-3, #60707B);
+  --obs-surface: var(--surface, #FFFFFF);
+  --obs-line: var(--line, #DDD6C5);
+  --obs-line-strong: var(--line-strong, #C4B99F);
+}
+
+:root[data-theme="dark"] {
+  --obs-night: #E8F0F5;
+  --obs-paper: #121A21;
+  --obs-gold: #E0B457;
+  --obs-teal: #63AFA4;
+  --obs-purple: #B3A2E5;
+  --obs-slate: #7CC2CE;
+}
+
+/* Never fracture Persian cursive ligatures; enforce tabular numerals on dates/metrics */
+:where(.obs-curiosity, .obs-evidence, .obs-lesson, .obs-charter, .obs-bridge-tag, .obs-axis) {
+  letter-spacing: 0 !important;
+}
+.obs-num { font-variant-numeric: tabular-nums; }
+.obs-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* 1. Curiosity-First Entry Chips */
+.obs-curiosity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+.obs-curiosity button {
+  font: 600 0.88rem/1.5 var(--font, "Vazirmatn", Tahoma, sans-serif);
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--obs-line-strong);
+  background: var(--obs-surface);
+  color: var(--obs-ink);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.14s, background 0.14s;
+}
+.obs-curiosity button:hover,
+.obs-curiosity button:focus-visible {
+  border-color: var(--obs-teal);
+  outline: 2px solid color-mix(in srgb, var(--obs-gold-bright) 55%, transparent);
+  outline-offset: 1px;
+}
+.obs-curiosity button[aria-pressed="true"] {
+  background: #142B3A;
+  border-color: #142B3A;
+  color: #F4F0E7;
+}
+:root[data-theme="dark"] .obs-curiosity button[aria-pressed="true"] {
+  background: #D8A653;
+  border-color: #D8A653;
+  color: #121A21;
+}
+
+/* 2. Typed Bridge Badges (Non-Color Symbols + Borders + Labels) */
+.obs-bridge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--obs-surface);
+  color: var(--obs-ink);
+  border: 1.5px solid var(--obs-line-strong);
+}
+.obs-bridge-tag[data-btype="biological"] { border-style: solid; border-color: var(--obs-teal); }
+.obs-bridge-tag[data-btype="historical"] { border-style: solid; border-color: var(--obs-gold); }
+.obs-bridge-tag[data-btype="cultural"]   { border-style: dashed; border-color: var(--obs-purple); }
+.obs-bridge-tag[data-btype="thematic"]   { border-style: dotted; border-color: var(--obs-slate); }
+
+/* 3. Multi-Layer Evidence Dossier */
+.obs-evidence {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-line);
+  border-inline-start: 4px solid var(--obs-teal);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+.obs-ev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+.obs-ev-cell {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper, #F4F0E7);
+  border: 1px solid var(--obs-line);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+.obs-ev-cell strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--obs-teal);
+  margin-bottom: 3px;
+}
+.obs-ev-cell.warn strong { color: var(--obs-gold); }
+
+/* 4. 4-Part Competency Lesson + Difficulty Tier */
+.obs-lesson {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 12px;
+}
+.obs-tier {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid var(--obs-line-strong);
+  background: var(--paper, #F4F0E7);
+  color: var(--obs-ink);
+}
+.obs-tier[data-tier="intro"]  { border-color: var(--obs-teal); color: var(--obs-teal); }
+.obs-tier[data-tier="mid"]    { border-color: var(--obs-gold); color: var(--obs-gold); }
+.obs-tier[data-tier="deep"]   { border-color: var(--obs-purple); color: var(--obs-purple); }
+
+/* 5. Ethical & Scientific Charter Banner */
+.obs-charter {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-line);
+  border-inline-start: 4px solid var(--obs-gold);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-top: 24px;
+}
+.obs-charter ul {
+  margin: 10px 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--obs-ink-2);
+}
+
+/* 6. Progressive Enhancement: Low-Bandwidth / Lite Mode (.obs-lite) */
+html.obs-lite *,
+html.obs-lite *::before,
+html.obs-lite *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.obs-lite .story-card-media,
+html.obs-lite .milestone-img {
+  display: none !important;
+}
+.obs-lite-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--obs-line-strong);
+  background: var(--obs-surface);
+  color: var(--obs-ink);
+  font: 600 0.84rem/1.3 var(--font, "Vazirmatn", Tahoma, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.obs-lite-btn[aria-pressed="true"] {
+  background: var(--obs-teal);
+  border-color: var(--obs-teal);
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .obs-lite-btn[aria-pressed="true"] { color: #121A21; }

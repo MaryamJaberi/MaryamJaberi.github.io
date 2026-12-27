@@ -4,89 +4,89 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>نقشهٔ بزرگ علم و هستی — پازل تعاملی کل مجموعه | دانش‌سرا</title>
-<meta name="description" content="نقشهٔ تصویری و تعاملیِ کل مجموعهٔ علم و فرهنگ: از بیگ‌بنگ و زمین در گذر زمان تا تبار زاگرس، ۱۳۰ قصهٔ جهان، گنجور نو، ذهن، جامعه، ایرانِ امروز و سیمرغ.">
+<title>اطلس همه‌چیز — نقشهٔ تعاملی ۸ خانهٔ دانش | دانش‌سرا</title>
+<meta name="description" content="ورود پرسش‌محور به ۸ خانهٔ یکتای دانش: از بیگ‌بنگ و زمین در گذر زمان تا تبار زاگرس، ژنتیک، ۱۳۰ قصهٔ کهن، گنجور نو، تاریخ و زبان، ذهن و جامعه، و ایرانِ امروز و سیمرغ.">
 <link rel="stylesheet" href="../core/design/tokens.css">
 <link rel="stylesheet" href="../core/fonts/fonts.css">
 <link id="ds-unified-css" rel="stylesheet" href="../core/design/unified.css">
+<link rel="stylesheet" href="../core/design/observatory-kit.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font,"Vazirmatn",Tahoma,sans-serif);line-height:1.85;overflow-x:clip}
 :where(body,h1,h2,h3,p,a,button,span,li,input,label,summary,text){letter-spacing:0!important}
-.wrap{max-width:1160px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
 h1,h2,h3{font-family:"Markazi Text",var(--font);font-weight:700;line-height:1.25;margin:0}
 
-/* Compact editorial head */
-.mm-head{padding:22px 0 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid var(--line)}
+.mm-head{padding:22px 0 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid var(--line)}
 .mm-head .q{margin:0 0 2px;font-size:.86rem;font-weight:700;color:var(--primary,#0A6B60)}
-.mm-head h1{font-size:clamp(1.75rem,3.8vw,2.5rem)}
-.mm-head p{margin:4px 0 0;max-width:58ch;font-size:.94rem;color:var(--ink-2)}
-.mm-find{display:flex;gap:8px;align-items:center;flex:1 1 280px;max-width:380px}
-.mm-find input{width:100%;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:500 .9rem/1.4 var(--font)}
-.mm-find input:focus{outline:2px solid var(--primary,#0A6B60);outline-offset:1px}
+.mm-head h1{font-size:clamp(1.8rem,4vw,2.6rem)}
+.mm-head p{margin:4px 0 0;max-width:60ch;font-size:.94rem;color:var(--ink-2)}
+.mm-tools{display:flex;gap:8px;align-items:center;flex:1 1 300px;max-width:460px;flex-wrap:wrap}
+.mm-tools input{flex:1 1 200px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:500 .9rem/1.4 var(--font)}
+.mm-tools input:focus{outline:2px solid var(--primary,#0A6B60);outline-offset:1px}
 
-/* Mode tabs (calm underlined) */
-.mm-modes{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:10px 0 16px}
+/* Curiosity Entry Block */
+.mm-curio-box{padding:16px 0 4px}
+.mm-curio-lbl{font-size:.88rem;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+
+/* Mode tabs */
+.mm-modes{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:4px 0 16px}
 .mm-modes::-webkit-scrollbar{display:none}
 .mm-mode{font:600 .92rem/1.4 var(--font);background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-3);cursor:pointer;min-height:46px;padding:0 2px;white-space:nowrap;flex:none}
 .mm-mode:hover{color:var(--ink)}
 .mm-mode[aria-selected="true"]{color:var(--primary,#0A6B60);border-bottom-color:var(--primary,#0A6B60);font-weight:700}
 
-/* Interactive Stage: Map + Live Inspector side-by-side */
-.mm-stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:18px;align-items:start}
+/* Stage */
+.mm-stage{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,.84fr);gap:18px;align-items:start}
 .mm-canvas-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 4px 20px rgba(0,0,0,.05)}
 .mm-svg-wrap{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse 90% 80% at 50% 45%, color-mix(in srgb,var(--primary,#0A6B60) 7%,var(--paper)), var(--paper));border:1px solid var(--line)}
 .mm-svg{display:block;width:100%;height:auto;user-select:none}
+.mm-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
-/* SVG interactive states */
-.p-island{cursor:pointer;transition:transform .2s ease, opacity .25s ease}
-.p-island .p-bg{transition:stroke-width .18s, fill-opacity .2s, filter .2s}
+.p-island{cursor:pointer;transition:opacity .22s ease}
+.p-island .p-bg{transition:stroke-width .16s, fill-opacity .18s}
 .p-island:hover .p-bg{fill-opacity:.22}
 .p-island.active .p-bg{stroke-width:3.2;fill-opacity:.26}
-.p-island.dim{opacity:.3}
-.p-sub{cursor:pointer;transition:opacity .2s}
-.p-sub:hover circle{r:8}
-.p-bridge{fill:none;stroke-linecap:round;transition:opacity .25s, stroke-width .25s}
-.p-bridge.lit{stroke-width:3.4;opacity:.95;stroke-dasharray:8 5;animation:flow 1.8s linear infinite}
-.p-bridge.dim{opacity:.12}
+.p-island.dim{opacity:.28}
+.p-bridge{fill:none;stroke-linecap:round;transition:opacity .22s, stroke-width .22s}
+.p-bridge.lit{stroke-width:3.4;opacity:.95}
+.p-bridge.dim{opacity:.14}
+.p-bridge.t-cultural.lit{stroke-dasharray:8 5;animation:flow 1.8s linear infinite}
+.p-bridge.t-thematic.lit{stroke-dasharray:3 5}
 @keyframes flow{to{stroke-dashoffset:-26}}
 @media(prefers-reduced-motion:reduce){.p-bridge.lit{animation:none}}
 
-/* Thread pills & Time Scrubber inside canvas footer */
 .mm-bar{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.mm-threads{display:flex;flex-wrap:wrap;gap:8px}
-.mm-tbtn{font:600 .86rem/1.4 var(--font);min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink-2);cursor:pointer;text-align:start}
-.mm-tbtn:hover{border-color:var(--primary,#0A6B60);color:var(--ink)}
-.mm-tbtn[aria-pressed="true"]{background:var(--primary,#0A6B60);border-color:var(--primary,#0A6B60);color:#fff}
-:root[data-theme="dark"] .mm-tbtn[aria-pressed="true"]{color:#14110F}
-
+.axis-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.axis-btn{min-height:42px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink-2);font:600 .86rem/1.4 var(--font);cursor:pointer}
+.axis-btn[aria-pressed="true"]{background:#142B3A;border-color:#142B3A;color:#F4F0E7}
+:root[data-theme="dark"] .axis-btn[aria-pressed="true"]{background:#D8A653;border-color:#D8A653;color:#121A21}
 .mm-scrub{display:grid;gap:8px}
 .mm-scrub-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
 .mm-scrub input[type="range"]{width:100%;accent-color:var(--primary,#0A6B60);cursor:pointer;min-height:32px}
 .mm-ticks{display:flex;justify-content:space-between;font-size:.8rem;color:var(--ink-3);gap:4px}
 
-/* Live Inspector Dock */
-.mm-dock{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--dc,#0A6B60);border-radius:18px;padding:20px 22px;display:grid;gap:14px;position:sticky;top:60px}
+/* Inspector Dock */
+.mm-dock{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--dc,#0A6B60);border-radius:18px;padding:20px 22px;display:grid;gap:13px;position:sticky;top:60px}
 .mm-dock-kicker{font-size:.84rem;font-weight:700;color:var(--dc,#0A6B60)}
-.mm-dock h2{font-size:clamp(1.5rem,2.6vw,1.9rem)}
+.mm-dock h2{font-size:clamp(1.48rem,2.6vw,1.9rem)}
 .mm-dock .desc{margin:0;font-size:.94rem;color:var(--ink-2);line-height:1.88}
 .mm-dock .learn{padding:11px 14px;border-radius:12px;background:var(--paper);border-inline-start:3px solid var(--dc,#0A6B60);font-size:.9rem;color:var(--ink)}
 .mm-dock-links{display:grid;gap:7px}
 .mm-dock-links a{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--paper);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mm-dock-links a:first-child{background:var(--dc,#0A6B60);border-color:var(--dc,#0A6B60);color:#fff}
-:root[data-theme="dark"] .mm-dock-links a:first-child{color:#14110F}
+:root[data-theme="dark"] .mm-dock-links a:first-child{color:#121A21}
 .mm-dock-links a:hover{filter:brightness(1.06)}
 .mm-flow-row{display:flex;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
-.mm-flow-row button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font:600 .86rem/1.3 var(--font);cursor:pointer;padding:6px 10px}
+.mm-flow-row button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font:600 .86rem/1.3 var(--font);cursor:pointer;padding:6px 10px}
 .mm-flow-row button:hover{border-color:var(--primary,#0A6B60);color:var(--primary,#0A6B60)}
 
-/* Collapsible reference table */
-details.mm-more{margin:28px 0 42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.mm-more{margin:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 details.mm-more>summary{cursor:pointer;list-style:none;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.96rem}
 details.mm-more>summary::-webkit-details-marker{display:none}
 details.mm-more>summary::after{content:"+";margin-inline-start:auto;font-size:1.3rem;color:var(--primary,#0A6B60)}
 details.mm-more[open]>summary::after{content:"−"}
-.mm-ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;padding:6px 0 20px}
+.mm-ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:6px 0 20px}
 .mm-ref-card{padding:14px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.88rem}
 .mm-ref-card b{display:block;margin-bottom:4px;font-size:.95rem}
 
@@ -98,31 +98,45 @@ details.mm-more[open]>summary::after{content:"−"}
 </head>
 <body data-ds-disc="atlas">
 <style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style>
-<nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../miyan/index.html">ارتباط رشته‌ها</a><i>›</i><b>نقشهٔ بزرگ علم و هستی</b></span></nav>
+<nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../index.html">دانش‌سرا</a><i>›</i><a href="../miyan/index.html">ارتباط رشته‌ها</a><i>›</i><b>اطلس همه‌چیز (۸ خانهٔ دانش)</b></span></nav>
 <script src="../core/nav.js" defer></script>
 
 <main class="wrap" id="main">
   <header class="mm-head">
     <div>
-      <p class="q">از ۱۳٫۸ میلیارد سال پیش تا امروزِ ایران · روی هر قطعه یا پل کلیک کن</p>
-      <h1>نقشهٔ تعاملیِ علم و هستی</h1>
-      <p>همهٔ پروژه‌های این مجموعه مثل ۶ جزیرهٔ به‌هم‌پیوسته روی یک خط زمان نشسته‌اند؛ هر مفهوم فقط یک خانه دارد و پل‌های نورانی نشان می‌دهند علم‌ها چطور به هم وصل می‌شوند.</p>
+      <p class="q">اطلس همه‌چیز · ۸ خانهٔ یکتای دانش بدون دوباره‌کاری</p>
+      <h1>همه‌چیز از کجا شروع شد و چطور به هم وصل است؟</h1>
+      <p>از یک پرسشِ کنجکاوانه شروع کن، یا روی هر یک از ۸ خانهٔ نقشه بزن. نوع هر پیوند (زیستی، تاریخی، فرهنگی یا موضوعی) جداگانه مشخص شده تا تاریخ طبیعی و تاریخ فرهنگی هرگز با هم خلط نشوند.</p>
     </div>
-    <div class="mm-find">
-      <input id="mm-search" type="search" placeholder="موضوعی بنویس: انقراض، زاگرس، نوح، فردوسی، تورم..." aria-label="یافتن خانهٔ یک موضوع روی نقشه">
+    <div class="mm-tools">
+      <input id="mm-search" type="search" placeholder="موضوعی بنویس: انقراض، زاگرس، نوح، فردوسی، تورم..." aria-label="یافتن خانهٔ اصلی یک موضوع">
+      <button type="button" class="obs-lite-btn" id="mm-lite-btn" aria-pressed="false" title="حالت سبک برای اینترنت ضعیف و بدون انیمیشن">حالت سبک</button>
     </div>
   </header>
 
-  <div class="mm-modes" role="tablist" aria-label="حالت نمایش نقشه">
-    <button type="button" class="mm-mode" role="tab" aria-selected="true" data-mode="puzzle">۱ · پازل ۶ قطعه (کاوش آزاد)</button>
-    <button type="button" class="mm-mode" role="tab" aria-selected="false" data-mode="threads">۲ · ۴ مسیرِ شگفت‌انگیز (پل‌های زنده)</button>
-    <button type="button" class="mm-mode" role="tab" aria-selected="false" data-mode="time">۳ · سفر در مقیاسِ زمان (بیگ‌بنگ ← امروز)</button>
+  <!-- 1. Curiosity-First Entry (Persona 1: zero-background visitor) -->
+  <section class="mm-curio-box" aria-label="ورود از طریق پرسش کنجکاوی">
+    <p class="mm-curio-lbl">اگر نمی‌دانی از کجا شروع کنی، یکی از این ۵ پرسش را انتخاب کن:</p>
+    <div class="obs-curiosity" id="mm-curiosity" role="group" aria-label="پرسش‌های آغازین"></div>
+  </section>
+
+  <!-- Mode Switcher -->
+  <div class="mm-modes" role="tablist" aria-label="حالت نمایش اطلس">
+    <button type="button" class="mm-mode" role="tab" aria-selected="true" data-mode="puzzle">۱ · نقشهٔ ۸ خانهٔ دانش</button>
+    <button type="button" class="mm-mode" role="tab" aria-selected="false" data-mode="axes">۲ · ۳ محور مستقل زمان (کیهان / انسان / فرهنگ)</button>
   </div>
 
+  <!-- Visual Interactive Stage -->
   <section class="mm-stage">
     <div class="mm-canvas-card">
-      <div class="mm-svg-wrap">
-        <svg id="mm-svg" class="mm-svg" viewBox="0 0 820 520" role="img" aria-label="نقشهٔ تعاملی ۶ قطعهٔ علم و هستی"></svg>
+      <div class="mm-svg-wrap" id="mm-svg-wrap">
+        <svg id="mm-svg" class="mm-svg" viewBox="0 0 860 520" role="img" aria-label="نقشهٔ شماتیک و تعاملی ۸ خانهٔ اصلی علم و فرهنگ"></svg>
+      </div>
+      <div class="mm-legend" aria-label="راهنمای نوع پیوندها (رنگ + نماد + الگو)">
+        <span class="obs-bridge-tag" data-btype="biological">● زیستی / تکاملی (خط پیوسته)</span>
+        <span class="obs-bridge-tag" data-btype="historical">◆ تاریخی / جغرافیایی (خط پیوسته)</span>
+        <span class="obs-bridge-tag" data-btype="cultural">◇ فرهنگی / تطبیقی (خط‌چین)</span>
+        <span class="obs-bridge-tag" data-btype="thematic">○ موضوعی / میان‌رشته‌ای (نقطه‌چین)</span>
       </div>
       <div class="mm-bar" id="mm-bar"></div>
     </div>
@@ -130,10 +144,22 @@ details.mm-more[open]>summary::after{content:"−"}
     <aside class="mm-dock" id="mm-dock" aria-live="polite"></aside>
   </section>
 
+  <!-- Accessible Text Alternative (Persona 7: Screen reader & keyboard parity) -->
   <details class="mm-more">
-    <summary>فهرست فشردهٔ خانه‌های اصلی و ابزارهای مستقل (برای پژوهشگران)</summary>
+    <summary>معادل متنیِ ساختاریافتهٔ نقشهٔ ۸ خانه (برای صفحه‌خوان، موبایل ۳۲۰px و اینترنت ضعیف)</summary>
     <div class="mm-ref-grid" id="mm-ref-grid"></div>
   </details>
+
+  <!-- Ethical & Scientific Charter (Persona 10) -->
+  <section class="obs-charter" aria-label="منشور علمی و اخلاقی اطلس">
+    <h2 style="font-size:1.5rem;">منشور علمی و اخلاقیِ اطلس همه‌چیز</h2>
+    <ul>
+      <li><strong>محوریت ایران = نقطهٔ شروع جغرافیایی، نه برتری فرهنگی:</strong> فلات ایران به‌عنوان گذرگاهِ شناخته‌شدهٔ ما نقطهٔ آغاز است، نه معیار داوری دربارهٔ ارزش دیگر تمدن‌ها.</li>
+      <li><strong>تمایز تاریخ طبیعی و تاریخ فرهنگی:</strong> پیوند میان تکامل زیستی، مهاجرت اقوام و قصه‌های فرهنگی هرگز به معنای «ادامهٔ زیستیِ تکامل در اسطوره یا دین» نیست؛ نوع هر پیوند صریحاً برچسب دارد.</li>
+      <li><strong>تفکیک گواه، تفسیر، باور و «نمی‌دانیم»:</strong> قدیمی‌ترین سندِ بازمانده لزوماً خاستگاه واقعی یک قصه نیست؛ جایی که مدرک کافی نداریم، صادقانه می‌نویسیم «نمی‌دانیم».</li>
+      <li><strong>احترام به ادیان و سنت‌های زنده:</strong> هیچ دین، قوم یا سنت شفاهی زنده‌ای صرفاً موضوع باستان‌شناسی نیست و با احترام و بی‌طرفی کامل علمی معرفی می‌شود.</li>
+    </ul>
+  </section>
 </main>
 
 <script>
@@ -144,79 +170,93 @@ const norm = s => String(s || "").toLowerCase()
   .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه")
   .replace(/[أإآ]/g, "ا").replace(/[ً-ٰٟٔ]/g, "").replace(/[‌‍­]/g, " ").trim();
 
-/* 6 Interlocking Science Islands on a 820x520 visual canvas */
+/* 8 Canonical Pieces (1:1 aligned with SCIENCE_MAP_ALIGNMENT.md & universe.json v2) */
 const PIECES = [
   {
-    id: "earth", num: "۱", title: "کیهان، زمین و حیات", short: "زمین در گذر زمان",
+    id: "piece.earth", num: "۱", title: "کیهان، زمین و حیات", en: "Cosmos, Earth & Life", short: "زمین در گذر زمان",
     era: "۱۳٫۸ میلیارد تا ۶۶ میلیون سال پیش", color: "#0A6B60",
-    x: 685, y: 122, rx: 108, ry: 72,
-    q: "سیارهٔ زمین، قاره‌ها، تتیس و ۵ انقراض چطور شکل گرفتند؟",
-    desc: "خانهٔ اصلیِ تاریخ سیاره: ۳۲ ایستگاه از بیگ‌بنگ تا هزار سال آینده، نقشه‌های واقعی حرکت قاره‌ها (GPlates)، اقیانوس تتیس، درخت حیات و ۵ انقراض بزرگ.",
-    learn: "اینجا می‌فهمی چرا در کوه‌های زاگرس فسیل صدف پیدا می‌شود (بسته‌شدن اقیانوس تتیس) و چرا بدون انقراض دایناسورها انسانی وجود نداشت.",
+    x: 745, y: 120, w: 186, h: 122,
+    desc: "خانهٔ اصلی تاریخ سیاره: ۳۲ ایستگاه از بیگ‌بنگ تا هزار سال آینده، نقشه‌های واقعی جابه‌جایی قاره‌ها (GPlates)، اقیانوس تتیس، درخت حیات و ۵ انقراض بزرگ.",
+    learn: "می‌فهمی چرا در کوه‌های زاگرس فسیل صدف پیدا می‌شود (تتیس) و چرا بدون انقراض دایناسورها پستانداران و انسان فرصت رشد نمی‌یافتند.",
     keywords: "بیگ بنگ کیهان جیمز وب زمین قاره تتیس دایناسور انقراض پرمین کامبرین حیات لوکا سیاره",
-    subs: [
-      { label: "بیگ‌بنگ", dx: -44, dy: -32, url: "../../earth-through-time/index.html?lang=fa#era-big-bang" },
-      { label: "۵ انقراض", dx: 42, dy: -28, url: "../../earth-through-time/index.html?lang=fa#era-end-permian" },
-      { label: "تتیس و فلات", dx: 0, dy: 38, url: "../../earth-through-time/index.html?lang=fa#era-eocene" }
-    ],
     links: [
       ["ورود به زمین در گذر زمان (۳۲ ایستگاه)", "../../earth-through-time/index.html?lang=fa"],
       ["انقراض بزرگ پرمین", "../../earth-through-time/index.html?lang=fa#era-end-permian"],
-      ["برخورد چیکسولوب و پایان دایناسورها", "../../earth-through-time/index.html?lang=fa#era-kpg"]
+      ["بسته‌شدن تتیس و فلات ایران", "../../earth-through-time/index.html?lang=fa#era-eocene"]
     ]
   },
   {
-    id: "tabar", num: "۲", title: "تبار انسان و ژنتیک", short: "زاگرس و DNA",
+    id: "piece.tabar_ancient", num: "۲", title: "تبار انسان و زاگرس", en: "Human Origins & Zagros", short: "اطلس تبار انسان",
     era: "۷ میلیون تا ۵٬۰۰۰ سال پیش", color: "#B07A22",
-    x: 410, y: 122, rx: 108, ry: 72,
-    q: "انسان چطور به زاگرس رسید و DNA باستانی چه می‌گوید؟",
-    desc: "دو نیمهٔ مکمل بدون دوباره‌کاری: «اطلس تبار انسان» برای غارهای زاگرس، ۱۷ هزار ژنوم باستانی (AADR) و رادیوکربن؛ و «ویکی ژنتیک» برای ژنتیک مدرن، پزشکی، اپی‌ژنتیک و افسانه‌زدایی نژادی.",
-    learn: "اینجا با دادهٔ واقعی DNA می‌بینی مفهوم «نژاد خالص» پایهٔ علمی ندارد و فلات ایران چهارراه بزرگ مهاجرت اوراسیا بوده است.",
-    keywords: "انسان زاگرس غار DNA ژنتیک تبار نئاندرتال نژاد تکامل داروین اپی ژنتیک رادیوکربن نوسنگی",
-    subs: [
-      { label: "غارهای زاگرس", dx: -45, dy: -30, url: "../../earth-through-time/tabar/index.html#/iran" },
-      { label: "نقشهٔ AADR", dx: 45, dy: -30, url: "../../earth-through-time/tabar/index.html#/dna" },
-      { label: "ویکی ژنتیک", dx: 0, dy: 38, url: "../tabar/index.html" }
-    ],
+    x: 535, y: 120, w: 186, h: 122,
+    desc: "خانهٔ اصلی پارینه‌سنگی و باستان‌ژنتیک: ۱۸۵ مقاله، ۱۶ آزمایشگاه D3، غارهای زاگرس، ۱۷٬۱۲۷ ژنوم باستانی (AADR) و ۱٬۱۴۸ محوطهٔ رادیوکربن.",
+    learn: "یاد می‌گیری فلات ایران چهارراه کلیدی مهاجرت انسان خردمند و هم‌زیستی با نئاندرتال‌ها بوده است.",
+    keywords: "انسان زاگرس غار DNA باستانی AADR نئاندرتال پارینه سنگی نوسنگی رادیوکربن فسیل",
     links: [
-      ["اطلس تبار انسان و پارینه‌سنگی زاگرس", "../../earth-through-time/tabar/index.html#/iran"],
-      ["ویکی ژنتیک و تکامل (دانش‌سرا)", "../tabar/index.html"],
-      ["نقشهٔ ۱۷٬۰۰۰ ژنوم باستانی (AADR)", "../../earth-through-time/tabar/index.html#/dna"]
+      ["اطلس تبار انسان (زاگرس پارینه‌سنگی)", "../../earth-through-time/tabar/index.html#/iran"],
+      ["نقشهٔ ۱۷٬۰۰۰ ژنوم باستانی (AADR)", "../../earth-through-time/tabar/index.html#/dna"],
+      ["نقشهٔ رادیوکربن (p3k14c)", "../../earth-through-time/tabar/index.html#/c14"]
     ]
   },
   {
-    id: "myths", num: "۳", title: "قصه‌ها، تاریخ، زبان و شعر", short: "اسطوره تا گنجور",
+    id: "piece.tabar_genetics", num: "۳", title: "ژنتیک مدرن و تکامل", en: "Modern Genetics & Evolution", short: "ویکی ژنتیک",
+    era: "نظریهٔ تکامل تا پزشکی امروز", color: "#2F6B4F",
+    x: 325, y: 120, w: 186, h: 122,
+    desc: "خانهٔ اصلی ژنتیک مدرن، پزشکی، رفتاری و اجتماعی (۹۸ مدخل): GWAS، اپی‌ژنتیک، تالاسمی، شبیه‌ساز تبار و افسانه‌زدایی علمی از «نژاد خالص».",
+    learn: "یاد می‌گیری چرا «نژاد خالص» از نظر ژنتیکی بی‌معناست و چرا یک نمونهٔ DNA باستانی هرگز نمایندهٔ تمام یک جمعیت نیست.",
+    keywords: "ژنتیک نژاد خالص تکامل داروین اپی ژنتیک تالاسمی وراثت DNA پزشکی",
+    links: [
+      ["ویکی ژنتیک و تکامل (دانش‌سرا)", "../tabar/index.html"],
+      ["آزمایشگاه شبیه‌ساز تبار و نیاکان", "../tabar/tools/lab.html"],
+      ["واژه‌نامهٔ تصویری ژنتیک", "../tabar/tools/glossary.html"]
+    ]
+  },
+  {
+    id: "piece.myths", num: "۴", title: "قصه‌ها، اسطوره و ادیان", en: "World Myths & Religions", short: "اطلس قصه‌ها",
     era: "۵٬۰۰۰ سال پیش تا امروز", color: "#5B4B8A",
-    x: 135, y: 122, rx: 108, ry: 72,
-    q: "قصه‌های آشنا از کجا آمدند و در تاریخ و شعر چه شدند؟",
-    desc: "۱۳۰ قصهٔ کهن در ۵ قاره (طوفان نوح و ورجمکرد، سیاوش و یوسف، ماه‌پیشانی و سیمرغ) متصل به خوانش صوتیِ گنجور نو، تاریخ ایران و نشانه‌شناسی زبان.",
-    learn: "اینجا می‌بینی قصه‌های کودکی و ادیان چطور میان تمدن‌ها سفر کردند و اقلیم هر سرزمین (سیل سومر ← یخبندان ایران) چطور شکل قصه را عوض کرد.",
-    keywords: "قصه اسطوره نوح طوفان ورجمکرد سیاوش یوسف موسی سیندرلا ماه پیشانی سیمرغ فردوسی شاهنامه گنجور شعر تاریخ زبان نشانه",
-    subs: [
-      { label: "۱۳۰ قصهٔ جهان", dx: -42, dy: -30, url: "../../iran-myth-atlas/#home" },
-      { label: "گنجور نو", dx: 44, dy: -30, url: "../../ganjoor-no/" },
-      { label: "تاریخ و زبان", dx: 0, dy: 38, url: "../tarikh/index.html" }
-    ],
+    x: 115, y: 120, w: 186, h: 122,
+    desc: "خانهٔ اصلی اسطوره‌شناسی تطبیقی: ۱۳۰ قصهٔ کهن در ۵ قاره (طوفان نوح و ورجمکرد، سیاوش و یوسف، سبد موسی، ماه‌پیشانی و سیمرغ)، ۲۱ دین و ۳۲ ریشهٔ نام.",
+    learn: "یاد می‌گیری کهن‌ترین نسخهٔ بازمانده را با «خاستگاه نهایی» اشتباه نگیری و ببینی اقلیم هر سرزمین چطور شکل قصه را عوض می‌کند.",
+    keywords: "قصه اسطوره نوح طوفان سیل ورجمکرد سیاوش یوسف موسی سیندرلا ماه پیشانی سیمرغ دین مذهب نام",
     links: [
       ["اطلس قصه‌های کهن جهان (۱۳۰ قصه)", "../../iran-myth-atlas/#home"],
-      ["گنجور نو (شعر، وزن و خوانش صوتی)", "../../ganjoor-no/"],
-      ["ویکی تاریخ و ایران‌شناسی", "../tarikh/index.html"],
-      ["ویکی زبان و نشانه‌شناسی", "../zaban/index.html"]
+      ["پروندهٔ معیار: طوفان نوح و ورجمکرد", "../../iran-myth-atlas/#story/MYTH-0002"],
+      ["قیف انتقال و شبکهٔ موتیف‌ها", "../../iran-myth-atlas/#funnel"]
     ]
   },
   {
-    id: "mind", num: "۴", title: "ذهن، فلسفه و جامعه", short: "مغز تا اخلاق",
+    id: "piece.poetry", num: "۵", title: "شعر کلاسیک و شاهنامه", en: "Classical Persian Poetry", short: "گنجور نو",
+    era: "سدهٔ ۴ هجری تا امروز", color: "#8B5A2B",
+    x: 115, y: 382, w: 186, h: 122,
+    desc: "خانهٔ اصلی شعر فارسی: خوانش آرام همراه با صوت، ۲۱۶ وزن، ۲۴ آرایهٔ ادبی و شجره‌نامهٔ ۶۶۲ شخصیت شعر و شاهنامه (رستم، سهراب، سیاوش، فریدون).",
+    learn: "می‌بینی قصه‌های کهن ایران چطور در وزن و موسیقی بیت‌های فردوسی و دیگر شاعران ماندگار شدند.",
+    keywords: "شعر فردوسی شاهنامه گنجور بیت وزن قافیه رستم سهراب حافظ سعدی مولانا خوانش صوتی",
+    links: [
+      ["ورود به گنجور نو (خوانش و صوت)", "../../ganjoor-no/"],
+      ["شجره‌نامهٔ ۶۶۲ شخصیت شعر فارسی", "../../ganjoor-no/#/people"],
+      ["آرایه‌ها و وزن‌های شعر", "../../ganjoor-no/#/devices"]
+    ]
+  },
+  {
+    id: "piece.history_lang", num: "۶", title: "تاریخ ایران و نشانه‌شناسی", en: "History & Semiotics", short: "تاریخ و زبان",
+    era: "شهر سوخته تا تاریخ معاصر", color: "#7C4A2D",
+    x: 325, y: 382, w: 186, h: 122,
+    desc: "خانهٔ اصلی تاریخ‌نگاری ایران (از شهر سوخته و مشروطه تا معاصر) و ویکی زبان و نشانه‌شناسی (سوسور، اکو، چامسکی و آزمایشگاه قاب‌بندی رسانه).",
+    learn: "یاد می‌گیری تفاوت روایت تاریخی با اسطوره چیست و کلمه‌ها و قاب‌بندی رسانه چطور داوری ما را جهت می‌دهند.",
+    keywords: "تاریخ ایران مشروطه شهر سوخته زبان شناسی نشانه شناسی سوسور چامسکی رسانه سانسور قاب بندی",
+    links: [
+      ["ویکی تاریخ و ایران‌شناسی", "../tarikh/index.html"],
+      ["آزمایشگاه تاریخ‌نگاری و تقویم", "../tarikh/tools/lab.html"],
+      ["ویکی زبان، نشانه و قاب‌بندی رسانه", "../zaban/index.html"]
+    ]
+  },
+  {
+    id: "piece.mind_society", num: "۷", title: "ذهن، فلسفه و جامعه", en: "Mind, Philosophy & Society", short: "ذهن و جامعه",
     era: "سازوکارهای پایدار انسان", color: "#1F6E7A",
-    x: 135, y: 376, rx: 108, ry: 72,
-    q: "مغز، روان، منطق و روابط انسانی چطور کار می‌کنند؟",
-    desc: "شناخت علمی ذهن، اضطراب، مرزهای سالم در رابطه، اخلاق و منطق و نظریهٔ بازی — همراه با ۲۵ پل میان‌رشته‌ای در «ارتباط رشته‌ها».",
-    learn: "اینجا یاد می‌گیری چرا ذهن زیر فشار خطا می‌کند، چطور گناه کاشته‌شده را بشناسی و چرا آدم‌های عاقل گاهی در تله‌های جمعی گیر می‌افتند.",
-    keywords: "روان مغز اضطراب خواب رابطه مرز گناه فلسفه اخلاق منطق جامعه نظریه بازی اعتماد میان رشته",
-    subs: [
-      { label: "روان‌شناسی", dx: -44, dy: -30, url: "../psy/index.html" },
-      { label: "فلسفه", dx: 44, dy: -30, url: "../phil/index.html" },
-      { label: "جامعه و ۲۵ پل", dx: 0, dy: 38, url: "../miyan/index.html" }
-    ],
+    x: 535, y: 382, w: 186, h: 122,
+    desc: "خانهٔ اصلی روان‌شناسی، فلسفه، جامعه‌شناسی و ۲۵ پل میان‌رشته‌ای: خطاهای حافظه، اضطراب، گناه کاشته‌شده، اخلاق، نظریهٔ بازی و اعتماد اجتماعی.",
+    learn: "می‌فهمی چرا مغز خاطرات اشتباه می‌سازد، چطور مرز سالم بگذاری و چرا آدم‌های عاقل در تله‌های جمعی گیر می‌افتند.",
+    keywords: "روان مغز حافظه اضطراب خواب رابطه مرز گناه فلسفه اخلاق منطق جامعه نظریه بازی اعتماد میان رشته",
     links: [
       ["ارتباط رشته‌ها و جهان دانش (۲۵ پل)", "../miyan/index.html"],
       ["ویکی روان‌شناسی و روابط", "../psy/index.html"],
@@ -225,263 +265,305 @@ const PIECES = [
     ]
   },
   {
-    id: "iran", num: "۵", title: "ایرانِ امروز و ساختِ فردا", short: "داده تا قانون",
-    era: "ایران امروز و نقشهٔ فردا", color: "#A8481A",
-    x: 410, y: 376, rx: 108, ry: 72,
-    q: "آمار واقعی امروز چیست و فردا را چطور بسازیم؟",
-    desc: "داده‌های راستی‌آزمایی‌شدهٔ آب، برق، تورم و بانک‌ها، نقشهٔ ۲۴ آسیب امروز، و کارگاه‌های ساختِ فردا (قانون اساسی ۱۴ اصل، عدالت انتقالی و سامانهٔ گواهینامه).",
-    learn: "اینجا به‌جای شعار، با عدد و شبیه‌ساز می‌بینی بحران آب و تورم از کجا می‌آید و چه نهادهایی برای روز بعد لازم است.",
-    keywords: "ایران امروز تورم بانک اقتصاد برق گاز آب اقلیم فرونشست مشکل آسیب قانون اساسی عدالت انتقالی گواهینامه ساخت فردا",
-    subs: [
-      { label: "آمار ایران", dx: -44, dy: -30, url: "../iran/index.html" },
-      { label: "۲۴ آسیب", dx: 44, dy: -30, url: "../iran/problems.html" },
-      { label: "قانون اساسی", dx: 0, dy: 38, url: "../sakht/constitution.html" }
-    ],
+    id: "piece.iran_future", num: "۸", title: "ایرانِ امروز، فردا و سیمرغ", en: "Today's Iran & Simorgh", short: "ایران و سیمرغ",
+    era: "امروز ۱۴۰۵ و نقشهٔ فردا", color: "#A8481A",
+    x: 745, y: 382, w: 186, h: 122,
+    desc: "خانهٔ اصلی آمارهای ایران (تورم، آب، برق)، ۲۴ آسیب امروز، کارگاه قانون اساسی ۱۴ اصل، عدالت انتقالی و مسیر ۵ پرسشِ سیمرغ برای شکستن تلهٔ سکوت.",
+    learn: "یاد می‌گیری به‌جای شعار، با عدد و شبیه‌ساز ببینی چرا قفل سکوت می‌ماند و سهم امنِ هر فرد برای ساخت فردا چیست.",
+    keywords: "ایران امروز تورم بانک برق گاز آب اقلیم قانون اساسی عدالت انتقالی سیمرغ مافیا سکوت گذار سهم من",
     links: [
       ["علم دربارهٔ ایران (آمار و شبیه‌سازها)", "../iran/index.html"],
-      ["مشکل‌ها و آسیب‌های امروز", "../iran/problems.html"],
       ["کارگاه قانون اساسی به زبان ساده", "../sakht/constitution.html"],
-      ["عدالت انتقالی و تضمین کارمندان", "../sakht/transitional-justice.html"]
-    ]
-  },
-  {
-    id: "simorgh", num: "۶", title: "کنش جمعی و سیمرغ", short: "شکستن سکوت",
-    era: "از فهمیدن تا اقدامِ امن", color: "#3A2F61",
-    x: 685, y: 376, rx: 108, ry: 72,
-    q: "چطور قفل سکوت می‌شکند و سهم امنِ من چیست؟",
-    desc: "پنج پرسش روشن دربارهٔ «مافیای وارونه»، شبیه‌ساز ۴۰۰ عاملِ شکستن تلهٔ سکوت، مقایسهٔ ۱۸ گذار جهانی، کارت قدم امن و ۸۴ ادعای قابل ابطال.",
-    learn: "اینجا با بازی و شبیه‌ساز می‌بینی چرا اکثریت ناراضی ساکت می‌ماند و چطور حلقه‌های ۵ نفرهٔ امن سکوت را می‌شکنند.",
-    keywords: "سیمرغ مافیا سکوت تله بازی شبیه ساز گذار سهم من قدم امن پنج نفره کنش جمعی",
-    subs: [
-      { label: "داستان میز", dx: -44, dy: -30, url: "../simorgh/par/evolution.html" },
-      { label: "شبیه‌ساز", dx: 44, dy: -30, url: "../simorgh/sim.html" },
-      { label: "سهم امن من", dx: 0, dy: 38, url: "../simorgh/par/gam.html" }
-    ],
-    links: [
-      ["خانهٔ سیمرغ (۵ پرسش)", "../simorgh/index.html"],
-      ["بازی و شبیه‌ساز شکستن سکوت", "../simorgh/sim.html"],
-      ["کارت قدم امن تو", "../simorgh/par/gam.html"],
-      ["۱۸ کشور و ۵ مسیر گذار", "../simorgh/transitions.html"]
+      ["خانهٔ سیمرغ و شبیه‌ساز شکستن سکوت", "../simorgh/index.html"]
     ]
   }
 ];
 
-/* Real knowledge bridges connecting islands */
+/* Typed Knowledge Bridges */
 const BRIDGES = [
-  { id: "b1", from: "earth",   to: "tabar",   label: "تتیس و زاگرس ← چهارراه انسان",  d: "M 577,122 C 550,95 545,95 518,122" },
-  { id: "b2", from: "tabar",   to: "myths",   label: "مهاجرت استپ ← اسطوره‌های مشترک", d: "M 302,122 C 275,95 270,95 243,122" },
-  { id: "b3", from: "myths",   to: "mind",    label: "قصه و زبان ← ذهن و جامعه",      d: "M 135,194 C 102,248 102,250 135,304" },
-  { id: "b4", from: "mind",    to: "iran",    label: "سازوکار علم ← دادهٔ ایران",     d: "M 243,376 C 270,404 275,404 302,376" },
-  { id: "b5", from: "iran",    to: "simorgh", label: "قفل امروز ← شکستن سکوت",       d: "M 518,376 C 545,404 550,404 577,376" },
-  { id: "b6", from: "earth",   to: "myths",   label: "اقلیمِ ایران ← ورجمکرد به‌جای سیل", d: "M 640,56 C 480,10 340,10 180,56" },
-  { id: "b7", from: "tabar",   to: "iran",    label: "تنوع ژنتیکی ← هویت و تاریخ",    d: "M 410,194 L 410,304" },
-  { id: "b8", from: "myths",   to: "simorgh", label: "قاب‌بندی زبان ← تلهٔ سکوت",    d: "M 218,170 C 370,255 460,255 602,328" }
+  { id: "b1", from: "piece.earth",          to: "piece.tabar_ancient",  type: "biological", label: "● تتیس و زاگرس ← چهارراه انسان",      d: "M 652,120 L 628,120" },
+  { id: "b2", from: "piece.tabar_ancient",  to: "piece.tabar_genetics", type: "biological", label: "● ژنوم باستانی ← افسانه‌زدایی نژادی", d: "M 442,120 L 418,120" },
+  { id: "b3", from: "piece.tabar_ancient",  to: "piece.myths",          type: "historical", label: "◆ مهاجرت اوراسیا ← هم‌ریشگی اسطوره",  d: "M 535,58 C 400,14 250,14 115,58" },
+  { id: "b4", from: "piece.earth",          to: "piece.myths",          type: "thematic",   label: "○ اقلیم سرد ← ورجمکرد به‌جای سیل",    d: "M 745,58 C 560,2 300,2 140,58" },
+  { id: "b5", from: "piece.myths",          to: "piece.poetry",         type: "cultural",   label: "◇ اسطوره ← بیت و ۶۶۲ شخصیت شاهنامه",  d: "M 115,181 L 115,321" },
+  { id: "b6", from: "piece.myths",          to: "piece.history_lang",   type: "historical", label: "◆ قصه ← تاریخ‌نگاری و نشانه‌شناسی",   d: "M 175,181 C 225,245 275,260 325,321" },
+  { id: "b7", from: "piece.tabar_genetics", to: "piece.history_lang",   type: "thematic",   label: "○ تنوع ژنتیکی ← نقد هویت تک‌بعدی",     d: "M 325,181 L 325,321" },
+  { id: "b8", from: "piece.history_lang",   to: "piece.mind_society",   type: "thematic",   label: "○ قاب‌بندی زبان ← داوری ذهن و جامعه", d: "M 418,382 L 442,382" },
+  { id: "b9", from: "piece.mind_society",   to: "piece.iran_future",    type: "thematic",   label: "○ نظریهٔ بازی ← بحران ایران و سیمرغ", d: "M 628,382 L 652,382" }
 ];
 
-/* 4 Guided Visual Learning Threads */
-const THREADS = [
+/* 5 Curiosity-First Entry Questions (Persona 1) */
+const CURIOSITIES = [
   {
-    id: "t-flood",
-    label: "از تتیس تا طوفان نوح و ورجمکرد",
-    pieces: ["earth", "tabar", "myths"],
-    bridges: ["b1", "b2", "b6"],
-    title: "چطور جغرافیای زمین شکل قصه‌ها را ساخت؟",
-    desc: "اقیانوس تتیس بسته شد و فلات سرد ایران را ساخت (قطعه ۱) ← انسان‌ها به زاگرس رسیدند (قطعه ۲) ← وقتی قصهٔ طوفان سومر به این فلات سرد آمد، تبدیل به پناهگاه زیرزمینیِ «ورجمکرد» جمشید شد (قطعه ۳)!",
+    id: "q-flood", label: "چرا همهٔ تمدن‌ها داستان سیل دارند؟",
+    pieces: ["piece.earth", "piece.myths", "piece.poetry"], bridges: ["b4", "b5"],
+    title: "چرا داستان سیل در سومر، تورات، هند و ایران تکرار شده؟",
+    answer: "اقلیم و جغرافیا روی الگوهای کهن اثر می‌گذارد: در دشت سیل‌خیز دجله و فرات شد «کشتی نوح/اوتناپیشتیم»، و در فلات سرد ایران شد پناهگاه زیرزمینیِ «ورجمکرد» جمشید. اما شباهت دو قصه به‌تنهایی ثابت نمی‌کند از هم کپی شده‌اند!",
+    transfer: "سؤال برای سنجش فهم: اگر یک قصه هم در سومر (۲۱۰۰ پ.م.) و هم در ایران باشد، آیا سومر الزاماً خاستگاه قطعی آن است یا فقط «قدیمی‌ترین گواه بازمانده»؟",
     links: [
-      ["۱. تتیس و فلات ایران در زمین در گذر زمان", "../../earth-through-time/index.html?lang=fa#era-eocene"],
-      ["۲. غارهای زاگرس در اطلس تبار", "../../earth-through-time/tabar/index.html#/iran"],
-      ["۳. پروندهٔ طوفان نوح و ورجمکرد در اطلس قصه‌ها", "../../iran-myth-atlas/#story/MYTH-0002"]
+      ["باز کردن پروندهٔ طوفان نوح و ورجمکرد", "../../iran-myth-atlas/#story/MYTH-0002"],
+      ["اقلیم تتیس و فلات ایران در زمین در گذر زمان", "../../earth-through-time/index.html?lang=fa#era-eocene"],
+      ["بیت‌های جمشید و شاهنامه در گنجور نو", "../../ganjoor-no/"]
     ]
   },
   {
-    id: "t-dna",
-    label: "از DNA باستانی تا تاریخ و هویت",
-    pieces: ["tabar", "myths", "iran"],
-    bridges: ["b2", "b7"],
-    title: "علم ژنتیک دربارهٔ تاریخ و هویت ما چه می‌گوید؟",
-    desc: "نقشهٔ ۱۷ هزار ژنوم باستانی نشان می‌دهد فلات ایران هزاران سال محل تلاقی اقوام بوده (قطعه ۲) ← زبان‌ها و اسطوره‌های هندوایرانی از همین پیوندها زاده شدند (قطعه ۳) ← که پایهٔ درک علمیِ تاریخ و جامعهٔ امروز است (قطعه ۵).",
+    id: "q-dino", label: "ایران زمان دایناسورها چه شکلی بود؟",
+    pieces: ["piece.earth", "piece.tabar_ancient"], bridges: ["b1"],
+    title: "ایران در دوران دایناسورها زیر اقیانوس تتیس بود!",
+    answer: "بخش بزرگی از فلات ایران تا ده‌ها میلیون سال پیش زیر آب‌های اقیانوس تتیس قرار داشت؛ بعد با برخورد صفحهٔ عربستان به اوراسیا، زاگرس و البرز از کف دریا سر برآوردند.",
+    transfer: "سؤال برای سنجش فهم: چرا امروز روی قله‌های زاگرس فسیلِ جانوران دریایی پیدا می‌شود؟",
     links: [
-      ["۱. نقشهٔ DNA باستانی (AADR)", "../../earth-through-time/tabar/index.html#/dna"],
-      ["۲. افسانه‌زدایی نژادی در ویکی ژنتیک", "../tabar/index.html"],
-      ["۳. ویکی تاریخ و ایران‌شناسی", "../tarikh/index.html"]
+      ["دیدن تتیس و نقشهٔ قاره‌ها در زمین در گذر زمان", "../../earth-through-time/index.html?lang=fa#era-cretaceous"],
+      ["آزمایش انقراض دایناسورها (چیکسولوب)", "../../earth-through-time/index.html?lang=fa#era-kpg"],
+      ["ورود انسان‌ها به غارهای زاگرس", "../../earth-through-time/tabar/index.html#/iran"]
     ]
   },
   {
-    id: "t-silence",
-    label: "از شعر و زبان تا شکستن تلهٔ سکوت",
-    pieces: ["myths", "mind", "simorgh"],
-    bridges: ["b3", "b8"],
-    title: "کلمه‌ها چطور واقعیت و سکوت جمعی را می‌سازند؟",
-    desc: "در گنجور نو و اطلس قصه‌ها می‌بینی روایت‌ها چطور حافظه می‌سازند (قطعه ۳) ← در ویکی زبان و جامعه می‌بینی قاب‌بندی و ترس چطور سکوت می‌سازد (قطعه ۴) ← در سیمرغ شبیه‌سازی می‌کنی این قفل چطور می‌شکند (قطعه ۶).",
+    id: "q-race", label: "آیا «نژاد خالص» وجود دارد؟",
+    pieces: ["piece.tabar_ancient", "piece.tabar_genetics", "piece.history_lang"], bridges: ["b2", "b7"],
+    title: "۱۷ هزار ژنوم باستانی چه پاسخی به افسانهٔ «نژاد خالص» می‌دهند؟",
+    answer: "داده‌های DNA باستانی نشان می‌دهد جمعیت‌های انسانی در طول ده‌ها هزار سال پیوسته مهاجرت و آمیزش داشته‌اند؛ مرزهای ژنتیکی پیوسته‌اند نه دیوارکشی‌شده.",
+    transfer: "سؤال برای سنجش فهم: چرا DNA یک اسکلت باستانی در یک غار، به‌تنهایی نمایندهٔ تمام مردم آن سرزمین نیست؟",
     links: [
-      ["۱. آزمایشگاه قاب‌بندی زبان", "../zaban/index.html"],
-      ["۲. تلهٔ سکوت در ویکی جامعه", "../soc/index.html"],
-      ["۳. شبیه‌ساز شکستن سکوت در سیمرغ", "../simorgh/sim.html"]
+      ["ویکی ژنتیک: آیا نژاد خالص وجود دارد؟", "../tabar/index.html"],
+      ["نقشهٔ ۱۷٬۰۰۰ ژنوم باستانی (AADR)", "../../earth-through-time/tabar/index.html#/dna"],
+      ["تمایز ژنتیک از تاریخ در ویکی تاریخ", "../tarikh/index.html"]
     ]
   },
   {
-    id: "t-future",
-    label: "از شناخت روان تا قانون اساسی فردا",
-    pieces: ["mind", "iran", "simorgh"],
-    bridges: ["b4", "b5"],
-    title: "از تغییر فردی تا ساختن نهادهای فردا",
-    desc: "شناخت سوگیری‌ها و روابط سالم (قطعه ۴) ← شناخت عددهای واقعی آب و تورم ایران (قطعه ۵) ← طراحی قانون اساسی و سهم امنِ هر نفر (قطعه ۶).",
+    id: "q-memory", label: "مغز چرا خاطرات اشتباه و گناه کاشته‌شده می‌سازد؟",
+    pieces: ["piece.history_lang", "piece.mind_society"], bridges: ["b8"],
+    title: "حافظه دوربین فیلم‌برداری نیست؛ بازسازیِ دوباره است",
+    answer: "مغز ما هر بار خاطره را دوباره می‌سازد و قاب‌بندی کلمه‌ها و روابط کنترل‌گر می‌تواند احساس گناه غیرواقعی در ذهن بکارد.",
+    transfer: "سؤال برای سنجش فهم: چطور می‌توان «وجدان سالم» را از «گناه کاشته‌شده» تشخیص داد؟",
     links: [
-      ["۱. ویکی روان‌شناسی و روابط", "../psy/index.html"],
-      ["۲. آمار و بحران‌های ایران", "../iran/index.html"],
-      ["۳. کارگاه قانون اساسی به زبان ساده", "../sakht/constitution.html"]
+      ["ویدیوی تعاملی: حسِ گناهِ کاشته‌شده", "../psy/collage-guilt.html"],
+      ["ویکی روان‌شناسی و روابط انسانی", "../psy/index.html"],
+      ["آزمایشگاه قاب‌بندی زبان و رسانه", "../zaban/index.html"]
+    ]
+  },
+  {
+    id: "q-silence", label: "چرا اکثریتِ ناراضی در سکوت گیر می‌افتد؟",
+    pieces: ["piece.mind_society", "piece.iran_future"], bridges: ["b9"],
+    title: "تلهٔ سکوت: هر کس خیال می‌کند تنهاست",
+    answer: "در نظریهٔ بازی و «تحریف ترجیحات»، وقتی مردم ندانند چند نفر دیگر مثل خودشان فکر می‌کنند، هر فرد ساکت می‌ماند — تا وقتی حلقه‌های کوچکِ اعتماد سکوت را بشکنند.",
+    transfer: "سؤال برای سنجش فهم: چرا تغییرِ اطلاعاتِ مردم دربارهٔ همدیگر گاهی ناگهان قفل سکوت را می‌شکند؟",
+    links: [
+      ["خانهٔ سیمرغ: شبیه‌ساز شکستن سکوت", "../simorgh/index.html"],
+      ["نظریهٔ بازی و تلهٔ سکوت در ویکی جامعه", "../soc/index.html"],
+      ["کارگاه قانون اساسی به زبان ساده", "../sakht/constitution.html"]
     ]
   }
 ];
 
-/* Logarithmic Time Scrubber Stops */
-const TIME_STOPS = [
-  { label: "۱۳٫۸ میلیارد سال پیش", name: "بیگ‌بنگ و کهکشان‌های جیمز وب", piece: "earth", note: "آغاز فضا، زمان و نخستین ستارگان — خانهٔ اصلی در زمین در گذر زمان.", url: "../../earth-through-time/index.html?lang=fa#era-big-bang" },
-  { label: "۲۵۲ میلیون سال پیش",   name: "مرگ بزرگ (انقراض پرمین)",      piece: "earth", note: "۹۶٪ گونه‌های دریایی از میان رفتند اما حیات دوباره برخاست.", url: "../../earth-through-time/index.html?lang=fa#era-end-permian" },
-  { label: "۳۵ میلیون سال پیش",    name: "بسته‌شدن تتیس و تولد فلات ایران", piece: "earth", note: "زاگرس و البرز از کف اقیانوس سر برآوردند.", url: "../../earth-through-time/index.html?lang=fa#era-eocene" },
-  { label: "۷۰ هزار سال پیش",       name: "انسان خردمند در غارهای زاگرس",  piece: "tabar", note: "فلات ایران چهارراه مهاجرت انسان‌ها به شرق و غرب اوراسیا شد.", url: "../../earth-through-time/tabar/index.html#/iran" },
-  { label: "۴ هزار سال پیش",        name: "نخستین قصه‌های مکتوب بشر",       piece: "myths", note: "گیلگمش، طوفان، اوستا و ریشهٔ ۱۳۰ قصهٔ کهن جهان.", url: "../../iran-myth-atlas/#home" },
-  { label: "۱ هزار سال پیش",        name: "سرایش شاهنامه و شعر کلاسیک",     piece: "myths", note: "ثبت اسطوره‌های ایران در بیت‌های فردوسی (با خوانش صوتی در گنجور نو).", url: "../../ganjoor-no/" },
-  { label: "امروز · ۱۴۰۵",          name: "شناخت ذهن، ایرانِ امروز و ساختِ فردا", piece: "iran", note: "همهٔ علم برای فهم بحران‌های امروز، قانون اساسی و کنش امنِ جمعی.", url: "../iran/index.html" }
-];
+/* 3 Independent-Scale Time Axes (never mixing billion-year and thousand-year scales!) */
+const AXES = {
+  cosmic: {
+    name: "محور ۱ · مقیاس کیهانی و زمین‌شناسی (میلیارد و میلیون سال)",
+    stops: [
+      { t: "۱۳٫۸ میلیارد سال پیش", name: "بیگ‌بنگ و کهکشان‌های جیمز وب", piece: "piece.earth", url: "../../earth-through-time/index.html?lang=fa#era-big-bang" },
+      { t: "۴٫۵ میلیارد سال پیش",  name: "تولد زمین و اقیانوس‌ها",         piece: "piece.earth", url: "../../earth-through-time/index.html?lang=fa#era-earth-forms" },
+      { t: "۵۳۸ میلیون سال پیش",    name: "انفجار کامبرین",                  piece: "piece.earth", url: "../../earth-through-time/index.html?lang=fa#era-cambrian" },
+      { t: "۲۵۲ میلیون سال پیش",    name: "انقراض بزرگ پرمین",              piece: "piece.earth", url: "../../earth-through-time/index.html?lang=fa#era-end-permian" },
+      { t: "۶۶ میلیون سال پیش",     name: "چیکسولوب و پایان دایناسورها",    piece: "piece.earth", url: "../../earth-through-time/index.html?lang=fa#era-kpg" },
+      { t: "۳۵ میلیون سال پیش",     name: "بسته‌شدن تتیس و فلات ایران",     piece: "piece.earth", url: "../../earth-through-time/index.html?lang=fa#era-eocene" }
+    ]
+  },
+  human: {
+    name: "محور ۲ · مقیاس تبار انسان (میلیون تا چند هزار سال پیش)",
+    stops: [
+      { t: "۷ میلیون سال پیش",  name: "جدایی شاخهٔ انسان‌تباران",           piece: "piece.tabar_ancient",  url: "../../earth-through-time/index.html?lang=fa#era-hominins-split" },
+      { t: "۳۰۰ هزار سال پیش",  name: "پیدایش هومو ساپینس",                 piece: "piece.tabar_ancient",  url: "../../earth-through-time/tabar/index.html#/coexist" },
+      { t: "۷۰ هزار سال پیش",   name: "چهارراه زاگرس و نئاندرتال‌ها",       piece: "piece.tabar_ancient",  url: "../../earth-through-time/tabar/index.html#/iran" },
+      { t: "۱۰ هزار سال پیش",   name: "نوسنگی زاگرس، گنج‌دره و اهلی‌سازی", piece: "piece.tabar_ancient",  url: "../../earth-through-time/tabar/index.html#/dom" },
+      { t: "امروز (ژنتیک)",     name: "۱۷ هزار ژنوم باستانی و نقد نژاد",    piece: "piece.tabar_genetics", url: "../tabar/index.html" }
+    ]
+  },
+  cultural: {
+    name: "محور ۳ · مقیاس تاریخ، قصه و فرهنگ (هزاره‌های اخیر تا امروز)",
+    stops: [
+      { t: "۳٬۲۰۰ پ.م.", name: "شهر سوخته، خط و نخستین الواح",          piece: "piece.history_lang", url: "../tarikh/entries.html#shahr-i-sokhta-bronze-age-city" },
+      { t: "۲٬۱۰۰–۵۰۰ پ.م.", name: "گیلگمش، اوستا، تورات و ۱۳۰ قصه",    piece: "piece.myths",        url: "../../iran-myth-atlas/#home" },
+      { t: "۱٬۰۰۰ میلادی",   name: "شاهنامه فردوسی و شعر کلاسیک",       piece: "piece.poetry",       url: "../../ganjoor-no/" },
+      { t: "۱۲۸۵ شمسی",      name: "مشروطه و تبارشناسی نهادها",          piece: "piece.history_lang", url: "../tarikh/entries.html#constitutional-revolution-1906" },
+      { t: "امروز ۱۴۰۵",     name: "شناخت ذهن، آمار ایران و سیمرغ",     piece: "piece.iran_future",  url: "../iran/index.html" }
+    ]
+  }
+};
 
 let mode = "puzzle";
-let activePieceId = "earth";
-let activeThreadId = THREADS[0].id;
-let timeIdx = 0;
+let activePieceId = "piece.earth";
+let activeCuriosityId = null;
+let activeAxis = "cosmic";
+let axisIdx = 0;
 
 const svg = document.getElementById("mm-svg");
 const bar = document.getElementById("mm-bar");
 const dock = document.getElementById("mm-dock");
+const curioHost = document.getElementById("mm-curiosity");
 const searchInp = document.getElementById("mm-search");
+const liteBtn = document.getElementById("mm-lite-btn");
+
+function renderCuriosityButtons() {
+  curioHost.innerHTML = CURIOSITIES.map(c => `
+    <button type="button" data-cid="${c.id}" aria-pressed="${c.id === activeCuriosityId}">${c.label}</button>
+  `).join("");
+  curioHost.querySelectorAll("[data-cid]").forEach(b => {
+    b.addEventListener("click", () => {
+      activeCuriosityId = activeCuriosityId === b.dataset.cid ? null : b.dataset.cid;
+      if (activeCuriosityId) {
+        const c = CURIOSITIES.find(x => x.id === activeCuriosityId);
+        activePieceId = c.pieces[0];
+        mode = "puzzle";
+        syncModeTabs();
+      }
+      renderCuriosityButtons();
+      renderAll();
+    });
+  });
+}
 
 function drawSvg() {
-  const th = mode === "threads" ? THREADS.find(t => t.id === activeThreadId) : null;
-  const litPieces = th ? new Set(th.pieces) : new Set([activePieceId]);
-  const litBridges = th
-    ? new Set(th.bridges)
+  const curio = activeCuriosityId ? CURIOSITIES.find(c => c.id === activeCuriosityId) : null;
+  const litPieces = curio ? new Set(curio.pieces) : new Set([activePieceId]);
+  const litBridges = curio
+    ? new Set(curio.bridges)
     : new Set(BRIDGES.filter(b => b.from === activePieceId || b.to === activePieceId).map(b => b.id));
+
+  const typeColor = { biological: "#0A6B60", historical: "#B07A22", cultural: "#5B4B8A", thematic: "#2A6F7A" };
 
   svg.innerHTML = `
     <defs>
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--primary,#0A6B60)"/>
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor"/>
       </marker>
     </defs>
-    <!-- Faint S-curve river of time connecting 1 -> 2 -> 3 -> 4 -> 5 -> 6 -->
-    <path d="M 685,122 L 135,122 C 35,122 35,376 135,376 L 685,376" fill="none" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="4 7" opacity=".45"/>
 
-    <!-- Knowledge Bridges -->
+    <!-- Two clear horizontal bands separating Natural History (top) vs Cultural/Human History (bottom) -->
+    <text x="838" y="34" text-anchor="start" direction="rtl" fill="var(--ink-3)" font-size="11.5" font-weight="700" font-family="Vazirmatn">تاریخ طبیعی و زیستی ◄ به سمت تاریخ فرهنگی</text>
+    <line x1="22" y1="252" x2="838" y2="252" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <text x="838" y="274" text-anchor="start" direction="rtl" fill="var(--ink-3)" font-size="11.5" font-weight="700" font-family="Vazirmatn">شعر، تاریخ، ذهن، جامعه و ایرانِ امروز</text>
+
+    <!-- Typed Bridges -->
     <g>
       ${BRIDGES.map(b => {
         const isLit = litBridges.has(b.id);
-        return `<path class="p-bridge ${isLit ? "lit" : "dim"}" d="${b.d}" stroke="${isLit ? "var(--primary,#0A6B60)" : "var(--ink-3)"}" stroke-width="${isLit ? 3.2 : 1.6}" ${isLit ? 'marker-end="url(#arr)"' : ""}>
+        const col = typeColor[b.type] || "#0A6B60";
+        return `<path class="p-bridge t-${b.type} ${isLit ? "lit" : "dim"}" d="${b.d}" stroke="${col}" style="color:${col}" stroke-width="${isLit ? 3.2 : 1.5}" ${isLit ? 'marker-end="url(#arr)"' : ""}>
           <title>${b.label}</title>
         </path>`;
       }).join("")}
     </g>
 
-    <!-- 6 Interlocking Islands -->
+    <!-- 8 Canonical Islands -->
     ${PIECES.map(p => {
       const isAct = litPieces.has(p.id);
-      const isDim = mode === "threads" && !isAct;
+      const isDim = curio && !isAct;
+      const x0 = p.x - p.w / 2, y0 = p.y - p.h / 2;
       return `
-        <g class="p-island${isAct ? " active" : ""}${isDim ? " dim" : ""}" data-pid="${p.id}" tabindex="0" role="button" aria-label="قطعه ${p.num}: ${p.title}">
-          <rect class="p-bg" x="${p.x - p.rx}" y="${p.y - p.ry}" width="${p.rx * 2}" height="${p.ry * 2}" rx="24"
-                fill="${p.color}" fill-opacity="${isAct ? 0.22 : 0.1}" stroke="${p.color}" stroke-width="${isAct ? 3 : 1.5}"/>
-          <circle cx="${p.x + p.rx - 22}" cy="${p.y - p.ry + 22}" r="15" fill="${p.color}"/>
-          <text x="${p.x + p.rx - 22}" y="${p.y - p.ry + 27}" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Vazirmatn">${p.num}</text>
-          <text x="${p.x}" y="${p.y - 6}" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700" font-family="Markazi Text, Vazirmatn">${p.title}</text>
-          <text x="${p.x}" y="${p.y + 15}" text-anchor="middle" fill="var(--ink-2)" font-size="11.5" font-weight="600" font-family="Vazirmatn">${p.short}</text>
-          ${p.subs.map(sub => `
-            <g class="p-sub" data-url="${sub.url}">
-              <circle cx="${p.x + sub.dx}" cy="${p.y + sub.dy}" r="5.5" fill="${p.color}" stroke="var(--surface)" stroke-width="1.8"/>
-              <text x="${p.x + sub.dx}" y="${p.y + sub.dy + (sub.dy > 0 ? 17 : -10)}" text-anchor="middle" fill="var(--ink-2)" font-size="10.5" font-weight="600" font-family="Vazirmatn">${sub.label}</text>
-            </g>`).join("")}
+        <g class="p-island${isAct ? " active" : ""}${isDim ? " dim" : ""}" data-pid="${p.id}" tabindex="0" role="button" aria-label="خانه ${p.num}: ${p.title}">
+          <rect class="p-bg" x="${x0}" y="${y0}" width="${p.w}" height="${p.h}" rx="18"
+                fill="${p.color}" fill-opacity="${isAct ? 0.22 : 0.09}" stroke="${p.color}" stroke-width="${isAct ? 3 : 1.5}"/>
+          <circle cx="${x0 + p.w - 20}" cy="${y0 + 20}" r="13" fill="${p.color}"/>
+          <text x="${x0 + p.w - 20}" y="${y0 + 25}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Vazirmatn">${p.num}</text>
+          <text x="${p.x}" y="${p.y - 4}" text-anchor="middle" fill="var(--ink)" font-size="15.5" font-weight="700" font-family="Markazi Text, Vazirmatn">${p.title}</text>
+          <text x="${p.x}" y="${p.y + 18}" text-anchor="middle" fill="var(--ink-2)" font-size="11.5" font-weight="600" font-family="Vazirmatn">${p.short}</text>
+          <text x="${p.x}" y="${p.y + 42}" text-anchor="middle" fill="var(--ink-3)" font-size="10.5" font-family="Vazirmatn">${p.era}</text>
         </g>`;
     }).join("")}
   `;
 
   svg.querySelectorAll(".p-island").forEach(g => {
     const pick = () => {
-      mode = "puzzle";
+      activeCuriosityId = null;
       activePieceId = g.dataset.pid;
-      syncModeTabs();
+      renderCuriosityButtons();
       renderAll();
     };
-    g.addEventListener("click", e => {
-      const sub = e.target.closest(".p-sub");
-      if (sub && sub.dataset.url) { location.href = sub.dataset.url; return; }
-      pick();
-    });
+    g.addEventListener("click", pick);
     g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
   });
 }
 
 function drawBar() {
-  if (mode === "puzzle") {
-    const relB = BRIDGES.filter(b => b.from === activePieceId || b.to === activePieceId);
-    bar.innerHTML = `<div style="font-size:.86rem;color:var(--ink-2);">
-      <strong>پل‌های روشنِ این قطعه:</strong>
-      ${relB.map(b => `<span style="display:inline-block;margin:2px 6px;padding:2px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);">${b.label}</span>`).join("")}
-    </div>`;
-  } else if (mode === "threads") {
-    bar.innerHTML = `<div class="mm-threads">
-      ${THREADS.map(t => `<button type="button" class="mm-tbtn" aria-pressed="${t.id === activeThreadId}" data-tid="${t.id}">${t.label}</button>`).join("")}
-    </div>`;
-    bar.querySelectorAll("[data-tid]").forEach(b => {
-      b.addEventListener("click", () => { activeThreadId = b.dataset.tid; renderAll(); });
-    });
-  } else {
-    const st = TIME_STOPS[timeIdx];
-    bar.innerHTML = `<div class="mm-scrub">
-      <div class="mm-scrub-top">
-        <strong>${st.label} — ${st.name}</strong>
-        <a href="${st.url}" style="font-weight:700;font-size:.88rem;color:var(--primary,#0A6B60);">ورود مستقیم به این ایستگاه ←</a>
+  if (mode === "axes") {
+    const ax = AXES[activeAxis];
+    const st = ax.stops[axisIdx] || ax.stops[0];
+    bar.innerHTML = `
+      <div class="axis-tabs" role="group" aria-label="انتخاب مقیاس زمانی مستقل">
+        <button type="button" class="axis-btn" data-ax="cosmic" aria-pressed="${activeAxis === "cosmic"}">۱ · کیهان و زمین (میلیارد سال)</button>
+        <button type="button" class="axis-btn" data-ax="human" aria-pressed="${activeAxis === "human"}">۲ · تبار انسان (هزاران سال)</button>
+        <button type="button" class="axis-btn" data-ax="cultural" aria-pressed="${activeAxis === "cultural"}">۳ · تاریخ و فرهنگ (سده‌ها)</button>
       </div>
-      <input id="mm-time-range" type="range" min="0" max="${TIME_STOPS.length - 1}" value="${timeIdx}" step="1" aria-label="سفر در مقیاس زمان">
-      <div class="mm-ticks"><span>بیگ‌بنگ</span><span>پرمین</span><span>تتیس</span><span>زاگرس</span><span>قصه‌ها</span><span>شاهنامه</span><span>امروز</span></div>
-    </div>`;
-    document.getElementById("mm-time-range").addEventListener("input", e => {
-      timeIdx = Number(e.target.value);
-      activePieceId = TIME_STOPS[timeIdx].piece;
+      <div class="mm-scrub">
+        <div class="mm-scrub-top">
+          <strong class="obs-num">${st.t} — ${st.name}</strong>
+          <a href="${st.url}" style="font-weight:700;font-size:.88rem;color:var(--primary,#0A6B60);">ورود مستقیم به این ایستگاه ←</a>
+        </div>
+        <input id="mm-axis-range" type="range" min="0" max="${ax.stops.length - 1}" value="${axisIdx}" step="1" aria-label="${ax.name}">
+        <div class="mm-ticks">${ax.stops.map(s => `<span>${s.t.split(" ")[0]}</span>`).join("")}</div>
+      </div>`;
+    bar.querySelectorAll("[data-ax]").forEach(b => {
+      b.addEventListener("click", () => {
+        activeAxis = b.dataset.ax;
+        axisIdx = 0;
+        activeCuriosityId = null;
+        activePieceId = AXES[activeAxis].stops[0].piece;
+        renderCuriosityButtons();
+        renderAll();
+      });
+    });
+    document.getElementById("mm-axis-range").addEventListener("input", e => {
+      axisIdx = Number(e.target.value);
+      activeCuriosityId = null;
+      activePieceId = AXES[activeAxis].stops[axisIdx].piece;
+      renderCuriosityButtons();
       renderAll();
     });
+    return;
   }
+
+  const relB = BRIDGES.filter(b => b.from === activePieceId || b.to === activePieceId);
+  bar.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;">
+    <strong style="color:var(--ink-2);">پیوندهای این خانه:</strong>
+    ${relB.map(b => `<span class="obs-bridge-tag" data-btype="${b.type}">${b.label}</span>`).join("")}
+  </div>`;
 }
 
 function drawDock() {
-  if (mode === "threads") {
-    const t = THREADS.find(x => x.id === activeThreadId) || THREADS[0];
-    dock.style.setProperty("--dc", "var(--primary,#0A6B60)");
-    dock.innerHTML = `
-      <span class="mm-dock-kicker">مسیر زنده روی نقشه · ${t.pieces.length} قطعهٔ متصل</span>
-      <h2>${t.title}</h2>
-      <p class="desc">${t.desc}</p>
-      <div class="mm-dock-links">
-        ${t.links.map(([lbl, u]) => `<a href="${u}"><span>${lbl}</span><span>←</span></a>`).join("")}
-      </div>`;
-    return;
+  if (activeCuriosityId) {
+    const c = CURIOSITIES.find(x => x.id === activeCuriosityId);
+    if (c) {
+      dock.style.setProperty("--dc", "#0A6B60");
+      dock.innerHTML = `
+        <span class="mm-dock-kicker">پاسخ کنجکاوی · ${c.pieces.length} خانهٔ متصل روی نقشه</span>
+        <h2>${c.title}</h2>
+        <p class="desc">${c.answer}</p>
+        <div class="learn">${c.transfer}</div>
+        <div class="mm-dock-links">
+          ${c.links.map(([lbl, u]) => `<a href="${u}"><span>${lbl}</span><span>←</span></a>`).join("")}
+        </div>`;
+      return;
+    }
   }
 
   const idx = PIECES.findIndex(p => p.id === activePieceId);
   const p = PIECES[idx] || PIECES[0];
   const prev = PIECES[idx - 1];
   const next = PIECES[idx + 1];
-  const timeExtra = mode === "time" ? `<div class="learn"><strong>در ${TIME_STOPS[timeIdx].label}:</strong> ${TIME_STOPS[timeIdx].note}</div>` : "";
 
   dock.style.setProperty("--dc", p.color);
   dock.innerHTML = `
-    <span class="mm-dock-kicker">قطعهٔ ${p.num} از ۶ · ${p.era}</span>
-    <h2>${p.title}</h2>
+    <span class="mm-dock-kicker">خانهٔ ${p.num} از ۸ · ${p.era}</span>
+    <h2>${p.title} <small class="obs-ltr" style="font-size:.78rem;color:var(--ink-3);font-weight:500;">${p.en}</small></h2>
     <p class="desc">${p.desc}</p>
-    ${timeExtra || `<div class="learn"><strong>چه چیزی اینجا یاد می‌گیری؟</strong> ${p.learn}</div>`}
+    <div class="learn"><strong>اینجا چه یاد می‌گیری؟</strong> ${p.learn}</div>
     <div class="mm-dock-links">
       ${p.links.map(([lbl, u]) => `<a href="${u}"><span>${lbl}</span><span>←</span></a>`).join("")}
     </div>
     <div class="mm-flow-row">
-      ${prev ? `<button type="button" id="dock-prev">→ قطعهٔ ${prev.num}: ${prev.short}</button>` : `<span></span>`}
-      ${next ? `<button type="button" id="dock-next">قطعهٔ ${next.num}: ${next.short} ←</button>` : `<span></span>`}
+      ${prev ? `<button type="button" id="dock-prev">→ خانهٔ ${prev.num}: ${prev.short}</button>` : `<span></span>`}
+      ${next ? `<button type="button" id="dock-next">خانهٔ ${next.num}: ${next.short} ←</button>` : `<span></span>`}
     </div>`;
 
   document.getElementById("dock-prev")?.addEventListener("click", () => { activePieceId = prev.id; renderAll(); });
@@ -502,7 +584,11 @@ document.querySelector(".mm-modes").addEventListener("click", e => {
   const b = e.target.closest("[data-mode]");
   if (!b) return;
   mode = b.dataset.mode;
-  if (mode === "time") activePieceId = TIME_STOPS[timeIdx].piece;
+  if (mode === "axes") {
+    activeCuriosityId = null;
+    activePieceId = AXES[activeAxis].stops[axisIdx].piece;
+    renderCuriosityButtons();
+  }
   syncModeTabs();
   renderAll();
 });
@@ -510,20 +596,32 @@ document.querySelector(".mm-modes").addEventListener("click", e => {
 searchInp.addEventListener("input", () => {
   const q = norm(searchInp.value);
   if (!q) return;
-  const hit = PIECES.find(p => norm(p.title + " " + p.keywords + " " + p.desc).includes(q));
+  const hit = PIECES.find(p => norm(p.title + " " + p.en + " " + p.keywords + " " + p.desc).includes(q));
   if (hit) {
-    mode = "puzzle";
+    activeCuriosityId = null;
     activePieceId = hit.id;
+    mode = "puzzle";
     syncModeTabs();
+    renderCuriosityButtons();
     renderAll();
   }
 });
 
-/* Compact collapsible directory */
+/* Low-Bandwidth / Lite Mode toggle */
+const setLite = on => {
+  document.documentElement.classList.toggle("obs-lite", on);
+  liteBtn.setAttribute("aria-pressed", String(on));
+  liteBtn.textContent = on ? "حالت سبک: روشن" : "حالت سبک";
+  try { localStorage.setItem("obs-lite", on ? "1" : "0"); } catch (_) {}
+};
+liteBtn.addEventListener("click", () => setLite(!document.documentElement.classList.contains("obs-lite")));
+try { if (localStorage.getItem("obs-lite") === "1") setLite(true); } catch (_) {}
+
+/* Full Accessible Text Alternative */
 document.getElementById("mm-ref-grid").innerHTML = PIECES.map(p => `
   <div class="mm-ref-card" style="border-inline-start:3px solid ${p.color}">
-    <b>${p.num} · ${p.title}</b>
-    <div style="color:var(--ink-2);margin-bottom:6px;">${p.q}</div>
+    <b>${p.num} · ${p.title} (${p.en})</b>
+    <div style="color:var(--ink-2);margin-bottom:6px;">${p.desc}</div>
     <a href="${p.links[0][1]}" style="font-weight:700;color:${p.color};">${p.links[0][0]} ←</a>
   </div>`).join("") + `
   <div class="mm-ref-card">
@@ -535,6 +633,7 @@ document.getElementById("mm-ref-grid").innerHTML = PIECES.map(p => `
     </div>
   </div>`;
 
+renderCuriosityButtons();
 renderAll();
 })();
 </script>

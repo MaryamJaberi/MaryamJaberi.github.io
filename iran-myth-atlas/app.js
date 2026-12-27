@@ -488,12 +488,18 @@ function renderStoriesPage() {
     ${paths.length ? `
       <div class="grid-3" style="margin-bottom:24px;">
         ${paths.map(p => `
-          <div class="subcard" style="display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--ac);">
+          <div class="obs-lesson" style="border-top:3px solid var(--ac);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="obs-tier" data-tier="${esc(p.tier || "intro")}">${esc(p.tierLabel || "مسیر یادگیری")}</span>
+              <span class="muted" style="font-size:.82rem;">${fa(p.ids.length)} پرونده</span>
+            </div>
             <h3 style="font-size:1.28rem;">${esc(p.title)}</h3>
             <p style="margin:0;font-size:.9rem;color:var(--ink-2);">${esc(p.desc)}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;">
+            ${p.goal ? `<p style="margin:0;font-size:.86rem;color:var(--teal);font-weight:600;">${esc(p.goal)}</p>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:4px;">
               ${p.ids.map(id => storiesMap.get(id)).filter(Boolean).map(st => `<a class="badge gold" href="#story/${esc(st.story_id)}">${esc(st.canonical_title.split("(")[0].trim())} ←</a>`).join("")}
             </div>
+            ${p.transferQ ? `<details class="ma-more" style="margin-top:4px;"><summary style="min-height:40px;font-size:.86rem;">سؤال سنجش فهم این مسیر</summary><div class="ma-more-body" style="font-size:.88rem;color:var(--ink-2);">${esc(p.transferQ)}</div></details>` : ""}
           </div>
         `).join("")}
       </div>` : ""}
@@ -583,10 +589,10 @@ function renderStoryDetailPage(storyId) {
     </div>
 
     <header class="ma-head">
-      <p class="q">پروندهٔ قصه · ${orig ? `کهن‌ترین گواه: ${esc(orig.culture_name)} (${esc(formatYear(orig.estimated_composition_year))})` : ""}</p>
-      <h1>${esc(st.canonical_title)}</h1>
+      <p class="q">پروندهٔ قصه (<span class="obs-ltr">${esc(st.story_id)}</span>) · ${orig ? `قدیمی‌ترین گواه شناخته‌شده: ${esc(orig.culture_name)} (${esc(formatYear(orig.estimated_composition_year))})` : ""}</p>
+      <h1>${esc(st.canonical_title)}${st.english_title ? ` <small class="obs-ltr" style="font-size:.95rem;color:var(--ink-3);font-weight:500;">${esc(st.english_title)}</small>` : ""}</h1>
       <p class="ans">${esc(st.core_summary || "")}</p>
-      <p class="do">این پرونده در ۴ گامِ کوتاه چیده شده است: خلاصه و ریشهٔ نام‌ها، نقشهٔ سفر روی زمین، همهٔ نسخه‌ها به ترتیب تاریخ، و مقایسهٔ مستقیم.</p>
+      <p class="do">این پرونده در ۴ گام چیده شده است: خلاصه و تفکیک گواه از خاستگاه، نقشهٔ سفر (همراه با معادل متنی)، پروندهٔ چندلایهٔ شواهد نسخه‌ها، و مقایسهٔ مستقیم.</p>
     </header>
 
     <section data-ma-step="خلاصه و نام‌ها">
@@ -648,32 +654,52 @@ function renderStoryDetailPage(storyId) {
           <svg id="story-map-svg" viewBox="0 0 980 460" style="width:100%;height:auto;display:block;"></svg>
         </div>
         <div class="map-legend">
-          <span><i class="dot-ind" style="background:#E0B457;"></i>ایران‌زمین</span>
-          <span><i class="dot-ind" style="background:#4CC5B5;"></i>ریشهٔ مشترک</span>
-          <span><i class="dot-ind" style="background:#E08A5E;"></i>انتقال فرهنگی</span>
-          <span><i class="dot-ind" style="background:#B3A2E5;"></i>پیدایش مستقل</span>
+          <span class="obs-bridge-tag" data-btype="historical">★ ایران‌زمین</span>
+          <span class="obs-bridge-tag" data-btype="biological">● پیوند مستند / ریشهٔ مشترک (پیوسته)</span>
+          <span class="obs-bridge-tag" data-btype="cultural">◇ انتقال فرهنگی محتمل (خط‌چین)</span>
+          <span class="obs-bridge-tag" data-btype="thematic">○ شباهت تطبیقی بدون اثبات انتقال (نقطه‌چین)</span>
         </div>
+        <details class="ma-more">
+          <summary>معادل متنیِ نقشه (برای صفحه‌خوان و حالت سبک)</summary>
+          <div class="ma-more-body">
+            <ol style="margin:0;padding-inline-start:20px;color:var(--ink-2);font-size:.92rem;">
+              ${vars.map(v => `<li><strong>${esc(v.culture_name)}</strong> (${esc(v.place_name || "منطقه ثبت‌شده")}) — ${esc(v.historical_period || formatYear(v.estimated_composition_year))}: ${esc(v.variant_title)}</li>`).join("")}
+            </ol>
+          </div>
+        </details>
       </div>
     </section>
 
-    <section data-ma-step="نسخه‌ها به ترتیب تاریخ">
+    <section data-ma-step="نسخه‌ها و شواهد">
       <div class="panel-box">
-        <h2>همهٔ نسخه‌های این قصه از کهن‌ترین تا جدیدترین (${fa(vars.length)} روایت)</h2>
+        <h2>پروندهٔ چندلایهٔ شواهد (${fa(vars.length)} روایت از کهن‌ترین گواه بازمانده تا جدیدترین)</h2>
+        <p style="margin:0 0 14px;color:var(--ink-2);font-size:.92rem;">توجه علمی: ترتیب زمانیِ زیر «قدیمی‌ترین گواه‌های مکتوبِ بازمانده» را نشان می‌دهد و الزاماً به معنای خاستگاه قطعی یا وام‌گیری مستقیم نیست.</p>
         ${vars.map((v, i) => `
           <article class="variant-item${v.is_iran ? " is-iran" : ""}">
             <div class="variant-top">
               <strong>${fa(i + 1)}. ${esc(v.culture_name)}</strong>
-              <span>${esc(v.historical_period || formatYear(v.estimated_composition_year))} · اطمینان ${esc(v.confidence_level || "B")}</span>
+              <span class="obs-num">${esc(v.historical_period || formatYear(v.estimated_composition_year))} · اطمینان فرضیهٔ ریشه: ${esc(v.confidence_level || "B")}</span>
             </div>
             <h3>${esc(v.variant_title)}</h3>
             <p>${esc(v.documented_facts || "")}</p>
             <details class="ma-more">
-              <summary>تفسیر علمی، فرضیهٔ ریشه و منبع اولیه</summary>
+              <summary>پروندهٔ چندلایهٔ شواهد (منبع، تفسیر، محدودیت و اختلاف‌نظر)</summary>
               <div class="ma-more-body">
-                ${v.source_title ? `<p style="margin:0 0 6px;"><strong>منبع اولیه:</strong> ${esc(v.source_title)}</p>` : ""}
-                ${v.scientific_interpretation ? `<p style="margin:0 0 6px;color:var(--ink-2);"><strong>تفسیر تطبیقی:</strong> ${esc(v.scientific_interpretation)}</p>` : ""}
-                ${v.origin_hypothesis ? `<p style="margin:0 0 6px;color:var(--ink-2);"><strong>فرضیهٔ ریشه:</strong> ${esc(v.origin_hypothesis)}</p>` : ""}
-                ${v.pleiades_uri ? `<a href="${esc(v.pleiades_uri)}" target="_blank" rel="noopener">مکان باستانی در پلیادس ↗</a>` : ""}
+                <div class="obs-ev-grid">
+                  <div class="obs-ev-cell">
+                    <strong>منبع اولیه و سند</strong>
+                    ${esc(v.source_title || "سنت شفاهی یا متن تاریخی ثبت‌شده")}
+                    ${v.pleiades_uri ? `<br><a href="${esc(v.pleiades_uri)}" target="_blank" rel="noopener">مختصات باستانی در پلیادس ↗</a>` : ""}
+                  </div>
+                  <div class="obs-ev-cell">
+                    <strong>تفسیر تطبیقی پژوهشگران</strong>
+                    ${esc(v.scientific_interpretation || "در حال تکمیل مقایسهٔ ساختاری.")}
+                  </div>
+                  <div class="obs-ev-cell warn">
+                    <strong>فرضیهٔ ریشه و محدودیت علمی</strong>
+                    ${esc(v.origin_hypothesis || "مسیر دقیق انتقال میان سنت‌های شفاهی و مکتوب هنوز به‌طور کامل اثبات نشده است (نمی‌دانیم).")}
+                  </div>
+                </div>
               </div>
             </details>
           </article>

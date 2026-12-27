@@ -66,6 +66,7 @@ function mountRail(activeId) {
   if (!host) return;
   const cur = activeId === "story" ? "stories" : (activeId || "home");
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isLite = document.documentElement.classList.contains("obs-lite");
   host.innerHTML = `
     <div class="ma-rail-inner">
       <nav class="ma-rail" aria-label="فصل‌های اطلس">
@@ -75,6 +76,9 @@ function mountRail(activeId) {
           </a>
         `).join("")}
       </nav>
+      <button type="button" class="obs-lite-btn" id="ma-lite-toggle" aria-pressed="${isLite}" title="حالت سبک برای اینترنت ضعیف و بدون انیمیشن">
+        ${isLite ? "سبک: روشن" : "حالت سبک"}
+      </button>
       <button type="button" class="ma-theme-btn" id="ma-theme-toggle" title="تغییر حالت روشن و تاریک" aria-label="تغییر حالت روشن و تاریک">
         ${isDark ? "☀ روشن" : "☾ تاریک"}
       </button>
@@ -84,6 +88,17 @@ function mountRail(activeId) {
   const on = rail && rail.querySelector(".on");
   if (on && rail.scrollWidth > rail.clientWidth) {
     rail.scrollLeft += on.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - on.offsetWidth) / 2;
+  }
+
+  const liteBtn = document.getElementById("ma-lite-toggle");
+  if (liteBtn) {
+    liteBtn.addEventListener("click", () => {
+      const next = !document.documentElement.classList.contains("obs-lite");
+      document.documentElement.classList.toggle("obs-lite", next);
+      try { localStorage.setItem("obs-lite", next ? "1" : "0"); } catch (_) {}
+      liteBtn.setAttribute("aria-pressed", String(next));
+      liteBtn.textContent = next ? "سبک: روشن" : "حالت سبک";
+    });
   }
 
   const btn = document.getElementById("ma-theme-toggle");
@@ -272,6 +287,7 @@ document.addEventListener("keydown", e => {
 try {
   const saved = localStorage.getItem("ma-theme");
   if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+  if (localStorage.getItem("obs-lite") === "1") document.documentElement.classList.add("obs-lite");
 } catch (_) {}
 
 window.AtlasShell = {

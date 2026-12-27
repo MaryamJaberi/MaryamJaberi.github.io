@@ -76,10 +76,10 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
   const layoutRows = [];
   tiers.forEach((t, ti) => {
     if (t.items.length <= 4) {
-      layoutRows.push({ label: t.label, sub: ti === 0 ? '★ سرچشمه کهن‌ترین گواه' : t.sub, isOriginTier: ti === 0, items: t.items });
+      layoutRows.push({ label: t.label, sub: ti === 0 ? '★ کهن‌ترین گواه شناخته‌شده' : t.sub, isOriginTier: ti === 0, items: t.items });
     } else {
       const mid = Math.ceil(t.items.length / 2);
-      layoutRows.push({ label: t.label, sub: ti === 0 ? '★ سرچشمه کهن‌ترین گواه' : t.sub, isOriginTier: ti === 0, items: t.items.slice(0, mid) });
+      layoutRows.push({ label: t.label, sub: ti === 0 ? '★ کهن‌ترین گواه شناخته‌شده' : t.sub, isOriginTier: ti === 0, items: t.items.slice(0, mid) });
       layoutRows.push({ label: '', sub: '', isOriginTier: false, items: t.items.slice(mid) });
     }
   });
@@ -345,7 +345,7 @@ function renderStoryFunnelSvg(svgSelector, story, vars, conns, detailBoxSelector
     .attr('x', plotMid).attr('y', 24)
     .attr('text-anchor', 'middle')
     .attr('fill', 'var(--iran)').attr('font-size', 13.5).attr('font-weight', 800)
-    .text(`آغاز از ${shortCultureName(origin.culture_name, 22)} (${formatYearShort(origin.estimated_composition_year)}) ← گسترش در ${sorted.length.toLocaleString('fa-IR')} روایت`);
+    .text(`کهن‌ترین گواه شناخته‌شده: ${shortCultureName(origin.culture_name, 22)} (${formatYearShort(origin.estimated_composition_year)}) · ${sorted.length.toLocaleString('fa-IR')} روایت (کهن‌ترین گواه الزاماً خاستگاه قطعی نیست)`);
 
   updateDetailBox(origin);
 }

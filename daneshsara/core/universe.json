@@ -1,97 +1,164 @@
 {
-  "title": "نقشهٔ بزرگ علم و هستی",
-  "subtitle": "هر مفهوم فقط یک خانهٔ اصلی دارد؛ از بیگ‌بنگ تا حیات، تبار، قصه‌ها، ذهن و ایرانِ امروز.",
+  "version": "2.0",
+  "title": { "fa": "اطلس همه‌چیز — نقشهٔ بزرگ علم و هستی", "en": "Atlas of Everything — Master Map of Science" },
+  "subtitle": {
+    "fa": "هشت خانهٔ اصلیِ دانش، بدون دوباره‌کاری؛ هر مفهوم فقط یک خانهٔ مرجع دارد.",
+    "en": "Eight canonical homes of knowledge with zero duplication; every concept has one source of truth."
+  },
   "masterMapPath": "/daneshsara/atlas/master-map.html",
+  "bridgeTypes": {
+    "biological": { "fa": "پیوند زیستی و تکاملی", "en": "Biological / Evolutionary", "symbol": "●", "stroke": "solid",  "color": "#0A6B60" },
+    "historical": { "fa": "پیوند تاریخی و جغرافیایی", "en": "Historical / Geographic", "symbol": "◆", "stroke": "solid",  "color": "#B07A22" },
+    "cultural":   { "fa": "پیوند فرهنگی و روایی (تطبیقی)", "en": "Cultural / Comparative", "symbol": "◇", "stroke": "dashed", "color": "#5B4B8A" },
+    "thematic":   { "fa": "پیوند موضوعی و میان‌رشته‌ای", "en": "Thematic / Cross-Disciplinary", "symbol": "○", "stroke": "dotted", "color": "#2A6F7A" }
+  },
   "pieces": [
     {
-      "id": "earth",
+      "id": "piece.earth",
       "num": "۱",
-      "title": "کیهان، زمین و حیات",
-      "q": "جهان، سیارهٔ زمین، قاره‌ها و ۵ انقراض چطور شکل گرفتند؟",
+      "title": { "fa": "کیهان، زمین و حیات", "en": "Cosmos, Earth & Life" },
+      "short": { "fa": "زمین در گذر زمان", "en": "Earth Through Time" },
+      "q": "جهان، قاره‌ها، اقیانوس تتیس و ۵ انقراض چطور شکل گرفتند؟",
+      "axis": "cosmic",
+      "era": "۱۳٫۸ میلیارد تا ۶۶ میلیون سال پیش",
       "homeLabel": "زمین در گذر زمان",
       "path": "/earth-through-time/index.html?lang=fa",
       "match": ["/earth-through-time/index.html", "/earth-through-time/"],
       "accent": "#0A6B60",
       "links": [
-        ["بیگ‌بنگ و آغاز", "/earth-through-time/index.html?lang=fa#era-big-bang"],
-        ["انقراض پرمین", "/earth-through-time/index.html?lang=fa#era-end-permian"],
-        ["انقراض دایناسورها", "/earth-through-time/index.html?lang=fa#era-kpg"]
+        ["ورود به زمین در گذر زمان (۳۲ ایستگاه)", "/earth-through-time/index.html?lang=fa"],
+        ["بیگ‌بنگ و آغاز کیهان", "/earth-through-time/index.html?lang=fa#era-big-bang"],
+        ["انقراض بزرگ پرمین", "/earth-through-time/index.html?lang=fa#era-end-permian"],
+        ["تتیس و برخاستن فلات ایران", "/earth-through-time/index.html?lang=fa#era-eocene"]
       ]
     },
     {
-      "id": "tabar",
+      "id": "piece.tabar_ancient",
       "num": "۲",
-      "title": "تبار انسان، زاگرس و ژنتیک",
-      "q": "انسان چطور به زاگرس رسید و DNA باستانی چه می‌گوید؟",
-      "homeLabel": "اطلس تبار انسان + ویکی ژنتیک",
+      "title": { "fa": "تبار انسان و پارینه‌سنگی زاگرس", "en": "Human Origins & Paleolithic Zagros" },
+      "short": { "fa": "اطلس تبار انسان", "en": "Paleolithic Tabar" },
+      "q": "انسان چطور به زاگرس رسید و ۱۷ هزار ژنوم باستانی چه می‌گویند؟",
+      "axis": "human",
+      "era": "۷ میلیون تا ۵٬۰۰۰ سال پیش",
+      "homeLabel": "اطلس تبار انسان (پارینه‌سنگی)",
       "path": "/earth-through-time/tabar/index.html",
-      "match": ["/earth-through-time/tabar/", "/daneshsara/tabar/"],
+      "match": ["/earth-through-time/tabar/"],
       "accent": "#B07A22",
       "links": [
-        ["اطلس تبار و زاگرس (AADR)", "/earth-through-time/tabar/index.html#/iran"],
-        ["ویکی ژنتیک و تکامل (دانش‌سرا)", "/daneshsara/tabar/index.html"]
+        ["ایران پارینه‌سنگی و غارهای زاگرس", "/earth-through-time/tabar/index.html#/iran"],
+        ["نقشهٔ DNA باستانی (AADR v66)", "/earth-through-time/tabar/index.html#/dna"],
+        ["نقشهٔ رادیوکربن (p3k14c)", "/earth-through-time/tabar/index.html#/c14"]
       ]
     },
     {
-      "id": "myths",
+      "id": "piece.tabar_genetics",
       "num": "۳",
-      "title": "قصه‌ها، تاریخ، زبان و شعر",
-      "q": "قصه‌هایی که می‌شناسیم از کجا آمدند و در تاریخ و شعر چه شدند؟",
-      "homeLabel": "اطلس قصه‌های جهان + گنجور نو",
+      "title": { "fa": "ژنتیک مدرن، تکامل و افسانه‌زدایی نژادی", "en": "Modern Genetics & Evolution" },
+      "short": { "fa": "ویکی ژنتیک و تکامل", "en": "Genetics Wiki" },
+      "q": "آیا «نژاد خالص» وجود دارد و ژنتیک مدرن دربارهٔ سلامت و وراثت چه می‌گوید؟",
+      "axis": "human",
+      "era": "نظریهٔ تکامل تا ژنتیک پزشکی امروز",
+      "homeLabel": "ویکی ژنتیک و تکامل (دانش‌سرا)",
+      "path": "/daneshsara/tabar/index.html",
+      "match": ["/daneshsara/tabar/"],
+      "accent": "#2F6B4F",
+      "links": [
+        ["ویکی ژنتیک و تکامل (۹۸ مدخل)", "/daneshsara/tabar/index.html"],
+        ["آزمایشگاه شبیه‌ساز تبار و نیاکان", "/daneshsara/tabar/tools/lab.html"],
+        ["واژه‌نامهٔ تصویری ژنتیک", "/daneshsara/tabar/tools/glossary.html"]
+      ]
+    },
+    {
+      "id": "piece.myths",
+      "num": "۴",
+      "title": { "fa": "قصه‌ها، اسطوره‌ها، ادیان و ریشهٔ نام‌ها", "en": "World Myths, Religions & Onomastics" },
+      "short": { "fa": "اطلس قصه‌های جهان", "en": "Global Myth Atlas" },
+      "q": "قصه‌هایی که می‌شناسیم قبلاً در کجا بوده‌اند و نام‌هایشان از کجا آمده؟",
+      "axis": "cultural",
+      "era": "۵٬۰۰۰ سال پیش تا امروز",
+      "homeLabel": "اطلس قصه‌های کهن جهان",
       "path": "/iran-myth-atlas/#home",
-      "match": ["/iran-myth-atlas/", "/ganjoor-no/", "/daneshsara/tarikh/", "/daneshsara/zaban/"],
+      "match": ["/iran-myth-atlas/"],
       "accent": "#5B4B8A",
       "links": [
-        ["اطلس ۱۳۰ قصهٔ کهن جهان", "/iran-myth-atlas/#home"],
-        ["گنجور نو (شعر و خوانش صوتی)", "/ganjoor-no/"],
-        ["ویکی تاریخ ایران", "/daneshsara/tarikh/index.html"],
-        ["ویکی زبان و نشانه‌شناسی", "/daneshsara/zaban/index.html"]
+        ["اطلس ۱۳۰ قصهٔ کهن در ۵ قاره", "/iran-myth-atlas/#home"],
+        ["پروندهٔ معیار: طوفان نوح و ورجمکرد", "/iran-myth-atlas/#story/MYTH-0002"],
+        ["قیف انتقال و گراف موتیف‌ها", "/iran-myth-atlas/#funnel"],
+        ["سرزمین‌ها، ادیان و ریشهٔ نام‌ها", "/iran-myth-atlas/#lands"]
       ]
     },
     {
-      "id": "mind",
-      "num": "۴",
-      "title": "ذهن، فلسفه و جامعه",
-      "q": "مغز، روان، منطق و روابط انسانی چطور کار می‌کنند؟",
+      "id": "piece.poetry",
+      "num": "۵",
+      "title": { "fa": "شعر کلاسیک فارسی و شخصیت‌های شاهنامه", "en": "Classical Persian Poetry & Recitation" },
+      "short": { "fa": "گنجور نو", "en": "Ganjoor-No" },
+      "q": "اسطوره‌ها چطور به بیت و وزن و خوانش صوتی در شعر فارسی تبدیل شدند؟",
+      "axis": "cultural",
+      "era": "سدهٔ ۴ هجری تا امروز",
+      "homeLabel": "گنجور نو",
+      "path": "/ganjoor-no/",
+      "match": ["/ganjoor-no/"],
+      "accent": "#8B5A2B",
+      "links": [
+        ["ورود به گنجور نو (خوانش آرام و صوتی)", "/ganjoor-no/"],
+        ["شجره‌نامهٔ ۶۶۲ شخصیت شعر و شاهنامه", "/ganjoor-no/#/people"],
+        ["آرایه‌های ادبی و وزن‌ها", "/ganjoor-no/#/devices"]
+      ]
+    },
+    {
+      "id": "piece.history_lang",
+      "num": "۶",
+      "title": { "fa": "تاریخ ایران، زبان‌شناسی و نشانه‌شناسی", "en": "Iranian History & Semiotics" },
+      "short": { "fa": "تاریخ و زبان", "en": "Tarikh & Zaban" },
+      "q": "در تاریخ مستند ایران چه گذشت و زبان چطور واقعیت را قاب‌بندی می‌کند؟",
+      "axis": "cultural",
+      "era": "شهر سوخته تا تاریخ معاصر",
+      "homeLabel": "ویکی تاریخ + ویکی زبان",
+      "path": "/daneshsara/tarikh/index.html",
+      "match": ["/daneshsara/tarikh/", "/daneshsara/zaban/"],
+      "accent": "#7C4A2D",
+      "links": [
+        ["ویکی تاریخ و ایران‌شناسی", "/daneshsara/tarikh/index.html"],
+        ["آزمایشگاه تاریخ‌نگاری و تقویم", "/daneshsara/tarikh/tools/lab.html"],
+        ["ویکی زبان، نشانه و قاب‌بندی رسانه", "/daneshsara/zaban/index.html"]
+      ]
+    },
+    {
+      "id": "piece.mind_society",
+      "num": "۷",
+      "title": { "fa": "ذهن، روان، فلسفه، جامعه و ارتباط رشته‌ها", "en": "Mind, Philosophy & Society" },
+      "short": { "fa": "ذهن و جامعه", "en": "Psy, Phil & Soc" },
+      "q": "مغز، هیجان، اخلاق، منطق و روابط انسانی چطور کار می‌کنند؟",
+      "axis": "cultural",
+      "era": "سازوکارهای پایدار ذهن و جامعه",
       "homeLabel": "ویکی‌های علم دانش‌سرا",
       "path": "/daneshsara/miyan/index.html",
       "match": ["/daneshsara/psy/", "/daneshsara/phil/", "/daneshsara/soc/", "/daneshsara/miyan/", "/daneshsara/atlas/"],
-      "accent": "#0A6B60",
+      "accent": "#1F6E7A",
       "links": [
-        ["روان‌شناسی و روابط", "/daneshsara/psy/index.html"],
-        ["فلسفه و اخلاق", "/daneshsara/phil/index.html"],
-        ["جامعه و نظریهٔ بازی", "/daneshsara/soc/index.html"],
-        ["ارتباط رشته‌ها (۲۵ پل)", "/daneshsara/miyan/index.html"]
+        ["ارتباط رشته‌ها و جهان دانش (۲۵ پل)", "/daneshsara/miyan/index.html"],
+        ["ویکی روان‌شناسی و روابط انسانی", "/daneshsara/psy/index.html"],
+        ["ویکی فلسفه و اخلاق سیاسی", "/daneshsara/phil/index.html"],
+        ["ویکی جامعه و نظریهٔ بازی", "/daneshsara/soc/index.html"]
       ]
     },
     {
-      "id": "iran",
-      "num": "۵",
-      "title": "ایرانِ امروز و ساختِ فردا",
-      "q": "آمار واقعی امروز چیست و فردا را چطور بسازیم؟",
-      "homeLabel": "داده‌های ایران + ساخت فردا",
+      "id": "piece.iran_future",
+      "num": "۸",
+      "title": { "fa": "ایرانِ امروز، ساختِ فردا و سیمرغ", "en": "Today's Iran, Tomorrow & Simorgh" },
+      "short": { "fa": "ایران، فردا و سیمرغ", "en": "Iran, Sakht & Simorgh" },
+      "q": "آمار واقعی امروز چیست، فردا را چطور بسازیم و سهم امنِ من چیست؟",
+      "axis": "cultural",
+      "era": "ایران امروز و نقشهٔ فردا",
+      "homeLabel": "ایران، ساخت فردا و سیمرغ",
       "path": "/daneshsara/iran/index.html",
-      "match": ["/daneshsara/iran/", "/daneshsara/sakht/", "/daneshsara/naghshe.html"],
+      "match": ["/daneshsara/iran/", "/daneshsara/sakht/", "/daneshsara/simorgh/", "/daneshsara/naghshe.html"],
       "accent": "#A8481A",
       "links": [
-        ["علم دربارهٔ ایران", "/daneshsara/iran/index.html"],
-        ["مشکل‌های امروز", "/daneshsara/iran/problems.html"],
-        ["قانون اساسی به زبان ساده", "/daneshsara/sakht/constitution.html"]
-      ]
-    },
-    {
-      "id": "simorgh",
-      "num": "۶",
-      "title": "کنش جمعی و سیمرغ",
-      "q": "چطور قفل سکوت می‌شکند و سهم امنِ من چیست؟",
-      "homeLabel": "سیمرغ (۵ پرسش)",
-      "path": "/daneshsara/simorgh/index.html",
-      "match": ["/daneshsara/simorgh/"],
-      "accent": "#3A2F61",
-      "links": [
-        ["خانهٔ سیمرغ", "/daneshsara/simorgh/index.html"],
-        ["بازی و شبیه‌ساز", "/daneshsara/simorgh/sim.html"],
-        ["سهم امنِ من", "/daneshsara/simorgh/par/gam.html"]
+        ["علم دربارهٔ ایران (آمار و شبیه‌سازها)", "/daneshsara/iran/index.html"],
+        ["مشکل‌ها و آسیب‌های امروز", "/daneshsara/iran/problems.html"],
+        ["کارگاه قانون اساسی به زبان ساده", "/daneshsara/sakht/constitution.html"],
+        ["سیمرغ و شکستن تلهٔ سکوت (۵ پرسش)", "/daneshsara/simorgh/index.html"]
       ]
     }
   ]

@@ -225,71 +225,91 @@ const COSMOS_TAKEAWAYS = {
 const LEARNING_PATHS = [
   {
     id: "abrahamic",
+    tier: "intro",
+    tierLabel: "سطح مقدماتی",
     title: "مسیر ۱: قصه‌های ادیان ابراهیمی قبلاً چه بودند؟",
     desc: "از طوفان نوح و سبد موسی تا یوسف و زلیخا؛ ببین این روایت‌های آشنا در سومر، مصر و ایران باستان چه صورتی داشتند.",
+    goal: "هدف یادگیری: تشخیص تفاوت «قدیمی‌ترین گواه بازمانده» با «خاستگاه قطعی» و نقش اقلیم در دگرگونی روایت‌ها.",
+    transferQ: "پس از این مسیر از خودت بپرس: اگر داستانی در دو تمدن شبیه باشد، چه مدرکی برای اثبات انتقال مستقیم لازم است؟",
     ids: ["MYTH-0002", "MYTH-0014", "MYTH-0012", "MYTH-0003"]
   },
   {
     id: "shahnameh",
+    tier: "mid",
+    tierLabel: "سطح متوسط",
     title: "مسیر ۲: شاهنامه در آینهٔ اسطوره‌های جهان",
     desc: "چرا فریدون همتای ایندرا، اسفندیار همتای آشیل و سیاوش همتای هیپولیتوس است؟",
+    goal: "هدف یادگیری: تفکیک «ریشهٔ مشترک هندوایرانی» از «انتقال فرهنگی» و «پیدایش مستقل».",
+    transferQ: "پس از این مسیر از خودت بپرس: شباهت فریدون و تریتا (هند) از جنس ریشهٔ مشترک زبانی است یا وام‌گیری متأخر؟",
     ids: ["MYTH-0001", "MYTH-0005", "MYTH-0012", "MYTH-0007"]
   },
   {
     id: "folktales",
-    title: "مسیر ۳: راز قصه‌های کودکی ما",
-    desc: "سیندرلا (ماه‌پیشانی)، سیمرغ و پرندهٔ کیهانی و قصه‌هایی که بی‌آنکه بدانیم در پنج قاره ریشه دارند.",
+    tier: "deep",
+    tierLabel: "سطح تحلیلی",
+    title: "مسیر ۳: راز قصه‌های کودکی و سنت‌های شفاهی",
+    desc: "ماه‌پیشانی (سیندرلا)، سیمرغ و پرندهٔ کیهانی و قصه‌هایی که پیش از اختراع خط در پنج قاره سفر کردند.",
+    goal: "هدف یادگیری: شناخت کدهای جهانی (ATU/برزکین) و علت کم‌نمایی سنت‌های شفاهی در تاریخ مکتوب.",
+    transferQ: "پس از این مسیر از خودت بپرس: چرا نبودن یک قصه در متون کهن به معنای نبودنش در سنت شفاهی مردم نیست؟",
     ids: ["MYTH-0044", "MYTH-0004", "MYTH-0015", "MYTH-0020"]
   }
 ];
 
-/* ── ۶. موتور تحلیل آموزشی برای هر قصه («این قصه چه چیزی به ما یاد می‌دهد؟») ── */
+/* ── ۶. موتور تحلیل آموزشی و معرفت‌شناختی برای هر قصه (تفکیک ۳ مفهوم: گواه / خاستگاه / انتقال) ── */
 function buildStoryLessonHtml(st, vars, conns) {
   if (!vars || !vars.length) return "";
   const origin = vars[0];
   const latest = vars[vars.length - 1];
   const iranV = vars.find(v => v.is_iran);
   const relTypes = new Set(conns.map(c => c.relationship_type));
-  let mechanism = "این قصه در چند تمدن مستقل یا همسایه با نیازهای انسانیِ مشترک بازآفرینی شده است.";
+  let mechanism = "شباهت تطبیقی بدون اثبات انتقال قطعی: دربارهٔ خاستگاه نهایی هنوز اجماع قطعی وجود ندارد (نمی‌دانیم کدام یک دقیقاً اول بوده؛ سنت‌های شفاهی اغلب پیش از خط وجود داشته‌اند).";
+  let badgeType = "thematic";
+  let badgeLabel = "○ شباهت تطبیقی / خاستگاه نامعلوم";
   if (relTypes.has("common_origin")) {
-    mechanism = "بخش مهمی از شباهت این روایت‌ها ناشی از «ریشهٔ مشترکِ زبانی و فرهنگی» (مثلاً میراث مشترک هندوایرانی یا خاورنزدیک) است.";
+    mechanism = "پیوند مستندِ «ریشهٔ مشترک زبانی و فرهنگی» (مثلاً میراث مشترک هندوایرانی یا خاورنزدیک)؛ با این حال، کهن‌ترین نسخهٔ مکتوب الزاماً نخستین نسخهٔ شفاهی تاریخ نیست.";
+    badgeType = "historical";
+    badgeLabel = "◆ ریشهٔ مشترک / پیوند مستند";
   } else if (relTypes.has("diffusion")) {
-    mechanism = "شواهد تاریخی نشان می‌دهد این قصه از راه تجارت، همسایگی یا مهاجرت از تمدن‌های کهن‌تر به سرزمین‌های دیگر «انتقال فرهنگی» یافته و رنگِ بومی گرفته است.";
+    mechanism = "پیوند محتملِ «انتقال فرهنگی» از راه تجارت، همسایگی یا مهاجرت؛ هر سرزمین این الگو را با اقلیم و ارزش‌های بومیِ خود بازآفرینی کرده است.";
+    badgeType = "cultural";
+    badgeLabel = "◇ انتقال فرهنگی محتمل";
   }
 
   const iranNote = iranV
     ? (iranV.variant_id === origin.variant_id
-        ? `ایران‌زمین خود از کهن‌ترین کانون‌های ثبت‌شدهٔ این روایت است («${iranV.variant_title}»).`
-        : `وقتی این الگو در ایران‌زمین روایت شد، با چهرهٔ بومیِ «${iranV.variant_title}» و رنگ‌وبوی اقلیم و اخلاق ایرانی بازآفرینی گردید.`)
-    : `این قصه از گنجینهٔ جهانیِ ${origin.culture_name} و تمدن‌های همسایه است و شناختنش به ما کمک می‌کند الگوی مشترک ذهن بشر را بهتر ببینیم.`;
+        ? `ایران‌زمین خود قدیمی‌ترین گواه مکتوبِ بازماندهٔ این روایت را دارد («${iranV.variant_title}»).`
+        : `در ایران‌زمین این الگو با چهرهٔ بومیِ «${iranV.variant_title}» و متناسب با اقلیم و فرهنگ ایرانی بازآفرینی شده است.`)
+    : `این روایت از گنجینهٔ جهانیِ ${origin.culture_name} و تمدن‌های همسایه است و شناختنش الگوی مشترک ذهن بشر را روشن می‌کند.`;
 
-  // Build crisp 3-step transformation strip (Origin -> Iran -> Latest)
   const stops = [origin];
   if (iranV && iranV.variant_id !== origin.variant_id) stops.push(iranV);
   if (latest && !stops.some(x => x.variant_id === latest.variant_id)) stops.push(latest);
 
   return `
     <div class="lesson-card">
-      <div style="font-size:.86rem;font-weight:700;color:var(--teal);margin-bottom:6px;">این قصه چه چیزی به ما یاد می‌دهد؟</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <span style="font-size:.88rem;font-weight:700;color:var(--teal);">این قصه چه چیزی به ما یاد می‌دهد؟ (تفکیک گواه، خاستگاه و انتقال)</span>
+        <span class="obs-bridge-tag" data-btype="${badgeType}">${badgeLabel}</span>
+      </div>
       <div class="grid-3" style="margin-bottom:14px;">
         <div>
-          <strong style="display:block;margin-bottom:4px;color:var(--ink);">۱. از کجا شروع شد؟</strong>
-          <p style="margin:0;font-size:.9rem;color:var(--ink-2);">کهن‌ترین گواه مکتوب در <strong>${esc(origin.culture_name)}</strong> (${esc(origin.historical_period || "")}) ثبت شده است.</p>
+          <strong style="display:block;margin-bottom:4px;color:var(--ink);">۱. قدیمی‌ترین گواه شناخته‌شده</strong>
+          <p style="margin:0;font-size:.9rem;color:var(--ink-2);">کهن‌ترین سندِ بازمانده در <strong>${esc(origin.culture_name)}</strong> (${esc(origin.historical_period || "")}) ثبت شده — <em>اما کهن‌ترین سند الزاماً خاستگاه قطعی نیست.</em></p>
         </div>
         <div>
-          <strong style="display:block;margin-bottom:4px;color:var(--ink);">۲. چطور در جهان چرخید؟</strong>
+          <strong style="display:block;margin-bottom:4px;color:var(--ink);">۲. وضعیت خاستگاه و انتقال</strong>
           <p style="margin:0;font-size:.9rem;color:var(--ink-2);">${esc(mechanism)}</p>
         </div>
         <div>
-          <strong style="display:block;margin-bottom:4px;color:var(--ink);">۳. چه تغییری در ایران کرد؟</strong>
+          <strong style="display:block;margin-bottom:4px;color:var(--ink);">۳. دگرگونی بومی در ایران‌زمین</strong>
           <p style="margin:0;font-size:.9rem;color:var(--ink-2);">${esc(iranNote)}</p>
         </div>
       </div>
       ${stops.length >= 2 ? `
-        <div class="transform-strip" aria-label="سیر تحول قصه در تاریخ">
+        <div class="transform-strip" aria-label="ترتیب تاریخی گواه‌های بازمانده">
           ${stops.map((v, i) => `
             <div class="t-stop${v.is_iran ? " is-iran" : ""}">
-              <small>${esc(v.culture_name)}</small>
+              <small>${i === 0 ? "کهن‌ترین گواه: " : ""}${esc(v.culture_name)}</small>
               <b>${esc(v.variant_title.split(":")[0])}</b>
             </div>
             ${i < stops.length - 1 ? `<span class="t-arrow" aria-hidden="true">←</span>` : ""}
