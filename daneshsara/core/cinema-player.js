@@ -403,13 +403,14 @@ function renderFrame(t) {
     drawProceduralBackdrop(st, idx, p, sc);
   }
 
-  /* 2. Gentle bottom readability gradient */
-  const grad = ctx.createLinearGradient(0, H * 0.50, 0, H);
+  /* 2. Gentle readability gradient over lower-mid safe zone */
+  const grad = ctx.createLinearGradient(0, H * 0.44, 0, H);
   grad.addColorStop(0, "rgba(0,0,0,0)");
-  grad.addColorStop(0.55, st.frame === "lantern" ? "rgba(8,11,20,.62)" : "rgba(18,16,14,.42)");
-  grad.addColorStop(1, st.frame === "lantern" ? "rgba(8,11,20,.90)" : "rgba(18,16,14,.74)");
+  grad.addColorStop(0.48, st.frame === "lantern" ? "rgba(8,11,20,.58)" : "rgba(18,16,14,.38)");
+  grad.addColorStop(0.82, st.frame === "lantern" ? "rgba(8,11,20,.82)" : "rgba(18,16,14,.64)");
+  grad.addColorStop(1, st.frame === "lantern" ? "rgba(8,11,20,.72)" : "rgba(18,16,14,.55)");
   ctx.fillStyle = grad;
-  ctx.fillRect(0, H * 0.50, W, H * 0.50);
+  ctx.fillRect(0, H * 0.44, W, H * 0.56);
 
   /* 3. Top progress segments (Instagram Reels / Shorts style) */
   const scs = curEp.scenes || [];
@@ -425,75 +426,90 @@ function renderFrame(t) {
     }
   }
 
-  /* 4. Top episode topic badge (no style jargon) */
+  /* 4. Top episode topic badge — centered in top safe gap (clear of Shorts top-left back & top-right menu icons) */
   ctx.save();
   ctx.direction = "rtl";
-  ctx.font = '700 22px "Vazirmatn", Tahoma, sans-serif';
+  ctx.font = '700 21px "Vazirmatn", Tahoma, sans-serif';
   const topicPart = (curEp.layer || "").split("·").pop().trim();
   const badgeTxt = topicPart ? `دانش‌سرا · ${topicPart}` : "دانش‌سرا";
   const bw = ctx.measureText(badgeTxt).width + 34;
+  const bx = (W - bw) / 2;
   ctx.fillStyle = "rgba(15,20,24,.66)";
-  roundRect(ctx, W - padX - bw, 44, bw, 42, 21); ctx.fill();
+  roundRect(ctx, bx, 42, bw, 40, 20); ctx.fill();
   ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "right"; ctx.textBaseline = "middle";
-  ctx.fillText(badgeTxt, W - padX - 17, 65);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(badgeTxt, W / 2, 62);
   ctx.restore();
 
-  /* 5. Bottom kinetic caption card with fade-in entrance */
+  /* 5. YouTube Shorts safe-zone caption card:
+        - Bottom clearance >= 248px (avoids Shorts channel/title/subscribe bar & player controls)
+        - Right clearance  >= 116px (avoids Shorts Like/Dislike/Comment/Share/Remix column on RTL start!) */
   const alpha = Math.min(1, p * 7) * Math.min(1, (1 - p) * 9 + 0.15);
-  const slideY = (1 - Math.min(1, p * 7)) * 16;
+  const slideY = (1 - Math.min(1, p * 7)) * 14;
   ctx.save();
   ctx.globalAlpha = Math.max(0.15, alpha);
   ctx.direction = "rtl";
 
-  ctx.font = '800 35px "Vazirmatn", Tahoma, sans-serif';
-  const mainLines = wrapPersian(ctx, sc.line, W - 112);
-  ctx.font = '500 24px "Vazirmatn", Tahoma, sans-serif';
-  const subLines = sc.sub ? wrapPersian(ctx, sc.sub, W - 112) : [];
+  const SAFE_RIGHT = 116;
+  const SAFE_LEFT = 24;
+  const SAFE_BOTTOM = 248;
+  const cardX = SAFE_LEFT;
+  const cardW = W - SAFE_LEFT - SAFE_RIGHT; // 580px
+  const innerMaxW = cardW - 56;             // 524px
 
-  const cardH = 74 + mainLines.length * 52 + (subLines.length ? subLines.length * 36 + 14 : 0);
-  const cardY = H - cardH - 54 + slideY;
-  const cardX = 32, cardW = W - 64;
+  const isSource = sc.tag === "منبع" || (sc.sub && sc.sub.length > 90);
+  const mainPx = isSource ? 30 : 34;
+  const mainStep = isSource ? 44 : 49;
+  const subPx = isSource ? 21 : 23;
+  const subStep = isSource ? 31 : 34;
 
-  ctx.shadowColor = "rgba(0,0,0,.22)";
+  ctx.font = `800 ${mainPx}px "Vazirmatn", Tahoma, sans-serif`;
+  const mainLines = wrapPersian(ctx, sc.line, innerMaxW);
+  ctx.font = `500 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
+  const subLines = sc.sub ? wrapPersian(ctx, sc.sub, innerMaxW) : [];
+
+  const cardH = 70 + mainLines.length * mainStep + (subLines.length ? subLines.length * subStep + 12 : 0);
+  const cardY = Math.max(110, H - cardH - SAFE_BOTTOM) + slideY;
+
+  ctx.shadowColor = "rgba(0,0,0,.26)";
   ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
   ctx.fillStyle = st.card;
-  roundRect(ctx, cardX, cardY, cardW, cardH, st.frame === "bold" ? 12 : 24);
+  roundRect(ctx, cardX, cardY, cardW, cardH, st.frame === "bold" ? 12 : 22);
   ctx.fill();
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 
   /* Accent stripe on right edge (RTL) */
   ctx.fillStyle = curEp.accent || st.accent;
-  roundRect(ctx, cardX + cardW - 10, cardY + 18, 6, cardH - 36, 3);
+  roundRect(ctx, cardX + cardW - 10, cardY + 16, 6, cardH - 32, 3);
   ctx.fill();
 
   /* Scene pill tag */
-  ctx.font = '700 20px "Vazirmatn", Tahoma, sans-serif';
+  ctx.font = '700 19px "Vazirmatn", Tahoma, sans-serif';
   const tag = sc.tag || `پردهٔ ${fa(idx + 1)}`;
-  const tw = ctx.measureText(tag).width + 26;
+  const tw = ctx.measureText(tag).width + 24;
   ctx.fillStyle = curEp.accent || st.tagBg;
-  roundRect(ctx, cardX + cardW - 26 - tw, cardY + 18, tw, 34, 17); ctx.fill();
+  roundRect(ctx, cardX + cardW - 24 - tw, cardY + 16, tw, 32, 16); ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
-  ctx.fillText(tag, cardX + cardW - 39, cardY + 35);
+  ctx.fillText(tag, cardX + cardW - 36, cardY + 32);
 
   /* Main poetic Persian line */
-  ctx.font = '800 35px "Vazirmatn", Tahoma, sans-serif';
+  ctx.font = `800 ${mainPx}px "Vazirmatn", Tahoma, sans-serif`;
   ctx.fillStyle = st.ink;
-  let y = cardY + 86;
+  let y = cardY + 80;
   for (const ln of mainLines) {
-    ctx.fillText(ln, cardX + cardW - 28, y);
-    y += 52;
+    ctx.fillText(ln, cardX + cardW - 26, y);
+    y += mainStep;
   }
 
   /* Gentle subtitle line */
   if (subLines.length) {
-    ctx.font = '500 24px "Vazirmatn", Tahoma, sans-serif';
+    ctx.font = `500 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
     ctx.fillStyle = st.sub;
-    y += 6;
+    y += 4;
     for (const sl of subLines) {
-      ctx.fillText(sl, cardX + cardW - 28, y);
-      y += 36;
+      ctx.fillText(sl, cardX + cardW - 26, y);
+      y += subStep;
     }
   }
   ctx.restore();
