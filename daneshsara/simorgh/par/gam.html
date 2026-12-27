@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e1116">
-<title>کارتِ تو — پَرِ سیمرغ | ویکی سیمرغ | دانش‌سرا</title>
+<title>کارت قدم تو | سیمرغ | دانش‌سرا</title>
 <meta name="description" content="پژوهش دربارهٔ ۳۲۳ خیزشِ تاریخ چه می‌گوید — و برای هر جور آدمی، قدمِ ممکن چیست.">
 <meta property="og:title" content="کارتِ تو — پَرِ سیمرغ">
 <meta property="og:description" content="پژوهش دربارهٔ ۳۲۳ خیزشِ تاریخ چه می‌گوید — و برای هر جور آدمی، قدمِ ممکن چیست.">
@@ -27,7 +27,7 @@ h2{font-size:clamp(1.4rem,3.1vw,2rem);margin-top:1.4em}
 a{color:var(--primary,#0A6B60)}
 .hero{padding:30px 0 22px;border-bottom:1px solid var(--line);background:var(--surface)}
 .hero .dek,.lede{color:var(--ink-2);max-width:70ch;line-height:1.9;margin:.4em 0 1em}
-.eyebrow,.kick{font-size:.78rem;font-weight:800;color:var(--primary,#0A6B60);margin:0 0 6px}
+.eyebrow,.kick{font-size:.82rem;font-weight:800;color:var(--primary,#0A6B60);margin:0 0 6px}
 .blk,section{padding:32px 0;border-bottom:1px solid var(--line)}
 .cta,.chips,.filters,.readbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .cta a,.chip,.readbar button{
@@ -47,9 +47,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vert
 th{background:var(--surface-subtle);font-weight:700}
 .pmap{position:relative;margin:18px 0 28px;padding:28px 34px 36px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .pmap .plane{position:relative;height:420px;border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(to right,transparent 49.8%,var(--line) 49.8%,var(--line) 50.2%,transparent 50.2%),linear-gradient(to bottom,transparent 49.8%,var(--line) 49.8%,var(--line) 50.2%,transparent 50.2%),var(--paper)}
-.pmap .ax{position:absolute;font-size:.75rem;font-weight:700;color:var(--ink-3)}
+.pmap .ax{position:absolute;font-size:.82rem;font-weight:700;color:var(--ink-3)}
 .pmap .ay{top:6px;inset-inline-start:14px}.pmap .ax2{bottom:8px;inset-inline-end:14px}
-.pmap .end,.pmap .qq{position:absolute;font-size:.71rem;color:var(--ink-3);pointer-events:none}
+.pmap .end,.pmap .qq{position:absolute;font-size:.82rem;color:var(--ink-3);pointer-events:none}
 .pmap .q1{top:8px;right:10px;font-weight:700;color:var(--err,#9F1239)}.pmap .q2{top:8px;left:10px;font-weight:700;color:var(--warn,#B45309)}
 .pmap .q3{bottom:8px;right:10px}.pmap .q4{bottom:8px;left:10px}
 .pmap .e-tl,.pmap .e-bl,.pmap .e-lo,.pmap .e-hi{display:none}
@@ -57,7 +57,7 @@ th{background:var(--surface-subtle);font-weight:700}
 .pmap .dot i{width:13px;height:13px;border-radius:50%;background:var(--primary,#0A6B60);border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.22);display:block;flex:none}
 .pmap .dot.d-eco i{background:#B45309}.pmap .dot.d-health i{background:#0A6B60}.pmap .dot.d-housing i{background:#2A6F7A}.pmap .dot.d-psych i{background:#5B4B8A}.pmap .dot.d-safety i{background:#9F1239}.pmap .dot.d-edu i{background:#2F6B4F}
 .pmap .dot.hid i{outline:2px dashed var(--err,#9F1239);outline-offset:2px}
-.pmap .dot b{font-size:.69rem;background:color-mix(in srgb,var(--surface) 92%,transparent);padding:1px 5px;border-radius:6px;color:var(--ink);white-space:nowrap;border:1px solid var(--line)}
+.pmap .dot b{font-size:.82rem;background:color-mix(in srgb,var(--surface) 92%,transparent);padding:1px 5px;border-radius:6px;color:var(--ink);white-space:nowrap;border:1px solid var(--line)}
 .pmap .dot:hover{z-index:8}.pmap .dot.off{opacity:.12;pointer-events:none}
 .pmap .dot:hover b{border-color:var(--primary,#0A6B60);color:var(--primary,#0A6B60)}
 .plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
@@ -69,48 +69,356 @@ th{background:var(--surface-subtle);font-weight:700}
 .cbar .trk{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
 .cbar .trk i{display:block;height:100%;border-radius:999px}
 footer.site{display:none!important}
-</style>
+
+main>section.blk,.sm-step>section.blk{padding:18px 0 6px;border:0;background:none}
+.blk .wrap{padding:0}
+.blk h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:10px}
+.pick{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 14px}
+.pick a{font-size:.95rem;font-weight:600;min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.pick a:hover{border-color:var(--sm-ac)}.pick a[aria-current]{background:var(--sm-deep);border-color:var(--sm-deep);color:#fff}
+.hint2{color:var(--ink-2);max-width:62ch}
+#who .steps{display:block}#who .steps article{display:none;scroll-margin-top:260px}
+#who .steps article.one{display:block;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0 0;max-width:760px;box-shadow:none}
+#who article .who{font-size:1.9rem;margin:0 0 8px}#who article .lev{font-size:1.04rem;line-height:2}
+#who article ol{margin:16px 0;padding-inline-start:24px;font-size:1.04rem;line-height:2}#who article li{margin-bottom:8px}
+#who .basis{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;align-items:center}
+@media print{#who .steps article{display:block!important}}
+.readbar{margin-top:8px}
+.dotg{width:100%;height:auto;max-width:520px;fill:color-mix(in srgb,var(--ink) 16%,transparent);display:block}.dotg .on{fill:var(--sm-gold,#B07A22)}.ratio{display:flex;height:42px;border-radius:8px;overflow:hidden;background:var(--sm-teal,#0A6B60);margin:8px 0 12px}.ratio i{display:block;min-width:0}.ratio .r{background:var(--sm-err,#9F1239);flex:none}.gaps{display:grid;gap:8px;max-width:520px}.gaps div{display:grid;grid-template-columns:9em 1fr 4.5em;gap:10px;align-items:center;font-size:.92rem}.gaps i{display:block;height:14px;border-radius:4px;background:var(--sm-gold,#B07A22)}.side .dotg{max-width:240px}</style>
 <link id="sm-unified-css" rel="stylesheet" href="../simorgh.css">
 <link id="ds-unified-css" rel="stylesheet" href="../../core/design/unified.css">
 </head>
 <body>
-<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>کارتِ تو — پَرِ سیمرغ</b></span></nav><script src="../../core/nav.js" defer></script>
-<div class="hero"><div class="wrap"><div class="grid">
-  <div>
-    <div class="eyebrow">یک قدم</div>
-    <h1>قدمِ تو چیست؟</h1>
-    <p class="dek">این صفحه به شما نمی‌گوید چه کار کنید. می‌گوید در <b>۳۲۳ خیزشِ ثبت‌شدهٔ تاریخ</b>
-      چه چیزی کار کرد و چه چیزی نکرد — و می‌گذارد خودتان دربارهٔ کوچه و خانه و جانِ خودتان تصمیم بگیرید.
-      هیچ‌کس جز شما وضعِ شما را نمی‌داند.</p>
-    <div class="intro-kit" style="border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:1.1rem 1.2rem;margin:1.6rem 0 0">
-      <p style="margin:0 0 .6rem;color:var(--zar);font-weight:700">چطور از این صفحه استفاده کنم</p>
-      <p style="margin:0 0 .7rem">
-        این صفحه بیست و چهار گروه دارد — کاسب، کارگر، معلم، پرستار، راننده، کارمند، سرباز، زنِ خانه،
-        مهاجر، برنامه‌نویس و بقیه. <b>لازم نیست همه‌اش را بخوانی.</b> دکمهٔ «من کی‌ام؟» را بزن و
-        برو سراغ گروهِ خودت؛ هر گروه حدود یک دقیقه است.
-      </p>
-      <p style="margin:0 0 .7rem">
-        پیش از آن، بخشِ «چهار چیزی که پژوهش می‌گوید» را بخوان — پنج دقیقه است و نشان می‌دهد
-        این حرف‌ها از کجا می‌آیند. بخشِ «خطر» را هم رد نکن.
-      </p>
-      <p style="margin:0;color:var(--muted)">کلِ صفحه حدود ۲۰ دقیقه · فقط گروهِ خودت، حدود ۶ دقیقه · اگر خواندن برایت سخت است، دکمهٔ «این صفحه را برایم بخوان» متن را بلند می‌خواند</p>
-    </div>
-    <div class="cta">
-      <a class="main" href="#who">من کی‌ام؟</a>
-      <a href="#amar">آمار</a>
-      <a href="#khatar">خطر را بخوانید</a>
-    </div>
-  </div>
-  <div class="art" data-art="step" style="height:220px"></div>
-</div></div></div>
-
-<section id="چهار-چیزی-که-پژوهش-میگوید" class="blk"><div class="wrap">
-  <div class="readbar">
+<style id="ds-crumbs-css">.ds-crumbs{position:sticky;top:0;z-index:50;font:400 .82rem/1.5 var(--font,"Vazirmatn",Tahoma,sans-serif);padding:5px max(12px,env(safe-area-inset-right,0px)) 5px max(12px,env(safe-area-inset-left,0px));min-height:48px;border-bottom:1px solid var(--line,var(--rule,#e5e1d8));background:color-mix(in srgb,var(--paper,var(--bg,#faf8f3)) 95%,transparent);backdrop-filter:blur(8px);color:var(--ink-3,var(--muted,#6b655b));display:flex;flex-wrap:nowrap;gap:6px;align-items:center}.ds-trail{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap}.ds-crumbs a{color:var(--ink-2,var(--muted,#5c574c));text-decoration:none;display:inline-flex;align-items:center;min-height:34px;padding:0 2px;flex:none}.ds-crumbs a:hover{color:var(--primary,#0a6b60);text-decoration:underline}.ds-crumbs i{font-style:normal;opacity:.45;flex:none}.ds-crumbs b{font-weight:600;color:var(--ink,#2b2922);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media (max-width:720px){.ds-trail .ds-mid{display:none}}:root[data-theme="dark"] .ds-crumbs{border-color:var(--line,#2e2a24);background:color-mix(in srgb,var(--paper,#141210) 95%,transparent);color:var(--ink-3,#a39d92)}:root[data-theme="dark"] .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root[data-theme="dark"] .ds-crumbs b{color:var(--ink,#f7f4ef)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds-crumbs{border-color:var(--line,var(--rule,#33312c));background:color-mix(in srgb,var(--paper,var(--bg,#1b1a17)) 95%,transparent);color:var(--ink-3,#a39d92)}:root:not([data-theme="light"]) .ds-crumbs a{color:var(--ink-2,#c9c3b8)}:root:not([data-theme="light"]) .ds-crumbs b{color:var(--ink,#f0ebe2)}}</style><nav class="ds-crumbs" aria-label="مسیر صفحه"><span class="ds-trail"><a href="../../index.html">دانش‌سرا</a><i class="ds-mid">›</i><a class="ds-mid" href="../../index.html#rings">لایهٔ سیمرغ</a><i>›</i><a href="../../simorgh/">ویکی سیمرغ</a><i>›</i><b>کارت قدم تو</b></span></nav><script src="../../core/nav.js" defer></script>
+<main class="wrap">
+<header class="sm-head">
+    <p class="q">پرسش ۴ · سهم من</p>
+    <h1>قدم تو چیست؟</h1>
+    <p class="ans">به‌جای اینکه بگوییم چه کار کنی، می‌گوییم در ۳۲۳ خیزش ثبت‌شدهٔ تاریخ چه چیزی برای آدم‌هایی مثل تو کار کرده و چه چیزی نکرده. تصمیم با خودت است؛ هیچ‌کس جز تو وضع تو را نمی‌داند.</p>
+  </header><div class="readbar">
     <button type="button" id="readbtn" aria-pressed="false" hidden>
       <span aria-hidden="true">▶</span><span>این صفحه را برایم بخوان</span>
     </button>
     <span class="hint" id="readhint" hidden>اگر خواندن برایتان سخت است، این دکمه متن را بلند می‌خواند.</span>
   </div>
+<section data-sm-step="کارت من" class="blk" id="who"><div class="wrap">
+  <h2 id="ds-s3">تو کدام‌یکی؟</h2>
+  <div class="pick" id="pick"><a href="#kasb">کاسب و بازاری</a><a href="#kargar">کارگر</a><a href="#moallem">معلم</a><a href="#darman">کادرِ درمان</a><a href="#daneshjoo">دانشجو</a><a href="#ranande">راننده</a><a href="#karmand">کارمندِ دولت</a><a href="#niroo">سرباز و نیروی امنیتی</a><a href="#pooldar">کسی که پول دارد</a><a href="#faghir">کسی که دستش تنگ است</a><a href="#bisavad">کسی که خواندن برایش سخت است</a><a href="#khanedar">زنِ خانه</a><a href="#rohani">اهلِ منبر و مسجد</a><a href="#vakil">وکیل و حقوق‌دان</a><a href="#honar">هنرمند و نویسنده</a><a href="#mohajer">مهاجر و خارج‌نشین</a><a href="#motekhases">متخصص و تحصیل‌کرده</a><a href="#eqtesad">اقتصاددان و حسابدار</a><a href="#mohandes">مهندسِ آب و برق</a><a href="#bohran">امدادگر</a><a href="#fanavar">برنامه‌نویس</a><a href="#maddkar">روان‌شناس و مددکار</a><a href="#natars">کسی که نمی‌خواهد یا می‌ترسد</a></div>
+  <p class="hint2" id="pickHint">یکی را بزن. هر کارت حدود یک دقیقه است: پژوهش دربارهٔ آدم‌هایی مثل تو چه می‌گوید، اگر قدم کم‌خطری هست کدام است، و خطرش چقدر است.</p>
+
+  <div class="steps">
+
+    <article id="kasb">
+      <h3 class="who">کاسب و بازاری</h3>
+      <p class="lev">در <b>مشروطه</b> و در <b>۵۷</b>، بستنِ بازار یکی از دو سه چیزی بود که واقعاً کار کرد.
+        دلیلش ساده است: کرکرهٔ بسته را نمی‌شود بازداشت کرد، و پولِ نیامده را نمی‌شود بازگرداند.</p>
+      <ol>
+        <li>بدانید کدام همسایه‌ها با شما می‌بندند. همین دانستن، خودش نصفِ کار است.</li>
+        <li>یک ساعت زودتر بستن هم بستن است، و انکارش آسان‌تر.</li>
+        <li>کوچک شروع کنید: یک راسته، نه یک شهر. تاریخ می‌گوید موج از راسته شروع می‌شود.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-bazaar-lever"><span class="tp t2">پژوهش</span></a><a href="data.html#c-tobacco"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین تا متوسط</span>
+    </article>
+
+    <article id="kargar">
+      <h3 class="who">کارگر — به‌ویژه نفت، گاز، پتروشیمی، بندر</h3>
+      <p class="lev">این را باید بی‌تعارف گفت: در ۵۷، آنچه کمرِ دولت را شکست تظاهراتِ خیابان نبود،
+        <b>اعتصابِ نفت</b> بود. پژوهش‌های گذار هم همین را می‌گویند — جایی که پولِ حکومت از آن می‌آید،
+        اهرمِ اصلی آنجاست.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-oil-strike-57"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="moallem">
+      <h3 class="who">معلم</h3>
+      <p class="lev">شوراهای صنفیِ معلمان در ده سال گذشته <b>پیوسته‌ترین تشکلِ سازمان‌یافتهٔ ایران</b> بوده‌اند.
+        و یافتهٔ کدیور مهم است: <b>جنبش‌های طولانی و سازمان‌یافته دموکراسیِ بادوام‌تری می‌سازند
+        تا خیزش‌های کوتاهِ انفجاری.</b> شما از قبل ساختار دارید — بیشترِ مردم ندارند.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-kadivar-durability"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="darman">
+      <h3 class="who">پرستار، پزشک، کادرِ درمان</h3>
+      <p class="lev">بیمارستان جایی است که خشونت <b>قابلِ انکار نیست</b>. و ادبیاتِ عدالتِ انتقالی
+        یک چیز را روشن می‌گوید: <b>آنچه امروز ثبت شود، تعیین می‌کند فردا چه عدالتی ممکن است.</b>
+        پرونده‌ای که ساخته نشود، بعداً ساخته نمی‌شود.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-transitional-justice"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="daneshjoo">
+      <h3 class="who">دانشجو</h3>
+      <p class="lev">صادقانه: <b>جنبشِ دانشجویی به‌تنهایی هرگز در ایران حکومتی را عوض نکرده.</b>
+        ۷۸ و ۸۸ و ۱۴۰۱ همه شروعِ درخشان داشتند و به‌تنهایی ماندند. ارزشِ واقعیِ دانشگاه
+        <b>علامت‌دهی</b> است — به بقیه نشان می‌دهد که تنها نیستند.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-student-movement"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="ranande">
+      <h3 class="who">راننده — کامیون، تاکسی، اتوبوس، پیک</h3>
+      <p class="lev">اعتصاب‌های کامیون‌داران در ۱۳۹۷ و ۱۳۹۸ از مؤثرترین حرکت‌های یک دههٔ اخیر بودند،
+        به یک دلیلِ ساختاری: <b>پخش‌بودن</b>. سرکوبِ یک کارخانه آسان است؛ سرکوبِ ده هزار راننده
+        در ده هزار جادهٔ مختلف نه.</p>
+      <ol>
+        <li>پخش‌بودن، سپرِ شماست. تجمع نکنید تا سرکوب‌پذیر شوید.</li>
+        <li>«ماشین خراب است» یک جملهٔ کاملاً قانونی است.</li>
+        <li>شما شبکهٔ خبررسانیِ بین‌شهری هستید — این نقش را دست‌کم نگیرید.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-truckers"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: متوسط</span>
+    </article>
+
+    <article id="karmand">
+      <h3 class="who">کارمندِ دولت</h3>
+      <p class="lev">دولت با ساختمان و مهر کار نمی‌کند؛ با این کار می‌کند که <b>هر روز صبح آدم‌ها سرِ کار می‌آیند
+        و کارها را انجام می‌دهند</b>. ادبیاتِ مقاومتِ مدنی به این می‌گوید «عدمِ همکاریِ اداری» —
+        و می‌گوید تقریباً غیرقابلِ‌مجازات است، چون شبیهِ کندیِ معمولیِ اداره است.</p>
+      <ol>
+        <li>دقیقاً طبقِ آیین‌نامه کار کنید. هیچ اداره‌ای با اجرای کاملِ آیین‌نامه‌اش کار نمی‌کند.</li>
+        <li>ابتکارِ داوطلبانه را متوقف کنید. آنچه وظیفهٔ رسمی‌تان نیست، نکنید.</li>
+        <li>هیچ‌چیز ننویسید که بعداً علیهِ کسی استفاده شود.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-admin-noncooperation"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="niroo">
+      <h3 class="who">سرباز، پلیس، نیروی امنیتی</h3>
+      <p class="lev">این کارت مهم‌ترینِ این صفحه است و بی‌تعارف نوشته شده. همهٔ پژوهش‌ها روی یک چیز
+        هم‌نظرند: <b>تعیین‌کننده‌ترین تصمیمِ هر خیزش، تصمیمِ کسی است که اسلحه دستش است.</b>
+        نه تصمیمِ خیابان.</p>
+      <p class="lev">و نکتهٔ دوم که کمتر گفته می‌شود: <b>ریزش تقریباً هیچ‌وقت قهرمانانه و علنی نیست.</b>
+        در بیشترِ موارد ساکت است — دیر رسیدن، بالا گرفتن، ندیدن، مریض شدن.
+        هیچ‌کس از شما نمی‌خواهد قهرمان شوید.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-defection"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا — و فقط خودتان می‌دانید چقدر</span>
+    </article>
+
+    <article id="pooldar">
+      <h3 class="who">کسی که پول دارد</h3>
+      <p class="lev">ادبیاتِ گذار می‌گوید <b>ریزشِ نخبگانِ اقتصادی</b> یکی از نشانه‌های اصلیِ پایانِ یک نظام است.
+        اما نکتهٔ عملی‌تر این است: در گزارش‌های حقوقِ بشری، <b>بیشترین اثر به‌ازای هر ریال،
+        در دفاعِ حقوقی و نگه‌داشتنِ خانوادهٔ زندانی است</b> — نه در تبلیغات.</p>
+      <ol>
+        <li>هزینهٔ وکیل برای کسی که وکیل ندارد.</li>
+        <li>خرجِ خانه‌ای که نان‌آورش زندان است. این ساده‌ترین و مؤثرترین کارِ ممکن است.</li>
+        <li>سرمایه را نبردن، خودش یک تصمیم است — و اقتصادِ محل را سرِ پا نگه می‌دارد.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-elite-split"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: متوسط</span>
+    </article>
+
+    <article id="faghir">
+      <h3 class="who">کسی که دستش تنگ است</h3>
+      <p class="lev">رک بگویم: شما بیشترین خطر و کمترین پشتوانه را دارید، و هیچ صفحه‌ای حق ندارد
+        برای شما تعیینِ‌تکلیف کند. اما یافتهٔ کدیور را بخوانید: <b>جنبش‌هایی دوام آورده‌اند
+        که شبکهٔ روزمرهٔ کمکِ متقابل داشته‌اند</b>، نه آن‌هایی که فقط شورِ خیابان داشتند.
+        این کارِ کوچک نیست؛ این همان چیزی است که یک حرکت را زنده نگه می‌دارد.</p>
+      <ol>
+        <li>بدانید در کوچهٔ شما امشب نانِ چه کسی کم است.</li>
+        <li>صندوقِ کوچکِ محلی — همان که در ایران همیشه بوده و اسمِ سیاسی هم ندارد.</li>
+        <li>ماندن و سالم ماندن، خودش سهم است. هرکس که فردا هست، بخشی از فرداست.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-kadivar-durability"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="bisavad">
+      <h3 class="who">کسی که خواندن و نوشتن برایش سخت است</h3>
+      <p class="lev">این کارت معمولاً در چنین متن‌هایی نوشته نمی‌شود، و باید نوشته شود.
+        <b>حرفِ دهان‌به‌دهان قدیمی‌ترین رسانه است و تنها رسانه‌ای که نمی‌شود در آن جست‌وجو کرد.</b>
+        هیچ سامانه‌ای نمی‌تواند حرفی را که در حیاط زده شده بایگانی کند.</p>
+      <ol>
+        <li>آنچه با چشمِ خودتان دیده‌اید را <b>دقیق</b> تعریف کنید — نه بیشتر، نه کمتر. دقت، اعتبار می‌سازد.</li>
+        <li>آنچه می‌دانید دروغ است را تکرار نکنید. نشر ندادن هم یک کار است.</li>
+        <li>از کسی که به شما اعتماد دارد بخواهید برایتان بلند بخواند. همین صفحه دکمهٔ «برایم بخوان» دارد.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-literacy"><span class="tp t1">سند دست‌اول</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="khanedar">
+      <h3 class="who">زنِ خانه</h3>
+      <p class="lev">خانه جایی است که آن «پنهان‌کردنِ حرف» اولین بار می‌شکند. پژوهشِ کدیور دربارهٔ ۱۴۰۱
+        این را با داده نشان می‌دهد: <b>یکی از ماندگارترین تغییرات، جابه‌جاییِ قدرتِ چانه‌زنی
+        داخلِ خودِ خانه بود</b> — نه در خیابان.</p>
+      <ol>
+        <li>گفتنِ حرفِ واقعی سرِ سفره. این دقیقاً همان سازوکار است، نه استعاره.</li>
+        <li>بچه‌ای که در خانه راست شنیده، بیرون دروغ را می‌شناسد.</li>
+        <li>زن‌های محل، شبکه‌اند. همیشه بوده‌اند.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-home-bargaining"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="rohani">
+      <h3 class="who">اهلِ منبر، مسجد، هیئت</h3>
+      <p class="lev">این کارت هم معمولاً حذف می‌شود و نباید بشود. از نظرِ تاریخی،
+        <b>مخالفتِ روحانی با حکومتِ دینی از هر نقدِ بیرونی برای آن گران‌تر تمام شده</b>،
+        چون مشروعیتش را در زمینِ خودش می‌زند.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-montazeri-1989"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="vakil">
+      <h3 class="who">وکیل و حقوق‌دان</h3>
+      <p class="lev">ادبیاتِ عدالتِ انتقالی — الستر، هاینر، تایتل — روی یک نکته اصرار دارد:
+        <b>پرونده‌هایی که امروز ساخته می‌شود، سقفِ عدالتِ فردا را تعیین می‌کند.</b>
+        هر آنچه ثبت نشود، بعداً قابلِ اثبات نیست، هر حکومتی هم که بیاید.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-transitional-justice"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="honar">
+      <h3 class="who">هنرمند، نویسنده، موزیسین</h3>
+      <p class="lev">اگر مسئله این است که همه فکر می‌کنند تنهایند، پس <b>چیزی که این را می‌شکند
+        یک علامتِ عمومیِ غیرقابلِ‌انکار است</b> — چیزی که همه هم‌زمان ببینند و بدانند بقیه هم دیده‌اند.
+        یک ترانه دقیقاً همین کار را می‌کند و برای همین از یک بیانیه خطرناک‌تر است.</p>
+      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-common-knowledge"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag hi">خطرِ نسبی: بالا</span>
+    </article>
+
+    <article id="mohajer">
+      <h3 class="who">مهاجر و خارج‌نشین</h3>
+      <p class="lev">این را باید کمی ناخوشایند نوشت: پژوهش می‌گوید <b>فشارِ بیرونی به‌ندرت تغییر می‌سازد
+        و گاهی حرکتِ داخل را بی‌اعتبار می‌کند.</b> اما همان پژوهش می‌گوید دیاسپورا در چند کارِ مشخص
+        واقعاً مؤثر است — و آن کارها تصمیم‌گرفتن برای داخل نیست.</p>
+      <ol>
+        <li>مستندسازی و بایگانی. آنچه اینجا نگه داشته می‌شود، آنجا پاک می‌شود.</li>
+        <li>پولِ رسیده به خانوادهٔ زندانی — سنجیده‌ترین کاری که از بیرون می‌شود کرد.</li>
+        <li>زیرساختِ فنی: عبور از فیلتر، آینهٔ سایت‌ها، نگه‌داشتنِ راهِ ارتباط.</li>
+        <li>و یکی از سخت‌ترین‌ها: تعیینِ‌تکلیف نکردن برای کسی که هزینه را او می‌دهد.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-external-support"><span class="tp t2">پژوهش</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="motekhases">
+      <h3 class="who">متخصص و تحصیل‌کرده</h3>
+      <p class="lev">همایون کاتوزیان به ایران می‌گوید «<b>جامعهٔ کوتاه‌مدت</b>»: هر دوره از صفر شروع می‌کند،
+        چون دانشِ نهادی منتقل نمی‌شود. یعنی قدمِ شما ممکن است <b>خسته‌کننده‌ترین کارِ ممکن</b> باشد
+        و در عین حال از همه ماندگارتر.</p>
+      <ol>
+        <li>بنویسید یک وزارتخانه، یک بیمارستان، یک شبکهٔ برق <b>واقعاً</b> چطور کار می‌کند.</li>
+        <li>عدد و سند را جایی نگه دارید که با یک نفر از بین نرود.</li>
+        <li>ترجمهٔ همین ادبیات به فارسیِ ساده — بیشترِ این کتاب‌ها هرگز ترجمه نشده‌اند.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-grad-unemployment"><span class="tp t3">برآورد</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="eqtesad">
+      <h3 class="who">اقتصاددان، حسابدار، اهلِ بانک و بودجه</h3>
+      <p class="lev">برآوردِ همین پروژه می‌گوید گسستِ سریع و بی‌برنامه با <b>افتِ ۱۵ تا ۲۵ درصدیِ تولید</b> همراه است. بخشِ بزرگی از این هزینه به روزهای اول برمی‌گردد: حقوقی که پرداخت نمی‌شود و پولی که فرو می‌ریزد. کارِ شما این است که آن روزها از پیش فکرشده باشد.</p>
+      <ol>
+        <li>عددِ واقعی را نگه دارید: آنچه در کارتان می‌بینید و در آمارِ رسمی نیست.</li>
+        <li>یک صفحه بنویسید: در نهادِ شما، برای اینکه حقوق‌ها سرِ ماه پرداخت شود، چه چیزی نباید از کار بیفتد.</li>
+        <li>اقتصاد را به زبانِ ساده برای اطرافیانتان توضیح بدهید. ترس از «روزِ بعد» بیشتر ترس از سفرهٔ خالی است.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-cost-rupture"><span class="tp t3">برآورد</span></a><a href="data.html#c-inflation"><span class="tp t3">برآورد</span></a></p>
+      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#econ">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="mohandes">
+      <h3 class="who">مهندس و تکنیسینِ آب، برق، گاز و مخابرات</h3>
+      <p class="lev">در عراقِ ۲۰۰۳ دولت را <b>خالی شدنِ یک‌بارهٔ دستگاه</b> از بین برد. شبکه‌ای که شما سرپا نگه می‌دارید همان چیزی است که نمی‌گذارد روزِ بعد به هرج‌ومرج برسد. ماندنِ شما سرِ کار، خودش قدم است.</p>
+      <ol>
+        <li>بدانید شبکهٔ شما بدونِ کدام آدم‌ها و کدام قطعه‌ها می‌خوابد.</li>
+        <li>آنچه فقط در سرِ شماست به یک همکارِ مطمئن یاد بدهید.</li>
+        <li>برای خودتان روشن کنید: اگر دستور از بالا قطع شد، اولویتِ اول بیمارستان و آب است.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-iraq-2003"><span class="tp t2">پژوهش</span></a></p>
+      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#energy">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="bohran">
+      <h3 class="who">امدادگر، آتش‌نشان، هلال‌احمری، کوهنورد</h3>
+      <p class="lev">پژوهش می‌گوید دموکراسی‌هایی دوام آورده‌اند که از دلِ <b>سازمان‌یافتگیِ طولانی</b> بیرون آمده‌اند، نه از یک روزِ پرشور. شما از معدود کسانی هستید که بلدند آدم‌ها را در لحظهٔ سخت سازمان بدهند.</p>
+      <ol>
+        <li>کمک‌های اولیه را به پنج نفر در محله یاد بدهید.</li>
+        <li>بدانید در محله‌تان چه کسی پزشک است و نزدیک‌ترین بیمارستان کجاست.</li>
+        <li>برای روزِ شلوغ فکر کنید: جمعیتِ شاد هم می‌تواند خطرناک باشد. راهِ آمبولانس باید باز بماند.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-kadivar-durability"><span class="tp t2">پژوهش</span></a></p>
+      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#crisis">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="fanavar">
+      <h3 class="who">برنامه‌نویس، اهلِ شبکه و امنیت</h3>
+      <p class="lev">برای هماهنگی، دانستن کافی نیست؛ هر کس باید بداند که بقیه هم می‌دانند. ابزارِ این <b>دانشِ مشترک</b> را شما می‌سازید و نگه می‌دارید. ولی اولین کارِ شما ساختن نیست، محافظت است.</p>
+      <ol>
+        <li>به سه نفرِ نزدیکتان کمک کنید تلفنشان را امن‌تر کنند، با راهنمای نهادهای متخصص، نه با سلیقهٔ خودتان.</li>
+        <li>ابزارِ امنیتیِ خانگی نسازید و پخش نکنید. ابزارِ آزموده‌نشده از نبودِ ابزار خطرناک‌تر است.</li>
+        <li>اگر چیزی می‌سازید، کمترین دادهٔ ممکن را از آدم‌ها نگه دارد.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-common-knowledge"><span class="tp t2">پژوهش</span></a></p>
+      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#dev">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
+      <span class="tag lo">خطرِ نسبی: پایین تا متوسط</span>
+    </article>
+
+    <article id="maddkar">
+      <h3 class="who">روان‌شناس، مشاور، مددکار</h3>
+      <p class="lev">ادبیاتِ عدالتِ انتقالی می‌گوید آنچه در زمانِ سرکوب حفظ شود، دامنهٔ انتخابِ فردا را می‌سازد. بخشی از آن، <b>حافظهٔ آدم‌هاست</b>، و شما کنارِ آن حافظه می‌نشینید: زخمی که شنیده نشود، فردا به انتقام بدل می‌شود.</p>
+      <ol>
+        <li>همان کاری را بکنید که بلدید: شنیدن.</li>
+        <li>رازداری را محکم‌تر از همیشه نگه دارید. پرونده‌ای که لو برود از نبودِ پرونده بدتر است.</li>
+        <li>از حالا فکر کنید: کسی که هم آسیب دیده و هم بخشی از دستگاه بوده، فردا چه راهی پیشِ پا دارد.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-transitional-justice"><span class="tp t2">پژوهش</span></a></p>
+      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#mind">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+    <article id="natars">
+      <h3 class="who">کسی که نمی‌خواهد، یا می‌ترسد</h3>
+      <p class="lev">این کارت جدی است، تعارف نیست. <b>همان قاعدهٔ ۳٫۵ درصد یعنی ۹۶٫۵ درصد شرکت نکردند</b>
+        — و آن خیزش‌ها باز هم به نتیجه رسیدند. نخواستن خیانت نیست، و ترس عقلانی است
+        وقتی مردم واقعاً اعدام می‌شوند.</p>
+      <ol>
+        <li>هیچ‌کاری نکردن یک انتخابِ مشروع است و این صفحه آن را محترم می‌شمارد.</li>
+        <li>نکردنِ کارِ بد، خودش کار است: گزارش ندادن، تکرار نکردن، امضا نکردن.</li>
+        <li>زنده و شاغل و سرِ پا ماندن، سهمِ شما در هر فردایی است.</li>
+      </ol>
+      <p class="basis"><span>سند این حرف‌ها:</span><a href="data.html#c-rule-35-inverse"><span class="tp t1">سند دست‌اول</span></a></p>
+      <span class="tag lo">خطرِ نسبی: پایین</span>
+    </article>
+
+  </div>
+</div></section><section data-sm-step="خطرش چیست؟" class="blk" id="khatar"><div class="wrap">
+  <h2 id="ds-s4">خطر — این بخش را رد نکنید</h2>
+  <div class="warn">
+    <h3>این صفحه وضعِ شما را نمی‌داند</h3>
+    <p>همین حالا در ایران مردم اعدام می‌شوند. گزارش‌های سازمان ملل از ادامهٔ اجرای احکام
+      زیر سایهٔ جنگ خبر می‌دهند. این یک بحثِ نظری نیست.</p>
+    <ul>
+      <li>هر عددی که بالا خواندید، <b>میانگینِ ۳۲۳ مورد در صد سال</b> است. شما یک نفرید در یک کوچه.
+        میانگین برای شما تصمیم نمی‌گیرد.</li>
+      <li><b>قدمی که شما را از میدان حذف کند، قدم نیست.</b> در همهٔ این پژوهش‌ها، آنچه نتیجه می‌دهد
+        تداوم است، نه یک حرکتِ بزرگِ یک‌باره.</li>
+      <li>در بیشترِ مواردِ ثبت‌شده، آنچه به آدم‌ها آسیب زده نه شجاعت، که <b>تلفن</b> بوده.</li>
+      <li>این صفحه عمداً <b>هیچ توصیهٔ امنیتیِ فنی نمی‌کند</b>. توصیهٔ بدِ امنیتی از نبودِ توصیه خطرناک‌تر است.
+        برای این کار سراغِ نهادهای متخصص بروید — مثل خطِ کمکِ امنیتِ دیجیتالِ Access Now
+        یا راهنمای Surveillance Self-Defense بنیاد EFF.</li>
+      <li>هیچ‌کس — نه این سایت، نه هیچ کانالی، نه هیچ‌کس در خارج — حق ندارد برای شما تعیین کند
+        چه ریسکی بپذیرید.</li>
+    </ul>
+  </div>
+</div></section><section data-sm-step="پژوهش چه می‌گوید؟" id="چهار-چیزی-که-پژوهش-میگوید" class="blk"><div class="wrap">
+  
 
   <h2 id="ds-s1">چهار چیزی که پژوهش می‌گوید</h2>
   <p class="lede">این چهار مورد از پژوهش‌های دانشگاهی دربارهٔ صدها خیزش در صد سال گذشته می‌آید.
@@ -161,9 +469,7 @@ footer.site{display:none!important}
     </article>
 
   </div>
-</div></section>
-
-<section class="blk" id="amar"><div class="wrap">
+</div></section><section data-sm-step="عددها" class="blk" id="amar"><div class="wrap">
   <h2 id="ds-s2">آمار، به زبانِ ساده</h2>
   <p class="lede">هر عددی که اینجا می‌بینید منبع دارد و منبعش نوشته شده. هر جا عددی نداشتیم،
     ننوشتیم — به‌جای اینکه از خودمان دربیاوریم.</p>
@@ -182,11 +488,10 @@ footer.site{display:none!important}
     </figure>
 
     <figure class="fig">
-      <div class="cbar"><div class="row"><b>آستانهٔ مشاهده‌شده</b><div class="trk"><i style="width:35%;background:#B07A22"></i></div><b>۳٫۵٪</b></div></div>
+      <svg class="dotg" viewBox="0 0 500 200" role="img" aria-label="هزار نقطه که ۳۵ تای آن پررنگ است"><circle cx="5" cy="5" r="3.4" class="on"/><circle cx="15" cy="5" r="3.4" class="on"/><circle cx="25" cy="5" r="3.4" class="on"/><circle cx="35" cy="5" r="3.4" class="on"/><circle cx="45" cy="5" r="3.4" class="on"/><circle cx="55" cy="5" r="3.4" class="on"/><circle cx="65" cy="5" r="3.4" class="on"/><circle cx="75" cy="5" r="3.4" class="on"/><circle cx="85" cy="5" r="3.4" class="on"/><circle cx="95" cy="5" r="3.4" class="on"/><circle cx="105" cy="5" r="3.4" class="on"/><circle cx="115" cy="5" r="3.4" class="on"/><circle cx="125" cy="5" r="3.4" class="on"/><circle cx="135" cy="5" r="3.4" class="on"/><circle cx="145" cy="5" r="3.4" class="on"/><circle cx="155" cy="5" r="3.4" class="on"/><circle cx="165" cy="5" r="3.4" class="on"/><circle cx="175" cy="5" r="3.4" class="on"/><circle cx="185" cy="5" r="3.4" class="on"/><circle cx="195" cy="5" r="3.4" class="on"/><circle cx="205" cy="5" r="3.4" class="on"/><circle cx="215" cy="5" r="3.4" class="on"/><circle cx="225" cy="5" r="3.4" class="on"/><circle cx="235" cy="5" r="3.4" class="on"/><circle cx="245" cy="5" r="3.4" class="on"/><circle cx="255" cy="5" r="3.4" class="on"/><circle cx="265" cy="5" r="3.4" class="on"/><circle cx="275" cy="5" r="3.4" class="on"/><circle cx="285" cy="5" r="3.4" class="on"/><circle cx="295" cy="5" r="3.4" class="on"/><circle cx="305" cy="5" r="3.4" class="on"/><circle cx="315" cy="5" r="3.4" class="on"/><circle cx="325" cy="5" r="3.4" class="on"/><circle cx="335" cy="5" r="3.4" class="on"/><circle cx="345" cy="5" r="3.4" class="on"/><circle cx="355" cy="5" r="3.4"/><circle cx="365" cy="5" r="3.4"/><circle cx="375" cy="5" r="3.4"/><circle cx="385" cy="5" r="3.4"/><circle cx="395" cy="5" r="3.4"/><circle cx="405" cy="5" r="3.4"/><circle cx="415" cy="5" r="3.4"/><circle cx="425" cy="5" r="3.4"/><circle cx="435" cy="5" r="3.4"/><circle cx="445" cy="5" r="3.4"/><circle cx="455" cy="5" r="3.4"/><circle cx="465" cy="5" r="3.4"/><circle cx="475" cy="5" r="3.4"/><circle cx="485" cy="5" r="3.4"/><circle cx="495" cy="5" r="3.4"/><circle cx="5" cy="15" r="3.4"/><circle cx="15" cy="15" r="3.4"/><circle cx="25" cy="15" r="3.4"/><circle cx="35" cy="15" r="3.4"/><circle cx="45" cy="15" r="3.4"/><circle cx="55" cy="15" r="3.4"/><circle cx="65" cy="15" r="3.4"/><circle cx="75" cy="15" r="3.4"/><circle cx="85" cy="15" r="3.4"/><circle cx="95" cy="15" r="3.4"/><circle cx="105" cy="15" r="3.4"/><circle cx="115" cy="15" r="3.4"/><circle cx="125" cy="15" r="3.4"/><circle cx="135" cy="15" r="3.4"/><circle cx="145" cy="15" r="3.4"/><circle cx="155" cy="15" r="3.4"/><circle cx="165" cy="15" r="3.4"/><circle cx="175" cy="15" r="3.4"/><circle cx="185" cy="15" r="3.4"/><circle cx="195" cy="15" r="3.4"/><circle cx="205" cy="15" r="3.4"/><circle cx="215" cy="15" r="3.4"/><circle cx="225" cy="15" r="3.4"/><circle cx="235" cy="15" r="3.4"/><circle cx="245" cy="15" r="3.4"/><circle cx="255" cy="15" r="3.4"/><circle cx="265" cy="15" r="3.4"/><circle cx="275" cy="15" r="3.4"/><circle cx="285" cy="15" r="3.4"/><circle cx="295" cy="15" r="3.4"/><circle cx="305" cy="15" r="3.4"/><circle cx="315" cy="15" r="3.4"/><circle cx="325" cy="15" r="3.4"/><circle cx="335" cy="15" r="3.4"/><circle cx="345" cy="15" r="3.4"/><circle cx="355" cy="15" r="3.4"/><circle cx="365" cy="15" r="3.4"/><circle cx="375" cy="15" r="3.4"/><circle cx="385" cy="15" r="3.4"/><circle cx="395" cy="15" r="3.4"/><circle cx="405" cy="15" r="3.4"/><circle cx="415" cy="15" r="3.4"/><circle cx="425" cy="15" r="3.4"/><circle cx="435" cy="15" r="3.4"/><circle cx="445" cy="15" r="3.4"/><circle cx="455" cy="15" r="3.4"/><circle cx="465" cy="15" r="3.4"/><circle cx="475" cy="15" r="3.4"/><circle cx="485" cy="15" r="3.4"/><circle cx="495" cy="15" r="3.4"/><circle cx="5" cy="25" r="3.4"/><circle cx="15" cy="25" r="3.4"/><circle cx="25" cy="25" r="3.4"/><circle cx="35" cy="25" r="3.4"/><circle cx="45" cy="25" r="3.4"/><circle cx="55" cy="25" r="3.4"/><circle cx="65" cy="25" r="3.4"/><circle cx="75" cy="25" r="3.4"/><circle cx="85" cy="25" r="3.4"/><circle cx="95" cy="25" r="3.4"/><circle cx="105" cy="25" r="3.4"/><circle cx="115" cy="25" r="3.4"/><circle cx="125" cy="25" r="3.4"/><circle cx="135" cy="25" r="3.4"/><circle cx="145" cy="25" r="3.4"/><circle cx="155" cy="25" r="3.4"/><circle cx="165" cy="25" r="3.4"/><circle cx="175" cy="25" r="3.4"/><circle cx="185" cy="25" r="3.4"/><circle cx="195" cy="25" r="3.4"/><circle cx="205" cy="25" r="3.4"/><circle cx="215" cy="25" r="3.4"/><circle cx="225" cy="25" r="3.4"/><circle cx="235" cy="25" r="3.4"/><circle cx="245" cy="25" r="3.4"/><circle cx="255" cy="25" r="3.4"/><circle cx="265" cy="25" r="3.4"/><circle cx="275" cy="25" r="3.4"/><circle cx="285" cy="25" r="3.4"/><circle cx="295" cy="25" r="3.4"/><circle cx="305" cy="25" r="3.4"/><circle cx="315" cy="25" r="3.4"/><circle cx="325" cy="25" r="3.4"/><circle cx="335" cy="25" r="3.4"/><circle cx="345" cy="25" r="3.4"/><circle cx="355" cy="25" r="3.4"/><circle cx="365" cy="25" r="3.4"/><circle cx="375" cy="25" r="3.4"/><circle cx="385" cy="25" r="3.4"/><circle cx="395" cy="25" r="3.4"/><circle cx="405" cy="25" r="3.4"/><circle cx="415" cy="25" r="3.4"/><circle cx="425" cy="25" r="3.4"/><circle cx="435" cy="25" r="3.4"/><circle cx="445" cy="25" r="3.4"/><circle cx="455" cy="25" r="3.4"/><circle cx="465" cy="25" r="3.4"/><circle cx="475" cy="25" r="3.4"/><circle cx="485" cy="25" r="3.4"/><circle cx="495" cy="25" r="3.4"/><circle cx="5" cy="35" r="3.4"/><circle cx="15" cy="35" r="3.4"/><circle cx="25" cy="35" r="3.4"/><circle cx="35" cy="35" r="3.4"/><circle cx="45" cy="35" r="3.4"/><circle cx="55" cy="35" r="3.4"/><circle cx="65" cy="35" r="3.4"/><circle cx="75" cy="35" r="3.4"/><circle cx="85" cy="35" r="3.4"/><circle cx="95" cy="35" r="3.4"/><circle cx="105" cy="35" r="3.4"/><circle cx="115" cy="35" r="3.4"/><circle cx="125" cy="35" r="3.4"/><circle cx="135" cy="35" r="3.4"/><circle cx="145" cy="35" r="3.4"/><circle cx="155" cy="35" r="3.4"/><circle cx="165" cy="35" r="3.4"/><circle cx="175" cy="35" r="3.4"/><circle cx="185" cy="35" r="3.4"/><circle cx="195" cy="35" r="3.4"/><circle cx="205" cy="35" r="3.4"/><circle cx="215" cy="35" r="3.4"/><circle cx="225" cy="35" r="3.4"/><circle cx="235" cy="35" r="3.4"/><circle cx="245" cy="35" r="3.4"/><circle cx="255" cy="35" r="3.4"/><circle cx="265" cy="35" r="3.4"/><circle cx="275" cy="35" r="3.4"/><circle cx="285" cy="35" r="3.4"/><circle cx="295" cy="35" r="3.4"/><circle cx="305" cy="35" r="3.4"/><circle cx="315" cy="35" r="3.4"/><circle cx="325" cy="35" r="3.4"/><circle cx="335" cy="35" r="3.4"/><circle cx="345" cy="35" r="3.4"/><circle cx="355" cy="35" r="3.4"/><circle cx="365" cy="35" r="3.4"/><circle cx="375" cy="35" r="3.4"/><circle cx="385" cy="35" r="3.4"/><circle cx="395" cy="35" r="3.4"/><circle cx="405" cy="35" r="3.4"/><circle cx="415" cy="35" r="3.4"/><circle cx="425" cy="35" r="3.4"/><circle cx="435" cy="35" r="3.4"/><circle cx="445" cy="35" r="3.4"/><circle cx="455" cy="35" r="3.4"/><circle cx="465" cy="35" r="3.4"/><circle cx="475" cy="35" r="3.4"/><circle cx="485" cy="35" r="3.4"/><circle cx="495" cy="35" r="3.4"/><circle cx="5" cy="45" r="3.4"/><circle cx="15" cy="45" r="3.4"/><circle cx="25" cy="45" r="3.4"/><circle cx="35" cy="45" r="3.4"/><circle cx="45" cy="45" r="3.4"/><circle cx="55" cy="45" r="3.4"/><circle cx="65" cy="45" r="3.4"/><circle cx="75" cy="45" r="3.4"/><circle cx="85" cy="45" r="3.4"/><circle cx="95" cy="45" r="3.4"/><circle cx="105" cy="45" r="3.4"/><circle cx="115" cy="45" r="3.4"/><circle cx="125" cy="45" r="3.4"/><circle cx="135" cy="45" r="3.4"/><circle cx="145" cy="45" r="3.4"/><circle cx="155" cy="45" r="3.4"/><circle cx="165" cy="45" r="3.4"/><circle cx="175" cy="45" r="3.4"/><circle cx="185" cy="45" r="3.4"/><circle cx="195" cy="45" r="3.4"/><circle cx="205" cy="45" r="3.4"/><circle cx="215" cy="45" r="3.4"/><circle cx="225" cy="45" r="3.4"/><circle cx="235" cy="45" r="3.4"/><circle cx="245" cy="45" r="3.4"/><circle cx="255" cy="45" r="3.4"/><circle cx="265" cy="45" r="3.4"/><circle cx="275" cy="45" r="3.4"/><circle cx="285" cy="45" r="3.4"/><circle cx="295" cy="45" r="3.4"/><circle cx="305" cy="45" r="3.4"/><circle cx="315" cy="45" r="3.4"/><circle cx="325" cy="45" r="3.4"/><circle cx="335" cy="45" r="3.4"/><circle cx="345" cy="45" r="3.4"/><circle cx="355" cy="45" r="3.4"/><circle cx="365" cy="45" r="3.4"/><circle cx="375" cy="45" r="3.4"/><circle cx="385" cy="45" r="3.4"/><circle cx="395" cy="45" r="3.4"/><circle cx="405" cy="45" r="3.4"/><circle cx="415" cy="45" r="3.4"/><circle cx="425" cy="45" r="3.4"/><circle cx="435" cy="45" r="3.4"/><circle cx="445" cy="45" r="3.4"/><circle cx="455" cy="45" r="3.4"/><circle cx="465" cy="45" r="3.4"/><circle cx="475" cy="45" r="3.4"/><circle cx="485" cy="45" r="3.4"/><circle cx="495" cy="45" r="3.4"/><circle cx="5" cy="55" r="3.4"/><circle cx="15" cy="55" r="3.4"/><circle cx="25" cy="55" r="3.4"/><circle cx="35" cy="55" r="3.4"/><circle cx="45" cy="55" r="3.4"/><circle cx="55" cy="55" r="3.4"/><circle cx="65" cy="55" r="3.4"/><circle cx="75" cy="55" r="3.4"/><circle cx="85" cy="55" r="3.4"/><circle cx="95" cy="55" r="3.4"/><circle cx="105" cy="55" r="3.4"/><circle cx="115" cy="55" r="3.4"/><circle cx="125" cy="55" r="3.4"/><circle cx="135" cy="55" r="3.4"/><circle cx="145" cy="55" r="3.4"/><circle cx="155" cy="55" r="3.4"/><circle cx="165" cy="55" r="3.4"/><circle cx="175" cy="55" r="3.4"/><circle cx="185" cy="55" r="3.4"/><circle cx="195" cy="55" r="3.4"/><circle cx="205" cy="55" r="3.4"/><circle cx="215" cy="55" r="3.4"/><circle cx="225" cy="55" r="3.4"/><circle cx="235" cy="55" r="3.4"/><circle cx="245" cy="55" r="3.4"/><circle cx="255" cy="55" r="3.4"/><circle cx="265" cy="55" r="3.4"/><circle cx="275" cy="55" r="3.4"/><circle cx="285" cy="55" r="3.4"/><circle cx="295" cy="55" r="3.4"/><circle cx="305" cy="55" r="3.4"/><circle cx="315" cy="55" r="3.4"/><circle cx="325" cy="55" r="3.4"/><circle cx="335" cy="55" r="3.4"/><circle cx="345" cy="55" r="3.4"/><circle cx="355" cy="55" r="3.4"/><circle cx="365" cy="55" r="3.4"/><circle cx="375" cy="55" r="3.4"/><circle cx="385" cy="55" r="3.4"/><circle cx="395" cy="55" r="3.4"/><circle cx="405" cy="55" r="3.4"/><circle cx="415" cy="55" r="3.4"/><circle cx="425" cy="55" r="3.4"/><circle cx="435" cy="55" r="3.4"/><circle cx="445" cy="55" r="3.4"/><circle cx="455" cy="55" r="3.4"/><circle cx="465" cy="55" r="3.4"/><circle cx="475" cy="55" r="3.4"/><circle cx="485" cy="55" r="3.4"/><circle cx="495" cy="55" r="3.4"/><circle cx="5" cy="65" r="3.4"/><circle cx="15" cy="65" r="3.4"/><circle cx="25" cy="65" r="3.4"/><circle cx="35" cy="65" r="3.4"/><circle cx="45" cy="65" r="3.4"/><circle cx="55" cy="65" r="3.4"/><circle cx="65" cy="65" r="3.4"/><circle cx="75" cy="65" r="3.4"/><circle cx="85" cy="65" r="3.4"/><circle cx="95" cy="65" r="3.4"/><circle cx="105" cy="65" r="3.4"/><circle cx="115" cy="65" r="3.4"/><circle cx="125" cy="65" r="3.4"/><circle cx="135" cy="65" r="3.4"/><circle cx="145" cy="65" r="3.4"/><circle cx="155" cy="65" r="3.4"/><circle cx="165" cy="65" r="3.4"/><circle cx="175" cy="65" r="3.4"/><circle cx="185" cy="65" r="3.4"/><circle cx="195" cy="65" r="3.4"/><circle cx="205" cy="65" r="3.4"/><circle cx="215" cy="65" r="3.4"/><circle cx="225" cy="65" r="3.4"/><circle cx="235" cy="65" r="3.4"/><circle cx="245" cy="65" r="3.4"/><circle cx="255" cy="65" r="3.4"/><circle cx="265" cy="65" r="3.4"/><circle cx="275" cy="65" r="3.4"/><circle cx="285" cy="65" r="3.4"/><circle cx="295" cy="65" r="3.4"/><circle cx="305" cy="65" r="3.4"/><circle cx="315" cy="65" r="3.4"/><circle cx="325" cy="65" r="3.4"/><circle cx="335" cy="65" r="3.4"/><circle cx="345" cy="65" r="3.4"/><circle cx="355" cy="65" r="3.4"/><circle cx="365" cy="65" r="3.4"/><circle cx="375" cy="65" r="3.4"/><circle cx="385" cy="65" r="3.4"/><circle cx="395" cy="65" r="3.4"/><circle cx="405" cy="65" r="3.4"/><circle cx="415" cy="65" r="3.4"/><circle cx="425" cy="65" r="3.4"/><circle cx="435" cy="65" r="3.4"/><circle cx="445" cy="65" r="3.4"/><circle cx="455" cy="65" r="3.4"/><circle cx="465" cy="65" r="3.4"/><circle cx="475" cy="65" r="3.4"/><circle cx="485" cy="65" r="3.4"/><circle cx="495" cy="65" r="3.4"/><circle cx="5" cy="75" r="3.4"/><circle cx="15" cy="75" r="3.4"/><circle cx="25" cy="75" r="3.4"/><circle cx="35" cy="75" r="3.4"/><circle cx="45" cy="75" r="3.4"/><circle cx="55" cy="75" r="3.4"/><circle cx="65" cy="75" r="3.4"/><circle cx="75" cy="75" r="3.4"/><circle cx="85" cy="75" r="3.4"/><circle cx="95" cy="75" r="3.4"/><circle cx="105" cy="75" r="3.4"/><circle cx="115" cy="75" r="3.4"/><circle cx="125" cy="75" r="3.4"/><circle cx="135" cy="75" r="3.4"/><circle cx="145" cy="75" r="3.4"/><circle cx="155" cy="75" r="3.4"/><circle cx="165" cy="75" r="3.4"/><circle cx="175" cy="75" r="3.4"/><circle cx="185" cy="75" r="3.4"/><circle cx="195" cy="75" r="3.4"/><circle cx="205" cy="75" r="3.4"/><circle cx="215" cy="75" r="3.4"/><circle cx="225" cy="75" r="3.4"/><circle cx="235" cy="75" r="3.4"/><circle cx="245" cy="75" r="3.4"/><circle cx="255" cy="75" r="3.4"/><circle cx="265" cy="75" r="3.4"/><circle cx="275" cy="75" r="3.4"/><circle cx="285" cy="75" r="3.4"/><circle cx="295" cy="75" r="3.4"/><circle cx="305" cy="75" r="3.4"/><circle cx="315" cy="75" r="3.4"/><circle cx="325" cy="75" r="3.4"/><circle cx="335" cy="75" r="3.4"/><circle cx="345" cy="75" r="3.4"/><circle cx="355" cy="75" r="3.4"/><circle cx="365" cy="75" r="3.4"/><circle cx="375" cy="75" r="3.4"/><circle cx="385" cy="75" r="3.4"/><circle cx="395" cy="75" r="3.4"/><circle cx="405" cy="75" r="3.4"/><circle cx="415" cy="75" r="3.4"/><circle cx="425" cy="75" r="3.4"/><circle cx="435" cy="75" r="3.4"/><circle cx="445" cy="75" r="3.4"/><circle cx="455" cy="75" r="3.4"/><circle cx="465" cy="75" r="3.4"/><circle cx="475" cy="75" r="3.4"/><circle cx="485" cy="75" r="3.4"/><circle cx="495" cy="75" r="3.4"/><circle cx="5" cy="85" r="3.4"/><circle cx="15" cy="85" r="3.4"/><circle cx="25" cy="85" r="3.4"/><circle cx="35" cy="85" r="3.4"/><circle cx="45" cy="85" r="3.4"/><circle cx="55" cy="85" r="3.4"/><circle cx="65" cy="85" r="3.4"/><circle cx="75" cy="85" r="3.4"/><circle cx="85" cy="85" r="3.4"/><circle cx="95" cy="85" r="3.4"/><circle cx="105" cy="85" r="3.4"/><circle cx="115" cy="85" r="3.4"/><circle cx="125" cy="85" r="3.4"/><circle cx="135" cy="85" r="3.4"/><circle cx="145" cy="85" r="3.4"/><circle cx="155" cy="85" r="3.4"/><circle cx="165" cy="85" r="3.4"/><circle cx="175" cy="85" r="3.4"/><circle cx="185" cy="85" r="3.4"/><circle cx="195" cy="85" r="3.4"/><circle cx="205" cy="85" r="3.4"/><circle cx="215" cy="85" r="3.4"/><circle cx="225" cy="85" r="3.4"/><circle cx="235" cy="85" r="3.4"/><circle cx="245" cy="85" r="3.4"/><circle cx="255" cy="85" r="3.4"/><circle cx="265" cy="85" r="3.4"/><circle cx="275" cy="85" r="3.4"/><circle cx="285" cy="85" r="3.4"/><circle cx="295" cy="85" r="3.4"/><circle cx="305" cy="85" r="3.4"/><circle cx="315" cy="85" r="3.4"/><circle cx="325" cy="85" r="3.4"/><circle cx="335" cy="85" r="3.4"/><circle cx="345" cy="85" r="3.4"/><circle cx="355" cy="85" r="3.4"/><circle cx="365" cy="85" r="3.4"/><circle cx="375" cy="85" r="3.4"/><circle cx="385" cy="85" r="3.4"/><circle cx="395" cy="85" r="3.4"/><circle cx="405" cy="85" r="3.4"/><circle cx="415" cy="85" r="3.4"/><circle cx="425" cy="85" r="3.4"/><circle cx="435" cy="85" r="3.4"/><circle cx="445" cy="85" r="3.4"/><circle cx="455" cy="85" r="3.4"/><circle cx="465" cy="85" r="3.4"/><circle cx="475" cy="85" r="3.4"/><circle cx="485" cy="85" r="3.4"/><circle cx="495" cy="85" r="3.4"/><circle cx="5" cy="95" r="3.4"/><circle cx="15" cy="95" r="3.4"/><circle cx="25" cy="95" r="3.4"/><circle cx="35" cy="95" r="3.4"/><circle cx="45" cy="95" r="3.4"/><circle cx="55" cy="95" r="3.4"/><circle cx="65" cy="95" r="3.4"/><circle cx="75" cy="95" r="3.4"/><circle cx="85" cy="95" r="3.4"/><circle cx="95" cy="95" r="3.4"/><circle cx="105" cy="95" r="3.4"/><circle cx="115" cy="95" r="3.4"/><circle cx="125" cy="95" r="3.4"/><circle cx="135" cy="95" r="3.4"/><circle cx="145" cy="95" r="3.4"/><circle cx="155" cy="95" r="3.4"/><circle cx="165" cy="95" r="3.4"/><circle cx="175" cy="95" r="3.4"/><circle cx="185" cy="95" r="3.4"/><circle cx="195" cy="95" r="3.4"/><circle cx="205" cy="95" r="3.4"/><circle cx="215" cy="95" r="3.4"/><circle cx="225" cy="95" r="3.4"/><circle cx="235" cy="95" r="3.4"/><circle cx="245" cy="95" r="3.4"/><circle cx="255" cy="95" r="3.4"/><circle cx="265" cy="95" r="3.4"/><circle cx="275" cy="95" r="3.4"/><circle cx="285" cy="95" r="3.4"/><circle cx="295" cy="95" r="3.4"/><circle cx="305" cy="95" r="3.4"/><circle cx="315" cy="95" r="3.4"/><circle cx="325" cy="95" r="3.4"/><circle cx="335" cy="95" r="3.4"/><circle cx="345" cy="95" r="3.4"/><circle cx="355" cy="95" r="3.4"/><circle cx="365" cy="95" r="3.4"/><circle cx="375" cy="95" r="3.4"/><circle cx="385" cy="95" r="3.4"/><circle cx="395" cy="95" r="3.4"/><circle cx="405" cy="95" r="3.4"/><circle cx="415" cy="95" r="3.4"/><circle cx="425" cy="95" r="3.4"/><circle cx="435" cy="95" r="3.4"/><circle cx="445" cy="95" r="3.4"/><circle cx="455" cy="95" r="3.4"/><circle cx="465" cy="95" r="3.4"/><circle cx="475" cy="95" r="3.4"/><circle cx="485" cy="95" r="3.4"/><circle cx="495" cy="95" r="3.4"/><circle cx="5" cy="105" r="3.4"/><circle cx="15" cy="105" r="3.4"/><circle cx="25" cy="105" r="3.4"/><circle cx="35" cy="105" r="3.4"/><circle cx="45" cy="105" r="3.4"/><circle cx="55" cy="105" r="3.4"/><circle cx="65" cy="105" r="3.4"/><circle cx="75" cy="105" r="3.4"/><circle cx="85" cy="105" r="3.4"/><circle cx="95" cy="105" r="3.4"/><circle cx="105" cy="105" r="3.4"/><circle cx="115" cy="105" r="3.4"/><circle cx="125" cy="105" r="3.4"/><circle cx="135" cy="105" r="3.4"/><circle cx="145" cy="105" r="3.4"/><circle cx="155" cy="105" r="3.4"/><circle cx="165" cy="105" r="3.4"/><circle cx="175" cy="105" r="3.4"/><circle cx="185" cy="105" r="3.4"/><circle cx="195" cy="105" r="3.4"/><circle cx="205" cy="105" r="3.4"/><circle cx="215" cy="105" r="3.4"/><circle cx="225" cy="105" r="3.4"/><circle cx="235" cy="105" r="3.4"/><circle cx="245" cy="105" r="3.4"/><circle cx="255" cy="105" r="3.4"/><circle cx="265" cy="105" r="3.4"/><circle cx="275" cy="105" r="3.4"/><circle cx="285" cy="105" r="3.4"/><circle cx="295" cy="105" r="3.4"/><circle cx="305" cy="105" r="3.4"/><circle cx="315" cy="105" r="3.4"/><circle cx="325" cy="105" r="3.4"/><circle cx="335" cy="105" r="3.4"/><circle cx="345" cy="105" r="3.4"/><circle cx="355" cy="105" r="3.4"/><circle cx="365" cy="105" r="3.4"/><circle cx="375" cy="105" r="3.4"/><circle cx="385" cy="105" r="3.4"/><circle cx="395" cy="105" r="3.4"/><circle cx="405" cy="105" r="3.4"/><circle cx="415" cy="105" r="3.4"/><circle cx="425" cy="105" r="3.4"/><circle cx="435" cy="105" r="3.4"/><circle cx="445" cy="105" r="3.4"/><circle cx="455" cy="105" r="3.4"/><circle cx="465" cy="105" r="3.4"/><circle cx="475" cy="105" r="3.4"/><circle cx="485" cy="105" r="3.4"/><circle cx="495" cy="105" r="3.4"/><circle cx="5" cy="115" r="3.4"/><circle cx="15" cy="115" r="3.4"/><circle cx="25" cy="115" r="3.4"/><circle cx="35" cy="115" r="3.4"/><circle cx="45" cy="115" r="3.4"/><circle cx="55" cy="115" r="3.4"/><circle cx="65" cy="115" r="3.4"/><circle cx="75" cy="115" r="3.4"/><circle cx="85" cy="115" r="3.4"/><circle cx="95" cy="115" r="3.4"/><circle cx="105" cy="115" r="3.4"/><circle cx="115" cy="115" r="3.4"/><circle cx="125" cy="115" r="3.4"/><circle cx="135" cy="115" r="3.4"/><circle cx="145" cy="115" r="3.4"/><circle cx="155" cy="115" r="3.4"/><circle cx="165" cy="115" r="3.4"/><circle cx="175" cy="115" r="3.4"/><circle cx="185" cy="115" r="3.4"/><circle cx="195" cy="115" r="3.4"/><circle cx="205" cy="115" r="3.4"/><circle cx="215" cy="115" r="3.4"/><circle cx="225" cy="115" r="3.4"/><circle cx="235" cy="115" r="3.4"/><circle cx="245" cy="115" r="3.4"/><circle cx="255" cy="115" r="3.4"/><circle cx="265" cy="115" r="3.4"/><circle cx="275" cy="115" r="3.4"/><circle cx="285" cy="115" r="3.4"/><circle cx="295" cy="115" r="3.4"/><circle cx="305" cy="115" r="3.4"/><circle cx="315" cy="115" r="3.4"/><circle cx="325" cy="115" r="3.4"/><circle cx="335" cy="115" r="3.4"/><circle cx="345" cy="115" r="3.4"/><circle cx="355" cy="115" r="3.4"/><circle cx="365" cy="115" r="3.4"/><circle cx="375" cy="115" r="3.4"/><circle cx="385" cy="115" r="3.4"/><circle cx="395" cy="115" r="3.4"/><circle cx="405" cy="115" r="3.4"/><circle cx="415" cy="115" r="3.4"/><circle cx="425" cy="115" r="3.4"/><circle cx="435" cy="115" r="3.4"/><circle cx="445" cy="115" r="3.4"/><circle cx="455" cy="115" r="3.4"/><circle cx="465" cy="115" r="3.4"/><circle cx="475" cy="115" r="3.4"/><circle cx="485" cy="115" r="3.4"/><circle cx="495" cy="115" r="3.4"/><circle cx="5" cy="125" r="3.4"/><circle cx="15" cy="125" r="3.4"/><circle cx="25" cy="125" r="3.4"/><circle cx="35" cy="125" r="3.4"/><circle cx="45" cy="125" r="3.4"/><circle cx="55" cy="125" r="3.4"/><circle cx="65" cy="125" r="3.4"/><circle cx="75" cy="125" r="3.4"/><circle cx="85" cy="125" r="3.4"/><circle cx="95" cy="125" r="3.4"/><circle cx="105" cy="125" r="3.4"/><circle cx="115" cy="125" r="3.4"/><circle cx="125" cy="125" r="3.4"/><circle cx="135" cy="125" r="3.4"/><circle cx="145" cy="125" r="3.4"/><circle cx="155" cy="125" r="3.4"/><circle cx="165" cy="125" r="3.4"/><circle cx="175" cy="125" r="3.4"/><circle cx="185" cy="125" r="3.4"/><circle cx="195" cy="125" r="3.4"/><circle cx="205" cy="125" r="3.4"/><circle cx="215" cy="125" r="3.4"/><circle cx="225" cy="125" r="3.4"/><circle cx="235" cy="125" r="3.4"/><circle cx="245" cy="125" r="3.4"/><circle cx="255" cy="125" r="3.4"/><circle cx="265" cy="125" r="3.4"/><circle cx="275" cy="125" r="3.4"/><circle cx="285" cy="125" r="3.4"/><circle cx="295" cy="125" r="3.4"/><circle cx="305" cy="125" r="3.4"/><circle cx="315" cy="125" r="3.4"/><circle cx="325" cy="125" r="3.4"/><circle cx="335" cy="125" r="3.4"/><circle cx="345" cy="125" r="3.4"/><circle cx="355" cy="125" r="3.4"/><circle cx="365" cy="125" r="3.4"/><circle cx="375" cy="125" r="3.4"/><circle cx="385" cy="125" r="3.4"/><circle cx="395" cy="125" r="3.4"/><circle cx="405" cy="125" r="3.4"/><circle cx="415" cy="125" r="3.4"/><circle cx="425" cy="125" r="3.4"/><circle cx="435" cy="125" r="3.4"/><circle cx="445" cy="125" r="3.4"/><circle cx="455" cy="125" r="3.4"/><circle cx="465" cy="125" r="3.4"/><circle cx="475" cy="125" r="3.4"/><circle cx="485" cy="125" r="3.4"/><circle cx="495" cy="125" r="3.4"/><circle cx="5" cy="135" r="3.4"/><circle cx="15" cy="135" r="3.4"/><circle cx="25" cy="135" r="3.4"/><circle cx="35" cy="135" r="3.4"/><circle cx="45" cy="135" r="3.4"/><circle cx="55" cy="135" r="3.4"/><circle cx="65" cy="135" r="3.4"/><circle cx="75" cy="135" r="3.4"/><circle cx="85" cy="135" r="3.4"/><circle cx="95" cy="135" r="3.4"/><circle cx="105" cy="135" r="3.4"/><circle cx="115" cy="135" r="3.4"/><circle cx="125" cy="135" r="3.4"/><circle cx="135" cy="135" r="3.4"/><circle cx="145" cy="135" r="3.4"/><circle cx="155" cy="135" r="3.4"/><circle cx="165" cy="135" r="3.4"/><circle cx="175" cy="135" r="3.4"/><circle cx="185" cy="135" r="3.4"/><circle cx="195" cy="135" r="3.4"/><circle cx="205" cy="135" r="3.4"/><circle cx="215" cy="135" r="3.4"/><circle cx="225" cy="135" r="3.4"/><circle cx="235" cy="135" r="3.4"/><circle cx="245" cy="135" r="3.4"/><circle cx="255" cy="135" r="3.4"/><circle cx="265" cy="135" r="3.4"/><circle cx="275" cy="135" r="3.4"/><circle cx="285" cy="135" r="3.4"/><circle cx="295" cy="135" r="3.4"/><circle cx="305" cy="135" r="3.4"/><circle cx="315" cy="135" r="3.4"/><circle cx="325" cy="135" r="3.4"/><circle cx="335" cy="135" r="3.4"/><circle cx="345" cy="135" r="3.4"/><circle cx="355" cy="135" r="3.4"/><circle cx="365" cy="135" r="3.4"/><circle cx="375" cy="135" r="3.4"/><circle cx="385" cy="135" r="3.4"/><circle cx="395" cy="135" r="3.4"/><circle cx="405" cy="135" r="3.4"/><circle cx="415" cy="135" r="3.4"/><circle cx="425" cy="135" r="3.4"/><circle cx="435" cy="135" r="3.4"/><circle cx="445" cy="135" r="3.4"/><circle cx="455" cy="135" r="3.4"/><circle cx="465" cy="135" r="3.4"/><circle cx="475" cy="135" r="3.4"/><circle cx="485" cy="135" r="3.4"/><circle cx="495" cy="135" r="3.4"/><circle cx="5" cy="145" r="3.4"/><circle cx="15" cy="145" r="3.4"/><circle cx="25" cy="145" r="3.4"/><circle cx="35" cy="145" r="3.4"/><circle cx="45" cy="145" r="3.4"/><circle cx="55" cy="145" r="3.4"/><circle cx="65" cy="145" r="3.4"/><circle cx="75" cy="145" r="3.4"/><circle cx="85" cy="145" r="3.4"/><circle cx="95" cy="145" r="3.4"/><circle cx="105" cy="145" r="3.4"/><circle cx="115" cy="145" r="3.4"/><circle cx="125" cy="145" r="3.4"/><circle cx="135" cy="145" r="3.4"/><circle cx="145" cy="145" r="3.4"/><circle cx="155" cy="145" r="3.4"/><circle cx="165" cy="145" r="3.4"/><circle cx="175" cy="145" r="3.4"/><circle cx="185" cy="145" r="3.4"/><circle cx="195" cy="145" r="3.4"/><circle cx="205" cy="145" r="3.4"/><circle cx="215" cy="145" r="3.4"/><circle cx="225" cy="145" r="3.4"/><circle cx="235" cy="145" r="3.4"/><circle cx="245" cy="145" r="3.4"/><circle cx="255" cy="145" r="3.4"/><circle cx="265" cy="145" r="3.4"/><circle cx="275" cy="145" r="3.4"/><circle cx="285" cy="145" r="3.4"/><circle cx="295" cy="145" r="3.4"/><circle cx="305" cy="145" r="3.4"/><circle cx="315" cy="145" r="3.4"/><circle cx="325" cy="145" r="3.4"/><circle cx="335" cy="145" r="3.4"/><circle cx="345" cy="145" r="3.4"/><circle cx="355" cy="145" r="3.4"/><circle cx="365" cy="145" r="3.4"/><circle cx="375" cy="145" r="3.4"/><circle cx="385" cy="145" r="3.4"/><circle cx="395" cy="145" r="3.4"/><circle cx="405" cy="145" r="3.4"/><circle cx="415" cy="145" r="3.4"/><circle cx="425" cy="145" r="3.4"/><circle cx="435" cy="145" r="3.4"/><circle cx="445" cy="145" r="3.4"/><circle cx="455" cy="145" r="3.4"/><circle cx="465" cy="145" r="3.4"/><circle cx="475" cy="145" r="3.4"/><circle cx="485" cy="145" r="3.4"/><circle cx="495" cy="145" r="3.4"/><circle cx="5" cy="155" r="3.4"/><circle cx="15" cy="155" r="3.4"/><circle cx="25" cy="155" r="3.4"/><circle cx="35" cy="155" r="3.4"/><circle cx="45" cy="155" r="3.4"/><circle cx="55" cy="155" r="3.4"/><circle cx="65" cy="155" r="3.4"/><circle cx="75" cy="155" r="3.4"/><circle cx="85" cy="155" r="3.4"/><circle cx="95" cy="155" r="3.4"/><circle cx="105" cy="155" r="3.4"/><circle cx="115" cy="155" r="3.4"/><circle cx="125" cy="155" r="3.4"/><circle cx="135" cy="155" r="3.4"/><circle cx="145" cy="155" r="3.4"/><circle cx="155" cy="155" r="3.4"/><circle cx="165" cy="155" r="3.4"/><circle cx="175" cy="155" r="3.4"/><circle cx="185" cy="155" r="3.4"/><circle cx="195" cy="155" r="3.4"/><circle cx="205" cy="155" r="3.4"/><circle cx="215" cy="155" r="3.4"/><circle cx="225" cy="155" r="3.4"/><circle cx="235" cy="155" r="3.4"/><circle cx="245" cy="155" r="3.4"/><circle cx="255" cy="155" r="3.4"/><circle cx="265" cy="155" r="3.4"/><circle cx="275" cy="155" r="3.4"/><circle cx="285" cy="155" r="3.4"/><circle cx="295" cy="155" r="3.4"/><circle cx="305" cy="155" r="3.4"/><circle cx="315" cy="155" r="3.4"/><circle cx="325" cy="155" r="3.4"/><circle cx="335" cy="155" r="3.4"/><circle cx="345" cy="155" r="3.4"/><circle cx="355" cy="155" r="3.4"/><circle cx="365" cy="155" r="3.4"/><circle cx="375" cy="155" r="3.4"/><circle cx="385" cy="155" r="3.4"/><circle cx="395" cy="155" r="3.4"/><circle cx="405" cy="155" r="3.4"/><circle cx="415" cy="155" r="3.4"/><circle cx="425" cy="155" r="3.4"/><circle cx="435" cy="155" r="3.4"/><circle cx="445" cy="155" r="3.4"/><circle cx="455" cy="155" r="3.4"/><circle cx="465" cy="155" r="3.4"/><circle cx="475" cy="155" r="3.4"/><circle cx="485" cy="155" r="3.4"/><circle cx="495" cy="155" r="3.4"/><circle cx="5" cy="165" r="3.4"/><circle cx="15" cy="165" r="3.4"/><circle cx="25" cy="165" r="3.4"/><circle cx="35" cy="165" r="3.4"/><circle cx="45" cy="165" r="3.4"/><circle cx="55" cy="165" r="3.4"/><circle cx="65" cy="165" r="3.4"/><circle cx="75" cy="165" r="3.4"/><circle cx="85" cy="165" r="3.4"/><circle cx="95" cy="165" r="3.4"/><circle cx="105" cy="165" r="3.4"/><circle cx="115" cy="165" r="3.4"/><circle cx="125" cy="165" r="3.4"/><circle cx="135" cy="165" r="3.4"/><circle cx="145" cy="165" r="3.4"/><circle cx="155" cy="165" r="3.4"/><circle cx="165" cy="165" r="3.4"/><circle cx="175" cy="165" r="3.4"/><circle cx="185" cy="165" r="3.4"/><circle cx="195" cy="165" r="3.4"/><circle cx="205" cy="165" r="3.4"/><circle cx="215" cy="165" r="3.4"/><circle cx="225" cy="165" r="3.4"/><circle cx="235" cy="165" r="3.4"/><circle cx="245" cy="165" r="3.4"/><circle cx="255" cy="165" r="3.4"/><circle cx="265" cy="165" r="3.4"/><circle cx="275" cy="165" r="3.4"/><circle cx="285" cy="165" r="3.4"/><circle cx="295" cy="165" r="3.4"/><circle cx="305" cy="165" r="3.4"/><circle cx="315" cy="165" r="3.4"/><circle cx="325" cy="165" r="3.4"/><circle cx="335" cy="165" r="3.4"/><circle cx="345" cy="165" r="3.4"/><circle cx="355" cy="165" r="3.4"/><circle cx="365" cy="165" r="3.4"/><circle cx="375" cy="165" r="3.4"/><circle cx="385" cy="165" r="3.4"/><circle cx="395" cy="165" r="3.4"/><circle cx="405" cy="165" r="3.4"/><circle cx="415" cy="165" r="3.4"/><circle cx="425" cy="165" r="3.4"/><circle cx="435" cy="165" r="3.4"/><circle cx="445" cy="165" r="3.4"/><circle cx="455" cy="165" r="3.4"/><circle cx="465" cy="165" r="3.4"/><circle cx="475" cy="165" r="3.4"/><circle cx="485" cy="165" r="3.4"/><circle cx="495" cy="165" r="3.4"/><circle cx="5" cy="175" r="3.4"/><circle cx="15" cy="175" r="3.4"/><circle cx="25" cy="175" r="3.4"/><circle cx="35" cy="175" r="3.4"/><circle cx="45" cy="175" r="3.4"/><circle cx="55" cy="175" r="3.4"/><circle cx="65" cy="175" r="3.4"/><circle cx="75" cy="175" r="3.4"/><circle cx="85" cy="175" r="3.4"/><circle cx="95" cy="175" r="3.4"/><circle cx="105" cy="175" r="3.4"/><circle cx="115" cy="175" r="3.4"/><circle cx="125" cy="175" r="3.4"/><circle cx="135" cy="175" r="3.4"/><circle cx="145" cy="175" r="3.4"/><circle cx="155" cy="175" r="3.4"/><circle cx="165" cy="175" r="3.4"/><circle cx="175" cy="175" r="3.4"/><circle cx="185" cy="175" r="3.4"/><circle cx="195" cy="175" r="3.4"/><circle cx="205" cy="175" r="3.4"/><circle cx="215" cy="175" r="3.4"/><circle cx="225" cy="175" r="3.4"/><circle cx="235" cy="175" r="3.4"/><circle cx="245" cy="175" r="3.4"/><circle cx="255" cy="175" r="3.4"/><circle cx="265" cy="175" r="3.4"/><circle cx="275" cy="175" r="3.4"/><circle cx="285" cy="175" r="3.4"/><circle cx="295" cy="175" r="3.4"/><circle cx="305" cy="175" r="3.4"/><circle cx="315" cy="175" r="3.4"/><circle cx="325" cy="175" r="3.4"/><circle cx="335" cy="175" r="3.4"/><circle cx="345" cy="175" r="3.4"/><circle cx="355" cy="175" r="3.4"/><circle cx="365" cy="175" r="3.4"/><circle cx="375" cy="175" r="3.4"/><circle cx="385" cy="175" r="3.4"/><circle cx="395" cy="175" r="3.4"/><circle cx="405" cy="175" r="3.4"/><circle cx="415" cy="175" r="3.4"/><circle cx="425" cy="175" r="3.4"/><circle cx="435" cy="175" r="3.4"/><circle cx="445" cy="175" r="3.4"/><circle cx="455" cy="175" r="3.4"/><circle cx="465" cy="175" r="3.4"/><circle cx="475" cy="175" r="3.4"/><circle cx="485" cy="175" r="3.4"/><circle cx="495" cy="175" r="3.4"/><circle cx="5" cy="185" r="3.4"/><circle cx="15" cy="185" r="3.4"/><circle cx="25" cy="185" r="3.4"/><circle cx="35" cy="185" r="3.4"/><circle cx="45" cy="185" r="3.4"/><circle cx="55" cy="185" r="3.4"/><circle cx="65" cy="185" r="3.4"/><circle cx="75" cy="185" r="3.4"/><circle cx="85" cy="185" r="3.4"/><circle cx="95" cy="185" r="3.4"/><circle cx="105" cy="185" r="3.4"/><circle cx="115" cy="185" r="3.4"/><circle cx="125" cy="185" r="3.4"/><circle cx="135" cy="185" r="3.4"/><circle cx="145" cy="185" r="3.4"/><circle cx="155" cy="185" r="3.4"/><circle cx="165" cy="185" r="3.4"/><circle cx="175" cy="185" r="3.4"/><circle cx="185" cy="185" r="3.4"/><circle cx="195" cy="185" r="3.4"/><circle cx="205" cy="185" r="3.4"/><circle cx="215" cy="185" r="3.4"/><circle cx="225" cy="185" r="3.4"/><circle cx="235" cy="185" r="3.4"/><circle cx="245" cy="185" r="3.4"/><circle cx="255" cy="185" r="3.4"/><circle cx="265" cy="185" r="3.4"/><circle cx="275" cy="185" r="3.4"/><circle cx="285" cy="185" r="3.4"/><circle cx="295" cy="185" r="3.4"/><circle cx="305" cy="185" r="3.4"/><circle cx="315" cy="185" r="3.4"/><circle cx="325" cy="185" r="3.4"/><circle cx="335" cy="185" r="3.4"/><circle cx="345" cy="185" r="3.4"/><circle cx="355" cy="185" r="3.4"/><circle cx="365" cy="185" r="3.4"/><circle cx="375" cy="185" r="3.4"/><circle cx="385" cy="185" r="3.4"/><circle cx="395" cy="185" r="3.4"/><circle cx="405" cy="185" r="3.4"/><circle cx="415" cy="185" r="3.4"/><circle cx="425" cy="185" r="3.4"/><circle cx="435" cy="185" r="3.4"/><circle cx="445" cy="185" r="3.4"/><circle cx="455" cy="185" r="3.4"/><circle cx="465" cy="185" r="3.4"/><circle cx="475" cy="185" r="3.4"/><circle cx="485" cy="185" r="3.4"/><circle cx="495" cy="185" r="3.4"/><circle cx="5" cy="195" r="3.4"/><circle cx="15" cy="195" r="3.4"/><circle cx="25" cy="195" r="3.4"/><circle cx="35" cy="195" r="3.4"/><circle cx="45" cy="195" r="3.4"/><circle cx="55" cy="195" r="3.4"/><circle cx="65" cy="195" r="3.4"/><circle cx="75" cy="195" r="3.4"/><circle cx="85" cy="195" r="3.4"/><circle cx="95" cy="195" r="3.4"/><circle cx="105" cy="195" r="3.4"/><circle cx="115" cy="195" r="3.4"/><circle cx="125" cy="195" r="3.4"/><circle cx="135" cy="195" r="3.4"/><circle cx="145" cy="195" r="3.4"/><circle cx="155" cy="195" r="3.4"/><circle cx="165" cy="195" r="3.4"/><circle cx="175" cy="195" r="3.4"/><circle cx="185" cy="195" r="3.4"/><circle cx="195" cy="195" r="3.4"/><circle cx="205" cy="195" r="3.4"/><circle cx="215" cy="195" r="3.4"/><circle cx="225" cy="195" r="3.4"/><circle cx="235" cy="195" r="3.4"/><circle cx="245" cy="195" r="3.4"/><circle cx="255" cy="195" r="3.4"/><circle cx="265" cy="195" r="3.4"/><circle cx="275" cy="195" r="3.4"/><circle cx="285" cy="195" r="3.4"/><circle cx="295" cy="195" r="3.4"/><circle cx="305" cy="195" r="3.4"/><circle cx="315" cy="195" r="3.4"/><circle cx="325" cy="195" r="3.4"/><circle cx="335" cy="195" r="3.4"/><circle cx="345" cy="195" r="3.4"/><circle cx="355" cy="195" r="3.4"/><circle cx="365" cy="195" r="3.4"/><circle cx="375" cy="195" r="3.4"/><circle cx="385" cy="195" r="3.4"/><circle cx="395" cy="195" r="3.4"/><circle cx="405" cy="195" r="3.4"/><circle cx="415" cy="195" r="3.4"/><circle cx="425" cy="195" r="3.4"/><circle cx="435" cy="195" r="3.4"/><circle cx="445" cy="195" r="3.4"/><circle cx="455" cy="195" r="3.4"/><circle cx="465" cy="195" r="3.4"/><circle cx="475" cy="195" r="3.4"/><circle cx="485" cy="195" r="3.4"/><circle cx="495" cy="195" r="3.4"/></svg>
       <figcaption>
         هزار نقطه؛ <b>۳۵ تای آن پررنگ است</b>. این یعنی سه و نیم درصد.
-        در تاریخِ ثبت‌شده، هیچ خیزشی که این نسبت از جمعیت را به‌طور فعال و پیوسته به میدان آورده
-        باشد شکست نخورده است. <b>این یک مشاهدهٔ آماری است، نه قانون.</b>
+        در داده‌های ۱۹۰۰ تا ۲۰۰۶، هر خیزشی که در اوجش این نسبت از جمعیت را به میدان آورد به هدفش رسید. خودِ پژوهشگر بعدها دو استثنا هم گزارش کرد: برونئی (۱۹۶۲) و بحرین (۲۰۱۱). <b>این یک مشاهدهٔ آماری است، نه قانون.</b> <a href="https://www.hks.harvard.edu/centers/carr/publications/questions-answers-and-some-cautionary-updates-regarding-35-rule">منبع: چنووث، ۲۰۲۰</a>
       </figcaption>
     </figure>
   </div>
@@ -200,363 +505,14 @@ footer.site{display:none!important}
     </div>
 
     <figure class="fig">
-      <div class="cbar"><div class="row"><b>آستانهٔ مشاهده‌شده</b><div class="trk"><i style="width:35%;background:#B07A22"></i></div><b>۳٫۵٪</b></div></div>
+      <div class="gaps" role="img" aria-label="فاصلهٔ موج‌ها از ۷۲ سال به دو تا چهار سال رسیده است"><div><span>قدیمی‌ترین فاصله</span><i style="width:100%"></i><b>۷۲ سال</b></div><div><span>فاصله‌های اخیر</span><i style="width:5.5%"></i><b>۲ تا ۴ سال</b></div></div>
       <figcaption>
         از مشروطه تا امروز، <b>فاصلهٔ میانِ موج‌های اعتراضی کوتاه‌تر شده</b> — از ۷۲ سال به دو تا چهار سال.
         این خودش یک داده است: چیزی در حال انباشته‌شدن است، حتی وقتی هر موج «شکست» می‌خورد.
       </figcaption>
     </figure>
   </div>
-</div></section>
-
-<section class="blk" id="who"><div class="wrap">
-  <h2 id="ds-s3">قدمِ تو</h2>
-  <p class="lede">پایین، برای هر جور آدمی یک کارت هست. هر کارت می‌گوید <b>پژوهش دربارهٔ نقشِ تو چه می‌گوید</b>،
-    و بعد چند کارِ مشخص. برای هشت گروهی که خطرشان بالاست، عمداً هیچ کاری پیشنهاد نشده است. در بقیه، کارها از کم‌خطر به پرخطر مرتب شده‌اند. لازم نیست همه‌شان را بکنید؛
-    لازم نیست هیچ‌کدام را بکنید.</p>
-
-  <div class="chips">
-    <a href="#kasb">کاسب و بازاری</a>
-    <a href="#kargar">کارگر</a>
-    <a href="#moallem">معلم</a>
-    <a href="#darman">کادرِ درمان</a>
-    <a href="#daneshjoo">دانشجو</a>
-    <a href="#ranande">راننده</a>
-    <a href="#karmand">کارمندِ دولت</a>
-    <a href="#niroo">سرباز و نیروی امنیتی</a>
-    <a href="#pooldar">کسی که پول دارد</a>
-    <a href="#faghir">کسی که دستش تنگ است</a>
-    <a href="#bisavad">کسی که خواندن برایش سخت است</a>
-    <a href="#khanedar">زنِ خانه</a>
-    <a href="#rohani">اهلِ منبر و مسجد</a>
-    <a href="#vakil">وکیل و حقوق‌دان</a>
-    <a href="#honar">هنرمند و نویسنده</a>
-    <a href="#mohajer">مهاجر و خارج‌نشین</a>
-    <a href="#motekhases">متخصص و تحصیل‌کرده</a>
-    <a href="#eqtesad">اقتصاددان و حسابدار</a>
-    <a href="#mohandes">مهندسِ آب و برق</a>
-    <a href="#bohran">امدادگر</a>
-    <a href="#fanavar">برنامه‌نویس</a>
-    <a href="#maddkar">روان‌شناس و مددکار</a>
-    <a href="#natars">کسی که نمی‌خواهد یا می‌ترسد</a>
-  </div>
-
-  <div class="steps">
-
-    <article id="kasb">
-      <h3 class="who">کاسب و بازاری</h3>
-      <p class="lev">در <b>مشروطه</b> و در <b>۵۷</b>، بستنِ بازار یکی از دو سه چیزی بود که واقعاً کار کرد.
-        دلیلش ساده است: کرکرهٔ بسته را نمی‌شود بازداشت کرد، و پولِ نیامده را نمی‌شود بازگرداند.</p>
-      <ol>
-        <li>بدانید کدام همسایه‌ها با شما می‌بندند. همین دانستن، خودش نصفِ کار است.</li>
-        <li>یک ساعت زودتر بستن هم بستن است، و انکارش آسان‌تر.</li>
-        <li>کوچک شروع کنید: یک راسته، نه یک شهر. تاریخ می‌گوید موج از راسته شروع می‌شود.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-bazaar-lever"><span class="tp t2">ردهٔ ۲</span>bazaar-lever</a><a href="data.html#c-tobacco"><span class="tp t2">ردهٔ ۲</span>tobacco</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین تا متوسط</span>
-    </article>
-
-    <article id="kargar">
-      <h3 class="who">کارگر — به‌ویژه نفت، گاز، پتروشیمی، بندر</h3>
-      <p class="lev">این را باید بی‌تعارف گفت: در ۵۷، آنچه کمرِ دولت را شکست تظاهراتِ خیابان نبود،
-        <b>اعتصابِ نفت</b> بود. پژوهش‌های گذار هم همین را می‌گویند — جایی که پولِ حکومت از آن می‌آید،
-        اهرمِ اصلی آنجاست.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-oil-strike-57"><span class="tp t2">ردهٔ ۲</span>oil-strike-57</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="moallem">
-      <h3 class="who">معلم</h3>
-      <p class="lev">شوراهای صنفیِ معلمان در ده سال گذشته <b>پیوسته‌ترین تشکلِ سازمان‌یافتهٔ ایران</b> بوده‌اند.
-        و یافتهٔ کدیور مهم است: <b>جنبش‌های طولانی و سازمان‌یافته دموکراسیِ بادوام‌تری می‌سازند
-        تا خیزش‌های کوتاهِ انفجاری.</b> شما از قبل ساختار دارید — بیشترِ مردم ندارند.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-kadivar-durability"><span class="tp t2">ردهٔ ۲</span>kadivar-durability</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="darman">
-      <h3 class="who">پرستار، پزشک، کادرِ درمان</h3>
-      <p class="lev">بیمارستان جایی است که خشونت <b>قابلِ انکار نیست</b>. و ادبیاتِ عدالتِ انتقالی
-        یک چیز را روشن می‌گوید: <b>آنچه امروز ثبت شود، تعیین می‌کند فردا چه عدالتی ممکن است.</b>
-        پرونده‌ای که ساخته نشود، بعداً ساخته نمی‌شود.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-transitional-justice"><span class="tp t2">ردهٔ ۲</span>transitional-justice</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="daneshjoo">
-      <h3 class="who">دانشجو</h3>
-      <p class="lev">صادقانه: <b>جنبشِ دانشجویی به‌تنهایی هرگز در ایران حکومتی را عوض نکرده.</b>
-        ۷۸ و ۸۸ و ۱۴۰۱ همه شروعِ درخشان داشتند و به‌تنهایی ماندند. ارزشِ واقعیِ دانشگاه
-        <b>علامت‌دهی</b> است — به بقیه نشان می‌دهد که تنها نیستند.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-student-movement"><span class="tp t2">ردهٔ ۲</span>student-movement ⚑</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="ranande">
-      <h3 class="who">راننده — کامیون، تاکسی، اتوبوس، پیک</h3>
-      <p class="lev">اعتصاب‌های کامیون‌داران در ۱۳۹۷ و ۱۳۹۸ از مؤثرترین حرکت‌های یک دههٔ اخیر بودند،
-        به یک دلیلِ ساختاری: <b>پخش‌بودن</b>. سرکوبِ یک کارخانه آسان است؛ سرکوبِ ده هزار راننده
-        در ده هزار جادهٔ مختلف نه.</p>
-      <ol>
-        <li>پخش‌بودن، سپرِ شماست. تجمع نکنید تا سرکوب‌پذیر شوید.</li>
-        <li>«ماشین خراب است» یک جملهٔ کاملاً قانونی است.</li>
-        <li>شما شبکهٔ خبررسانیِ بین‌شهری هستید — این نقش را دست‌کم نگیرید.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-truckers"><span class="tp t2">ردهٔ ۲</span>truckers</a></p>
-      <span class="tag lo">خطرِ نسبی: متوسط</span>
-    </article>
-
-    <article id="karmand">
-      <h3 class="who">کارمندِ دولت</h3>
-      <p class="lev">دولت با ساختمان و مهر کار نمی‌کند؛ با این کار می‌کند که <b>هر روز صبح آدم‌ها سرِ کار می‌آیند
-        و کارها را انجام می‌دهند</b>. ادبیاتِ مقاومتِ مدنی به این می‌گوید «عدمِ همکاریِ اداری» —
-        و می‌گوید تقریباً غیرقابلِ‌مجازات است، چون شبیهِ کندیِ معمولیِ اداره است.</p>
-      <ol>
-        <li>دقیقاً طبقِ آیین‌نامه کار کنید. هیچ اداره‌ای با اجرای کاملِ آیین‌نامه‌اش کار نمی‌کند.</li>
-        <li>ابتکارِ داوطلبانه را متوقف کنید. آنچه وظیفهٔ رسمی‌تان نیست، نکنید.</li>
-        <li>هیچ‌چیز ننویسید که بعداً علیهِ کسی استفاده شود.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-admin-noncooperation"><span class="tp t2">ردهٔ ۲</span>admin-noncooperation</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="niroo">
-      <h3 class="who">سرباز، پلیس، نیروی امنیتی</h3>
-      <p class="lev">این کارت مهم‌ترینِ این صفحه است و بی‌تعارف نوشته شده. همهٔ پژوهش‌ها روی یک چیز
-        هم‌نظرند: <b>تعیین‌کننده‌ترین تصمیمِ هر خیزش، تصمیمِ کسی است که اسلحه دستش است.</b>
-        نه تصمیمِ خیابان.</p>
-      <p class="lev">و نکتهٔ دوم که کمتر گفته می‌شود: <b>ریزش تقریباً هیچ‌وقت قهرمانانه و علنی نیست.</b>
-        در بیشترِ موارد ساکت است — دیر رسیدن، بالا گرفتن، ندیدن، مریض شدن.
-        هیچ‌کس از شما نمی‌خواهد قهرمان شوید.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-defection"><span class="tp t2">ردهٔ ۲</span>defection</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا — و فقط خودتان می‌دانید چقدر</span>
-    </article>
-
-    <article id="pooldar">
-      <h3 class="who">کسی که پول دارد</h3>
-      <p class="lev">ادبیاتِ گذار می‌گوید <b>ریزشِ نخبگانِ اقتصادی</b> یکی از نشانه‌های اصلیِ پایانِ یک نظام است.
-        اما نکتهٔ عملی‌تر این است: در گزارش‌های حقوقِ بشری، <b>بیشترین اثر به‌ازای هر ریال،
-        در دفاعِ حقوقی و نگه‌داشتنِ خانوادهٔ زندانی است</b> — نه در تبلیغات.</p>
-      <ol>
-        <li>هزینهٔ وکیل برای کسی که وکیل ندارد.</li>
-        <li>خرجِ خانه‌ای که نان‌آورش زندان است. این ساده‌ترین و مؤثرترین کارِ ممکن است.</li>
-        <li>سرمایه را نبردن، خودش یک تصمیم است — و اقتصادِ محل را سرِ پا نگه می‌دارد.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-elite-split"><span class="tp t2">ردهٔ ۲</span>elite-split ⚑</a></p>
-      <span class="tag lo">خطرِ نسبی: متوسط</span>
-    </article>
-
-    <article id="faghir">
-      <h3 class="who">کسی که دستش تنگ است</h3>
-      <p class="lev">رک بگویم: شما بیشترین خطر و کمترین پشتوانه را دارید، و هیچ صفحه‌ای حق ندارد
-        برای شما تعیینِ‌تکلیف کند. اما یافتهٔ کدیور را بخوانید: <b>جنبش‌هایی دوام آورده‌اند
-        که شبکهٔ روزمرهٔ کمکِ متقابل داشته‌اند</b>، نه آن‌هایی که فقط شورِ خیابان داشتند.
-        این کارِ کوچک نیست؛ این همان چیزی است که یک حرکت را زنده نگه می‌دارد.</p>
-      <ol>
-        <li>بدانید در کوچهٔ شما امشب نانِ چه کسی کم است.</li>
-        <li>صندوقِ کوچکِ محلی — همان که در ایران همیشه بوده و اسمِ سیاسی هم ندارد.</li>
-        <li>ماندن و سالم ماندن، خودش سهم است. هرکس که فردا هست، بخشی از فرداست.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-kadivar-durability"><span class="tp t2">ردهٔ ۲</span>kadivar-durability</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="bisavad">
-      <h3 class="who">کسی که خواندن و نوشتن برایش سخت است</h3>
-      <p class="lev">این کارت معمولاً در چنین متن‌هایی نوشته نمی‌شود، و باید نوشته شود.
-        <b>حرفِ دهان‌به‌دهان قدیمی‌ترین رسانه است و تنها رسانه‌ای که نمی‌شود در آن جست‌وجو کرد.</b>
-        هیچ سامانه‌ای نمی‌تواند حرفی را که در حیاط زده شده بایگانی کند.</p>
-      <ol>
-        <li>آنچه با چشمِ خودتان دیده‌اید را <b>دقیق</b> تعریف کنید — نه بیشتر، نه کمتر. دقت، اعتبار می‌سازد.</li>
-        <li>آنچه می‌دانید دروغ است را تکرار نکنید. نشر ندادن هم یک کار است.</li>
-        <li>از کسی که به شما اعتماد دارد بخواهید برایتان بلند بخواند. همین صفحه دکمهٔ «برایم بخوان» دارد.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-literacy"><span class="tp t1">ردهٔ ۱</span>literacy</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="khanedar">
-      <h3 class="who">زنِ خانه</h3>
-      <p class="lev">خانه جایی است که آن «پنهان‌کردنِ حرف» اولین بار می‌شکند. پژوهشِ کدیور دربارهٔ ۱۴۰۱
-        این را با داده نشان می‌دهد: <b>یکی از ماندگارترین تغییرات، جابه‌جاییِ قدرتِ چانه‌زنی
-        داخلِ خودِ خانه بود</b> — نه در خیابان.</p>
-      <ol>
-        <li>گفتنِ حرفِ واقعی سرِ سفره. این دقیقاً همان سازوکار است، نه استعاره.</li>
-        <li>بچه‌ای که در خانه راست شنیده، بیرون دروغ را می‌شناسد.</li>
-        <li>زن‌های محل، شبکه‌اند. همیشه بوده‌اند.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-home-bargaining"><span class="tp t2">ردهٔ ۲</span>home-bargaining</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="rohani">
-      <h3 class="who">اهلِ منبر، مسجد، هیئت</h3>
-      <p class="lev">این کارت هم معمولاً حذف می‌شود و نباید بشود. از نظرِ تاریخی،
-        <b>مخالفتِ روحانی با حکومتِ دینی از هر نقدِ بیرونی برای آن گران‌تر تمام شده</b>،
-        چون مشروعیتش را در زمینِ خودش می‌زند.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-montazeri-1989"><span class="tp t2">ردهٔ ۲</span>montazeri-1989</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="vakil">
-      <h3 class="who">وکیل و حقوق‌دان</h3>
-      <p class="lev">ادبیاتِ عدالتِ انتقالی — الستر، هاینر، تایتل — روی یک نکته اصرار دارد:
-        <b>پرونده‌هایی که امروز ساخته می‌شود، سقفِ عدالتِ فردا را تعیین می‌کند.</b>
-        هر آنچه ثبت نشود، بعداً قابلِ اثبات نیست، هر حکومتی هم که بیاید.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-transitional-justice"><span class="tp t2">ردهٔ ۲</span>transitional-justice</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="honar">
-      <h3 class="who">هنرمند، نویسنده، موزیسین</h3>
-      <p class="lev">اگر مسئله این است که همه فکر می‌کنند تنهایند، پس <b>چیزی که این را می‌شکند
-        یک علامتِ عمومیِ غیرقابلِ‌انکار است</b> — چیزی که همه هم‌زمان ببینند و بدانند بقیه هم دیده‌اند.
-        یک ترانه دقیقاً همین کار را می‌کند و برای همین از یک بیانیه خطرناک‌تر است.</p>
-      <p class="no-step"><b>اینجا عمداً هیچ کاری پیشنهاد نمی‌شود.</b> خطر این جایگاه بالاست و یک صفحهٔ عمومی نمی‌تواند وضع شما را بسنجد. یافتهٔ بالا فقط برای دانستن است، نه دعوت به کار.</p>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-common-knowledge"><span class="tp t2">ردهٔ ۲</span>common-knowledge</a></p>
-      <span class="tag hi">خطرِ نسبی: بالا</span>
-    </article>
-
-    <article id="mohajer">
-      <h3 class="who">مهاجر و خارج‌نشین</h3>
-      <p class="lev">این را باید کمی ناخوشایند نوشت: پژوهش می‌گوید <b>فشارِ بیرونی به‌ندرت تغییر می‌سازد
-        و گاهی حرکتِ داخل را بی‌اعتبار می‌کند.</b> اما همان پژوهش می‌گوید دیاسپورا در چند کارِ مشخص
-        واقعاً مؤثر است — و آن کارها تصمیم‌گرفتن برای داخل نیست.</p>
-      <ol>
-        <li>مستندسازی و بایگانی. آنچه اینجا نگه داشته می‌شود، آنجا پاک می‌شود.</li>
-        <li>پولِ رسیده به خانوادهٔ زندانی — سنجیده‌ترین کاری که از بیرون می‌شود کرد.</li>
-        <li>زیرساختِ فنی: عبور از فیلتر، آینهٔ سایت‌ها، نگه‌داشتنِ راهِ ارتباط.</li>
-        <li>و یکی از سخت‌ترین‌ها: تعیینِ‌تکلیف نکردن برای کسی که هزینه را او می‌دهد.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-external-support"><span class="tp t2">ردهٔ ۲</span>external-support</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="motekhases">
-      <h3 class="who">متخصص و تحصیل‌کرده</h3>
-      <p class="lev">همایون کاتوزیان به ایران می‌گوید «<b>جامعهٔ کوتاه‌مدت</b>»: هر دوره از صفر شروع می‌کند،
-        چون دانشِ نهادی منتقل نمی‌شود. یعنی قدمِ شما ممکن است <b>خسته‌کننده‌ترین کارِ ممکن</b> باشد
-        و در عین حال از همه ماندگارتر.</p>
-      <ol>
-        <li>بنویسید یک وزارتخانه، یک بیمارستان، یک شبکهٔ برق <b>واقعاً</b> چطور کار می‌کند.</li>
-        <li>عدد و سند را جایی نگه دارید که با یک نفر از بین نرود.</li>
-        <li>ترجمهٔ همین ادبیات به فارسیِ ساده — بیشترِ این کتاب‌ها هرگز ترجمه نشده‌اند.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-grad-unemployment"><span class="tp t3">ردهٔ ۳</span>grad-unemployment</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="eqtesad">
-      <h3 class="who">اقتصاددان، حسابدار، اهلِ بانک و بودجه</h3>
-      <p class="lev">برآوردِ همین پروژه می‌گوید گسستِ سریع و بی‌برنامه با <b>افتِ ۱۵ تا ۲۵ درصدیِ تولید</b> همراه است. بخشِ بزرگی از این هزینه به روزهای اول برمی‌گردد: حقوقی که پرداخت نمی‌شود و پولی که فرو می‌ریزد. کارِ شما این است که آن روزها از پیش فکرشده باشد.</p>
-      <ol>
-        <li>عددِ واقعی را نگه دارید: آنچه در کارتان می‌بینید و در آمارِ رسمی نیست.</li>
-        <li>یک صفحه بنویسید: در نهادِ شما، برای اینکه حقوق‌ها سرِ ماه پرداخت شود، چه چیزی نباید از کار بیفتد.</li>
-        <li>اقتصاد را به زبانِ ساده برای اطرافیانتان توضیح بدهید. ترس از «روزِ بعد» بیشتر ترس از سفرهٔ خالی است.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-cost-rupture"><span class="tp t3">ردهٔ ۳</span>cost-rupture</a><a href="data.html#c-inflation"><span class="tp t3">ردهٔ ۳</span>inflation</a></p>
-      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#econ">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="mohandes">
-      <h3 class="who">مهندس و تکنیسینِ آب، برق، گاز و مخابرات</h3>
-      <p class="lev">در عراقِ ۲۰۰۳ دولت را <b>خالی شدنِ یک‌بارهٔ دستگاه</b> از بین برد. شبکه‌ای که شما سرپا نگه می‌دارید همان چیزی است که نمی‌گذارد روزِ بعد به هرج‌ومرج برسد. ماندنِ شما سرِ کار، خودش قدم است.</p>
-      <ol>
-        <li>بدانید شبکهٔ شما بدونِ کدام آدم‌ها و کدام قطعه‌ها می‌خوابد.</li>
-        <li>آنچه فقط در سرِ شماست به یک همکارِ مطمئن یاد بدهید.</li>
-        <li>برای خودتان روشن کنید: اگر دستور از بالا قطع شد، اولویتِ اول بیمارستان و آب است.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-iraq-2003"><span class="tp t2">ردهٔ ۲</span>iraq-2003</a></p>
-      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#energy">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="bohran">
-      <h3 class="who">امدادگر، آتش‌نشان، هلال‌احمری، کوهنورد</h3>
-      <p class="lev">پژوهش می‌گوید دموکراسی‌هایی دوام آورده‌اند که از دلِ <b>سازمان‌یافتگیِ طولانی</b> بیرون آمده‌اند، نه از یک روزِ پرشور. شما از معدود کسانی هستید که بلدند آدم‌ها را در لحظهٔ سخت سازمان بدهند.</p>
-      <ol>
-        <li>کمک‌های اولیه را به پنج نفر در محله یاد بدهید.</li>
-        <li>بدانید در محله‌تان چه کسی پزشک است و نزدیک‌ترین بیمارستان کجاست.</li>
-        <li>برای روزِ شلوغ فکر کنید: جمعیتِ شاد هم می‌تواند خطرناک باشد. راهِ آمبولانس باید باز بماند.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-kadivar-durability"><span class="tp t2">ردهٔ ۲</span>kadivar-durability</a></p>
-      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#crisis">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="fanavar">
-      <h3 class="who">برنامه‌نویس، اهلِ شبکه و امنیت</h3>
-      <p class="lev">برای هماهنگی، دانستن کافی نیست؛ هر کس باید بداند که بقیه هم می‌دانند. ابزارِ این <b>دانشِ مشترک</b> را شما می‌سازید و نگه می‌دارید. ولی اولین کارِ شما ساختن نیست، محافظت است.</p>
-      <ol>
-        <li>به سه نفرِ نزدیکتان کمک کنید تلفنشان را امن‌تر کنند، با راهنمای نهادهای متخصص، نه با سلیقهٔ خودتان.</li>
-        <li>ابزارِ امنیتیِ خانگی نسازید و پخش نکنید. ابزارِ آزموده‌نشده از نبودِ ابزار خطرناک‌تر است.</li>
-        <li>اگر چیزی می‌سازید، کمترین دادهٔ ممکن را از آدم‌ها نگه دارد.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-common-knowledge"><span class="tp t2">ردهٔ ۲</span>common-knowledge</a></p>
-      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#dev">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین تا متوسط</span>
-    </article>
-
-    <article id="maddkar">
-      <h3 class="who">روان‌شناس، مشاور، مددکار</h3>
-      <p class="lev">ادبیاتِ عدالتِ انتقالی می‌گوید آنچه در زمانِ سرکوب حفظ شود، دامنهٔ انتخابِ فردا را می‌سازد. بخشی از آن، <b>حافظهٔ آدم‌هاست</b>، و شما کنارِ آن حافظه می‌نشینید: زخمی که شنیده نشود، فردا به انتقام بدل می‌شود.</p>
-      <ol>
-        <li>همان کاری را بکنید که بلدید: شنیدن.</li>
-        <li>رازداری را محکم‌تر از همیشه نگه دارید. پرونده‌ای که لو برود از نبودِ پرونده بدتر است.</li>
-        <li>از حالا فکر کنید: کسی که هم آسیب دیده و هم بخشی از دستگاه بوده، فردا چه راهی پیشِ پا دارد.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-transitional-justice"><span class="tp t2">ردهٔ ۲</span>transitional-justice</a></p>
-      <p class="basis"><span>ادامه:</span><a href="https://maryamjaberi.github.io/daneshsara/sakht/work.html#mind">مسئله‌های این تخصص در میزِ کارِ دانش‌سرا</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-    <article id="natars">
-      <h3 class="who">کسی که نمی‌خواهد، یا می‌ترسد</h3>
-      <p class="lev">این کارت جدی است، تعارف نیست. <b>همان قاعدهٔ ۳٫۵ درصد یعنی ۹۶٫۵ درصد شرکت نکردند</b>
-        — و آن خیزش‌ها باز هم به نتیجه رسیدند. نخواستن خیانت نیست، و ترس عقلانی است
-        وقتی مردم واقعاً اعدام می‌شوند.</p>
-      <ol>
-        <li>هیچ‌کاری نکردن یک انتخابِ مشروع است و این صفحه آن را محترم می‌شمارد.</li>
-        <li>نکردنِ کارِ بد، خودش کار است: گزارش ندادن، تکرار نکردن، امضا نکردن.</li>
-        <li>زنده و شاغل و سرِ پا ماندن، سهمِ شما در هر فردایی است.</li>
-      </ol>
-      <p class="basis"><span>پشتوانه در میزِ داده:</span><a href="data.html#c-rule-35-inverse"><span class="tp t1">ردهٔ ۱</span>rule-35-inverse</a></p>
-      <span class="tag lo">خطرِ نسبی: پایین</span>
-    </article>
-
-  </div>
-</div></section>
-
-<section class="blk" id="khatar"><div class="wrap">
-  <h2 id="ds-s4">خطر — این بخش را رد نکنید</h2>
-  <div class="warn">
-    <h3>این صفحه وضعِ شما را نمی‌داند</h3>
-    <p>همین حالا در ایران مردم اعدام می‌شوند. گزارش‌های سازمان ملل از ادامهٔ اجرای احکام
-      زیر سایهٔ جنگ خبر می‌دهند. این یک بحثِ نظری نیست.</p>
-    <ul>
-      <li>هر عددی که بالا خواندید، <b>میانگینِ ۳۲۳ مورد در صد سال</b> است. شما یک نفرید در یک کوچه.
-        میانگین برای شما تصمیم نمی‌گیرد.</li>
-      <li><b>قدمی که شما را از میدان حذف کند، قدم نیست.</b> در همهٔ این پژوهش‌ها، آنچه نتیجه می‌دهد
-        تداوم است، نه یک حرکتِ بزرگِ یک‌باره.</li>
-      <li>در بیشترِ مواردِ ثبت‌شده، آنچه به آدم‌ها آسیب زده نه شجاعت، که <b>تلفن</b> بوده.</li>
-      <li>این صفحه عمداً <b>هیچ توصیهٔ امنیتیِ فنی نمی‌کند</b>. توصیهٔ بدِ امنیتی از نبودِ توصیه خطرناک‌تر است.
-        برای این کار سراغِ نهادهای متخصص بروید — مثل خطِ کمکِ امنیتِ دیجیتالِ Access Now
-        یا راهنمای Surveillance Self-Defense بنیاد EFF.</li>
-      <li>هیچ‌کس — نه این سایت، نه هیچ کانالی، نه هیچ‌کس در خارج — حق ندارد برای شما تعیین کند
-        چه ریسکی بپذیرید.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="کسانی-که-با-این-صفحه-مخالفاند" class="blk"><div class="wrap">
+</div></section><section data-sm-step="مخالفان این صفحه" id="کسانی-که-با-این-صفحه-مخالفاند" class="blk"><div class="wrap">
   <h2 id="ds-s5">کسانی که با این صفحه مخالف‌اند</h2>
   <p class="lede">اگر فقط دلایلِ موافق را می‌آوردیم، این تبلیغ بود نه تحلیل.
     این‌ها جدی‌ترین نقدهای علمی به چیزی است که بالا خواندید.</p>
@@ -595,9 +551,7 @@ footer.site{display:none!important}
       <span class="by">اریکا چنووث، کارهای متأخر</span>
     </article>
   </div>
-</div></section>
-
-<section id="کوچکترین-قدم-ممکن" class="blk"><div class="wrap">
+</div></section><section data-sm-step="کوچک‌ترین قدم" id="کوچکترین-قدم-ممکن" class="blk"><div class="wrap">
   <h2 id="ds-s6">کوچک‌ترین قدمِ ممکن</h2>
   <div class="two">
     <div>
@@ -614,18 +568,20 @@ footer.site{display:none!important}
         بقیه‌اش — تعداد، زمان، سازمان — بعد از این می‌آید.
       </p>
       <div class="cta" style="margin-top:22px">
-        <a class="main" href="library.html">کتابخانه — همهٔ منابع</a>
-        <a href="game.html#naghd">میزِ نقد</a>
+        <a class="main" href="data.html#tab-library">کتابخانه — همهٔ منابع</a>
+        <a href="../transitions.html#tab-critique">نقد مخالفان</a>
         <a href="#who">برگرد به کارت‌ها</a>
       </div>
     </div>
-    <div class="side"><div data-art="crowd" style="height:210px"></div>
+    <div class="side"><svg class="dotg" viewBox="0 0 80 30" role="img" aria-label="از ۲۴ نفر ۶ نفر حرفشان را بلند گفته‌اند"><circle cx="5" cy="5" r="3.4" class="on"/><circle cx="15" cy="5" r="3.4" class="on"/><circle cx="25" cy="5" r="3.4" class="on"/><circle cx="35" cy="5" r="3.4" class="on"/><circle cx="45" cy="5" r="3.4" class="on"/><circle cx="55" cy="5" r="3.4" class="on"/><circle cx="65" cy="5" r="3.4"/><circle cx="75" cy="5" r="3.4"/><circle cx="5" cy="15" r="3.4"/><circle cx="15" cy="15" r="3.4"/><circle cx="25" cy="15" r="3.4"/><circle cx="35" cy="15" r="3.4"/><circle cx="45" cy="15" r="3.4"/><circle cx="55" cy="15" r="3.4"/><circle cx="65" cy="15" r="3.4"/><circle cx="75" cy="15" r="3.4"/><circle cx="5" cy="25" r="3.4"/><circle cx="15" cy="25" r="3.4"/><circle cx="25" cy="25" r="3.4"/><circle cx="35" cy="25" r="3.4"/><circle cx="45" cy="25" r="3.4"/><circle cx="55" cy="25" r="3.4"/><circle cx="65" cy="25" r="3.4"/><circle cx="75" cy="25" r="3.4"/></svg>
       <p style="font-size:.83rem;color:var(--s-muted);line-height:1.8;margin-top:10px">
         بیست‌وچهار نفر، همه یک چیز در سر. شش نفر آن را بلند گفته‌اند.
         بقیه فکر می‌کنند در اقلیت‌اند.</p>
     </div>
   </div>
 </div></section>
+</main>
+
 
 <script>
 /* خواندنِ بلندِ صفحه — برای کسی که خواندن برایش سخت است.
@@ -653,6 +609,7 @@ footer.site{display:none!important}
               " .steps li, .warn h3, .warn p, .warn li, .stat .lbl";
     var out = [], els = document.querySelectorAll(sel);
     for (var i = 0; i < els.length; i++) {
+      if (!els[i].offsetParent) continue; /* فقط همین بخش و همین کارت */
       var t = (els[i].textContent || "").replace(/\s+/g, " ").trim();
       if (t) out.push(t);
     }
@@ -694,32 +651,19 @@ document.addEventListener("click",function(e){
   if(a){e.preventDefault();var b=document.getElementById("tb-menu");if(b)b.click();}
 });
 </script>
-<nav data-ds="after" style="font:inherit;margin:2.2rem 0 0;padding:1rem 1.1rem;border-radius:12px;line-height:1.9;border:1px solid color-mix(in srgb, currentColor 26%, transparent);background:color-mix(in srgb, currentColor 6%, transparent)"><b>بعد از این</b><br><a href="roles.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">میز مافیای ایران</a> <span style="opacity:.6">(بعدی در همین بخش)</span> <a href="game.html" style="color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb, currentColor 45%, transparent)">متنِ کامل بازی</a> <span style="opacity:.6">(قبلی)</span><br><span style="opacity:.6;font-size:.85em">بخش: پَرِ سیمرغ · متن اصلی · آخرین بررسی: 2026-11-24</span></nav>
-<section class="wrap" id="ds-story-finale" style="padding:26px 0 42px">
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
-    <a class="chip on" href="../../sakht/fields.html">۱۵ صندلی تخصصی روز بعد (لایهٔ ۴) ←</a>
-    <a class="chip" href="../../core/hamyari.html">همیاری امروز و سفرهٔ محله ←</a>
-    <a class="chip" href="../birds.html">سازندهٔ هستهٔ ۵ نفره ←</a>
-    <a class="chip" href="en/gam.html">English Version</a>
-  </div>
-  <div data-ds-shelf data-scope="soc" data-title="منابع و متخصصانِ کنش مدنی و ایمنی شهروندی"></div>
-</section>
-<script src="../../core/lib-shelf.js" defer></script>
+
 <script>
+/* یک کارت در هر لحظه؛ نشانی کارت همان است که بود (#moallem و…) */
 (function(){
-  const who = document.getElementById("who");
-  if (!who) return;
-  const bar = document.createElement("div");
-  bar.className = "filters";
-  bar.innerHTML = '<input type="search" id="gamSearch" placeholder="جست‌وجوی شغل یا قشر (مثلاً معلم، کاسب، دانشجو، مهاجر، پزشک…)" aria-label="جست‌وجوی کارت">';
-  who.insertBefore(bar, who.children[2] || who.firstChild);
-  const inp = document.getElementById("gamSearch");
-  inp.addEventListener("input", () => {
-    const q = inp.value.trim().toLowerCase();
-    who.querySelectorAll("article[id], .card[id], details[id]").forEach(el => {
-      el.style.display = (!q || el.textContent.toLowerCase().includes(q)) ? "" : "none";
-    });
-  });
+  var cards=[].slice.call(document.querySelectorAll("#who .steps article")), pick=document.getElementById("pick"), hint=document.getElementById("pickHint");
+  function show(){
+    var id=location.hash.slice(1), hit=cards.some(function(c){return c.id===id});
+    if(!hit && id && document.querySelector(".one")) return;
+    cards.forEach(function(c){c.classList.toggle("one",c.id===id)});
+    pick.querySelectorAll("a").forEach(function(a){a.toggleAttribute("aria-current",a.hash==="#"+id)});
+    hint.hidden=hit;
+  }
+  addEventListener("hashchange",show); show();
 })();
 </script>
 <script id="sm-shell-js" src="../simorgh-shell.js" defer></script>

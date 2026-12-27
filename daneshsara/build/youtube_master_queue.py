@@ -3,10 +3,10 @@
   - All 19 rendered Persian .mp4 films from daneshsara/film/ (Claude's interactive films)
   - All 7 Daneshsara Cinema episodes from core/cinema/youtube-queue.json
 Applies Daneshsara's Zero-Yellow Constitution (clean scientific tags, exact Daneshsara links,
-clinical/crisis boundary notes, and Week 1–2 scientific A/B cadence: 2 Shorts/day in Week 1,
-testing 2 vs 3 Shorts/day in Week 2).
+clinical/crisis boundary notes). Cadence: 2 Shorts/day in Weeks 1-2 while social vs personal videos are
+compared (core/cinema/lenses.json, YOUTUBE_OS law 7); 3/day is tested from Week 3.
 Run: python daneshsara/build/youtube_master_queue.py"""
-import json, os
+import datetime, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(HERE + '/..')
@@ -59,6 +59,35 @@ def clean_tags(tags, extra=()):
             out.append(t)
     return out[:10]
 
+def when(it):
+    t = it.get('publishedAt') or it.get('scheduledFor')
+    return datetime.datetime.fromisoformat(t.replace('Z', '+00:00')) if t else None
+
+def by_lens(items, pairs):
+    """ترتیب صف: اول منتشرشده و زمان‌بندی‌شده، بعد هر روز یک اجتماعی و یک فردی (جفتش، اگر آماده باشد). نوبت صبح و شب یک روز در میان جابه‌جا می‌شود."""
+    fixed = sorted((i for i in items if when(i)), key=when)
+    wait = [i for i in items if not when(i) and i['status'] == 'queued']
+    rest = [i for i in items if not when(i) and i['status'] != 'queued']
+    mate = {p['social']: p['personal'] for p in pairs}
+    rank = {p['social']: n for n, p in enumerate(pairs)}
+    social = sorted((i for i in wait if i['lens'] == 'social'), key=lambda i: rank.get(i['slug'], 99))
+    personal = [i for i in wait if i['lens'] == 'personal']
+    held = {mate.get(i['slug']) for i in social}
+    done = {mate.get(i['slug']) for i in fixed}            # جفتِ ویدیوهایی که منتشر شده‌اند زودتر بیاید
+    have = {i['slug'] for i in items}
+    later = {p['personal'] for p in pairs if p['social'] not in have}   # جفتِ ویدیویی که هنوز ساخته نشده، دیرتر بیاید
+    personal.sort(key=lambda i: 0 if i['slug'] in done else 2 if i['slug'] in later else 1)
+    out = []
+    for n, a in enumerate(social):
+        b = next((i for i in personal if i['slug'] == mate.get(a['slug'])), None) or next((i for i in personal if i['slug'] not in held), None)
+        if b: personal.remove(b)
+        out += [x for x in ((a, b) if n % 2 == 0 else (b, a)) if x]
+    out += personal
+    for n in range(1, len(out) - 1):                       # دو سبک یکسان پشت سر هم نیاید (STYLE_BIBLE بخش ۱)
+        if out[n].get('style') and out[n].get('style') == out[n - 1].get('style') and out[n]['lens'] == out[n + 1]['lens']:
+            out[n], out[n + 1] = out[n + 1], out[n]
+    return fixed, out, rest
+
 def main():
     yt19 = json.load(open(os.path.join(HERE, 'films', 'youtube.json'), encoding='utf-8'))
     meta19 = json.load(open(os.path.join(HERE, 'films', 'meta.json'), encoding='utf-8'))['films']
@@ -71,6 +100,8 @@ def main():
         f[0]: p + ('' if '#' not in f[2] or ' ' in f[2] else f[2])
         for p, v in places19['pages'].items() for f in v
     }
+
+    LENS = json.load(open(os.path.join(R, 'core', 'cinema', 'lenses.json'), encoding='utf-8'))
 
     # Preserve already-published status if master queue exists
     out_path = os.path.join(R, 'core', 'cinema', 'master-youtube-queue.json')
@@ -157,6 +188,7 @@ def main():
             'artReady': ep.get('artReady', False),
             'durationSec': ep.get('durationSec', 35),
             'topic': 'psy',
+            'style': json.load(open(os.path.join(R, 'core', 'cinema', 'episodes', f'{slug}.json'), encoding='utf-8'))['style'],
             'playlistKey': SLUG_PLAYLIST.get(slug, 'brain'),
             'playlistId': PLAYLIST_IDS[SLUG_PLAYLIST.get(slug, 'brain')],
             'playlistTitle': PLAYLISTS[SLUG_PLAYLIST.get(slug, 'brain')],
@@ -179,24 +211,23 @@ def main():
 
     items += craft_items
 
-    # Assign Week 1 (2/day: 12:30 & 21:30 Tehran = 10:00 & 19:00 Europe/Amsterdam) & Week 2 (A/B 2 vs 3/day)
-    w1_slots_ir = ['12:30', '21:30']
-    w1_slots_cet = ['10:00', '19:00']
-    w2_slots_ir = ['11:00', '17:00', '21:30']
-    w2_slots_cet = ['08:30', '14:30', '19:00']
+    for it in items: it['lens'] = 'social' if it['slug'] in LENS['social'] else 'personal'
+    fixed, wait, rest = by_lens(items, LENS['pairs'])
 
-    for i, it in enumerate(items):
-        if i < 14:
-            it['plannedWeek'] = 1
-            it['plannedDayOffset'] = i // 2
-            it['plannedSlotTehran'] = w1_slots_ir[i % 2]
-            it['plannedSlotCET'] = w1_slots_cet[i % 2]
-        else:
-            j = i - 14
-            it['plannedWeek'] = 2
-            it['plannedDayOffset'] = 7 + (j // 3)
-            it['plannedSlotTehran'] = w2_slots_ir[j % 3]
-            it['plannedSlotCET'] = w2_slots_cet[j % 3]
+    # Weeks 1-2: 2/day (12:30 & 21:30 Tehran = 10:00 & 19:00 Europe/Amsterdam). From Week 3: test 3/day.
+    # Day 0 = the day of the channel's first video; waiting videos start the day after the last scheduled one.
+    two, three = [('12:30', '10:00'), ('21:30', '19:00')], [('11:00', '08:30'), ('17:00', '14:30'), ('21:30', '19:00')]
+    day = (when(fixed[-1]).date() - when(fixed[0]).date()).days + 1 if fixed else 0
+    slot = 0
+    for it in fixed + rest:
+        for k in ('plannedWeek', 'plannedDayOffset', 'plannedSlotTehran', 'plannedSlotCET'): it.pop(k, None)
+    for it in wait:
+        slots = two if day < 14 else three
+        it['plannedWeek'], it['plannedDayOffset'] = day // 7 + 1, day
+        it['plannedSlotTehran'], it['plannedSlotCET'] = slots[slot]
+        slot += 1
+        if slot == len(slots): day, slot = day + 1, 0
+    items = fixed + wait + rest
 
     payload = {
         'version': 1,
@@ -204,7 +235,8 @@ def main():
         'playlists': {k: {'id': PLAYLIST_IDS[k], 'title': PLAYLISTS[k]} for k in PLAYLISTS},
         'strategy': {
             'week1Cadence': '2 Shorts/day (12:30 & 21:30 Tehran / 10:00 & 19:00 Europe/Amsterdam) — prevents seed-audience cannibalization on a fresh 0-sub channel',
-            'week2Cadence': 'A/B test 3 Shorts/day (11:00, 17:00, 21:30 Tehran) vs Week 1 retention-weighted reach',
+            'week2Cadence': '2 Shorts/day: one social + one personal, swapping morning and night every other day (YOUTUBE_OS law 7)',
+            'week3Cadence': 'A/B test 3 Shorts/day (11:00, 17:00, 21:30 Tehran) vs 2/day, only after the lens test has 6 videos per lens',
             'dailyReport': 'Every day at 21:00 Europe/Amsterdam (23:30 Tehran) — channel + playlist-level analytics and comment digest',
             'weeklyCritique': 'Every Sunday 20:00 CET (22:30 Tehran) — full analytics + playlist breakdown + content critique + meta-thinking critique'
         },
@@ -213,6 +245,9 @@ def main():
             'readyMp4': sum(1 for x in items if x['readyMp4']),
             'cinemaPendingExport': sum(1 for x in items if not x['readyMp4']),
             'published': sum(1 for x in items if x.get('status') == 'published'),
+            'scheduled': sum(1 for x in items if x.get('status') == 'scheduled'),
+            'queuedSocial': sum(1 for x in wait if x['lens'] == 'social'),
+            'queuedPersonal': sum(1 for x in wait if x['lens'] == 'personal'),
         },
         'items': items,
     }

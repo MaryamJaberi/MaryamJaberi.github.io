@@ -1,6 +1,6 @@
 # Project Status — Earth Through Time / Chrono Atlas + Tabar wiki (`earth-through-time-new`)
 
-Last verified: 2026-12-04 (against `main` at `8cee414`; counts taken by loading the data files, not from older docs)
+Last verified: 2026-12-27 (against `main` at `ed7fee3` plus the fixes in the same pull request; counts taken by loading the data files, not from older docs)
 
 ## What It Is
 
@@ -37,18 +37,34 @@ A plain HTML/JavaScript teaching site with no build step (`index.html`, `app.js`
 - **Tabar gaps:** 63 articles carry an explicit `gaps` list (72 open items in total), plus 9 site-wide gaps in `WIKI.extraGaps`. Among them: 7 Iranian sites named in the podcast that still have no article (Qaleh Kord, Do-Ashkaft, Garmrud, Qobeh, Lali, Varvasi, Darband), ROAD date tables that failed to download, and Persian translations / Dr. Vahdati Nasab's own books not yet in hand. There is no fixed "planned article" total; the gaps page is the plan.
 - **Library:** 39 of 56 library entries are listed but not in hand (`have` not true).
 - **Tabar is released in small versions for review** (decision in [docs/project-brief.fa.md](docs/project-brief.fa.md)); version ۰٫۶ asks Maryam two open questions (generation length, real tool photos) in `tabar/data/wiki7.js`.
-- **AI Studio bridge** (`.github/workflows/aistudio-sync.yml` ↔ `MaryamJaberi/Atlas-studio`) is off until the repository variable `AISTUDIO_REPO` is set (per [AGENTS.md](AGENTS.md); not verified from here).
-- **Three myth atlases imported from Maryam's computer** sit on separate branches, not on `main`: `import/global-myth-atlas`, `import/global-narrative-atlas`, `import/iran-earth-myth-atlas`. They are pending a merge decision, which is handled in a separate MERGE_PROPOSALS document. Nothing from them is part of this site yet.
+- **AI Studio bridge** (`.github/workflows/aistudio-sync.yml` ↔ `MaryamJaberi/Atlas-studio`) is off. The variable `AISTUDIO_REPO` is set, but every run failed at checkout (missing or invalid `AISTUDIO_SYNC_TOKEN`; last failure 2026-12-22) and the workflow is now disabled by hand. `Atlas-studio` holds only its initial commit. Nothing on this site depends on it.
+- **Three myth atlases imported from Maryam's computer** sit on separate branches, not on `main`: `import/global-myth-atlas`, `import/global-narrative-atlas`, `import/iran-earth-myth-atlas`. Decided 2026-12-04: they become a separate project, the Myth Atlas ([GOALS.md](GOALS.md#decisions-2026-12-04)). Its repository does not exist yet. Meanwhile an Iran-centred myth atlas is live and edited in the portfolio repo ([`iran-myth-atlas/`](https://github.com/MaryamJaberi/MaryamJaberi.github.io/tree/main/iran-myth-atlas), 130 stories). It links to this atlas and to Tabar; nothing here links back.
 
 ## Known Bugs / Security Notes
 
 - **No secrets found** (scan on 2026-12-04 for API-key, token and password patterns). `prototype/.env.example` holds placeholders only (`GEMINI_API_KEY="MY_GEMINI_API_KEY"`); `.env*` and key files are in `.gitignore`. Rules: [SECURITY.md](SECURITY.md).
 - `prototype/package.json` depends on `@google/genai`; if the prototype is ever built, the key must come from an environment variable ([prototype/README.md](prototype/README.md)).
-- From the last external test run (18 Nov 2026, scripts in the portfolio repo `tests/`): era buttons are hard to reach at 390 px width; era dates not yet checked against the International Chronostratigraphic Chart.
+- **Phone, 390 px (browser test 2026-12-27):** no JavaScript errors and no sideways scroll on any of the 32 stops (Persian and English) or on 154 Tabar routes. The Next button reaches all 32 stops; tapping the ribbon reaches 31, because neighbouring dots overlap. Still open from issue #19: the buttons are 33 px high, below its 44 px target.
+- **Language buttons** on the atlas had no styling (tiny white boxes); fixed 2026-12-27.
+- **Facts corrected 2026-12-27:** formal status of the Anthropocene (rejected in 2024), people in North America before the glacial maximum (White Sands footprints), Gondwana colliding with Laurussia rather than Laurasia, animal domestication, the Cambrian age on the Earth clock, the count of AADR samples from Iran (149), and a few Tabar labels.
+- **Contradictions inside Tabar that need a source, not yet settled:** Mousterian range (300–40 thousand years in `wiki.js`, 160–40 in `wiki7.js`); Denisovan share in Papuans (4–6% in `wiki.js`, 3–5% in `wiki5.js`); the date range for the main exit from Africa.
+- The photo at the 90-million-year stop is the T. rex "Sue", an animal that lived about 20 million years later (`media.js`).
 - The prototype UI claims "28 periods and 98 documented events" but `IRAN_DYNASTIES_DATA` holds 9 dynasties; that figure must not be carried over ([prototype/README.md](prototype/README.md)).
 - Doc drift fixed on 2026-12-04: README said Tabar had 62 articles and 22 people; the data now has 124 and 47.
 - `tabar/archive.html` is 3.3 MB and `tabar/data/aadr.js` 1.1 MB, both loaded as single files — likely slow on mobile (not measured).
 - No automated tests live in this repo.
+
+## Timeline Dates (GOALS success criterion 1)
+
+Checked 2026-12-27. All 32 labels are consistent with the reference; none had to change.
+
+| Stops | Checked against | Result |
+|---|---|---|
+| `ediacaran`, `cambrian`, `devonian`, `carboniferous`, `permian`, `end-permian`, `jurassic`, `cretaceous`, `kpg`, `eocene` | ICS International Chronostratigraphic Chart, boundary ages as of v2026/06 (source opened) | 10 / 10 inside the stated period or on the boundary (for `ediacaran` only the upper boundary was checked) |
+| `hominins-split`, `australopiths`, `erectus-out`, `neanderthal-world`, `neolithic` | Published studies and museum or survey pages (source opened) | 5 / 5 consistent; 7 mya for the human–chimpanzee split is one value in a debated range |
+| The other 17: `big-bang`, `earth-forms`, `archean-life`, `great-oxidation`, `columbia`, `rodinia`, `sapiens-spread`, `lgm`, `younger-dryas`, `holocene`, `antiquity`, `scientific-revolution`, `darwin`, `present`, `plus10`, `plus100`, `plus1000` | General knowledge only; no source opened | No conflict seen; a named reference per stop is still needed |
+
+So the criterion stands at **15 / 32 with a named reference**, not 32 / 32.
 
 ## Tech Stack
 
@@ -80,4 +96,4 @@ Data credits to cite when reusing: p3k14c (Bird et al. 2022), AADR v66.p1 (Malli
 
 - Atlas: https://maryamjaberi.github.io/earth-through-time/
 - Tabar: https://maryamjaberi.github.io/earth-through-time/tabar/
-- Not reachable from the verification sandbox on 2026-12-04 (network blocked); the published copy was confirmed as files in the portfolio repo (`earth-through-time/` folder, last updated 2026-12-04).
+- Not opened live during the 2026-12-27 check; the tests ran on a local copy of this repo. The published copy is the `earth-through-time/` folder in the portfolio repo.

@@ -67,12 +67,12 @@
      wiki: "younger-dryas"},
     {after: "younger-dryas", id: "neolithic", yearLabel: "10,000 years ago", shortLabel: "10 kya", title: "First Farmers of the Zagros and the Levant", epoch: "Early Holocene", category: "humans", map: "modern",
      climate: "The Holocene warms and stabilizes.", geology: "Coasts approach modern shapes.",
-     plants: "Wheat and barley cultivated at sites like Chogha Golan.", animals: "Goats herded at Ganj Dareh in the Zagros; sheep, cattle, and pigs follow.",
+     plants: "Wheat and barley cultivated at sites like Chogha Golan.", animals: "Goats herded at Ganj Dareh in the Zagros; sheep, cattle, and pigs are also being domesticated across the Fertile Crescent.",
      humans: "Permanent villages; the Zagros is one of the hearths of farming.", scienceThen: "Re-study of Ganj Dareh goat bones dated herding to about 10,000 years ago.",
      sources: "Ganj Dareh; Chogha Golan; Ali Kosh.", uncertainty: "Domestication was a long process in several places.",
      titleFa: "نخستین کشاورزان زاگرس و لوانت", yearLabelFa: "۱۰ هزار سال پیش", epochFa: "هولوسن پیشین",
      climateFa: "هولوسن گرم و پایدار می‌شود.", geologyFa: "خط ساحل‌ها به شکل امروز نزدیک می‌شوند.",
-     plantsFa: "گندم و جو در محوطه‌هایی مثل چغاگلان کشت می‌شوند.", animalsFa: "بز در گنج‌دره در زاگرس گله‌داری می‌شود؛ گوسفند، گاو و خوک در پی آن.",
+     plantsFa: "گندم و جو در محوطه‌هایی مثل چغاگلان کشت می‌شوند.", animalsFa: "بز در گنج‌دره در زاگرس گله‌داری می‌شود؛ گوسفند، گاو و خوک هم در هلال حاصلخیز اهلی می‌شوند.",
      humansFa: "روستاهای پایدار؛ زاگرس یکی از کانون‌های کشاورزی است.", scienceThenFa: "بازبینی استخوان‌های بز گنج‌دره گله‌داری را حدود ۱۰ هزار سال پیش نشان داد.",
      wiki: "neolithic"}
   ];

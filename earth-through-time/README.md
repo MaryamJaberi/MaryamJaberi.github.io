@@ -36,22 +36,23 @@ Nothing from the live site was replaced. See [prototype/README.md](prototype/REA
 
 ## Honest limits
 
-This is not an archive of every national history or science book. It is a classified synthesis in American English from widely used reconstructions (ICS geologic time scale, paleogeography in the spirit of Scotese / Torsvik and Cocks, paleobiology, history of biology). Maps are schematic teaching drawings.
+This is not an archive of every national history or science book. It is a classified synthesis in American English (with Persian text for every stop) from widely used reconstructions (ICS geologic time scale, paleogeography in the spirit of Scotese / Torsvik and Cocks, paleobiology, history of biology). Maps are schematic teaching drawings.
 
 ## Tests
 
-No automated tests live in this repo; it is tested from outside (crawler and user-path scripts in the portfolio repo, `tests/`). Last run, 18 Nov 2026: time jump, humans layer and playback work; slider now labelled; archive contrast fixed. Open issues are tracked in [STATUS.md → Known Bugs](STATUS.md#known-bugs--security-notes).
+No automated tests live in this repo; it is tested from outside (crawler and user-path scripts in the portfolio repo, `tests/`). Last scripted run there: 18 Nov 2026. A separate browser check on 27 Dec 2026 (desktop and 390 px) found no JavaScript errors and no sideways scroll. Open issues are tracked in [STATUS.md → Known Bugs](STATUS.md#known-bugs--security-notes).
 
 ## Project docs
 
 | Doc | What it is |
 |---|---|
-| [STATUS.md](STATUS.md) | What works, what is half-done, known bugs, data locations, counts (last verified 2026-12-04) |
+| [STATUS.md](STATUS.md) | What works, what is half-done, known bugs, data locations, counts (last verified 2026-12-27) |
 | [GOALS.md](GOALS.md) | Goals (approved 2026-12-04) |
 | [ROADMAP.md](ROADMAP.md) | Milestones and issues with effort estimates |
 | [docs/project-brief.fa.md](docs/project-brief.fa.md) | Maryam's brief (Persian): goal, firm decisions, sources, next step |
 | [docs/claude-code-prompt.md](docs/claude-code-prompt.md) | Copy-paste starting prompt for Claude Code sessions (Persian) |
 | [prototype/README.md](prototype/README.md) | The React prototype: what it contributed, two caveats (Persian) |
+| [PARTNERS.md](PARTNERS.md) | Partner-role card (Persian): no partner needed now |
 | [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) | Rules for every AI tool working on this repo |
 | [SECURITY.md](SECURITY.md) | Security and privacy rules |
 

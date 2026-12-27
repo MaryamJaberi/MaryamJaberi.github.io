@@ -7,7 +7,7 @@
 - مخزن اصلی و منبع حقیقت: `MaryamJaberi/earth-through-time-new`، شاخهٔ `main`.
 - Google AI Studio مخزن جداگانهٔ خودش را دارد: `MaryamJaberi/Atlas-studio`. گردش‌کار `.github/workflows/aistudio-sync.yml` هر ۳۰ دقیقه آن را با این مخزن همگام می‌کند:
   تغییر AI Studio → PR با شاخهٔ `from-aistudio`؛ و `main` این مخزن → `main` مخزن AI Studio.
-  تا وقتی متغیر `AISTUDIO_REPO` در تنظیمات این مخزن ساخته نشده، این پل خاموش است.
+  وضعیت ۲۷ دسامبر ۲۰۲۶: این پل خاموش است. متغیر `AISTUDIO_REPO` ساخته شده، اما هیچ اجرایی موفق نبود (ورود به گیت‌هاب با `AISTUDIO_SYNC_TOKEN` رد می‌شد) و گردش‌کار دستی غیرفعال شده است. `Atlas-studio` فقط فایل آغازین AI Studio را دارد؛ آن را به‌روز فرض نکن.
 - تاریخچهٔ مخزن AI Studio هرگز با این مخزن ادغام نمی‌شود؛ فقط محتوا جابه‌جا می‌شود. روی مخزن AI Studio مستقیم کار نکن.
 - Antigravity و Claude مستقیم روی همین مخزن کار می‌کنند.
 - نسخهٔ منتشرشده در سایت مریم (`MaryamJaberi.github.io/earth-through-time/`) هر شش ساعت خودکار از `main` همین مخزن کپی می‌شود.

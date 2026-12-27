@@ -1,6 +1,6 @@
 # Project Status — MaryamJaberi.github.io (Shared Portfolio & Hosted Apps Repo)
 
-Last verified: 2026-12-04 (each claim below checked against the files in this repo on that date).
+Last verified: 2026-12-04 (each claim below checked against the files in this repo on that date); Iran Myth Atlas and Chrono Atlas lines re-checked 2026-12-27.
 
 ## What It Is
 Public GitHub Pages repository hosting Maryam Jaberi's bilingual (English/Persian) Product Management & Product Design portfolio, CV, and multiple live web applications and knowledge wikis in subdirectories.
@@ -14,12 +14,12 @@ Repo layout and how to edit each part: [README.md](README.md). Persian brief: [d
 2. **Daneshsara (`daneshsara/`)** — Interlinked Persian knowledge wikis (psychology, sociology, Tabar & genetics, philosophy, linguistics, history, Simorgh, Iran), plus atlas and other sections. Validated by `daneshsara/build/validate.py` and `.github/workflows/daneshsara.yml`.
 3. **Teamweather / Workplace Wellbeing Check (`wellbeing-check/`)** — Anonymous team climate survey & HR workshop planner (the three old `orgsvc.html` addresses are redirects).
 4. **Psychology Wiki (`psychology-wiki/`)** — Standalone psychology knowledge wiki.
-5. **Iran Myth Atlas (`iran-myth-atlas/`)** — Unified Iran-Zamin & Earth Myth Atlas static build.
+5. **Iran Myth Atlas (`iran-myth-atlas/`)** — Persian static atlas of comparative myths: 130 stories, 305 versions. Edited here directly; data, rules and limits in [iran-myth-atlas/README.md](iran-myth-atlas/README.md).
 6. **Simorgh redirect (`simorgh/index.html`)** — Forwards old `/simorgh/` links to `/daneshsara/simorgh/par/` (added 2026-12-04, before the Simorgh repo is archived). Since 2026-12-22 that page forwards again to the Simorgh entry page, `/daneshsara/simorgh/`.
 7. **Synced Hosted Builds** (auto-synced every 6h by `.github/workflows/sync.yml` via `tools/sync.sh`; last synced commits in `tools/synced.json`):
    - `Dour/` ← `MaryamJaberi/Dour-new`
    - `Language-Learning-Party-Game/` ← `MaryamJaberi/Language-Learning-Party-Game-new`
-   - `earth-through-time/` ← `MaryamJaberi/earth-through-time-new` (Chrono Atlas)
+   - `earth-through-time/` ← `MaryamJaberi/earth-through-time-new` (Chrono Atlas, with the Tabar wiki in `earth-through-time/tabar/`)
    - `ganjoor-no/` ← `MaryamJaberi/ganjoor-no-new`
    - `mafia/` ← `MaryamJaberi/Mafia-new`
 

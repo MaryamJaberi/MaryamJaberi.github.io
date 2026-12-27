@@ -53,7 +53,7 @@ gantt
 - Tabar wiki in tabar/: 124 articles in 6 domains, 47 people, 56 library entries, 64 transcribed videos, D3 tools (graph, migration, radiocarbon, ancient-DNA, Paleolithic sites, gaps page)
 - Tabar released in reviewed versions 0.1–0.6 (tabar/data/wiki7.js)
 - No dangling internal Tabar links (checked when STATUS.md was written)
-- Docs restructured (STATUS.md, GOALS.md, ROADMAP placeholder) and GOALS.md approved — commit on branch docs/structure-cleanup
+- Docs restructured, GOALS.md approved, and all documents re-checked against the code on 2026-12-27; 15 of 32 stop dates checked against a named reference (table in STATUS.md)
 
 ### Next (unblocked)
 
@@ -66,7 +66,7 @@ gantt
 - Owner approval of the Tabar merge inventory (which Daneshsara entries come in, and how) before any merge batch starts
 - Merges of site-side PRs in MaryamJaberi.github.io (daneshsara/tabar/ links/redirects) are done by the owner
 - Library sources not in hand (39 of 56) and the two open questions in Tabar version 0.6 need the owner's answers
-- AI Studio bridge stays off until the AISTUDIO_REPO variable is set (not needed for this plan)
+- AI Studio bridge is off: the variable is set, but every run failed on the token and the workflow is disabled by hand (not needed for this plan)
 - `M1.2` [Approve the Tabar merge inventory and merge rules](https://github.com/MaryamJaberi/earth-through-time-new/issues/13)
 - `M4.2` [Answer Tabar 0.6 open questions and send missing sources](https://github.com/MaryamJaberi/earth-through-time-new/issues/24)
 
@@ -162,7 +162,7 @@ gantt
 - The three source projects are preserved on branches import/global-myth-atlas, import/global-narrative-atlas and import/iran-earth-myth-atlas of earth-through-time-new
 - Global Myth Atlas prototype exists: 14-table SQLite schema (db/sqlite_schema.sql), seed script with 54 story versions from 23 cultures and 20 motifs, Persian RTL UI
 - Global Narrative Atlas has a public open-data export (09_ATLAS_OUTPUTS/open_data_v1.0: 76 variants, 61 sources, JSON/CSV/JSON-LD)
-- A hand-published Iran-centred build is live at /iran-myth-atlas/ on the portfolio site
+- An Iran-centred atlas is live at /iran-myth-atlas/ on the portfolio site and has grown there to 130 stories in 305 versions, 173 connections and 103 sources (no source links yet); all 33 verses checked against Ganjoor on 2026-12-27
 
 ### Next (unblocked)
 
