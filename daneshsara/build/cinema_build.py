@@ -105,11 +105,14 @@ def main():
         if len(yt_title) > 92:
             yt_title = yt_title[:89].rstrip(' ،؛:-') + '…'
         lines_preview = '\n'.join(f"• {sc.get('line','')}" for sc in e.get('scenes', []) if sc.get('line'))
+        if e.get('source'):   # متنِ بیت‌بیت: خط اول و دوم یک جمله‌اند و کارت آخر فقط منبع است
+            lines_preview = '\n'.join(f"• {sc['line']} {sc.get('sub', '')}".rstrip() for sc in e['scenes'][:-1])
         desc_parts = [
             e.get('subtitle', ''),
             '',
+            *( [f"📚 منبع و محدودیت: {e['source']}", ''] if e.get('source') else [] ),
             f"🔗 درس‌نامه و ابزارِ رایگانِ همین موضوع در دانش‌سرا:\n{live_target}",
-            f"🎬 نسخهٔ تعاملی + آینهٔ ۳۰ ثانیه‌ای:\n{live_watch}",
+            f"🎬 {'نسخهٔ تعاملی + آینهٔ ۳۰ ثانیه‌ای' if e.get('mirror') else 'تماشا در دانش‌سرا'}:\n{live_watch}",
         ]
         if sec_rel:
             desc_parts.append(f"📚 مطالعهٔ تکمیلی:\n{BASE_LIVE_URL + sec_rel}")
@@ -130,7 +133,7 @@ def main():
             'suggestedTimeSlot': daily_slots[idx % 3],
             'youtubeTitle': yt_title,
             'youtubeDescription': '\n'.join(desc_parts).strip(),
-            'pinnedComment': f"آینهٔ ۳۰ ثانیه‌ای و ابزارِ علمیِ همین موضوع را بی‌نام و رایگان اینجا ببینید 👇\n{live_target}",
+            'pinnedComment': f"{e['commentQuestion']}\n\nدرس‌نامهٔ همین موضوع، بی‌نام و رایگان 👇\n{live_target}" if e.get('commentQuestion') else f"آینهٔ ۳۰ ثانیه‌ای و ابزارِ علمیِ همین موضوع را بی‌نام و رایگان اینجا ببینید 👇\n{live_target}",
             'tags': ['دانشسرا', 'روانشناسی علمی', 'سلامت روان', 'آموزش علمی', 'ایران', 'Shorts'],
             'liveTargetUrl': live_target,
             'liveWatchUrl': live_watch,
