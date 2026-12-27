@@ -3,10 +3,12 @@
 Reads private OAuth credentials strictly from ~/.gemini/config/secrets/youtube/ (NEVER inside git).
 
 Commands:
-  python daneshsara/build/youtube_auto_upload.py --auth          # One-time browser OAuth sign-in
-  python daneshsara/build/youtube_auto_upload.py --dry-run       # Verify token & preview next queued video
-  python daneshsara/build/youtube_auto_upload.py --next          # Upload next queued Persian Short + add to playlist
-  python daneshsara/build/youtube_auto_upload.py --slug gaslight # Upload a specific queued slug
+  python daneshsara/build/youtube_auto_upload.py --auth                     # One-time browser OAuth sign-in
+  python daneshsara/build/youtube_auto_upload.py --dry-run                  # Verify token & preview next queued video
+  python daneshsara/build/youtube_auto_upload.py --next                     # Upload next queued Persian Short + add to playlist
+  python daneshsara/build/youtube_auto_upload.py --slug gaslight            # Upload a specific queued slug
+  python daneshsara/build/youtube_auto_upload.py --fill-buffer 7 --dry-run  # Preview 7-day rolling YouTube schedule
+  python daneshsara/build/youtube_auto_upload.py --fill-buffer 7            # Upload & schedule up to --max-uploads (default 5) into empty slots
 """
 import argparse, datetime, http.server, json, os, socketserver, sys, urllib.error, urllib.parse, urllib.request, webbrowser
 
@@ -221,25 +223,151 @@ def add_to_playlist(access_token, playlist_id, video_id):
     )
     return res
 
-def pick_next(queue_data, want_slug=None):
+def pick_next(queue_data, want_slug=None, exclude_slugs=None, avoid_playlist=None, extra_playlist_counts=None):
+    exclude = set(exclude_slugs or ())
+    candidates = []
     for it in queue_data.get("items", []):
         if want_slug:
             if it.get("slug") == want_slug:
                 return it
-        elif it.get("status") == "queued" and it.get("readyMp4"):
+        elif it.get("status") == "queued" and it.get("readyMp4") and it.get("slug") not in exclude:
             mp4 = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
             if os.path.exists(mp4):
-                return it
-    return None
+                candidates.append(it)
+    if not candidates:
+        return None
+    if avoid_playlist:
+        # Prefer balancing playlists and avoiding back-to-back repeats of the same playlist
+        counts = dict(extra_playlist_counts or {})
+        for it in queue_data.get("items", []):
+            if it.get("status") in ("published", "scheduled"):
+                pk = it.get("playlistKey", "")
+                counts[pk] = counts.get(pk, 0) + 1
+        different = [c for c in candidates if c.get("playlistKey") != avoid_playlist]
+        pool = different or candidates
+        pool.sort(key=lambda c: (counts.get(c.get("playlistKey", ""), 0), candidates.index(c)))
+        return pool[0]
+    return candidates[0]
+
+def compute_open_slots(queue_data, buffer_days=7, slots_per_day=2):
+    """Return missing future UTC ISO slots (YYYY-MM-DDTHH:MM:SSZ) across the next buffer_days."""
+    # CET (UTC+1): 10:00 & 19:00 CET => 09:00Z & 18:00Z (12:30 & 21:30 Tehran)
+    # 3/day Week 2: 08:30, 14:30, 19:00 CET => 07:30Z, 13:30Z, 18:00Z (11:00, 17:00, 21:30 Tehran)
+    utc_hours = [(9, 0), (18, 0)] if slots_per_day == 2 else [(7, 30), (13, 30), (18, 0)]
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    # Collect already-occupied UTC date+hour slots (within 2h window)
+    occupied = []
+    last_playlist = None
+    last_ts = None
+    for it in queue_data.get("items", []):
+        ts_str = it.get("scheduledFor") or it.get("publishedAt")
+        if it.get("status") not in ("published", "scheduled") or not ts_str:
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(ts_str.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+            occupied.append(dt)
+            if last_ts is None or dt > last_ts:
+                last_ts = dt
+                last_playlist = it.get("playlistKey")
+        except Exception:
+            pass
+
+    open_slots = []
+    for day_offset in range(0, buffer_days + 1):
+        day = (now_utc + datetime.timedelta(days=day_offset)).date()
+        for hh, mm in utc_hours:
+            slot_dt = datetime.datetime(day.year, day.month, day.day, hh, mm, 0, tzinfo=datetime.timezone.utc)
+            if slot_dt <= now_utc + datetime.timedelta(minutes=20):
+                continue
+            if any(abs((slot_dt - occ).total_seconds()) < 7200 for occ in occupied):
+                continue
+            open_slots.append(slot_dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return open_slots, last_playlist
+
+def save_queue(q):
+    q["counts"]["published"] = sum(1 for x in q["items"] if x.get("status") == "published")
+    q["counts"]["scheduled"] = sum(1 for x in q["items"] if x.get("status") == "scheduled")
+    json.dump(q, open(QUEUE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
+    open_slots, last_playlist = compute_open_slots(q, buffer_days=buffer_days, slots_per_day=slots_per_day)
+    if not open_slots:
+        print(f"BUFFER_FULL: All slots for the next {buffer_days} days ({slots_per_day}/day) are already scheduled!")
+        return
+
+    token = get_access_token()
+    ch = verify_channel(token)
+    print(f"Channel verified: {ch}")
+    print(f"Open slots in next {buffer_days} days ({slots_per_day}/day): {len(open_slots)} | quota cap this run: {max_uploads}")
+
+    planned = []
+    used_slugs = set()
+    extra_pl_counts = {}
+    prev_pl = last_playlist
+    for slot in open_slots[:max_uploads]:
+        it = pick_next(q, exclude_slugs=used_slugs, avoid_playlist=prev_pl, extra_playlist_counts=extra_pl_counts)
+        if not it:
+            break
+        used_slugs.add(it["slug"])
+        prev_pl = it.get("playlistKey")
+        extra_pl_counts[prev_pl] = extra_pl_counts.get(prev_pl, 0) + 1
+        planned.append((slot, it))
+
+    for slot, it in planned:
+        mp4_path = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
+        mb = round(os.path.getsize(mp4_path) / 1024 / 1024, 2)
+        print(f"  -> {slot} | [{it.get('playlistKey'):10s}] {it['slug']} ({mb} MB) | {it['title'][:60]}")
+
+    if dry_run:
+        remaining = max(0, len(open_slots) - len(planned))
+        print(f"DRY_RUN_OK: Would schedule {len(planned)} video(s) now ({remaining} slot(s) remaining for next daily quota reset at 09:00 CET).")
+        return
+
+    uploaded = 0
+    for slot, it in planned:
+        mp4_path = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
+        try:
+            res = upload_mp4(token, mp4_path, it, privacy="private", publish_at=slot)
+        except RuntimeError as e:
+            msg = str(e)
+            if "quotaExceeded" in msg or "uploadLimitExceeded" in msg or "HTTP 429" in msg:
+                print(f"QUOTA_OR_RATE_LIMIT_STOP after {uploaded} upload(s): {msg}")
+                break
+            raise
+        vid = res.get("id")
+        if not vid:
+            raise RuntimeError(f"Upload response missing video id: {res}")
+        short_url = f"https://youtube.com/shorts/{vid}"
+        print(f"SCHEDULED_OK: {it['slug']} -> {short_url} for {slot}")
+
+        if it.get("playlistId"):
+            try:
+                add_to_playlist(token, it["playlistId"], vid)
+                print(f"  PLAYLIST_ADDED: {it.get('playlistTitle')} ({it['playlistId']})")
+            except Exception as ex:
+                print(f"  WARN_PLAYLIST: {ex}")
+
+        it["status"] = "scheduled"
+        it["scheduledFor"] = slot
+        it["youtubeVideoId"] = vid
+        it["youtubeUrl"] = short_url
+        save_queue(q)
+        uploaded += 1
+
+    rem_slots = max(0, len(open_slots) - uploaded)
+    print(f"BUFFER_DONE: uploaded_this_run={uploaded}, total_scheduled={q['counts']['scheduled']}, remaining_open_slots_in_{buffer_days}d={rem_slots}")
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--auth", action="store_true", help="Run one-time OAuth browser login")
-    ap.add_argument("--dry-run", action="store_true", help="Verify channel auth and print next queued video")
+    ap.add_argument("--dry-run", action="store_true", help="Verify channel auth and preview planned uploads")
     ap.add_argument("--next", action="store_true", help="Upload next queued video and add to playlist")
     ap.add_argument("--slug", default="", help="Upload a specific slug from master-youtube-queue.json")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--publish-at", default="", help="Optional ISO-8601 UTC schedule time (e.g. 2026-12-27T18:00:00Z)")
+    ap.add_argument("--fill-buffer", type=int, default=0, help="Fill open scheduled slots for the next N days (e.g. 7)")
+    ap.add_argument("--slots-per-day", type=int, default=2, choices=[2, 3], help="Daily Shorts cadence (2 for Week 1, 3 for Week 2)")
+    ap.add_argument("--max-uploads", type=int, default=5, help="Max uploads per run (default 5 = ~8,250 of 10,000 daily API quota)")
     args = ap.parse_args()
 
     if args.auth:
@@ -247,6 +375,10 @@ def main():
         return
 
     q = json.load(open(QUEUE_PATH, encoding="utf-8"))
+    if args.fill_buffer > 0:
+        run_fill_buffer(q, args.fill_buffer, args.slots_per_day, args.max_uploads, args.dry_run)
+        return
+
     item = pick_next(q, args.slug or None)
     if not item:
         print("NO_QUEUED_VIDEO: All ready Persian MP4s in master-youtube-queue.json are already published or scheduled.")
@@ -290,10 +422,8 @@ def main():
         item["publishedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     item["youtubeVideoId"] = vid
     item["youtubeUrl"] = short_url
-    q["counts"]["published"] = sum(1 for x in q["items"] if x.get("status") == "published")
-    q["counts"]["scheduled"] = sum(1 for x in q["items"] if x.get("status") == "scheduled")
-    json.dump(q, open(QUEUE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"QUEUE_UPDATED: published={q['counts']['published']}, remaining_queued={sum(1 for x in q['items'] if x.get('status')=='queued')}")
+    save_queue(q)
+    print(f"QUEUE_UPDATED: published={q['counts']['published']}, scheduled={q['counts']['scheduled']}, remaining_queued={sum(1 for x in q['items'] if x.get('status')=='queued')}")
 
 if __name__ == "__main__":
     main()
