@@ -1,1007 +1,875 @@
-// =========================================================================
-// اطلس قصه‌های کهن جهان — نسخه ۴ (بازطراحی کامل محصول و تجربه کاربری)
-// Product Vision: «شجره‌نامه زنده قصه‌های بشر — از نخستین سرچشمه تا امروز»
-// =========================================================================
+/* ==========================================================================
+   اطلس هستی، حیات و قصه‌های کهن جهان — کنترلر اصلی (بازنویسی کامل با الگوی سیمرغ)
+   ۵ پرسش روشن، خانهٔ قصه‌محور با نمودار ۳-حالته و قطب‌نما، جزئیات قدم‌به‌قدم قصه‌ها
+   ========================================================================== */
+"use strict";
 
 let DATA = null;
-let activeCat = 'all';
-let activeStoryId = null;
-let activeStoryStage = 'map'; // 'map' | 'funnel'
-let activeJourneyStep = 0;
-let activeIranEra = 5;
-let selectedIranSite = 'SITE-DAMAVAND';
-let iranPlayTimer = null;
-let storyZoomBehavior = null;
+window.STORY_META = window.STORY_META || {};
+let currentPage = "home";
+let currentStoryId = null;
+let activeCategory = "همه";
+let searchQuery = "";
 
-// Editorial metadata for all 130 stories (Familiar Title, "Before" hook, Icon, Category, Featured)
-const STORY_META = {
-  'MYTH-0001': { title: 'فریدون و ضحاک', hook: 'قبلاً: ایندرا (هند)، تارحونت (هیتی)، مردوک، زئوس', icon: '🐉', cat: 'iran', featured: true, img: 'img/dragon_journey.jpg' },
-  'MYTH-0002': { title: 'طوفان نوح و کشتی', hook: 'قبلاً: زیوسودرا (سومر)، گیلگمش، وَرجمکرد جمشید', icon: '🌊', cat: 'abrahamic', featured: true, img: 'img/flood_varjamkard.jpg' },
-  'MYTH-0012': { title: 'سیاوش، یوسف و ابراهیم در آتش', hook: 'پاکدامنی (مصر ۱۲۰۰ پ.م.، یوسف، هیپولیتوس) + آزمون آتش (ابراهیم، سیتا)', icon: '🔥', cat: 'iran', featured: true, img: 'img/siavash_underworld.jpg' },
-  'MYTH-0006': { title: 'اسفندیار رویین‌تن و آشیل', hook: 'همتاها: آشیل، بالدر (دارواش)، زیگفرید و کریشنا', icon: '🛡️', cat: 'iran', featured: true, img: 'img/invulnerable_hero.jpg' },
-  'MYTH-0013': { title: 'موسی در سبد روی نیل', hook: 'همتاها: سارگون اکدی (نسخهٔ سدهٔ ۷ پ.م.)، داراب شاهنامه، کارنا', icon: '🧺', cat: 'abrahamic' },
-  'MYTH-0014': { title: 'رستم و سهراب', hook: 'همتاها: هیلدبراند ژرمن، کوخولین ایرلندی، ایلیا مورومتس', icon: '⚔️', cat: 'iran' },
-  'MYTH-0016': { title: 'ادیپ، خواب فرعون (موسی) و خواب آستیاگ', hook: 'همتاها: خواب فرعون (موسی) و هرود، کوروش، ضحاک/فریدون و کریشنا', icon: '👁️', cat: 'heroes' },
-  'MYTH-0017': { title: 'ادیسه هومر، گیلگمش و سندباد', hook: 'سفر آزمون‌ها: غول یک‌چشم و جادوگر در ادیسه، سندباد و هفت‌خوان', icon: '⛵', cat: 'heroes' },
-  'MYTH-0030': { title: 'آدم و حوا و میوه ممنوعه', hook: 'قبلاً: باغ دیلمون (جناس دنده/زندگی سومر)، آداپا، مشی و مشیانه', icon: '🍎', cat: 'abrahamic' },
-  'MYTH-0018': { title: 'معراج و ارداویراف‌نامه', hook: 'سفر به آسمان‌ها: ارداویراف ساسانی، اخنوخ، معراج و دانته', icon: '✨', cat: 'abrahamic' },
-  'MYTH-0019': { title: 'منجی موعود و پایان زمان', hook: 'سوشیانت زرتشتی، ماشیح، بازگشت مسیح، مهدی، کالکی و مایتریا', icon: '🌅', cat: 'abrahamic' },
-  'MYTH-0020': { title: 'سلیمان و جمشید', hook: 'فرمانروایی بر دیوان، تخت پرنده در باد، جام و انگشتر', icon: '👑', cat: 'iran' },
-  'MYTH-0036': { title: 'هاروت و ماروت در بابل', hook: 'پیوند پیشنهادی نام‌ها با خرداد و امرداد اوستایی', icon: '🪽', cat: 'iran' },
-  'MYTH-0021': { title: 'خضر و چشمه آب حیات', hook: 'تداوم جستجوی جاودانگی از گیلگمش تا اسکندرنامه و خضر', icon: '💧', cat: 'abrahamic' },
-  'MYTH-0022': { title: 'وسوسه زرتشت، بودا و عیسی', hook: 'وعده پادشاهی جهان توسط اهریمن (وندیداد)، مارا و شیطان', icon: '⛰️', cat: 'abrahamic' },
-  'MYTH-0023': { title: 'ایوب صبور و ایوب بابلی', hook: 'قبلاً: رنج انسان نیکوکار در الواح سومر و بابل (۱۳۰۰ پ.م.)', icon: '⚖️', cat: 'abrahamic' },
-  'MYTH-0024': { title: 'یونس در شکم نهنگ', hook: 'همتا: هراکلس سه روز در شکم هیولای دریایی تروا', icon: '🐋', cat: 'abrahamic' },
-  'MYTH-0025': { title: 'اصحاب کهف و خواب ۳۰۰ ساله', hook: 'همتاها: هفت خفته افسوس، اپیمنیدس یونان و اوراشیما تارو ژاپن', icon: '🕳️', cat: 'abrahamic' },
-  'MYTH-0026': { title: 'برج بابل و پیدایش زبان‌ها', hook: 'قبلاً: حماسه سومری انمرکار (۲۱۰۰ پ.م.) و زیگورات بابل', icon: '🏛️', cat: 'abrahamic' },
-  'MYTH-0027': { title: 'قربانی ابراهیم و فرود قوچ', hook: 'همتا: ایفیگنیا و آهو در یونان — پایان قربانی انسانی', icon: '🐏', cat: 'abrahamic' },
-  'MYTH-0031': { title: 'قوم لوط و ستون نمک', hook: 'همتا: باوکیس و فیلمون اووید (آزمون مهمان‌نوازی) و تابوی نگاه', icon: '🧂', cat: 'abrahamic' },
-  'MYTH-0032': { title: 'موسی و شکافتن دریای سرخ', hook: 'قبلاً: شکافتن آب دریاچه در پاپیروس وستکار مصر (۱۸۰۰ پ.م.)', icon: '🌊', cat: 'abrahamic' },
-  'MYTH-0033': { title: 'سامسون و دلیله', hook: 'همتا: راز قدرت در تار موی ارغوانی شاه نیسوس یونانی', icon: '🦁', cat: 'abrahamic' },
-  'MYTH-0034': { title: 'دانیال در چاه شیران و شوش', hook: 'پیوند مستقیم تاریخ ادیان با کاخ شوش ایران هخامنشی', icon: '🏛️', cat: 'iran' },
-  'MYTH-0041': { title: 'استر و مردخای در شوش ایران', hook: 'دربار خشایارشا هخامنشی و پیوند ایران و سنت یهودی', icon: '👸', cat: 'iran' },
-  'MYTH-0040': { title: 'لقمان حکیم، احیقار و ازوپ', hook: 'قبلاً: پاپیروس آرامی احیقار در عصر هخامنشی تا ازوپ و لقمان', icon: '📜', cat: 'abrahamic' },
-  'MYTH-0035': { title: 'عزیر و زنده شدن پس از ۱۰۰ سال', hook: 'همتاها: حونی دایره‌کش (تلمود) و اصحاب کهف', icon: '⏳', cat: 'abrahamic' },
-  'MYTH-0037': { title: 'صالح، ناقه و قوم ثمود', hook: 'پیوند باستان‌شناسی با شهر صخره‌ای مدائن صالح (حجر)', icon: '🐪', cat: 'abrahamic' },
-  'MYTH-0038': { title: 'میکائیل و اژدهای هفت‌سر', hook: 'تداوم ۱۵۰۰ ساله لوتان هفت‌سر اوگاریت تا مکاشفه یوحنا', icon: '🗡️', cat: 'abrahamic' },
-  'MYTH-0039': { title: 'مرگ و رستاخیز سه روزه', hook: 'بررسی علمی و تفکیک تفاوت‌ها با اینانا، یونس و اوزیریس', icon: '☀️', cat: 'abrahamic' },
-  'MYTH-0028': { title: 'تولد شگفت‌انگیز پیامبران', hook: 'نور آسمانی در زرتشت، میترا، بودا و عیسی مسیح', icon: '🌟', cat: 'abrahamic' },
-  'MYTH-0029': { title: 'داوود و جالوت', hook: 'پیروزی نوجوان هوشمند با فلاخن بر غول زره‌پوش', icon: '🎯', cat: 'abrahamic' },
-  'MYTH-0042': { title: 'کشتی شبانه یعقوب با فرشته', hook: 'آزمون گذار کنار رودخانه، تغییر نام و لنگیدن', icon: '🌙', cat: 'abrahamic' },
-  'MYTH-0043': { title: 'ایستادن خورشید در آسمان', hook: 'یوشع در شام در برابر به دام انداختن خورشید توسط مائویی (پلینزی)', icon: '🔆', cat: 'creation' },
-  'MYTH-0015': { title: 'سد اسکندر و یأجوج و مأجوج', hook: 'همتاها: بند ضحاک در دماوند و زنجیر گرگ فنریر تا پایان زمان', icon: '🧱', cat: 'iran' },
-  'MYTH-0004': { title: 'سفر به جهان مردگان و سووشون', hook: 'قبلاً: اینانا؛ همتا: سیاوش، اورفئوس و ایزاناگی ژاپن', icon: '🌿', cat: 'creation' },
-  'MYTH-0005': { title: 'درخت زندگی و باغ عدن', hook: 'قبلاً: درخت آشوری، گئوکرنه ایران، ایگدراسیل و مایا', icon: '🌳', cat: 'creation' },
-  'MYTH-0008': { title: 'هابیل و قابیل (برادران رقیب)', hook: 'همتاها: اوزیریس و ست، ایرج و سلم و تور، رموس و رومولوس', icon: '👥', cat: 'abrahamic' },
-  'MYTH-0007': { title: 'پرومتئوس و دزدیدن آتش', hook: 'همتاها: ماتاریشوان هند، مائویی پلینزی و کایوت آمریکا', icon: '🔥', cat: 'heroes' },
-  'MYTH-0003': { title: 'آفرینش جهان از آب و آشوب', hook: 'مصر (۲۴۰۰ پ.م.)، بابل، یونان، یوروبا و مائوری', icon: '🌌', cat: 'creation' },
-  'MYTH-0009': { title: 'آفرینش انسان نخستین', hook: 'گِل سومر و مصر، گیاه ریواس ایران (مشی)، درخت نورس و ذرت مایا', icon: '🏺', cat: 'creation' },
-  'MYTH-0010': { title: 'آفرینش از پیکر غول نخستین', hook: 'هم‌ریشگی پوروشای هند و یمیر نورس + تیامت و پانگو', icon: '🗿', cat: 'creation' },
-  'MYTH-0011': { title: 'آرش کمانگیر و کاوه آهنگر', hook: 'مرزآفرینی از دماوند تا جیحون و قیام درفش کاویانی', icon: '🏹', cat: 'iran' },
-  'MYTH-0044': { title: 'سیمرغ، ققنوس و پرنده بنو', hook: 'بنو (مصر ۲۳۰۰ پ.م.)، سئنه/سیمرغ ایران، ققنوس، گارودا و فنگ‌هوانگ', icon: '🦅', cat: 'iran' },
-  'MYTH-0045': { title: 'ویس و رامین ↔ تریستان و ایزولد', hook: 'عاشقانه اشکانی ایران و شباهت حیرت‌انگیزش با رمانس اروپایی تریستان', icon: '💌', cat: 'folktales' },
-  'MYTH-0046': { title: 'لیلی و مجنون ↔ رومئو و ژولیت', hook: 'قبلاً: پیراموس و تیسبه در بابل باستان تا نظامی گنجوی و شکسپیر', icon: '🌹', cat: 'folktales' },
-  'MYTH-0047': { title: 'سیندرلا، ماه‌پیشانی و کفش گمشده', hook: 'قبلاً: رودوپیس (مصر)، یه‌شیان (چین ۸۵۰ م.)، ماه‌پیشانی ایران و گریم', icon: '👠', cat: 'folktales' },
-  'MYTH-0048': { title: 'دیو و دلبر و کوپید و پسوخه', hook: 'همسر افسون‌شده: از ریگ‌ودا و روم باستان تا قصه‌های عامیانه ایران و فرانسه', icon: '🥀', cat: 'folktales' },
-  'MYTH-0049': { title: 'آتلانتیس و شهرهای غرق‌شده', hook: 'آتلانتیس افلاطون، دوارکای هند و حافظه زیرآب‌رفتن واحه خلیج فارس', icon: '🌊', cat: 'creation' },
-  'MYTH-0050': { title: 'پرواز به آسمان: کیکاووس و ایکاروس', hook: 'قبلاً: حماسه اتانا و عقاب در بابل (۲۰۰۰ پ.م.) ← تخت عقاب کیکاووس ← ایکاروس', icon: '🪶', cat: 'iran' },
-  'MYTH-0051': { title: 'جعبه پاندورا و صندوق ممنوعه', hook: 'کوزه پاندورا در یونان و صندوقچه پیری اوراشیما تارو در ژاپن', icon: '📦', cat: 'creation' },
-  'MYTH-0052': { title: 'نارسیسوس، لاله و پرِ سیاوشان', hook: 'رویش گل از خون و جان: پر سیاوشان ایران، شقایق آدونیس و نرگس یونان', icon: '🌷', cat: 'iran' },
-  'MYTH-0053': { title: 'آمازون‌ها و گردآفرید شاهنامه', hook: 'کشف باستان‌شناسی زنان کماندار سکایی-ایرانی در پسِ اسطوره آمازون‌ها!', icon: '🏹', cat: 'iran' },
-  'MYTH-0054': { title: 'اسب‌های بالدار: رخش، پگاسوس و براق', hook: 'رخش و شبرنگ ایران، پگاسوس یونان، اسلیپنیر هشت‌پا و براق معراج', icon: '🐎', cat: 'heroes' },
-  'MYTH-0055': { title: 'هزارتو، مینوتور و رویین‌دژ', hook: 'تسئوس و نخ آریادنه در کرت در برابر هفت‌خوان و فتح رویین‌دژ اسفندیار', icon: '🏰', cat: 'heroes' },
-  'MYTH-0056': { title: 'پادشاه میداس و راز شاخ اسکندر', hook: 'از لمس طلایی و گوش‌های میداس (آناتولی) تا چاه و نیستان اسکندر در ایران', icon: '👑', cat: 'folktales' },
-  'MYTH-0057': { title: 'کلیله و دمنه و پنچه‌تنترا', hook: 'بزرگراه مستند قصه‌ها: هند ← برزویه ساسانی (ایران) ← ابن مقفع ← لافونتن', icon: '🦊', cat: 'folktales' },
-  'MYTH-0058': { title: 'بیژن و منیژه و چاه زندان', hook: 'عشق در مرز توران، وفاداری منیژه، جام جهان‌نما و رهایی با کمند رستم', icon: '💍', cat: 'iran' },
-  'MYTH-0059': { title: 'عروس آسمانی و پریِ بالدار', hook: 'جامه پر پنهان‌شده: هاگوروموی ژاپن، حسن بصری و پری‌دخت ایران و والکیری‌ها', icon: '🦢', cat: 'folktales' },
-  'MYTH-0060': { title: 'شهر گمشده: کنگ‌دژ، شامبالا و آوالون', hook: 'آرمان‌شهر جاودانگان: کنگ‌دژ سیاوش (ایران)، شامبالای تبت و جزیره آوالون', icon: '🏔️', cat: 'iran' },
-  'MYTH-0061': { title: 'پدر نابینا از گریه: فریدون و ایرج ↔ یعقوب و یوسف', hook: 'حسادت برادران، سپید شدن چشم پدر از گریه و بینایی دوباره (+ کیکاووس و توبیت)', icon: '👁️‍🗨️', cat: 'iran' },
-  'MYTH-0062': { title: 'ارّه شدن جمشید ↔ شهادت اشعیا و زکریا', hook: 'فرار از شاه ستمگر، پنهان شدن در درخت و به دو نیم ارّه شدن در ایران و شام', icon: '🌲', cat: 'iran' },
-  'MYTH-0063': { title: 'پل صراط ↔ پل چینود ایران باستان', hook: 'قبلاً: پل چینود اوستا ، پل داوری پس از مرگ، و همتایش صراط', icon: '🌉', cat: 'abrahamic' },
-  'MYTH-0064': { title: 'ترازوی اعمال: آنوبیس، رشن و میزان', hook: 'قبلاً: کتاب مردگان مصر (۱۵۰۰ پ.م.) ← ترازوی زرین رشن ایران ← میزان قیامت', icon: '⚖️', cat: 'abrahamic' },
-  'MYTH-0065': { title: 'پردیس (فردوس / Paradise) و برزخ', hook: 'ریشهٔ ایرانی واژهٔ پردیس در فردوس قرآن و Paradise اروپا', icon: '🌿', cat: 'iran' },
-  'MYTH-0066': { title: 'تولد زال سپیدموی ↔ نوح سپیدموی (اخنوخ)', hook: 'تطابق شگفت‌انگیز هراس سام از نوزاد سپیدموی زال با هراس لمک در تولد نوح!', icon: '🪶', cat: 'iran' },
-  'MYTH-0067': { title: 'شش روز آفرینش ↔ شش گاهنبار ایران', hook: 'ترتیب شش‌مرحله‌ای آسمان، آب، زمین، گیاه، جانور و انسان در اوستا و تورات', icon: '🌍', cat: 'abrahamic' },
-  'MYTH-0068': { title: 'جام جمشید و کیخسرو ↔ پیاله یوسف و جام مقدس', hook: 'از پیاله نهان‌بینی یوسف و جام جهان‌نمای ایران تا جام مقدس (Holy Grail)', icon: '🏆', cat: 'iran' },
-  'MYTH-0069': { title: 'عصای شکوفه‌دار هارون ↔ سرو کاشمر زرتشت', hook: 'معجزه گیاهی به عنوان گواه پیامبری: عصای بادام‌دار هارون و سرو بهشتی کاشمر', icon: '🌱', cat: 'abrahamic' },
-  'MYTH-0070': { title: 'فروهر (فَرَوَشی) ↔ فرشته نگهبان و دایمون', hook: 'اندیشه همزاد و نگهبان نورانی هر انسان از فروردین‌یشت اوستا تا سقراط', icon: '🪽', cat: 'iran' },
-  'MYTH-0071': { title: 'بت‌شکنی و یکتاپرستی: ابراهیم، آخناتون و زرتشت', hook: 'سه انقلاب بزرگ تاریخ اندیشه از مصر (۱۳۵۰ پ.م.) و ایران (گات‌ها) تا ابراهیم', icon: '☀️', cat: 'abrahamic' },
-  'MYTH-0072': { title: 'اسب تروا ↔ صندوق‌های اسفندیار و علی‌بابا', hook: 'همتاها: ۲۰۰ سبد فتح یافا در مصر، اسب تروا، رویین‌دژ و علی‌بابا', icon: '🐴', cat: 'heroes' },
-  'MYTH-0073': { title: 'دختر نارنج و ترنج ↔ عشق سه پرتقال', hook: 'قصه محبوب سراسر ایران (مارزلف 408) و همتای دقیقش در پنتامرون ایتالیا', icon: '🍊', cat: 'world_regions' },
-  'MYTH-0074': { title: 'مَم و زین (شاهکار عاشقانه کردی)', hook: 'آشنایی در جشن نوروز، فتنه‌انگیزی بکو و پیوند ادبیات کردی با عاشقانه‌های ایران', icon: '💐', cat: 'world_regions' },
-  'MYTH-0075': { title: 'چاکر و گوهرام و هانی و شه‌مرید (بلوچستان)', hook: 'حماسه سی‌ساله پیمان مهمان‌نوازی و عاشقانه پهلوانی در مکران و بلوچستان', icon: '🪕', cat: 'world_regions' },
-  'MYTH-0076': { title: 'سمک عیار و امیر ارسلان نامدار', hook: 'دنیای عیاران، نقالی قهوه‌خانه‌ای و شیشه عمر فولادزره دیو در ایران', icon: '🗡️', cat: 'world_regions' },
-  'MYTH-0077': { title: 'شنگول و منگول ↔ گرگ و هفت بزغاله و ببر', hook: 'خویشاوندان ATU 123 در ایران و آلمان، و همتای شرق آسیایی‌شان ببر مادربزرگ', icon: '🐐', cat: 'world_regions' },
-  'MYTH-0078': { title: 'کچل زیرک و دیو در اقوام ایران', hook: 'لرستان، گیلان، آذربایجان و خراسان: قهرمان حیله‌گر مردمی در برابر دیو و شاه', icon: '🎭', cat: 'world_regions' },
-  'MYTH-0079': { title: 'آنان‌سی عنکبوت و صندوق قصه‌های جهان (آفریقا)', hook: 'چگونه عنکبوت باهوش قوم آکان در غنا همه داستان‌های دنیا را از آسمان آورد!', icon: '🕷️', cat: 'world_regions' },
-  'MYTH-0080': { title: 'حماسه سوندیاتا کیتا: شیرِ مالی (آفریقا)', hook: 'کودکِ ناتوان در راه رفتن که درخت بائوباب را کند و امپراتوری مالی را ساخت', icon: '🦁', cat: 'world_regions' },
-  'MYTH-0081': { title: 'حماسه مواندو (آفریقای مرکزی — کنگو)', hook: 'کودک سخن‌گو در طبل روی رودخانه و سفر به جهان زیرین برای آشتی', icon: '🥁', cat: 'world_regions' },
-  'MYTH-0082': { title: 'غواص زمین (بومیان آمریکا ↔ سیبری و هند)', hook: 'موتیف برزکین C6 در سیبری و آمریکای شمالی؛ فرضیهٔ کوچ‌های کهن', icon: '🐢', cat: 'world_regions' },
-  'MYTH-0083': { title: 'پنج خورشید آزتک و کتسالكواتل (مکزیک)', hook: 'چهار جهان پیشین و فداکاری ایزد فروتن در آتش تئوتیئواکان برای خورشید پنجم', icon: '☀️', cat: 'world_regions' },
-  'MYTH-0084': { title: 'ویراکوچا و طلوع اینکا در تیتیکاکا (آند)', hook: 'آفرینش انسان از سنگ و یافتن شهر کوسکو با عصای زرین در آمریکای جنوبی', icon: '🏔️', cat: 'world_regions' },
-  'MYTH-0085': { title: 'سون ووکونگ (پادشاه میمون‌ها) ↔ هانومان', hook: 'پیوند جاده ابریشم میان هانومان رامایانای هند و میمون افسانه‌ای چین', icon: '🐒', cat: 'world_regions' },
-  'MYTH-0086': { title: 'بانوی ماه (چانگ‌اِ چین) و کاگویا (ژاپن)', hook: 'دو افسانه شاعرانه شرق آسیا درباره ماه، اکسیر جاودانگی و کوه فوجی', icon: '🌕', cat: 'world_regions' },
-  'MYTH-0087': { title: 'دانگون و خرسِ صبور در غار (کره باستان)', hook: 'آزمون صدروزه تاریکی با سیر و برنجاسف و بنیان‌گذاری نخستین پادشاهی کره', icon: '🐻', cat: 'world_regions' },
-  'MYTH-0088': { title: 'زمان رویا (استرالیا) و ماهی مائویی (پلینزی)', hook: 'آفرینش قاره استرالیا با «خطوط آواز» و بالا کشیدن جزایر نیوزیلند با قلاب!', icon: '🌏', cat: 'world_regions' },
-  'MYTH-0089': { title: 'عروج زنده: ادریس و الیاس ↔ کیخسرو شاهنامه', hook: 'ارابه آتشین الیاس، عروج ادریس و ناپدید شدن بی‌مرگ کیخسرو در برف کوهستان', icon: '🌠', cat: 'iran' },
-  'MYTH-0090': { title: 'اصحاب فیل و ابابیل ↔ معجزه دلفی هرودوت', hook: 'الگوی «این خانه صاحبی دارد» و دفاع آسمانی با باران سنگ از نیایشگاه مقدس', icon: '🐘', cat: 'abrahamic' },
-  'MYTH-0091': { title: 'نمرود، پرواز با کرکس‌ها و پشه', hook: 'پیوند با تخت عقاب کیکاووس و سقوط پادشاه مغرور به دست یک پشه ناچیز', icon: '🦟', cat: 'abrahamic' },
-  'MYTH-0092': { title: 'گنج قارون ↔ کرزوس لیدیه و کوروش بزرگ', hook: 'فرو رفتن قارون در زمین و پیوندش با کرزوس ثروتمند لیدیه در دوران هخامنشی', icon: '🪙', cat: 'abrahamic' },
-  'MYTH-0093': { title: 'دوازده خوان هرکول ↔ هفت‌خوان رستم و اسفندیار', hook: 'مقایسه شیر، اژدها، جادوگر و دیو در دو چرخه بزرگ آزمون‌های پهلوانی', icon: '🦁', cat: 'heroes' },
-  'MYTH-0094': { title: 'شمشیر در سنگ (آرتور) ↔ گرز فریدون و کوساناگی', hook: 'سلاح برگزیده قهرمان: سیگموند (نورس)، اکسکالیبور، گرز گاوسر ایران و ژاپن', icon: '⚔️', cat: 'heroes' },
-  'MYTH-0095': { title: 'سفیدبرفی ↔ دخترِ ماه‌رو در تابوت بلورین (ایران)', hook: 'نامادری حسود، آینه/ماه، خانه چهل برادر و تابوت شیشه‌ای در ایران (مارزلف 709) و گریم', icon: '🍎', cat: 'folktales' },
-  'MYTH-0096': { title: 'هانسل و گرتل ↔ نخودی و دیو و بابایاگا', hook: 'کودکان هوشمند در خانه جادوگر و کلک تنور در ایران (مارزلف 327)، اسلاو و آلمان', icon: '🏠', cat: 'folktales' },
-  'MYTH-0097': { title: 'علاءالدین و چراغ جادو ↔ انگشتر گیگس افلاطون', hook: 'غار گنج زیرزمینی، انگشتر نامرئی‌کننده گیگس (۳۸۰ پ.م.) و غول چراغ جادو', icon: '🪔', cat: 'folktales' },
-  'MYTH-0098': { title: 'آل و بختک ایران ↔ لیلیت بابل و خون‌آشام‌ها', hook: 'تداوم ۴۰۰۰ ساله الواح لاماشتو بابل تا آل (و طلسم آهن) در ایران و وامپایر اروپا', icon: '🦇', cat: 'folktales' },
-  'MYTH-0099': { title: 'بهرام گور و هفت پیکر نظامی ↔ اپرای توراندخت!', hook: 'گنبد سرخ نظامی از کهن‌ترین خویشاوندان قصهٔ توراندخت است', icon: '🎭', cat: 'iran' },
-  'MYTH-0100': { title: 'گربه چکمه‌پوش ↔ روباه زیرک ایران (مارزلف 545B)', hook: 'حیوان باهوش، پیمانه طلا و تصاحب کاخ دیو در فولکلور ایران، هند و شارل پرو', icon: '🦊', cat: 'folktales' },
-  'MYTH-0101': { title: 'پیگمالیون و مجسمه زنده ↔ پینوکیو و نجار هند', hook: 'رویای جان گرفتن ساخته دست هنرمند از عاج پیگمالیون تا عروسک چوبی پینوکیو', icon: '🗿', cat: 'folktales' },
-  'MYTH-0102': { title: 'مدوسا و سپر آینه‌ای ↔ شهرهای سنگ‌شده', hook: 'نگاه سنگ‌کننده مدوسا در یونان در کنار طلسم شهرهای سنگ‌شده هزار و یک شب', icon: '🐍', cat: 'heroes' },
-  'MYTH-0103': { title: 'راز عدد هفت: هفت‌سین، هفت‌خوان و هفت آسمان', hook: 'از ۷ سیاره و ۷ دروازه سومر و بابل تا ۷ امشاسپند، ۷ گنبد و هفت‌سین ایران', icon: '7️⃣', cat: 'creation' },
-  'MYTH-0104': { title: 'دوقلوهای کیهانی: اشوین‌ها، جوزا و پوپول ووه مایا', hook: 'میراث مشترک هندواروپایی دوقلوهای سوارکار + دوقلوهای قهرمان مایا در آمریکا', icon: '♊', cat: 'creation' },
-  'MYTH-0105': { title: 'فرشگرد ایران ↔ رگناروک نورس و پایان جهان', hook: 'گسستن بند هیولاها، زمستان بزرگ، رود فلز گداخته و طلوع زمین سبز نو!', icon: '🌋', cat: 'creation' },
-  'MYTH-0106': { title: 'ملکه سبا (بلقیس)، سلیمان و کبرا نگاست', hook: 'آزمون معما، هدهد، تالار بلورین و حماسه ملی اتیوپی', icon: '👑', cat: 'abrahamic' },
-  'MYTH-0107': { title: 'سه جوان در کوره آتش بابل و اصحاب اخدود', hook: 'ایستادگی مؤمنان در برابر آتش ستمگر (دانیال ۳ و سوره بروج)', icon: '🔥', cat: 'abrahamic' },
-  'MYTH-0108': { title: 'ارم ذات‌العماد و هود (آتلانتیس شن‌ها!)', hook: 'شهر ستون‌دار قوم عاد مدفون زیر طوفان شن هفت‌شبانه‌روزه در عمان/عربستان', icon: '🏜️', cat: 'abrahamic' },
-  'MYTH-0109': { title: 'شعیب و ترازوی دادوستد ↔ کتاب مردگان مصر', hook: 'حرمت کم‌فروشی در قوم مدین در تداوم اخلاق ترازوی درست مصر و بابل', icon: '⚖️', cat: 'abrahamic' },
-  'MYTH-0110': { title: 'مریم زیر نخل خرما ↔ لتو زیر نخل دلوس!', hook: 'شباهت شگفت‌انگیز زایمان مادر تنها پای درخت نخل و چشمه در سوره مریم و آپولون', icon: '🌴', cat: 'abrahamic' },
-  'MYTH-0111': { title: 'گوساله سامری ↔ گاو مقدس آپیس مصر باستان', hook: 'ریشه تاریخی پرستش گاو زرین در ممفیس مصر و واکنش یکتاپرستانه موسی', icon: '🐂', cat: 'abrahamic' },
-  'MYTH-0112': { title: 'غول‌های نفیلیم و فرشتگان سقوط‌کرده ↔ تیتان‌ها', hook: 'نبرد نسل تازه خدایان با غولان سرکش در پیدایش/اخنوخ، یونان و ایران', icon: '⚡', cat: 'creation' },
-  'MYTH-0113': { title: 'باربد و نکیسا (موسیقی ساسانی) ↔ اورفئوس', hook: 'پنهان شدن باربد در سرو، ۳۶۰ لحن و خبر مرگ شبدیز با موسیقی در برابر چنگ اورفئوس', icon: '🎵', cat: 'iran' },
-  'MYTH-0114': { title: 'مزدک و آرمان‌شهر عدالت ↔ جمهور افلاطون', hook: 'مقایسه جنبش برابری مزدک در ایران ساسانی با آرمان‌شهر افلاطون در آتن', icon: '🏛️', cat: 'iran' },
-  'MYTH-0115': { title: 'شهرزاد و هزار افسان ایران ↔ دکامرون اروپا!', hook: '«هزار افسان» ساسانی، هزار و یک شب، و داستان‌های قاب‌دار بوکاچو و چاسر', icon: '🌙', cat: 'iran' },
-  'MYTH-0116': { title: 'سندبادنامه ایران ↔ هفت حکیم رم در اروپا', hook: 'بزرگراه ادبی ایران به اروپا: هفت وزیر خردمند و نجات شاهزاده خاموش', icon: '📜', cat: 'iran' },
-  'MYTH-0117': { title: 'زیبای خفته ↔ برونهیلد در حلقه آتش و ایران', hook: 'خواب صدساله در کاخ طلسم‌شده: نورس (برونهیلد)، ایران (مارزلف 410) و گریم', icon: '🌹', cat: 'folktales' },
-  'MYTH-0118': { title: 'جک و لوبیای سحرآمیز ↔ درخت نردبان آسمان', hook: 'بازمانده قصه‌پریانی موتیف کهن برزکین F54 (درختی که تا آسمان می‌روید)', icon: '🌱', cat: 'folktales' },
-  'MYTH-0119': { title: 'شنل‌قرمزی (ATU 333) ↔ شاخه شنگول و منگول', hook: 'پژوهش تهرانی (۲۰۱۳): شنل‌قرمزی و گرگ و بزغاله‌ها دو تیپ جدا ولی خویشاوندند', icon: '🐺', cat: 'folktales' },
-  'MYTH-0120': { title: 'شاهزاده قورباغه ↔ عروس قورباغه روسیه', hook: 'وفای به عهد و شکستن طلسم پوست حیوانی در آلمان، روسیه و ایران', icon: '🐸', cat: 'folktales' },
-  'MYTH-0121': { title: 'نی‌زن هاملین (پیمان‌شکنی و فلوت جادویی)', hook: 'افسانه ۱۲۸۴ آلمان درباره ربودن ۱۳۰ کودک در پی انکار دستمزد نی‌زن', icon: '🪈', cat: 'folktales' },
-  'MYTH-0122': { title: 'نژا و شاه اژدها (چین) ↔ کریشنا و کالییا (هند)', hook: 'کودکِ قهرمان اژدهاستیز در آب‌ها و انتقالش از هند به چین در جاده ابریشم', icon: '🐉', cat: 'world_regions' },
-  'MYTH-0123': { title: 'آماتراسو در غار (ژاپن) ↔ تله‌پینو (هیتی) و دمتر', hook: 'ناپدید شدن خورشید و باروری، تاریکی زمین و بازگرداندنش با خنده و آینه!', icon: '🪞', cat: 'world_regions' },
-  'MYTH-0124': { title: 'موموتارو (پسر هلویی ژاپن) ↔ نوزاد درون میوه', hook: 'تلفیق بن‌مایه رودخانه و زایش از میوه (در کنار دختر نارنج و ترنج ایران)', icon: '🍑', cat: 'world_regions' },
-  'MYTH-0125': { title: 'چشم اودین در چشمه میمیر ↔ چشم هوروس مصر', hook: 'فدا کردن یک چشم برای خرد کیهانی در نورس و نماد شفای چشم هوروس در مصر', icon: '👁️', cat: 'creation' },
-  'MYTH-0126': { title: 'کالیوالا و آسیاب سامپو ↔ چرا آب دریا شور است؟', hook: 'آسیاب جادویی برکت در فنلاند و نورس که در کف دریا هنوز نمک آسیاب می‌کند!', icon: '⚙️', cat: 'world_regions' },
-  'MYTH-0127': { title: 'یاسون، آرگونات‌ها و پشم زرین (قفقاز)', hook: 'نخستین سفر دریایی گروهی قهرمانان به کلخیس در مرز شمالی ایران باستان', icon: '⛵', cat: 'heroes' },
-  'MYTH-0128': { title: 'حماسه پادشاه گسر (تبت — بلندترین حماسه جهان!)', hook: 'بیش از یک میلیون بیت حماسه زنده درباره کودک دست‌کم‌گرفته‌شده و اسب جادویی', icon: '🏔️', cat: 'world_regions' },
-  'MYTH-0129': { title: 'دده قورقود (تپه‌گوز) و حماسه ماناس', hook: 'غول یک‌چشم رویین‌تن در آذربایجان و آسیای میانه (همتای دقیق پولیفموس و سندباد!)', icon: '🏹', cat: 'world_regions' },
-  'MYTH-0130': { title: 'میمون و تمساح: هند ← ایران (کلیله) ← ژاپن ← آفریقا!', hook: 'سفر دریایی قصه «قلبم روی درخت جا مانده!» (ATU 91) در چهار تمدن بزرگ', icon: '🐒', cat: 'folktales' }
+const S = () => window.AtlasShell;
+const fa = n => S().fa(n);
+const esc = s => S().esc(s);
+
+const STORY_IMAGES = {
+  "MYTH-0001": "img/dragon_journey.jpg",
+  "MYTH-0002": "img/flood_varjamkard.jpg",
+  "MYTH-0004": "img/siavash_underworld.jpg",
+  "MYTH-0005": "img/invulnerable_hero.jpg",
+  "MYTH-0012": "img/siavash_underworld.jpg",
+  "MYTH-0011": "img/dragon_journey.jpg",
+  "MYTH-0020": "img/flood_varjamkard.jpg",
+  "MYTH-0007": "img/invulnerable_hero.jpg"
 };
 
 const CATEGORIES = [
-  { id: 'all', label: 'همه قصه‌ها' },
-  { id: 'iran', label: 'محور ایران‌زمین' },
-  { id: 'abrahamic', label: 'ادیان ابراهیمی' },
-  { id: 'world_regions', label: '۵ قاره و اقوام ایران' },
-  { id: 'folktales', label: 'افسانه‌ها و عاشقانه‌ها' },
-  { id: 'heroes', label: 'قهرمانان و حماسه‌ها' },
-  { id: 'creation', label: 'آفرینش، مرگ و کیهان' }
+  { id: "همه", label: "همهٔ قصه‌ها" },
+  { id: "ایران‌زمین", label: "روایت ایران‌زمین" },
+  { id: "ابراهیمی", label: "سنت‌های ابراهیمی" },
+  { id: "جهانی", label: "پنج قاره و کهن" },
+  { id: "حماسه", label: "قهرمان و اژدها" }
 ];
 
-const MECH_META = {
-  common_origin: { label: 'ریشه مشترک (ارثی)', color: 'var(--origin)', dash: 'none', marker: 'url(#arr-orig)' },
-  diffusion:     { label: 'انتقال فرهنگی (تماس)', color: 'var(--diffusion)', dash: '7,5', marker: 'url(#arr-diff)' },
-  independent:   { label: 'پیدایش مستقل', color: 'var(--independent)', dash: '2,5', marker: 'none' }
-};
-
-const worldProj = d3.geoEquirectangular().rotate([-53, 0]).scale(152).translate([480, 235]);
-const worldPath = d3.geoPath(worldProj);
-const iranProj = d3.geoMercator().center([53.8, 32.8]).scale(1480).translate([430, 260]);
-const iranPath = d3.geoPath(iranProj);
-
-function safePolygon(coords) {
-  const feat = { type: 'Feature', geometry: { type: 'Polygon', coordinates: coords } };
-  if (d3.geoArea(feat) > 2 * Math.PI) feat.geometry.coordinates = coords.map(r => [...r].reverse());
-  return feat;
-}
-
-function haversineKm(lat1, lon1, lat2, lon2) {
-  if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
-  const R = 6371, toRad = d => d * Math.PI / 180;
-  const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
-function formatYearGap(y1, y2) {
-  if (y1 == null || y2 == null) return 'فاصله زمانی نامشخص';
-  const diff = Math.abs(y2 - y1);
-  if (diff < 30) return 'تقریباً هم‌زمان';
-  return `${diff.toLocaleString('fa-IR')} سال بعد`;
-}
-
-function fmtYr(y) {
-  if (y == null) return 'نامشخص';
-  return y < 0 ? `${Math.abs(y).toLocaleString('fa-IR')} پ.م.` : `${y.toLocaleString('fa-IR')} م.`;
-}
-
-const IRAN_TERRITORIES = {
-  elam_pilot: [[[46,34],[54,33],[56,28],[50,29],[47,31],[46,34]]],
-  medes: [[[35,40],[49,40],[62,38],[60,30],[48,30],[41,35],[35,40]]],
-  achaemenid_pilot: [[[24,41],[37,42],[48,42],[68,42],[74,34],[70,24],[56,26],[48,30],[36,31],[30,22],[25,31],[27,37],[24,41]]],
-  parthian_pilot: [[[39,38],[49,40],[66,40],[68,28],[56,26],[46,30],[39,35],[39,38]]],
-  sasanian_pilot: [[[38,38],[48,42],[67,41],[70,25],[57,24],[48,29],[40,32],[38,38]]],
-  tahirid_saffarid_samanid: [[[45,39],[68,42],[71,35],[62,27],[50,29],[45,34],[45,39]]],
-  seljuk: [[[30,40],[48,41],[69,41],[65,28],[50,29],[36,33],[30,40]]],
-  safavid_pilot: [[[44,41],[50,41],[64,37],[63,26],[52,26],[45,32],[44,41]]],
-  qajar_pahlavi_modern: [[[44.5,39.5],[49,38.5],[54,37.5],[61,36],[63,27],[56,26],[48,30],[44.5,36],[44.5,39.5]]]
-};
-
-const IRAN_LANDMARKS = [
-  { id: 'SITE-DAMAVAND', name: 'دماوند و البرز', lat: 35.95, lon: 52.11, kind: 'اسطوره‌ای / طبیعی', eras: ['iran_tethys','medes','tahirid_saffarid_samanid','qajar_pahlavi_modern'], arch: 'بلندترین آتشفشان آسیا؛ کانون دیرینه فرهنگ‌های البرز.', myth: 'بند ضحاک توسط فریدون؛ پرتاب تیر آرش کمانگیر؛ آشیانه سیمرغ و پرورش زال.', stories: ['MYTH-0001','MYTH-0011','MYTH-0044','MYTH-0066'] },
-  { id: 'SITE-SUSA', name: 'شوش و چغازنبیل', lat: 32.19, lon: 48.24, kind: 'عیلامی / هخامنشی', eras: ['iran_neolithic','elam_pilot','achaemenid_pilot','parthian_pilot'], arch: 'پایتخت سه‌هزارساله عیلام و کاخ شوش هخامنشی.', myth: 'محل رویدادهای دانیال، استر و مردخای و پل کلیله و دمنه در جندی‌شاپور.', stories: ['MYTH-0034','MYTH-0041','MYTH-0057'] },
-  { id: 'SITE-BISOTUN', name: 'بیستون و گنج‌دره', lat: 34.39, lon: 47.44, kind: 'پارینه‌سنگی / هخامنشی', eras: ['iran_paleolithic','iran_neolithic','medes','achaemenid_pilot'], arch: 'غارهای پارینه‌سنگی زاگرس، گنج‌دره (۸۰۰۰ پ.م.) و کتیبه داریوش.', myth: 'کلید رمزگشایی خط میخی و کوه‌کنی فرهاد در خسرو و شیرین.', stories: ['MYTH-0001','MYTH-0046'] },
-  { id: 'SITE-PERSEPOLIS', name: 'تخت جمشید و پارس', lat: 29.93, lon: 52.89, kind: 'هخامنشی / ساسانی', eras: ['achaemenid_pilot','sasanian_pilot'], arch: 'پایتخت آیینی هخامنشیان (۵۱۸ پ.م.) و خاستگاه باغ پردیس (فردوس).', myth: 'پیوند با جمشید (وَرجمکرد و سلیمان)، پردیس، جام جم و سیاوش.', stories: ['MYTH-0002','MYTH-0020','MYTH-0065','MYTH-0068'] },
-  { id: 'SITE-ISFAHAN', name: 'اصفهان (نقش جهان)', lat: 32.65, lon: 51.67, kind: 'سلجوقی / صفوی', eras: ['seljuk','safavid_pilot','qajar_pahlavi_modern'], arch: 'پایتخت باشکوه صفویه و شاهکار میدان نقش جهان.', myth: 'مرکز نگارگری شاهنامه و سنت نقالی و قصه‌گویی ایران.', stories: ['MYTH-0001','MYTH-0073','MYTH-0076'] },
-  { id: 'SITE-SISTN', name: 'سیستان و شهر سوخته', lat: 30.85, lon: 61.33, kind: 'تمدنی / حماسی', eras: ['iran_neolithic','elam_pilot','parthian_pilot','tahirid_saffarid_samanid'], arch: 'شهر سوخته (۳۲۰۰ پ.م.) با کهن‌ترین انیمیشن سفالی جهان.', myth: 'خاستگاه رستم و سهراب، زال، گرشاسپ و دریاچه سوشیانت (هامون).', stories: ['MYTH-0014','MYTH-0006','MYTH-0019','MYTH-0066'] },
-  { id: 'SITE-JIROFT', name: 'جیرفت (هلیل‌رود)', lat: 28.67, lon: 57.74, kind: 'عصر مفرغ', eras: ['iran_neolithic','elam_pilot'], arch: 'تمدن هزاره سوم پ.م. با نقوش نبرد انسان با مار روی سنگ صابون.', myth: 'کهن‌ترین شواهد تصویری نبرد با مار و درخت زندگی در ایران.', stories: ['MYTH-0001','MYTH-0005'] },
-  { id: 'SITE-TAKHT', name: 'تخت سلیمان (آذربایجان)', lat: 36.60, lon: 47.23, kind: 'آیینی / ساسانی / صفوی', eras: ['medes','sasanian_pilot','safavid_pilot'], arch: 'آتشکده آذرگشنسب ساسانی گرداگرد دریاچه آتشفشانی.', myth: 'کانون زرتشت، تیشتر، سد اسکندر/قفقاز و حماسه مم و زین در غرب ایران.', stories: ['MYTH-0022','MYTH-0015','MYTH-0074'] },
-  { id: 'SITE-TUS', name: 'توس و خراسان', lat: 36.48, lon: 59.52, kind: 'سامانی / شاهنامه', eras: ['parthian_pilot','tahirid_saffarid_samanid','seljuk'], arch: 'کانون زبان فارسی دری روی جاده ابریشم.', myth: 'زادگاه شاهنامه فردوسی، سرو کاشمر، ویس و رامین و کنگ‌دژ.', stories: ['MYTH-0012','MYTH-0045','MYTH-0060','MYTH-0069'] }
+const FEATURED_STORY_IDS = [
+  "MYTH-0002", // طوفان بزرگ (نوح / ورجمکرد / زیوسودرا)
+  "MYTH-0012", // سیاوش و سودابه / یوسف و زلیخا / هیپولیتوس
+  "MYTH-0001", // قهرمان اژدهاکش (فریدون و ضحاک)
+  "MYTH-0005", // قهرمان رویین‌تن (اسفندیار / آشیل / زیگفرید)
+  "MYTH-0004", // سفر به جهان زیرین (اینانا / اورفئوس)
+  "MYTH-0014"  // کودک در سبد روی رود (سارگون / موسی / داراب)
 ];
 
-const tipEl = document.getElementById('floating-tip');
-function showTip(evt, html) {
-  tipEl.innerHTML = html; tipEl.classList.remove('hidden');
-  tipEl.style.left = Math.max(10, Math.min(window.innerWidth - 295, evt.clientX + 14)) + 'px';
-  tipEl.style.top = Math.max(10, Math.min(window.innerHeight - 130, evt.clientY + 14)) + 'px';
+function formatYear(y) {
+  if (y == null || Number.isNaN(Number(y))) return "نامشخص";
+  const n = Number(y);
+  if (n < 0) return `${Math.abs(n).toLocaleString("fa-IR")} پ.م.`;
+  return `${n.toLocaleString("fa-IR")} م.`;
 }
-function hideTip() { tipEl.classList.add('hidden'); }
 
-// =========================================================================
-// LOAD DATA & ROUTING (#home | #story/MYTH-xxxx | #funnel | #iran | #archives)
-// =========================================================================
-async function loadData() {
-  const isStaticHost = location.hostname.endsWith('github.io') || location.protocol === 'file:';
-  if (isStaticHost) {
-    const r = await fetch('data/unified-data.json');
-    DATA = await r.json();
-  } else {
-    try {
-      const r = await fetch('/api/unified');
-      if (!r.ok) throw new Error();
-      DATA = await r.json();
-    } catch (_) {
-      const r = await fetch('data/unified-data.json');
-      DATA = await r.json();
-    }
+function getStoryVariants(storyId) {
+  return (DATA?.myth?.variants || [])
+    .filter(v => v.story_id === storyId)
+    .sort((a, b) => (a.estimated_composition_year ?? 9999) - (b.estimated_composition_year ?? 9999));
+}
+
+function getStoryOrigin(storyId) {
+  const vars = getStoryVariants(storyId);
+  return vars[0] || null;
+}
+
+function getStoryConnections(storyId) {
+  const vars = getStoryVariants(storyId);
+  const vIds = new Set(vars.map(v => v.variant_id));
+  return (DATA?.myth?.connections || []).filter(c => vIds.has(c.source_variant_id) || vIds.has(c.target_variant_id));
+}
+
+function relLabel(t) {
+  if (t === "common_origin") return "ریشهٔ مشترک";
+  if (t === "diffusion") return "انتقال فرهنگی";
+  return "پیدایش مستقل";
+}
+
+function showTip(ev, html) {
+  const tip = document.getElementById("floating-tip");
+  if (!tip) return;
+  tip.innerHTML = html;
+  tip.classList.remove("hidden");
+  const x = Math.min(window.innerWidth - 300, Math.max(12, ev.clientX + 14));
+  const y = Math.min(window.innerHeight - 130, Math.max(12, ev.clientY + 14));
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+function hideTip() {
+  document.getElementById("floating-tip")?.classList.add("hidden");
+}
+
+/* ==========================================================================
+   مسیریابی یکپارچه (#home | #cosmos | #stories | #story/<id> | #funnel | #lands | #sources)
+   ========================================================================== */
+function setPage(page, storyId = null, pushHash = true) {
+  currentPage = page;
+  currentStoryId = storyId;
+
+  const ids = ["home", "cosmos", "stories", "story", "funnel", "lands", "sources"];
+  ids.forEach(id => {
+    const el = document.getElementById("page-" + id);
+    if (el) el.classList.toggle("hidden", id !== page);
+  });
+
+  S().mountRail(page);
+
+  if (page === "home") renderHomePage();
+  else if (page === "cosmos") window.AtlasCosmos.renderCosmosPage(DATA, openStory);
+  else if (page === "stories") renderStoriesPage();
+  else if (page === "story" && storyId) renderStoryDetailPage(storyId);
+  else if (page === "funnel") renderFunnelChapter();
+  else if (page === "lands") window.AtlasCosmos.renderLandsPage(DATA);
+  else if (page === "sources") window.AtlasCosmos.renderSourcesPage(DATA);
+
+  if (pushHash) {
+    const targetHash = page === "story" && storyId ? `#story/${storyId}` : `#${page}`;
+    if (location.hash !== targetHash) history.pushState(null, "", targetHash);
   }
-
-  document.getElementById('nav-count').textContent = DATA.myth.stories.length.toLocaleString('fa-IR');
-  document.getElementById('iran-slider').max = String(DATA.iran.timeline.length - 1);
-  document.getElementById('iran-slider').value = String(activeIranEra);
-
-  renderHomeKpis();
-  renderCategoryPills();
-  renderHomeGrid();
-  renderIranInventions();
-  handleHash();
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-function renderHomeKpis() {
-  const k = DATA.kpis || {};
-  const el = document.getElementById('home-kpis');
-  if (!el) return;
-  el.innerHTML = `
-    <div class="kpi-pill gold"><strong>${(k.stories || DATA.myth.stories.length).toLocaleString('fa-IR')}</strong><span>پرونده قصه کهن</span></div>
-    <div class="kpi-pill"><strong>${(k.variants || DATA.myth.variants.length).toLocaleString('fa-IR')}</strong><span>روایت مستند</span></div>
-    <div class="kpi-pill gold"><strong>${(k.iranVariants || 0).toLocaleString('fa-IR')}</strong><span>روایت ایران‌زمین</span></div>
-    <div class="kpi-pill"><strong>${(k.cultures || 26).toLocaleString('fa-IR')}</strong><span>قوم و تمدن در ۵ قاره</span></div>
-    <div class="kpi-pill"><strong>${(k.connections || DATA.myth.connections.length).toLocaleString('fa-IR')}</strong><span>پیوند انتقال تاریخی</span></div>
-  `;
+function openStory(storyId) {
+  setPage("story", storyId, true);
 }
+window.openStory = openStory;
+window.showPage = p => setPage(p, null, false);
+window.goHome = () => setPage("home", null, true);
 
-function handleHash() {
-  const h = location.hash || '#home';
-  if (h.startsWith('#story/')) {
-    const sid = h.slice('#story/'.length);
-    if (DATA.myth.stories.some(s => s.story_id === sid)) {
-      openStory(sid, false);
+function parseHash() {
+  const h = (location.hash || "#home").replace(/^#/, "");
+  if (h.startsWith("story/")) {
+    const sid = h.slice(6);
+    if ((DATA?.myth?.stories || []).some(s => s.story_id === sid)) {
+      setPage("story", sid, false);
       return;
     }
   }
-  if (h === '#funnel') { showPage('funnel'); renderFunnelPage(); return; }
-  if (h === '#iran') { showPage('iran'); renderIranPage(); return; }
-  if (h === '#archives') { showPage('archives'); return; }
-  showPage('home');
+  const allowed = new Set(["home", "cosmos", "stories", "funnel", "lands", "sources"]);
+  if (h === "iran" || h === "archives") { setPage("cosmos", null, false); return; }
+  setPage(allowed.has(h) ? h : "home", null, false);
 }
 
-function showPage(page) {
-  ['home', 'story', 'funnel', 'iran', 'archives'].forEach(p => {
-    document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
+/* ==========================================================================
+   صفحهٔ خانه (#home) — الگوی سیمرغ: هیرو + نمودار ۳-حالته + مسیر ۵ پرسش + قطب‌نما
+   ========================================================================== */
+function renderHomePage() {
+  const el = document.getElementById("page-home");
+  if (!el || !DATA) return;
+
+  const stories = DATA.myth.stories || [];
+  const variants = DATA.myth.variants || [];
+  const cultures = DATA.myth.cultures || [];
+  const bridges = DATA.myth.motifGraph?.bridges || [];
+  const cosmosCount = (DATA.myth.cosmosTimeline || []).length;
+  const etymCount = (DATA.myth.nameEtymologies || []).length;
+  const relCount = (DATA.myth.religionsTaxonomy || []).length;
+  const iranVariants = variants.filter(v => v.is_iran).length;
+  const iranPct = Math.round((iranVariants / Math.max(1, variants.length)) * 100);
+  const confA = variants.filter(v => v.confidence_level === "A").length;
+  const confB = variants.filter(v => v.confidence_level === "B").length;
+  const confC = Math.max(1, variants.length - confA - confB);
+
+  const featured = FEATURED_STORY_IDS
+    .map(id => stories.find(s => s.story_id === id))
+    .filter(Boolean);
+
+  el.innerHTML = `
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>قصه‌هایی که می‌شناسیم، هزاران سال پیش در کجا زاده شدند؟</h1>
+          <p class="say">از بیگ‌بنگ و تصاویر جیمز وب تا پیدایش حیات، غارهای زاگرس و ${fa(stories.length)} قصهٔ کهن در ۵ قاره. هر قصه را باز کن تا سرچشمهٔ تاریخی‌اش، مسیر سفرش میان اقوام و پیوندش با ایران‌زمین را ببینی.</p>
+          <div class="acts">
+            <a class="ma-btn pri" href="#cosmos">از بیگ‌بنگ شروع کن ←</a>
+            <a class="plain" href="#stories">مستقیم برو سراغ ${fa(stories.length)} قصه</a>
+          </div>
+        </div>
+
+        <figure class="seen">
+          <svg id="hero-svg" viewBox="0 0 520 300" role="img" aria-labelledby="hero-cap"></svg>
+          <div class="view" id="hero-view-btns" role="group" aria-label="زاویهٔ نگاه به اطلس">
+            <button type="button" data-v="cosmos" aria-pressed="true">از کیهان تا انسان</button>
+            <button type="button" data-v="flood" aria-pressed="false">یک قصه، چند تمدن</button>
+            <button type="button" data-v="web" aria-pressed="false">شبکهٔ پیوندها</button>
+          </div>
+          <figcaption id="hero-cap" aria-live="polite"></figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="sec" id="roadmap">
+        <h2>مسیر اطلس، پنج پرسش</h2>
+        <p>به ترتیب از اول جهان بیا، یا مستقیم از پرسشی شروع کن که الان در ذهنت است.</p>
+        <ol class="road">
+          <li>
+            <span class="n" aria-hidden="true">۱</span>
+            <div>
+              <h3><a href="#cosmos">از بیگ‌بنگ تا نخستین قصه‌گو چه گذشت؟</a></h3>
+              <p>${fa(cosmosCount)} مقطع مستند از بیگ‌بنگ، تلسکوپ جیمز وب و پنج انقراض بزرگ تا برخاستن فلات ایران و انسان‌های زاگرس.</p>
+            </div>
+            <div class="to">
+              <a href="#cosmos">کیهان، حیات و ایران‌زمین ←</a>
+              <a href="../earth-through-time/index.html" target="_blank" rel="noopener">زمین در گذر زمان ↗</a>
+              <a href="../earth-through-time/tabar/index.html" target="_blank" rel="noopener">ویکی تبار و DNA باستانی ↗</a>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">۲</span>
+            <div>
+              <h3><a href="#stories">قصه‌هایی که می‌شناسیم قبلاً در کجا بوده‌اند؟</a></h3>
+              <p>از طوفان نوح و ورجمکرد تا سیاوش و یوسف، سبد موسی و سیندرلا؛ با نقشهٔ سفر، ریشهٔ نام‌ها و مقایسهٔ مستقیم نسخه‌ها.</p>
+              <div class="bars">
+                <div><span>ایران‌زمین</span><i style="--w:${iranPct}%;--k:var(--gold)"></i><b>${fa(iranVariants)}</b></div>
+                <div><span>دیگر تمدن‌ها</span><i style="--w:${100 - iranPct}%;--k:var(--teal)"></i><b>${fa(variants.length - iranVariants)}</b></div>
+              </div>
+            </div>
+            <div class="to">
+              <a href="#stories">کاوش همهٔ ${fa(stories.length)} قصه ←</a>
+              <a href="#story/MYTH-0002">طوفان نوح و ورجمکرد</a>
+              <a href="#story/MYTH-0012">سیاوش، یوسف و هیپولیتوس</a>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">۳</span>
+            <div>
+              <h3><a href="#funnel">هر قصه از کدام قوم به کدام قوم رفته؟</a></h3>
+              <p>قیف تاریخی-جغرافیایی انتقال قصه‌ها، جریان کلان میان ${fa(cultures.length)} تمدن و شبکهٔ ${fa(bridges.length)} پیوند خودکار موتیف.</p>
+            </div>
+            <div class="to">
+              <a href="#funnel">قیف انتقال و شبکهٔ موتیف ←</a>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">۴</span>
+            <div>
+              <h3><a href="#lands">قصه‌های یک سرزمین و نام‌هایش از کجا آمده‌اند؟</a></h3>
+              <p>سهم قصه‌های بومی و مشترک هر سرزمین، معرفی علمی ${fa(relCount)} دین و سنت کهن، و ریشه‌شناسی ${fa(etymCount)} نام اسطوره‌ای.</p>
+            </div>
+            <div class="to">
+              <a href="#lands">سرزمین‌ها، ادیان و نام‌ها ←</a>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">۵</span>
+            <div>
+              <h3><a href="#sources">این حرف‌ها چقدر سند دارد؟</a></h3>
+              <p>تفکیک دادهٔ مستند از فرضیه؛ ترکیب درجهٔ اطمینان ${fa(variants.length)} نسخهٔ ثبت‌شده در اطلس:</p>
+              <div class="stack">
+                <span style="--w:${confA}"><i style="--k:var(--ok)"></i>${fa(confA)} سند A</span>
+                <span style="--w:${confB}"><i style="--k:var(--gold)"></i>${fa(confB)} تطبیقی B</span>
+                <span style="--w:${confC}"><i style="--k:var(--ac)"></i>${fa(confC)} فرضیه C</span>
+              </div>
+            </div>
+            <div class="to">
+              <a href="#sources">شواهد، منابع و سلامت اطلس ←</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec" id="compass">
+        <h2>از کجا شروع کنم؟</h2>
+        <p>دو انتخاب کوتاه تا مستقیم به بخش مناسبِ خودت بروی.</p>
+        <div class="comp">
+          <fieldset>
+            <legend>۱ · الان کدام پرسش برایت جذاب‌تر است؟</legend>
+            <div class="opts" id="comp-q1">
+              <button type="button" data-v="story" aria-pressed="false">ریشهٔ یک قصهٔ آشنا را ببینم</button>
+              <button type="button" data-v="cosmos" aria-pressed="false">از بیگ‌بنگ و حیات شروع کنم</button>
+              <button type="button" data-v="land" aria-pressed="false">قصه‌های یک سرزمین یا دین را ببینم</button>
+              <button type="button" data-v="method" aria-pressed="false">منابع علمی و روش کار را بسنجیم</button>
+            </div>
+          </fieldset>
+          <fieldset id="comp-q2-wrap" hidden>
+            <legend>۲ · کدام قصهٔ آشنا را باز کنیم؟</legend>
+            <div class="opts" id="comp-q2">
+              <button type="button" data-sid="MYTH-0002" aria-pressed="false">طوفان نوح و ورجمکرد</button>
+              <button type="button" data-sid="MYTH-0012" aria-pressed="false">سیاوش و یوسف</button>
+              <button type="button" data-sid="MYTH-0014" aria-pressed="false">سبد موسی و سارگون</button>
+              <button type="button" data-sid="MYTH-0001" aria-pressed="false">فریدون، ضحاک و اژدها</button>
+              <button type="button" data-sid="MYTH-0005" aria-pressed="false">اسفندیار و آشیل</button>
+            </div>
+          </fieldset>
+          <div id="comp-out" class="comp-out" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>چند قصهٔ آشنا برای شروع</h2>
+        <p>هر کارت را باز کن تا نقشهٔ سفر، نسخه‌ها به ترتیب تاریخ و ریشهٔ نام‌هایش را ببینی.</p>
+        <div class="card-grid">
+          ${featured.map(st => renderStoryCardHtml(st, true)).join("")}
+        </div>
+        <div style="margin-top:20px;">
+          <a class="ma-btn pri" href="#stories">دیدن همهٔ ${fa(stories.length)} قصهٔ جهان ←</a>
+        </div>
+      </section>
+    </main>
+  `;
+
+  mountHeroInteractiveSvg();
+  mountHomeCompass(stories);
+  S().annotateTerms(el);
+}
+
+function mountHeroInteractiveSvg() {
+  const svg = document.getElementById("hero-svg");
+  const cap = document.getElementById("hero-cap");
+  const btns = document.getElementById("hero-view-btns");
+  if (!svg || !cap || !btns) return;
+
+  const draw = mode => {
+    btns.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === mode)));
+
+    if (mode === "cosmos") {
+      const nodes = [
+        [62, 195, "#F59E0B", "بیگ‌بنگ", "۱۳٫۸ م.س"],
+        [146, 132, "#5B4B8A", "جیمز وب", "۱۳٫۵ م.س"],
+        [232, 178, "#0A6B60", "زمین و تتیس", "۴٫۵ م.س"],
+        [318, 118, "#2F6B4F", "حیات و انقراض", "۳٫۸ م.س"],
+        [402, 168, "#B07A22", "زاگرس", "۷۰ هزار"],
+        [468, 108, "#A8481A", "۱۳۰ قصه", "امروز"]
+      ];
+      const path = "M62,195 C105,135 120,132 146,132 C190,132 200,178 232,178 C275,178 282,118 318,118 C362,118 370,168 402,168 C435,168 446,108 468,108";
+      svg.innerHTML = `
+        <path d="${path}" fill="none" stroke="var(--line-strong)" stroke-width="3" stroke-dasharray="6 5"/>
+        ${nodes.map(([x, y, c, t, s]) => `
+          <circle cx="${x}" cy="${y}" r="16" fill="${c}" fill-opacity="0.18"/>
+          <circle cx="${x}" cy="${y}" r="7.5" fill="${c}"/>
+          <text x="${x}" y="${y - 22}" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700" font-family="Vazirmatn">${t}</text>
+          <text x="${x}" y="${y + 28}" text-anchor="middle" fill="var(--ink-3)" font-size="11" font-family="Vazirmatn">${s}</text>
+        `).join("")}`;
+      cap.innerHTML = `یک خط پیوسته از نخستین لحظهٔ کیهان تا نخستین قصه‌های بشر. <small>در فصل ۱ هر ۱۸ مقطع را با تصویر و مدرک علمی می‌بینی.</small>`;
+    } else if (mode === "flood") {
+      const nodes = [
+        [80, 155, "#0A6B60", "سومر", "۲۱۰۰ پ.م."],
+        [170, 110, "#0A6B60", "بابل", "۱۷۰۰ پ.م."],
+        [262, 162, "#B07A22", "ایران (ورجمکرد)", "۱۰۰۰ پ.م."],
+        [356, 108, "#5B4B8A", "تورات / نوح", "۶۰۰ پ.م."],
+        [446, 155, "#A8481A", "یونان و هند", "۵۰۰ پ.م."]
+      ];
+      svg.innerHTML = `
+        <path d="M80,155 Q125,95 170,110 T262,162 T356,108 T446,155" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+        ${nodes.map(([x, y, c, t, s], i) => `
+          <circle cx="${x}" cy="${y}" r="${i === 2 ? 18 : 13}" fill="${c}" fill-opacity="0.2"/>
+          <circle cx="${x}" cy="${y}" r="${i === 2 ? 8 : 6.5}" fill="${c}"/>
+          <text x="${x}" y="${y - 22}" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700" font-family="Vazirmatn">${t}</text>
+          <text x="${x}" y="${y + 28}" text-anchor="middle" fill="var(--ink-3)" font-size="11" font-family="Vazirmatn">${s}</text>
+        `).join("")}`;
+      cap.innerHTML = `یک قصهٔ آشنا مثل «طوفان بزرگ» پیش از آنکه به شکل امروز برسد، در چند تمدن روایت شده است. <small><a href="#story/MYTH-0002">باز کردن پروندهٔ طوفان نوح و ورجمکرد ←</a></small>`;
+    } else {
+      const cx = 260, cy = 152;
+      const pts = [
+        [95, 86, "یونان و اروپا"], [425, 86, "هند و شرق آسیا"],
+        [88, 218, "مصر و آفریقا"], [432, 218, "اقیانوسیه و آمریکا"],
+        [260, 48, "استپ اوراسیا"], [260, 256, "بین‌النهرین و شام"]
+      ];
+      svg.innerHTML = `
+        ${pts.map(([x, y]) => `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--teal)" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="5 4"/>`).join("")}
+        ${pts.map(([x, y, t]) => `
+          <circle cx="${x}" cy="${y}" r="8" fill="var(--teal)"/>
+          <text x="${x}" y="${y < 140 ? y - 14 : y + 22}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="600" font-family="Vazirmatn">${t}</text>
+        `).join("")}
+        <circle cx="${cx}" cy="${cy}" r="28" fill="var(--gold)" fill-opacity="0.22"/>
+        <circle cx="${cx}" cy="${cy}" r="14" fill="var(--gold)"/>
+        <text x="${cx}" y="${cy + 44}" text-anchor="middle" fill="var(--gold)" font-size="13.5" font-weight="700" font-family="Vazirmatn">ایران‌زمین (چهارراه قصه‌ها)</text>
+      `;
+      cap.innerHTML = `ایران‌زمین در میانهٔ پنج قاره، هم قصه گرفته و هم به شرق و غرب قصه داده است. <small><a href="#funnel">دیدن قیف انتقال و ۶۲۱ پیوند موتیف ←</a></small>`;
+    }
+  };
+
+  btns.addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]");
+    if (b) draw(b.dataset.v);
   });
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.page === (page === 'story' ? 'home' : page));
-  });
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  draw("cosmos");
 }
 
-function goHome() {
-  history.pushState(null, '', '#home');
-  showPage('home');
-}
+function mountHomeCompass(stories) {
+  const q1 = document.getElementById("comp-q1");
+  const q2Wrap = document.getElementById("comp-q2-wrap");
+  const q2 = document.getElementById("comp-q2");
+  const out = document.getElementById("comp-out");
+  if (!q1 || !out) return;
 
-// =========================================================================
-// PAGE 1: EDITORIAL DISCOVERY GALLERY (WITH LIVE ORIGIN & LINEAGE BREADCRUMB)
-// =========================================================================
-function renderCategoryPills() {
-  document.getElementById('cat-pills').innerHTML = CATEGORIES.map(c => `
-    <button class="cat-pill ${activeCat === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">${c.label}</button>
-  `).join('');
-}
+  const mark = (box, btn) => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
 
-function setCategory(cat) {
-  activeCat = cat;
-  renderCategoryPills();
-  renderHomeGrid();
-}
-
-function renderHomeGrid() {
-  const q = (document.getElementById('home-search').value || '').trim().toLowerCase();
-
-  const stories = [...DATA.myth.stories].sort((a, b) => {
-    const fa = STORY_META[a.story_id]?.featured ? 1 : 0;
-    const fb = STORY_META[b.story_id]?.featured ? 1 : 0;
-    if (fb !== fa) return fb - fa;
-    const ca = DATA.myth.variants.filter(v => v.story_id === a.story_id).length;
-    const cb = DATA.myth.variants.filter(v => v.story_id === b.story_id).length;
-    return cb - ca;
+  q1.addEventListener("click", e => {
+    const b = e.target.closest("button[data-v]");
+    if (!b) return;
+    mark(q1, b);
+    const v = b.dataset.v;
+    q2Wrap.hidden = v !== "story";
+    if (v === "story") {
+      out.hidden = true;
+      return;
+    }
+    const map = {
+      cosmos: ["از بیگ‌بنگ تا نخستین قصه‌گو", "۱۸ مقطع علمی با تصاویر اختصاصی: از تابش زمینه کیهانی و تلسکوپ جیمز وب تا پنج انقراض بزرگ و غارهای زاگرس.", "#cosmos", "ورود به فصل ۱: کیهان و حیات ←"],
+      land: ["قصه‌های هر سرزمین از کجا آمده‌اند؟", "هر یک از ۲۶ تمدن را انتخاب کن تا سهم قصه‌های بومی و مشترکش را ببینی، یا میان ۲۱ دین و ۳۲ ریشهٔ نام جست‌وجو کن.", "#lands", "ورود به فصل ۴: سرزمین‌ها و ادیان ←"],
+      method: ["همه چیز با درجهٔ اطمینان و منبع", "ببین کدام روایت سند دست‌اول (درجه A) است، کدام تطبیقی است و کدام فرضیه — همراه با سلامت زندهٔ کل پایگاه داده.", "#sources", "ورود به فصل ۵: از کجا معلوم؟ ←"]
+    };
+    const [h, d, href, cta] = map[v];
+    out.hidden = false;
+    out.innerHTML = `<h3>${h}</h3><p>${d}</p><a class="ma-btn pri" href="${href}">${cta}</a>`;
   });
 
-  const filtered = stories.filter(s => {
-    const meta = STORY_META[s.story_id] || { title: s.canonical_title, hook: '', cat: 'creation' };
-    const vars = DATA.myth.variants.filter(v => v.story_id === s.story_id);
-    if (activeCat !== 'all') {
-      if (activeCat === 'iran') {
-        if (!vars.some(v => v.is_iran) && meta.cat !== 'iran') return false;
-      } else if (meta.cat !== activeCat) {
-        return false;
+  q2?.addEventListener("click", e => {
+    const b = e.target.closest("button[data-sid]");
+    if (!b) return;
+    mark(q2, b);
+    const st = stories.find(x => x.story_id === b.dataset.sid);
+    if (!st) return;
+    const orig = getStoryOrigin(st.story_id);
+    out.hidden = false;
+    out.innerHTML = `
+      <h3>${esc(st.canonical_title)}</h3>
+      <p>${esc(st.core_summary || "")}${orig ? ` کهن‌ترین گواه ثبت‌شده: <strong>${esc(orig.culture_name)}</strong> (${esc(formatYear(orig.estimated_composition_year))}).` : ""}</p>
+      <a class="ma-btn pri" href="#story/${esc(st.story_id)}">باز کردن پروندهٔ کامل این قصه ←</a>`;
+  });
+}
+
+/* ==========================================================================
+   کارت خلوت قصه
+   ========================================================================== */
+function renderStoryCardHtml(st, showImage = false) {
+  const vars = getStoryVariants(st.story_id);
+  const orig = vars[0];
+  const hasIran = vars.some(v => v.is_iran);
+  const img = showImage ? STORY_IMAGES[st.story_id] : null;
+  return `
+    <a class="story-card" href="#story/${esc(st.story_id)}">
+      ${img ? `<img class="story-card-media" src="${esc(img)}" alt="${esc(st.canonical_title)}" loading="lazy" />` : ""}
+      <div class="story-card-body">
+        <div class="story-card-meta">
+          ${orig ? `<span class="teal">کهن‌ترین گواه: ${esc(orig.culture_name)}</span>` : ""}
+          ${hasIran ? `<span class="gold">· روایت ایران‌زمین</span>` : ""}
+        </div>
+        <h3>${esc(st.canonical_title)}</h3>
+        <p>${esc((st.core_summary || "").slice(0, 135))}${(st.core_summary || "").length > 135 ? "…" : ""}</p>
+        <div class="story-card-foot">
+          <span>${fa(vars.length)} نسخه در تاریخ</span>
+          <span style="color:var(--ac);font-weight:700;">مشاهده ←</span>
+        </div>
+      </div>
+    </a>`;
+}
+
+/* ==========================================================================
+   فصل ۲: قصه‌هایی که می‌شناسیم قبلاً در کجا بوده‌اند؟ (#stories)
+   ========================================================================== */
+function matchesCategory(st, cat) {
+  if (cat === "همه") return true;
+  const vars = getStoryVariants(st.story_id);
+  if (cat === "ایران‌زمین") return vars.some(v => v.is_iran);
+  if (cat === "ابراهیمی") {
+    const txt = S().normFa(`${st.canonical_title} ${st.core_summary} ${vars.map(v => v.culture_name + " " + v.variant_title).join(" ")}`);
+    return /ابراهیم|تورات|قرآن|نوح|موسی|یوسف|سلیمان|داوود|ایوب|یونس|آدم|حوا|شام/.test(txt);
+  }
+  if (cat === "حماسه") {
+    const txt = S().normFa(`${st.canonical_title} ${st.core_summary}`);
+    return /اژدها|قهرمان|پهلوان|رویین|رستم|فریدون|ضحاک|آشیل|هرکول|سفر|نبرد/.test(txt);
+  }
+  return vars.length >= 2;
+}
+
+function renderStoriesPage() {
+  const el = document.getElementById("page-stories");
+  if (!el || !DATA) return;
+  const stories = DATA.myth.stories || [];
+
+  el.innerHTML = `
+    <header class="ma-head">
+      <p class="q">پرسش ۲ از ۵ · قصه‌هایی که می‌شناسیم قبلاً در کجا بوده‌اند؟</p>
+      <h1>کتابخانهٔ ${fa(stories.length)} قصهٔ کهن جهان</h1>
+      <p class="ans">اسم هر قصه، قهرمان یا روایت آشنایی را که در ذهن داری بنویس (مثل نوح، موسی، سیاوش، سیندرلا، سیمرغ یا ادیپ) تا ریشهٔ تاریخی، نقشهٔ سفر و همتاهایش در تمدن‌های دیگر را ببینی.</p>
+    </header>
+
+    <div class="search-bar">
+      <input id="stories-search" class="search-input" type="search" value="${esc(searchQuery)}" placeholder="جست‌وجو: نوح، سیاوش، موسی، سیندرلا، رستم، ادیپ، ATU..." aria-label="جست‌وجوی قصه‌ها" />
+      <button type="button" class="ma-btn" id="stories-random-btn">یک قصهٔ تصادفی باز کن</button>
+    </div>
+
+    <div class="ma-tabs" role="tablist" id="stories-cat-tabs" aria-label="دسته‌بندی قصه‌ها">
+      ${CATEGORIES.map(c => `<button type="button" class="ma-tab" role="tab" aria-selected="${c.id === activeCategory}" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join("")}
+    </div>
+
+    <p id="stories-count-note" class="muted" style="margin:0 0 14px;font-size:.9rem;"></p>
+    <div id="stories-grid" class="card-grid"></div>
+
+    ${S().renderNextHtml("stories")}
+  `;
+
+  const paintList = () => {
+    const terms = S().expandSearchTerms(searchQuery);
+    const filtered = stories.filter(st => {
+      if (!matchesCategory(st, activeCategory)) return false;
+      if (!terms.length) return true;
+      const vars = getStoryVariants(st.story_id);
+      const hay = S().normFa([
+        st.canonical_title, st.core_summary, st.atu_code, st.thompson_motifs, st.berezkin_codes,
+        ...vars.map(v => `${v.variant_title} ${v.culture_name} ${v.documented_facts}`)
+      ].join(" "));
+      return terms.some(t => hay.includes(t));
+    });
+
+    document.getElementById("stories-count-note").textContent =
+      filtered.length === stories.length
+        ? `نمایش همهٔ ${fa(filtered.length)} قصه`
+        : `${fa(filtered.length)} قصه پیدا شد`;
+
+    const grid = document.getElementById("stories-grid");
+    grid.innerHTML = filtered.length
+      ? filtered.map(st => renderStoryCardHtml(st, false)).join("")
+      : `<div class="panel-box"><p style="margin:0;">قصه‌ای با این عبارت پیدا نشد. واژهٔ ساده‌تری مثل «طوفان»، «آتش»، «سیاوش» یا «نوح» را امتحان کن.</p></div>`;
+  };
+
+  document.getElementById("stories-search")?.addEventListener("input", e => {
+    searchQuery = e.target.value;
+    paintList();
+  });
+  document.getElementById("stories-cat-tabs")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    activeCategory = b.dataset.cat;
+    document.querySelectorAll("#stories-cat-tabs [role=tab]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    paintList();
+  });
+  document.getElementById("stories-random-btn")?.addEventListener("click", () => {
+    const pick = stories[Math.floor(Math.random() * stories.length)];
+    if (pick) openStory(pick.story_id);
+  });
+
+  paintList();
+}
+
+/* ==========================================================================
+   صفحهٔ جزئیات یک قصه (#story/<id>) — خواندن قدم‌به‌قدم در ۴ گام
+   ========================================================================== */
+function renderStoryDetailPage(storyId) {
+  const el = document.getElementById("page-story");
+  if (!el || !DATA) return;
+  const st = (DATA.myth.stories || []).find(s => s.story_id === storyId);
+  if (!st) { setPage("stories", null, true); return; }
+
+  const vars = getStoryVariants(storyId);
+  const conns = getStoryConnections(storyId);
+  const orig = vars[0];
+  const iranVar = vars.find(v => v.is_iran);
+  const etymList = (DATA.myth.nameEtymologies || []).filter(e => (e.story_ids || []).includes(storyId));
+  const bridges = (DATA.myth.motifGraph?.bridges || [])
+    .filter(b => (b.story_a || b.story_id_a) === storyId || (b.story_b || b.story_id_b) === storyId)
+    .slice(0, 6);
+  const storiesMap = new Map((DATA.myth.stories || []).map(s => [s.story_id, s]));
+  const heroImg = STORY_IMAGES[storyId];
+
+  el.innerHTML = `
+    <div style="padding-top:16px;">
+      <a class="ma-btn" href="#stories">→ برگشت به همهٔ قصه‌ها</a>
+    </div>
+
+    <header class="ma-head">
+      <p class="q">پروندهٔ قصه · ${orig ? `کهن‌ترین گواه: ${esc(orig.culture_name)} (${esc(formatYear(orig.estimated_composition_year))})` : ""}</p>
+      <h1>${esc(st.canonical_title)}</h1>
+      <p class="ans">${esc(st.core_summary || "")}</p>
+      <p class="do">این پرونده در ۴ گامِ کوتاه چیده شده است: خلاصه و ریشهٔ نام‌ها، نقشهٔ سفر روی زمین، همهٔ نسخه‌ها به ترتیب تاریخ، و مقایسهٔ مستقیم.</p>
+    </header>
+
+    <section data-ma-step="خلاصه و نام‌ها">
+      <div class="panel-box">
+        ${heroImg ? `<img src="${esc(heroImg)}" alt="${esc(st.canonical_title)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:16px;display:block;" />` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <span class="badge teal">${fa(vars.length)} نسخه در ${fa(new Set(vars.map(v => v.culture_id)).size)} تمدن</span>
+          ${iranVar ? `<span class="badge gold">روایت ایران‌زمین: ${esc(iranVar.variant_title)}</span>` : ""}
+          ${st.atu_code ? `<span class="badge">تیپ ATU: ${esc(st.atu_code)}</span>` : ""}
+        </div>
+
+        ${etymList.length ? `
+          <h2 style="margin-top:10px;">ریشهٔ نام‌های این قصه</h2>
+          <div class="grid-2" style="margin-top:10px;">
+            ${etymList.map(e => `
+              <div class="subcard">
+                <strong>${esc(e.name_fa)}</strong> <span class="muted">(${esc(e.ancient_form || "")})</span>
+                <p style="margin:4px 0 0;font-size:.9rem;color:var(--ink-2);">${esc(e.meaning_fa || "")} · <span class="muted">${esc(e.language_chain || "")}</span></p>
+              </div>
+            `).join("")}
+          </div>` : ""}
+
+        <details class="ma-more">
+          <summary>کدهای علمی، ابیات گنجور و پیوند سفاریا <small>برای پژوهشگران</small></summary>
+          <div class="ma-more-body">
+            <p style="margin:0 0 8px;color:var(--ink-2);">
+              ${st.atu_code ? `<strong>ATU:</strong> ${esc(st.atu_code)} · ` : ""}
+              ${st.thompson_motifs ? `<strong>تامپسون:</strong> ${esc(st.thompson_motifs)} · ` : ""}
+              ${st.berezkin_codes ? `<strong>برزکین:</strong> ${esc(st.berezkin_codes)} · ` : ""}
+              ${st.marzolph_code ? `<strong>مارزلف:</strong> ${esc(st.marzolph_code)}` : ""}
+            </p>
+            ${st.sefaria_url ? `<p style="margin:0 0 10px;"><a href="${esc(st.sefaria_url)}" target="_blank" rel="noopener">متن مرجع در سفاریا (${esc(st.sefaria_ref || "Sefaria")}) ↗</a></p>` : ""}
+            ${(st.verses || []).length ? `
+              <div class="subcard">
+                <strong style="display:block;margin-bottom:6px;">ابیات مستند در گنجور:</strong>
+                ${st.verses.map(v => `<p style="margin:4px 0;font-family:var(--font-display);font-size:1.15rem;">${esc(v.text || v.verse || v)}</p>`).join("")}
+              </div>` : ""}
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section data-ma-step="نقشهٔ سفر">
+      <div class="panel-box">
+        <h2>مسیر جغرافیایی این قصه روی نقشهٔ جهان (با محوریت ایران‌زمین)</h2>
+        <p style="margin:0 0 12px;color:var(--ink-2);">با دکمه‌های + و − یا چرخ ماوس روی نقشه زوم کن و روی هر نقطه بزن تا جزئیات همان تمدن را ببینی.</p>
+        <div class="map-stage ltr">
+          <div class="map-controls">
+            <button type="button" id="story-zoom-in" aria-label="بزرگ‌نمایی">+</button>
+            <button type="button" id="story-zoom-out" aria-label="کوچک‌نمایی">−</button>
+            <button type="button" id="story-zoom-reset" aria-label="بازنشانی نما">↺</button>
+          </div>
+          <svg id="story-map-svg" viewBox="0 0 980 460" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+        <div class="map-legend">
+          <span><i class="dot-ind" style="background:#E0B457;"></i>ایران‌زمین</span>
+          <span><i class="dot-ind" style="background:#4CC5B5;"></i>ریشهٔ مشترک</span>
+          <span><i class="dot-ind" style="background:#E08A5E;"></i>انتقال فرهنگی</span>
+          <span><i class="dot-ind" style="background:#B3A2E5;"></i>پیدایش مستقل</span>
+        </div>
+      </div>
+    </section>
+
+    <section data-ma-step="نسخه‌ها به ترتیب تاریخ">
+      <div class="panel-box">
+        <h2>همهٔ نسخه‌های این قصه از کهن‌ترین تا جدیدترین (${fa(vars.length)} روایت)</h2>
+        ${vars.map((v, i) => `
+          <article class="variant-item${v.is_iran ? " is-iran" : ""}">
+            <div class="variant-top">
+              <strong>${fa(i + 1)}. ${esc(v.culture_name)}</strong>
+              <span>${esc(v.historical_period || formatYear(v.estimated_composition_year))} · اطمینان ${esc(v.confidence_level || "B")}</span>
+            </div>
+            <h3>${esc(v.variant_title)}</h3>
+            <p>${esc(v.documented_facts || "")}</p>
+            <details class="ma-more">
+              <summary>تفسیر علمی، فرضیهٔ ریشه و منبع اولیه</summary>
+              <div class="ma-more-body">
+                ${v.source_title ? `<p style="margin:0 0 6px;"><strong>منبع اولیه:</strong> ${esc(v.source_title)}</p>` : ""}
+                ${v.scientific_interpretation ? `<p style="margin:0 0 6px;color:var(--ink-2);"><strong>تفسیر تطبیقی:</strong> ${esc(v.scientific_interpretation)}</p>` : ""}
+                ${v.origin_hypothesis ? `<p style="margin:0 0 6px;color:var(--ink-2);"><strong>فرضیهٔ ریشه:</strong> ${esc(v.origin_hypothesis)}</p>` : ""}
+                ${v.pleiades_uri ? `<a href="${esc(v.pleiades_uri)}" target="_blank" rel="noopener">مکان باستانی در پلیادس ↗</a>` : ""}
+              </div>
+            </details>
+          </article>
+        `).join("")}
+      </div>
+    </section>
+
+    <section data-ma-step="مقایسه و پیوندها">
+      <div class="panel-box">
+        <h2>مقایسهٔ مستقیم دو روایت</h2>
+        ${vars.length >= 2 ? `
+          <div class="search-bar">
+            <select id="cmp-left" class="ma-select" aria-label="انتخاب روایت اول">
+              ${vars.map((v, i) => `<option value="${esc(v.variant_id)}"${(iranVar ? v.variant_id === iranVar.variant_id : i === 0) ? " selected" : ""}>${esc(v.culture_name)} — ${esc(v.variant_title)}</option>`).join("")}
+            </select>
+            <span class="muted">در برابر</span>
+            <select id="cmp-right" class="ma-select" aria-label="انتخاب روایت دوم">
+              ${vars.map((v, i) => `<option value="${esc(v.variant_id)}"${(iranVar ? v.variant_id !== iranVar.variant_id && i === 0 : i === 1) ? " selected" : ""}>${esc(v.culture_name)} — ${esc(v.variant_title)}</option>`).join("")}
+            </select>
+          </div>
+          <div id="cmp-output" class="grid-2"></div>
+        ` : `<p class="muted">برای مقایسه به دست‌کم دو نسخه نیاز است.</p>`}
+      </div>
+
+      ${bridges.length ? `
+        <div class="panel-box">
+          <h2>قصه‌های هم‌خانواده (بر پایهٔ موتیف مشترک)</h2>
+          <div class="card-grid">
+            ${bridges.map(b => {
+              const sa = b.story_a || b.story_id_a;
+              const sb = b.story_b || b.story_id_b;
+              const otherId = sa === storyId ? sb : sa;
+              const other = storiesMap.get(otherId);
+              if (!other) return "";
+              return `
+                <a class="story-card" href="#story/${esc(other.story_id)}">
+                  <div class="story-card-body">
+                    <div class="story-card-meta"><span class="teal">${fa(b.shared_count || b.shared_motifs_count || 1)} موتیف مشترک</span></div>
+                    <h3>${esc(other.canonical_title)}</h3>
+                    <p>${esc((other.core_summary || "").slice(0, 110))}…</p>
+                  </div>
+                </a>`;
+            }).join("")}
+          </div>
+        </div>` : ""}
+
+      <div style="margin-top:14px;">
+        <a class="ma-btn pri" href="#funnel" onclick="window.funnelStoryId='${esc(storyId)}'">دیدن قیف انتقال این قصه میان اقوام ←</a>
+      </div>
+    </section>
+
+    ${S().renderNextHtml("stories")}
+  `;
+
+  // Render map & comparison
+  renderStoryWorldMap(vars, conns);
+  const drawCmp = () => {
+    const lSel = document.getElementById("cmp-left");
+    const rSel = document.getElementById("cmp-right");
+    const box = document.getElementById("cmp-output");
+    if (!lSel || !rSel || !box) return;
+    const lv = vars.find(v => v.variant_id === lSel.value);
+    const rv = vars.find(v => v.variant_id === rSel.value);
+    const card = v => v ? `
+      <div class="subcard"${v.is_iran ? ' style="border-color:var(--gold);"' : ""}>
+        <div class="muted" style="font-size:.86rem;">${esc(v.culture_name)} · ${esc(v.historical_period || formatYear(v.estimated_composition_year))}</div>
+        <h3 style="margin:4px 0 8px;">${esc(v.variant_title)}</h3>
+        <p style="margin:0 0 8px;color:var(--ink-2);">${esc(v.documented_facts || "")}</p>
+        ${v.source_title ? `<div class="muted" style="font-size:.84rem;">منبع: ${esc(v.source_title)}</div>` : ""}
+      </div>` : "";
+    box.innerHTML = card(lv) + card(rv);
+  };
+  document.getElementById("cmp-left")?.addEventListener("change", drawCmp);
+  document.getElementById("cmp-right")?.addEventListener("change", drawCmp);
+  drawCmp();
+
+  S().mountSteps(el);
+  S().annotateTerms(el);
+}
+
+/* ==========================================================================
+   نقشهٔ D3 با محوریت ایران‌زمین و جلوگیری از همپوشانی برچسب‌ها
+   ========================================================================== */
+function renderStoryWorldMap(vars, conns) {
+  const svgEl = document.getElementById("story-map-svg");
+  if (!svgEl || typeof d3 === "undefined") return;
+  const svg = d3.select(svgEl);
+  svg.selectAll("*").remove();
+
+  const W = 980, H = 460;
+  const g = svg.append("g");
+  const proj = d3.geoNaturalEarth1().rotate([-53, 0]).scale(185).translate([W / 2, H / 2 + 12]);
+  const geoPath = d3.geoPath().projection(proj);
+
+  if (window.LAND_GEOJSON) {
+    g.append("path")
+      .datum(window.LAND_GEOJSON)
+      .attr("d", geoPath)
+      .attr("fill", "#17253d")
+      .attr("stroke", "rgba(148,163,184,0.28)")
+      .attr("stroke-width", 0.7);
+  }
+
+  const pts = vars
+    .filter(v => v.latitude != null && v.longitude != null)
+    .map((v, idx) => {
+      const xy = proj([Number(v.longitude), Number(v.latitude)]);
+      return xy ? { v, x: xy[0], y: xy[1], idx } : null;
+    })
+    .filter(Boolean);
+
+  const byId = new Map(pts.map(p => [p.v.variant_id, p]));
+
+  // Draw connection arcs
+  conns.forEach(c => {
+    const a = byId.get(c.source_variant_id);
+    const b = byId.get(c.target_variant_id);
+    if (!a || !b) return;
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2 - Math.min(80, Math.hypot(b.x - a.x, b.y - a.y) * 0.24);
+    const col = c.relationship_type === "common_origin" ? "#4CC5B5" : c.relationship_type === "diffusion" ? "#E08A5E" : "#B3A2E5";
+    g.append("path")
+      .attr("d", `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`)
+      .attr("fill", "none")
+      .attr("stroke", col)
+      .attr("stroke-width", 2)
+      .attr("stroke-dasharray", c.relationship_type === "independent" ? "4 5" : "7 4")
+      .attr("opacity", 0.8)
+      .attr("class", "arc-flow");
+  });
+
+  // 2D label collision avoidance
+  const placed = [];
+  const labelOffsets = [[0, -14], [0, 22], [18, -8], [-18, -8], [18, 18], [-18, 18], [0, -28], [0, 34]];
+
+  pts.forEach(p => {
+    const col = p.v.is_iran ? "#E0B457" : "#4CC5B5";
+    const node = g.append("g").attr("class", "map-node")
+      .on("mouseenter", ev => showTip(ev, `<strong>${esc(p.v.culture_name)}</strong><br/>${esc(p.v.variant_title)}<br/><span style="opacity:.8">${esc(formatYear(p.v.estimated_composition_year))}</span>`))
+      .on("mouseleave", hideTip);
+
+    node.append("circle").attr("cx", p.x).attr("cy", p.y).attr("r", p.v.is_iran ? 8.5 : 6.5)
+      .attr("fill", col).attr("stroke", "#0b1322").attr("stroke-width", 2);
+
+    const lbl = (p.v.culture_name || "").split("(")[0].trim();
+    const bw = Math.max(48, lbl.length * 6.5);
+    const bh = 16;
+    let chosen = null;
+    for (const [dx, dy] of labelOffsets) {
+      const lx = p.x + dx, ly = p.y + dy;
+      const box = { x1: lx - bw / 2, y1: ly - bh / 2, x2: lx + bw / 2, y2: ly + bh / 2 };
+      if (!placed.some(o => !(box.x2 < o.x1 || box.x1 > o.x2 || box.y2 < o.y1 || box.y1 > o.y2))) {
+        placed.push(box);
+        chosen = [lx, ly];
+        break;
       }
     }
-    if (q) {
-      const hay = `${meta.title} ${meta.hook} ${s.canonical_title} ${s.short_description} ${s.atu_code || ''} ${s.thompson_motifs || ''} ${s.berezkin_codes || ''} ${s.marzolph_code || ''} ${vars.map(v => v.translated_title + ' ' + v.culture_name).join(' ')}`.toLowerCase();
-      if (!hay.includes(q)) return false;
+    if (chosen) {
+      node.append("text")
+        .attr("x", chosen[0]).attr("y", chosen[1])
+        .attr("text-anchor", "middle")
+        .attr("fill", p.v.is_iran ? "#FDE68A" : "#F1F5F9")
+        .attr("font-size", 11.5)
+        .attr("font-weight", p.v.is_iran ? 700 : 600)
+        .attr("font-family", "Vazirmatn")
+        .attr("paint-order", "stroke")
+        .attr("stroke", "#0b1322")
+        .attr("stroke-width", 3.2)
+        .text(lbl);
     }
-    return true;
   });
 
-  const grid = document.getElementById('bento-grid');
-  if (filtered.length === 0) {
-    grid.innerHTML = `<div class="section-card" style="grid-column:1/-1; text-align:center;"><span class="muted">قصه‌ای با این جستجو یافت نشد. واژه دیگری امتحان کن.</span></div>`;
+  const zoom = d3.zoom().scaleExtent([1, 6]).on("zoom", ev => {
+    g.attr("transform", ev.transform);
+    g.selectAll("text").attr("font-size", 11.5 / Math.sqrt(ev.transform.k));
+  });
+  svg.call(zoom);
+
+  document.getElementById("story-zoom-in")?.addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 1.5));
+  document.getElementById("story-zoom-out")?.addEventListener("click", () => svg.transition().duration(250).call(zoom.scaleBy, 0.7));
+  document.getElementById("story-zoom-reset")?.addEventListener("click", () => svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity));
+}
+
+/* ==========================================================================
+   فصل ۳: هر قصه از کدام قوم به کدام قوم رفته؟ (#funnel)
+   ========================================================================== */
+function renderFunnelChapter() {
+  const el = document.getElementById("page-funnel");
+  if (!el || !DATA) return;
+
+  el.innerHTML = `
+    <header class="ma-head">
+      <p class="q">پرسش ۳ از ۵ · هر قصه از کدام قوم به کدام قوم رفته؟</p>
+      <h1>قیف انتقال و شبکهٔ موتیف‌ها</h1>
+      <p class="ans">در اینجا می‌بینی هر قصه در طول تاریخ از کدام تمدن آغاز شده و به چه سمتی جریان یافته است؛ و کدام قصه‌های جهان از طریق بن‌مایه‌های مشترک به هم وصل‌اند.</p>
+    </header>
+    <div id="funnel-lab-host"></div>
+    ${S().renderNextHtml("funnel")}
+  `;
+
+  if (typeof window.renderFunnelPage === "function") {
+    window.renderFunnelPage();
+  }
+  S().annotateTerms(el);
+}
+
+/* ==========================================================================
+   بارگذاری داده و راه‌اندازی
+   ========================================================================== */
+async function boot() {
+  try {
+    const res = await fetch("data/unified-data.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    DATA = await res.json();
+    window.DATA = DATA;
+  } catch (err) {
+    const home = document.getElementById("page-home");
+    if (home) {
+      home.innerHTML = `<div class="wrap" style="padding:48px 16px;"><h1>خطا در بارگذاری داده‌های اطلس</h1><p>لطفاً صفحه را یک‌بار تازه کن.</p></div>`;
+    }
     return;
   }
 
-  grid.innerHTML = filtered.map(s => {
-    const meta = STORY_META[s.story_id] || { title: s.canonical_title, hook: s.short_description, icon: '📖' };
-    const vars = [...DATA.myth.variants.filter(v => v.story_id === s.story_id)]
-      .sort((a, b) => (a.estimated_composition_year ?? 9999) - (b.estimated_composition_year ?? 9999));
-    const origin = vars[0];
-    const uniqueCultures = [];
-    vars.forEach(v => { if (!uniqueCultures.includes(v.culture_name)) uniqueCultures.push(v.culture_name); });
-    const hasIran = vars.some(v => v.is_iran);
-
-    const lineageHtml = uniqueCultures.length >= 2
-      ? `<div class="widget-lineage">
-           <span style="color:var(--muted);">مسیر:</span>
-           ${uniqueCultures.slice(0, 3).map((c, idx) =>
-             `${idx > 0 ? '<span class="arrow">←</span>' : ''}<span style="${c.includes('ایران') ? 'color:var(--iran); font-weight:700;' : ''}">${c.split('(')[0].trim()}</span>`
-           ).join('')}
-           ${uniqueCultures.length > 3 ? `<span class="muted">+${(uniqueCultures.length - 3).toLocaleString('fa-IR')}</span>` : ''}
-         </div>`
-      : '';
-
-    if (meta.featured && meta.img && !q && activeCat === 'all') {
-      return `
-        <article class="widget widget-large" onclick="openStory('${s.story_id}', true)">
-          <div class="widget-img-wrap">
-            <img src="${meta.img}" alt="${meta.title}" loading="lazy" />
-            <div class="widget-img-overlay">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                ${hasIran ? `<span class="chip chip-iran">محور ایران‌زمین</span>` : ''}
-                ${origin ? `<span class="chip" style="background:rgba(6,10,19,0.78); color:#2dd4bf; border-color:rgba(45,212,191,0.4);">★ آغاز: ${origin.culture_name.split('(')[0].trim()} (${fmtYr(origin.estimated_composition_year)})</span>` : ''}
-                <span class="chip" style="background:rgba(6,10,19,0.78); color:#fff;">${vars.length.toLocaleString('fa-IR')} روایت</span>
-              </div>
-              <h2>${meta.title}</h2>
-            </div>
-          </div>
-          <div class="widget-body">
-            <div class="widget-origin">${meta.hook}</div>
-            ${lineageHtml}
-            <p class="widget-desc">${s.short_description}</p>
-            <div class="widget-footer">
-              <span>${s.atu_code && !s.atu_code.startsWith('—') ? s.atu_code : (s.earliest_known_attestation || '—')}</span>
-              <span style="color:var(--iran); font-weight:800;">ورود به شجره‌نامه ←</span>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    return `
-      <article class="widget" onclick="openStory('${s.story_id}', true)">
-        <div class="widget-body">
-          <div class="widget-top">
-            <div class="widget-icon">${meta.icon || '📖'}</div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
-              ${hasIran ? `<span class="chip chip-iran">ایران‌زمین</span>` : ''}
-              <span class="chip">${vars.length.toLocaleString('fa-IR')} روایت</span>
-            </div>
-          </div>
-          <h3 class="widget-title">${meta.title}</h3>
-          <div class="widget-origin">${meta.hook}</div>
-          ${lineageHtml}
-          <p class="widget-desc">${s.short_description}</p>
-          <div class="widget-footer">
-            <span>${origin ? `آغاز: ${fmtYr(origin.estimated_composition_year)}` : '—'}</span>
-            <span style="color:var(--iran); font-weight:800;">جزئیات ←</span>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+  window.addEventListener("hashchange", parseHash);
+  parseHash();
 }
 
-// =========================================================================
-// PAGE 2: 4-ACT DEDICATED STORY EXPERIENCE
-// =========================================================================
-function openStory(sid, pushHash = true) {
-  activeStoryId = sid;
-  activeStoryStage = 'map';
-  activeJourneyStep = 0;
-  if (pushHash) history.pushState(null, '', `#story/${sid}`);
-  showPage('story');
-  renderStoryPage();
-}
-
-function switchStoryStage(stage) {
-  activeStoryStage = stage;
-  const mapPane = document.getElementById('story-stage-map');
-  const funPane = document.getElementById('story-stage-funnel');
-  const btnMap = document.getElementById('btn-stage-map');
-  const btnFun = document.getElementById('btn-stage-funnel');
-  if (!mapPane || !funPane) return;
-  mapPane.classList.toggle('hidden', stage !== 'map');
-  funPane.classList.toggle('hidden', stage !== 'funnel');
-  btnMap.classList.toggle('active', stage === 'map');
-  btnFun.classList.toggle('active', stage === 'funnel');
-  if (stage === 'funnel') {
-    const story = DATA.myth.stories.find(s => s.story_id === activeStoryId);
-    const vars = DATA.myth.variants.filter(v => v.story_id === activeStoryId);
-    const conns = DATA.myth.connections.filter(c => c.story_id === activeStoryId);
-    if (typeof renderStoryFunnelSvg === 'function') {
-      renderStoryFunnelSvg('#story-inline-funnel-svg', story, vars, conns, '#story-inline-funnel-detail');
-    }
-  }
-}
-
-function renderStoryPage() {
-  const story = DATA.myth.stories.find(s => s.story_id === activeStoryId);
-  if (!story) return;
-  const meta = STORY_META[activeStoryId] || { title: story.canonical_title, hook: '', icon: '📖' };
-  const vars = [...DATA.myth.variants.filter(v => v.story_id === activeStoryId)]
-    .sort((a, b) => (a.estimated_composition_year ?? 9999) - (b.estimated_composition_year ?? 9999));
-  const conns = DATA.myth.connections.filter(c => c.story_id === activeStoryId);
-  const hyps = DATA.myth.hypotheses.filter(h => h.story_id === activeStoryId);
-  const journey = window.STORY_JOURNEYS?.[activeStoryId];
-  const heroImg = journey?.image || meta.img || null;
-
-  const origin = vars[0];
-  const latest = vars[vars.length - 1];
-  const spanYears = (origin?.estimated_composition_year != null && latest?.estimated_composition_year != null)
-    ? Math.abs(latest.estimated_composition_year - origin.estimated_composition_year)
-    : null;
-  const iranVars = vars.filter(v => v.is_iran);
-
-  const container = document.getElementById('page-story');
-  container.innerHTML = `
-    <div class="story-topbar">
-      <button onclick="goHome()">→ بازگشت به همه ${DATA.myth.stories.length.toLocaleString('fa-IR')} قصه</button>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button onclick="openFunnelForStory('${story.story_id}')">🔻 فانل بزرگ انتقال اقوام ↗</button>
-        <button onclick="openRandomStory()">🎲 قصه تصادفی بعدی</button>
-      </div>
-    </div>
-
-    <!-- STICKY JUMP-TO-ACT SUB-NAV -->
-    <nav class="story-jump-bar">
-      <a href="#act-overview" onclick="document.getElementById('act-overview').scrollIntoView({behavior:'smooth'}); return false;">۱. داستان و ابیات</a>
-      <a href="#act-stage" onclick="document.getElementById('act-stage').scrollIntoView({behavior:'smooth'}); return false;">۲. نقشه و فانل انتقال</a>
-      <a href="#act-timeline" onclick="document.getElementById('act-timeline').scrollIntoView({behavior:'smooth'}); return false;">۳. سیر تاریخی و جغرافیایی</a>
-      ${vars.length >= 2 ? `<a href="#act-compare" onclick="document.getElementById('act-compare').scrollIntoView({behavior:'smooth'}); return false;">۴. مقایسه روبه‌رو</a>` : ''}
-      <a href="#act-science" onclick="document.getElementById('act-science').scrollIntoView({behavior:'smooth'}); return false;">۵. کدهای علمی و شواهد</a>
-    </nav>
-
-    <!-- ACT 1: HERO + ORIGIN TELEMETRY STRIP -->
-    <div id="act-overview" class="story-hero ${heroImg ? '' : 'no-img'}">
-      <div class="story-hero-text">
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span style="font-size:26px;">${meta.icon || '📖'}</span>
-          <span class="chip">${story.thematic_category}</span>
-          ${iranVars.length ? `<span class="chip chip-iran">محور ایران‌زمین (${iranVars.length.toLocaleString('fa-IR')} روایت)</span>` : ''}
-        </div>
-        <h1>${meta.title}</h1>
-        <div style="color:var(--iran); font-weight:700; font-size:14.5px;">${meta.hook}</div>
-        <p class="muted" style="margin:0; font-size:14px; line-height:1.85;">${story.short_description}</p>
-      </div>
-      ${heroImg ? `<img class="story-hero-img" src="${heroImg}" alt="${meta.title}" />` : ''}
-    </div>
-
-    <div class="origin-summary-strip">
-      <div class="origin-metric highlight">
-        <span>★ سرچشمه کهن‌ترین گواه ثبت‌شده</span>
-        <strong>${origin ? `${origin.culture_name} · ${fmtYr(origin.estimated_composition_year)}` : '—'}</strong>
-        <span style="font-size:11px;">${origin?.place_name ? '📍 ' + origin.place_name : ''}</span>
-      </div>
-      <div class="origin-metric">
-        <span>🌍 گستره تاریخی و تمدنی</span>
-        <strong>${vars.length.toLocaleString('fa-IR')} روایت در ${new Set(vars.map(v => v.culture_name)).size.toLocaleString('fa-IR')} تمدن</strong>
-        <span style="font-size:11px;">${spanYears && spanYears > 50 ? `تداوم حدود ${spanYears.toLocaleString('fa-IR')} سال در تاریخ` : 'پراکندگی چندقاره‌ای'}</span>
-      </div>
-      <div class="origin-metric">
-        <span>🏛 جایگاه ایران‌زمین در این قصه</span>
-        <strong>${iranVars.length ? iranVars[0].translated_title.slice(0, 42) + (iranVars[0].translated_title.length > 42 ? '…' : '') : 'همتای فرامنطقه‌ای / جهانی'}</strong>
-        <span style="font-size:11px;">${conns.length.toLocaleString('fa-IR')} پیوند تطبیقی مستند</span>
-      </div>
-    </div>
-
-    <!-- FULL NARRATIVE ESSAY -->
-    ${story.long_summary ? `
-      <div class="story-narrative-box">
-        <div style="font-weight:900; color:var(--iran); margin-bottom:8px; font-size:15.5px;">📖 داستان از چه قرار است؟ (نمای کامل و ریشه‌یابی)</div>
-        <div>${story.long_summary}</div>
-      </div>` : ''}
-
-    <!-- AUTHENTIC PERSIAN CLASSICAL VERSES (GANJOOR) -->
-    ${(story.verses && story.verses.length) ? `
-      <div class="verses-box">
-        <div style="font-weight:900; color:var(--iran); font-size:15px;">📜 ابیات مستند در ادب فارسی (گنجور)</div>
-        ${story.verses.map(v => `
-          <div>
-            <div class="verse-row">
-              <span>${v.m1}</span>
-              <span>${v.m2}</span>
-            </div>
-            <div class="verse-meta" style="margin-top:6px;">
-              <span>${v.poet} — ${v.work}</span>
-              ${v.ganjoor_url ? `<a href="${v.ganjoor_url}" target="_blank" rel="noopener">مطالعه متن کامل در گنجور ↗</a>` : ''}
-            </div>
-          </div>
-        `).join('')}
-      </div>` : ''}
-
-    <!-- ACT 2: UNIFIED VISUAL STAGE (SEGMENTED SWITCHER: MAP vs FUNNEL) -->
-    <div id="act-stage" class="section-card">
-      <div class="section-title">
-        <span>۲. تجسم مسیر این قصه در فضا و زمان</span>
-        <div class="stage-tabs">
-          <button id="btn-stage-map" class="active" onclick="switchStoryStage('map')">🗺 نقشه جهان و سفر گام‌به‌گام</button>
-          <button id="btn-stage-funnel" onclick="switchStoryStage('funnel')">🔻 فانل انتقال میان اقوام</button>
-        </div>
-      </div>
-
-      <!-- STAGE A: ZOOMABLE WORLD MAP + JOURNEY -->
-      <div id="story-stage-map">
-        <div class="text-xs muted" style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
-          <span><strong style="color:var(--iran);">●</strong> ایران‌زمین</span>
-          <span><strong style="color:var(--origin);">━━</strong> ریشه مشترک</span>
-          <span><strong style="color:var(--diffusion);">┅┅</strong> انتقال فرهنگی</span>
-          <span><strong style="color:var(--independent);">···</strong> پیدایش مستقل</span>
-        </div>
-        <div class="map-and-journey ${journey ? '' : 'full'}">
-          <div class="map-stage ltr">
-            <div class="zoom-controls">
-              <button id="s-zoom-in" type="button">+</button>
-              <button id="s-zoom-out" type="button">−</button>
-              <button id="s-zoom-reset" type="button" style="font-size:11px;">⟲</button>
-            </div>
-            <svg id="story-map-svg" viewBox="0 0 960 450" style="width:100%; height:auto; display:block; cursor:grab;"></svg>
-          </div>
-          ${journey ? `<div id="story-journey-box" class="subcard" style="border-color:var(--border-strong); display:flex; flex-direction:column; gap:10px;"></div>` : ''}
-        </div>
-      </div>
-
-      <!-- STAGE B: HISTORICAL FUNNEL FLOW -->
-      <div id="story-stage-funnel" class="hidden">
-        <div class="map-stage" style="padding:8px;">
-          <svg id="story-inline-funnel-svg" style="width:100%; height:auto; display:block;"></svg>
-        </div>
-        <div id="story-inline-funnel-detail" class="subcard" style="margin-top:12px; border-color:var(--border-strong);"></div>
-      </div>
-    </div>
-
-    <!-- ACT 3: CHRONOLOGICAL TIMELINE WITH YEAR & KM CONNECTORS -->
-    <div id="act-timeline" class="section-card">
-      <div class="section-title">
-        <span>۳. سیر تاریخی و جغرافیایی همه نسخه‌ها (از کهن‌ترین تا جدیدترین)</span>
-        <span class="text-xs muted" style="font-weight:400;">فاصله زمانی و کیلومتری روی کره زمین به‌صورت خودکار محاسبه شده است</span>
-      </div>
-      <div class="chrono-list">
-        ${vars.map((v, i) => {
-          let connectorHtml = '';
-          if (i > 0) {
-            const prev = vars[i - 1];
-            const timeGap = formatYearGap(prev.estimated_composition_year, v.estimated_composition_year);
-            const km = haversineKm(prev.latitude, prev.longitude, v.latitude, v.longitude);
-            const distText = km != null
-              ? (km < 80 ? 'در همان ناحیه جغرافیایی' : `حدود ${km.toLocaleString('fa-IR')} کیلومتر فاصله تا ${v.culture_name}`)
-              : '';
-            connectorHtml = `
-              <div class="chrono-connector">
-                <div class="chrono-line"></div>
-                <div class="gap-pill">
-                  <span>⏱ <strong>${timeGap}</strong></span>
-                  ${distText ? `<span class="muted">·</span><span>📍 ${distText}</span>` : ''}
-                </div>
-              </div>`;
-          }
-          return connectorHtml + `
-            <article class="variant-card ${v.is_iran ? 'is-iran' : ''}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span class="chip ${v.is_iran ? 'chip-iran' : (i === 0 ? 'chip-origin' : '')}">${(i + 1).toLocaleString('fa-IR')}. ${v.culture_name}</span>
-                  ${i === 0 ? `<span class="chip chip-origin">★ کهن‌ترین گواه</span>` : ''}
-                  ${v.place_name ? (v.pleiades_uri
-                    ? `<a class="chip" href="${v.pleiades_uri}" target="_blank" rel="noopener" style="text-decoration:none;">📍 ${v.place_name} (Pleiades ↗)</a>`
-                    : `<span class="chip">📍 ${v.place_name}</span>`) : ''}
-                </div>
-                <span class="chip" style="font-weight:700;">${v.estimated_composition_date || fmtYr(v.estimated_composition_year)}</span>
-              </div>
-              <h3 style="margin:2px 0; font-size:16.5px; font-weight:800;">${v.translated_title}</h3>
-              ${(v.hero_role || v.antagonist_role) ? `
-                <div class="variant-meta-pills">
-                  ${v.hero_role ? `<span class="chip">قهرمان: ${v.hero_role}</span>` : ''}
-                  ${v.antagonist_role ? `<span class="chip">چالش/رقیب: ${v.antagonist_role}</span>` : ''}
-                </div>` : ''}
-              <div class="variant-text"><strong>داستان چه می‌گوید؟</strong> ${v.documented_level_1}</div>
-              ${v.interpretation_level_2 ? `<div class="variant-link-text"><strong style="color:var(--primary);">چطور به نسخه‌های دیگر وصل می‌شود؟</strong> ${v.interpretation_level_2}</div>` : ''}
-              <div class="text-xs muted" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-top:4px;">
-                <span><strong>منبع کهن:</strong> ${v.source_title || '—'}</span>
-                ${v.hypothesis_level_3 ? `<span style="color:var(--iran);">${v.hypothesis_level_3}</span>` : ''}
-              </div>
-            </article>`;
-        }).join('')}
-      </div>
-    </div>
-
-    <!-- ACT 4: BUILT-IN SIDE-BY-SIDE COMPARISON -->
-    ${vars.length >= 2 ? `
-      <div id="act-compare" class="section-card">
-        <div class="section-title">
-          <span>۴. مقایسه روبه‌روی دو نسخه از همین قصه</span>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; min-width:0; max-width:100%;">
-            <select id="st-cmp-a">${vars.map(v => `<option value="${v.variant_id}">${v.translated_title} (${v.culture_name})</option>`).join('')}</select>
-            <span class="text-xs muted">در برابر</span>
-            <select id="st-cmp-b">${vars.map(v => `<option value="${v.variant_id}">${v.translated_title} (${v.culture_name})</option>`).join('')}</select>
-          </div>
-        </div>
-        <div id="st-cmp-body" class="grid-2"></div>
-      </div>` : ''}
-
-    <!-- ACT 5: SCIENTIFIC CODES & HYPOTHESES -->
-    <div id="act-science" class="section-card" style="display:flex; flex-direction:column; gap:14px;">
-      <h2 class="section-title" style="margin:0;">۵. شناسنامه علمی و رده‌بندی بین‌المللی</h2>
-      <div class="sci-codes-bar">
-        ${story.atu_code && story.atu_code !== '—' ? `<span class="sci-code-pill"><strong>کد ATU:</strong> ${story.atu_code}</span>` : ''}
-        ${story.thompson_motifs && story.thompson_motifs !== '—' ? `<span class="sci-code-pill"><strong>موتیف تامپسون:</strong> ${story.thompson_motifs}</span>` : ''}
-        ${story.berezkin_codes && story.berezkin_codes !== '—' ? `<span class="sci-code-pill"><strong>کاتالوگ برزکین:</strong> ${story.berezkin_codes}</span>` : ''}
-        ${story.marzolph_code && story.marzolph_code !== '—' ? `<span class="sci-code-pill" style="border-color:var(--iran);"><strong>رده‌بندی مارزلف (ایران):</strong> ${story.marzolph_code}</span>` : ''}
-        ${story.sefaria_url ? `<a class="sci-code-pill" href="${story.sefaria_url}" target="_blank" rel="noopener" style="border-color:var(--origin); text-decoration:none;"><strong>متن منبع Sefaria:</strong> ${story.sefaria_ref || 'مشاهده'} ↗</a>` : ''}
-      </div>
-      ${(() => {
-        const mg = DATA.myth.motifGraph;
-        if (!mg?.bridges?.length) return '';
-        const relatedMap = new Map();
-        const catMap = new Map((mg.catalog || []).map(m => [m.motif_code, m]));
-        mg.bridges.forEach(b => {
-          const other = b.story_a === story.story_id ? b.story_b : (b.story_b === story.story_id ? b.story_a : null);
-          if (!other) return;
-          if (!relatedMap.has(other)) relatedMap.set(other, []);
-          relatedMap.get(other).push(catMap.get(b.motif_code) || { motif_code: b.motif_code, title_fa: b.motif_code });
-        });
-        if (!relatedMap.size) return '';
-        return `
-          <div class="subcard" style="border-color:var(--border-strong);">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <strong style="color:var(--iran); font-size:14px;">🕸 قصه‌های هم‌موتیف (کشف خودکار توسط موتور Motif-Graph)</strong>
-              <button onclick="openMotifGraphView('${[...relatedMap.values()][0][0].motif_code}')" style="font-size:11.5px; padding:4px 10px;">باز کردن گراف کامل موتیف‌ها ↗</button>
-            </div>
-            <div class="grid-3">
-              ${[...relatedMap.entries()].map(([osid, mlist]) => {
-                const om = STORY_META[osid] || { title: osid, icon: '📖' };
-                return `<div style="padding:10px 12px; border-radius:10px; background:var(--surface); border:1px solid var(--border); cursor:pointer; display:flex; flex-direction:column; gap:6px;" onclick="openStory('${osid}', true)">
-                  <div style="font-weight:800; font-size:13px;">${om.icon || '📖'} ${om.title}</div>
-                  <div style="display:flex; flex-wrap:wrap; gap:4px;">
-                    ${mlist.map(m => `<span class="chip chip-origin" style="font-size:10.5px;">${m.motif_code}: ${m.title_fa.slice(0, 26)}${m.title_fa.length > 26 ? '…' : ''}</span>`).join('')}
-                  </div>
-                </div>`;
-              }).join('')}
-            </div>
-          </div>`;
-      })()}
-      ${hyps.length ? `
-        <div class="grid-2">
-          ${hyps.map(h => {
-            const sup = (h.evidences || []).filter(e => e.supports_or_challenges === 'supports');
-            const opp = (h.evidences || []).filter(e => e.supports_or_challenges === 'challenges');
-            return `<div class="subcard text-xs" style="display:flex; flex-direction:column; gap:8px;">
-              <div style="display:flex; justify-content:space-between; gap:6px;"><strong>${h.title}</strong><span class="chip">${h.hypothesis_type} · ${h.confidence_level}</span></div>
-              <div class="muted">${h.claim}</div>
-              <div><strong style="color:var(--origin);">شواهد موافق:</strong> ${sup.map(e => e.observation).join(' | ') || '—'}</div>
-              <div><strong style="color:var(--diffusion);">شواهد مخالف و محدودیت‌ها:</strong> ${opp.map(e => e.observation).join(' | ') || '—'}</div>
-            </div>`;
-          }).join('')}
-        </div>` : ''}
-    </div>
-  `;
-
-  renderStoryMap(vars, conns, journey);
-  if (journey) renderStoryJourneyPanel(journey);
-  if (vars.length >= 2) {
-    const selA = document.getElementById('st-cmp-a');
-    const selB = document.getElementById('st-cmp-b');
-    const iranV = vars.find(v => v.is_iran) || vars[0];
-    const otherV = vars.find(v => v.variant_id !== iranV.variant_id) || vars[1];
-    selA.value = iranV.variant_id;
-    selB.value = otherV.variant_id;
-    selA.addEventListener('change', () => renderStoryCompare(vars, conns));
-    selB.addEventListener('change', () => renderStoryCompare(vars, conns));
-    renderStoryCompare(vars, conns);
-  }
-}
-
-function renderStoryMap(vars, conns, journey) {
-  const rootSvg = d3.select('#story-map-svg');
-  rootSvg.selectAll('*').remove();
-
-  const defs = rootSvg.append('defs');
-  [['arr-orig','var(--origin)'],['arr-diff','var(--diffusion)']].forEach(([id, col]) => {
-    defs.append('marker').attr('id', id).attr('viewBox','0 0 10 10').attr('refX',8).attr('refY',5)
-      .attr('markerWidth',5.5).attr('markerHeight',5.5).attr('orient','auto-start-reverse')
-      .append('path').attr('d','M 0 1 L 10 5 L 0 9 z').attr('fill', col);
-  });
-
-  const svg = rootSvg.append('g');
-
-  // Semantic Zoom: map scales up while pins/badges counter-scale to stay crisp!
-  storyZoomBehavior = d3.zoom().scaleExtent([1, 10]).on('zoom', e => {
-    const k = e.transform.k;
-    svg.attr('transform', e.transform);
-    svg.selectAll('.land-path').attr('stroke-width', 0.7 / k);
-    svg.selectAll('.story-arc').attr('stroke-width', 2.2 / Math.pow(k, 0.7));
-    svg.selectAll('.pin-group').attr('transform', function () {
-      return `translate(${this.dataset.x},${this.dataset.y}) scale(${1 / Math.pow(k, 0.82)})`;
-    });
-    svg.selectAll('.step-badge').attr('transform', function () {
-      return `translate(${this.dataset.x},${this.dataset.y}) scale(${1 / Math.pow(k, 0.82)})`;
-    });
-  });
-  rootSvg.call(storyZoomBehavior);
-
-  document.getElementById('s-zoom-in').onclick = () => rootSvg.transition().duration(200).call(storyZoomBehavior.scaleBy, 1.6);
-  document.getElementById('s-zoom-out').onclick = () => rootSvg.transition().duration(200).call(storyZoomBehavior.scaleBy, 0.625);
-  document.getElementById('s-zoom-reset').onclick = () => rootSvg.transition().duration(220).call(storyZoomBehavior.transform, d3.zoomIdentity);
-
-  if (window.LAND?.features) {
-    svg.append('g').selectAll('path').data(window.LAND.features).join('path')
-      .attr('class', 'land-path')
-      .attr('d', worldPath).attr('fill','var(--surface)').attr('stroke','var(--border)').attr('stroke-width',0.7);
-  }
-
-  const vMap = new Map(DATA.myth.variants.map(v => [v.variant_id, v]));
-
-  conns.forEach(c => {
-    const v1 = vMap.get(c.source_variant_id), v2 = vMap.get(c.target_variant_id);
-    if (!v1 || !v2 || v1.latitude == null || v2.latitude == null) return;
-    const p1 = worldProj([v1.longitude, v1.latitude]), p2 = worldProj([v2.longitude, v2.latitude]);
-    if (!p1 || !p2 || Math.abs(p2[0] - p1[0]) > 620) return;
-    const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - Math.min(72, Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) * 0.22);
-    const meta = MECH_META[c.relationship_type];
-    svg.append('path')
-      .attr('d', `M ${p1[0]} ${p1[1]} Q ${mx} ${Math.max(12, my)} ${p2[0]} ${p2[1]}`)
-      .attr('class', 'story-arc arc-flow')
-      .attr('fill','none').attr('stroke', meta.color).attr('stroke-width', 2.2)
-      .attr('stroke-dasharray', meta.dash === 'none' ? '10,4' : meta.dash)
-      .attr('opacity', 0.85).attr('marker-end', meta.marker)
-      .style('cursor','pointer')
-      .on('mouseenter', evt => showTip(evt, `<strong style="color:${meta.color};">${meta.label} (${c.confidence_level})</strong><br>${c.connection_description}`))
-      .on('mouseleave', hideTip);
-  });
-
-  const iranPt = worldProj([53, 33]);
-  if (iranPt) {
-    svg.append('circle').attr('cx', iranPt[0]).attr('cy', iranPt[1]).attr('r', 16)
-      .attr('fill','none').attr('stroke','var(--iran)').attr('stroke-dasharray','3,3').attr('opacity',0.4);
-  }
-
-  // Greedy 2D label-collision avoidance so Near-East labels never overlap at default zoom!
-  const placedLabels = [];
-  const labelOffsets = [
-    [0, -12], [0, 22], [38, -10], [-38, -10], [0, -26], [42, 16], [-42, 16], [0, 34]
-  ];
-
-  vars.forEach(v => {
-    if (v.latitude == null) return;
-    const pt = worldProj([v.longitude, v.latitude]);
-    if (!pt) return;
-    const shortName = v.culture_name.split('(')[0].trim();
-    const estW = Math.max(46, shortName.length * 5.6);
-    const estH = 14;
-
-    let chosen = labelOffsets[0];
-    for (const [ox, oy] of labelOffsets) {
-      const lx = pt[0] + ox, ly = pt[1] + oy;
-      const collides = placedLabels.some(p =>
-        Math.abs(lx - p.x) < (estW + p.w) * 0.48 && Math.abs(ly - p.y) < estH
-      );
-      if (!collides) { chosen = [ox, oy]; break; }
-    }
-    placedLabels.push({ x: pt[0] + chosen[0], y: pt[1] + chosen[1], w: estW });
-
-    const g = svg.append('g').attr('class', 'map-node pin-group')
-      .attr('data-x', pt[0]).attr('data-y', pt[1])
-      .attr('transform', `translate(${pt[0]},${pt[1]})`)
-      .on('mouseenter', evt => showTip(evt, `<strong>${v.translated_title}</strong><br><span style="color:var(--iran);">${v.culture_name}</span> · ${v.estimated_composition_date || ''}`))
-      .on('mouseleave', hideTip);
-    if (v.is_iran) g.append('circle').attr('cx', 0).attr('cy', 0).attr('class', 'pulse-ring').attr('fill', 'none').attr('stroke', 'var(--iran)').attr('stroke-width', 2);
-    g.append('circle').attr('cx', 0).attr('cy', 0).attr('r', v.is_iran ? 7.5 : 5.5)
-      .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--origin)').attr('stroke', 'var(--bg)').attr('stroke-width', 1.8);
-    if (Math.hypot(chosen[0], chosen[1]) > 18) {
-      g.append('line').attr('x1', 0).attr('y1', 0).attr('x2', chosen[0] * 0.72).attr('y2', chosen[1] * 0.72)
-        .attr('stroke', v.is_iran ? 'var(--iran)' : 'rgba(148,163,184,0.55)').attr('stroke-width', 0.9);
-    }
-    g.append('text').attr('x', chosen[0]).attr('y', chosen[1]).attr('text-anchor', 'middle')
-      .attr('fill', v.is_iran ? 'var(--iran)' : 'var(--text)').attr('font-size', 10).attr('font-weight', v.is_iran ? 800 : 600)
-      .style('paint-order', 'stroke').style('stroke', 'var(--bg)').style('stroke-width', '3.2px')
-      .text(shortName);
-  });
-
-  if (journey?.stops) {
-    journey.stops.forEach((st, idx) => {
-      const pt = worldProj([st.lon, st.lat]);
-      if (!pt) return;
-      const isAct = idx === activeJourneyStep;
-      const g = svg.append('g').attr('class', 'map-node step-badge')
-        .attr('data-x', pt[0]).attr('data-y', pt[1] + 15)
-        .attr('transform', `translate(${pt[0]},${pt[1] + 15})`)
-        .on('click', () => { activeJourneyStep = idx; renderStoryMap(vars, conns, journey); renderStoryJourneyPanel(journey); });
-      g.append('circle').attr('cx', 0).attr('cy', 0).attr('r', isAct ? 11 : 8.5)
-        .attr('fill', isAct ? 'var(--iran)' : 'var(--bg)').attr('stroke', 'var(--iran)').attr('stroke-width', 2);
-      g.append('text').attr('x', 0).attr('y', 3.5).attr('text-anchor', 'middle')
-        .attr('fill', isAct ? '#060a13' : 'var(--iran)').attr('font-size', 10).attr('font-weight', 900)
-        .text(st.step.toLocaleString('fa-IR'));
-    });
-  }
-}
-
-function renderStoryJourneyPanel(j) {
-  const st = j.stops[activeJourneyStep] || j.stops[0];
-  const box = document.getElementById('story-journey-box');
-  if (!box) return;
-  box.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span class="chip chip-iran">ایستگاه ${st.step.toLocaleString('fa-IR')} از ${j.stops.length.toLocaleString('fa-IR')}</span>
-      <span class="text-xs muted">${st.period}</span>
-    </div>
-    <h3 style="margin:0; font-size:15.5px; color:var(--iran);">${st.label}</h3>
-    <div class="text-xs"><strong>اقوام و سازندگان:</strong> ${st.people}</div>
-    <div class="text-xs muted"><strong>ویژگی محیطی و فرهنگی:</strong> ${st.peopleTraits}</div>
-    <div class="text-xs" style="border-top:1px solid var(--border); padding-top:8px;">
-      <strong style="color:var(--origin);">دگرگونی قصه در این ایستگاه:</strong> ${st.transformation}
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:auto; padding-top:8px;">
-      <button id="j-prev" ${activeJourneyStep === 0 ? 'disabled style="opacity:0.4;"' : ''}>قبلی</button>
-      <div style="display:flex; gap:4px; flex-wrap:wrap;">
-        ${j.stops.map((s, i) => `<button class="j-dot ${i === activeJourneyStep ? 'active' : ''}" data-idx="${i}" style="padding:3px 8px; font-size:11px;">${s.step.toLocaleString('fa-IR')}</button>`).join('')}
-      </div>
-      <button id="j-next" ${activeJourneyStep >= j.stops.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>بعدی</button>
-    </div>
-  `;
-  const vars = DATA.myth.variants.filter(v => v.story_id === activeStoryId);
-  const conns = DATA.myth.connections.filter(c => c.story_id === activeStoryId);
-  box.querySelectorAll('.j-dot').forEach(b => b.onclick = () => {
-    activeJourneyStep = Number(b.dataset.idx);
-    renderStoryMap(vars, conns, j); renderStoryJourneyPanel(j);
-  });
-  document.getElementById('j-prev').onclick = () => {
-    if (activeJourneyStep > 0) { activeJourneyStep--; renderStoryMap(vars, conns, j); renderStoryJourneyPanel(j); }
-  };
-  document.getElementById('j-next').onclick = () => {
-    if (activeJourneyStep < j.stops.length - 1) { activeJourneyStep++; renderStoryMap(vars, conns, j); renderStoryJourneyPanel(j); }
-  };
-}
-
-function renderStoryCompare(vars, conns) {
-  const vA = vars.find(v => v.variant_id === document.getElementById('st-cmp-a').value);
-  const vB = vars.find(v => v.variant_id === document.getElementById('st-cmp-b').value);
-  if (!vA || !vB) return;
-  const conn = conns.find(c =>
-    (c.source_variant_id === vA.variant_id && c.target_variant_id === vB.variant_id) ||
-    (c.source_variant_id === vB.variant_id && c.target_variant_id === vA.variant_id)
-  );
-  const card = v => `<div class="variant-card ${v.is_iran ? 'is-iran' : ''} text-xs">
-    <h3 style="margin:0; font-size:15px; ${v.is_iran ? 'color:var(--iran);' : ''}">${v.translated_title} (${v.culture_name})</h3>
-    <div class="muted">${v.estimated_composition_date || ''} · ${v.source_title || ''}</div>
-    <div><strong>قهرمان:</strong> ${v.hero_role || '—'} | <strong>رقیب:</strong> ${v.antagonist_role || '—'}</div>
-    <div><strong>ابزار/روش:</strong> ${v.weapon_or_method || '—'}</div>
-    <div class="variant-text">${v.documented_level_1}</div>
-  </div>`;
-  const banner = conn
-    ? `<div class="subcard text-xs" style="grid-column:1/-1;"><strong>رابطه علمی ثبت‌شده:</strong> ${conn.connection_description} <span style="color:${MECH_META[conn.relationship_type].color}; font-weight:700;">(${MECH_META[conn.relationship_type].label} · ${conn.confidence_level})</span></div>`
-    : `<div class="subcard text-xs muted" style="grid-column:1/-1;">ارتباط مستقیم ثبت‌شده‌ای میان این دو نسخه وجود ندارد.</div>`;
-  document.getElementById('st-cmp-body').innerHTML = banner + card(vA) + card(vB);
-}
-
-function openRandomStory() {
-  if (!DATA?.myth?.stories?.length) return;
-  const list = DATA.myth.stories.filter(s => s.story_id !== activeStoryId);
-  const pick = list[Math.floor(Math.random() * list.length)];
-  if (pick) openStory(pick.story_id, true);
-}
-
-// =========================================================================
-// PAGE 4: IRAN-ZAMIN 12-ERA TIMELINE & ZOOM MAP
-// =========================================================================
-function renderIranPage() {
-  const era = DATA.iran.timeline[activeIranEra];
-  document.getElementById('iran-era-name').textContent = era.nameFa;
-  document.getElementById('iran-era-period').textContent = era.periodDisplay;
-  document.getElementById('iran-era-desc').textContent = era.keyAchievementFa || '';
-  document.getElementById('iran-world-desc').textContent = era.worldSyncFa || '';
-
-  const svg = d3.select('#iran-map-svg');
-  svg.selectAll('*').remove();
-  if (window.LAND?.features) {
-    svg.append('g').selectAll('path').data(window.LAND.features).join('path')
-      .attr('d', iranPath).attr('fill','var(--surface)').attr('stroke','var(--border)').attr('stroke-width',1.1);
-  }
-  const terr = IRAN_TERRITORIES[era.id] || IRAN_TERRITORIES.qajar_pahlavi_modern;
-  svg.append('path').datum(safePolygon(terr)).attr('d', iranPath)
-    .attr('fill','var(--iran)').attr('fill-opacity',0.22).attr('stroke','var(--iran)').attr('stroke-width',2).attr('stroke-dasharray','6,3');
-
-  IRAN_LANDMARKS.forEach(site => {
-    const [x, y] = iranProj([site.lon, site.lat]);
-    const isSel = site.id === selectedIranSite;
-    const isAct = (site.eras || []).includes(era.id);
-    const g = svg.append('g').attr('class','map-node').attr('opacity', (isSel || isAct) ? 1 : 0.34)
-      .on('click', () => { selectedIranSite = site.id; renderIranPage(); });
-    if (isSel || isAct) g.append('circle').attr('cx',x).attr('cy',y).attr('class','pulse-ring').attr('fill','none').attr('stroke', isSel ? 'var(--iran)' : 'var(--origin)').attr('stroke-width',2);
-    g.append('circle').attr('cx',x).attr('cy',y).attr('r', isSel ? 9 : (isAct ? 7.5 : 5.5))
-      .attr('fill', isSel ? 'var(--iran)' : (isAct ? 'var(--origin)' : 'var(--primary)')).attr('stroke','var(--bg)').attr('stroke-width',2);
-    g.append('text').attr('x',x).attr('y',y - 12).attr('text-anchor','middle')
-      .attr('fill', isSel ? 'var(--iran)' : 'var(--text)').attr('font-size', isSel ? 12 : 10.5).attr('font-weight', (isSel || isAct) ? 800 : 500)
-      .style('paint-order','stroke').style('stroke','var(--bg)').style('stroke-width','3px').text(site.name);
-  });
-
-  const site = IRAN_LANDMARKS.find(s => s.id === selectedIranSite) || IRAN_LANDMARKS[0];
-  document.getElementById('iran-site-panel').innerHTML = `
-    <span class="chip chip-iran" style="align-self:start;">${site.kind}</span>
-    <h2 style="margin:0;">${site.name}</h2>
-    <div class="text-xs"><strong style="color:var(--primary);">باستان‌شناسی و تاریخ:</strong> ${site.arch}</div>
-    <div class="text-xs"><strong style="color:var(--iran);">اسطوره و حماسه:</strong> ${site.myth}</div>
-    <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
-      <strong class="text-xs">قصه‌های مرتبط با این مکان:</strong>
-      ${site.stories.map(sid => `<button onclick="openStory('${sid}', true)" style="justify-content:space-between;">
-        <span>${STORY_META[sid]?.title || sid}</span><span style="color:var(--iran);">←</span>
-      </button>`).join('')}
-    </div>
-  `;
-}
-
-function renderIranInventions() {
-  document.getElementById('iran-inventions').innerHTML = DATA.iran.thematicPanels.map(p => `
-    <div class="subcard text-xs" style="display:flex; flex-direction:column; gap:7px;">
-      <h3 style="margin:0; color:var(--iran);">${p.titleFa || p.titleEn}</h3>
-      ${(p.items || []).map(it => `<div><strong>${it.nameFa}:</strong> <span class="muted">${it.detailFa}</span></div>`).join('')}
-    </div>
-  `).join('');
-}
-
-function openArchive(src, title) {
-  document.getElementById('archive-title').textContent = title;
-  document.getElementById('archive-iframe').src = src;
-  document.getElementById('archive-box').classList.remove('hidden');
-  document.getElementById('archive-box').scrollIntoView({ behavior: 'smooth' });
-}
-
-// =========================================================================
-// NAVIGATION & GLOBAL EVENTS
-// =========================================================================
-document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => {
-  const p = b.dataset.page;
-  history.pushState(null, '', `#${p}`);
-  showPage(p);
-  if (p === 'funnel') renderFunnelPage();
-  if (p === 'iran') renderIranPage();
-}));
-document.getElementById('home-search').addEventListener('input', renderHomeGrid);
-document.getElementById('random-story-btn').addEventListener('click', openRandomStory);
-document.getElementById('theme-toggle').addEventListener('click', () => document.body.classList.toggle('light'));
-document.getElementById('iran-slider').addEventListener('input', e => { activeIranEra = Number(e.target.value); renderIranPage(); });
-document.getElementById('iran-prev').addEventListener('click', () => { activeIranEra = Math.max(0, activeIranEra - 1); document.getElementById('iran-slider').value = String(activeIranEra); renderIranPage(); });
-document.getElementById('iran-next').addEventListener('click', () => { activeIranEra = Math.min(DATA.iran.timeline.length - 1, activeIranEra + 1); document.getElementById('iran-slider').value = String(activeIranEra); renderIranPage(); });
-document.getElementById('iran-play').addEventListener('click', () => {
-  const btn = document.getElementById('iran-play');
-  if (iranPlayTimer) { clearInterval(iranPlayTimer); iranPlayTimer = null; btn.textContent = '▶ پخش سفر زمانی'; }
-  else { btn.textContent = '⏸ توقف'; iranPlayTimer = setInterval(() => { activeIranEra = (activeIranEra + 1) % DATA.iran.timeline.length; document.getElementById('iran-slider').value = String(activeIranEra); renderIranPage(); }, 2300); }
-});
-window.addEventListener('popstate', handleHash);
-
-loadData();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
