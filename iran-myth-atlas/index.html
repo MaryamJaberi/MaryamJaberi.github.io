@@ -122,6 +122,8 @@
       display: inline-flex; align-items: center; gap: 6px;
       text-decoration: none; font-weight: 600;
     }
+    select { max-width: 100%; min-width: 0; }
+
     button:hover, .btn:hover {
       border-color: var(--iran);
       transform: translateY(-1px);
@@ -477,7 +479,6 @@
   </style>
   <script src="../earth-through-time/tabar/vendor/d3.min.js"></script>
   <script src="../earth-through-time/land.js"></script>
-  <script src="../earth-through-time/tabar/data/aadr.js"></script>
   <script src="journeys.js"></script>
   <script src="funnel.js"></script>
 </head>
@@ -591,16 +592,16 @@
             <h3 style="margin:0; font-size:17px;">زمین در گذر زمان</h3>
             <p class="text-xs muted" style="margin:0;">نقشه قاره‌ها، اقیانوس تتیس و حیات روی زمین از ۴.۵ میلیارد سال پیش تا ۱۰۰۰ سال آینده.</p>
             <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px;">
-              <button class="active-teal" onclick="openArchive('earth/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
+              <button class="active-teal" onclick="openArchive('../earth-through-time/index.html','زمین در گذر زمان')">باز کردن همین‌جا</button>
               <a class="btn" href="../earth-through-time/index.html" target="_blank">تب جدید ↗</a>
             </div>
           </div>
           <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
             <span class="chip chip-iran" style="align-self:start;">باستان‌شناسی و DNA باستانی</span>
             <h3 style="margin:0; font-size:17px;">ویکی تبار (پارینه‌سنگی)</h3>
-            <p class="text-xs muted" style="margin:0;">۶۲ مقاله، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی (AADR).</p>
+            <p class="text-xs muted" style="margin:0;">۱۲۴ مقاله، غارهای زاگرس، رادیوکربن و نقشه DNA باستانی (AADR).</p>
             <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px;">
-              <button class="active-teal" onclick="openArchive('earth/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
+              <button class="active-teal" onclick="openArchive('../earth-through-time/tabar/index.html','ویکی تبار پارینه‌سنگی')">باز کردن همین‌جا</button>
               <a class="btn" href="../earth-through-time/tabar/index.html" target="_blank">تب جدید ↗</a>
             </div>
           </div>
@@ -609,7 +610,7 @@
             <h3 style="margin:0; font-size:17px;">ویکی تبار و ژنتیک (دانش‌سرا)</h3>
             <p class="text-xs muted" style="margin:0;">مدخل‌های تبارشناسی، ۵ آزمایشگاه تعاملی، خط زمانی استپ و واژه‌نامه تصویری.</p>
             <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px;">
-              <button class="active-teal" onclick="openArchive('daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
+              <button class="active-teal" onclick="openArchive('../daneshsara/tabar/index.html','ویکی تبار و ژنتیک دانش‌سرا')">باز کردن همین‌جا</button>
               <a class="btn" href="../daneshsara/tabar/index.html" target="_blank">تب جدید ↗</a>
             </div>
           </div>
