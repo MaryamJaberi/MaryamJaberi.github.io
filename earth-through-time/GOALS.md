@@ -37,7 +37,7 @@ For this goal (not for the project forever), "done" would mean:
 
 1. **One Tabar, inside this repository.** Tabar stays part of this project, at `tabar/`; it does not get its own repository. The second Tabar on the portfolio site (`daneshsara/tabar/`, built from Daneshsara's concept data) is merged into it: its unique content is brought into `tabar/` first, then `daneshsara/tabar/` becomes links/redirects to this Tabar. This is planned step by step in [ROADMAP.md](ROADMAP.md); nothing on the site is deleted except through a listed pull request.
 2. **Language split.** Atlas content is in US English and the atlas defaults to English, with Persian kept as a second language; Tabar is in Persian. Today `lang.js`/`patch.js` default the atlas to Persian — fixing that is a planned issue. Full Persian–English parity is not a success criterion.
-3. **Myths are not part of this goal.** Option B of the merge proposal is approved: the three myth atlases (branches `import/global-myth-atlas`, `import/global-narrative-atlas`, `import/iran-earth-myth-atlas`) become one separate project, the Myth Atlas, with its own goals and repository. Its work is tracked separately; the `import/*` branches stay untouched here until Maryam says otherwise.
+3. **Myths are not part of this goal.** Option B of the merge proposal is approved: the three myth atlases (branches `import/global-myth-atlas`, `import/global-narrative-atlas`, `import/iran-earth-myth-atlas`) become one separate project, the Myth Atlas, with its own goals and repository. Its work is tracked separately (state on 2026-12-27: no repository yet; an Iran-centred version is live in the portfolio repo under `iran-myth-atlas/`); the `import/*` branches stay untouched here until Maryam says otherwise.
 
 ## Based on
 
