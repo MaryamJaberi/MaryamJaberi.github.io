@@ -205,8 +205,8 @@ function renderHomePage() {
             </div>
             <div class="to">
               <a href="#cosmos">کیهان، حیات و ایران‌زمین ←</a>
-              <a href="../earth-through-time/index.html" target="_blank" rel="noopener">زمین در گذر زمان ↗</a>
-              <a href="../earth-through-time/tabar/index.html" target="_blank" rel="noopener">ویکی تبار و DNA باستانی ↗</a>
+              <a href="earth/index.html" target="_blank" rel="noopener">زمین در گذر زمان ↗</a>
+              <a href="earth/tabar/index.html" target="_blank" rel="noopener">ویکی تبار و DNA باستانی ↗</a>
             </div>
           </li>
           <li>
@@ -909,11 +909,55 @@ function renderFunnelChapter() {
 /* ==========================================================================
    بارگذاری داده و راه‌اندازی
    ========================================================================== */
+function normalizeDataset(d) {
+  if (!d || !d.myth) return d;
+  const relCatMap = {
+    ancient: "ادیان باستان",
+    living_major: "ادیان بزرگ زنده",
+    sect_mystery_cult: "فرقه‌ها و آیین‌های رازآمیز",
+    indigenous: "سنت‌های بومی و پنج قاره"
+  };
+  (d.myth.stories || []).forEach(st => {
+    st.core_summary = st.core_summary || st.short_description || st.long_summary || "";
+    st.english_title = st.english_title || st.en_title || "";
+  });
+  (d.myth.variants || []).forEach(v => {
+    v.variant_title = v.variant_title || v.translated_title || v.original_title || v.story_title || "";
+    v.historical_period = v.historical_period || v.estimated_composition_date || "";
+    v.documented_facts = v.documented_facts || v.documented_level_1 || "";
+    v.scientific_interpretation = v.scientific_interpretation || v.interpretation_level_2 || "";
+    v.origin_hypothesis = v.origin_hypothesis || v.hypothesis_level_3 || "";
+  });
+  (d.myth.cultures || []).forEach(c => {
+    c.description = c.description || c.cultural_notes || "";
+  });
+  (d.myth.religionsTaxonomy || []).forEach(r => {
+    r.category_fa = r.category_fa || relCatMap[r.category] || r.category || "سنت دینی";
+    r.era_label = r.era_label || r.origin_period || "";
+    r.summary_fa = r.summary_fa || r.core_worldview_fa || "";
+    r.core_texts_fa = r.core_texts_fa || r.signature_stories_fa || "";
+  });
+  (d.myth.nameEtymologies || []).forEach(e => {
+    e.ancient_form = e.ancient_form || e.original_script || "";
+    e.language_chain = e.language_chain || e.root_language || "";
+    e.meaning_fa = e.meaning_fa || e.literal_meaning_fa || "";
+    e.evolution_chain = e.evolution_chain || e.evolution_chain_fa || "";
+  });
+  if (d.myth.atlasHealth) {
+    d.myth.atlasHealth.counts = d.myth.atlasHealth.counts || d.myth.atlasHealth.kpis || {};
+    (d.myth.atlasHealth.expansionQueue || []).forEach(q => {
+      q.title = q.title || (q.type ? `${q.type} — ${q.target || ""}` : (q.target || ""));
+      q.reason = q.reason || q.action || q.description || "";
+    });
+  }
+  return d;
+}
+
 async function boot() {
   try {
     const res = await fetch("data/unified-data.json");
     if (!res.ok) throw new Error("HTTP " + res.status);
-    DATA = await res.json();
+    DATA = normalizeDataset(await res.json());
     window.DATA = DATA;
   } catch (err) {
     const home = document.getElementById("page-home");

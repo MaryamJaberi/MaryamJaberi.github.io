@@ -79,7 +79,7 @@ function renderCosmosPage(DATA, openStoryById) {
           <strong style="display:block;color:var(--teal);">قطعهٔ ۱ از نقشهٔ بزرگ علم · خانهٔ اصلیِ زمین‌شناسی و قاره‌ها</strong>
           <span style="font-size:.92rem;color:var(--ink-2);">اینجا پیش‌درآمد روایی را می‌خوانی؛ برای نقشه‌های واقعیِ حرکت قاره‌ها و ۳۲ ایستگاه زمین‌شناسی مستقیم به خانهٔ اصلی‌اش برو:</span>
         </div>
-        <a class="ma-btn pri" href="../earth-through-time/index.html?lang=fa#era-big-bang">ورود به زمین در گذر زمان ←</a>
+        <a class="ma-btn pri" href="earth/index.html?lang=fa#era-big-bang">ورود به زمین در گذر زمان ←</a>
       </div>
       <div id="cosmos-calendar-host"></div>
       <div class="panel-box">
@@ -95,7 +95,7 @@ function renderCosmosPage(DATA, openStoryById) {
           <strong style="display:block;color:var(--teal);">خانهٔ اصلیِ درخت حیات و انقراض‌ها در نقشهٔ بزرگ علم</strong>
           <span style="font-size:.92rem;color:var(--ink-2);">اینجا آزمایشگاه کوتاهِ ۵ انقراض را می‌بینی؛ برای نقشه‌های دوران پرمین، کامبرین و چیکسولوب به خانهٔ اصلی برو:</span>
         </div>
-        <a class="ma-btn pri" href="../earth-through-time/index.html?lang=fa#era-end-permian">دیدن در زمین در گذر زمان ←</a>
+        <a class="ma-btn pri" href="earth/index.html?lang=fa#era-end-permian">دیدن در زمین در گذر زمان ←</a>
       </div>
       <div id="cosmos-extinction-host"></div>
       <div class="panel-box">
@@ -125,7 +125,7 @@ function renderCosmosPage(DATA, openStoryById) {
           <span style="font-size:.92rem;color:var(--ink-2);">برای نقشه‌های واقعی AADR (۱۷ هزار ژنوم باستانی)، غارهای زاگرس و رادیوکربن به اطلس تبار انسان برو، و برای ژنتیک مدرن به ویکی ژنتیک دانش‌سرا:</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="ma-btn pri" href="../earth-through-time/tabar/index.html#/iran">اطلس تبار انسان (زاگرس) ←</a>
+          <a class="ma-btn pri" href="earth/tabar/index.html#/iran">اطلس تبار انسان (زاگرس) ←</a>
           <a class="ma-btn" href="../daneshsara/tabar/index.html">ویکی ژنتیک و تکامل ←</a>
         </div>
       </div>
@@ -469,11 +469,17 @@ function renderSourcesPage(DATA) {
       <div class="panel-box">
         <h2>تفکیک سه لایهٔ علمی و ترکیب اطمینان ${fa(variants.length)} روایت</h2>
         <p style="margin:0 0 12px;color:var(--ink-2);">هر نسخهٔ یک قصه بر پایهٔ مستند بودنِ متن اولیه و اجماع پژوهشی یکی از چهار درجهٔ زیر را می‌گیرد:</p>
-        <div class="stack" style="max-width:560px;margin-bottom:18px;">
-          <span style="--w:${Math.max(1, confCounts.A)}"><i style="--k:var(--ok)"></i>درجه A (${fa(confCounts.A)})</span>
-          <span style="--w:${Math.max(1, confCounts.B)}"><i style="--k:var(--gold)"></i>درجه B (${fa(confCounts.B)})</span>
-          <span style="--w:${Math.max(1, confCounts.C)}"><i style="--k:var(--ac)"></i>درجه C (${fa(confCounts.C)})</span>
-          ${confCounts.D ? `<span style="--w:${confCounts.D}"><i style="--k:var(--err)"></i>درجه D (${fa(confCounts.D)})</span>` : ""}
+        <div class="stack-bar" style="max-width:560px;" role="img" aria-label="نسبت درجه‌های اطمینان روایات">
+          <i style="--w:${Math.max(1, confCounts.A)};--k:var(--ok)" title="درجه A"></i>
+          <i style="--w:${Math.max(1, confCounts.B)};--k:var(--gold)" title="درجه B"></i>
+          <i style="--w:${Math.max(1, confCounts.C)};--k:var(--ac)" title="درجه C"></i>
+          ${confCounts.D ? `<i style="--w:${confCounts.D};--k:var(--err)" title="درجه D"></i>` : ""}
+        </div>
+        <div class="stack-legend" style="margin-bottom:18px;">
+          <span><i style="background:var(--ok)"></i>درجه A (${fa(confCounts.A)})</span>
+          <span><i style="background:var(--gold)"></i>درجه B (${fa(confCounts.B)})</span>
+          <span><i style="background:var(--ac)"></i>درجه C (${fa(confCounts.C)})</span>
+          ${confCounts.D ? `<span><i style="background:var(--err)"></i>درجه D (${fa(confCounts.D)})</span>` : ""}
         </div>
         <div class="grid-2">
           <div class="subcard"><h3>درجهٔ A — سند دست‌اول</h3><p style="margin:0;color:var(--ink-2);font-size:.92rem;">متن کهن مستقیماً موجود است (مثل لوح گیلگمش، پاپیروس دوربینی، اوستا، ریگ‌ودا، تورات، شاهنامه).</p></div>

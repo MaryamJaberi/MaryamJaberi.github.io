@@ -1054,7 +1054,7 @@ input[type="range"] { width: 100%; accent-color: var(--ac); cursor: pointer; min
 .site-footer {
   max-width: 1080px;
   margin: 28px auto 0;
-  padding: 20px max(16px, env(safe-area-inset-left, 0px)) 36px;
+  padding: 20px max(16px, env(safe-area-inset-left, 0px)) 84px;
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
@@ -1063,6 +1063,35 @@ input[type="range"] { width: 100%; accent-color: var(--ac); cursor: pointer; min
   gap: 10px;
   font-size: 0.86rem;
   color: var(--ink-3);
+}
+.stack-bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.stack-bar i { flex: var(--w); background: var(--k); display: block; min-width: 6px; }
+.stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+.stack-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.stack-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+  flex: none;
 }
 
 @media (max-width: 820px) {
@@ -1078,4 +1107,6 @@ input[type="range"] { width: 100%; accent-color: var(--ac); cursor: pointer; min
 @media (max-width: 480px) {
   .bars div { grid-template-columns: minmax(0, 1fr) auto; }
   .bars i { grid-column: 1 / -1; grid-row: 2; }
+  .ma-rail a { padding: 0 8px; font-size: 0.84rem; gap: 4px; }
+  .ma-theme-btn { padding: 0 8px; font-size: 0.8rem; min-width: 40px; }
 }

@@ -309,8 +309,8 @@ function buildStoryLessonHtml(st, vars, conns) {
         <div class="transform-strip" aria-label="ترتیب تاریخی گواه‌های بازمانده">
           ${stops.map((v, i) => `
             <div class="t-stop${v.is_iran ? " is-iran" : ""}">
-              <small>${i === 0 ? "کهن‌ترین گواه: " : ""}${esc(v.culture_name)}</small>
-              <b>${esc(v.variant_title.split(":")[0])}</b>
+              <small>${i === 0 ? "کهن‌ترین گواه: " : ""}${esc(v.culture_name || "")}</small>
+              <b>${esc(String(v.variant_title || v.translated_title || v.original_title || "").split(":")[0])}</b>
             </div>
             ${i < stops.length - 1 ? `<span class="t-arrow" aria-hidden="true">←</span>` : ""}
           `).join("")}
