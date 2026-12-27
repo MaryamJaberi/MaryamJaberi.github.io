@@ -250,10 +250,15 @@ function renderHomePage() {
             <div>
               <h3><a href="#sources">این حرف‌ها چقدر سند دارد؟</a></h3>
               <p>تفکیک دادهٔ مستند از فرضیه؛ ترکیب درجهٔ اطمینان ${fa(variants.length)} نسخهٔ ثبت‌شده در اطلس:</p>
-              <div class="stack">
-                <span style="--w:${confA}"><i style="--k:var(--ok)"></i>${fa(confA)} سند A</span>
-                <span style="--w:${confB}"><i style="--k:var(--gold)"></i>${fa(confB)} تطبیقی B</span>
-                <span style="--w:${confC}"><i style="--k:var(--ac)"></i>${fa(confC)} فرضیه C</span>
+              <div class="stack-bar" role="img" aria-label="نسبت درجه‌های اطمینان روایات">
+                <i style="--w:${Math.max(1, confA)};--k:var(--ok)"></i>
+                <i style="--w:${Math.max(1, confB)};--k:var(--gold)"></i>
+                <i style="--w:${Math.max(1, confC)};--k:var(--ac)"></i>
+              </div>
+              <div class="stack-legend">
+                <span><i style="background:var(--ok)"></i>${fa(confA)} سند A</span>
+                <span><i style="background:var(--gold)"></i>${fa(confB)} تطبیقی B</span>
+                <span><i style="background:var(--ac)"></i>${fa(confC)} فرضیه C</span>
               </div>
             </div>
             <div class="to">
