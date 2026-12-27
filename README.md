@@ -10,7 +10,7 @@ Live: https://maryamjaberi.github.io/
 - `assets/icons.svg` — project icons (inlined into every page by the build)
 - `assets/img/en`, `assets/img/fa` — screenshots, one set per language; `assets/og.jpg` — link preview image
 - `cv.html` → `cv.pdf` — one-page CV (the PDF is printed from `cv.html`; regenerate it after editing)
-- `wellbeing-check/`, `psychology-wiki/`, `iran-myth-atlas/` — projects hosted in this repo
+- `wellbeing-check/`, `psychology-wiki/`, `iran-myth-atlas/` — projects hosted in this repo (myth atlas: [iran-myth-atlas/README.md](iran-myth-atlas/README.md))
 - `daneshsara/` — Daneshsara, the linked Persian wikis, with the Iran, Sakht-e-Iran and Simorgh sections; see [daneshsara/README.md](daneshsara/README.md)
 - `Dour/`, `Language-Learning-Party-Game/`, `earth-through-time/`, `ganjoor-no/`, `mafia/` — hosted copies of the project repos (`*-new`; `mafia/` is the Miz Khoda / Mafia Host OS build of [Mafia-new](https://github.com/MaryamJaberi/Mafia-new)). **Updated automatically**: `.github/workflows/sync.yml` runs `tools/sync.sh` every six hours (or on demand from the Actions tab), rebuilds any project whose repo changed, refreshes `assets/pulse.json` with `tools/pulse.py`, regenerates the pages and commits
 - `assets/projects.json` — one record per product (names and descriptions in English and Persian, live URL, repo, status, last change). Written by `tools/build.py`; read it instead of scraping the pages
