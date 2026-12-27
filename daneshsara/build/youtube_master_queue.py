@@ -48,7 +48,7 @@ SLUG_PLAYLIST = {
     'inner-critic-compassion': 'resilience', 'trauma-resilience': 'resilience',
     'less': 'brain', 'middle': 'brain', 'fresh': 'brain', 'room': 'brain',
     'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'shadows': 'society', 'lunch': 'society', 'trade-dopamine': 'society',
-    'social-trust-iran': 'society',
+    'social-trust-iran': 'society', 'clap': 'society', 'stair-lamp': 'society', 'ladder': 'society',
 }
 
 def clean_tags(tags, extra=()):
@@ -74,7 +74,7 @@ def by_lens(items, pairs):
     personal = [i for i in wait if i['lens'] == 'personal']
     held = {mate.get(i['slug']) for i in social}
     done = {mate.get(i['slug']) for i in fixed}            # جفتِ ویدیوهایی که منتشر شده‌اند زودتر بیاید
-    have = {i['slug'] for i in items}
+    have = {i['slug'] for i in items if i['readyMp4']}
     later = {p['personal'] for p in pairs if p['social'] not in have}   # جفتِ ویدیویی که هنوز ساخته نشده، دیرتر بیاید
     personal.sort(key=lambda i: 0 if i['slug'] in done else 2 if i['slug'] in later else 1)
     out = []
@@ -140,6 +140,8 @@ def main():
         ]
         if slug in CRISIS_SLUGS:
             desc_lines.append(f"\n🆘 اگر در رابطه‌ای احساس ترس، تهدید یا ناامنی داری، اول راهنمای کمک فوری را ببین:\n{BASE}psy/topics/crisis.html")
+        if slug in LENS.get('simorghLink', []):
+            desc_lines.append(f"\n🕊 ادامهٔ همین سؤال در سیمرغ (چرا هر کدام از ما خیال می‌کند تنهاست؟):\n{BASE}simorgh/")
         desc_lines.append("\n— رایگان، بی‌نام، بدون تبلیغ و بر پایهٔ شواهد علمی (آموزشی، نه تشخیص بالینی).")
         desc_lines.append("#دانشسرا #روانشناسی_علمی #علم_به_زبان_ساده #ایران #Shorts")
 

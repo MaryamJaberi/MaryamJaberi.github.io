@@ -7,6 +7,8 @@ Commands:
   python daneshsara/build/youtube_auto_upload.py --dry-run       # Verify token & preview next queued video
   python daneshsara/build/youtube_auto_upload.py --next          # Upload next queued Persian Short + add to playlist
   python daneshsara/build/youtube_auto_upload.py --slug gaslight # Upload a specific queued slug
+  python daneshsara/build/youtube_auto_upload.py --sync-description crowd           # Show old/new description of a live video
+  python daneshsara/build/youtube_auto_upload.py --sync-description crowd --apply   # Write it to YouTube
 """
 import argparse, datetime, http.server, json, os, socketserver, sys, urllib.error, urllib.parse, urllib.request, webbrowser
 
@@ -221,6 +223,29 @@ def add_to_playlist(access_token, playlist_id, video_id):
     )
     return res
 
+def sync_description(access_token, item, apply=False):
+    """Replace only the description of an already uploaded video with the queue's text. Everything else in the
+    snippet is sent back as YouTube returned it, because videos.update clears snippet fields that are left out."""
+    vid = item.get("youtubeVideoId")
+    if not vid:
+        raise SystemExit(f"{item['slug']} has no youtubeVideoId yet.")
+    auth = {"Authorization": f"Bearer {access_token}"}
+    url = "https://www.googleapis.com/youtube/v3/videos?part=snippet"
+    _, _, got = http_json(f"{url}&id={vid}", headers=auth)
+    if not got.get("items"):
+        raise SystemExit(f"Video {vid} not found on this channel.")
+    old = got["items"][0]["snippet"]
+    new = {k: old[k] for k in ("title", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in old}
+    new["description"] = item["description"][:4950]
+    print("OLD DESCRIPTION:\n" + old.get("description", "") + "\n\nNEW DESCRIPTION:\n" + new["description"])
+    if old.get("description", "").strip() == new["description"].strip():
+        print("ALREADY_UP_TO_DATE")
+    elif not apply:
+        print("DRY_RUN_OK (add --apply to write it to YouTube).")
+    else:
+        http_json(url, data={"id": vid, "snippet": new}, headers=auth, method="PUT")
+        print(f"DESCRIPTION_UPDATED: https://youtube.com/shorts/{vid}")
+
 def pick_next(queue_data, want_slug=None):
     for it in queue_data.get("items", []):
         if want_slug:
@@ -240,6 +265,8 @@ def main():
     ap.add_argument("--slug", default="", help="Upload a specific slug from master-youtube-queue.json")
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--publish-at", default="", help="Optional ISO-8601 UTC schedule time (e.g. 2026-12-27T18:00:00Z)")
+    ap.add_argument("--sync-description", default="", metavar="SLUG", help="Show (or with --apply, write) the queue description for a live video")
+    ap.add_argument("--apply", action="store_true", help="With --sync-description: write the change to YouTube")
     args = ap.parse_args()
 
     if args.auth:
@@ -247,6 +274,12 @@ def main():
         return
 
     q = json.load(open(QUEUE_PATH, encoding="utf-8"))
+    if args.sync_description:
+        item = pick_next(q, args.sync_description)
+        if not item:
+            raise SystemExit(f"No such slug in the queue: {args.sync_description}")
+        sync_description(get_access_token(), item, args.apply)
+        return
     item = pick_next(q, args.slug or None)
     if not item:
         print("NO_QUEUED_VIDEO: All ready Persian MP4s in master-youtube-queue.json are already published or scheduled.")
