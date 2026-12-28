@@ -59,7 +59,7 @@ for entry in "${PROJECTS[@]}"; do
   fi
   # Science Map puzzle bridge (Shadow-DOM isolated, <4 KB) for synced science/culture siblings
   if [ "$folder" = "earth-through-time" ] || [ "$folder" = "ganjoor-no" ]; then
-    for h in "$tmp/index.html" "$tmp/tabar/index.html"; do
+    for h in "$tmp/index.html" "$tmp/tabar/index.html" "$tmp/tabar/archive.html" "$tmp/prototype/index.html"; do
       if [ -f "$h" ] && ! grep -q universe-bar.js "$h"; then
         sed -i 's#</body>#<script defer src="/daneshsara/core/universe-bar.js"></script>\n</body>#' "$h"
       fi

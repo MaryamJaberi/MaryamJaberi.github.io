@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ویکی تبار</title>
-<meta name="description" content="ویکی فارسی تبارشناسی انسان: از نخستین انسان‌تباران تا نخستین روستاها، با نقشه‌ها و ابزارهای تعاملی.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;700&family=Vazirmatn:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
-<link rel="stylesheet" href="tabar.css?v=10">
+<title>ویکی تبار (پارینه‌سنگی و زاگرس) — خانهٔ ۲ اطلس همه‌چیز</title>
+<meta name="description" content="ویکی فارسی تبارشناسی انسان: از نخستین انسان‌تباران و غارهای پارینه‌سنگی زاگرس تا نخستین روستاها، با نقشه‌های AADR و رادیوکربن.">
+<link rel="stylesheet" href="../../daneshsara/core/fonts/fonts.css">
+<link rel="stylesheet" href="../../daneshsara/core/design/observatory-kit.css?v=2.1">
+<link rel="stylesheet" href="tabar.css?v=11">
 </head>
 <body>
 <div class="topnav"><div class="w">
@@ -22,14 +21,32 @@
     </div></details>
     <a href="#/people">دانشمندان</a>
     <a href="#/library">کتابخانه</a>
+    <a href="archive.html">آرشیو گفتارها</a>
     <details class="menu"><summary>کمک کن</summary><div class="mpanel small"><a href="#/need">منابعی که لازم است</a><a href="#/gaps">جاهای خالی</a><a href="#/news">تازه‌ها و نسخه‌ها</a></div></details>
-  <form id="sf" role="search"><input id="sq" type="search" placeholder="جست‌وجو…" aria-label="جست‌وجو در ویکی" autocomplete="off"></form>
+    <form id="sf" role="search"><input id="sq" type="search" placeholder="جست‌وجو…" aria-label="جست‌وجو در ویکی" autocomplete="off"></form>
   </nav>
-  <a class="tq" href="../index.html">اطلس زمین ↗</a>
+  <div class="top-actions">
+    <a class="tq" href="../../daneshsara/atlas/master-map.html">نقشهٔ ۸ خانه</a>
+    <a class="tq" href="../index.html?lang=fa">اطلس زمین ↗</a>
+    <button type="button" id="tabar-lite-btn" class="tq-btn" aria-pressed="false" title="حالت سبک">سبک</button>
+    <button type="button" id="tabar-theme-btn" class="tq-btn" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">◐</button>
+  </div>
 </div></div>
 <main id="view" class="w"></main>
 <footer class="w foot">
-  <p>ویکی تبار بخشی از پروژهٔ <a href="../index.html">زمین در گذر زمان</a> است. متن‌ها خلاصه‌ای آموزشی از اجماع علمی و گفتارهای پادکست‌هاست؛ جاهایی که با (؟) نشان خورده‌اند هنوز منبع می‌خواهند. داده‌ها: p3k14c، AADR v66.p1، Natural Earth.</p>
+  <p>ویکی تبار (خانهٔ ۲ اطلس همه‌چیز) بخشی از پروژهٔ <a href="../index.html?lang=fa">زمین در گذر زمان</a> است. متن‌ها خلاصه‌ای آموزشی از اجماع علمی‌اند؛ جاهایی که با (؟) نشان خورده‌اند هنوز منبع می‌خواهند. داده‌ها: p3k14c، AADR v66.p1، Natural Earth.</p>
+  <nav class="obs-bridges-foot" aria-label="پل به خانه‌های همسایه در اطلس همه‌چیز">
+    <strong>ادامه در «اطلس همه‌چیز»:</strong>
+    <a href="../../daneshsara/atlas/master-map.html">نقشهٔ جامع ۸ خانه ↗</a>
+    <span>·</span>
+    <a href="../index.html?lang=fa">خانهٔ ۱: زمین در گذر زمان</a>
+    <span>·</span>
+    <a href="archive.html">آرشیو ۶۴ گفتار تبار</a>
+    <span>·</span>
+    <a href="../../daneshsara/tabar/index.html">خانهٔ ۳: تبار و ژنتیک امروز</a>
+    <span>·</span>
+    <a href="../../iran-myth-atlas/#home">خانهٔ ۴: ۱۳۰ قصهٔ کهن جهان</a>
+  </nav>
 </footer>
 <script src="vendor/d3.min.js"></script>
 <script src="data/wiki.js?v=4"></script>
@@ -42,6 +59,7 @@
 <script src="data/videos.js?v=1"></script>
 <script src="data/refs2.js?v=1"></script>
 <script src="data/land.js?v=1"></script>
-<script src="tabar.js?v=21"></script>
+<script src="tabar.js?v=22"></script>
+<script defer src="../../daneshsara/core/universe-bar.js?v=2.1"></script>
 </body>
 </html>

@@ -2,16 +2,29 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>زمین در گذر زمان</title>
-  <meta name="description" content="نقشهٔ زمین روی یک نوار زمان، از پیدایش سیاره تا هزار سال بعد: قاره‌ها، زندگی و جامعه‌های انسانی در هر لحظه." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Source+Sans+3:wght@400;600&family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261227" />
-  <link rel="stylesheet" href="photos.css?v=20260910c" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>زمین در گذر زمان — خانهٔ ۱ اطلس همه‌چیز</title>
+  <meta name="description" content="نقشهٔ زمین روی یک نوار زمان، از پیدایش کیهان و سیاره تا هزار سال بعد: قاره‌ها، اقیانوس تتیس، حیات، انقراض‌ها و جامعه‌های انسانی در هر لحظه." />
+  <link rel="stylesheet" href="../daneshsara/core/fonts/fonts.css" />
+  <link rel="stylesheet" href="../daneshsara/core/design/observatory-kit.css?v=2.1" />
+  <link rel="stylesheet" href="styles.css?v=20261227v2" />
+  <link rel="stylesheet" href="photos.css?v=20261227v2" />
 </head>
 <body>
+  <nav class="obs-top-rail" aria-label="ناوبری یکپارچهٔ اطلس همه‌چیز">
+    <div class="obs-top-rail-inner">
+      <div class="obs-rail-links">
+        <a class="obs-rail-home" href="../daneshsara/atlas/master-map.html">نقشهٔ ۸ خانه</a>
+        <a class="on" href="index.html?lang=fa" aria-current="page">۱ · زمین در گذر زمان</a>
+        <a href="tabar/index.html">۲ · ویکی تبار</a>
+        <a href="tabar/archive.html">آرشیو گفتارها</a>
+        <a href="../daneshsara/tabar/index.html">۳ · ژنتیک و تبار</a>
+        <a href="../iran-myth-atlas/#home">۴ · ۱۳۰ قصهٔ کهن</a>
+      </div>
+      <button type="button" id="ett-lite-btn" class="obs-lite-toggle" aria-pressed="false" title="حالت سبک بدون تصاویر سنگین بیرونی">حالت سبک</button>
+    </div>
+  </nav>
+
   <div class="app">
     <header>
       <div class="brand">
@@ -26,7 +39,7 @@
         <div class="when" id="era-when"></div>
         <div class="name" id="era-name"></div>
         <div class="badge" id="era-badge"></div>
-        <div style="margin-top:.7rem">
+        <div style="margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.4rem;">
           <button class="about-btn" id="about-btn" type="button" data-i="about">درباره</button>
           <a class="about-btn wiki-btn" href="tabar/index.html" data-i="wikiLink">ویکی تبار</a>
         </div>
@@ -39,7 +52,7 @@
           <div id="map-root"></div>
           <div class="map-caption" id="map-caption"></div>
         </div>
-        <div class="photo-block">
+        <div class="photo-block" id="photo-block">
           <h3 id="photo-heading">عکس، فسیل و بازسازی</h3>
           <p class="photo-hint" data-i="photoHint">برای بزرگ‌نمایی روی عکس بزن</p>
           <div class="photos" id="photos"></div>
@@ -72,7 +85,18 @@
       </div>
     </div>
     <footer class="legal" data-i="footer"></footer>
-    <p class="legal-back"><a href="https://maryamjaberi.github.io/fa/">کارهای دیگرِ سازنده · More by the maker ↗</a></p>
+    <nav class="legal-back" aria-label="پل به خانه‌های همسایه در اطلس همه‌چیز">
+      <strong>ادامه در «اطلس همه‌چیز»:</strong>
+      <a href="../daneshsara/atlas/master-map.html">نقشهٔ جامع ۸ خانه ↗</a>
+      <span>·</span>
+      <a href="tabar/index.html">خانهٔ ۲: ویکی تبار پارینه‌سنگی</a>
+      <span>·</span>
+      <a href="tabar/archive.html">آرشیو ۶۴ گفتار تبار</a>
+      <span>·</span>
+      <a href="../daneshsara/tabar/index.html">خانهٔ ۳: تبار و ژنتیک امروز</a>
+      <span>·</span>
+      <a href="../iran-myth-atlas/#home">خانهٔ ۴: ۱۳۰ قصهٔ کهن جهان</a>
+    </nav>
   </div>
   <dialog id="about">
     <h3 data-i="aboutTitle"></h3>
@@ -91,12 +115,13 @@
   <script src="fa-content.js?v=20261227"></script>
   <script src="land.js?v=20261109"></script>
   <script src="i18n.js?v=20260910c"></script>
-  <script src="lang.js?v=20261109"></script>
+  <script src="lang.js?v=20261227v2"></script>
   <script src="paleo.js?v=20261119"></script>
   <script src="map.js?v=20261119"></script>
   <script src="app.js?v=20261109b"></script>
-  <script src="patch.js?v=20261109"></script>
-  <script src="human-ui.js?v=20261106"></script>
-  <script src="ribbon.js?v=20261119"></script>
+  <script src="patch.js?v=20261227v2"></script>
+  <script src="human-ui.js?v=20261227v2"></script>
+  <script src="ribbon.js?v=20261227v2"></script>
+  <script defer src="../daneshsara/core/universe-bar.js?v=2.1"></script>
 </body>
 </html>

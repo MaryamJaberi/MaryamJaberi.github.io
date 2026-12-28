@@ -18,7 +18,7 @@ function label(id){return A[id]?A[id].t:(P[id]?P[id].n:id)}
 function linkify(t){return esc(t).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,id,lab)=>{const h=href(id);return h?`<a class="wl" href="${h}">${lab||label(id)}</a>`:(lab||id)}).replace(/\(؟\)/g,'<span class="chip" title="نیازمند تأیید منبع">؟</span>')}
 function setNav(){document.querySelectorAll('#nav details[open]').forEach(d=>d.removeAttribute('open'));const h=location.hash||'#/';document.querySelectorAll('#nav a').forEach(a=>{const r=a.getAttribute('href');a.classList.toggle('on',r==='#/'?h==='#/'||h==='':h.startsWith(r))})}
 function head(eyebrow,title,lede){return `<div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:''}`}
-const ERA_LINK=id=>`../index.html#era-${id}`;
+const ERA_LINK=id=>`../index.html?lang=fa#era-${id}`;
 const yrs=y=>y>=1e6?FA((y/1e6).toFixed(y>=1e7?0:1))+' میلیون سال پیش':y>=1e4?fmt(y/1000)+' هزار سال پیش':fmt(y)+' سال پیش';
 
 /* ============ HOME ============ */
@@ -420,7 +420,24 @@ function dna(sub){
     c.attr('opacity',d=>MT?(mtHit(d)?(Math.abs(d.bp-t)<=win?1:.35):(Math.abs(d.bp-t)<=win?.25:0)):(Math.abs(d.bp-t)<=win?.9:0)).attr('r',d=>MT&&mtHit(d)?3.6:2.6)};
   r.oninput(); cleanup=playBtn(document.getElementById('dmp'),r,6,80);
   const ir=rows.filter(d=>d.c==='Iran').sort((a,b)=>b.bp-a.bp);
-  document.getElementById('dml').innerHTML=`<table><tr><th>سال پیش</th><th>گروه</th><th>Y</th><th>mtDNA</th></tr>${ir.map(d=>`<tr><td class="num">${fmt(d.bp)}</td><td class="latin">${esc(d.g)}</td><td class="latin">${esc(d.y)}</td><td class="latin">${esc(d.mt)}</td></tr>`).join('')}</table>`;
+  const siteFa=g=>{
+    const s=String(g||'');
+    const m=[
+      ['GanjDareh','گنج‌دره'],['BeltCave','غار کمربند'],['HotuCave','غار هوتو'],
+      ['Wezmeh','غار وزمه'],['AbdulHosein','تپه عبدالحسین'],['SehGabi','سه‌گابی'],
+      ['HajjiFiruz','حاجی‌فیروز'],['Hasanlu','حسنلو'],['Shahr_I_Sokhta','شهر سوخته'],
+      ['TepeHissar','تپه حصار'],['DinkhaTepe','دینخواه تپه'],['GoharTepe','گوهرتپه'],
+      ['TepeAnau','تپه آناو'],['Chogha','چغازنبیل/چغامیش']
+    ];
+    for(const [k,v] of m) if(s.includes(k)) return `${v} · <span class="latin">${esc(s)}</span>`;
+    return `<span class="latin">${esc(s)}</span>`;
+  };
+  const cleanHap=v=>{
+    const s=String(v||'').trim();
+    if(!s||s==='..'||/^n\/a/i.test(s)||/unknown|unkno/i.test(s)) return '<span class="muted">ثبت‌نشده</span>';
+    return `<span class="latin">${esc(s)}</span>`;
+  };
+  document.getElementById('dml').innerHTML=`<table><tr><th>سال پیش</th><th>محوطه / گروه</th><th>تبار پدری (Y)</th><th>تبار مادری (mtDNA)</th></tr>${ir.map(d=>`<tr><td class="num">${fmt(d.bp)}</td><td>${siteFa(d.g)}</td><td>${cleanHap(d.y)}</td><td>${cleanHap(d.mt)}</td></tr>`).join('')}</table>`;
 }
 
 
@@ -874,4 +891,21 @@ addEventListener('hashchange',go); go();
 document.addEventListener('click',e=>{document.querySelectorAll('#nav details[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
 document.addEventListener('keydown',e=>{if((e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey)))&&!/^(input|textarea|select)$/i.test(e.target.tagName)){e.preventDefault();const q=document.getElementById('sq');if(q)q.focus()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('#nav details[open]').forEach(d=>d.removeAttribute('open'))});
+const liteBtn=document.getElementById('tabar-lite-btn');
+if(liteBtn){
+  const setLite=on=>{document.documentElement.classList.toggle('obs-lite',on);liteBtn.setAttribute('aria-pressed',String(on));liteBtn.textContent=on?'سبک: روشن':'سبک';try{localStorage.setItem('obs-lite',on?'1':'0')}catch(_){}};
+  liteBtn.addEventListener('click',()=>setLite(!document.documentElement.classList.contains('obs-lite')));
+  try{if(localStorage.getItem('obs-lite')==='1')setLite(true)}catch(_){}
+}
+const themeBtn=document.getElementById('tabar-theme-btn');
+if(themeBtn){
+  const applyTh=t=>{if(t)document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'☀':'☾'};
+  try{const saved=localStorage.getItem('ds-theme');if(saved==='dark'||saved==='light')applyTh(saved)}catch(_){}
+  themeBtn.addEventListener('click',()=>{
+    const cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    const next=cur==='dark'?'light':'dark';
+    applyTh(next);
+    try{localStorage.setItem('ds-theme',next)}catch(_){}
+  });
+}
 })();

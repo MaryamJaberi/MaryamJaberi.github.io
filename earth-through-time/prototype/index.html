@@ -1,19 +1,64 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>کرونو اطلس — اطلس تعاملی و تصویری زمین و ایران در گذر زمان</title>
-    <meta name="description" content="اطلس تعاملی و تصویری زمین، حیات، تمدن‌ها و فلات ایران در گذر زمان با نقشه تعاملی، درخت فرگشت و تصاویر گویا" />
-    <meta property="og:title" content="کرونو اطلس — اطلس تعاملی و تصویری زمین و ایران در گذر زمان" />
-    <meta property="og:description" content="اطلس تعاملی و تصویری زمین، حیات، تمدن‌ها و فلات ایران در گذر زمان با نقشه تعاملی، درخت فرگشت و تصاویر گویا" />
-    <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-[#0A0E17] text-[#F1F5F9] min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>کرونو اطلس — ادغام‌شده در اطلس همه‌چیز</title>
+  <meta name="description" content="نسخهٔ آزمایشی کرونو اطلس اکنون با اطلس رسمی زمین در گذر زمان، ویکی تبار و نقشهٔ جامع ۸ خانهٔ دانش یکپارچه شده است." />
+  <link rel="stylesheet" href="../../daneshsara/core/fonts/fonts.css" />
+  <link rel="stylesheet" href="../../daneshsara/core/design/observatory-kit.css?v=2.1" />
+  <style>
+    * { box-sizing: border-box; }
+    :where(body, h1, h2, p, a, span) { letter-spacing: 0 !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 96px;
+      background: #0b1522;
+      color: #f4f0e7;
+      font-family: "Vazirmatn", Tahoma, system-ui, sans-serif;
+      line-height: 1.85;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      width: min(100%, 720px);
+      background: #142233;
+      border: 1px solid rgba(216, 166, 83, 0.28);
+      border-top: 4px solid #d8a653;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .kicker { font-size: .88rem; font-weight: 700; color: #63afa4; margin: 0 0 6px; }
+    h1 { font-family: "Markazi Text", "Vazirmatn", serif; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; line-height: 1.25; }
+    p { margin: 0 0 18px; color: #d6d0c4; font-size: .96rem; }
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .links a {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 48px; padding: 10px 16px; border-radius: 12px;
+      text-decoration: none; font-weight: 700; font-size: .92rem;
+      border: 1px solid rgba(216, 166, 83, 0.35);
+      background: rgba(255, 255, 255, 0.04); color: #f4f0e7;
+    }
+    .links a.pri { background: #d8a653; color: #121a21; border-color: #d8a653; }
+    .links a:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="kicker">یکپارچه‌سازی در نسخهٔ ۲ اطلس همه‌چیز</p>
+    <h1>کرونو اطلس اکنون بخشی از «اطلس همه‌چیز» است</h1>
+    <p>پیش‌نمونهٔ آزمایشیِ کرونو اطلس به‌جای یک صفحهٔ جداگانه، در نسخهٔ رسمی و زندهٔ <strong>زمین در گذر زمان</strong>، <strong>ویکی تبار</strong> و <strong>نقشهٔ جامع ۸ خانهٔ دانش</strong> ادغام شده است. از یکی از دروازه‌های زیر ادامه بده:</p>
+    <div class="links">
+      <a class="pri" href="../index.html?lang=fa">۱ · زمین در گذر زمان ←</a>
+      <a href="../../daneshsara/atlas/master-map.html">نقشهٔ جامع ۸ خانهٔ دانش ←</a>
+      <a href="../tabar/index.html">۲ · ویکی تبار (پارینه‌سنگی) ←</a>
+      <a href="../tabar/archive.html">آرشیو ۶۴ گفتار تبار ←</a>
+      <a href="../../daneshsara/tabar/index.html">۳ · تبار و ژنتیک امروز ←</a>
+      <a href="../../iran-myth-atlas/#home">۴ · اطلس ۱۳۰ قصهٔ کهن ←</a>
+    </div>
+  </main>
+  <script defer src="../../daneshsara/core/universe-bar.js?v=2.1"></script>
+</body>
 </html>

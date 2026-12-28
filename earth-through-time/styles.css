@@ -9,10 +9,11 @@
   --muted: #9aa3b2;
   --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   --radius: 18px;
-  --font-serif: "Fraunces", "Times New Roman", serif;
-  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: "Markazi Text", "Vazirmatn", Georgia, serif;
+  --font-sans: "Vazirmatn", Tahoma, system-ui, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html[lang="fa"] :where(body, h1, h2, h3, p, a, button, span, summary, .badge, text) { letter-spacing: 0 !important; text-transform: none; }
 html, body { height: 100%; }
 body {
   font-family: var(--font-sans);
@@ -22,9 +23,41 @@ body {
     var(--bg);
   color: var(--text);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
-.app { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+/* Observatory V2 unified top rail */
+.obs-top-rail {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(14, 24, 38, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.obs-top-rail-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 6px max(12px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.obs-rail-links {
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto;
+}
+.obs-rail-links::-webkit-scrollbar { display: none; }
+.obs-rail-links a {
+  flex: none; white-space: nowrap; text-decoration: none;
+  font-size: 0.84rem; font-weight: 600; color: var(--muted);
+  min-height: 40px; padding: 0 11px; border-radius: 999px;
+  display: inline-flex; align-items: center; border: 1px solid transparent;
+}
+.obs-rail-links a:hover { color: var(--gold-2); background: rgba(212, 184, 140, 0.1); }
+.obs-rail-links a.on { color: #121a21; background: var(--gold); font-weight: 700; }
+.obs-rail-links a.obs-rail-home { border-color: var(--line); color: var(--gold-2); }
+.obs-lite-toggle {
+  flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+  color: var(--gold-2); font: 600 0.82rem/1 var(--font-sans); cursor: pointer;
+}
+.obs-lite-toggle[aria-pressed="true"] { background: #63afa4; color: #0b1522; border-color: #63afa4; }
+.app { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; padding-bottom: 84px; }
 header {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem;
   padding: 1.1rem 1.6rem 0.6rem; border-bottom: 1px solid var(--line);
@@ -109,10 +142,12 @@ footer.legal { padding: 0 1.6rem 1.2rem; color: var(--muted); font-size: 0.8rem;
   border-radius: 999px; padding: 0.35rem 0.7rem; font: inherit; cursor: pointer;
 }
 dialog {
+  margin: auto;
   border: 1px solid var(--line); border-radius: 16px; background: var(--panel-solid);
-  color: var(--text); padding: 1.3rem 1.4rem; max-width: 40rem;
+  color: var(--text); padding: 1.3rem 1.4rem; max-width: min(92vw, 40rem);
+  box-shadow: var(--shadow);
 }
-dialog::backdrop { background: rgba(0,0,0,0.55); }
+dialog::backdrop { background: rgba(0,0,0,0.68); backdrop-filter: blur(4px); }
 dialog h3 { font-family: var(--font-serif); margin-bottom: 0.6rem; }
 dialog p { color: #cfd3da; line-height: 1.55; margin-bottom: 0.7rem; font-size: 0.95rem; }
 dialog button { margin-top: 0.4rem; }
@@ -138,7 +173,7 @@ dialog button { margin-top: 0.4rem; }
 .timeline-controls { direction: rtl; }
 @media (max-width: 800px) { .timeline-wrap { padding-inline: 1.9rem; } }
 
-.legal-back{padding:0 1.6rem 1.4rem;font-size:.8rem}.legal-back a{color:var(--gold-2)}
+.legal-back{padding:0 1.6rem 1.4rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.45rem .65rem;align-items:center;color:var(--muted)}.legal-back strong{color:var(--text)}.legal-back a{color:var(--gold-2);text-decoration:none;border-bottom:1px dotted var(--line)}.legal-back a:hover{border-bottom-color:var(--gold-2)}
 
 /* Time ribbon (v20261119): all of time in one band, plus a true-scale strip */
 .ribbon { direction: ltr; margin: 0.2rem 0 0.1rem; }
@@ -174,13 +209,15 @@ html[lang="fa"] .ribbon text.lin-t { direction: rtl; }
 /* Phones: the time band is the main control, so it sits right under the title, above the map
    (it used to be at the very bottom, under the photos and cards); the map box hugs the map. */
 @media (max-width: 640px) {
-  .app { display: flex; flex-direction: column; }
-  .app > header { order: 1; padding-bottom: .4rem; }
-  .app > .timeline-wrap { order: 2; padding-top: .2rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
-  .app > main { order: 3; padding-top: .7rem; }
-  .app > footer, .app > .legal-back { order: 4; }
+  .app { display: flex; flex-direction: column; padding-bottom: 88px; }
+  .app > header { order: 1; padding: .85rem 1rem .55rem; gap: .75rem; }
+  .app > .timeline-wrap { order: 2; padding: .45rem 1rem .4rem; border-bottom: 1px solid var(--line); }
+  .app > main { order: 3; padding: .75rem 1rem .4rem; }
+  .app > footer, .app > .legal-back { order: 4; padding-inline: 1rem; }
+  .timeline-controls { flex-wrap: wrap; gap: .45rem; }
+  .timeline-controls .scale-label { flex-basis: 100%; margin: .15rem 0 0; font-size: .78rem; }
   .map-stage { min-height: 0; }
   .map-stage svg { height: auto; }
   .map-caption { position: static; margin: 0 .6rem .6rem; }
-  .era-chip { text-align: start; }
+  .era-chip { text-align: start; min-width: 0; width: 100%; }
 }

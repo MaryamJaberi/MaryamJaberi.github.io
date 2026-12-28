@@ -1,11 +1,23 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<meta name="description" content="بایگانی نوار زمان تبار انسان: همهٔ رویدادها با منبع و حدِ دانسته‌ها.">
-<title>آرشیو گفتارهای تبار</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
-</head><body><p style="text-align:center;margin:8px 0 0;font-family:Vazirmatn,Tahoma"><a href="index.html">→ ویکی تبار</a></p>
+<meta name="description" content="آرشیو متن پیاده‌شده و مرتب‌شدهٔ ۶۴ گفتار دربارهٔ کیهان، فرگشت، تبار انسان و تمدن‌ها با جست‌وجو و پیوند مستقیم به لحظهٔ ویدیو.">
+<title>آرشیو گفتارهای تبار — اطلس همه‌چیز</title>
+<link rel="stylesheet" href="../../daneshsara/core/fonts/fonts.css">
+<link rel="stylesheet" href="../../daneshsara/core/design/observatory-kit.css?v=2.1">
+</head><body>
+<nav class="arc-nav" aria-label="ناوبری یکپارچهٔ اطلس همه‌چیز">
+  <div class="arc-nav-in">
+    <div class="arc-nav-links">
+      <a href="../../daneshsara/atlas/master-map.html">نقشهٔ ۸ خانه</a>
+      <a href="../index.html?lang=fa">۱ · زمین در گذر زمان</a>
+      <a href="index.html">۲ · ویکی تبار</a>
+      <a class="on" href="archive.html" aria-current="page">آرشیو ۶۴ گفتار</a>
+      <a href="../../daneshsara/tabar/index.html">۳ · ژنتیک و تبار</a>
+      <a href="../../iran-myth-atlas/#home">۴ · ۱۳۰ قصهٔ کهن</a>
+    </div>
+    <button type="button" id="arc-lite-btn" class="arc-btn" aria-pressed="false">حالت سبک</button>
+  </div>
+</nav>
 <style>
 /* Layout: reading column + sticky table of contents on the right (RTL), ochre-pigment accent on cool stone */
 :root{
@@ -22,7 +34,20 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);direction:rtl;
- padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+ padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 88px}
+:where(body,h1,h2,h3,p,a,button,span,label,summary,.eyebrow,.parth span){letter-spacing:0!important}
+.arc-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.arc-nav-in{max-width:1180px;margin:0 auto;padding-block:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.arc-nav-links{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.arc-nav-links::-webkit-scrollbar{display:none}
+.arc-nav-links a{flex:none;white-space:nowrap;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--muted);min-height:38px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center}
+.arc-nav-links a:hover{color:var(--fg);background:var(--accent-soft)}
+.arc-nav-links a.on{background:var(--accent);color:#fff}
+.arc-btn{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 13px/1 var(--ui);cursor:pointer}
+.arc-btn[aria-pressed="true"]{background:#0A6B60;border-color:#0A6B60;color:#fff}
+.search-row{display:flex;gap:6px}
+.search-row button{flex:none;min-height:42px;padding:0 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 14px/1 var(--ui);cursor:pointer}
+.ep{content-visibility:auto;contain-intrinsic-size:1px 650px}
 a{color:var(--accent)}
 .wrap{max-width:1180px;margin:0 auto}
 .top{padding-block:40px 24px;border-bottom:1px solid var(--line);display:grid;gap:14px}
@@ -97,7 +122,7 @@ main{min-width:0}
 </header>
 <div class="grid">
 <aside>
- <div class="search"><label for="q">جست‌وجو در کل متن</label><input id="q" type="search" placeholder="مثلاً: دریاس جوان" autocomplete="off"><div id="rcount" aria-live="polite"></div><div id="res"></div></div>
+ <div class="search"><label for="q">جست‌وجو در کل متن</label><div class="search-row"><input id="q" type="search" placeholder="مثلاً: دریاس جوان" autocomplete="off"><button type="button" id="q-go">بگرد</button></div><div id="rcount" aria-live="polite"></div><div id="res"></div></div>
  <nav aria-label="فهرست"><h2>فهرست</h2><ol><li class="part"><a href="#cosmos">کیهان و حیات</a><ol><li><a href="#cosmos-1">خلاصه کتاب «این جهان گذرا» (دیوید کریستین)</a></li><li><a href="#cosmos-2">آیا ما در کهکشان تنهاییم؟ معمای حیات هوشمند</a></li><li><a href="#cosmos-3">نهنگ‌ها، از وقتی پا داشتند تا به امروز</a></li><li><a href="#cosmos-4">خلاصه کتاب «فلسفه پرندگان» (۱ از ۲)</a></li><li><a href="#cosmos-5">خلاصه کتاب «فلسفه پرندگان» (۲ از ۲)</a></li></ol></li><li class="part"><a href="#evolution">فرگشت و روش علم</a><ol><li><a href="#evolution-1">نیاکان ما یا عموزاده‌ها؟ راز ۶ میلیون سال جدایی انسان و میمون</a></li><li><a href="#evolution-2">چرا هنوز شامپانزه‌ها وجود دارند اگر ما از میمون تکامل یافته‌ایم؟</a></li><li><a href="#evolution-3">چگونه جهش‌های تصادفی به شاهکارهای طبیعت تبدیل می‌شوند؟</a></li><li><a href="#evolution-4">آیا انسان اشرف مخلوقات تکامل است؟ واقعیت انتخاب طبیعی</a></li><li><a href="#evolution-5">تکامل یا خلقت؟ پاسخ ریچارد داوکینز</a></li><li><a href="#evolution-6">آیا یک فرد مذهبی می‌تواند به داروین باور داشته باشد؟</a></li><li><a href="#evolution-7">خطای بزرگ در دسته‌بندی نژادها؛ علم چه پاسخی دارد؟</a></li><li><a href="#evolution-8">چرا غیرتی می‌شویم؟ راز تکاملی که نمی‌دانستید</a></li><li><a href="#evolution-9">پادکست صوتی: تقلب شامپانزه</a></li><li><a href="#evolution-10">چرا علم تنها ابزار ما برای شناخت واقعیت است؟</a></li><li><a href="#evolution-11">چرا عبارت «این فقط یک نظریه است» از ریشه غلط است؟</a></li><li><a href="#evolution-12">چرا فکر می‌کنیم جوشانده‌های گیاهی ما را درمان کردند؟</a></li></ol></li><li class="part"><a href="#humans">پیدایش انسان</a><ol><li><a href="#humans-1">انواع انسان‌ها در فرگشت چگونه به وجود آمدند؟</a></li><li><a href="#humans-2">انسان نئاندرتال: پسرعموهای نزدیک ما</a></li><li><a href="#humans-3">آیا نئاندرتال‌ها هنوز درون ما زنده هستند؟</a></li><li><a href="#humans-4">خلاصه کتاب «انسان خردمند» (۱ از ۴)</a></li><li><a href="#humans-5">خلاصه کتاب «انسان خردمند» (۲ از ۴)</a></li><li><a href="#humans-6">خلاصه کتاب «انسان خردمند» (۳ از ۴)</a></li><li><a href="#humans-7">خلاصه کتاب «انسان خردمند» (۴ از ۴)</a></li><li class="sub"><a href="#ha">پادکست خداحافظ آفریقا</a></li><li class="miss"><a href="#ha-1">قسمت ۱ تا ۱۰ · جای خالی</a></li><li><a href="#ha-11"><b>۱۱</b> شواهد ژنتیکی خروج از آفریقا</a></li><li><a href="#ha-12"><b>۱۲</b> انقلاب شناختی و انقراض نئاندرتال‌ها</a></li><li><a href="#ha-13"><b>۱۳</b> راز پیکرک‌های ونوس و تکنولوژی شکار</a></li><li><a href="#ha-14"><b>۱۴</b> نخستین انسان‌ها در ایران</a></li><li><a href="#ha-15"><b>۱۵</b> کریدورهای مهاجرت در ایران</a></li><li><a href="#ha-16"><b>۱۶</b> مهاجرت به استرالیا</a></li><li><a href="#ha-17"><b>۱۷</b> رسیدن نخستین انسان‌ها به قارهٔ آمریکا</a></li><li><a href="#ha-18"><b>۱۸</b> ایران؛ پایگاه انسان هوشمند پس از خروج از آفریقا</a></li><li><a href="#ha-19"><b>۱۹</b> دریاس جوان، پایان پلیستوسن و آغاز اهلی‌سازی</a></li><li><a href="#ha-20"><b>۲۰</b> اجرای زنده؛ مروری بر ۱۹ قسمت گذشته</a></li><li><a href="#ha-21"><b>۲۱</b> آغاز نوسنگی و دوران تولید غذا</a></li><li><a href="#ha-22"><b>۲۲</b> اهلی‌سازی سگ از گرگ خاکستری پلیستوسن</a></li><li class="miss"><a href="#ha-23">قسمت ۲۳ تا ۲۴ · جای خالی</a></li><li><a href="#ha-25"><b>۲۵</b> رازهای جمجمهٔ چینی</a></li><li><a href="#ha-26"><b>۲۶</b> اهلی‌سازی گاو</a></li><li><a href="#ha-27"><b>۲۷</b> سلام اتیوپی</a></li><li class="miss"><a href="#ha-28">قسمت ۲۸ تا ۲۹ · جای خالی</a></li><li><a href="#ha-30"><b>۳۰</b> تولد روستا و پایان عصر کوچ</a></li></ol></li><li class="part"><a href="#history">تاریخ جهان و تمدن‌ها</a><ol><li><a href="#history-1">خلاصه کتاب «تاریخ جهان» (گامبریج، ۱ از ۲)</a></li><li><a href="#history-2">خلاصه کتاب «تاریخ جهان» (گامبریج، ۲ از ۲)</a></li><li><a href="#history-3">اجساد چگونه مومیایی می‌شوند؟</a></li><li><a href="#history-4">توهم حاکم مقتدر؛ تاریخ دربارهٔ دیکتاتور خوب چه می‌گوید؟</a></li><li><a href="#history-5">زندگی مارکوپولو، سفرها و اقامتش در دربار کوبلای خان</a></li><li><a href="#history-6">رامانوجان، ریاضیدان الهی</a></li><li><a href="#history-7">تاریخچهٔ سیگار ۱: از کشف کریستف کلمب تا انقلاب صنعتی</a></li><li><a href="#history-8">تاریخچهٔ سیگار ۲: سقوط امپراتوری‌های تنباکو</a></li><li><a href="#history-9">تاریخچهٔ سیگار ۳: پایان یک امپراتوری</a></li><li><a href="#history-10">قرن بیستم در یک ساعت؛ خلاصه کتاب «شهرفرنگ اروپا»</a></li><li><a href="#history-11">داستان پنج خطای انسانی بزرگ تاریخ</a></li></ol></li><li class="part"><a href="#future">جهان امروز و آینده</a><ol><li><a href="#future-1">خلاصه کتاب «۲۱ درس برای قرن ۲۱» (۱ از ۲)</a></li><li><a href="#future-2">خلاصه کتاب «۲۱ درس برای قرن ۲۱» (۲ از ۲)</a></li><li><a href="#future-3">هشداری که نباید نادیده گرفت: پایان تمدن با فناوری؟</a></li><li><a href="#future-4">خلاصه کتاب «از بحران تا فروپاشی»</a></li></ol></li><li class="part"><a href="#mind">ذهن، فلسفه و معنا</a><ol><li><a href="#mind-1">خلاصه کتاب «در باب حکمت زندگی» (شوپنهاور)</a></li><li><a href="#mind-2">خلاصه کتاب «فلسفه آزادی»</a></li><li><a href="#mind-3">خلاصه کتاب «انسان در جستجوی معنا» (فرانکل)</a></li><li><a href="#mind-4">خلاصه کتاب «قدرت عادت» (چارلز داهیگ)</a></li><li><a href="#mind-5">چرا و چگونه مغز ما اسیر ایدئولوژی می‌شود؟</a></li><li><a href="#mind-6">خلاصه کتاب «فمینیسم»</a></li><li><a href="#mind-7">پاسخ علم به معمای وجود خدا چیست؟</a></li><li><a href="#mind-8">خدا؛ حقیقت یا توهم؟ ۱۰ فیلسوف بزرگ پاسخ می‌دهند</a></li><li><a href="#mind-9">داستان «راز خوشبختی» از پائولو کوئیلو، با خوانش فرهاد ارکانی</a></li></ol></li></ol></nav>
 </aside>
 <main>
@@ -193,8 +218,17 @@ main{min-width:0}
    a.innerHTML='<span class="rt">'+esc(d.title)+(d.ts?' · '+esc(d.ts):'')+'</span>…'+esc(snip).replace('\u0001','<mark>').replace('\u0002','</mark>')+'…';
    a.addEventListener('click',function(){d.p.classList.remove('flash');void d.p.offsetWidth;d.p.classList.add('flash');});
    res.appendChild(a);});}
- q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,200);});
+ q.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(run,180);});
+ q.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();clearTimeout(tm);run();}});
+ var qGo=document.getElementById('q-go');
+ if(qGo)qGo.addEventListener('click',function(){clearTimeout(tm);run();});
+ var lb=document.getElementById('arc-lite-btn');
+ if(lb){
+  var setL=function(on){document.documentElement.classList.toggle('obs-lite',on);lb.setAttribute('aria-pressed',String(on));lb.textContent=on?'سبک: روشن':'حالت سبک';try{localStorage.setItem('obs-lite',on?'1':'0');}catch(_){}};
+  lb.addEventListener('click',function(){setL(!document.documentElement.classList.contains('obs-lite'));});
+  try{if(localStorage.getItem('obs-lite')==='1')setL(true);}catch(_){}
+ }
 })();
 </script>
-
+<script defer src="../../daneshsara/core/universe-bar.js?v=2.1"></script>
 </body></html>
