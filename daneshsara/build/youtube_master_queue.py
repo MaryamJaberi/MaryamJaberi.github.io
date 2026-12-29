@@ -219,10 +219,25 @@ def main():
 
     items += craft_items
 
+    # 3. New uploads of already public videos: same corrected film, its own title and text (the first upload stays on YouTube)
+    RE = json.load(open(os.path.join(R, 'core', 'cinema', 'rereleases.json'), encoding='utf-8'))
+    base = {i['slug']: i for i in items}
+    for r in RE['items']:
+        b = base[r['of']]; slug = r['of'] + '-2'; item_id = 'again-' + slug
+        rec = {k: v for k, v in b.items() if k not in ('publishedAt', 'scheduledFor', 'youtubeVideoId', 'youtubeUrl', 'layout', 'replacedVideoIds', 'replacementId', 'replacementAt', 'awaitingReview')}
+        title = r['title'] + (' #Shorts' if len(r['title']) <= 91 else '')
+        rec.update({'id': item_id, 'slug': slug, 'file': r['of'], 'rereleaseOf': r['of'], 'title': title, 'status': 'queued',
+                    'description': r['lead'] + '\n\n' + b['description'].split('\n\n', 1)[1]})
+        rec.update(prev_map.get(item_id, {}))
+        if r['of'] in RE['hold']: rec['awaitingReview'] = True
+        items.append(rec)
+
     for it in items:
         if it['slug'] in LENS.get('awaitingReview', []): it['awaitingReview'] = True   # آپلود نشود تا مریم ببیند
-    for it in items: it['lens'] = 'social' if it['slug'] in LENS['social'] else 'personal'
-    fixed, wait, rest = by_lens(items, LENS['pairs'])
+    for it in items: it['lens'] = 'social' if it.get('rereleaseOf', it['slug']) in LENS['social'] else 'personal'
+    again = [i for i in items if i.get('rereleaseOf') and i['status'] == 'queued' and not i.get('awaitingReview')]
+    fixed, wait, rest = by_lens([i for i in items if i not in again], LENS['pairs'])
+    for n, i in enumerate(again): wait.insert(min(len(wait), 3 + n * 4), i)   # بین ویدیوهای تازه پخش شوند، نه پشت سر هم
 
     # Weeks 1-2: 2/day (12:30 & 21:30 Tehran = 10:00 & 19:00 Europe/Amsterdam). From Week 3: test 3/day.
     # Day 0 = the day of the channel's first video; waiting videos start the day after the last scheduled one.

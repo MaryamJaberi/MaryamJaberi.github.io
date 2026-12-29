@@ -11,7 +11,7 @@ Commands:
   python daneshsara/build/youtube_auto_upload.py --fill-buffer 7                   # Upload & schedule up to --max-uploads (default 5) into empty slots
   python daneshsara/build/youtube_auto_upload.py --sync-description crowd          # Show old/new description of a live video
   python daneshsara/build/youtube_auto_upload.py --sync-description crowd --apply  # Write it to YouTube
-  python daneshsara/build/youtube_auto_upload.py --replace                         # List live videos whose text sits under YouTube's buttons
+  python daneshsara/build/youtube_auto_upload.py --replace                         # List scheduled videos (not public yet) whose text sits under YouTube's buttons
   python daneshsara/build/youtube_auto_upload.py --replace --apply                 # Upload the corrected file, check it, then delete the old video
 """
 import argparse, datetime, http.server, json, os, socketserver, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
@@ -26,12 +26,15 @@ CLIENT_SECRET_PATH = os.path.join(SECRETS_DIR, "client_secret.json")
 TOKEN_PATH = os.path.join(SECRETS_DIR, "token.json")
 
 LAYOUT = 2                         # 2 = text inside the Shorts safe zone (29 Dec 2026). Uploads without it still have the old layout.
-SUCCESSOR = {"cave": "shadows"}    # an old video that is replaced by another film of the same concept
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
 ]
+
+def mp4_of(item):
+    """A second upload of the same film ("rereleaseOf") has its own slug but uses the first one's file."""
+    return os.path.join(FILM_DIR, f"{item.get('file') or item['slug']}-fa.mp4")
 
 def load_client_config():
     if not os.path.exists(CLIENT_SECRET_PATH):
@@ -262,7 +265,7 @@ def pick_next(queue_data, want_slug=None, exclude_slugs=None, lens=None):
             if it.get("slug") == want_slug:
                 return it
         elif it.get("status") == "queued" and it.get("readyMp4") and not it.get("awaitingReview") and it.get("slug") not in exclude:
-            if os.path.exists(os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")):
+            if os.path.exists(mp4_of(it)):
                 ready.append(it)
     return next((it for it in ready if it.get("lens") == lens), ready[0] if ready else None)
 
@@ -339,7 +342,7 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
         planned.append((slot, it))
 
     for slot, it in planned:
-        mp4_path = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
+        mp4_path = mp4_of(it)
         mb = round(os.path.getsize(mp4_path) / 1024 / 1024, 2)
         print(f"  -> {slot} | [{it.get('lens'):8s}] {it['slug']} ({mb} MB) | {it['title'][:60]}")
 
@@ -350,7 +353,7 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
 
     uploaded = 0
     for slot, it in planned:
-        mp4_path = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
+        mp4_path = mp4_of(it)
         try:
             res = upload_mp4(token, mp4_path, it, privacy="private", publish_at=slot)
         except RuntimeError as e:
@@ -390,50 +393,49 @@ def video_state(token, vid):
     return (got.get("items") or [None])[0]
 
 def run_replace(q, max_uploads, apply, want=""):
-    """Swap every video uploaded with the old text layout for the corrected file: same title, text, playlist and time.
+    """Swap every video that is NOT PUBLIC YET and has the old text layout for the corrected file: same title, text,
+    playlist and time. Public videos are never touched (Maryam, 29 Dec 2026); their new version is a separate upload,
+    see core/cinema/rereleases.json.
     The old video is deleted only after YouTube reports the new one as processed. Each step is saved in the queue
     at once, so a stopped run continues where it was and never uploads the same film twice."""
-    by_slug = {i["slug"]: i for i in q["items"]}
     now = datetime.datetime.now(datetime.timezone.utc)
     when = lambda i: datetime.datetime.fromisoformat((i.get("scheduledFor") or i.get("publishedAt")).replace("Z", "+00:00"))
-    todo = [i for i in q["items"] if i.get("youtubeVideoId") and i.get("status") in ("published", "scheduled")
-            and i.get("layout") != LAYOUT and (not want or i["slug"] == want)]
-    # videos that are not public yet come first, soonest first; then the newest public ones
-    todo.sort(key=lambda i: (0, when(i).timestamp()) if when(i) > now else (1, -when(i).timestamp()))
+    todo = [i for i in q["items"] if i.get("youtubeVideoId") and i.get("status") == "scheduled"
+            and i.get("layout") != LAYOUT and when(i) > now and (not want or i["slug"] == want)]
+    todo.sort(key=when)
     if not todo:
-        print("REPLACE_DONE: no video with the old layout is left.")
+        print("REPLACE_DONE: no unpublished video with the old layout is left.")
         return
     if not apply:
         for i in todo:
-            print(f"  {i['slug']:24s} old={i['youtubeVideoId']} -> film/{SUCCESSOR.get(i['slug'], i['slug'])}-fa.mp4  {'scheduled ' + when(i).isoformat() if when(i) > now else 'public'}"
+            print(f"  {i['slug']:24s} old={i['youtubeVideoId']} -> {os.path.basename(mp4_of(i))}  scheduled {when(i).isoformat()}"
                   + (f"  (new one already uploaded: {i['replacementId']})" if i.get("replacementId") else ""))
         print(f"DRY_RUN_OK: {len(todo)} video(s) to replace. Add --apply to do it, at most {max_uploads} upload(s) per run.")
         return
     token, uploads, done = get_access_token(), 0, 0
     print("Channel verified:", verify_channel(token))
     for i in todo:
-        new = by_slug[SUCCESSOR.get(i["slug"], i["slug"])]
-        old_id, old = i["youtubeVideoId"], video_state(token, i["youtubeVideoId"])
+        new, old_id, old = i, i["youtubeVideoId"], video_state(token, i["youtubeVideoId"])
+        if old and old["status"].get("privacyStatus") == "public" and not i.get("replacementId"):
+            print(f"SKIP {i['slug']}: {old_id} is already public, so it stays.")
+            continue
         try:
             if not i.get("replacementId"):
                 if uploads >= max_uploads:
                     continue
-                if new is not i and new.get("youtubeVideoId"):
-                    i["replacementId"] = new["youtubeVideoId"]          # the successor is already on the channel
-                else:
-                    st = (old or {}).get("status", {})
-                    at = st.get("publishAt") or ""
-                    if at and datetime.datetime.fromisoformat(at.replace("Z", "+00:00")) < now + datetime.timedelta(minutes=30):
-                        print(f"SKIP {i['slug']}: goes public within 30 minutes; run again after that.")
-                        continue
-                    if old and st.get("privacyStatus") != "public" and not at:
-                        print(f"SKIP {i['slug']}: {old_id} was made {st.get('privacyStatus')} by hand; not touching it.")
-                        continue
-                    res = upload_mp4(token, os.path.join(FILM_DIR, f"{new['slug']}-fa.mp4"), new, privacy="public", publish_at=at)
-                    if not res.get("id"):
-                        raise RuntimeError(f"Upload response missing video id: {res}")
-                    uploads += 1
-                    i["replacementId"], i["replacementAt"] = res["id"], at
+                st = (old or {}).get("status", {})
+                at = st.get("publishAt") or ""
+                if at and datetime.datetime.fromisoformat(at.replace("Z", "+00:00")) < now + datetime.timedelta(minutes=30):
+                    print(f"SKIP {i['slug']}: goes public within 30 minutes; run again after that.")
+                    continue
+                if old and st.get("privacyStatus") != "public" and not at:
+                    print(f"SKIP {i['slug']}: {old_id} was made {st.get('privacyStatus')} by hand; not touching it.")
+                    continue
+                res = upload_mp4(token, os.path.join(FILM_DIR, f"{new['slug']}-fa.mp4"), new, privacy="public", publish_at=at)
+                if not res.get("id"):
+                    raise RuntimeError(f"Upload response missing video id: {res}")
+                uploads += 1
+                i["replacementId"], i["replacementAt"] = res["id"], at
                 save_queue(q)
                 print(f"UPLOADED {new['slug']}: https://youtube.com/shorts/{i['replacementId']} ({'scheduled ' + i['replacementAt'] if i.get('replacementAt') else 'public'})")
                 if new.get("playlistId") and new.get("youtubeVideoId") != i["replacementId"]:
@@ -454,6 +456,10 @@ def run_replace(q, max_uploads, apply, want=""):
             if not i.get("replacementAt") and fst.get("privacyStatus") != "public" and not fst.get("publishAt"):
                 print(f"KEPT_OLD {i['slug']}: YouTube kept the new video {fst.get('privacyStatus')}, so {old_id} was NOT deleted.")
                 continue
+            old = video_state(token, old_id)                              # look again right before deleting
+            if old and old["status"].get("privacyStatus") == "public":
+                print(f"KEPT_OLD {i['slug']}: {old_id} went public meanwhile, so it was NOT deleted. Two versions exist now: {i['replacementId']}")
+                continue
             if old:
                 http_json(f"https://www.googleapis.com/youtube/v3/videos?id={old_id}", headers={"Authorization": f"Bearer {token}"}, method="DELETE")
         except RuntimeError as e:
@@ -464,16 +470,11 @@ def run_replace(q, max_uploads, apply, want=""):
         views = ((old or {}).get("statistics") or {}).get("viewCount", "0")
         nid = i.pop("replacementId"); i.pop("replacementAt", None)
         new.setdefault("replacedVideoIds", []).append(old_id)
-        if new is not i:
-            i["status"], i["layout"] = "replaced", LAYOUT
-        if new.get("youtubeVideoId") != nid:
-            new["youtubeVideoId"], new["youtubeUrl"], new["layout"] = nid, f"https://youtube.com/shorts/{nid}", LAYOUT
-            if new is not i:
-                new["status"], new["publishedAt"] = "published", now.isoformat()
+        new["youtubeVideoId"], new["youtubeUrl"], new["layout"] = nid, f"https://youtube.com/shorts/{nid}", LAYOUT
         save_queue(q)
         done += 1
         print(f"REPLACED {i['slug']}: deleted {old_id} ({views} views), now https://youtube.com/shorts/{nid}")
-    left = sum(1 for i in q["items"] if i.get("youtubeVideoId") and i.get("status") in ("published", "scheduled") and i.get("layout") != LAYOUT)
+    left = sum(1 for i in q["items"] if i.get("youtubeVideoId") and i.get("status") == "scheduled" and i.get("layout") != LAYOUT and when(i) > now)
     print(f"REPLACE_RUN: replaced={done}, uploads={uploads}, still_old={left}")
 
 def main():
@@ -489,7 +490,7 @@ def main():
     ap.add_argument("--max-uploads", type=int, default=5, help="Max uploads per run (default 5)")
     ap.add_argument("--sync-description", default="", metavar="SLUG", help="Show (or with --apply, write) the queue description for a live video")
     ap.add_argument("--apply", action="store_true", help="With --sync-description or --replace: write the change to YouTube")
-    ap.add_argument("--replace", action="store_true", help="List (or with --apply, swap) live videos that still have the old text layout; --slug limits it to one")
+    ap.add_argument("--replace", action="store_true", help="List (or with --apply, swap) scheduled, not yet public videos that still have the old text layout; --slug limits it to one")
     args = ap.parse_args()
 
     if args.auth:
@@ -517,7 +518,7 @@ def main():
     if item.get("awaitingReview"):
         raise SystemExit(f"WAITING_FOR_MARYAM: {item['slug']} is listed in awaitingReview (core/cinema/lenses.json). Remove it there only after Maryam has watched it and said yes, then run youtube_master_queue.py.")
 
-    mp4_path = os.path.join(FILM_DIR, f"{item['slug']}-fa.mp4")
+    mp4_path = mp4_of(item)
     if not os.path.exists(mp4_path):
         raise SystemExit(f"Missing MP4 file: {mp4_path}")
 
