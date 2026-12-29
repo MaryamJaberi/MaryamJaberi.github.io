@@ -7,7 +7,7 @@ const ME = CROWD[3 * 6 + 2], NB = CROWD[3 * 6 + 3];
   let out = 0, now = 20.6; for (let k = 0; k < 60 && out < CROWD.length; k++) { const w = CROWD.filter(p => p.t > 1e8 && p.th <= out); w.forEach((p, i) => p.t = now + i * .05); out += w.length; now += out < 4 ? 1.15 : out < 10 ? .45 : .16; }
 })();
 FILMS.crowd = {
-  T: 46.5, accent: "#7fd8c0", coat: TEAL, name: ["تحریف ترجیحات", "Preference falsification"], topic: "soc",
+  T: 46.5, view: [.85, 40, -20], accent: "#7fd8c0", coat: TEAL, name: ["تحریف ترجیحات", "Preference falsification"], topic: "soc",
   def: ["گفتن چیزی که باور نداری، چون گفتن حقیقت هزینه دارد.", "Saying what you don't believe, because the truth has a price."],
   src: ["تیمور کوران، ۱۹۹۱ و ۱۹۹۵", "Timur Kuran, 1991 and 1995"],
   cap: [[.4, 3.4, "جلسه است. می‌پرسند:\n«همه موافق‌اید؟»", "Everyone agrees."], [4, 7, "تو موافق نیستی.\nولی ساکتی.", "You don't.\nBut you stay quiet."], [7.6, 10.6, "فکر می‌کنی تنهایی.", "You think you're the only one."], [11.2, 14.4, "نفر کناری هم\nهمین فکر را می‌کند.", "So does the person\nnext to you."], [15, 18.2, "و کناری‌اش.\nو کناری‌اش.", "And the next one.\nAnd the next."], [18.9, 22, "تا یک نفر می‌گوید:\n«من موافق نیستم.»", "Until one person…"], [23.4, 27.2, "هر کس منتظر\nچند نفر دیگر بود.", "Each was waiting\nfor a few others."], [29.4, 33.4, "معلوم شد خیلی‌ها\nمثل تو بودند.", "Yesterday, no one\nwould have believed it."], [34, 39.8, "سکوت جمع\nنشانهٔ رضایت نیست.", "A silent crowd\nis not a crowd that agrees."]],
@@ -26,7 +26,7 @@ FILMS.crowd = {
   }
 };
 FILMS.step = {
-  T: 47, accent: "#9fd28a", name: ["کنترل آموختنی است", "Control can be learned"], topic: "psy",
+  T: 47, view: [1, 0, -260], accent: "#9fd28a", name: ["کنترل آموختنی است", "Control can be learned"], topic: "psy",
   def: ["بی‌حرکت ماندن پس از رنج طولانی، پاسخ پیش‌فرض مغز است. چیزی که یاد می‌گیریم، «اثر داشتن» است.", "Going still after long pain is the brain's default. What we learn is that our actions can matter."],
   src: ["بازنگری «درماندگی آموخته‌شده»: مایر و سلیگمن، ۲۰۱۶", "Learned helplessness revisited: Maier & Seligman, 2016"],
   cap: [[.4, 3.2, "دنبال کار گشتی.\nنشد.", "You tried. It didn't work."], [3.8, 7.4, "دوباره. نشد.\nدوباره. نشد.", "Again. No.\nAgain. No."], [8, 10.8, "پس نشستی.", "So you sat down."], [11.4, 15, "یک شب،\nمانع از سر راه رفت.", "One night,\nthe wall was taken away."], [15.6, 18.8, "ولی تو هنوز نشسته‌ای.", "But you're still sitting."], [19.4, 23.6, "این ضعف نیست.\nمغز بعد از رنج طولانی\nبی‌حرکت می‌ماند.", "This is not weakness.\nAfter long pain,\nthe brain goes still."], [24.2, 27.4, "راه بیرون، یک تصمیم\nبزرگ نیست.", "The way out\nisn't a big decision."], [28, 31.4, "یک کار کوچک است:\nشستن همین یک ظرف.", "It's one small thing\nyou finish."], [32, 34.8, "بعد جواب دادن\nبه یک پیام.", "Then another."], [35.4, 40.2, "هر قدم به مغزت می‌گوید:\nکار من اثر دارد.", "Each step tells your brain:\nwhat I do matters."]],
@@ -38,12 +38,12 @@ FILMS.step = {
     const go = 200 * P(t, 28.3, 29) + 100 * P(t, 32, 32.6) + 85 * P(t, 33.3, 33.9) + 75 * P(t, 34.4, 35) + 65 * P(t, 35.4, 36) + 55 * P(t, 36.3, 37);
     const hit = k => { const p = lin(t, k - .7, k); return t < k ? p * p : 1 - P(t, k, k + .8); }, b = Math.max(hit(2.2), hit(5), hit(6.9)), sit = P(t, 8, 8.8) * (1 - P(t, 27.4, 28.2)), sx = 250 + 130 * b * (t < 7.8 ? 1 : 0);
     [420, 520, 605, 680, 745, 800].forEach((x, i) => { const at = [28.9, 32.5, 33.8, 34.9, 35.9, 36.8][i], a = P(t, at - .1, at + .5); if (a) { glow(x + 30, 1600, 130, "#d9f0a0", .55 * a); g.save(); g.globalAlpha = a; g.fillStyle = "#e8f3b8"; g.beginPath(); g.ellipse(x + 30, 1606, 52 - i * 3, 13, 0, 0, 7); g.fill(); line([[x + 62, 1596], [x + 62, 1596 - 60 * a]], 6, "#8fc27a"); dot(x + 62, 1530 + 60 * (1 - a), 16, ["#f3a3a0", "#ffd98a", "#f7f1e6"][i % 3]); g.restore(); } });
-    if (wall > 0) { const s = Math.max(...[2.2, 5, 6.9].map(k => t > k ? Math.exp(-(t - k) * 6) * Math.sin((t - k) * 50) : 0)) * 10, up = (1 - wall) * -500; g.save(); g.globalAlpha = wall; g.beginPath(); g.rect(0, 0, W, 1592); g.clip(); for (let r = 0; r < 12; r++) for (let c = 0; c < 2; c++) { g.fillStyle = ["#59627e", "#4d5570", "#636c8a"][(r * 2 + c * 5) % 3]; rr(455 + c * 92 - (r % 2) * 40 + s + 40, 1592 - (r + 1) * 66 + up, 88, 62, 8); g.fill(); } g.restore(); }
+    if (wall > 0) { const s = Math.max(...[2.2, 5, 6.9].map(k => t > k ? Math.exp(-(t - k) * 6) * Math.sin((t - k) * 50) : 0)) * 10, up = (1 - wall) * -190; g.save(); g.globalAlpha = wall; g.beginPath(); g.rect(0, 0, W, 1592); g.clip(); for (let r = 0; r < 12; r++) for (let c = 0; c < 2; c++) { g.fillStyle = ["#59627e", "#4d5570", "#636c8a"][(r * 2 + c * 5) % 3]; rr(455 + c * 92 - (r % 2) * 40 + s + 40, 1592 - (r + 1) * 66 + up, 88, 62, 8); g.fill(); } g.restore(); }
     person(sx + go, 1610, 460, { sit, bow: .9 * sit + .25 * (1 - P(t, 35, 37)) * P(t, 27, 28), dir: 1, dark: .5 * P(t, 7, 9) * (1 - P(t, 28, 34)), walk: (b > .02 && b < .98 && t < 8) || (t > 28.2 && t < 37 && Math.sin(t * 5) > -.6) ? t : 0, arm: b > .75 && t < 7.8 ? [100, -330] : null });
   }
 };
 FILMS.loop = {
-  T: 45.5, accent: "#c3a6f0", coat: PLUM, name: ["نشخوار فکری", "Rumination"], topic: "psy",
+  T: 45.5, view: [.85, 60, -20], accent: "#c3a6f0", coat: PLUM, name: ["نشخوار فکری", "Rumination"], topic: "psy",
   def: ["چرخیدن دور علت ناراحتی، بی‌آنکه به کاری برسد. حال بد را طولانی‌تر می‌کند.", "Circling the cause of the hurt without reaching any action. It makes low mood last longer."],
   src: ["نولن‌هوکسما، ۱۹۹۱. درمان متمرکز بر نشخوار: واتکینز", "Nolen-Hoeksema, 1991. Rumination-focused therapy: Watkins"],
   cap: [[18, 21.8, "هزار قدم رفته‌ای.\nهنوز همان‌جایی.", "A thousand steps.\nStill in the same place."], [22.4, 25.6, "این فکر کردن نیست.\nچرخیدن است.", "This isn't thinking.\nIt's circling."], [26.2, 29.2, "به‌جای «چرا این‌طور شد؟»", "Instead of\n“Why did this happen?”"], [29.6, 33.2, "بپرس: «قدم بعدی چیست؟»", "ask: “What is\nthe next step?”"], [33.8, 38.8, "کوچک. مشخص.\nهمین امروز.", "Small. Specific.\nToday."]],

@@ -11,7 +11,7 @@ const lampOn = (lv, t) => {                                     // اتاق با
   glow(540, 826, 230 * fl, "#ffd18a", .25 + .75 * lv); g.fillStyle = mixc("#e0964a", "#fff3d2", lv); g.beginPath(); const fh = (24 + 44 * lv) * fl; g.moveTo(540, 862 - fh * 1.6); g.quadraticCurveTo(540 + fh * .55, 850, 540, 866); g.quadraticCurveTo(540 - fh * .55, 850, 540, 862 - fh * 1.6); g.fill(); g.restore();
 };
 FILMS.gaslight = {
-  T: 44, accent: "#ffb454", name: ["گازلایتینگ", "Gaslighting"], topic: "psy",
+  T: 44, view: t => [.85, 40 + 122 * P(t, 31, 32.6), 60], accent: "#ffb454", name: ["گازلایتینگ", "Gaslighting"], topic: "psy",
   def: ["وقتی کسی بارها کاری می‌کند که به چشم و حافظهٔ خودت شک کنی.", "When someone repeatedly makes you doubt your own eyes and memory."],
   src: ["نامش از فیلم «گازلایت» (۱۹۴۴) می‌آید: شوهر نور چراغ‌ها را کم می‌کند و انکار می‌کند.", "Named after the film Gaslight (1944): the husband dims the lamps, then denies it."],
   cap: [[.4, 3.6, "این چراغ را خوب نگاه کن.", "Look closely at this lamp."], [4.2, 7.2, "نورش کم شد؟", "Did it just get dimmer?"],
@@ -28,7 +28,7 @@ FILMS.gaslight = {
     scene(lv, true);
     const sp = P(t, 28.4, 29.4) * (1 - P(t, 32, 33.4));
     if (sp > 0) { const x = mix(0, 540, P(t, 28.4, 29.4)) + (W - 540) * P(t, 31.6, 32.8); g.save(); g.beginPath(); g.rect(0, 0, x, H); g.clip(); scene(1, false); g.restore(); line([[x, 480], [x, 1700]], 5, "#fff3d2", .9 * (1 - P(t, 32, 32.8)));
-      const a = env(t, 29, 32.2); text(L("ثانیهٔ اول", "First second"), 270, 1660, 46, { a }); text(L("حالا", "Now"), 810, 1660, 46, { a }); }
+      const a = env(t, 29, 32.2); text(L("ثانیهٔ اول", "First second"), 270, 860, 54, { a }); text(L("حالا", "Now"), 810, 860, 54, { a }); }
     const O = "#5a2836"; bubble(L("نه. خیال می‌کنی.", "No. You're imagining it."), 720, 940, env(t, 7.8, 11), O, 760);
     bubble(L("ولی من دیدم...", "But I saw it…"), 350, 1040, env(t, 11.4, 14.2), "#4b4a78", 330);
     bubble(L("تو همیشه همه‌چیز را اشتباه یادت می‌ماند.", "You always remember things wrong."), 690, 940, env(t, 14.8, 18), O, 760);
@@ -38,7 +38,7 @@ FILMS.gaslight = {
 const starR = rnd(11), STARS = Array.from({ length: 70 }, () => [starR() * W, starR() * 1300, 1 + starR() * 2.4, starR() * 7]);
 const stars = (t, a) => STARS.forEach(s => dot(s[0], s[1], s[2], "#fff", a * (.4 + .3 * Math.sin(t * 1.3 + s[3]))));
 FILMS.narcissism = {
-  T: 46.5, accent: "#ffc766", coat: TEAL, hair: "short", name: ["خودشیفتگی و کنترل", "Narcissism and control"], topic: "psy",
+  T: 46.5, view: t => [.85, 40 + 122 * P(t, 25, 27), -60], accent: "#ffc766", coat: TEAL, hair: "short", name: ["خودشیفتگی و کنترل", "Narcissism and control"], topic: "psy",
   def: ["رفتار را ببین، نه برچسب را:\nآیا کنارش مدام کوچک‌تر می‌شوی؟", "Look at the behaviour, not the label: do you keep getting smaller around them?"],
   src: ["پروندهٔ خودشیفتگی و کنترل، ویکی روان‌شناسی", "From the dossier on narcissism and control"],
   cap: [[.4, 3.6, "اولش راهتان را\nبا هم روشن می‌کردید.", "At first, you lit\nthe path together."], [11.2, 14, "کمی کمش کردی.\nبعد کمی کمتر.", "You turned it down a little.\nThen a little more."],
@@ -64,7 +64,7 @@ FILMS.narcissism = {
 };
 const KN = [[3.2, 1], [8, 0], [11, 0], [16.2, 1], [20, 0], [21, 0], [22, 0], [22.9, 0], [23.7, 0], [24.4, 0]];
 FILMS.maybe = {
-  T: 45.5, accent: "#ff9a5c", name: ["تقویت نامنظم", "Intermittent reinforcement"], topic: "psy",
+  T: 45.5, view: [1, 0, -280], accent: "#ff9a5c", name: ["تقویت نامنظم", "Intermittent reinforcement"], topic: "psy",
   def: ["پاداشی که فقط گاهی می‌آید، رفتار را ماندگارتر می‌کند تا پاداشی که همیشه می‌آید.", "A reward that comes only sometimes makes behaviour last longer than one that always comes."],
   src: ["داتن و پینتر، ۱۹۸۱. به‌کار بردن این اصل برای رابطه یک قیاس است.", "Dutton & Painter, 1981. Applying the principle to relationships is an analogy."],
   cap: [[.4, 2.9, "در زدی.", "You knocked."], [3.7, 6.7, "باز شد. گرم بود.", "It opened. It was warm."], [7.4, 9.9, "روز بعد باز نشد.", "The next day, it didn't."], [10.5, 13, "روز بعدش هم نه.", "Nor the day after."], [13.4, 15.9, "داشتی می‌رفتی...", "You were about to leave…"], [16.5, 19.2, "که باز شد.", "when it opened."],
@@ -83,7 +83,7 @@ FILMS.maybe = {
     let kn = 0; for (const [k] of KN) kn = Math.max(kn, env(t, k - .75, k - .1, .2)); const turn = P(t, 13.6, 14.8) * (1 - P(t, 16.2, 16.9)), wk = P(t, 34, 37), tired = P(t, 19, 25) * (1 - P(t, 33.5, 35));
     const px = 350 - 170 * turn + 110 * wk, bob = Math.abs(Math.sin(t * 6)) * 12 * (env(t, 13.6, 14.8, .1) + env(t, 34, 37, .2));
     person(px, 1590 - bob * .3, 470, { dir: wk > 0 || turn < .4 ? 1 : -1, bow: .9 * tired + .5 * turn, dark: .5 * (1 - op) * (1 - P(t, 34.5, 36.5)), lean: .2 * op, walk: env(t, 13.6, 14.8, .1) || env(t, 34, 37, .2) ? t : 0, arm: kn ? [150 * kn, -330 - 26 * Math.sin(t * 34)] : null });
-    KN.forEach(([k, ok], i) => { const a = P(t, k, k + .3) * (1 - P(t, 33.4, 34)); if (a) line([[156 + i * 85, 1690], [156 + i * 85, 1750]], 13, ok ? "#ff9a5c" : "#4b5378", a); });
+    KN.forEach(([k, ok], i) => { const a = P(t, k, k + .3) * (1 - P(t, 33.4, 34)); if (a) line([[156 + i * 78, 1612], [156 + i * 78, 1652]], 13, ok ? "#ff9a5c" : "#4b5378", a); });
   }
 };
 const BL = Array.from({ length: 9 }, (_, i) => { const a = i / 9 * 6.283 - 1.57; return [540 + Math.cos(a) * 395, 1010 + Math.sin(a) * 440, ["#e9a6a6", "#a9cfe9", "#e6d79a", "#b6dcb0", "#cdb4e6"][i % 5]]; });
@@ -104,7 +104,7 @@ FILMS.fade = {
 };
 const WD = [["تخت", "bed"], ["بالش", "pillow"], ["شب", "night"], ["رویا", "dream"], ["پتو", "blanket"], ["خمیازه", "yawn"], ["چرت", "nap"], ["لالایی", "lullaby"], ["خستگی", "tired"], ["بیداری", "awake"]];
 FILMS.memory = {
-  T: 49, accent: "#a9b4ff", name: ["حافظهٔ کاذب", "False memory"], topic: "psy",
+  T: 49, view: t => [1, 0, -130 * P(t, 33.6, 34.2)], accent: "#a9b4ff", name: ["حافظهٔ کاذب", "False memory"], topic: "psy",
   def: ["می‌شود با اطمینان کامل چیزی را به یاد آورد که هرگز نبوده است.", "You can remember, with full confidence, something that never happened."],
   src: ["آزمایش فهرست کلمه‌ها: رودیگر و مک‌درموت، ۱۹۹۵", "Word-list experiment: Roediger & McDermott, 1995"],
   cap: [[.4, 3, "این ده کلمه را\nبه خاطر بسپار.", "Remember\nthese ten words."], [17, 19.7, "حالا بدون برگشتن:\nکدام‌ها بودند؟", "Now, no rewinding:\nwhich ones were there?"], [34.4, 38.6, "«خواب» هیچ‌وقت نبود.\nاگر یادت آمد،\nخودت ساختی‌اش.", "“Sleep” was never there.\nIf you remembered it,\nyou built it."], [39.1, 42.4, "حافظه فیلم نیست.\nهر بار از نو ساخته می‌شود.", "Memory is not a recording.\nIt is rebuilt every time."]],
