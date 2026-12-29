@@ -66,15 +66,15 @@ def when(it):
 def by_lens(items, pairs):
     """ترتیب صف: اول منتشرشده و زمان‌بندی‌شده، بعد هر روز یک اجتماعی و یک فردی (جفتش، اگر آماده باشد). نوبت صبح و شب یک روز در میان جابه‌جا می‌شود."""
     fixed = sorted((i for i in items if when(i)), key=when)
-    wait = [i for i in items if not when(i) and i['status'] == 'queued']
-    rest = [i for i in items if not when(i) and i['status'] != 'queued']
+    wait = [i for i in items if not when(i) and i['status'] == 'queued' and not i.get('awaitingReview')]
+    rest = [i for i in items if not when(i) and (i['status'] != 'queued' or i.get('awaitingReview'))]
     mate = {p['social']: p['personal'] for p in pairs}
     rank = {p['social']: n for n, p in enumerate(pairs)}
     social = sorted((i for i in wait if i['lens'] == 'social'), key=lambda i: rank.get(i['slug'], 99))
     personal = [i for i in wait if i['lens'] == 'personal']
     held = {mate.get(i['slug']) for i in social}
     done = {mate.get(i['slug']) for i in fixed}            # جفتِ ویدیوهایی که منتشر شده‌اند زودتر بیاید
-    have = {i['slug'] for i in items if i['readyMp4']}
+    have = {i['slug'] for i in items if i['readyMp4'] and not i.get('awaitingReview')}
     later = {p['personal'] for p in pairs if p['social'] not in have}   # جفتِ ویدیویی که هنوز ساخته نشده، دیرتر بیاید
     personal.sort(key=lambda i: 0 if i['slug'] in done else 2 if i['slug'] in later else 1)
     out = []
@@ -213,6 +213,8 @@ def main():
 
     items += craft_items
 
+    for it in items:
+        if it['slug'] in LENS.get('awaitingReview', []): it['awaitingReview'] = True   # آپلود نشود تا مریم ببیند
     for it in items: it['lens'] = 'social' if it['slug'] in LENS['social'] else 'personal'
     fixed, wait, rest = by_lens(items, LENS['pairs'])
 
