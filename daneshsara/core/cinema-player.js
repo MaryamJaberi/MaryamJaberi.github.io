@@ -6,26 +6,35 @@ const $ = id => document.getElementById(id);
 const fa = n => Number(n).toLocaleString("fa-IR");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* ۸ پالت و استایل بصریِ بومِ ویدیو */
+/* ۱۶ پالت و استایل بصریِ بومِ ویدیو (۸ پایه + ۸ نسل ۲ مطابق STYLE_BIBLE) */
 const STYLES = {
-  "paper-collage":      { bg:"#F7F2E8", card:"rgba(250,246,238,.94)", ink:"#1F1B16", sub:"#52493D", accent:"#0A6B60", tagBg:"#0A6B60", motion:"collage", frame:"torn" },
-  "clay-stopmotion":    { bg:"#F6EFE9", card:"rgba(255,250,246,.95)", ink:"#271F1A", sub:"#5E5047", accent:"#C25E3A", tagBg:"#C25E3A", motion:"clay",    frame:"soft" },
-  "watercolor-tale":    { bg:"#F4F7F6", card:"rgba(252,253,252,.92)", ink:"#19262B", sub:"#465A61", accent:"#1E7A74", tagBg:"#1E7A74", motion:"wash",    frame:"wash" },
-  "notebook-doodle":    { bg:"#FBF9F2", card:"rgba(255,253,245,.96)", ink:"#1E2430", sub:"#4D5566", accent:"#B45309", tagBg:"#1E3A8A", motion:"doodle",  frame:"grid" },
-  "linocut-woodblock":  { bg:"#F5EFE3", card:"rgba(24,22,19,.92)",    ink:"#FAF5EB", sub:"#D8CFC0", accent:"#C85A32", tagBg:"#C85A32", motion:"collage", frame:"bold" },
-  "modern-miniature":   { bg:"#F4F1EA", card:"rgba(251,248,240,.94)", ink:"#1E2A2B", sub:"#4F5D5E", accent:"#0F766E", tagBg:"#B4832C", motion:"wash",    frame:"gold" },
-  "kinetic-data-craft": { bg:"#F3F5F7", card:"rgba(255,255,255,.95)", ink:"#14202E", sub:"#475569", accent:"#0369A1", tagBg:"#0369A1", motion:"doodle",  frame:"soft" },
-  "shadow-lantern":     { bg:"#121622", card:"rgba(16,20,34,.90)",    ink:"#FDF6E7", sub:"#CBD5E1", accent:"#E5A93C", tagBg:"#B45309", motion:"wash",    frame:"lantern" }
+  "paper-collage":       { bg:"#F7F2E8", card:"rgba(250,246,238,.94)", ink:"#1F1B16", sub:"#52493D", accent:"#0A6B60", tagBg:"#0A6B60", motion:"collage", frame:"torn" },
+  "clay-stopmotion":     { bg:"#F6EFE9", card:"rgba(255,250,246,.95)", ink:"#271F1A", sub:"#5E5047", accent:"#C25E3A", tagBg:"#C25E3A", motion:"clay",    frame:"soft" },
+  "watercolor-tale":     { bg:"#F4F7F6", card:"rgba(252,253,252,.92)", ink:"#19262B", sub:"#465A61", accent:"#1E7A74", tagBg:"#1E7A74", motion:"wash",    frame:"wash" },
+  "notebook-doodle":     { bg:"#FBF9F2", card:"rgba(255,253,245,.96)", ink:"#1E2430", sub:"#4D5566", accent:"#B45309", tagBg:"#1E3A8A", motion:"doodle",  frame:"grid" },
+  "linocut-woodblock":   { bg:"#F5EFE3", card:"rgba(24,22,19,.92)",    ink:"#FAF5EB", sub:"#D8CFC0", accent:"#C85A32", tagBg:"#C85A32", motion:"collage", frame:"bold" },
+  "modern-miniature":    { bg:"#F4F1EA", card:"rgba(251,248,240,.94)", ink:"#1E2A2B", sub:"#4F5D5E", accent:"#0F766E", tagBg:"#B4832C", motion:"wash",    frame:"gold" },
+  "kinetic-data-craft":  { bg:"#F5F2EB", card:"rgba(255,253,249,.95)", ink:"#1B1B1B", sub:"#475569", accent:"#A8481A", tagBg:"#264653", motion:"doodle",  frame:"soft" },
+  "shadow-lantern":      { bg:"#121622", card:"rgba(16,20,34,.90)",    ink:"#FDF6E7", sub:"#CBD5E1", accent:"#E5A93C", tagBg:"#B45309", motion:"wash",    frame:"lantern" },
+  "risograph-print":     { bg:"#F5EFE6", card:"rgba(250,245,238,.94)", ink:"#1A1A1A", sub:"#4A4E5A", accent:"#E84A5F", tagBg:"#1D3557", motion:"collage", frame:"bold" },
+  "felt-embroidery":     { bg:"#FAF3E0", card:"rgba(250,243,224,.94)", ink:"#2F3E46", sub:"#4D5D65", accent:"#4A7C59", tagBg:"#D97757", motion:"clay",    frame:"soft" },
+  "cyanotype-blueprint": { bg:"#0B2545", card:"rgba(11,37,69,.92)",    ink:"#EEF4ED", sub:"#B8CBE0", accent:"#8DA9C4", tagBg:"#134074", motion:"doodle",  frame:"grid" },
+  "charcoal-gold":       { bg:"#141414", card:"rgba(22,22,22,.92)",    ink:"#F2EDE4", sub:"#CFC7B8", accent:"#8A5E10", tagBg:"#8A5E10", motion:"wash",    frame:"lantern" },
+  "botanical-ink":       { bg:"#F4ECD8", card:"rgba(248,243,230,.94)", ink:"#1E1E1E", sub:"#4E5047", accent:"#2D4A3E", tagBg:"#8C4A32", motion:"wash",    frame:"wash" },
+  "bauhaus-poster":      { bg:"#F7F3E9", card:"rgba(252,249,242,.95)", ink:"#003049", sub:"#334E68", accent:"#D62828", tagBg:"#003049", motion:"doodle",  frame:"bold" },
+  "ceramic-tile":        { bg:"#F8F4EC", card:"rgba(252,250,245,.94)", ink:"#0E4F4E", sub:"#3D6261", accent:"#0E7C7B", tagBg:"#B47B1E", motion:"wash",    frame:"gold" },
+  "modern-ukiyoe":       { bg:"#F3E9DC", card:"rgba(249,243,234,.94)", ink:"#264653", sub:"#4A636E", accent:"#C8553D", tagBg:"#264653", motion:"wash",    frame:"wash" }
 };
 
-/* ۵ موتور موسیقیِ آرامِ ساخته‌شده داخل مرورگر (Web Audio API — بدون فایل MP3، قابل ضبط در .webm) */
+/* ۷ موتور موسیقیِ آرامِ ساخته‌شده داخل مرورگر (Web Audio API — بدون فایل MP3، قابل ضبط در .webm) */
 const AUDIO_PRESETS = {
   "felt-piano":      { freqs:[220.0, 261.63, 329.63, 392.0, 293.66, 349.23, 440.0, 523.25], type:"sine",     step:2.1, decay:2.5, gain:0.055 },
   "rain-breath":     { freqs:[174.61, 220.0, 261.63, 329.63, 196.0, 246.94, 293.66, 392.0], type:"triangle", step:2.6, decay:3.0, gain:0.045, rain:true },
   "kalimba-warm":    { freqs:[261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 392.0, 329.63], type:"sine",     step:1.4, decay:1.6, gain:0.052 },
   "tick-focus":      { freqs:[329.63, 392.0, 440.0, 392.0, 293.66, 349.23, 392.0, 523.25],  type:"triangle", step:1.2, decay:1.1, gain:0.045 },
   "dramatic-pulse":  { freqs:[146.83, 174.61, 220.0, 261.63, 164.81, 196.0, 246.94, 329.63],type:"sine",     step:2.4, decay:2.8, gain:0.060 },
-  "hopeful-strings": { freqs:[220.0, 277.18, 329.63, 440.0, 246.94, 329.63, 392.0, 493.88], type:"triangle", step:2.2, decay:2.9, gain:0.048 }
+  "hopeful-strings": { freqs:[220.0, 277.18, 329.63, 440.0, 246.94, 329.63, 392.0, 493.88], type:"triangle", step:2.2, decay:2.9, gain:0.048 },
+  "persian-santur":  { freqs:[220.0, 246.94, 261.63, 293.66, 329.63, 349.23, 415.30, 440.0],type:"triangle", step:1.5, decay:1.8, gain:0.046 }
 };
 
 let episodes = [];

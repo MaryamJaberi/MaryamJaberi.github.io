@@ -46,9 +46,11 @@ SLUG_PLAYLIST = {
     'pseudoscience-bullshit': 'brain',
     'loop': 'resilience', 'step': 'resilience', 'rumination-worry': 'resilience',
     'inner-critic-compassion': 'resilience', 'trauma-resilience': 'resilience',
+    'solitude-choice': 'resilience', 'good-enough': 'resilience',
     'less': 'brain', 'middle': 'brain', 'fresh': 'brain', 'room': 'brain',
     'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'shadows': 'society', 'lunch': 'society', 'trade-dopamine': 'society',
     'social-trust-iran': 'society', 'clap': 'society', 'stair-lamp': 'society', 'ladder': 'society',
+    'fair-cake': 'society',
 }
 
 def clean_tags(tags, extra=()):
