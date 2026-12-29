@@ -253,31 +253,32 @@ def sync_description(access_token, item, apply=False):
         http_json(url, data={"id": vid, "snippet": new}, headers=auth, method="PUT")
         print(f"DESCRIPTION_UPDATED: https://youtube.com/shorts/{vid}")
 
-def pick_next(queue_data, want_slug=None, exclude_slugs=None, avoid_playlist=None, extra_playlist_counts=None):
+def pick_next(queue_data, want_slug=None, exclude_slugs=None, lens=None):
+    """First ready video in queue order. With lens, prefer that lens. Videos waiting for Maryam's review are never picked."""
     exclude = set(exclude_slugs or ())
-    candidates = []
+    ready = []
     for it in queue_data.get("items", []):
         if want_slug:
             if it.get("slug") == want_slug:
                 return it
-        elif it.get("status") == "queued" and it.get("readyMp4") and it.get("slug") not in exclude:
-            mp4 = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
-            if os.path.exists(mp4):
-                candidates.append(it)
-    if not candidates:
-        return None
-    if avoid_playlist:
-        # Prefer balancing playlists and avoiding back-to-back repeats of the same playlist
-        counts = dict(extra_playlist_counts or {})
-        for it in queue_data.get("items", []):
-            if it.get("status") in ("published", "scheduled"):
-                pk = it.get("playlistKey", "")
-                counts[pk] = counts.get(pk, 0) + 1
-        different = [c for c in candidates if c.get("playlistKey") != avoid_playlist]
-        pool = different or candidates
-        pool.sort(key=lambda c: (counts.get(c.get("playlistKey", ""), 0), candidates.index(c)))
-        return pool[0]
-    return candidates[0]
+        elif it.get("status") == "queued" and it.get("readyMp4") and not it.get("awaitingReview") and it.get("slug") not in exclude:
+            if os.path.exists(os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")):
+                ready.append(it)
+    return next((it for it in ready if it.get("lens") == lens), ready[0] if ready else None)
+
+def wanted_lens(slot, taken):
+    """YOUTUBE_OS law 7: one social and one personal video a day; the morning lens swaps every other day.
+    taken: list of (UTC datetime, lens) already published, scheduled or planned."""
+    t = datetime.datetime.fromisoformat(slot.replace("Z", "+00:00"))
+    other = {"social": "personal", "personal": "social"}
+    today = [l for d, l in taken if d.date() == t.date()]
+    if today:
+        return "personal" if today.count("social") >= today.count("personal") else "social"
+    before = sorted((d, l) for d, l in taken if d.date() < t.date())
+    if not before:
+        return "social"
+    last_day = [l for d, l in before if d.date() == before[-1][0].date()]
+    return other.get(last_day[0])
 
 def compute_open_slots(queue_data, buffer_days=7, slots_per_day=2):
     """Return missing future UTC ISO slots (YYYY-MM-DDTHH:MM:SSZ) across the next buffer_days."""
@@ -287,8 +288,7 @@ def compute_open_slots(queue_data, buffer_days=7, slots_per_day=2):
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     # Collect already-occupied UTC date+hour slots (within 2h window)
     occupied = []
-    last_playlist = None
-    last_ts = None
+    taken = []
     for it in queue_data.get("items", []):
         ts_str = it.get("scheduledFor") or it.get("publishedAt")
         if it.get("status") not in ("published", "scheduled") or not ts_str:
@@ -296,9 +296,7 @@ def compute_open_slots(queue_data, buffer_days=7, slots_per_day=2):
         try:
             dt = datetime.datetime.fromisoformat(ts_str.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
             occupied.append(dt)
-            if last_ts is None or dt > last_ts:
-                last_ts = dt
-                last_playlist = it.get("playlistKey")
+            taken.append((dt, it.get("lens")))
         except Exception:
             pass
 
@@ -312,7 +310,7 @@ def compute_open_slots(queue_data, buffer_days=7, slots_per_day=2):
             if any(abs((slot_dt - occ).total_seconds()) < 7200 for occ in occupied):
                 continue
             open_slots.append(slot_dt.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    return open_slots, last_playlist
+    return open_slots, taken
 
 def save_queue(q):
     q["counts"]["published"] = sum(1 for x in q["items"] if x.get("status") == "published")
@@ -320,7 +318,7 @@ def save_queue(q):
     json.dump(q, open(QUEUE_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
-    open_slots, last_playlist = compute_open_slots(q, buffer_days=buffer_days, slots_per_day=slots_per_day)
+    open_slots, taken = compute_open_slots(q, buffer_days=buffer_days, slots_per_day=slots_per_day)
     if not open_slots:
         print(f"BUFFER_FULL: All slots for the next {buffer_days} days ({slots_per_day}/day) are already scheduled!")
         return
@@ -332,21 +330,18 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
 
     planned = []
     used_slugs = set()
-    extra_pl_counts = {}
-    prev_pl = last_playlist
     for slot in open_slots[:max_uploads]:
-        it = pick_next(q, exclude_slugs=used_slugs, avoid_playlist=prev_pl, extra_playlist_counts=extra_pl_counts)
+        it = pick_next(q, exclude_slugs=used_slugs, lens=wanted_lens(slot, taken))
         if not it:
             break
         used_slugs.add(it["slug"])
-        prev_pl = it.get("playlistKey")
-        extra_pl_counts[prev_pl] = extra_pl_counts.get(prev_pl, 0) + 1
+        taken.append((datetime.datetime.fromisoformat(slot.replace("Z", "+00:00")), it.get("lens")))
         planned.append((slot, it))
 
     for slot, it in planned:
         mp4_path = os.path.join(FILM_DIR, f"{it['slug']}-fa.mp4")
         mb = round(os.path.getsize(mp4_path) / 1024 / 1024, 2)
-        print(f"  -> {slot} | [{it.get('playlistKey'):10s}] {it['slug']} ({mb} MB) | {it['title'][:60]}")
+        print(f"  -> {slot} | [{it.get('lens'):8s}] {it['slug']} ({mb} MB) | {it['title'][:60]}")
 
     if dry_run:
         remaining = max(0, len(open_slots) - len(planned))
@@ -491,7 +486,7 @@ def main():
     ap.add_argument("--publish-at", default="", help="Optional ISO-8601 UTC schedule time (e.g. 2026-12-27T18:00:00Z)")
     ap.add_argument("--fill-buffer", type=int, default=0, help="Fill open scheduled slots for the next N days (e.g. 7)")
     ap.add_argument("--slots-per-day", type=int, default=2, choices=[2, 3], help="Daily Shorts cadence (2 for Weeks 1-2, 3 from Week 3)")
-    ap.add_argument("--max-uploads", type=int, default=5, help="Max uploads per run (default 5 = ~8,250 of 10,000 daily API quota)")
+    ap.add_argument("--max-uploads", type=int, default=5, help="Max uploads per run (default 5)")
     ap.add_argument("--sync-description", default="", metavar="SLUG", help="Show (or with --apply, write) the queue description for a live video")
     ap.add_argument("--apply", action="store_true", help="With --sync-description or --replace: write the change to YouTube")
     ap.add_argument("--replace", action="store_true", help="List (or with --apply, swap) live videos that still have the old text layout; --slug limits it to one")
@@ -518,6 +513,9 @@ def main():
     if not item:
         print("NO_QUEUED_VIDEO: All ready Persian MP4s in master-youtube-queue.json are already published or scheduled.")
         return
+
+    if item.get("awaitingReview"):
+        raise SystemExit(f"WAITING_FOR_MARYAM: {item['slug']} is listed in awaitingReview (core/cinema/lenses.json). Remove it there only after Maryam has watched it and said yes, then run youtube_master_queue.py.")
 
     mp4_path = os.path.join(FILM_DIR, f"{item['slug']}-fa.mp4")
     if not os.path.exists(mp4_path):
