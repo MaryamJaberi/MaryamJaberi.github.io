@@ -28,31 +28,407 @@
   "weeks": [
     {
       "weekNumber": 1,
-      "status": "planned",
+      "status": "completed_analytics_pending_48h",
+      "auditDate": "2026-12-27",
+      "capturedAt": "2026-12-27T19:03:00Z",
+      "reportingWindow": "2026-12-20 to 2026-12-27 (channel launched 2026-12-25T21:05:39Z)",
       "hypothesis": "Posting 3 daily Shorts at 11:00, 17:00, and 21:30 Tehran time (08:30, 14:30, 19:00 CET) creates a clean baseline across morning commute, late-afternoon break, and evening prime time (Iran + Europe diaspora).",
-      "variableTested": "posting_hour",
+      "actualExecutionNote": "Adjusted before launch to 2 Shorts/day (12:30 and 21:30 Tehran / 10:00 and 19:00 CET) to prevent seed-audience cannibalization on a 0-sub channel and respect the 429 API upload quota guardrail.",
+      "variableTested": "posting_hour (baseline 2/day launched) + initial lens baseline (social vs personal added 2026-12-27)",
       "falsificationCriteria": "If any slot has <60% of the median 48h retention-weighted views across at least 6 videos, replace that slot in Week 2 with an alternative time (e.g., 08:30 or 23:00 Tehran).",
-      "metrics": null,
-      "contentCritique": null,
-      "metaThinkingCritique": null,
-      "yellowDriftAudit": null,
-      "nextWeekDecisions": []
+      "winnerDeclared": false,
+      "winnerReason": "NO winner declared: n=2 social and n=3 personal published (both < 6 minimum per lens/slot); 0 of 5 videos have reached the 48h window; YouTube Analytics API v2 returned HTTP 200 with empty rows due to 24-48h latency so engagedViews and averageViewPercentage are unavailable.",
+      "metrics": {
+        "channelSnapshot": {
+          "channelId": "UCdfaqofS4wpS-4w-7o5bfFw",
+          "handle": "@daneshsara_ir",
+          "channelApiViewCount": 777,
+          "channelApiLagVsLiveSum": -202,
+          "subscriberCount": 1,
+          "publicVideoCount": 5,
+          "scheduledVideoCount": 9,
+          "longUploadsStatus": "allowed",
+          "hasCustomThumbnailOnPublished": false,
+          "liveTotals": {
+            "views": 979,
+            "likes": 22,
+            "dislikes": 0,
+            "comments": 0
+          },
+          "analyticsApiV2": {
+            "startDate": "2026-12-20",
+            "endDate": "2026-12-27",
+            "status": "http_200_empty_rows_24_48h_latency",
+            "engagedViews": null,
+            "estimatedMinutesWatched": null,
+            "averageViewDurationSec": null,
+            "averageViewPercentage": null,
+            "subscribersGained": null,
+            "subscribersLost": null,
+            "shares": null,
+            "trafficSources": null
+          },
+          "commentThreadsCheck": {
+            "totalResults": 0,
+            "method": "youtube/v3/commentThreads + new_comment_on_video per video (all 5 public)"
+          }
+        },
+        "perVideo": [
+          {
+            "slug": "crowd",
+            "videoId": "74JSndeIS08",
+            "lens": "social",
+            "topic": "soc",
+            "playlistKey": "society",
+            "playlistId": "PLKBWgCnsaoQs",
+            "publishedAtUtc": "2026-12-25T21:05:39Z",
+            "postingHourCET": "22:05",
+            "postingHourTehran": "00:35 (+1d, corrects prior LEARNINGS.md note of 23:35)",
+            "ageHours": 45.96,
+            "reached48h": false,
+            "durationSec": 47,
+            "conceptScore": "12/12",
+            "liveViews": 832,
+            "engagedViews48h": null,
+            "avgViewPct48h": null,
+            "likes": 15,
+            "likeRatePct": 1.80,
+            "comments": 0,
+            "viewsPerHour": 18.10,
+            "velocityNote": "Still accelerating: 115 (~12h) -> 300 (~21h, +20.6/h) -> 597 (~36h, +19.7/h) -> 832 (~45h, +26.4/h)",
+            "flags": ["first_channel_upload", "simorgh_link_test"]
+          },
+          {
+            "slug": "narcissism",
+            "videoId": "Sep8tIvDhhw",
+            "lens": "personal",
+            "topic": "psy",
+            "playlistKey": "relations",
+            "playlistId": "PLM16DBdUEF-U",
+            "publishedAtUtc": "2026-12-26T09:00:07Z",
+            "postingHourCET": "10:00",
+            "postingHourTehran": "12:30",
+            "ageHours": 34.05,
+            "reached48h": false,
+            "durationSec": 47,
+            "conceptScore": "11/12",
+            "liveViews": 39,
+            "engagedViews48h": null,
+            "avgViewPct48h": null,
+            "likes": 2,
+            "likeRatePct": 5.13,
+            "comments": 0,
+            "viewsPerHour": 1.15,
+            "velocityNote": "Plateaued after ~25h: 0 -> 20 (~9h) -> 38 (~24h) -> 39 (~33h)",
+            "flags": []
+          },
+          {
+            "slug": "cave",
+            "videoId": "vwsJ1xvnDHQ",
+            "lens": "social",
+            "topic": "phil",
+            "playlistKey": "society",
+            "playlistId": "PLKBWgCnsaoQs",
+            "publishedAtUtc": "2026-12-26T18:00:12Z",
+            "postingHourCET": "19:00",
+            "postingHourTehran": "21:30",
+            "ageHours": 25.05,
+            "reached48h": false,
+            "durationSec": 49,
+            "conceptScore": "4/12",
+            "liveViews": 32,
+            "engagedViews48h": null,
+            "avgViewPct48h": null,
+            "likes": 3,
+            "likeRatePct": 9.38,
+            "comments": 0,
+            "viewsPerHour": 1.28,
+            "velocityNote": "Slow steady trickle: 0 -> 17 (~15h) -> 32 (~24h)",
+            "flags": ["replaced_draft_by_film_shadows"]
+          },
+          {
+            "slug": "balloon",
+            "videoId": "pKYwvGsxYqY",
+            "lens": "personal",
+            "topic": "psy",
+            "playlistKey": "brain",
+            "playlistId": "PLAPNT3ZpekbI",
+            "publishedAtUtc": "2026-12-27T09:00:22Z",
+            "postingHourCET": "10:00",
+            "postingHourTehran": "12:30",
+            "ageHours": 10.04,
+            "reached48h": false,
+            "durationSec": 39,
+            "conceptScore": "11/12",
+            "liveViews": 76,
+            "engagedViews48h": null,
+            "avgViewPct48h": null,
+            "likes": 2,
+            "likeRatePct": 2.63,
+            "comments": 0,
+            "viewsPerHour": 7.57,
+            "velocityNote": "Strong early pace in morning slot: 0 -> 76 in ~9-10h, nearly matching crowd's ~12h rate (9.7/h)",
+            "flags": ["younger_than_48h"]
+          },
+          {
+            "slug": "addiction-craving",
+            "videoId": "aNZJcwURRyo",
+            "lens": "personal",
+            "topic": "psy",
+            "playlistKey": "brain",
+            "playlistId": "PLAPNT3ZpekbI",
+            "publishedAtUtc": "2026-12-27T18:00:20Z",
+            "postingHourCET": "19:00",
+            "postingHourTehran": "21:30",
+            "ageHours": 1.04,
+            "reached48h": false,
+            "durationSec": 32,
+            "conceptScore": null,
+            "liveViews": 0,
+            "engagedViews48h": null,
+            "avgViewPct48h": null,
+            "likes": 0,
+            "likeRatePct": null,
+            "comments": 0,
+            "viewsPerHour": 0.0,
+            "velocityNote": "Just published (~1h old); first shorter (32s) cinema-mp4 test",
+            "flags": ["younger_than_48h", "first_cinema_mp4_published", "missing_crisis_link_in_desc"]
+          }
+        ],
+        "privateScheduledNote": "Nl9mGuNhfBA (social-trust-iran, private, scheduled 2026-12-29T18:00:00Z) shows viewCount=1 in Data API (likely owner QA preview) and is excluded from public totals.",
+        "perPlaylist": {
+          "society": {
+            "id": "PLKBWgCnsaoQs",
+            "title": "جامعه، فلسفه و تفکر نقادانه",
+            "publicCount": 2,
+            "scheduledCount": 1,
+            "socialCount": 3,
+            "personalCount": 0,
+            "liveViews": 864,
+            "liveLikes": 18,
+            "liveComments": 0,
+            "analytics": null
+          },
+          "relations": {
+            "id": "PLM16DBdUEF-U",
+            "title": "روابط، کنترل و مرزبندیِ سالم",
+            "publicCount": 1,
+            "scheduledCount": 3,
+            "socialCount": 0,
+            "personalCount": 4,
+            "liveViews": 39,
+            "liveLikes": 2,
+            "liveComments": 0,
+            "analytics": null
+          },
+          "brain": {
+            "id": "PLAPNT3ZpekbI",
+            "title": "مغز، حافظه، عادت و سوگیری‌ها",
+            "publicCount": 2,
+            "scheduledCount": 2,
+            "socialCount": 0,
+            "personalCount": 4,
+            "liveViews": 76,
+            "liveLikes": 2,
+            "liveComments": 0,
+            "analytics": null
+          },
+          "resilience": {
+            "id": "PLNT75ZpWrFP8",
+            "title": "اضطراب، نشخوار، شفقت و تاب‌آوری",
+            "publicCount": 0,
+            "scheduledCount": 3,
+            "socialCount": 0,
+            "personalCount": 3,
+            "liveViews": 0,
+            "liveLikes": 0,
+            "liveComments": 0,
+            "analytics": null
+          }
+        },
+        "lensComparison": {
+          "measurementBasis": "Live raw YouTube Data API v3 views only; Analytics API v2 engagedViews and averageViewPercentage at 48h are null (HTTP 200 empty rows due to latency); ALL 5 videos are <48h old.",
+          "socialAll": {
+            "labelFa": "اجتماعی (همه)",
+            "n": 2,
+            "slugs": ["crowd", "cave"],
+            "reached48hCount": 0,
+            "sumRawViews": 864,
+            "meanRawViews": 432.0,
+            "medianRawViews": 432.0,
+            "medianEngagedViews48h": null,
+            "medianAvgViewPct48h": null,
+            "medianAgeHours": 35.51,
+            "medianViewsPerHour": 9.69,
+            "sumLikes": 18,
+            "weightedLikeRatePct": 2.08
+          },
+          "socialExclCrowdAndCave": {
+            "labelFa": "اجتماعی (بدون crowd و cave)",
+            "n": 0,
+            "slugs": [],
+            "reached48hCount": 0,
+            "sumRawViews": 0,
+            "meanRawViews": null,
+            "medianRawViews": null,
+            "medianEngagedViews48h": null,
+            "medianAvgViewPct48h": null,
+            "note": "No non-crowd, non-cave social videos are published yet. Next scheduled social video is social-trust-iran (2026-12-29T18:00:00Z)."
+          },
+          "socialExclCaveOnly": {
+            "labelFa": "اجتماعی (فقط بدون cave)",
+            "n": 1,
+            "slugs": ["crowd"],
+            "sumRawViews": 832,
+            "meanRawViews": 832.0,
+            "medianRawViews": 832.0,
+            "medianEngagedViews48h": null,
+            "medianAvgViewPct48h": null
+          },
+          "socialExclCrowdOnly": {
+            "labelFa": "اجتماعی (فقط بدون crowd)",
+            "n": 1,
+            "slugs": ["cave"],
+            "sumRawViews": 32,
+            "meanRawViews": 32.0,
+            "medianRawViews": 32.0,
+            "medianEngagedViews48h": null,
+            "medianAvgViewPct48h": null
+          },
+          "personalAll": {
+            "labelFa": "فردی (همه)",
+            "n": 3,
+            "slugs": ["narcissism", "balloon", "addiction-craving"],
+            "reached48hCount": 0,
+            "sumRawViews": 115,
+            "meanRawViews": 38.33,
+            "medianRawViews": 39.0,
+            "medianEngagedViews48h": null,
+            "medianAvgViewPct48h": null,
+            "medianAgeHours": 10.04,
+            "medianViewsPerHour": 1.15,
+            "sumLikes": 4,
+            "weightedLikeRatePct": 3.48
+          },
+          "personalExclJustPublished": {
+            "labelFa": "فردی (بدون addiction-craving زیر ۲ ساعت)",
+            "n": 2,
+            "slugs": ["narcissism", "balloon"],
+            "sumRawViews": 115,
+            "meanRawViews": 57.5,
+            "medianRawViews": 57.5,
+            "medianEngagedViews48h": null,
+            "medianAvgViewPct48h": null,
+            "medianAgeHours": 22.04,
+            "medianViewsPerHour": 4.36
+          },
+          "winnerDeclared": false,
+          "status": "insufficient_sample_and_missing_48h_analytics"
+        }
+      },
+      "contentCritique": {
+        "socialVsPersonalResonance": "crowd (social, 12/12 concept score, everyday group-silence tension) drove 85.0% of total channel views (832/979) and is still accelerating at ~26.4 views/h. However, cave (social, 4/12 abstract draft) stalled at 32 views (~1.3/h), while balloon (personal, 11/12 interactive memory test) already hit 76 views in ~10h (~7.6/h), nearly double narcissism (39 views in ~34h). Tentative signal points toward concrete hook + clarity + curiosity over lens label alone.",
+        "playlists": "society leads raw views (864) entirely due to crowd; brain is second (76, balloon only so far); relations has 39 (narcissism); resilience has 0 public yet (3 scheduled Dec 29-31). Playlist balance improves automatically once scheduled queue publishes.",
+        "stylesAndFormats": "First 4 published videos are film-mp4 (39-49s). addiction-craving (32s, linocut-woodblock cinema-mp4) is the first shorter cinema-mp4 test (~1h old, too early to judge). Upcoming social-trust-iran opens abstractly ('وقتی سال‌ها بدقولی...') rather than on one concrete person per Rule 7.2; newer clap, stair-lamp, and ladder correctly open on one person in a familiar everyday scene.",
+        "hooks": "Concrete question/puzzle hooks (crowd: 'چرا همه موافق به نظر می‌رسند؟', balloon: 'بادکنک چه رنگی بود؟') outperformed abstract philosophical opening (cave: 'سایه‌های تو کدام‌اند؟') and emotionally heavy relationship opening (narcissism: 'کنارش مدام کوچک‌تر می‌شوی؟') in early raw views — still n<6.",
+        "commentsAndAudienceNeeds": "0 comments across all 5 videos (verified via commentThreads API and per-video new_comment_on_video). No viewer needs can yet be extracted from comments; missing low-friction everyday comment questions on published Shorts likely contributes to the 0-comment floor.",
+        "monetizationAndLongForm": "Channel status shows longUploadsStatus='allowed', yet hasCustomThumbnail=false on all 5 videos. Do NOT launch long-form yet until Week 1-2 48h Analytics arrive and a clear retention/comment leader emerges; verify phone/Intermediate/Advanced features in YouTube Studio so custom thumbnails and clickable links are ready."
+      },
+      "metaThinkingCritique": {
+        "biasesIdentified": [
+          "Small-sample overfitting: n=2 social and n=3 personal (<6 per lens). crowd alone is 96.3% of social views and 85.0% of total channel views; any verdict now is pure noise-fitting.",
+          "Unequal video ages: ages range from 1.04h (addiction-craving) to 45.96h (crowd), and 0 of 5 reached the mandatory 48h checkpoint.",
+          "Mean vs median distortion: with n=2 for social, mean=median=432 hides the 832 vs 32 spread (26x ratio). Once a 3rd social video lands, mean will remain severely skewed upward by crowd. Also raw views != engagedViews (Shorts swipe-aways distort raw view counts).",
+          "Correlation vs causation and hidden confounders: (1) crowd was the channel's very first upload (upload-order / fresh-channel seeding effect); (2) DURATION CONFOUNDER in Week 2 queue — all 4 queued social videos (shadows 52s, lunch 54s, clap 55.5s, stair-lamp 52.5s) are 52-55.5s while all 4 paired personal videos (echo 34s, roles 35s, line 37s, fresh 38s) are 34-38s (~16-18s gap); (3) PLAYLIST CONFOUNDER — 100% of social videos are in society, 0% in relations/brain/resilience; (4) cave is a replaced unclear draft (4/12), not representative of Rule 7 social craft.",
+          "Survivorship bias and denominator illusion: focusing on crowd while overlooking cave (32 views, also social), or misreading cave's 9.38% like rate (3/32) as '5x more engaging' than crowd's 1.80% (15/832) when cold Shorts-feed expansion naturally dilutes like rate and 1 like swings cave by +3.1 pp.",
+          "Documentation error caught (self-correction): prior LEARNINGS.md listed crowd's Tehran publish time as 23:35; actual UTC 2026-12-25T21:05:39Z = 22:05 CET = 00:35 Tehran (Dec 26, IRST UTC+3:30). Also master-youtube-queue.json stored rounded 21:00:00Z.",
+          "Goodhart and confirmation bias guard: refused temptation to declare social the winner or jump early to 3/day before 48h engagedViews and averageViewPercentage exist."
+        ]
+      },
+      "yellowDriftAudit": {
+        "zeroYellowScienceVerified": true,
+        "zeroPoliticalOrLocationPromptsInSocialVerified": true,
+        "socialCommentQuestionsChecked": {
+          "clap": "«در سالن معمولاً زود دست می‌زنی یا صبر می‌کنی؟» — safe, everyday",
+          "stair-lamp": "«در ساختمان شما چه چیزی همیشه منتظر یکی است؟» — safe, everyday",
+          "ladder": "«آخرین چیزی که از همسایه قرض گرفتی چه بود؟» — safe, everyday",
+          "social-trust-iran": "mirror prompt about everyday reaction to stranger/colleague — safe, no political/city/protest prompt",
+          "crowd": "no comment question in description yet (add safe everyday pinned comment later if Maryam approves)"
+        },
+        "findings": [
+          {
+            "severity": "medium_safety_gap",
+            "slug": "addiction-craving",
+            "videoId": "aNZJcwURRyo",
+            "integrityScore": 8.5,
+            "issue": "Missing crisis.html / 115-123 help link in YouTube description (YOUTUBE_OS Rule 3.1 requires crisis boundary on addiction topics). Also minor phrasing 'رازِ' in title and unconditional 'خودش فرو می‌نشیند' (prefer 'اغلب/معمولاً').",
+            "status": "flagged_do_not_edit_live_without_approval"
+          },
+          {
+            "severity": "low_source_precision",
+            "slugs": ["narcissism", "quarrel", "gaslight"],
+            "integrityScore": 9.0,
+            "issue": "Safety disclaimers and crisis links are present and clean, but descriptions cite wiki page or 1944 film instead of a named researcher+year (Rule 1.1). Tighten source line in future videos."
+          },
+          {
+            "severity": "preventive_unsourced_stat",
+            "slug": "trade-dopamine",
+            "status": "queued_week3_not_uploaded",
+            "issue": "Scene 3 states '۹۰٪ از کسانی که باختند، استوری نمی‌گذارند' and mirror states 'بیش از ۸۰٪ تریدرهای خرد' without a named study citation. Source or soften before rendering/uploading."
+          },
+          {
+            "severity": "low_style_drift",
+            "slugs": ["rumination-worry", "inner-critic-compassion", "trauma-resilience"],
+            "issue": "Use of word 'رازِ' ('secret of') in titles is slightly clickbait-adjacent; keep an eye on tone drift toward sensationalism (science itself is clean and sourced)."
+          },
+          {
+            "severity": "low_rule7_2_craft",
+            "slug": "social-trust-iran",
+            "videoId": "Nl9mGuNhfBA",
+            "issue": "Scheduled social video opens abstractly ('وقتی سال‌ها بدقولی...') rather than on one person in a group (Rule 7.2). Zero political call-to-action or risky prompt."
+          },
+          {
+            "severity": "low_metadata_hygiene",
+            "file": "daneshsara/build/films/youtube.json",
+            "issue": "tagsFa still includes 'رابطه سمی' on 4 items, though it was cleanly omitted from live YouTube tags. Remove during next cleanup."
+          }
+        ]
+      },
+      "nextWeekDecisions": [
+        "Keep 2 Shorts/day while Rule 7 (social vs personal) lens test runs; do NOT move to 3/day yet.",
+        "Do NOT touch already-scheduled videos (through 2027-01-01T09:00:00Z) or manually edit master-youtube-queue.json ordering.",
+        "Re-check YouTube Analytics API v2 (engagedViews, averageViewPercentage, averageViewDuration) on Monday/Tuesday once 48h latency clears for Week 1's 5 videos.",
+        "Render and export cinema-ladder (needs_mp4_export -> readyMp4) so we have 6 valid social videos EXCLUDING crowd and cave (currently 5: social-trust-iran, shadows, lunch, clap, stair-lamp).",
+        "Change only 1 additional variable in Week 2 (2 max alongside lens): add safe, everyday pinned comment questions (no politics/location/workplace/protest prompts on social videos) to break the 0-comment floor.",
+        "Fix missing crisis.html/115-123 link template for addiction videos and source/soften the '90% / 80%' claim in trade-dopamine before Week 3 export.",
+        "Check YouTube Studio Intermediate/Advanced verification status (longUploadsStatus is already 'allowed', verify custom thumbnails + clickable links ahead of first long-form video)."
+      ]
     },
     {
       "weekNumber": 2,
-      "status": "proposed",
+      "status": "active_queued_behind_scheduled",
       "proposedBy": "Maryam (idea), Claude (design), 2026-12-27",
       "hypothesis": "Social videos that open on one person in a familiar group bring more viewers than personal videos; pairing each with a personal video on the same day gives the viewer something to do.",
       "variableTested": "lens (social vs personal), see lenses.json",
-      "heldConstant": "2 Shorts/day; each lens alternates between the morning and night slot",
-      "falsificationCriteria": "With at least 6 videos per lens, each measured 48h after publishing: if the social median of engaged views is less than 1.5x the personal median, the hypothesis is rejected. If social wins on views but its average percentage viewed is lower than personal, do not shift the mix. The 1.5x bar is a judgement call, not a statistical test.",
-      "knownLimits": "crowd was the channel's first video; cave is an unclear version that was later remade as shadows. Report the result with and without these two.",
-      "blockedBy": "Only 5 social videos are published, scheduled or ready. At least one of clap, stair-lamp, ladder must be made to reach 6; all three to reach 8.",
+      "secondaryVariable": "safe_everyday_pinned_comment_questions (total variables changed: 2 max per Rule 4; non-political everyday prompts only)",
+      "heldConstant": "2 Shorts/day (12:30 & 21:30 Tehran / 10:00 & 19:00 CET); each lens alternates between the morning and night slot; no edits to already-scheduled videos",
+      "falsificationCriteria": "With at least 6 videos per lens, each measured 48h after publishing: if the social median of engaged views is less than 1.5x the personal median, the hypothesis is rejected. If social wins on views but its median average percentage viewed is lower than personal, do not shift the mix. Report results BOTH with and without crowd and cave. Also inspect averageViewDuration alongside averageViewPercentage due to the 52-55.5s vs 34-38s duration confounder. The 1.5x bar is a judgement call, not a statistical test. For pinned comment questions: if <3 comments total (or <0.3% comment/view) across 14 new videos, test moving the prompt into the video's closing card.",
+      "knownLimits": "crowd was the channel's first video; cave is an unclear version (4/12) that was later remade as shadows. Report the result with and without these two. Also duration confounder: all 4 queued Week 2 social videos (shadows 52s, lunch 54s, clap 55.5s, stair-lamp 52.5s) are 52-55.5s while their paired personal videos (echo 34s, roles 35s, line 37s, fresh 38s) are 34-38s. Also playlist confounder: 100% of social videos sit in society playlist.",
+      "blockedBy": "Updated 2026-12-27: clap and stair-lamp are now readyMp4=true (7 social videos published/scheduled/ready including crowd+cave, excluding replaced neighbours). However, EXCLUDING crowd and cave (per knownLimits), only 5 clean social videos are ready/scheduled (social-trust-iran, shadows, lunch, clap, stair-lamp). Render & export ladder to reach n>=6 clean social videos.",
       "metrics": null,
       "contentCritique": null,
       "metaThinkingCritique": null,
       "yellowDriftAudit": null,
       "nextWeekDecisions": []
+    }
+  ],
+  "weeklyAudits": [
+    {
+      "auditDate": "2026-12-27",
+      "weekNumber": 1,
+      "ref": "weeks[0]",
+      "winnerDeclared": false,
+      "summary": "First Sunday audit (46h into channel life). 5 public videos (2 social, 3 personal), 9 scheduled through 2027-01-01T09:00Z, 979 live views, 22 likes, 1 subscriber, 0 comments. Analytics API v2 returned HTTP 200 with empty rows (24-48h latency); no video reached 48h. Keep 2/day, render ladder to unblock n>=6 clean social videos excluding crowd+cave, add safe everyday comment questions, and fix addiction crisis link + trade-dopamine unsourced %."
     }
   ]
 }
