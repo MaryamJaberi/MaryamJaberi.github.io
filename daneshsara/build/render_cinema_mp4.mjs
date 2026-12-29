@@ -5,7 +5,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,9 +18,13 @@ const FFMPEG = [
   "ffmpeg",
 ].find(p => p === "ffmpeg" || fs.existsSync(p));
 
+/* libx264 where this ffmpeg has it, otherwise the libopenh264 build on Maryam's computer */
+const VCODEC = /libx264\b/.test(String(spawnSync(FFMPEG, ["-v", "error", "-encoders"]).stdout)) ? ["-c:v", "libx264", "-preset", "medium", "-crf", "19"] : ["-c:v", "libopenh264", "-b:v", "1400k"];
+
 const CHROME = [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "/opt/pw-browsers/chromium",
 ].find(p => fs.existsSync(p));
 
 /* Multi-layered procedural musical score engine (100% original, YPP-safe, distinct per mood/preset) */
@@ -329,7 +333,7 @@ async function renderEpisode(ep, fps = 24) {
     "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "720x1280", "-r", String(fps), "-i", "-",
     "-i", wavPath,
     "-map", "0:v", "-map", "1:a",
-    "-c:v", "libopenh264", "-b:v", "1400k", "-pix_fmt", "yuv420p",
+    ...VCODEC, "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "128k",
     "-movflags", "+faststart", "-t", String(dur),
     outMp4,
@@ -380,7 +384,7 @@ async function renderEpisode(ep, fps = 24) {
 
   await Promise.race([
     donePromise,
-    new Promise((_, rej) => setTimeout(() => rej(new Error(`Timeout rendering ${ep.slug} after ${frameCount} frames`)), 180000)),
+    new Promise((_, rej) => setTimeout(() => rej(new Error(`Timeout rendering ${ep.slug} after ${frameCount} frames`)), 900000)),
   ]);
 
   ff.stdin.end();

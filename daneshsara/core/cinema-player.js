@@ -182,7 +182,7 @@ function drawProceduralBackdrop(st, idx, p, sc) {
     g.addColorStop(0, "#FFF8EE"); g.addColorStop(0.6, st.bg); g.addColorStop(1, "#E4D3C3");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = "rgba(194,94,58,.11)";
-    ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.59, 280, 56, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.59 + ART_DOWN, 280, 56, 0, 0, Math.PI * 2); ctx.fill();
   } else if (st.frame === "lantern") {
     const g = ctx.createRadialGradient(W * 0.5, H * 0.38, 18, W * 0.5, H * 0.38, 430);
     g.addColorStop(0, "rgba(245,180,65,.48)"); g.addColorStop(0.45, "rgba(217,119,6,.16)"); g.addColorStop(1, "transparent");
@@ -193,9 +193,9 @@ function drawProceduralBackdrop(st, idx, p, sc) {
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
 
-  /* 2. Handcrafted Animated Scene Centerpiece (cx=360, cy=455) */
+  /* 2. Handcrafted Animated Scene Centerpiece (below the caption) */
   ctx.save();
-  ctx.translate(W * 0.5, 455 + bob * 0.65);
+  ctx.translate(W * 0.5, 455 + ART_DOWN + bob * 0.65);
 
   if (motif === "clay-shield") {
     /* Soft 3D clay shield + brass clock + drifting paper-clay clouds */
@@ -374,6 +374,17 @@ function drawProceduralBackdrop(st, idx, p, sc) {
   ctx.restore();
 }
 
+/* Same number of lines, but no lonely word on the last one */
+function wrapEven(c, txt, maxW) {
+  const n = wrapPersian(c, txt, maxW).length;
+  let w = maxW;
+  while (n > 1 && w > maxW * 0.55 && wrapPersian(c, txt, w - 12).length === n) w -= 12;
+  return wrapPersian(c, txt, w);
+}
+
+const ART_DOWN = 230;
+const artLayer = document.createElement("canvas"); artLayer.width = 720; artLayer.height = 1280;
+
 function renderFrame(t) {
   if (!curEp) return;
   const W = 720, H = 1280;
@@ -398,21 +409,24 @@ function renderFrame(t) {
     const iw = im.naturalWidth, ih = im.naturalHeight;
     const base = Math.max(W / iw, H / ih) * scale;
     const dw = iw * base, dh = ih * base;
-    ctx.drawImage(im, (W - dw) / 2 + dx, (H - dh) / 2 + dy, dw, dh);
+    /* The caption sits on top, so the art is moved down by ART_DOWN; the space above it is the art's own blurred reflection */
+    ctx.save(); ctx.filter = "blur(26px)";
+    ctx.translate(0, 2 * (ART_DOWN + 60)); ctx.scale(1, -1);
+    ctx.drawImage(im, (W - dw) / 2 + dx, ART_DOWN + 60, dw, dh);
+    ctx.restore();
+    ctx.globalAlpha = 0.45; ctx.fillStyle = st.bg; ctx.fillRect(0, 0, W, ART_DOWN + 120); ctx.globalAlpha = 1;
+    const lx = artLayer.getContext("2d");
+    lx.globalCompositeOperation = "source-over"; lx.clearRect(0, 0, W, H);
+    lx.drawImage(im, (W - dw) / 2 + dx, (H - dh) / 2 + dy + ART_DOWN, dw, dh);
+    const fade = lx.createLinearGradient(0, ART_DOWN - 10, 0, ART_DOWN + 110);
+    fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "#000");
+    lx.globalCompositeOperation = "destination-in"; lx.fillStyle = fade; lx.fillRect(0, 0, W, H);
+    ctx.drawImage(artLayer, 0, 0);
   } else {
     drawProceduralBackdrop(st, idx, p, sc);
   }
 
-  /* 2. Gentle readability gradient over lower-mid safe zone */
-  const grad = ctx.createLinearGradient(0, H * 0.44, 0, H);
-  grad.addColorStop(0, "rgba(0,0,0,0)");
-  grad.addColorStop(0.48, st.frame === "lantern" ? "rgba(8,11,20,.58)" : "rgba(18,16,14,.38)");
-  grad.addColorStop(0.82, st.frame === "lantern" ? "rgba(8,11,20,.82)" : "rgba(18,16,14,.64)");
-  grad.addColorStop(1, st.frame === "lantern" ? "rgba(8,11,20,.72)" : "rgba(18,16,14,.55)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, H * 0.44, W, H * 0.56);
-
-  /* 3. Top progress segments (Instagram Reels / Shorts style) */
+  /* 2. Top progress segments (Instagram Reels / Shorts style) */
   const scs = curEp.scenes || [];
   const gap = 8, padX = 28, segW = (W - padX * 2 - gap * (scs.length - 1)) / Math.max(1, scs.length);
   for (let i = 0; i < scs.length; i++) {
@@ -426,7 +440,7 @@ function renderFrame(t) {
     }
   }
 
-  /* 4. Top episode topic badge — centered in top safe gap (clear of Shorts top-left back & top-right menu icons) */
+  /* 3. Topic badge, below the Shorts back / search / menu icons */
   ctx.save();
   ctx.direction = "rtl";
   ctx.font = '700 21px "Vazirmatn", Tahoma, sans-serif';
@@ -435,41 +449,36 @@ function renderFrame(t) {
   const bw = ctx.measureText(badgeTxt).width + 34;
   const bx = (W - bw) / 2;
   ctx.fillStyle = "rgba(15,20,24,.66)";
-  roundRect(ctx, bx, 42, bw, 40, 20); ctx.fill();
+  roundRect(ctx, bx, 80, bw, 38, 19); ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText(badgeTxt, W / 2, 62);
+  ctx.fillText(badgeTxt, W / 2, 99);
   ctx.restore();
 
-  /* 5. YouTube Shorts safe-zone caption card:
-        - Bottom clearance >= 248px (avoids Shorts channel/title/subscribe bar & player controls)
-        - Right clearance  >= 116px (avoids Shorts Like/Dislike/Comment/Share/Remix column on RTL start!) */
+  /* 4. Caption card at the TOP. Measured on a real iPhone Shorts screen (720×1280 scale):
+        everything below y≈910 is under the channel name, title and share bar;
+        x>620 is under the like/comment/save buttons from y≈620 down; y<70 is under the top icons. */
   const alpha = Math.min(1, p * 7) * Math.min(1, (1 - p) * 9 + 0.15);
   const slideY = (1 - Math.min(1, p * 7)) * 14;
   ctx.save();
   ctx.globalAlpha = Math.max(0.15, alpha);
   ctx.direction = "rtl";
 
-  const SAFE_RIGHT = 116;
-  const SAFE_LEFT = 24;
-  const SAFE_BOTTOM = 248;
-  const cardX = SAFE_LEFT;
-  const cardW = W - SAFE_LEFT - SAFE_RIGHT; // 580px
-  const innerMaxW = cardW - 56;             // 524px
+  const cardX = 28, cardW = W - 56, innerMaxW = cardW - 56;
 
   const isSource = sc.tag === "منبع" || (sc.sub && sc.sub.length > 90);
-  const mainPx = isSource ? 30 : 34;
-  const mainStep = isSource ? 44 : 49;
-  const subPx = isSource ? 21 : 23;
-  const subStep = isSource ? 31 : 34;
+  const mainPx = isSource ? 32 : 38;
+  const mainStep = isSource ? 47 : 55;
+  const subPx = isSource ? 23 : 25;
+  const subStep = isSource ? 34 : 37;
 
   ctx.font = `800 ${mainPx}px "Vazirmatn", Tahoma, sans-serif`;
-  const mainLines = wrapPersian(ctx, sc.line, innerMaxW);
+  const mainLines = wrapEven(ctx, sc.line, innerMaxW);
   ctx.font = `500 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
-  const subLines = sc.sub ? wrapPersian(ctx, sc.sub, innerMaxW) : [];
+  const subLines = sc.sub ? wrapEven(ctx, sc.sub, innerMaxW) : [];
 
   const cardH = 70 + mainLines.length * mainStep + (subLines.length ? subLines.length * subStep + 12 : 0);
-  const cardY = Math.max(110, H - cardH - SAFE_BOTTOM) + slideY;
+  const cardY = 132 + slideY;
 
   ctx.shadowColor = "rgba(0,0,0,.26)";
   ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;

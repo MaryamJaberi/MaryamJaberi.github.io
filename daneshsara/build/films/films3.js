@@ -5,7 +5,7 @@ const O3 = "#5a2f45", M3 = "#2c6660";
 
 /* دو دعوا: شروع یکسان، پایان متفاوت */
 FILMS.quarrel = {
-  T: 33.5, accent: "#ffc27a", coat: TEAL, hair: "short", name: ["دعوا یا کنترل؟", "A fight, or control?"], topic: "psy",
+  T: 33.5, view: [.78, 60, 105], accent: "#ffc27a", coat: TEAL, hair: "short", name: ["دعوا یا کنترل؟", "A fight, or control?"], topic: "psy",
   def: ["همه دعوا می‌کنند. ببین بعدش چه می‌شود، و آیا همیشه یک نفر کوچک‌تر می‌شود.", "Everyone fights. Watch what comes after, and whether it is always the same person who shrinks."],
   src: ["پروندهٔ خودشیفتگی و کنترل، ویکی روان‌شناسی", "From the dossier on narcissism and control"],
   cap: [[.4, 3.4, "دو خانه.\nیک جور دعوا.", "Two homes.\nThe same fight."], [8.2, 11, "حالا ببین\nبعدش چه می‌شود.", "Now watch\nwhat comes after."], [17.6, 21.2, "بالا، هر دو برگشتند.\nپایین، یکی کوچک‌تر شد.", "Above, both came back.\nBelow, one got smaller."], [21.8, 26.6, "یک بار، هر کسی.\nهر بار؟ آن دیگر دعوا نیست.", "Once can happen to anyone.\nEvery time? That's not a fight.", { s: FA ? 76 : 62 }]],
@@ -28,7 +28,7 @@ FILMS.quarrel = {
 /* مثلث نقش‌ها: برچسب‌ها ثابت‌اند، آدم‌ها می‌چرخند */
 const TRI = [[540, 1010], [820, 1490], [260, 1490]], TRP = [{ col: "#3f4a63", sc: "#8d94a8", hair: "short" }, { col: TEAL, hair: "long" }, { col: RED, hair: "bun" }];
 FILMS.roles = {
-  T: 35, accent: "#e59ac0", name: ["مثلث نقش‌ها", "The drama triangle"], topic: "psy",
+  T: 35, view: [.85, 50, 40], accent: "#e59ac0", name: ["مثلث نقش‌ها", "The drama triangle"], topic: "psy",
   def: ["در دعوای تکراری، آدم‌ها بین سه نقش می‌چرخند: قربانی، ظالم، ناجی.", "In a repeating fight, people rotate through three roles: victim, persecutor, rescuer."],
   src: ["کارپمن، ۱۹۶۸. این مدل برای دعواهای تکراری است. در خشونت، مسئولیت با کسی است که آسیب می‌زند.", "Karpman, 1968. A model for repeating quarrels. In violence, the one who harms is responsible."],
   cap: [[.4, 3.6, "یک دعوای خانوادگی.\nسه نقش.", "A family quarrel.\nThree roles."], [11.4, 14.2, "ولی صبر کن.\nجاها عوض می‌شود.", "But wait.\nThe places change."], [20, 23.2, "نقش‌ها ماندند.\nآدم‌ها چرخیدند.", "The roles stayed.\nThe people rotated."], [23.8, 28.2, "یک نفر می‌پرسد:\n«الان چه از من برمی‌آید؟»\nو بیرون می‌آید.", "One of them asks:\n“What can I do now?”\nand steps out."]],
@@ -48,7 +48,7 @@ FILMS.roles = {
 
 /* سکوی «از همه بهتر» در برابر گرمای بی‌شرط */
 FILMS.pedestal = {
-  T: 35.5, accent: "#f3c667", coat: GOLD, hair: "short", name: ["ستایش یا گرما؟", "Praise or warmth?"], topic: "psy",
+  T: 35.5, view: [.85, 40, -110], accent: "#f3c667", coat: GOLD, hair: "short", name: ["ستایش یا گرما؟", "Praise or warmth?"], topic: "psy",
   def: ["«تو از همه بهتری» با «دوستت دارم» یکی نیست.", "“You're better than everyone” is not the same as “I love you”."],
   src: ["بروملمن و همکاران، ۲۰۱۵، پژوهش طولی روی ۵۶۵ کودک. این یک عامل است، نه همهٔ ماجرا.", "Brummelman et al., 2015, a longitudinal study of 565 children. One factor, not the whole story."],
   cap: [[.4, 3.2, "دو کودک.\nدو جور دوست داشتن.", "Two children.\nTwo ways of being loved."], [9.8, 13, "هر بار بالاتر.\nهر بار تنهاتر.", "Higher each time.\nLonelier each time."], [13.5, 16.6, "و حالا می‌ترسد\nپایین بیفتد.", "And now they are\nafraid of falling."], [23.8, 28.6, "به‌جای «تو بهترینی» بگو:\n«دوستت دارم،\nحتی وقتی نشد.»", "One must always be above.\nThe other can simply be."]],
@@ -68,18 +68,18 @@ FILMS.pedestal = {
 
 /* حباب شیشه‌ای: کنترل به اسم دلسوزی */
 FILMS.glass = {
-  T: 35, accent: "#a6d98b", coat: PLUM, hair: "long", name: ["کنترل به اسم دلسوزی", "Control that calls itself care"], topic: "psy",
+  T: 35, view: [.85, 150, -100], accent: "#a6d98b", coat: PLUM, hair: "long", name: ["کنترل به اسم دلسوزی", "Control that calls itself care"], topic: "psy",
   def: ["از خودت بپرس: کنار من قوی‌تر می‌شود یا وابسته‌تر؟", "Ask yourself: next to me, do they grow stronger or more dependent?"],
   src: ["محک استقلال، الهام از اریک فروم، «هنر عشق ورزیدن»، ۱۹۵۶", "The independence test, after Erich Fromm, The Art of Loving, 1956"],
   cap: [[.4, 3, "نهالی را\nدوست داشتی.", "You loved it."], [3.6, 6.4, "باد آمد. ترسیدی.", "The wind came.\nYou got scared."], [7, 10, "رویش شیشه گذاشتی.\nاسمش را گذاشتی محافظت.", "You put glass over it.\nYou called it protection."], [12.4, 15.6, "قد کشید.\nشیشه نکشید.", "It grew.\nThe glass didn't."], [16.2, 19.4, "حالا به‌جای نهال،\nبچه‌ات یا همسرت را\nبگذار.", "Next to you, does it\ngrow or shrink?"], [21.2, 23.8, "باد هنوز هست.", "The wind is still there."], [24.4, 28.2, "ولی حالا ریشه دارد.\nو تو هنوز کنارشی.", "But now it has roots.\nAnd you're still beside it."]],
   music: { ch: WARM, warm: 20.4, dyn: [[0, .7], [8, .5], [16, .35], [21, 1], [35, .8]] },
   cues: [[3.6, "whoosh"], [7.6, "chime"], [12.6, "low"], [16.4, "heart"], [17.6, "heart"], [20, "rise"], [21.4, "whoosh"], [22.4, "chime"]],
   draw(t) {
-    const on = P(t, 7, 8), off = P(t, 19.6, 21), gl = on * (1 - off), w = mix(mix(.55, .15, P(t, 4, 14)), .95, P(t, 20.5, 24)); bg(mixc("#1a2440", "#6fa6c4", w), mixc("#2c3b52", "#f4d2a2", w)); if (w > .7) glow(820, 560, 420, "#fff0c0", (w - .7) * 2);
+    const on = P(t, 7, 8), off = P(t, 19.6, 21), gl = on * (1 - off), w = mix(mix(.55, .15, P(t, 4, 14)), .95, P(t, 20.5, 24)); bg(mixc("#1a2440", "#6fa6c4", w), mixc("#2c3b52", "#f4d2a2", w)); if (w > .7) glow(840, 880, 420, "#fff0c0", (w - .7) * 2);
     hill(1500, 22, 3, mixc("#22344a", "#8fb184", w)); hill(1600, 12, 1, mixc("#17242f", "#5d8a5e", w));
     const gr = .28 + .3 * P(t, 9.5, 13.5) + .75 * P(t, 21, 26.5), cr = P(t, 12, 16) * (1 - P(t, 20.4, 22.5)), wind = (env(t, 3.4, 7, .4) + .4 * env(t, 21, 28, .6)), bx = 420, by = 1620;
     if (wind > .02) for (let i = 0; i < 9; i++) { const u = (t * .7 + i * .37) % 1; line([[u * 1300 - 150, 800 + i * 90], [u * 1300 - 30, 790 + i * 90]], 5, "#fff", .25 * wind * Math.sin(u * 3.14)); }
-    const h = 700 * gr, sway = Math.sin(t * 3.2) * .1 * wind * (1.3 - gr * .5) + .14 * wind, pts = [], N = 16, dead = cr * .55; for (let i = 0; i <= N; i++) { const u = i / N, b = cr * Math.sin(u * 5.2) * 95 * u; pts.push([bx + b + sway * h * u * u, by - h * u * (1 - .38 * cr * u)]); }
+    const h = 620 * gr, sway = Math.sin(t * 3.2) * .1 * wind * (1.3 - gr * .5) + .14 * wind, pts = [], N = 16, dead = cr * .55; for (let i = 0; i <= N; i++) { const u = i / N, b = cr * Math.sin(u * 5.2) * 95 * u; pts.push([bx + b + sway * h * u * u, by - h * u * (1 - .38 * cr * u)]); }
     const leaf = mixc("#6fb05c", "#a19a5a", dead); line(pts, 10 + 16 * gr, mixc("#5d7a45", "#7a5a3c", cl(gr - .5)));
     for (let i = 3; i <= N; i++) { const [x, y] = pts[i], s = (1 - Math.abs(i / N - .7)) * 62 * (.45 + gr * .75), d = i % 2 ? 1 : -1; g.save(); g.translate(x, y); g.rotate(d * (.6 + .6 * dead) + sway); g.fillStyle = mixc(leaf, "#ffffff", i % 3 * .06); g.beginPath(); g.ellipse(d * s * .8, 0, s, s * .42, 0, 0, 7); g.fill(); g.restore(); }
     const cr2 = P(t, 23, 26.5); if (cr2) [[-110, 40, 120], [105, 30, 125], [0, -70, 150], [-60, 130, 105], [70, 135, 105]].forEach(([dx, dy, r], i) => dot(pts[N][0] + dx, pts[N][1] + 90 + dy, r * cr2, mixc("#6fb05c", "#8cc873", i / 5), .96));
@@ -91,7 +91,7 @@ FILMS.glass = {
 
 /* خط روشن: «نه» یک جملهٔ کامل است */
 FILMS.line = {
-  T: 37, accent: "#ffd37a", name: ["مرز یعنی این", "What a boundary is"], topic: "psy",
+  T: 37, view: [1, 0, -270], accent: "#ffd37a", name: ["مرز یعنی این", "What a boundary is"], topic: "psy",
   def: ["مرز، تنبیه دیگری نیست. حرف کوتاهی است دربارهٔ کاری که خودت می‌کنی.", "A boundary doesn't punish anyone. It's a short sentence about what you will do."],
   src: ["اگر از واکنشش می‌ترسی، این تمرین برای تو نیست؛ اول با یک آدم مطمئن یا خط کمک حرف بزن.", "If you fear their reaction, don't practise this alone; talk to someone safe or a helpline first."],
   cap: [[.4, 3, "گفتی «نه».", "You said “no”."], [7.4, 10.6, "هر توضیح،\nیک دستگیره شد.", "Every explanation\nbecame a handle."], [15.4, 18.4, "این بار کوتاه بگو.", "This time, keep it short."], [22.8, 25.4, "همان جمله.\nآرام. دوباره.", "The same sentence.\nCalm. Again."], [26, 30.2, "مرز دیوار نیست.\nدر دارد،\nو کلیدش دست توست.", "A boundary isn't a wall.\nIt has a door,\nand you hold the key."]],
@@ -99,7 +99,7 @@ FILMS.line = {
   cues: [[1.2, "chime"], [3.4, "low"], [8, "low"], [11, "low"], [15.6, "heart"], [16.8, "heart"], [18.8, "chime"], [22.2, "chime"], [26.4, "rise"], [28, "warm"]],
   draw(t) {
     const push = P(t, 4, 14), re = P(t, 18.6, 19.8), lx = mix(mix(600, 300, push), 600, P(t, 18.6, 20)), th = mix(mix(1, .12, push), 1.15, re) * P(t, .9, 1.8), w = P(t, 25, 28.5); night3(.8 * w); house(170, 1520, 2.6, mixc("#26324e", "#7a6880", w), cl(.75 - .5 * push + .5 * re)); hill(1530, 10, 1, mixc("#141c30", "#4e5872", w));
-    glow(lx, 1600, 330, "#ffd37a", .5 * th * (1 - .75 * w)); line([[lx + 40, 1530], [lx - 60, 1920]], 6 + 20 * th, "#ffe2a0", cl(.25 + th)); 
+    glow(lx, 1600, 330, "#ffd37a", .5 * th * (1 - .75 * w)); line([[lx + 40, 1530], [lx - 48, 1860]], 6 + 20 * th, "#ffe2a0", cl(.25 + th)); 
     if (w) { g.save(); g.globalAlpha = w; g.translate(lx, 1590); line([[-78, 0], [-78, -430], [78, -430], [78, 0]], 14, "#ffe2a0"); glow(0, -210, 330, "#ffd37a", .16); g.restore(); }
     const gx = mix(mix(840, 620, push), 900, P(t, 19.4, 24.6)) + 420 * P(t, 24.6, 27), big = mix(mix(520, 640, push), 500, P(t, 19.4, 24));
     person(gx, 1680, big, { col: "#3f4a63", sc: "#8d94a8", hair: "short", dir: -1, lean: -.3 * push * (1 - re), arm: push > .05 && !re ? [-150, -330 - 10 * Math.sin(t * 6)] : null, a: 1 - P(t, 25.6, 27), walk: env(t, 19.4, 27, .2) > .5 ? t * .8 : 0, dark: .3 * (1 - w) });
@@ -113,7 +113,7 @@ FILMS.line = {
 
 /* خطای منبع: دیدی یا شنیدی؟ */
 FILMS.balloon = {
-  T: 38, accent: "#8fc7ff", coat: TEAL, name: ["دیدی یا شنیدی؟", "Did you see it, or hear it?"], topic: "psy",
+  T: 38, view: [.85, 40, 0], accent: "#8fc7ff", coat: TEAL, name: ["دیدی یا شنیدی؟", "Did you see it, or hear it?"], topic: "psy",
   def: ["گاهی خود خاطره می‌ماند، ولی یادمان می‌رود از کجا آمده.", "Sometimes the memory stays, but we forget where it came from."],
   src: ["پایش منبع: جانسون، هاشترودی و لیندزی، ۱۹۹۳", "Source monitoring: Johnson, Hashtroudi & Lindsay, 1993"],
   cap: [[.4, 3, "این عکس را\nخوب ببین.", "Look carefully\nat this photo."], [9.6, 13.6, "یک روز آفتابی،\nیک سگ کوچک،\nیک بادکنک قرمز.", "A sunny day,\na little dog,\na red balloon."], [14.2, 16.4, "حالا بگو.", "Now tell me."], [23.4, 26.4, "عکس را دوباره ببین.", "Look at the photo again."], [27, 31.4, "قرمز را ندیدی.\nمن گفتم قرمز.", "You never saw red.\nI told you red."]],
@@ -133,7 +133,7 @@ FILMS.balloon = {
 /* اثر حقیقت توهمی: جمله عوض نمی‌شود، فقط تکرار می‌شود */
 const EC = [[270, 1120, RED, "bun"], [810, 1180, TEAL, "short"], [200, 1440, PLUM, "long"], [860, 1500, GOLD, "bun"], [430, 1330, SLATE, "short"], [650, 1400, OLIVE, "long"], [330, 1690, "#8a5a6b", "short"], [730, 1720, "#5a7a8a", "bun"]];
 FILMS.echo = {
-  T: 34, accent: "#f0a7d0", name: ["اثر حقیقت توهمی", "The illusory truth effect"], topic: "psy",
+  T: 34, view: [.85, 40, 0], accent: "#f0a7d0", name: ["اثر حقیقت توهمی", "The illusory truth effect"], topic: "psy",
   def: ["جمله‌ای که بارها شنیده‌ایم، درست‌تر به نظر می‌رسد؛ حتی اگر درست نباشد.", "A sentence we've heard many times feels truer, even when it isn't."],
   src: ["ولانی و همکاران، ۲۰۲۳: تکرار، هم باور را بیشتر می‌کند و هم میل به فرستادن برای دیگران را.", "Vellani et al., 2023: repetition raises both belief and the urge to share."],
   cap: [[17.2, 20, "کم‌کم درست‌تر\nبه نظر آمد؟", "Did it start\nto feel truer?"], [20.6, 23.4, "ولی درست نیست.", "But it isn't true."], [24, 27.4, "دلیل تازه‌ای نیامد.\nفقط تکرار شد.", "No new evidence came.\nIt was only repeated."]],
@@ -151,7 +151,7 @@ FILMS.echo = {
 /* لغزش تدریجی: دروغ بزرگ‌تر، آژیر ساکت‌تر */
 const LI = [3.4, 7.4, 11, 14.2];
 FILMS.slide = {
-  T: 36, accent: "#ff9d8a", coat: SLATE, hair: "short", name: ["لغزش آرام", "The slow slide"], topic: "psy",
+  T: 36, view: t => [.85, 162, 20 - 330 * P(t, 6.5, 14.5) * (1 - P(t, 21.4, 24.6))], accent: "#ff9d8a", coat: SLATE, hair: "short", name: ["لغزش آرام", "The slow slide"], topic: "psy",
   def: ["به دروغ خودمان هم عادت می‌کنیم؛ هر بار آسان‌تر، و گاهی بزرگ‌تر.", "We get used to our own lies too: easier each time, and sometimes bigger."],
   src: ["گرت، لاتزارو، اریلی و شاروت، ۲۰۱۶. آزمایش در یک بازی پولی بود، نه در زندگی روزمره.", "Garrett, Lazzaro, Ariely & Sharot, 2016. Tested in a money game, not in daily life."],
   cap: [[.4, 3, "یک دروغ کوچک.", "One small lie."], [4.2, 6.8, "قلبت تند زد.", "Your heart raced."], [8.2, 10.6, "دومی آسان‌تر بود.", "The second was easier."], [11.6, 13.8, "سومی\nفقط یک جمله بود.", "The third was\njust a sentence."], [15.2, 18.6, "دروغ بزرگ‌تر شد.\nآژیر ساکت‌تر.", "The lie got bigger.\nThe alarm got quieter."], [19.2, 22, "برگرد. راستش را بگو.", "Turn around.\nTell the truth."], [23.4, 29.4, "سخت است؟\nیعنی آژیر\nدوباره کار می‌کند.", "Is it hard?\nThen the alarm\nis working again."]],
@@ -171,7 +171,7 @@ FILMS.slide = {
 
 /* وقفه: خوشی را قطع کن تا برگردد */
 FILMS.pause = {
-  T: 34, accent: "#ffcf86", coat: OLIVE, hair: "long", name: ["قدرت وقفه", "The power of a pause"], topic: "psy",
+  T: 34, view: [.85, 30, -30], accent: "#ffcf86", coat: OLIVE, hair: "long", name: ["قدرت وقفه", "The power of a pause"], topic: "psy",
   def: ["وقفه‌ای کوتاه، چیزِ خوشایند را دوباره تازه می‌کند.", "A short break makes a pleasant thing feel new again."],
   src: ["نلسون و میویس، ۲۰۰۸. مردم خودشان پیش‌بینی می‌کنند که وقفه لذت را کم کند.", "Nelson & Meyvis, 2008. People themselves expect the break to spoil the pleasure."],
   cap: [[.4, 3.4, "صدا را روشن کن.\nبه این آهنگ گوش بده.", "Turn the sound on.\nListen to this tune."], [6.4, 9.4, "کم‌کم کمتر\nمی‌شنوی‌اش.", "Little by little,\nyou hear it less."], [10.4, 12.8, "حالا قطع.", "Now, stop."], [16.2, 19, "برگشت.", "It's back."], [19.6, 23, "همان آهنگ بود.\nولی تو تازه شنیدی.", "It was the same tune.\nBut you heard it anew."], [23.6, 27.4, "خوشی‌ها را\nیک‌نفس تمام نکن.", "Don't finish good things\nin one breath."]],

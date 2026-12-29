@@ -111,7 +111,7 @@ def main():
             old = json.load(open(out_path, encoding='utf-8'))
             for it in old.get('items', []):
                 prev_map[it['id']] = {
-                    k: it[k] for k in ('status', 'youtubeVideoId', 'youtubeUrl', 'publishedAt', 'scheduledFor')
+                    k: it[k] for k in ('status', 'youtubeVideoId', 'youtubeUrl', 'publishedAt', 'scheduledFor', 'layout', 'replacedVideoIds', 'replacementId', 'replacementAt')
                     if k in it
                 }
         except Exception:

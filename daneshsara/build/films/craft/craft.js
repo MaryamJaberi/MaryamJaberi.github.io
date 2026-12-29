@@ -24,6 +24,7 @@ function img(c, im, [x, y, z]) { const s = im.width / W; c.drawImage(im, x * s, 
 // لبهٔ ناهموار از بالا تا y، برای پاره شدن کاغذ و بریدن نمد
 function edge(c, y, amp, step, seed) { c.beginPath(); c.moveTo(-50, H + 50); c.lineTo(-50, y); for (let x = -50; x <= W + 50; x += step) c.lineTo(x, y + (rnd(x + seed) - .5) * amp + Math.sin(x / 170 + seed) * amp * .5); c.lineTo(W + 50, H + 50); c.closePath(); }
 const wrap = (c, s, w) => { const o = [""]; for (const q of s.split(" ")) { const n = (o.at(-1) + " " + q).trim(); if (c.measureText(n).width > w && o.at(-1)) o.push(q); else o[o.length - 1] = n; } return o; };
+const wrapEven = (c, s, w) => { const n = wrap(c, s, w).length; let q = w; while (n > 1 && q > w * .55 && wrap(c, s, q - 14).length === n) q -= 14; return wrap(c, s, q); };
 // اگر جمله کمی از سطر بزرگ‌تر است فونت را کمی کوچک کن؛ وگرنه دو سطر هم‌اندازه بساز، نه یک کلمهٔ تنها در سطر دوم
 function fit(c, s, w) { const m = c.measureText(s).width, z = parseFloat(c.font.match(/([\d.]+)px/)[1]); if (m <= w) return [s]; if (m <= w * 1.28) { c.font = c.font.replace(/[\d.]+px/, z * w / m + "px"); return [s]; } return wrap(c, s, Math.min(w, m / Math.ceil(m / w) * 1.12)); }
 function lines(f) { return f.beats.map((b, i) => ({ t0: b[0], t1: (f.beats[i + 1] || [f.end])[0] - .15, big: b[1], sub: b[2] })); }
@@ -76,7 +77,7 @@ function signature(f, id, p, t, y) {
 const EXTRA = {
   clay(f, p, t, C, N) {                                  // نوار نیرو: هرچه بیشتر مقاومت می‌کند زودتر خالی می‌شود
     const after = t > f.swap, v = after ? mix(1, .86, cl((t - f.swap) / 14)) : 1 - .93 * spent(f, t), a = sm((t - 3.4) / .6) * (1 - sm((t - f.end + .4) / .4)); if (!a) return;
-    const x = 190, y = 1590, w = 700, h = 86, r = 43; X.save(); X.globalAlpha = a; X.shadowColor = "#0007"; X.shadowBlur = 22; X.shadowOffsetY = 12;
+    const x = 190, y = 560, w = 700, h = 86, r = 43; X.save(); X.globalAlpha = a; X.shadowColor = "#0007"; X.shadowBlur = 22; X.shadowOffsetY = 12;
     X.fillStyle = p.colors[3]; X.beginPath(); X.roundRect(x, y, w, h, r); X.fill(); X.shadowColor = "transparent";
     const q = Math.max((w - 24) * v, 62), col = after ? p.colors[0] : p.colors[2]; X.beginPath(); X.roundRect(x + 12, y + 12, q, h - 24, 31); X.fillStyle = col; X.fill(); X.clip();
     X.fillStyle = "#fff5"; X.fillRect(x + 30, y + 18, q - 40, 9); X.fillStyle = "#0002"; for (let i = 0; i < 14; i++) { X.beginPath(); X.ellipse(x + 30 + rnd(i) * 650, y + 24 + rnd(i + 9) * 40, 16, 5, rnd(i + 4) * 3, 0, 7); X.fill(); }
@@ -146,7 +147,7 @@ function hall(f, id, p, t) {
   const C = place(cam(f.cam, t)), [cx, cy, z] = C, g = [...f.seats.join("")], when = {}, N = on(id, t, .7).filter(e => e.k === "n"), D = i => i < 2 ? 1.25 : .55; let fly = [];
   f.moves.forEach(([a, i, j], n) => { if (t >= a + D(n)) { g[j] = g[i]; g[i] = "."; when[j] = a + D(n); } else if (t >= a) { fly.push([g[i], i, j, (t - a) / D(n)]); g[i] = "."; } });
   const lone = i => { const o = near(i).filter(j => g[j] !== "."); return o.filter(j => g[j] === g[i]).length * 2 < o.length; }, fo = f.syn.focus.find(q => t >= q[0] && t < q[1]), fk = fo ? sm((t - fo[0]) / .6) * (1 - sm((t - fo[1] + .4) / .4)) : 0;
-  X.fillStyle = p.colors[0]; X.fillRect(0, 0, W, H); X.save(); X.scale(z, z); X.translate(-cx, -cy);
+  X.fillStyle = p.colors[0]; X.fillRect(0, 0, W, H); X.save(); X.translate(60, 0); X.scale(.82, .82); X.scale(z, z); X.translate(-cx, -cy);      // سالن کمی کوچک‌تر و بالاتر تا زیر عنوان یوتوب نرود
   X.fillStyle = p.colors[2] + "40"; X.beginPath(); X.roundRect(30, 583, 1020, 1158, 50); X.fill();
   for (let i = 0; i < 56; i++) { const [x, y] = seat(i); X.fillStyle = p.colors[0]; X.beginPath(); X.arc(x, y + 6, 62, 0, 7); X.fill(); }
   for (let i = 0; i < 56; i++) { if (g[i] === ".") continue; const [x, y] = seat(i), n = N.find(e => e.i === i), hop = n ? Math.sin(Math.PI * cl(n.a / .34)) * Math.min(1, .5 + n.v * .5) : 0, dim = fo && i !== fo[2] ? (g[i] === g[fo[2]] && near(fo[2]).includes(i) ? 0 : near(fo[2]).includes(i) ? .35 : .8) * fk : 0;
@@ -177,18 +178,20 @@ function scene(f, id, p, t) {
   if (st === "clay") { X.fillStyle = `rgba(37,49,34,${.03 + .05 * rnd(n + 9)})`; X.fillRect(0, 0, W, H); if (d < 0) { const k = sm((t - 6) / 7), g = X.createRadialGradient(540, 1050, 420, 540, 1050, 1150); g.addColorStop(0, "#25312200"); g.addColorStop(1, "#253122" + Math.round(k * 190).toString(16).padStart(2, "0")); X.fillStyle = g; X.fillRect(0, 0, W, H); } }
   if (st === "risograph" || st === "cyanotype") { X.save(); X.globalAlpha = st === "risograph" ? .13 : .06; X.globalCompositeOperation = "overlay"; X.translate(-rnd(n) * 200, -rnd(n + 3) * 300); X.imageSmoothingEnabled = false; X.drawImage(TEX.grain, 0, 0, 1350, 2400); X.restore(); }
 }
+// کارت آخر باید بالای نام کانال و عنوان یوتوب (y=1370) تمام شود
+const CARD = 500;
 function endcard(f, id, p, t) {
-  const k = sm((t - f.end) / .9), st = f.style, y = mix(H + 160, 770, k), c = p.colors, dark = st === "cyanotype" || st === "felt" || st === "lantern"; if (k <= 0) return;
+  const k = sm((t - f.end) / .9), st = f.style, y = mix(H + 160, CARD, k), c = p.colors, dark = st === "cyanotype" || st === "felt" || st === "lantern"; if (k <= 0) return;
   X.save(); X.shadowColor = "#0008"; X.shadowBlur = 40; X.shadowOffsetY = -10; X.fillStyle = c[0]; if (st === "clay") { X.beginPath(); X.roundRect(-40, y, W + 80, H, 90); } else if (st === "cyanotype") { X.beginPath(); X.rect(-9, y, W + 18, H); } else edge(X, y, st === "risograph" ? 60 : 16, st === "risograph" ? 13 : 30, 11); X.fill(); X.restore();
   X.save(); X.translate(0, y - 770); X.globalAlpha = .1; X.globalCompositeOperation = "overlay"; X.drawImage(TEX.grain, 0, 850, W, 1400); X.globalAlpha = 1; X.globalCompositeOperation = "source-over";
   if (st === "felt") { X.strokeStyle = c[1]; X.lineWidth = 7; X.lineCap = "round"; X.setLineDash([28, 18]); X.beginPath(); X.moveTo(30, 818); X.lineTo(1050, 818); X.stroke(); X.setLineDash([]); }
   if (st === "cyanotype") { X.strokeStyle = c[3]; X.lineWidth = 3; X.strokeRect(46, 816, W - 92, 1010); X.fillStyle = c[2]; X.fillRect(46, 816, 160, 12); }
   const [T, B] = p.fonts; X.direction = "rtl"; X.textAlign = "center"; X.fillStyle = c[3]; let q = sm((t - f.end - .7) / .5); X.globalAlpha = q; const s = { Gulzar: 104, Lalezar: 140, Marhey: 108, "El Messiri": 128 }[T];
   X.font = `${T === "El Messiri" ? 700 : 400} ${s}px "${T}"`; if (st === "risograph") { X.fillStyle = c[1]; X.fillText(f.name, 533, 1026); X.fillStyle = c[3]; } X.fillText(f.name, 540, T === "Gulzar" ? 990 : 1020);
-  X.globalAlpha = sm((t - f.end - 1.2) / .5); X.font = `600 50px "${B}"`; let yy = 1150; for (const l of wrap(X, f.def, 880)) { X.fillText(l, 540, yy); yy += 78; }
-  X.font = `500 33px "${B}"`; yy += 14; for (const l of wrap(X, f.src, 900)) { X.fillText(l, 540, yy); yy += 50; }
-  signature(f, id, p, t, 1575); X.globalAlpha = sm((t - f.end - 1.2) / .5); X.direction = "rtl";
-  X.font = `400 62px "${T}"`; X.fillStyle = dark ? c[st === "felt" ? 1 : 2] : c[3]; X.fillText("دانش‌سرا", 540, 1690); X.fillStyle = c[3]; X.direction = "ltr"; X.font = `500 31px "Vazirmatn"`; X.fillText("maryamjaberi.github.io/daneshsara", 540, 1750); X.restore();
+  X.globalAlpha = sm((t - f.end - 1.2) / .5); X.font = `600 50px "${B}"`; let yy = 1135; for (const l of wrapEven(X, f.def, 780)) { X.fillText(l, 540, yy); yy += 72; }
+  X.font = `500 33px "${B}"`; yy += 14; for (const l of wrapEven(X, f.src, 770)) { X.fillText(l, 540, yy); yy += 50; }
+  signature(f, id, p, t, 1790); X.globalAlpha = sm((t - f.end - 1.2) / .5); X.direction = "rtl";
+  X.font = `400 62px "${T}"`; X.fillStyle = dark ? c[st === "felt" ? 1 : 2] : c[3]; X.fillText("دانش‌سرا", 540, yy + 62); X.fillStyle = c[3]; X.direction = "ltr"; X.font = `500 31px "Vazirmatn"`; X.fillText("maryamjaberi.github.io/daneshsara", 540, yy + 116); X.restore();
 }
 function R(id, t) {
   const f = F[id], p = P[f.style]; X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.filter = "none"; X.imageSmoothingEnabled = true; X.imageSmoothingQuality = "high";

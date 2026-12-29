@@ -56,6 +56,11 @@ function house(x, y, s, c, win = 1, o = {}) { const w = 100 * s, h = 95 * s; g.f
 
 /* متن */
 const font = (s, w = 650) => `${w} ${s}px ${FA ? "Vaz" : "VazL"}`;
+// سطرها را هم‌اندازه می‌کند تا یک کلمه تنها در سطر آخر نماند
+function even(str, s, w, max) {
+  g.save(); g.font = font(s, w); const wrap = m => { const o = [""]; for (const q of str.replace(/\n/g, " ").split(" ")) { const n = (o.at(-1) + " " + q).trim(); if (g.measureText(n).width > m && o.at(-1)) o.push(q); else o[o.length - 1] = n; } return o; };
+  let m = max, n = wrap(max).length; while (n > 1 && m > max * .55 && wrap(m - 14).length === n) m -= 14; const r = wrap(m); g.restore(); return r;
+}
 function text(str, x, y, s, o = {}) {
   const { c = "#f7f1e6", w = 650, a = 1, max = 930, lh = FA ? 1.5 : 1.3, sh = .55, al = "center" } = o; if (a <= .004) return 0;
   g.save(); g.globalAlpha *= a; g.direction = FA ? "rtl" : "ltr"; g.textAlign = al; g.textBaseline = "middle"; g.font = font(s, w);
@@ -77,20 +82,32 @@ function captions(t, list, o = {}) {
 const grain = (() => { const c = document.createElement("canvas"); c.width = c.height = 360; const q = c.getContext("2d"), d = q.createImageData(360, 360), r = rnd(7); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = r() < .5 ? 0 : 255; d.data[i + 3] = r() * 11; } q.putImageData(d, 0, 0); return c; })();
 function endcard(t, T, f) {
   const t0 = T - 6.2, a = P(t, t0, t0 + .7); if (!a) return;
-  g.save(); g.globalAlpha = a; bg("#15121c", "#0c0a11"); glow(540, 660, 620, f.accent, .2); hill(850, 22, 1, "#221c2c"); g.restore();
+  g.save(); g.globalAlpha = a; bg("#15121c", "#0c0a11"); glow(540, 430, 560, f.accent, .2); hill(600, 22, 1, "#221c2c"); g.restore();
   const A = d => P(t, t0 + d, t0 + d + .7);
-  person(540, 835, 330, { light: .8 + .06 * Math.sin(t * 2), a, col: f.coat || RED, hair: f.hair || "bun" });
-  text(L(...f.name), 540, 985, FA ? 104 : f.name[1].length > 22 ? 68 : 84, { a: A(.3), w: 850, c: "#fff" });
-  text(L(...f.def), 540, 1190, FA ? 54 : 50, { a: A(.7), w: 480, c: "#e6dfd2", max: 860, lh: 1.6 });
-  text(L(...f.src), 540, 1420, 36, { a: A(1.1), w: 450, c: "#b5ada2", max: 860, lh: 1.6 });
-  text(L("دانش‌سرا", "Daneshsara"), 540, 1545, 58, { a: A(1.2), w: 800, c: f.accent });
-  g.save(); g.globalAlpha = A(1.3); g.direction = "ltr"; g.textAlign = "center"; g.font = "500 36px VazL"; g.fillStyle = "#cfc7ba"; g.fillText("maryamjaberi.github.io/daneshsara", 540, 1622); g.restore();
+  person(540, 588, 290, { light: .8 + .06 * Math.sin(t * 2), a, col: f.coat || RED, hair: f.hair || "bun" });
+  text(L(...f.name), 540, 735, FA ? 104 : f.name[1].length > 22 ? 68 : 84, { a: A(.3), w: 850, c: "#fff" });
+  let ds = FA ? 54 : 50, D = even(L(...f.def), ds, 480, 780); if (D.length > 2) { ds = 48; D = even(L(...f.def), ds, 480, 780); }
+  const S = even(L(...f.src), 36, 450, 760), dy = 870 + (D.length - 1) * ds * .8, sy = 870 + D.length * ds * 1.6 + 20 + (S.length - 1) * 36 * .8, by = sy + (S.length - 1) * 36 * .8 + 82;
+  text(D.join("\n"), 540, dy, ds, { a: A(.7), w: 480, c: "#e6dfd2", max: 2000, lh: 1.6 });
+  text(S.join("\n"), 540, sy, 36, { a: A(1.1), w: 450, c: "#b5ada2", max: 2000, lh: 1.6 });
+  text(L("دانش‌سرا", "Daneshsara"), 540, by, 58, { a: A(1.2), w: 800, c: f.accent });
+  g.save(); g.globalAlpha = A(1.3); g.direction = "ltr"; g.textAlign = "center"; g.font = "500 36px VazL"; g.fillStyle = "#cfc7ba"; g.fillText("maryamjaberi.github.io/daneshsara", 540, by + 72); g.restore();
 }
 const FILMS = {};
+/* جای امن یوتوب: پایینِ y=1370 زیر نام کانال و عنوان است و از y=930 به پایین، راستِ x=930 زیر دکمه‌ها.
+   هر فیلم با view(t) = [بزرگی، x، y] صحنه‌اش را بالاتر می‌برد؛ کناره‌ها با ادامهٔ لبهٔ خود صحنه پر می‌شوند. */
+const VW = document.createElement("canvas"); VW.width = W; VW.height = H; const vw = VW.getContext("2d");
+function view([s, x, y]) {
+  const w = W * s, h = H * s, x1 = x + w, y1 = y + h; vw.drawImage(cv, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingQuality = "high";
+  if (x > 0) g.drawImage(VW, 1, 0, 1, H, 0, y, x + 1, h); if (x1 < W) g.drawImage(VW, W - 2, 0, 1, H, x1 - 1, y, W - x1 + 1, h);
+  g.drawImage(VW, x, y, w, h);
+  if (y > 0) { vw.drawImage(cv, 0, 0); g.drawImage(VW, 0, y + 1, W, 1, 0, 0, W, y + 1); } if (y1 < H) { vw.drawImage(cv, 0, 0); g.drawImage(VW, 0, y1 - 2, W, 1, 0, y1 - 1, W, H - y1 + 1); }
+  g.restore();
+}
 let grainP;
 function R(id, t) {
   const f = FILMS[id]; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none";
-  if (t < f.T - 5.4) { f.draw(t); captions(t, f.cap, f.capo); }
+  if (t < f.T - 5.4) { f.draw(t); if (f.view) view(typeof f.view === "function" ? f.view(t) : f.view); captions(t, f.cap, f.capo); }
   endcard(t, f.T, f);
   if (!f.clean) { g.fillStyle = grainP || (grainP = g.createPattern(grain, "repeat")); g.fillRect(0, 0, W, H); }
   const fo = P(t, 0, .35) * (1 - P(t, f.T - .5, f.T)); if (fo < 1) { g.fillStyle = `rgba(8,7,12,${1 - fo})`; g.fillRect(0, 0, W, H); }
