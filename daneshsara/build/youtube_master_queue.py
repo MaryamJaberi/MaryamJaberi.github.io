@@ -207,10 +207,14 @@ def main():
             'daneshsaraUrl': ep['liveTargetUrl'],
             'status': 'queued' if has_mp4 else 'needs_mp4_export',
         }
+        imgs = [s.get('img') for s in json.load(open(os.path.join(R, 'core', 'cinema', 'episodes', f'{slug}.json'), encoding='utf-8'))['scenes']]
         prev = prev_map.get(item_id, {})
         if prev.get('status') == 'needs_mp4_export' and has_mp4:
             prev = {k: v for k, v in prev.items() if k != 'status'}
         rec.update(prev)
+        if len(set(imgs)) < len(imgs):                    # STYLE_BIBLE «هر جمله، تصویر خودش»
+            rec['repeatedArt'] = True
+            if rec['status'] == 'queued': rec['awaitingReview'] = True
         items.append(rec)
 
     items += craft_items
