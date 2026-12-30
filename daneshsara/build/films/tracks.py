@@ -161,6 +161,25 @@ def fair_cake(T):
             t = t0 + j * 1.15; n(t, b + up, .55, (-.5, -.2, .2, .5)[j]); [w(t + .14 * (i + 1), m + up, .42 - .03 * i, (-.5, -.2, .2, .5)[j]) for i, m in enumerate(u)]
     for t, b, u in ((27.7, 53, (69, 72, 76)), (29.3, 55, (71, 74, 79)), (30.9, 52, (67, 71, 76)), (32.6, 48, (67, 72, 76)), (34.6, 53, (69, 72, 77)), (36.6, 48, (64, 67, 72))): n(t, b, .55, -.2, 3); [w(t + .36 * (i + 1), m, .4, -.2 + .2 * i) for i, m in enumerate(u)]
     M.put(pad((60, 64, 67), 13, .2, 4), 27.4, .11, 0, .8); [n(38.3 + .05 * i, m, .42, -.3 + .2 * i, 3) for i, m in enumerate((48, 55, 64, 72))]; return M, dict(room=2.2, end=1.8)
-TRACKS = {"fair-cake": (fair_cake, 40.4), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
+def good_enough(T):
+    """سنتور نرم. جمله‌ای که هر بار پیش از نُت آخر قطع می‌شود و از نو شروع می‌کند (نامه‌ای که پاک می‌شود). خط طلایی (ث ۸٫۴): همان جمله یک بار تا آخر می‌رود. دو رو: صدای محکم و صدای لرزان. قفل (ث ۱۸): یک نُت که می‌ماند. آخر: جملهٔ کامل، آهسته."""
+    M = Mix(T, "good-enough"); s = lambda t, m, v=.5, p=0, d=3.6: [M.put(pluck(m, d, .42 + .3 * v, .7, .11, c, int(t * 40) + k) * v, t + M.h(.008) + k * .006, .34, p + k * .12, .7) for k, c in enumerate((-3, 4))]
+    b = lambda t, m, v=.5: M.put(felt(m, v), t, .5, -.2, .5); mel = (62, 65, 69, 67, 65, 64)
+    for t0, n, v in ((.4, 5, .5), (3.0, 5, .46), (5.4, 4, .42), (7.0, 3, .34)): b(t0, 38, .5); [s(t0 + .4 * i, m, v, -.2 + .1 * i, 1.6 if i == n - 1 else 3) for i, m in enumerate(mel[:n])]
+    for i, m in enumerate(mel + (62,)): s(8.6 + .48 * i, m, .56, -.2 + .07 * i)
+    b(8.6, 41, .6); b(10.5, 45, .55); b(11.5, 38, .6); s(11.5, 74, .34, .3, 4)
+    for i, m in enumerate((62, 65, 69, 74)): s(13.2 + .5 * i, m, .56, -.5)                                                    # تلاش: محکم، سمت چپ
+    b(13.2, 38, .6)
+    for i in range(12): s(15.8 + .17 * i, (70, 69)[i % 2], .16 + .02 * (i % 4), .5, 1.2)                                       # نگرانی: ریزِ لرزان، سمت راست
+    for i in range(5): s(18.3 + i * .95, 69, .42 - .05 * i, .1, 2.2); (i % 2 or b(18.3 + i * .95, 34, .5))
+    M.put(pad((46, 53, 57), 6, .15, 2), 17.8, .08, 0, .6)
+    for i in range(8): s(23.4 + i * .58, (65, 72, 69, 72, 67, 72, 69, 74)[i], .4, -.3 + .08 * i, 2.4)                          # شمارش آرام ساعت شنی
+    b(23.4, 41, .6); b(25.7, 36, .55); b(27.4, 45, .4)
+    for t, m in zip((28.4, 28.9, 29.4, 29.9, 30.5, 31.1, 31.8), (65, 69, 72, 74, 72, 69, 65)): s(t, m, .5, .1)
+    b(28.4, 41, .6); b(30.5, 36, .55)
+    for i, m in enumerate((62, 65, 69, 67, 65, 64, 62)): s(33.0 + .72 * i, m, .44 - .02 * i, -.15 + .05 * i, 4)
+    for t, m in ((33.0, 38), (35.2, 34), (36.6, 45), (37.4, 38)): b(t, m, .5)
+    s(37.5, 69, .26, .3, 3); M.put(pad((50, 57, 62), 10, .2, 4), 30.6, .10, 0, .8); return M, dict(room=2.8, end=2.0)
+TRACKS = {"good-enough": (good_enough, 40.6), "fair-cake": (fair_cake, 40.4), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
 def make(name, path, T=None): fn, d = TRACKS[name]; M, o = fn(T or d); M.out(path, **o)
 if __name__ == "__main__": make(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else None)
