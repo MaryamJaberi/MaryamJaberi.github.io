@@ -1,4 +1,4 @@
-/* هشت تصویر «کیک و انصاف»، کاغذِ بریده: برای هر جمله یک صحنه. آدم‌ها ثابت‌اند: تو = پیراهن آجری؛ بقیه آبی، خردلی، خاکستری. متن ویدیو بالای تصویر می‌نشیند (تا y≈560) و پایین‌تر از ۱۳۷۰ چیز مهمی نیست. */
+/* نُه تصویر «کیک و انصاف»، کاغذِ بریده: برای هر جمله یک صحنه. آدم‌ها ثابت‌اند: تو = پیراهن آجری؛ بقیه آبی، خردلی، خاکستری. کلاه آشپزی = کسی که کیک را پخته. متن ویدیو بالای تصویر می‌نشیند (تا y≈560) و پایین‌تر از ۱۳۷۰ چیز مهمی نیست. */
 (() => {
 const P = { cream: "#f3ecdf", cream2: "#e6dac5", wood: "#d8c3a0", woodD: "#b99f78", cake: "#b4532a", sponge: "#f0d79b", icing: "#fff8ea", teal: "#2c5d6b", must: "#c98f2e", slate: "#5d6673", brick: "#b0492a", ink: "#25211f", skin: "#e3b58d", skinD: "#c98f68", block: "#8a6a45", plate: "#fffdf7" };
 const YOU = { shirt: P.brick, hair: "short", skin: P.skin }, A = { shirt: P.teal, hair: "long", skin: "#ecc3a0" }, B = { shirt: P.must, hair: "crop", skin: "#c98f68" }, C = { shirt: P.slate, hair: "bun", skin: "#dfae86" };
@@ -34,42 +34,49 @@ const tag = (s, x, y, z = 50, c = P.ink, f = P.plate) => { g.font = `800 ${z}px 
 /* از بالا: میز گرد، بشقاب و برش */
 const disc = (y, r) => { cut(P.wood, O(540, y, r)); g.strokeStyle = "rgba(120,85,45,.25)"; g.lineWidth = 5; for (const q of [.94, .5]) { g.beginPath(); g.arc(540, y, r * q, 0, 7); g.stroke(); } };
 const wedge = (x, y, r, a, dir) => { cut(P.plate, O(x, y, 118)); const cx = x - Math.cos(dir) * r * .5, cy = y - Math.sin(dir) * r * .5; cut(P.cake, () => { g.moveTo(cx, cy); g.arc(cx, cy, r, dir - a, dir + a); g.closePath(); }, .7); g.fillStyle = P.icing; g.beginPath(); g.arc(cx + Math.cos(dir) * r * .76, cy + Math.sin(dir) * r * .76, Math.max(7, r * a * .16), 0, 7); g.fill(); };
+/* کلاه آشپزی: نشانهٔ کسی که بیشترِ کار را کرده؛ همان جا و اندازهٔ bust */
+const hat = (x, y, s) => { g.save(); g.translate(x, y); g.scale(s, s); cut(P.plate, () => { g.moveTo(-74, -372); g.bezierCurveTo(-150, -440, -96, -540, -40, -510); g.bezierCurveTo(-20, -570, 60, -560, 58, -508); g.bezierCurveTo(130, -520, 140, -420, 74, -372); g.closePath(); }); cut("#efe7d6", R(-80, -392, 160, 46, 10), .4); g.restore(); };
+const cook = (x, y, s, o) => { bust(x, y, s, o); hat(x, y, s); };
+const bowl = (x, y, k = 1) => { cut("#f0d79b", O(x, y - 128 * k, 118 * k, 26 * k), .5); cut(P.teal, () => { g.moveTo(x - 135 * k, y - 130 * k); g.quadraticCurveTo(x - 120 * k, y, x - 50 * k, y); g.lineTo(x + 50 * k, y); g.quadraticCurveTo(x + 120 * k, y, x + 135 * k, y - 130 * k); g.quadraticCurveTo(x, y - 90 * k, x - 135 * k, y - 130 * k); g.closePath(); }); };
+const mug = (x, y, c) => { cut(c, R(x - 32, y - 68, 64, 68, 10), .6); g.strokeStyle = c; g.lineWidth = 10; g.beginPath(); g.arc(x + 36, y - 36, 16, -1.4, 1.5); g.stroke(); };
 window.UP = 230;
 window.ART = [
-  () => {                                                 // ۱. کیک بریده شد؛ سه تکهٔ بزرگ، یک تکهٔ کوچک جلوی تو
-    back(); cut("#eadfca", O(540, 940, 520), .4); bust(150, 1180, .86, { ...A, mood: 1, look: 1 }); bust(930, 1180, .86, { ...C, mood: 1, look: -1 }); bust(410, 1180, .86, { ...B, mood: 1, look: 1 }); bust(675, 1180, .96, { ...YOU, mood: -1, down: 1 });
-    table(1210); [[150, 1], [410, 1], [930, 1]].forEach(([x, k]) => { plate(x, 1206, 118); slice(x, 1198, k); }); plate(675, 1206, 118); slice(675, 1198, .3);
+  () => {                                                 // ۱. چهار نفر در آشپزخانه؛ تو هم می‌زنی، بقیه چای می‌خورند
+    back(); cut("#eadfca", O(540, 940, 520), .4); bust(130, 1180, .72, { ...A, mood: 1, look: 1 }); bust(320, 1180, .72, { ...B, mood: 1, look: 1 }); bust(960, 1180, .72, { ...C, mood: 1, look: -1 }); cook(640, 1180, 1.02, { ...YOU, mood: 0, down: 1 });
+    table(1210); bowl(640, 1212, 1.05); stroke([[700, 1010], [668, 1096]], 18, P.woodD, .5); arm([[770, 1090], [820, 1010], [706, 1000]], "#9c3f23", P.skin, 66); arm([[512, 1090], [450, 1130], [508, 1130]], P.brick, P.skin, 66);
+    mug(150, 1212, P.must); mug(330, 1212, P.slate); mug(960, 1212, P.teal); [[830, 1190, 24], [882, 1192, 22]].forEach(([x, y, r]) => cut("#fff4e2", O(x, y, r, r * .8), .5));
   },
-  () => {                                                 // ۲. از نزدیک: مغزت می‌جوشد، بشقاب دست‌نخورده کنار رفته
-    back("#f4e3d0", "#e8c4a4"); for (let i = 0; i < 9; i++) { const a = -Math.PI * (.12 + i * .095), r = 330; stroke([[540 + Math.cos(a) * r, 850 + Math.sin(a) * r * .72], [540 + Math.cos(a) * (r + 62), 850 + Math.sin(a) * (r + 62) * .72]], 20, i % 2 ? "#d9763f" : P.brick, .5); }
-    bust(540, 1290, 1.42, { ...YOU, mood: -1 }); [[455, 690, 30], [520, 655, 40], [592, 662, 34], [640, 700, 24], [492, 612, 18], [570, 598, 22]].forEach(([x, y, r]) => { cut("#e98a4c", O(x, y, r), .6); g.fillStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .24, 0, 7); g.fill(); });
-    arm([[330, 1210], [430, 1330], [690, 1240]], P.brick, P.skin, 84); arm([[750, 1210], [650, 1340], [400, 1262]], "#9c3f23", P.skin, 84); table(1340); plate(165, 1336, 130); slice(165, 1326, .34);
+  () => {                                                 // ۲. کیک تقسیم شد؛ آشپز کوچک‌ترین تکه را گرفت
+    back(); cut("#eadfca", O(540, 940, 520), .4); bust(150, 1180, .84, { ...A, mood: 1, look: 1 }); bust(930, 1180, .84, { ...C, mood: 1, look: -1 }); bust(400, 1180, .84, { ...B, mood: 1, look: 1 }); cook(670, 1180, .92, { ...YOU, mood: -1, down: 1 });
+    table(1210); [150, 400, 930].forEach(x => { plate(x, 1206, 118); slice(x, 1198, 1); }); plate(670, 1206, 118); slice(670, 1198, .32);
   },
-  () => {                                                 // ۳. از بالا: تکه‌ها نابرابر، و وسط میز برگهٔ خالی: معیار کجاست؟
-    back("#e9dcc6", "#dcc9a9"); disc(985, 400); [[540, 690, .62, -1.57, 100], [250, 985, .62, 3.14, 100], [830, 985, .62, 0, 100], [540, 1275, .16, 1.57, 84]].forEach(([x, y, a, d, r]) => wedge(x, y, r + 40, a, d));
-    g.save(); g.translate(540, 985); g.rotate(-.05); cut(P.plate, R(-105, -132, 210, 264, 8)); g.restore(); text("؟", 540, 985, 190, { w: 900, c: P.brick, sh: 0 });
-    arm([[-30, 1330], [90, 1180], [128, 1080]], A.shirt, A.skin, 74); arm([[1110, 1330], [1000, 1180], [956, 1080]], C.shirt, C.skin, 74); arm([[250, 1560], [350, 1450], [416, 1352]], YOU.shirt, YOU.skin, 80); arm([[840, 1560], [740, 1450], [668, 1352]], YOU.shirt, YOU.skin, 80);
+  () => {                                                 // ۳. از نزدیک: تو، دست به سینه، تکهٔ کوچک دست‌نخورده
+    back("#f4e3d0", "#e8c4a4"); cook(560, 1290, 1.3, { ...YOU, mood: -1, look: -1 });
+    arm([[360, 1210], [450, 1330], [700, 1240]], P.brick, P.skin, 84); arm([[760, 1210], [660, 1340], [420, 1262]], "#9c3f23", P.skin, 84); table(1340); plate(170, 1336, 130); slice(170, 1326, .4); text("؟", 190, 1080, 210, { w: 900, c: P.brick, sh: 0 });
   },
-  () => {                                                 // ۴. همان میز، کیک هنوز درسته؛ قاعده و کار هر کس روی میز است
-    back("#eef0e4", "#d9dccb"); cut("#e2e5d4", O(540, 940, 520), .4); bust(140, 1180, .8, { ...A, mood: 1, look: 1 }); bust(345, 1180, .8, { ...B, mood: 1, look: 1 }); bust(735, 1180, .8, { ...YOU, mood: 1, look: -1 }); bust(940, 1180, .8, { ...C, mood: 1, look: -1 });
-    cut(P.plate, R(400, 610, 280, 190, 12)); text("قاعدهٔ ما:", 540, 665, 50, { w: 800, c: P.brick, sh: 0 }); text("سهم = کار", 540, 740, 54, { w: 800, c: P.ink, sh: 0 }); stroke([[540, 800], [540, 1000]], 12, P.woodD, .5);
-    table(1210); cake(540, 1150, 210, 130); [[140, 3], [345, 2], [735, 4], [940, 1]].forEach(([x, n]) => blocks(x, 1210, n, 88, 34));
+  () => {                                                 // ۴. هفتهٔ قبل: آشپز کس دیگری بود؛ تکهٔ کوچک، حال خوب
+    back("#eef0e4", "#d9dccb"); cut("#e2e5d4", O(540, 940, 520), .4); tag("هفتهٔ قبل", 740, 650, 60, P.teal); cook(300, 1180, 1.02, { ...A, mood: 1, look: 1 }); bust(770, 1180, 1.02, { ...YOU, mood: 1, look: -1 });
+    table(1210); plate(300, 1206, 140); slice(300, 1198, 1.15); plate(770, 1206, 118); slice(770, 1198, .36); bowl(538, 1212, .62);
   },
-  () => {                                                 // ۵. بالا: کارِ یکسان، سهم نابرابر = ناراحت. پایین: کارِ متفاوت، سهم متفاوت = آرام
-    back(); cut("#f0d3c0", R(40, 590, 1000, 375, 30), .8); cut("#dbe3d3", R(40, 990, 1000, 385, 30), .8);
-    const row = (y, n1, n2, m, s) => { bust(330, y, .66, { ...B, mood: m, look: 1 }); bust(760, y, .66, { ...YOU, mood: m, look: -1 }); cut(P.wood, R(70, y + 6, 860, 26, 10), .7); blocks(180, y + 6, n1, 80, 36); blocks(905 - 5, y + 6, n2, 80, 36); plate(330, y + 4, 86); slice(330, y, .78); plate(760, y + 4, 86); slice(760, y, .3); tag(s, 545, y - 262, 44, P.ink); };
-    row(925, 2, 2, -1, "کارِ برابر"); row(1330, 4, 1, 1, "کارِ متفاوت");
+  () => {                                                 // ۵. کنار هم: همان تکه؛ هفتهٔ قبل آرام، امروز ناراحت
+    back(); cut("#dbe3d3", R(36, 600, 490, 760, 30), .8); cut("#f0d3c0", R(554, 600, 490, 760, 30), .8);
+    [[281, 1, "هفتهٔ قبل", P.teal, bust], [799, -1, "امروز", P.brick, cook]].forEach(([x, m, s, c, f]) => { tag(s, x, 672, 50, c); f(x, 1150, .72, { ...YOU, mood: m }); cut(P.wood, R(x - 215, 1172, 430, 40, 12), .7); plate(x, 1168, 112); slice(x, 1160, .4); });
+    text("=", 540, 1140, 120, { w: 900, c: P.ink, sh: 0 });
   },
-  () => {                                                 // ۶. از نزدیک: هر چه کار بیشتر، تکه بزرگ‌تر
-    back("#eef0e4", "#cfd6c4"); [[165, 4, A], [415, 3, YOU], [665, 2, B], [900, 1, C]].forEach(([x, n, o]) => { cut(o.shirt, R(x - 105, 1010 - n * 82 - 40, 210, n * 82 + 40, 16), .7); blocks(x, 1010, n, 150, 80); }); table(1010); 
-    cut("#e7eadb", R(-40, 1230, W + 80, 40, 10), .6); [[165, 1.12], [415, .86], [665, .6], [900, .34]].forEach(([x, k]) => { plate(x, 1232, 112); slice(x, 1224, k); });
+  () => {                                                 // ۶. دو نفر دیگر: سهم نابرابر ولی منصفانه؛ هر دو آرام
+    back("#eef0e4", "#cfd6c4"); g.save(); cut("#fbf3de", R(130, 585, 820, 140, 24), .7); text("نابرابر، ولی منصفانه", 540, 656, 66, { w: 800, c: P.teal, sh: 0 }); g.restore(); cook(320, 1210, .8, { ...C, hair: "crop", mood: 1, look: 1 }); bust(760, 1210, .8, { ...B, mood: 1, look: -1 });
+    table(1240); plate(320, 1236, 140); slice(320, 1228, 1.15); plate(760, 1236, 120); slice(760, 1228, .55);
   },
-  () => {                                                 // ۷. پیش از شروع: همه با هم قاعده را می‌نویسند
-    back("#e9dcc6", "#dcc9a9"); disc(985, 410); g.save(); g.translate(540, 960); g.rotate(-.03); cut(P.plate, R(-215, -250, 430, 480, 10)); text("قاعدهٔ ما", 0, -180, 62, { w: 900, c: P.brick, sh: 0 }); [["کی چه کرد؟", -75], ["چقدر وقت؟", 15]].forEach(([s, y]) => text(s, 0, y, 52, { w: 700, c: P.ink, sh: 0 })); g.strokeStyle = P.ink; g.lineWidth = 7; g.beginPath(); g.moveTo(130, 105); g.quadraticCurveTo(90, 85, 60, 108); g.quadraticCurveTo(30, 128, 5, 104); g.stroke(); g.restore();
+  () => {                                                 // ۷. پیش از پختن: همه با هم قرار را می‌نویسند
+    back("#e9dcc6", "#dcc9a9"); disc(985, 410); g.save(); g.translate(540, 960); g.rotate(-.03); cut(P.plate, R(-225, -250, 450, 480, 10)); text("قرارِ ما", 0, -178, 66, { w: 900, c: P.brick, sh: 0 }); [["هر که بیشتر پخت،", -70], ["تکهٔ بزرگ‌تر", 10]].forEach(([s, y]) => text(s, 0, y, 50, { w: 700, c: P.ink, sh: 0 })); g.strokeStyle = P.ink; g.lineWidth = 7; g.beginPath(); g.moveTo(130, 105); g.quadraticCurveTo(90, 85, 60, 108); g.quadraticCurveTo(30, 128, 5, 104); g.stroke(); g.restore();
     stroke([[548, 1066], [640, 1210]], 24, "#d9a441", .7); stroke([[545, 1062], [552, 1073]], 10, P.ink, .2);
     arm([[-40, 760], [90, 800], [250, 850]], A.shirt, A.skin, 78); arm([[1120, 760], [990, 800], [832, 850]], C.shirt, C.skin, 78); arm([[-40, 1330], [110, 1270], [268, 1160]], B.shirt, B.skin, 78); arm([[880, 1600], [800, 1400], [640, 1212]], YOU.shirt, YOU.skin, 90);
   },
-  () => {                                                 // ۸. آرامش بعد از تقسیم: میز خلوت، برگهٔ قاعده، چهار فنجان
+  () => {                                                 // ۸. این بار: تکه‌ها یکی نیستند، آشپز بزرگ‌ترین را دارد و همه خوش‌اند
+    back("#f8ecd0", "#ead2a4"); cut("#fbf3de", O(540, 940, 520), .4); cook(420, 1180, .96, { ...YOU, mood: 1, look: 1 }); bust(150, 1180, .82, { ...C, mood: 1, look: 1 }); bust(690, 1180, .82, { ...A, mood: 1, look: -1 }); bust(935, 1180, .82, { ...B, mood: 1, look: -1 });
+    table(1210); [[150, .6], [420, 1.25], [690, .75], [935, .6]].forEach(([x, k]) => { plate(x, 1206, 118); slice(x, 1198, k); });
+  },
+  () => {                                                 // ۹. آرامش بعد از تقسیم: میز خلوت، چهار فنجان
     back("#f6ead2", "#e3cfa9"); cut("#fbf3de", R(330, 620, 420, 380, 14), .6); g.fillStyle = "#f5cf86"; g.fillRect(352, 642, 376, 336); cut("#fff3cf", O(610, 760, 58), .5); g.fillStyle = "#e0a95c"; g.beginPath(); g.moveTo(352, 978); g.quadraticCurveTo(470, 850, 580, 920); g.quadraticCurveTo(660, 960, 728, 890); g.lineTo(728, 978); g.fill(); cut("#fbf3de", R(531, 636, 18, 350, 3), .3); cut("#fbf3de", R(345, 800, 390, 18, 3), .3);
     table(1240); [[150, A], [325, B], [755, YOU], [930, C]].forEach(([x, o]) => { cut(o.shirt, () => { g.moveTo(x - 50, 1150); g.lineTo(x + 50, 1150); g.lineTo(x + 38, 1238); g.lineTo(x - 38, 1238); g.closePath(); }, .7); g.strokeStyle = o.shirt; g.lineWidth = 14; g.beginPath(); g.arc(x + 54, 1188, 22, -1.4, 1.5); g.stroke(); g.save(); g.globalAlpha = .55; g.strokeStyle = "#fff"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(x, 1125); g.bezierCurveTo(x - 26, 1095, x + 26, 1075, x, 1040); g.stroke(); g.restore(); });
     plate(540, 1236, 125); g.fillStyle = P.cake; [[500, 1228, 6], [530, 1222, 9], [566, 1230, 5], [590, 1224, 7]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); stroke([[470, 1216], [620, 1200]], 9, "#a9aeb3", .4);
