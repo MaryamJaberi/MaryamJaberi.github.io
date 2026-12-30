@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://wohfdenjiyolfchhnozb.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://sghepuibfuzbxlrqmkkt.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صندوق ورودی اتاق فرمان | دانش‌سرا و سیمرغ</title>
 <link rel="stylesheet" href="design/tokens.css">
@@ -80,8 +80,9 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
       <input id="inPass" class="grow" type="password" placeholder="رمز عبور (برای ورود مستقیم)" autocomplete="current-password" dir="ltr">
     </div>
     <div class="row">
-      <button type="button" class="btn pri" id="btnLogin">ورود با رمز</button>
-      <button type="button" class="btn" id="btnMagic">✉️ ارسال لینک ورود به ایمیل</button>
+      <button type="button" class="btn pri" id="btnMagic">✉️ ارسال لینک ورود به ایمیل</button>
+      <button type="button" class="btn" id="btnLogin">ورود با رمز</button>
+      <button type="button" class="btn" id="btnSignup">ساخت حساب مدیر (اولین بار)</button>
       <span id="authMsg" class="msg"></span>
     </div>
   </section>
@@ -113,8 +114,8 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
 <script>
 (() => {
   "use strict";
-  const SB = "https://wohfdenjiyolfchhnozb.supabase.co";
-  const AK = "sb_publishable_0Orqe8Fw7SS_VCbAZz54ag_qxUZOZAt";
+  const SB = "https://sghepuibfuzbxlrqmkkt.supabase.co";
+  const AK = "sb_publishable_fJHgloQtbLhRXdbjryP0zw_KrSJXO9H";
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fa = n => Number(n || 0).toLocaleString("fa-IR");
@@ -412,11 +413,26 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
     try {
       await api("/auth/v1/otp", {
         method: "POST",
-        body: JSON.stringify({ email, create_user: false, options: { emailRedirectTo: location.href.split("#")[0] } })
+        body: JSON.stringify({ email, create_user: true, options: { emailRedirectTo: location.href.split("#")[0] } })
       });
-      setAuthMsg("✓ لینک ورود به ایمیلت فرستاده شد؛ روی همان لینک بزن تا مستقیم باز شود.");
+      setAuthMsg("✓ لینک ورود به ایمیلت فرستاده شد؛ روی همان لینک بزن تا مستقیم وارد شوی.");
     } catch (e) {
       setAuthMsg("خطا در ارسال لینک: " + e.message, true);
+    }
+  };
+
+  $("btnSignup").onclick = async () => {
+    const email = $("inEmail").value.trim(), password = $("inPass").value;
+    if (!email || !password || password.length < 8) return setAuthMsg("ایمیل و رمز حداقل ۸ کاراکتری وارد کن.", true);
+    setAuthMsg("⏳ در حال ساخت حساب…");
+    try {
+      await api("/auth/v1/signup", {
+        method: "POST",
+        body: JSON.stringify({ email, password })
+      });
+      setAuthMsg("✓ حساب ساخته شد. ایمیل تأیید را باز کن و بعد «ورود با رمز» را بزن.");
+    } catch (e) {
+      setAuthMsg("خطا در ساخت حساب: " + e.message, true);
     }
   };
 

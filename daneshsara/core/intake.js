@@ -5,8 +5,8 @@
   "use strict";
   if (window.DSIntake) return;
 
-  const SB_URL = "https://wohfdenjiyolfchhnozb.supabase.co";
-  const SB_KEY = "sb_publishable_0Orqe8Fw7SS_VCbAZz54ag_qxUZOZAt";
+  const SB_URL = "https://sghepuibfuzbxlrqmkkt.supabase.co";
+  const SB_KEY = "sb_publishable_fJHgloQtbLhRXdbjryP0zw_KrSJXO9H";
   const ENDPOINT = SB_URL + "/rest/v1/rpc/submit_daneshsara";
 
   function pageSlug() {
