@@ -142,6 +142,25 @@ def stair_lamp(T):
     for i in range(5):
         t = 32.3 + i * 3.6; b, u, top = light[i % 4] if i < 4 else (48, (55, 60, 64, 72), 76); st(t, b, .65, -.3, 3.6); [st(t + .5 * (j + 1), m, .5, -.15 + .12 * j, 2.4) for j, m in enumerate(u)]; bx(t + 1.0, top); bx(t + 2.5, top + (3 if i in (1, 3) else -5 if i == 2 else 3), .32, -.2)
     M.put(pad((60, 64, 67), 19, .2, 5), 31.6, .13, 0, .8); st(50.2, 36 + 12, .5, 0, 3); return M, dict(room=2.6, end=2.6)
-TRACKS = {"stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
+def fair_cake(T):
+    """ماریمبای چوبی و گیتار کوتاه‌زخمه، مثل چیدن بشقاب روی میز. تقسیم بی‌معیار: سه آکورد پُر و یک نُت کوچک تنها. سؤال: همان نُت بی‌جواب می‌ماند. معیار روشن (ث ۱۳): چهار صدا به نوبت، هر کدام به اندازهٔ خودش. آخر: چهار صدا با هم آرام می‌گیرند."""
+    M = Mix(T, "fair-cake")
+    def wood(m, v=1, d=1.5): q = hz(m); t = tt(d); return fade((np.sin(2 * np.pi * q * t) * np.exp(-t * (2.6 + q / 260)) + .2 * np.sin(2 * np.pi * q * 3.93 * t) * np.exp(-t * 16) + .05 * np.sin(2 * np.pi * q * 9.5 * t) * np.exp(-t * 40)) * v, .003, .4)
+    w = lambda t, m, v=.5, p=0: M.put(wood(m, v), t + M.h(.008), .62, p, .5); n = lambda t, m, v=.5, p=0, d=2.4: M.put(nylon(m, v, d, int(t * 60)), t + M.h(.01), .5, p, .5)
+    def unfair(t, ms, small, v=.5):
+        for j, p in enumerate((-.5, -.15, .5)): [w(t + j * .55, m, v, p) for m in ms[j]]; n(t + j * .55, ms[j][0] - 12, .5, p)
+        w(t + 2.05, small, .26, .15)
+    unfair(.4, ((60, 64, 67), (62, 65, 69), (64, 67, 71)), 72); w(3.3, 72, .2, .15)
+    for i in range(7): w(4.2 + i * .5, (69, 68)[i % 2], .24 + .03 * i, .15); (i % 2 or n(4.2 + i * .5, 45, .42 + .03 * i, -.2))          # می‌جوشد: دو نُت نزدیک که تکرار می‌شوند
+    unfair(8.4, ((57, 60, 64), (59, 62, 65), (60, 64, 69)), 71, .4); w(11.4, 71, .2, .15); w(12.2, 71, .14, .15)
+    M.put(pad((45, 52, 57), 9, .15, 2), 4.2, .07, 0, .6)
+    size = ((48, (64, 67, 72, 76)), (52, (67, 71, 76)), (53, (69, 72)), (55, (71,)))                                           # سهم به اندازهٔ کار: ۴، ۳، ۲، ۱
+    for k, t0 in enumerate((13.0, 17.9, 22.9)):
+        up = (0, -3, 0)[k]
+        for j, (b, u) in enumerate(size):
+            t = t0 + j * 1.15; n(t, b + up, .55, (-.5, -.2, .2, .5)[j]); [w(t + .14 * (i + 1), m + up, .42 - .03 * i, (-.5, -.2, .2, .5)[j]) for i, m in enumerate(u)]
+    for t, b, u in ((27.7, 53, (69, 72, 76)), (29.3, 55, (71, 74, 79)), (30.9, 52, (67, 71, 76)), (32.6, 48, (67, 72, 76)), (34.6, 53, (69, 72, 77)), (36.6, 48, (64, 67, 72))): n(t, b, .55, -.2, 3); [w(t + .36 * (i + 1), m, .4, -.2 + .2 * i) for i, m in enumerate(u)]
+    M.put(pad((60, 64, 67), 13, .2, 4), 27.4, .11, 0, .8); [n(38.3 + .05 * i, m, .42, -.3 + .2 * i, 3) for i, m in enumerate((48, 55, 64, 72))]; return M, dict(room=2.2, end=1.8)
+TRACKS = {"fair-cake": (fair_cake, 40.4), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
 def make(name, path, T=None): fn, d = TRACKS[name]; M, o = fn(T or d); M.out(path, **o)
 if __name__ == "__main__": make(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else None)
