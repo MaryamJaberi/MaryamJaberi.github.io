@@ -37,6 +37,7 @@ def sfx(k, rng):
     if k == "rise": t = tt(2.6); return sum(np.sin(2 * np.pi * f(m) * t) for m in (60, 67, 72, 76)) / 4 * np.linspace(0, 1, len(t)) ** 2 * np.linspace(1, 0, len(t)) ** .4 * .6, .6
     raise KeyError(k)
 def score(fid, F):
+    if F["music"].get("track"): import tracks; return tracks.make(F["music"]["track"], f"{sys.argv[2]}/{fid}.wav", F["T"])      # قطعهٔ اختصاصی
     T, M = F["T"], F["music"]; N = int(T * SR); rng = np.random.default_rng(sum(map(ord, fid))); dry = np.zeros((2, N + SR * 5)); wet = dry.copy()
     def put(x, t, g=1., pan=0., send=.5):
         i = int(max(t, 0) * SR)

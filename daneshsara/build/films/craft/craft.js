@@ -146,7 +146,7 @@ function guest(k, x, y, s, p, sad, hop, seed, t, tilt = 0) {
 function hall(f, id, p, t) {
   const C = place(cam(f.cam, t)), [cx, cy, z] = C, g = [...f.seats.join("")], when = {}, N = on(id, t, .7).filter(e => e.k === "n"), D = i => i < 2 ? 1.25 : .55; let fly = [];
   f.moves.forEach(([a, i, j], n) => { if (t >= a + D(n)) { g[j] = g[i]; g[i] = "."; when[j] = a + D(n); } else if (t >= a) { fly.push([g[i], i, j, (t - a) / D(n)]); g[i] = "."; } });
-  const lone = i => { const o = near(i).filter(j => g[j] !== "."); return o.filter(j => g[j] === g[i]).length * 2 < o.length; }, fo = f.syn.focus.find(q => t >= q[0] && t < q[1]), fk = fo ? sm((t - fo[0]) / .6) * (1 - sm((t - fo[1] + .4) / .4)) : 0;
+  const lone = i => { const o = near(i).filter(j => g[j] !== "."); return o.filter(j => g[j] === g[i]).length < 2; }, fo = f.syn.focus.find(q => t >= q[0] && t < q[1]), fk = fo ? sm((t - fo[0]) / .6) * (1 - sm((t - fo[1] + .4) / .4)) : 0;
   X.fillStyle = p.colors[0]; X.fillRect(0, 0, W, H); X.save(); X.translate(60, 0); X.scale(.82, .82); X.scale(z, z); X.translate(-cx, -cy);      // سالن کمی کوچک‌تر و بالاتر تا زیر عنوان یوتوب نرود
   X.fillStyle = p.colors[2] + "40"; X.beginPath(); X.roundRect(30, 583, 1020, 1158, 50); X.fill();
   for (let i = 0; i < 56; i++) { const [x, y] = seat(i); X.fillStyle = p.colors[0]; X.beginPath(); X.arc(x, y + 6, 62, 0, 7); X.fill(); }

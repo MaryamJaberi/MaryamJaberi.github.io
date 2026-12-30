@@ -49,7 +49,7 @@ let muted = false;
 let recording = false;
 
 /* Web Audio state */
-let actx = null, masterGain = null, audioDest = null, noteTimer = 0, noteIdx = 0, rainNode = null;
+let actx = null, masterGain = null, audioDest = null, noteTimer = 0, noteIdx = 0, rainNode = null, ownMusic = null;
 
 function initAudio() {
   if (actx) return;
@@ -67,6 +67,7 @@ function initAudio() {
 
 function stopAudio() {
   clearInterval(noteTimer); noteTimer = 0;
+  if (ownMusic) ownMusic.el.pause();
   if (rainNode) { try { rainNode.stop(); } catch (_) {} rainNode = null; }
 }
 
@@ -75,6 +76,17 @@ function startAudio(presetKey) {
   initAudio();
   if (!actx) return;
   if (actx.state === "suspended") actx.resume().catch(() => {});
+  /* An episode with its own piece plays that file, in step with the picture */
+  if (curEp && curEp.music) {
+    if (!ownMusic || ownMusic.src !== curEp.music) {
+      const el = new Audio(curEp.music);
+      actx.createMediaElementSource(el).connect(masterGain);
+      ownMusic = { el, src: curEp.music };
+    }
+    ownMusic.el.currentTime = elapsed;
+    ownMusic.el.play().catch(() => {});
+    return;
+  }
   const p = AUDIO_PRESETS[presetKey] || AUDIO_PRESETS["felt-piano"];
   noteIdx = 0;
 
@@ -452,13 +464,13 @@ function renderFrame(t) {
   /* 3. Topic badge, below the Shorts back / search / menu icons */
   ctx.save();
   ctx.direction = "rtl";
-  ctx.font = '700 21px "Vazirmatn", Tahoma, sans-serif';
+  ctx.font = '700 28px "Vazirmatn", Tahoma, sans-serif';
   const topicPart = (curEp.layer || "").split("·").pop().trim();
   const badgeTxt = topicPart ? `دانش‌سرا · ${topicPart}` : "دانش‌سرا";
-  const bw = ctx.measureText(badgeTxt).width + 34;
+  const bw = ctx.measureText(badgeTxt).width + 44;
   const bx = (W - bw) / 2;
   ctx.fillStyle = "rgba(15,20,24,.66)";
-  roundRect(ctx, bx, 80, bw, 38, 19); ctx.fill();
+  roundRect(ctx, bx, 74, bw, 48, 24); ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText(badgeTxt, W / 2, 99);
@@ -478,15 +490,15 @@ function renderFrame(t) {
   const isSource = sc.tag === "منبع" || (sc.sub && sc.sub.length > 90);
   const mainPx = isSource ? 32 : 38;
   const mainStep = isSource ? 47 : 55;
-  const subPx = isSource ? 23 : 25;
-  const subStep = isSource ? 34 : 37;
+  const subPx = isSource ? 28 : 31;
+  const subStep = isSource ? 41 : 45;
 
   ctx.font = `800 ${mainPx}px "Vazirmatn", Tahoma, sans-serif`;
   const mainLines = wrapEven(ctx, sc.line, innerMaxW);
-  ctx.font = `500 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
+  ctx.font = `700 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
   const subLines = sc.sub ? wrapEven(ctx, sc.sub, innerMaxW) : [];
 
-  const cardH = 70 + mainLines.length * mainStep + (subLines.length ? subLines.length * subStep + 12 : 0);
+  const cardH = 84 + mainLines.length * mainStep + (subLines.length ? subLines.length * subStep + 14 : 0);
   const cardY = 132 + slideY;
 
   ctx.shadowColor = "rgba(0,0,0,.26)";
@@ -502,19 +514,19 @@ function renderFrame(t) {
   ctx.fill();
 
   /* Scene pill tag */
-  ctx.font = '700 19px "Vazirmatn", Tahoma, sans-serif';
+  ctx.font = '700 28px "Vazirmatn", Tahoma, sans-serif';
   const tag = sc.tag || `پردهٔ ${fa(idx + 1)}`;
   const tw = ctx.measureText(tag).width + 24;
   ctx.fillStyle = curEp.accent || st.tagBg;
-  roundRect(ctx, cardX + cardW - 24 - tw, cardY + 16, tw, 32, 16); ctx.fill();
+  roundRect(ctx, cardX + cardW - 24 - tw, cardY + 16, tw, 44, 22); ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
-  ctx.fillText(tag, cardX + cardW - 36, cardY + 32);
+  ctx.fillText(tag, cardX + cardW - 36, cardY + 39);
 
   /* Main poetic Persian line */
   ctx.font = `800 ${mainPx}px "Vazirmatn", Tahoma, sans-serif`;
   ctx.fillStyle = st.ink;
-  let y = cardY + 80;
+  let y = cardY + 94;
   for (const ln of mainLines) {
     ctx.fillText(ln, cardX + cardW - 26, y);
     y += mainStep;
@@ -522,9 +534,9 @@ function renderFrame(t) {
 
   /* Gentle subtitle line */
   if (subLines.length) {
-    ctx.font = `500 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
-    ctx.fillStyle = st.sub;
-    y += 4;
+    ctx.font = `700 ${subPx}px "Vazirmatn", Tahoma, sans-serif`;
+    ctx.fillStyle = st.ink;            /* small text: as dark as the main line, so it reads on a phone */
+    y += 6;
     for (const sl of subLines) {
       ctx.fillText(sl, cardX + cardW - 26, y);
       y += subStep;
