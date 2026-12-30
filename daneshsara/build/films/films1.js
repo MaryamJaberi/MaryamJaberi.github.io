@@ -11,28 +11,42 @@ const lampOn = (lv, t) => {                                     // اتاق با
   glow(540, 826, 230 * fl, "#ffd18a", .25 + .75 * lv); g.fillStyle = mixc("#e0964a", "#fff3d2", lv); g.beginPath(); const fh = (24 + 44 * lv) * fl; g.moveTo(540, 862 - fh * 1.6); g.quadraticCurveTo(540 + fh * .55, 850, 540, 866); g.quadraticCurveTo(540 - fh * .55, 850, 540, 862 - fh * 1.6); g.fill(); g.restore();
 };
 FILMS.gaslight = {
-  T: 44, view: t => [.85, 40 + 122 * P(t, 31, 32.6), 60], accent: "#ffb454", name: ["گازلایتینگ", "Gaslighting"], topic: "psy",
-  def: ["وقتی کسی بارها کاری می‌کند که به چشم و حافظهٔ خودت شک کنی.", "When someone repeatedly makes you doubt your own eyes and memory."],
+  T: 56.4, accent: "#ffb454", name: ["گازلایتینگ", "Gaslighting"], topic: "psy",
+  def: ["کسی کاری می‌کند، بعد انکارش می‌کند، تا تو به چشم و حافظهٔ خودت شک کنی.", "Someone does a thing, then denies it, until you doubt your own eyes and memory."],
   src: ["نامش از فیلم «گازلایت» (۱۹۴۴) می‌آید: شوهر نور چراغ‌ها را کم می‌کند و انکار می‌کند.", "Named after the film Gaslight (1944): the husband dims the lamps, then denies it."],
   cap: [[.4, 3.6, "این چراغ را خوب نگاه کن.", "Look closely at this lamp."], [4.2, 7.2, "نورش کم شد؟", "Did it just get dimmer?"],
-    [21.6, 25.2, "کم‌کم به‌جای چراغ،\nبه خودت شک می‌کنی.", "Slowly you stop\ndoubting the lamp and\nstart doubting yourself."], [25.7, 28.4, "حالا اولش را ببین.", "Now look at how it began."],
-    [29.2, 32.6, "تو درست دیده بودی.", "You saw it right."], [33.2, 37.6, "بنویسش.\nبه کسی بگو که باورت می‌کند.", "Write it down.\nTell someone\nwho believes you."]],
-  music: { ch: [[45, 52, 60, 64], [41, 53, 57, 60], [38, 53, 57, 62], [40, 52, 56, 59]], warm: 28.6, dyn: [[0, .5], [20, .8], [28, .4], [30, 1], [44, .8]] },
-  cues: [[7.8, "low"], [14.8, "low"], [18.2, "low"], [28.6, "rise"], [29, "chime"], [34.4, "chime"]],
+    [21.6, 25, "کم‌کم به‌جای چراغ،\nبه خودت شک می‌کنی.", "Slowly you stop\ndoubting the lamp and\nstart doubting yourself."], [25.8, 30.2, "ولی تو درست دیدی.\nنور واقعاً کم شده بود.", "But you saw it right.\nThe light really did drop."],
+    [30.8, 35.4, "خودش یواشکی کمش می‌کرد\nو می‌گفت «خیال می‌کنی».", "He was turning it down\nand telling you\n“you're imagining it”.", { s: FA ? 72 : 66 }], [36, 40.2, "اسم این کار\n«گازلایتینگ» است.", "This is called\n“gaslighting”."],
+    [40.8, 45.2, "اگر برایت پیش آمد:\n۱. هر بار بنویسش.", "If it happens to you:\n1. Write it down\nevery time."], [45.8, 50, "۲. به کسی بگو\nکه باورت می‌کند.", "2. Tell someone\nwho believes you."]],
+  music: { ch: [[45, 52, 60, 64], [41, 53, 57, 60], [38, 53, 57, 62], [40, 52, 56, 59]], warm: 40.5, dyn: [[0, .5], [20, .8], [25, .4], [30, .7], [36, .6], [41, 1], [56, .8]] },
+  cues: [[7.8, "low"], [14.8, "low"], [18.2, "low"], [25.8, "chime"], [31.6, "tick"], [32.4, "tick"], [33.2, "tick"], [33.8, "low"], [40.6, "warm"], [46.4, "chime"]],
   draw(t) {
-    const dim = mix(1, .16, Math.pow(lin(t, 3, 25), 1.15)), back = P(t, 32, 34), lv = mix(dim, 1, back);
-    const scene = (v, now) => { lampOn(v, t); const d = now ? 1 - v : 0, b = now ? P(t, 10, 24) * (1 - back) : 0;
-      person(330, 1560, mix(470, 400, b), { dir: 1, bow: b * 1.2, dark: .75 * (1 - v) });
-      const go = P(t, 32.4, 34.4); person(770 + go * 420, 1560, 590, { col: "#3f4a63", sc: "#8d94a8", hair: "short", dark: .75 * (1 - v), a: 1 - go, lean: -.4 * env(t, 7.5, 21), arm: go ? null : [-150, -300 - 14 * Math.sin(t * 3)] });
-      const f = P(t, 33.6, 35.6); if (f) person(mix(980, 600, f), 1560, 450, { a: f, col: TEAL, walk: f < 1 ? t : 0, light: .5, dir: 1 }); };
-    scene(lv, true);
-    const sp = P(t, 28.4, 29.4) * (1 - P(t, 32, 33.4));
-    if (sp > 0) { const x = mix(0, 540, P(t, 28.4, 29.4)) + (W - 540) * P(t, 31.6, 32.8); g.save(); g.beginPath(); g.rect(0, 0, x, H); g.clip(); scene(1, false); g.restore(); line([[x, 480], [x, 1700]], 5, "#fff3d2", .9 * (1 - P(t, 32, 32.8)));
-      const a = env(t, 29, 32.2); text(L("ثانیهٔ اول", "First second"), 270, 860, 54, { a }); text(L("حالا", "Now"), 810, 860, 54, { a }); }
-    const O = "#5a2836"; bubble(L("نه. خیال می‌کنی.", "No. You're imagining it."), 720, 940, env(t, 7.8, 11), O, 760);
-    bubble(L("ولی من دیدم...", "But I saw it…"), 350, 1040, env(t, 11.4, 14.2), "#4b4a78", 330);
-    bubble(L("تو همیشه همه‌چیز را اشتباه یادت می‌ماند.", "You always remember things wrong."), 690, 940, env(t, 14.8, 18), O, 760);
-    bubble(L("زیادی حساسی.", "You're too sensitive."), 720, 940, env(t, 18.3, 21.2), O, 760);
+    const MAN = { col: "#3f4a63", sc: "#8d94a8", hair: "short" }, O = "#5a2836";
+    if (t < 25.5) {                                      // چراغ جلوی چشم بیننده واقعاً کم می‌شود
+      const lv = mix(1, .16, Math.pow(lin(t, 3, 25), 1.15)), b = P(t, 10, 24); lampOn(lv, t);
+      person(330, 1560, mix(470, 400, b), { dir: 1, bow: b * 1.2, dark: .75 * (1 - lv) }); person(770, 1560, 590, { ...MAN, dark: .75 * (1 - lv), lean: -.4 * env(t, 7.5, 21), arm: [-150, -300 - 14 * Math.sin(t * 3)] });
+      bubble(L("نه. خیال می‌کنی.", "No. You're imagining it."), 720, 940, env(t, 7.8, 11), O, 760); bubble(L("ولی من دیدم...", "But I saw it…"), 350, 1040, env(t, 11.4, 14.2), "#4b4a78", 330);
+      bubble(L("تو همیشه همه‌چیز را اشتباه یادت می‌ماند.", "You always remember things wrong."), 690, 940, env(t, 14.8, 18), O, 760); bubble(L("زیادی حساسی.", "You're too sensitive."), 720, 940, env(t, 18.3, 21.2), O, 760); view([.85, 40, 60]); return;
+    }
+    const S = [25.5, 30.5, 35.7, 40.5, 45.5, 99], n = S.findIndex((s, i) => t < S[i + 1]);
+    if (n === 0) {                                       // همان چراغ، دو لحظه کنار هم
+      const shot = (lv, k) => { const c = document.createElement("canvas"); c.width = 420; c.height = 700; lampOn(lv, 1); c.getContext("2d").drawImage(cv, 270, 420, 540, 900, 0, 0, 420, 700); return c; }, A = this.a || (this.a = shot(1)), B = this.b || (this.b = shot(.16)); bg("#1b1620", "#120f17");
+      [[A, L("اول فیلم", "At the start"), 510], [B, L("آخرش", "At the end"), 60]].forEach(([c, s, x], i) => { x = FA ? x : 570 - x; const a = P(t, 25.8 + i * .8, 26.3 + i * .8); g.save(); g.globalAlpha = a; rr(x, 520, 420, 700, 34); g.clip(); g.drawImage(c, x, 520); g.restore(); g.save(); g.globalAlpha = a; g.lineWidth = 6; g.strokeStyle = i ? "#6a6272" : "#ffd18a"; rr(x, 520, 420, 700, 34); g.stroke(); g.restore(); text(s, x + 210, 1280, 56, { a, w: 800, c: i ? "#cfc7d6" : "#ffd18a" }); });
+    } else if (n === 1) {                                // نمای نزدیک: دستش پیچ چراغ را می‌چرخاند
+      const k = lin(t, 31.4, 34.2), lv = mix(1, .2, k); bg(mixc("#0d0b12", "#6a4526", lv), mixc("#08070b", "#3a241c", lv)); glow(400, 800, 760, "#ffb454", .7 * lv); g.fillStyle = mixc("#1a1519", "#5a3a26", lv); g.fillRect(0, 1190, W, H); g.fillStyle = "#b98a45"; rr(330, 1010, 140, 70, 18); g.fill(); g.beginPath(); g.moveTo(350, 1080); g.lineTo(450, 1080); g.lineTo(520, 1195); g.lineTo(280, 1195); g.fill();
+      g.save(); g.globalAlpha = .2 + .35 * lv; g.fillStyle = "#ffcf87"; g.beginPath(); g.moveTo(335, 1010); g.quadraticCurveTo(240, 800, 340, 610); g.lineTo(460, 610); g.quadraticCurveTo(560, 800, 465, 1010); g.fill(); g.restore(); const fh = (45 + 130 * lv) * (1 + .03 * Math.sin(t * 9)); glow(400, 900, 330, "#ffd18a", .3 + .7 * lv); g.fillStyle = "#fff0c4"; g.beginPath(); g.moveTo(400, 1000 - fh * 1.7); g.quadraticCurveTo(400 + fh * .5, 990, 400, 1005); g.quadraticCurveTo(400 - fh * .5, 990, 400, 1000 - fh * 1.7); g.fill();
+      line([[470, 1045], [560, 1045]], 16, "#94692f"); g.save(); g.translate(585, 1045); g.rotate(k * 4.5); g.fillStyle = "#e0b45a"; for (let i = 0; i < 8; i++) { g.rotate(Math.PI / 4); g.fillRect(-9, -46, 18, 20); } g.beginPath(); g.arc(0, 0, 36, 0, 7); g.fill(); g.restore();
+      line([[1100, 1230], [860, 1110], [690, 1062]], 118, "#3f4a63"); line([[735, 1078], [700, 1066]], 122, "#8d94a8"); dot(655, 1052, 52, "#e4b18c"); line([[640, 1030], [602, 1006 + 10 * Math.sin(t * 6)]], 30, "#e4b18c"); line([[640, 1070], [604, 1086 - 10 * Math.sin(t * 6)]], 30, "#d9a27c");
+    } else if (n === 2) {                                // مرد انکار می‌کند، پشتش دست روی پیچ چراغ است؛ زن حالا می‌بیند
+      lampOn(.5, t); person(290, 1560, 500, { dir: 1, dark: .2 }); person(770, 1560, 590, { ...MAN, dark: .2, arm: [-150, -310] }); bubble(L("من کاری نکردم.", "I didn't do anything."), 720, 940, env(t, 36.2, 38.4, .3), O, 760); bubble(L("چرا. خودم دیدم.", "Yes, you did. I saw it."), 340, 1010, env(t, 38.4, 40.4, .3), "#4b4a78", 300); view([.85, 40, 60]);
+    } else if (n === 3) {                                // دفترچه
+      bg("#6a4a34", "#4a3226"); g.fillStyle = "#7d583e"; for (let y = 520; y < H; y += 150) g.fillRect(0, y, W, 5); glow(300, 700, 620, "#ffd18a", .4); g.save(); g.translate(500, 930); g.rotate(-.03); g.fillStyle = "rgba(0,0,0,.25)"; rr(-388, -330, 800, 700, 22); g.fill(); g.fillStyle = "#fdf6e6"; rr(-400, -345, 800, 700, 22); g.fill(); for (let i = 0; i < 6; i++) line([[-350, -210 + i * 102], [350, -210 + i * 102]], 3, "#d8cbb2");
+      [["شنبه: چراغ کم‌نور شد.", "Sat: the lamp got dimmer."], ["گفت «خیال می‌کنی».", "He said “you imagine it”."], ["سه‌شنبه: دوباره کم شد.", "Tue: it dropped again."], ["خودم دیدم.", "I saw it myself."]].forEach((l, i) => { const s = L(...l), p = lin(t, 41 + i * .9, 41.8 + i * .9), y = -250 + i * 102; if (!p) return; g.save(); g.beginPath(); FA ? g.rect(350 - 700 * p, y - 60, 700 * p, 120) : g.rect(-350, y - 60, 700 * p, 120); g.clip(); text(s, FA ? 340 : -340, y, FA ? 58 : 50, { c: "#2f3a66", w: 600, sh: 0, al: FA ? "right" : "left", max: 2000 }); g.restore(); if (p < 1) { const px = FA ? 350 - 700 * p : -350 + 700 * p; line([[px, y + 20], [px + 90, y - 110]], 18, "#c5533b"); } }); g.restore();
+    } else {                                             // دوستی که باور می‌کند
+      bg("#33506a", "#e0a878"); hill(1080, 16, 1, "#5b6f78"); g.fillStyle = "#5a4a44"; g.fillRect(0, 1240, W, H); glow(520, 950, 560, "#ffd9a0", .45); g.fillStyle = "#7a4f36"; rr(200, 1100, 640, 36, 14); g.fill(); g.fillRect(240, 1130, 30, 120); g.fillRect(770, 1130, 30, 120); person(370, 1262, 500, { dir: 1, sit: 1, arm: [120, -250] }); person(660, 1262, 520, { col: TEAL, hair: "long", dir: -1, sit: 1, arm: [-130, -260] }); bubble(L("من باورت می‌کنم.", "I believe you."), 640, 690, env(t, 46.4, 50.1), "#1f5f5a", 660, { s: 60 });
+    }
+    const c = 1 - Math.min(P(t, S[n], S[n] + .22), n < 4 ? 1 - P(t, S[n + 1] - .18, S[n + 1]) : 1); if (c > 0) { g.fillStyle = `rgba(10,8,14,${c * .8})`; g.fillRect(0, 0, W, H); }
+    if (n) { const G = g.createLinearGradient(0, 0, 0, 560); G.addColorStop(0, "rgba(16,12,20,.7)"); G.addColorStop(1, "rgba(16,12,20,0)"); g.fillStyle = G; g.fillRect(0, 0, W, 560); }
   }
 };
 const starR = rnd(11), STARS = Array.from({ length: 70 }, () => [starR() * W, starR() * 1300, 1 + starR() * 2.4, starR() * 7]);

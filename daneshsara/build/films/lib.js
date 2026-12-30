@@ -85,13 +85,13 @@ function endcard(t, T, f) {
   g.save(); g.globalAlpha = a; bg("#15121c", "#0c0a11"); glow(540, 430, 560, f.accent, .2); hill(600, 22, 1, "#221c2c"); g.restore();
   const A = d => P(t, t0 + d, t0 + d + .7);
   person(540, 588, 290, { light: .8 + .06 * Math.sin(t * 2), a, col: f.coat || RED, hair: f.hair || "bun" });
-  text(L(...f.name), 540, 735, FA ? 104 : f.name[1].length > 22 ? 68 : 84, { a: A(.3), w: 850, c: "#fff" });
+  text(L(...f.name), 540, 735, FA ? f.ns || 104 : f.name[1].length > 22 ? 68 : 84, { a: A(.3), w: 850, c: "#fff" });
   let ds = FA ? 54 : 50, D = even(L(...f.def), ds, 480, 780); if (D.length > 2) { ds = 48; D = even(L(...f.def), ds, 480, 780); }
-  const S = even(L(...f.src), 36, 450, 760), dy = 870 + (D.length - 1) * ds * .8, sy = 870 + D.length * ds * 1.6 + 20 + (S.length - 1) * 36 * .8, by = sy + (S.length - 1) * 36 * .8 + 82;
+  const S = even(L(...f.src), 42, 560, 800), dy = 870 + (D.length - 1) * ds * .8, sy = 870 + D.length * ds * 1.6 + 20 + (S.length - 1) * 42 * .8, by = sy + (S.length - 1) * 42 * .8 + 82;
   text(D.join("\n"), 540, dy, ds, { a: A(.7), w: 480, c: "#e6dfd2", max: 2000, lh: 1.6 });
-  text(S.join("\n"), 540, sy, 36, { a: A(1.1), w: 450, c: "#b5ada2", max: 2000, lh: 1.6 });
+  text(S.join("\n"), 540, sy, 42, { a: A(1.1), w: 560, c: "#e3dccf", max: 2000, lh: 1.6 });
   text(L("دانش‌سرا", "Daneshsara"), 540, by, 58, { a: A(1.2), w: 800, c: f.accent });
-  g.save(); g.globalAlpha = A(1.3); g.direction = "ltr"; g.textAlign = "center"; g.font = "500 36px VazL"; g.fillStyle = "#cfc7ba"; g.fillText("maryamjaberi.github.io/daneshsara", 540, by + 72); g.restore();
+  g.save(); g.globalAlpha = A(1.3); g.direction = "ltr"; g.textAlign = "center"; g.font = "600 42px VazL"; g.fillStyle = "#ece5d8"; g.fillText("maryamjaberi.github.io/daneshsara", 540, by + 72); g.restore();
 }
 const FILMS = {};
 /* جای امن یوتوب: پایینِ y=1370 زیر نام کانال و عنوان است و از y=930 به پایین، راستِ x=930 زیر دکمه‌ها.

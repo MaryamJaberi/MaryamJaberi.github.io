@@ -326,12 +326,15 @@ async function renderEpisode(ep, fps = 24) {
   const wavPath = path.join(tmpDir, "audio.wav");
   const chromeProfile = path.join(tmpDir, "chrome-prof");
   fs.mkdirSync(chromeProfile, { recursive: true });
-  buildWav(ep.audio || "felt-piano", dur, wavPath);
+  /* An episode with its own piece plays that file (made by build/films/tracks.py); the shared presets repeat between videos */
+  const own = ep.music && path.resolve(ROOT, "core", ep.music);
+  if (own && !fs.existsSync(own)) throw new Error(`${ep.slug}: music file missing: ${own}`);
+  if (!own) buildWav(ep.audio || "felt-piano", dur, wavPath);
 
   const ff = spawn(FFMPEG, [
     "-v", "error", "-y",
     "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "720x1280", "-r", String(fps), "-i", "-",
-    "-i", wavPath,
+    "-i", own || wavPath,
     "-map", "0:v", "-map", "1:a",
     ...VCODEC, "-pix_fmt", "yuv420p",
     "-c:a", "aac", "-b:a", "128k",

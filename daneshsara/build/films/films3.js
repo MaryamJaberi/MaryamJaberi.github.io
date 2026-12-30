@@ -3,25 +3,49 @@ const night3 = (w = 0) => { bg(mixc("#10172c", "#40567c", w), mixc("#22334d", "#
 const WARM = [[48, 55, 60, 64], [45, 52, 60, 64], [41, 53, 57, 60], [43, 50, 59, 62]], SAD = [[45, 52, 60, 64], [41, 53, 57, 60], [38, 53, 57, 62], [40, 52, 55, 59]];
 const O3 = "#5a2f45", M3 = "#2c6660";
 
-/* دو دعوا: شروع یکسان، پایان متفاوت */
+/* دو دعوا: هر صحنه یک جمله. در خانهٔ اول هر دو عذر می‌خواهند؛ در خانهٔ دوم همیشه همان یک نفر */
+const tagged = (n, x, y, h, a, o) => { person(x, y, h, { a, ...o }); g.save(); g.globalAlpha *= a; g.font = font(44, 750); const w = g.measureText(n).width + 44; g.fillStyle = "rgba(20,16,26,.72)"; rr(x - w / 2, y + 14, w, 66, 33); g.fill(); g.restore(); text(n, x, y + 49, 44, { a, w: 750, sh: 0 }); };
+const topShade = (h = 560) => { const G = g.createLinearGradient(0, 0, 0, h); G.addColorStop(0, "rgba(16,12,20,.72)"); G.addColorStop(1, "rgba(16,12,20,0)"); g.fillStyle = G; g.fillRect(0, 0, W, h); };
+const cuts = (t, S, n) => { const c = 1 - Math.min(P(t, S[n], S[n] + .22), n < S.length - 2 ? 1 - P(t, S[n + 1] - .18, S[n + 1]) : 1); if (c > 0 && t > 1) { g.fillStyle = `rgba(10,8,14,${c * .8})`; g.fillRect(0, 0, W, H); } };
+function sitting(k, lv) {                               // اتاق نشیمن؛ k: ۰ خانهٔ اول (سبز و گرم)، ۱ خانهٔ دوم (بنفش و سرد)
+  bg(mixc(k ? "#231d33" : "#1d2b2c", k ? "#6a5478" : "#8fa07a", lv), mixc(k ? "#2a2238" : "#26302c", k ? "#8b7391" : "#d9c79a", lv));
+  const wd = mixc("#1d1820", k ? "#4c3a52" : "#7d5a3b", .3 + .7 * lv); g.fillStyle = wd; g.fillRect(0, 1240, W, H);
+  if (k) { g.fillStyle = mixc("#15121f", "#2c2a48", lv); rr(120, 600, 230, 290, 10); g.fill(); line([[235, 600], [235, 890]], 8, wd); line([[120, 745], [350, 745]], 8, wd); dot(300, 660, 22, "#dfe3f5", .8); }
+  else { [[150, 620, 150, 190, "#c5533b"], [330, 660, 120, 150, "#e8d29a"]].forEach(([x, y, w, h, c]) => { g.fillStyle = "#4e3726"; rr(x - 10, y - 10, w + 20, h + 20, 6); g.fill(); g.fillStyle = mixc("#2a2a2a", c, .25 + .75 * lv); g.fillRect(x, y, w, h); }); }
+  const sx = k ? 700 : 380, sc = mixc("#1c1824", k ? "#4b4668" : "#b5714a", .25 + .75 * lv), sd = mixc(sc, "#000000", .18); g.fillStyle = sd; rr(sx - 300, 950, 600, 230, 50); g.fill(); g.fillStyle = sc; rr(sx - 270, 1070, 540, 130, 30); g.fill(); g.fillStyle = sd; rr(sx - 340, 1020, 100, 210, 40); g.fill(); rr(sx + 240, 1020, 100, 210, 40); g.fill();
+  const lx = k ? 210 : 880; line([[lx, 1240], [lx, 760]], 12, wd); glow(lx, 720, 420, "#ffcf8a", .55 * lv); g.fillStyle = mixc("#3a3340", "#ffe2a6", lv); g.beginPath(); g.moveTo(lx - 46, 640); g.lineTo(lx + 46, 640); g.lineTo(lx + 88, 760); g.lineTo(lx - 88, 760); g.fill();
+}
+const QN = { col: TEAL, sc: "#cfe5df", hair: "short" }, QL = { col: GOLD, sc: "#fff0cf", hair: "long" }, QA = { col: "#3f4a63", sc: "#aeb6cc", hair: "short" }, QG = { col: RED, hair: "bun" };
 FILMS.quarrel = {
-  T: 33.5, view: [.78, 60, 105], accent: "#ffc27a", coat: TEAL, hair: "short", name: ["دعوا یا کنترل؟", "A fight, or control?"], topic: "psy",
-  def: ["همه دعوا می‌کنند. ببین بعدش چه می‌شود، و آیا همیشه یک نفر کوچک‌تر می‌شود.", "Everyone fights. Watch what comes after, and whether it is always the same person who shrinks."],
-  src: ["پروندهٔ خودشیفتگی و کنترل، ویکی روان‌شناسی", "From the dossier on narcissism and control"],
-  cap: [[.4, 3.4, "دو خانه.\nیک جور دعوا.", "Two homes.\nThe same fight."], [8.2, 11, "حالا ببین\nبعدش چه می‌شود.", "Now watch\nwhat comes after."], [17.6, 21.2, "بالا، هر دو برگشتند.\nپایین، یکی کوچک‌تر شد.", "Above, both came back.\nBelow, one got smaller."], [21.8, 26.6, "یک بار، هر کسی.\nهر بار؟ آن دیگر دعوا نیست.", "Once can happen to anyone.\nEvery time? That's not a fight.", { s: FA ? 76 : 62 }]],
-  music: { ch: SAD, warm: 17, dyn: [[0, .6], [8, .5], [12, .7], [22, .8], [33, .8]] },
-  cues: [[3.8, "low"], [11.6, "warm"], [14.6, "low"], [19, "heart"], [22, "heart"]],
+  T: 45.4, accent: "#ffc27a", coat: RED, name: ["دعوا یا کنترل؟", "A fight, or control?"], topic: "psy",
+  def: ["دعوا برای همه پیش می‌آید. نگاه کن بعدش چه کسی عذر می‌خواهد.", "Everyone fights. Look at who says sorry afterwards."],
+  src: ["پروندهٔ خودشیفتگی و کنترل، ویکی روان‌شناسی. این فقط یک نشانه است، نه تشخیص.", "From the dossier on narcissism and control. One sign, not a diagnosis."],
+  cap: [[.4, 4, "دو خانه.\nدر هر دو دعواست.", "Two homes.\nA fight in each."], [4.6, 8.8, "خانهٔ اول:\nنیما و لیلا دعوا می‌کنند.", "First home:\nNima and Leila fight."], [9.4, 13.8, "بعدش هر دو\nعذرخواهی می‌کنند.", "Afterwards,\nboth say sorry."], [14.4, 18.6, "خانهٔ دوم:\nآرش و نگار دعوا می‌کنند.", "Second home:\nArash and Negar fight."], [19.2, 23.8, "بعدش فقط نگار\nعذرخواهی می‌کند.", "Afterwards,\nonly Negar says sorry."], [24.4, 28.6, "دفعهٔ بعد هم نگار.\nدفعهٔ بعدش هم نگار.", "Next time, Negar again.\nAnd the time after that."], [29.2, 34.4, "دعوا: هر دو کوتاه می‌آیند.\nکنترل: همیشه یک نفر.", "A fight: both give way.\nControl: always the same one.", { s: FA ? 72 : 62 }], [35, 39.4, "از خودت بپرس:\nهمیشه من ببخشید می‌گویم؟", "Ask yourself:\nam I always the one\nwho says sorry?"]],
+  music: { track: "quarrel" }, cues: [],
   draw(t) {
-    bg("#17142a", "#120f1f");
-    const room = (y, lv, f) => { g.save(); rr(70, y, 940, 560, 46); g.clip(); g.fillStyle = mixc("#1b1a2c", "#6b4730", lv); g.fillRect(70, y, 940, 560); glow(540, y + 60, 640, "#ffb765", .6 * lv); g.fillStyle = mixc("#131220", "#3b261d", lv); g.fillRect(70, y + 490, 940, 80); line([[540, y], [540, y + 52]], 6, "#8a6a50"); dot(540, y + 70, 24, mixc("#5a4a50", "#ffe9b8", lv)); f(y + 520); g.restore(); };
-    const fight = env(t, 3.6, 11.4, .5), A = P(t, 11.6, 14), B = P(t, 16.8, 19.2), la = .75 - .5 * fight + .2 * A, lb = .75 - .5 * P(t, 3.6, 4.4) - .12 * B;
-    room(480, la, y => { person(mix(330, 430, A), y, 315, { col: TEAL, hair: "short", dir: 1, lean: .3 * fight, arm: fight > .3 ? [105, -205 - 10 * Math.sin(t * 9)] : A > .5 ? [80, -185] : null, dark: .3 * fight }); person(mix(750, 650, A), y, 315, { col: PLUM, hair: "long", dir: -1, lean: -.3 * fight, arm: fight > .3 ? [-105, -198 - 10 * Math.sin(t * 8 + 1)] : A > .5 ? [-80, -185] : null, dark: .3 * fight }); });
-    room(1100, lb, y => { person(330, y, mix(315, 215, B), { col: RED, dir: 1, lean: .3 * fight * (1 - B), bow: 1.3 * B, arm: fight > .3 && B < .1 ? [105, -205 - 10 * Math.sin(t * 9 + 2)] : null, dark: .3 * fight + .35 * B }); person(740, y, mix(315, 400, B), { col: "#3f4a63", sc: "#8d94a8", hair: "short", dir: -1, lean: -.3 * fight, arm: fight > .3 ? [-105, -198 - 10 * Math.sin(t * 8)] : null, dark: .3 * (1 - lb) }); });
-    const q = { s: 42, max: 400 };
-    bubble(L("چرا گوش نمی‌دهی؟", "Why won't you listen?"), 320, 640, env(t, 4, 7.6), M3, 330, q); bubble(L("تو چرا داد می‌زنی؟", "Why are you shouting?"), 770, 640, env(t, 5.2, 7.8), "#57407a", 750, q);
-    bubble(L("چرا گوش نمی‌دهی؟", "Why won't you listen?"), 320, 1260, env(t, 4.2, 7.6), "#86402f", 330, q); bubble(L("تو چرا داد می‌زنی؟", "Why are you shouting?"), 770, 1260, env(t, 5.4, 7.8), O3, 740, q);
-    bubble(L("حق داشتی. بد گفتم.", "You were right. I said it badly."), 720, 640, env(t, 11.8, 16.8), "#57407a", 660, q);
-    bubble(L("اصلاً تو شروع کردی.", "You're the one who started it."), 740, 1260, env(t, 14.6, 17), O3, 740, q); bubble(L("باشه. ببخشید.", "Okay. I'm sorry."), 300, 1375, env(t, 17.6, 21), "#6b4a48", 330, q);
+    const S = [0, 4.3, 9.1, 14.1, 18.9, 24.1, 28.9, 34.7, 99], n = S.findIndex((s, i) => t < S[i + 1]), u = t - S[n], sw = Math.sin(t * 7) * 10, q = { s: 54, max: 520 };
+    const pair = (A, B, na, nb, oa = {}, ob = {}, ha = 560, hb = 560, xa = 300, xb = 760) => { tagged(na, xa, 1250, ha, 1, { ...A, dir: 1, ...oa }); tagged(nb, xb, 1250, hb, 1, { ...B, dir: -1, ...ob }); };
+    const Ni = L("نیما", "Nima"), Le = L("لیلا", "Leila"), Ar = L("آرش", "Arash"), Ne = L("نگار", "Negar"), hot = { lean: .3, arm: [120, -505 + sw] }, hot2 = { lean: -.3, arm: [-120, -505 - sw] };
+    if (n === 0) {                                       // دو خانه در شب، از هر پنجره صدای دعوا
+      bg("#111830", "#2b2f55"); stars(t, .7); dot(540, 620, 46, "#f2ead0"); hill(1180, 20, 2, "#1a2138"); [[300, "#7d6a4a"], [780, "#5a4a72"]].forEach(([x, c], i) => { house(x, 1240, 3.4, c, .9 + .1 * Math.sin(t * 13 + i * 2)); const k = P(t, .5 + i * .5, .9 + i * .5); for (let j = -1; j < 2; j++) line([[x + j * 70, 690 - Math.abs(j) * -24], [x + j * 105 + (j ? 0 : Math.sin(t * 8) * 6), 610 - Math.abs(j) * -40 - 8 * Math.sin(t * 9 + j)]], 13, "#ff9d6b", k); });
+    } else if (n === 1) {
+      sitting(0, .45); pair(QN, QL, Ni, Le, hot, hot2); bubble(L("باز دیر آمدی!", "You're late again!"), 760, 624, env(t, 5, 9), "#8a5a1e", 740, q); bubble(L("تو هم زنگ نزدی!", "You didn't call!"), 280, 624, env(t, 6.2, 9), M3, 300, q);
+    } else if (n === 2) {
+      const k = P(t, 9.6, 11); sitting(0, .5 + .5 * k); pair(QN, QL, Ni, Le, { arm: k > .4 ? [150, -330] : null, bow: .5 * env(t, 9.6, 11.6) }, { arm: k > .4 ? [-150, -330] : null, bow: .5 * env(t, 11.4, 13.4) }, 560, 560, mix(300, 380, k), mix(760, 690, k));
+      bubble(L("ببخشید که دیر کردم.", "Sorry I was late."), 300, 624, env(t, 9.8, 11.7, .3), M3, 380, q); bubble(L("من هم داد زدم، ببخشید.", "Sorry I shouted."), 740, 624, env(t, 11.7, 14, .3), "#8a5a1e", 690, { s: 54, max: 700 });
+    } else if (n === 3) {
+      sitting(1, .45); pair(QA, QG, Ar, Ne, hot, hot2); bubble(L("باز دیر آمدی!", "You're late again!"), 290, 624, env(t, 14.8, 18.8), "#2f3850", 300, q); bubble(L("تو هم زنگ نزدی!", "You didn't call!"), 770, 624, env(t, 16, 18.8), "#86402f", 740, q);
+    } else if (n === 4) {
+      const k = P(t, 19.4, 20.6); sitting(1, .4); pair(QA, QG, Ar, Ne, { arm: t > 21.6 ? [195, -390 + sw * .6] : null }, { bow: 1.2 * k }, 600, mix(560, 480, k));
+      bubble(L("ببخشید، تقصیر من بود.", "Sorry, it was my fault."), 740, 700, env(t, 19.6, 21.7, .3), "#86402f", 760, q); bubble(L("بله، تقصیر توست.", "Yes, it was."), 330, 604, env(t, 21.7, 24, .3), "#2f3850", 300, q);
+    } else if (n === 5) {                                // سه بار، سه روز: نگار هر بار کوچک‌تر
+      bg("#1d1830", "#2c2340"); [L("شنبه", "Saturday"), L("سه‌شنبه", "Tuesday"), L("جمعه", "Friday")].forEach((d, i) => { const a = P(t, 24.3 + i * 1.1, 24.7 + i * 1.1), y = 500 + i * 282; if (!a) return; g.save(); g.globalAlpha = a; rr(80, y, 840, 262, 30); g.fillStyle = "#4b3d5c"; g.fill(); g.clip(); g.fillStyle = "#33283f"; g.fillRect(80, y + 222, 840, 60); person(250, y + 240, 218 + i * 6, { ...QA, dir: 1 }); person(500, y + 240, 190 - i * 34, { ...QG, dir: -1, bow: 1.2 }); g.restore(); text(d, 790, y + 72, 50, { a, c: "#ffd9a0", w: 800, sh: 0 }); bubble(L("ببخشید", "Sorry"), 760, y + 206, a, "#86402f", 590, { s: 50 }); });
+    } else if (n === 6) {                                // کنار هم: دو نفر هم‌قد / یکی بزرگ، یکی کوچک
+      bg("#20202f", "#2c2436"); [[70, "#4f6a58", "#ffd58a"], [500, "#4a3a5c", "#c9a0d8"]].forEach(([x, c, k], i) => { const a = P(t, 29.1 + i * 1.6, 29.6 + i * 1.6); g.save(); g.globalAlpha = a; g.fillStyle = c; rr(x, 560, 410, 760, 40); g.fill(); g.restore(); glow(x + 205, 980, 330, k, .22 * a); text(i ? L("کنترل", "Control") : L("دعوا", "A fight"), x + 205, 640, 70, { a, w: 850, c: k }); if (i) { person(x + 130, 1270, 500, { ...QA, a, dir: 1, arm: [150, -330 + sw * .5] }); person(x + 315, 1270, 230, { ...QG, a, dir: -1, bow: 1.3 }); } else { person(x + 115, 1270, 420, { ...QN, a, dir: 1, arm: [88, -245] }); person(x + 295, 1270, 420, { ...QL, a, dir: -1, arm: [-88, -245] }); } });
+    } else {                                             // نگار تنها، روبه‌روی آینه
+      sitting(1, .75); g.fillStyle = "#c9a56a"; rr(500, 600, 370, 640, 185); g.fill(); g.fillStyle = "#b9c6dc"; rr(520, 620, 330, 620, 165); g.fill(); g.save(); rr(520, 620, 330, 620, 165); g.clip(); g.fillStyle = "#97a4c0"; g.fillRect(500, 1150, 400, 100); person(690, 1245, 530, { ...QG, dir: -1 }); g.restore(); person(290, 1250, 560, { ...QG, dir: 1, arm: t > 36.4 ? [110, -350] : null });
+    }
+    if (n && n !== 5 && n !== 6) topShade(); cuts(t, S, n);
   }
 };
 
@@ -84,23 +108,39 @@ FILMS.roles = {
   }
 };
 
-/* سکوی «از همه بهتر» در برابر گرمای بی‌شرط */
+/* دو بچه، دو نمره: «تو از همه بهتری» بچه را می‌ترساند؛ «دوستت دارم، چه ۲۰ چه ۱۴» نه */
+const PS = { col: GOLD, sc: "#fff0cf", hair: "short" }, PR = { col: TEAL, sc: "#cfe5df", hair: "bun" }, PM = { col: PLUM, sc: "#efd9f2", hair: "long" }, PB = { col: RED, sc: "#f5dfae", hair: "short" };
+const G20 = L("۲۰", "A"), G14 = L("۱۴", "C");
+function sheet(x, y, w, gr, col, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = "rgba(0,0,0,.2)"; rr(-w / 2 + 6, -w * .65 + 8, w, w * 1.3, w * .05); g.fill(); g.fillStyle = "#fffaf0"; rr(-w / 2, -w * .65, w, w * 1.3, w * .05); g.fill(); for (let i = 0; i < 4; i++) line([[-w * .36, w * (.12 + i * .13)], [w * (i % 2 ? .2 : .36), w * (.12 + i * .13)]], w * .022, "#c9c0b0"); g.restore(); g.save(); g.translate(x, y); g.rotate(rot); text(gr, 0, -w * .24, w * .46, { c: col, w: 900, sh: 0 }); g.lineWidth = w * .03; g.strokeStyle = col; g.beginPath(); g.ellipse(0, -w * .25, w * .34, w * .27, 0, 0, 7); g.stroke(); g.restore(); }
+function kidroom(top, bot, fl) { bg(top, bot); g.fillStyle = fl; g.fillRect(0, 1240, W, H); g.fillStyle = "rgba(255,255,255,.10)"; for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) { g.beginPath(); g.arc(60 + i * 125 + (j % 2) * 62, 600 + j * 115, 9, 0, 7); g.fill(); } }
 FILMS.pedestal = {
-  T: 35.5, view: [.85, 40, -110], accent: "#f3c667", coat: GOLD, hair: "short", name: ["ستایش یا گرما؟", "Praise or warmth?"], topic: "psy",
-  def: ["«تو از همه بهتری» با «دوستت دارم» یکی نیست.", "“You're better than everyone” is not the same as “I love you”."],
-  src: ["بروملمن و همکاران، ۲۰۱۵، پژوهش طولی روی ۵۶۵ کودک. این یک عامل است، نه همهٔ ماجرا.", "Brummelman et al., 2015, a longitudinal study of 565 children. One factor, not the whole story."],
-  cap: [[.4, 3.2, "دو کودک.\nدو جور دوست داشتن.", "Two children.\nTwo ways of being loved."], [9.8, 13, "هر بار بالاتر.\nهر بار تنهاتر.", "Higher each time.\nLonelier each time."], [13.5, 16.6, "و حالا می‌ترسد\nپایین بیفتد.", "And now they are\nafraid of falling."], [23.8, 28.6, "به‌جای «تو بهترینی» بگو:\n«دوستت دارم،\nحتی وقتی نشد.»", "One must always be above.\nThe other can simply be."]],
-  music: { ch: WARM, warm: 17.4, dyn: [[0, .6], [13, .4], [18, .9], [35, .8]] },
-  cues: [[4, "pop"], [6, "pop"], [8, "pop"], [13.8, "low"], [15, "heart"], [18.2, "thump"], [20, "warm"], [22, "chime"]],
+  T: 44.6, accent: "#f3c667", coat: TEAL, hair: "bun", ns: 80, name: ["دوستت دارم، حتی با ۱۴", "Loved, even with a C"], topic: "psy",
+  def: ["بچه‌ای که فقط برای «بهترین بودن» تشویق شود، از اشتباه می‌ترسد.", "A child praised only for being the best learns to fear mistakes."],
+  src: ["بروملمن و همکاران، ۲۰۱۵، پژوهش روی ۵۶۵ کودک. قصهٔ نمره مثال ماست؛ این یک عامل است، نه همهٔ ماجرا.", "Brummelman et al., 2015, 565 children. The grades are our example; one factor, not the whole story."],
+  cap: [[.4, 4, "سام در امتحان\n۲۰ گرفته.", "Sam got an A\nin the test."], [4.6, 9, "مادرش می‌گوید:\n«تو از همه بهتری!»", "His mother says:\n“You're better than everyone!”", { s: FA ? 76 : 62 }], [9.6, 13, "امتحان بعدی،\nسام ۱۴ می‌گیرد.", "Next test,\nSam gets a C."], [13.6, 18.4, "می‌ترسد.\nبرگه را قایم می‌کند.", "He is scared.\nHe hides the paper."], [19, 22.8, "رها هم ۱۴ گرفته.\nولی قایمش نمی‌کند.", "Raha got a C too.\nBut she doesn't hide it."], [23.4, 28, "چون پدرش\nهمیشه این را می‌گوید:", "Because her father\nalways says this:"], [28.6, 32.6, "پس با هم می‌نشینند\nو تمرین می‌کنند.", "So they sit down\nand practise together."], [33.2, 38.6, "به‌جای «تو از همه بهتری»\nبگو «دوستت دارم،\nحتی وقتی نشد».", "Instead of “you're the best”\nsay “I love you,\neven when it didn't work”.", { s: FA ? 70 : 60 }]],
+  music: { track: "pedestal" }, cues: [],
   draw(t) {
-    const sc = P(t, 17, 17.8), end = P(t, 23.2, 24.6), up = .34 * P(t, 4.4, 5.4) + .33 * P(t, 6.4, 7.4) + .33 * P(t, 8.4, 9.6), w = Math.max(sc * .8, 0); night3(w); hill(1500, 18, 2, mixc("#1a2740", "#8a7a92", w)); hill(1620, 10, 1, mixc("#111a2b", "#4d5a70", w));
-    const kid = (x, k) => { const h = 560 * up, sh = Math.sin(t * 16) * 5 * P(t, 13.6, 14.4), y = 1640 - h; g.save(); g.globalAlpha *= k; for (let i = 0; i < Math.ceil(h / 62); i++) { const by = 1640 - i * 62, bh = Math.min(62, h - i * 62); g.fillStyle = i % 2 ? "#c99a45" : "#e0b45a"; g.fillRect(x - 92 + Math.sin(i * 2.1) * 8 + sh * i / 9, by - bh, 184, bh - 3); } g.restore();
-      person(x + sh, y, 270, { a: k, col: GOLD, hair: "short", dir: 1, bow: P(t, 13.4, 14.4) * .9, light: null, dark: .15 * (1 - w) }); glow(x, y - 230, 190, "#ffdc7a", .5 * up * k * (1 - .5 * P(t, 13.5, 15))); };
-    const k1 = 1 - sc + end; kid(mix(540, 290, end), cl(k1));
-    if (t < 17.8) { person(870, 1650, 430, { a: 1 - sc, col: PLUM, hair: "long", dir: -1, arm: up < 1 || t < 10 ? [-120, -330] : null }); [[150, RED, "bun"], [270, TEAL, "short"]].forEach(([x, c, h], i) => person(x - 90 * up, 1650, 235, { a: (1 - sc) * (1 - .55 * up), col: c, hair: h, dir: 1, dark: .5 * up })); }
-    const q = { s: 48, max: 300 }; [["تو از همه باهوش‌تری.", "You're the smartest of all."], ["تو با بقیه فرق داری.", "You're not like the others."], ["حق تو بیشتر است.", "You deserve more than them."]].forEach((b, i) => bubble(L(...b), 850, 1130, env(t, 3.8 + i * 2, 5.7 + i * 2, .3), "#6a4a7c", 850, q));
-    if (sc) { const f = env(t, 18, 20.6, .35), by = 1650, x = mix(480, 740, end); person(x, by, 270, { a: sc, col: TEAL, hair: "bun", dir: 1, sit: f, bow: f * 1.2, light: null }); person(x + 180, by, 430, { a: sc, col: RED, hair: "short", dir: -1, lean: -.25 * f, arm: t > 19.4 ? [-120, -235] : null }); glow(x + 60, 1420, 420, "#ffd08a", .2 * P(t, 20, 22)); }
-    bubble(L("نشد؟ عیبی ندارد. من کنارت هستم.", "It didn't work? That's okay. I'm here."), 640, 1130, env(t, 19.8, 23.2), "#86402f", 660, { s: 48, max: 460 });
+    const S = [0, 4.3, 9.3, 13.3, 18.7, 23.1, 28.3, 32.9, 99], n = S.findIndex((s, i) => t < S[i + 1]), sw = Math.sin(t * 5) * 8, q = { s: 56, max: 640 }, Sa = L("سام", "Sam"), Ra = L("رها", "Raha");
+    if (n === 0) {
+      kidroom("#e0a24e", "#f3cf8a", "#a8693a"); glow(540, 850, 520, "#fff2c4", .3); tagged(Sa, 420, 1250, 560, 1, { ...PS, dir: 1, arm: [190, -470 + sw] }); sheet(690, 700 + sw, 250, G20, "#2f8a52", .08);
+    } else if (n === 1) {                                // سکو بالا می‌رود، بقیه کوچک و پایین می‌مانند
+      kidroom("#d99845", "#efc67c", "#a8693a"); const k = P(t, 5.4, 7.6), h = 330 * k; [[90, OLIVE, "bun"], [215, SLATE, "short"]].forEach(([x, c, r]) => person(x, 1250, 300 - 70 * k, { col: c, hair: r, dir: 1, dark: .35 * k })); for (let y = 0; y < h; y += 66) { g.fillStyle = (y / 66) % 2 ? "#8b4f7c" : "#a5659a"; const b = Math.min(66, h - y); g.fillRect(350 - 4 * (y / 66), 1250 - y - b, 220 + 8 * (y / 66), b - 3); } tagged(L("مامان", "Mum"), 790, 1250, 600, 1, { ...PM, dir: -1, arm: [-180, -480 + sw] }); person(460, 1250 - h, 330, { ...PS, dir: 1 }); bubble(L("تو از همه بهتری!", "You're better than everyone!"), 720, 604, env(t, 4.8, 9.2), "#6a3f78", 770, FA ? q : { s: 48, max: 760 });
+    } else if (n === 2) {                                // نمای نزدیک برگه
+      bg("#5d6b86", "#39435c"); g.fillStyle = "#6f4b34"; g.fillRect(0, 860, W, H); g.fillStyle = "#80583e"; for (let y = 900; y < H; y += 130) g.fillRect(0, y, W, 6); const k = P(t, 9.4, 10.1); sheet(500, 920 + (1 - k) * 500, 560, G14, "#c0402e", -.05); line([[800, 1180], [890, 960]], 22, "#d9a441"); line([[794, 1196], [800, 1180]], 12, "#2b2b2b");
+    } else if (n === 3) {                                // شب، برگه زیر تخت
+      bg("#141a30", "#232a48"); g.fillStyle = "#11162a"; g.fillRect(0, 1240, W, H); g.fillStyle = "#31406b"; rr(110, 600, 220, 260, 12); g.fill(); dot(270, 670, 30, "#f0ead0"); g.fillStyle = "#4a3350"; rr(480, 1010, 470, 120, 24); g.fill(); g.fillStyle = "#6f5478"; rr(470, 960, 480, 90, 34); g.fill(); g.fillStyle = "#d9d3e6"; rr(790, 910, 140, 80, 30); g.fill(); line([[495, 1120], [495, 1245]], 22, "#4a3350"); line([[925, 1120], [925, 1245]], 22, "#4a3350"); const k = P(t, 14.2, 16.2); sheet(mix(420, 640, k), mix(1090, 1185, k), 120, G14, "#c0402e", mix(0, 1.3, k)); tagged(Sa, 290, 1250, 500, 1, { ...PS, dir: 1, bow: 1.2, lean: .25 * k, arm: [150, mix(-220, -150, k)], dark: .25 });
+      bubble(L("اگر بهترین نباشم، چه؟", "What if I'm not the best?"), 420, 660, env(t, 15.4, 18.6), "#4b4a78", 300, q);
+    } else if (n === 4) {
+      kidroom("#7fb0a4", "#cfe0c4", "#7d5a3b"); tagged(Ra, 330, 1250, 480, 1, { ...PR, dir: 1, arm: [165, -330 + sw] }); sheet(545, 880 + sw, 190, G14, "#c0402e", .06); tagged(L("بابا", "Dad"), 790, 1250, 620, 1, { ...PB, dir: -1, bow: .7 }); bubble(L("بابا، ۱۴ شدم.", "Dad, I got a C."), 330, 700, env(t, 19.6, 23), M3, 330, q);
+    } else if (n === 5) {                                // بابا هم‌قد رها می‌نشیند
+      kidroom("#e3a56e", "#f6d9a6", "#8a5a3c"); glow(520, 1000, 560, "#fff0c0", .4); tagged(Ra, 390, 1250, 480, 1, { ...PR, dir: 1, arm: [120, -290] }); tagged(L("بابا", "Dad"), 650, 1250, 600, 1, { ...PB, dir: -1, sit: 1, bow: .5, arm: [-160, -330] }); bubble(L("دوستت دارم، چه ۲۰ بگیری چه ۱۴.", "I love you, whether it's an A or a C."), 540, 745, env(t, 24, 28.2), "#86402f", 640, { s: 60, max: 620 });
+    } else if (n === 6) {
+      kidroom("#4e5f86", "#8f8fae", "#4d3b3a"); glow(540, 900, 560, "#ffd98a", .6); person(300, 1290, 520, { ...PR, dir: 1, sit: 1, bow: .8 }); person(790, 1290, 600, { ...PB, dir: -1, sit: 1, bow: .7 }); g.fillStyle = "#8a5a3c"; rr(130, 1130, 800, 46, 16); g.fill(); g.fillRect(180, 1170, 34, 190); g.fillRect(850, 1170, 34, 190); g.save(); g.translate(540, 1112); g.scale(1, .3); sheet(0, 0, 210, G14, "#c0402e"); g.restore(); line([[600, 1118], [650 + sw, 1030]], 13, "#d9a441"); line([[420, 1130], [420, 960]], 12, "#3b2f36"); g.fillStyle = "#ffe2a6"; g.beginPath(); g.moveTo(370, 900); g.lineTo(470, 900); g.lineTo(505, 980); g.lineTo(335, 980); g.fill(); bubble(L("کجایش سخت بود؟", "Which part was hard?"), 720, 640, env(t, 29.2, 32.7), "#86402f", 780, q);
+    } else {                                             // سام هم حالا برگه‌اش را نشان می‌دهد
+      kidroom("#e9b06a", "#f8dfae", "#8a5a3c"); glow(500, 950, 620, "#fff4cf", .5); const k = P(t, 33.2, 35); person(660, 1250, 560, { ...PM, dir: -1, sit: 1, bow: .5, arm: [-170, -300] }); person(mix(250, 390, k), 1250, 440, { ...PS, dir: 1, walk: k < 1 ? t : 0, arm: [110, -270] }); sheet(mix(370, 510, k), 1010, 120, G14, "#c0402e", .05);
+      bubble(L("دوستت دارم.", "I love you."), 640, 800, env(t, 35.2, 38.8), "#6a3f78", 670, { s: 60, max: 620 });
+    }
+    topShade(n === 7 ? 980 : 640); cuts(t, S, n);
   }
 };
 
