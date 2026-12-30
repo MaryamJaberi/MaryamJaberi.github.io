@@ -180,6 +180,35 @@ def good_enough(T):
     for i, m in enumerate((62, 65, 69, 67, 65, 64, 62)): s(33.0 + .72 * i, m, .44 - .02 * i, -.15 + .05 * i, 4)
     for t, m in ((33.0, 38), (35.2, 34), (36.6, 45), (37.4, 38)): b(t, m, .5)
     s(37.5, 69, .26, .3, 3); M.put(pad((50, 57, 62), 10, .2, 4), 30.6, .10, 0, .8); return M, dict(room=2.8, end=2.0)
-TRACKS = {"good-enough": (good_enough, 40.6), "fair-cake": (fair_cake, 40.4), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
+def handclap(seed, g=1.):
+    r = np.random.default_rng(seed); n = int(.16 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for d, k in ((0, .6), (.009, .5), (.019, 1)): i = int(d * SR); x[i:] += flt(r.standard_normal(n), 700 + r.uniform(0, 300), 2600)[:n - i] * np.exp(-t[:n - i] * (45 if k == 1 else 160)) * k
+    return fade(x * 1.6 * g, .001, .03)
+def clap(T):
+    """کف زدن واقعی قصه: ث ۱۳ یک نفر، ث ۱۷ دو و سه نفر، ث ۲۱ همهٔ سالن. بار دوم (ث ۲۹) یک نفر، تنها، و خاموش. زیرش گیتار آرام."""
+    M = Mix(T, "clap"); r = M.rng; st = lambda t, m, v=.5, p=0, d=2.4: M.put(nylon(m, v, d, int(t * 40)), t + M.h(.01), .5, p, .6)
+    def hands(a, b, who, g=.3, slow=0):
+        for w in who:
+            t = a + r.uniform(0, .12); per = .46 + r.uniform(-.05, .05); pan = r.uniform(-.8, .8) if w else -.2
+            while t < b: M.put(handclap(w * 97 + int(t * 9)), t, g * r.uniform(.75, 1), pan, .5); t += per * (1 + r.uniform(-.06, .06)); per *= 1 + slow
+    def arp(t, b, u, v=.45): st(t, b, .55, -.3, 3.2); [st(t + .5 * (j + 1), m, v, -.1 + .14 * j) for j, m in enumerate(u)]
+    for t, b, u in ((.3, 50, (57, 62, 64)), (4.4, 47, (54, 59, 62)), (8.9, 43, (55, 59, 62)), (24.6, 50, (57, 62, 64)), (33.7, 47, (54, 59, 62)), (37.8, 43, (55, 59, 66)), (40.2, 45, (57, 61, 64))): arp(t, b, u)
+    hands(13.5, 21, (0,), .34); hands(16.9, 21, (1,), .3); hands(19.0, 21, (2,), .3); hands(21.1, 24.2, range(26), .13)
+    for t, b, u in ((13.4, 50, (57, 62, 66)), (16.7, 43, (55, 59, 62)), (18.8, 45, (57, 61, 64)), (21.2, 50, (57, 62, 66, 69, 74))): arp(t, b, u, .55)
+    M.put(pad((50, 57, 62, 66), 4.5, .25, 2), 20.6, .2, 0, .7); hands(29.5, 32.6, (0,), .32, .17)
+    for t, b, u in ((42.6, 50, (57, 62, 66)), (44.9, 43, (55, 59, 62)), (47.6, 45, (57, 61, 64)), (49.7, 50, (57, 62, 66, 69)), (52.6, 50, (57, 62, 66))): arp(t, b, u, .5)
+    hands(43.0, 47.2, (0,), .2); hands(45.0, 47.2, (1,), .18); M.put(pad((50, 57, 62), 13, .15, 4), 42, .1, 0, .7); return M, dict(room=2.2, end=2.4)
+def ladder(T):
+    """کالیمبای گرم. فردا می‌رود (ث ۳٫۶): نغمه نیمه‌کاره می‌ماند. ده سال می‌ماند (ث ۱۳٫۴): همان نغمه رفت و برگشت دارد؛ یک صدا می‌پرسد، دیگری جواب می‌دهد."""
+    M = Mix(T, "ladder"); k = lambda t, m, v=.5, p=0: (M.put(box(m, v, 2.2), t + M.h(.012), .42, p, .6), M.put(harp(m, v * .7, 2.2, int(m)), t, .3, p, .5)); lo = lambda t, m, v=.5: M.put(nylon(m, v, 3.2, int(t)), t + M.h(.01), .5, -.1, .5)
+    q, a = (67, 69, 72, 71), (72, 71, 69, 67)
+    lo(.3, 48); [k(.5 + i * .42, m, .5, -.35) for i, m in enumerate(q)]; lo(2.1, 52)
+    for t, b, ms in ((3.8, 45, (64, 67, 69)), (6.4, 41, (65, 69, 67)), (9.0, 38, (65, 64, 62)), (11.3, 40, (59, 64))): lo(t, b, .55); [k(t + .4 + i * .5, m, .4 - i * .06, -.35) for i, m in enumerate(ms)]
+    ch = (48, 53, 43, 48, 45, 53, 43, 48)
+    for i in range(8):
+        t = 13.5 + i * 4.4; b = ch[i]; s = (0, 5, -5 + 12, 0, -3, 5, 7, 0)[i]; s = s - 12 if s > 5 else s; lo(t, b, .55); lo(t + 1.1, b + 7, .35); lo(t + 2.2, b + 12, .38); lo(t + 3.3, b + 7, .32)
+        sc = {48: (67, 69, 72, 76), 53: (65, 69, 72, 77), 43: (67, 71, 74, 71), 45: (64, 69, 72, 76)}[b]; [k(t + .1 + j * .5, m, .48, -.4) for j, m in enumerate(sc[:3])]; [k(t + 2.3 + j * .5, m, .44, .4) for j, m in enumerate((sc[3], sc[2], sc[1]))]
+    lo(48.8, 48, .5); [k(49 + i * .3, m, .4, -.2 + i * .15) for i, m in enumerate((60, 64, 67, 72))]; M.put(pad((60, 64, 67), 20, .2, 6), 30, .08, 0, .7); return M, dict(room=2.0, end=2.4)
+TRACKS = {"clap": (clap, 55.5), "ladder": (ladder, 52), "good-enough": (good_enough, 40.6), "fair-cake": (fair_cake, 40.4), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
 def make(name, path, T=None): fn, d = TRACKS[name]; M, o = fn(T or d); M.out(path, **o)
 if __name__ == "__main__": make(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else None)
