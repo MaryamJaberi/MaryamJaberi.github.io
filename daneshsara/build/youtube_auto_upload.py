@@ -13,8 +13,12 @@ Commands:
   python daneshsara/build/youtube_auto_upload.py --sync-description crowd --apply  # Write it to YouTube
   python daneshsara/build/youtube_auto_upload.py --replace                         # List scheduled videos (not public yet) whose text sits under YouTube's buttons
   python daneshsara/build/youtube_auto_upload.py --replace --apply                 # Upload the corrected file, check it, then delete the old video
+
+Nothing reaches YouTube (upload, schedule or replacement) before Maryam has approved that exact file in the command room.
+The approval is checked by video-standards/upload_gate.mjs in the private repo solonovate-studio, which must be cloned
+next to this repo (or set SOLONOVATE_STUDIO to its folder). No folder, no answer or any other error means: not approved.
 """
-import argparse, datetime, http.server, json, os, socketserver, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
+import argparse, datetime, hashlib, http.server, json, os, socketserver, subprocess, sys, time, urllib.error, urllib.parse, urllib.request, webbrowser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_DS = os.path.abspath(os.path.join(HERE, ".."))
@@ -35,6 +39,36 @@ SCOPES = [
 def mp4_of(item):
     """A second upload of the same film ("rereleaseOf") has its own slug but uses the first one's file."""
     return os.path.join(FILM_DIR, f"{item.get('file') or item['slug']}-fa.mp4")
+
+class NotApproved(RuntimeError):
+    pass
+
+def gate_path():
+    repo = os.path.abspath(os.path.join(REPO_DS, ".."))
+    roots = [os.environ.get("SOLONOVATE_STUDIO", ""), os.path.join(repo, "..", "solonovate-studio"), os.path.join(repo, "..", "Solonovate-studio")]
+    return next((g for g in (os.path.join(x, "video-standards", "upload_gate.mjs") for x in roots if x) if os.path.isfile(g)), None)
+
+def approval(item, mp4_path):
+    """(True, message) only if Maryam approved this exact file in the command room. Everything else is a no."""
+    gate = gate_path()
+    if not gate:
+        return False, "NOT_APPROVED NO_GATE: solonovate-studio was not found next to this repo. Clone it or run git pull there."
+    try:
+        run = subprocess.run(["node", gate, "daneshsara", item["slug"], os.path.abspath(mp4_path)],
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
+    except (OSError, subprocess.SubprocessError) as e:
+        return False, f"NOT_APPROVED GATE_ERROR: {e}"
+    ok = run.returncode == 0 and run.stdout.startswith("APPROVED ")
+    return ok, (run.stdout if ok else run.stderr or run.stdout or "NOT_APPROVED: no answer from the gate").strip()
+
+def require_approval(item, mp4_path):
+    ok, msg = approval(item, mp4_path)
+    if not ok:
+        raise NotApproved(msg)
+    return msg
+
+def sha_of(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 def load_client_config():
     if not os.path.exists(CLIENT_SECRET_PATH):
@@ -165,7 +199,42 @@ def verify_channel(access_token):
     sn = c.get("snippet", {})
     return f"{sn.get('title')} ({sn.get('customUrl')}) [id={c.get('id')}]"
 
+def release(access_token, mp4_path, item, privacy="public", publish_at=""):
+    """Publish or schedule an approved film. If this exact file already sits on YouTube as a private video, only its
+    status changes; otherwise it is uploaded, and an older private copy stays where it is (nothing is deleted here)."""
+    vid = item.get("youtubeVideoId")
+    if not vid:
+        return upload_mp4(access_token, mp4_path, item, privacy, publish_at)
+    require_approval(item, mp4_path)
+    live = video_state(access_token, vid)
+    st = (live or {}).get("status") or {}
+    if st.get("privacyStatus") == "public" or st.get("publishAt"):
+        raise RuntimeError(f"{item['slug']}: {vid} is already public or scheduled on YouTube. Fix the queue first; nothing was uploaded.")
+    if not live or item.get("uploadedSha256") != sha_of(mp4_path):
+        res = upload_mp4(access_token, mp4_path, item, privacy, publish_at)
+        if live and res.get("id"):
+            item.setdefault("oldPrivateIds", []).append(vid)
+        return res
+    new = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia") if k in st}
+    new["privacyStatus"] = "private" if publish_at else privacy
+    if publish_at:
+        new["publishAt"] = publish_at
+    _, _, res = http_json("https://www.googleapis.com/youtube/v3/videos?part=status", data={"id": vid, "status": new},
+                          headers={"Authorization": f"Bearer {access_token}"}, method="PUT")
+    return res
+
+def mark_released(item, vid, mp4_path, publish_at=""):
+    if publish_at:
+        item["status"], item["scheduledFor"] = "scheduled", publish_at
+    else:
+        item["status"], item["publishedAt"] = "published", datetime.datetime.now(datetime.timezone.utc).isoformat()
+    item["youtubeVideoId"], item["youtubeUrl"] = vid, f"https://youtube.com/shorts/{vid}"
+    item["layout"], item["uploadedSha256"] = LAYOUT, sha_of(mp4_path)
+    for k in ("onYoutube", "holdReason", "wasScheduledFor"):
+        item.pop(k, None)
+
 def upload_mp4(access_token, mp4_path, item, privacy="public", publish_at=""):
+    print("GATE:", require_approval(item, mp4_path))
     file_size = os.path.getsize(mp4_path)
     status_obj = {
         "privacyStatus": "private" if publish_at else privacy,
@@ -256,17 +325,22 @@ def sync_description(access_token, item, apply=False):
         http_json(url, data={"id": vid, "snippet": new}, headers=auth, method="PUT")
         print(f"DESCRIPTION_UPDATED: https://youtube.com/shorts/{vid}")
 
+_approved = {}                     # one gate answer per slug and run, only for choosing; every upload asks again
+
 def pick_next(queue_data, want_slug=None, exclude_slugs=None, lens=None):
-    """First ready video in queue order. With lens, prefer that lens. Videos waiting for Maryam's review are never picked."""
+    """First ready video in queue order that Maryam has approved. With lens, prefer that lens."""
     exclude = set(exclude_slugs or ())
     ready = []
     for it in queue_data.get("items", []):
         if want_slug:
             if it.get("slug") == want_slug:
                 return it
-        elif it.get("status") == "queued" and it.get("readyMp4") and not it.get("awaitingReview") and it.get("slug") not in exclude:
+        elif it.get("status") == "queued" and it.get("readyMp4") and it.get("slug") not in exclude:
             if os.path.exists(mp4_of(it)):
-                ready.append(it)
+                if it["slug"] not in _approved:
+                    _approved[it["slug"]] = approval(it, mp4_of(it))[0]
+                if _approved[it["slug"]]:
+                    ready.append(it)
     return next((it for it in ready if it.get("lens") == lens), ready[0] if ready else None)
 
 def wanted_lens(slot, taken):
@@ -326,6 +400,8 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
         print(f"BUFFER_FULL: All slots for the next {buffer_days} days ({slots_per_day}/day) are already scheduled!")
         return
 
+    if not gate_path():
+        raise SystemExit(approval({"slug": "-"}, "-")[1])
     token = get_access_token()
     ch = verify_channel(token)
     print(f"Channel verified: {ch}")
@@ -341,6 +417,9 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
         taken.append((datetime.datetime.fromisoformat(slot.replace("Z", "+00:00")), it.get("lens")))
         planned.append((slot, it))
 
+    if not planned:
+        print("NOTHING_APPROVED: no waiting video has Maryam's approval yet. Leave the slots empty.")
+        return
     for slot, it in planned:
         mp4_path = mp4_of(it)
         mb = round(os.path.getsize(mp4_path) / 1024 / 1024, 2)
@@ -355,7 +434,10 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
     for slot, it in planned:
         mp4_path = mp4_of(it)
         try:
-            res = upload_mp4(token, mp4_path, it, privacy="private", publish_at=slot)
+            res = release(token, mp4_path, it, privacy="private", publish_at=slot)
+        except NotApproved as e:
+            print(f"SKIP {it['slug']}: {e}")
+            continue
         except RuntimeError as e:
             msg = str(e)
             if "quotaExceeded" in msg or "uploadLimitExceeded" in msg or "HTTP 429" in msg:
@@ -368,18 +450,14 @@ def run_fill_buffer(q, buffer_days, slots_per_day, max_uploads, dry_run):
         short_url = f"https://youtube.com/shorts/{vid}"
         print(f"SCHEDULED_OK: {it['slug']} -> {short_url} for {slot}")
 
-        if it.get("playlistId"):
+        if it.get("playlistId") and vid != it.get("youtubeVideoId"):
             try:
                 add_to_playlist(token, it["playlistId"], vid)
                 print(f"  PLAYLIST_ADDED: {it.get('playlistTitle')} ({it['playlistId']})")
             except Exception as ex:
                 print(f"  WARN_PLAYLIST: {ex}")
 
-        it["status"] = "scheduled"
-        it["scheduledFor"] = slot
-        it["youtubeVideoId"] = vid
-        it["layout"] = LAYOUT
-        it["youtubeUrl"] = short_url
+        mark_released(it, vid, mp4_path, slot)
         save_queue(q)
         uploaded += 1
 
@@ -406,6 +484,11 @@ def run_replace(q, max_uploads, apply, want=""):
     if not todo:
         print("REPLACE_DONE: no unpublished video with the old layout is left.")
         return
+    for i in list(todo):
+        ok, msg = approval(i, mp4_of(i))
+        if not ok:
+            print(f"SKIP {i['slug']}: {msg}")
+            todo.remove(i)
     if not apply:
         for i in todo:
             print(f"  {i['slug']:24s} old={i['youtubeVideoId']} -> {os.path.basename(mp4_of(i))}  scheduled {when(i).isoformat()}"
@@ -471,6 +554,7 @@ def run_replace(q, max_uploads, apply, want=""):
         nid = i.pop("replacementId"); i.pop("replacementAt", None)
         new.setdefault("replacedVideoIds", []).append(old_id)
         new["youtubeVideoId"], new["youtubeUrl"], new["layout"] = nid, f"https://youtube.com/shorts/{nid}", LAYOUT
+        new["uploadedSha256"] = sha_of(mp4_of(i))
         save_queue(q)
         done += 1
         print(f"REPLACED {i['slug']}: deleted {old_id} ({views} views), now https://youtube.com/shorts/{nid}")
@@ -512,15 +596,18 @@ def main():
         return
     item = pick_next(q, args.slug or None)
     if not item:
-        print("NO_QUEUED_VIDEO: All ready Persian MP4s in master-youtube-queue.json are already published or scheduled.")
+        print("NO_APPROVED_VIDEO: no waiting video has Maryam's approval yet. Nothing was uploaded.")
         return
-
-    if item.get("awaitingReview"):
-        raise SystemExit(f"WAITING_FOR_MARYAM: {item['slug']} is listed in awaitingReview (core/cinema/lenses.json). Remove it there only after Maryam has watched it and said yes, then run youtube_master_queue.py.")
 
     mp4_path = mp4_of(item)
     if not os.path.exists(mp4_path):
         raise SystemExit(f"Missing MP4 file: {mp4_path}")
+    if item.get("status") != "queued":
+        raise SystemExit(f"{item['slug']} is '{item.get('status')}' in the queue, not waiting. Nothing was uploaded.")
+    try:
+        print("GATE:", require_approval(item, mp4_path))
+    except NotApproved as e:
+        raise SystemExit(str(e))
 
     token = get_access_token()
     ch = verify_channel(token)
@@ -533,7 +620,8 @@ def main():
         print("DRY_RUN_OK (pass --next to upload live).")
         return
 
-    res = upload_mp4(token, mp4_path, item, privacy=args.privacy, publish_at=args.publish_at)
+    before = item.get("youtubeVideoId")
+    res = release(token, mp4_path, item, privacy=args.privacy, publish_at=args.publish_at)
     vid = res.get("id")
     if not vid:
         raise RuntimeError(f"Upload response missing video id: {res}")
@@ -541,22 +629,17 @@ def main():
     actual_priv = (res.get("status") or {}).get("privacyStatus", args.privacy)
     print(f"UPLOADED_OK: {short_url} (privacy={actual_priv}, publishAt={args.publish_at or 'NOW'})")
 
-    if item.get("playlistId"):
+    if item.get("playlistId") and vid != before:
         try:
             add_to_playlist(token, item["playlistId"], vid)
             print(f"PLAYLIST_ADDED: {item.get('playlistTitle')} ({item['playlistId']})")
         except Exception as ex:
             print(f"WARN_PLAYLIST: {ex}")
 
-    if args.publish_at:
-        item["status"] = "scheduled"
-        item["scheduledFor"] = args.publish_at
+    if args.publish_at or args.privacy == "public":
+        mark_released(item, vid, mp4_path, args.publish_at)
     else:
-        item["status"] = "published"
-        item["publishedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    item["youtubeVideoId"] = vid
-    item["layout"] = LAYOUT
-    item["youtubeUrl"] = short_url
+        item.update(youtubeVideoId=vid, youtubeUrl=short_url, layout=LAYOUT, uploadedSha256=sha_of(mp4_path), onYoutube=args.privacy)
     save_queue(q)
     print(f"QUEUE_UPDATED: published={q['counts']['published']}, scheduled={q['counts']['scheduled']}, remaining_queued={sum(1 for x in q['items'] if x.get('status')=='queued')}")
 

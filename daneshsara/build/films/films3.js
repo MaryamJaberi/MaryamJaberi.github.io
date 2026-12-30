@@ -25,24 +25,62 @@ FILMS.quarrel = {
   }
 };
 
-/* مثلث نقش‌ها: برچسب‌ها ثابت‌اند، آدم‌ها می‌چرخند */
-const TRI = [[540, 1010], [820, 1490], [260, 1490]], TRP = [{ col: "#3f4a63", sc: "#8d94a8", hair: "short" }, { col: TEAL, hair: "long" }, { col: RED, hair: "bun" }];
+/* مثلث نقش‌ها: یک دعوای معمولی سر ظرف‌ها. سه آدم ثابت، هر جمله یک صحنه؛ نقش‌ها دست‌به‌دست می‌شوند و ظرف‌ها می‌ماند */
+const KREZA = { col: TEAL, sc: "#cfe5df", hair: "short" }, KSARA = { col: RED, hair: "long" }, KMOM = { col: PLUM, sc: "#efd9f2", hair: "bun" };
+const KNAME = [["رضا", "Reza"], ["سارا", "Sara"], ["مامان", "Mum"]], KWHO = [KREZA, KSARA, KMOM];
+function kwho(i, x, y, h, a, o = {}) { person(x, y, h, { ...KWHO[i], a, ...o }); const n = L(...KNAME[i]); g.save(); g.globalAlpha *= a; g.font = font(44, 750); const w = g.measureText(n).width + 44; g.fillStyle = "rgba(20,16,26,.72)"; rr(x - w / 2, y + 14, w, 66, 33); g.fill(); g.restore(); text(n, x, y + 49, 44, { a, w: 750, sh: 0 }); }
+function kroom(w = 0, tiles = 1) {                      // آشپزخانه: دیوار، کاشی، زمین
+  bg(mixc("#3a3346", "#c98f62", w), mixc("#4a3d49", "#e8bd8a", w)); if (tiles) { g.save(); g.globalAlpha = .1; g.strokeStyle = "#fff"; g.lineWidth = 3; for (let y = 560; y < 1240; y += 85) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } for (let x = 20; x < W; x += 104) { g.beginPath(); g.moveTo(x, 560); g.lineTo(x, 1240); g.stroke(); } g.restore(); }
+  g.fillStyle = mixc("#2a2430", "#8a5a3c", w); g.fillRect(0, 1240, W, H); g.fillStyle = "rgba(0,0,0,.16)"; for (let y = 1330; y < H; y += 120) g.fillRect(0, y, W, 5);
+}
+function kplate(x, y, s, dirty = 1) { g.save(); g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(x, y + 9 * s, 112 * s, 21 * s, 0, 0, 7); g.fill(); g.fillStyle = "#e9e4dc"; g.beginPath(); g.ellipse(x, y, 112 * s, 21 * s, 0, 0, 7); g.fill(); g.fillStyle = "#cfc8bd"; g.beginPath(); g.ellipse(x, y - 1, 78 * s, 12 * s, 0, 0, 7); g.fill(); if (dirty) { g.fillStyle = "#a4572f"; g.beginPath(); g.ellipse(x + 34 * s, y - 2, 40 * s, 8 * s, 0, 0, 7); g.fill(); } g.restore(); }
+function ksink(x, y, s, n, dirty = 1) {                 // کابینت و سینک با n بشقاب؛ y لبهٔ بالا
+  g.fillStyle = "#6d4a3a"; rr(x - 260 * s, y, 520 * s, 330 * s, 14); g.fill(); g.fillStyle = "#583a2e"; rr(x - 238 * s, y + 62 * s, 228 * s, 240 * s, 10); g.fill(); rr(x + 10 * s, y + 62 * s, 228 * s, 240 * s, 10); g.fill(); g.fillStyle = "#d8b98c"; g.fillRect(x - 36 * s, y + 160 * s, 10 * s, 50 * s); g.fillRect(x + 26 * s, y + 160 * s, 10 * s, 50 * s);
+  line([[x + 195 * s, y], [x + 195 * s, y - 210 * s], [x + 130 * s, y - 250 * s], [x + 70 * s, y - 215 * s], [x + 70 * s, y - 180 * s]], 20 * s, "#b9c2c8");
+  g.fillStyle = "#c9ced2"; rr(x - 280 * s, y - 16 * s, 560 * s, 36 * s, 14); g.fill();
+  for (let i = 0; i < n; i++) kplate(x - 90 * s + Math.sin(i * 2.3) * 16 * s, y - 34 * s - i * 27 * s, s, dirty);
+}
 FILMS.roles = {
-  T: 35, view: [.85, 50, 40], accent: "#e59ac0", name: ["مثلث نقش‌ها", "The drama triangle"], topic: "psy",
+  T: 48, accent: "#e59ac0", coat: RED, hair: "long", name: ["مثلث نقش‌ها", "The drama triangle"], topic: "psy",
   def: ["در دعوای تکراری، آدم‌ها بین سه نقش می‌چرخند: قربانی، ظالم، ناجی.", "In a repeating fight, people rotate through three roles: victim, persecutor, rescuer."],
   src: ["کارپمن، ۱۹۶۸. این مدل برای دعواهای تکراری است. در خشونت، مسئولیت با کسی است که آسیب می‌زند.", "Karpman, 1968. A model for repeating quarrels. In violence, the one who harms is responsible."],
-  cap: [[.4, 3.6, "یک دعوای خانوادگی.\nسه نقش.", "A family quarrel.\nThree roles."], [11.4, 14.2, "ولی صبر کن.\nجاها عوض می‌شود.", "But wait.\nThe places change."], [20, 23.2, "نقش‌ها ماندند.\nآدم‌ها چرخیدند.", "The roles stayed.\nThe people rotated."], [23.8, 28.2, "یک نفر می‌پرسد:\n«الان چه از من برمی‌آید؟»\nو بیرون می‌آید.", "One of them asks:\n“What can I do now?”\nand steps out."]],
-  music: { ch: SAD, warm: 24, dyn: [[0, .6], [12, .8], [20, .6], [25, 1], [35, .8]] },
-  cues: [[4, "low"], [6.4, "low"], [8.6, "warm"], [14.2, "whoosh"], [17.2, "whoosh"], [24.4, "chime"], [25.4, "step"], [26, "step"], [26.6, "rise"]],
+  cap: [[.4, 4, "هر شب در این خانه،\nسر ظرف‌ها دعواست.", "Every night in this home\nthere's a fight over the dishes."], [4.4, 8.6, "رضا سرزنش می‌کند.", "Reza blames."], [9, 13.2, "سارا حس می‌کند\nهمیشه قربانی است.", "Sara feels she is\nalways the victim."], [13.6, 17.8, "مامان می‌آید\nکه نجاتشان بدهد.", "Mum steps in\nto rescue them."], [18.2, 22.4, "پنج دقیقه بعد،\nمامان سرزنش می‌کند.", "Five minutes later,\nMum is the one blaming."], [22.8, 27.2, "حالا رضا قربانی است\nو سارا نجات می‌دهد.", "Now Reza is the victim\nand Sara the rescuer."], [27.6, 32.4, "نقش‌ها همان سه تاست.\nفقط آدم‌ها جا عوض می‌کنند.", "The same three roles.\nOnly the people swap places."], [32.8, 36, "و ظرف‌ها\nهنوز کثیف است.", "And the dishes\nare still dirty."], [36.4, 42.2, "راه بیرون آمدن:\nبه‌جای «تقصیر کیست؟»\nبپرس «نوبت کیست؟»", "The way out: instead of\n“Whose fault is it?” ask\n“Whose turn is it?”"]],
+  music: { ch: SAD, warm: 36, dyn: [[0, .6], [18, .8], [32, .5], [36.5, 1], [48, .8]] },
+  cues: [[.8, "tick"], [4.8, "low"], [9.4, "low"], [14, "warm"], [18.2, "whoosh"], [22.8, "whoosh"], [29.2, "whoosh"], [33, "thump"], [36.4, "chime"], [38.6, "pop"], [39.2, "pop"], [39.8, "pop"]],
   draw(t) {
-    const out = P(t, 24.6, 27.2), rot = P(t, 14, 15.4) + P(t, 17, 18.4); night3(.75 * out); hill(1650, 14, 1, mixc("#131a2e", "#4a5470", out));
-    glow(540, 1230, 620, "#d9709f", .22 * (1 - out)); g.save(); g.globalAlpha = 1 - .75 * out; line([...TRI.map(p => [p[0], p[1] + 16]), [TRI[0][0], TRI[0][1] + 16]], 9, "#e59ac0", .6); g.restore();
-    [["ظالم", "Persecutor"], ["ناجی", "Rescuer"], ["قربانی", "Victim"]].forEach((n, i) => text(L(...n), TRI[i][0], TRI[i][1] + 78, FA ? 46 : 40, { a: P(t, 3.8 + [0, 4.4, 2.2][i], 4.6 + [0, 4.4, 2.2][i]) * (1 - .6 * out), c: "#ffd3e6", w: 750 }));
-    const at = u => { u = ((u % 3) + 3) % 3; const i = Math.floor(u), f = u - i, a = TRI[i], b = TRI[(i + 1) % 3]; return [mix(a[0], b[0], f), mix(a[1], b[1], f)]; };
-    const L3 = TRP.map((p, i) => { let [x, y] = at(i + rot); if (i === 2) { x = mix(x, 860, out); y = mix(y, 1690, out); } const role = (i + Math.round(rot)) % 3, mv = env(t, 14, 15.4, .1) + env(t, 17, 18.4, .1); return { p, i, x, y, role, mv }; }).sort((a, b) => a.y - b.y);
-    for (const { p, i, x, y, role, mv } of L3) { const me = i === 2, k = me ? out : 0; person(x, y, 330 + 60 * k + (role === 0 ? 40 : role === 2 ? -45 : 0) * (1 - k), { ...p, dir: x > 540 ? -1 : 1, bow: role === 2 ? 1.1 * (1 - k) : 0, walk: mv > .1 ? t : 0, arm: role === 0 && !mv && t > 4 && !k ? [105, -205 - 10 * Math.sin(t * 7)] : null, light: me && k > .05 ? .7 * k : null, dark: .15 * (1 - out) }); }
-    const q = { s: 44, max: 320 }; bubble(L("همه‌اش تقصیر توست.", "It's all your fault."), 640, 610, env(t, 4, 7.4), O3, 560, q); bubble(L("همیشه من.", "It's always me."), 250, 1140, env(t, 6.4, 9.6), "#86402f", 262, q); bubble(L("بس کنید، من درستش می‌کنم.", "Stop. I'll fix it."), 870, 1125, env(t, 8.6, 11.4), M3, 818, q);
-    bubble(L("این همه کمک کردم، این جوابم است؟", "After all I did for you?"), 870, 1125, env(t, 15.4, 17, .3), [O3, "#3f4a63"][1], 818, q); bubble(L("حالا من شدم آدم بده؟", "So I'm the bad one now?"), 540, 610, env(t, 18.4, 20.4, .3), M3, 540, q);
+    const S = [0, 4.2, 8.8, 13.4, 18, 22.6, 27.4, 32.6, 36.2, 99], n = S.findIndex((s, i) => t < S[i + 1]), u = t - S[n], sway = Math.sin(t * 6) * 9, q = { s: 56, max: 780 };
+    if (n === 0) {                                       // ۱ ظرف‌ها روی هم، سه سایهٔ دلخور
+      kroom(0); glow(540, 520, 560, "#ffc98a", .22); ksink(540, 1080, 1.25, 9); 
+    } else if (n === 1) {                                // ۲ رضا انگشتش را می‌گیرد طرف سارا
+      kroom(.05, 0); glow(330, 900, 520, "#e2674a", .2); kwho(1, 790, 1250, 480, 1, { dir: -1, bow: .6 * P(u, 1, 2) }); kwho(0, 330, 1250, 600, 1, { dir: 1, arm: [225 + sway, -430] });
+      bubble(L("باز ظرف‌ها ماند! تقصیر توست.", "Dishes again! It's your fault."), 400, 624, env(t, 4.8, 8.7), O3, 330, q);
+    } else if (n === 2) {                                // ۳ سارا تنها، نشسته روی زمین
+      bg("#1d2136", "#2b2c44"); g.fillStyle = "#20203a"; g.fillRect(0, 1240, W, H); g.save(); g.globalAlpha = .16; g.fillStyle = "#ffd9a0"; g.beginPath(); g.moveTo(430, 420); g.lineTo(650, 420); g.lineTo(880, 1250); g.lineTo(200, 1250); g.fill(); g.restore(); kwho(1, 540, 1250, 640, 1, { dir: -1, sit: 1, bow: 1.2 });
+      bubble(L("همیشه من مقصرم!", "It's always my fault!"), 540, 690, env(t, 9.4, 13.3), "#86402f", 540, q);
+    } else if (n === 3) {                                // ۴ مامان بین دو نفر، دست‌ها باز
+      kroom(.12, 0); glow(540, 900, 520, "#7fd0c0", .2); kwho(0, 190, 1250, 430, 1, { dir: 1 }); kwho(1, 850, 1250, 430, 1, { dir: -1, bow: .8 }); kwho(2, 520, 1250, 590, 1, { dir: 1, arm: [190, -330 + sway * .4] });
+      bubble(L("ولش کنید، خودم می‌شورم.", "Leave it. I'll wash them."), 520, 624, env(t, 14, 17.9), M3, 520, q);
+    } else if (n === 4) {                                // ۵ مامان کنار سینک برمی‌گردد و دعوا می‌کند
+      kroom(0); glow(660, 850, 520, "#e2674a", .24); ksink(290, 1010, .85, 8); kwho(2, 720, 1250, 600, 1, { dir: -1, arm: [-205 - sway, -430] });
+      bubble(L("من که خدمتکار شما نیستم!", "I am not your servant!"), 640, 624, env(t, 18.6, 22.5), O3, 700, q);
+    } else if (n === 5) {                                // ۶ رضا نشسته، سارا دلداری می‌دهد
+      kroom(.08, 0); glow(400, 1000, 480, "#7f9ad0", .2); kwho(0, 300, 1250, 560, 1, { dir: 1, sit: 1, bow: 1.2 }); kwho(1, 730, 1250, 580, 1, { dir: -1, arm: [-215, -300 + sway * .5] });
+      bubble(L("حالا من شدم آدم بده؟", "So now I'm the bad guy?"), 330, 720, env(t, 23.2, 25.2, .3), "#86402f", 300, q); bubble(L("غصه نخور رضا، من می‌شورم.", "Don't worry, Reza. I'll do it."), 700, 660, env(t, 25.2, 27.3, .3), M3, 740, q);
+    } else if (n === 6) {                                // ۷ سه جا ثابت، آدم‌ها دور می‌زنند
+      bg("#241a30", "#3a2440"); const rot = -P(t, 29, 30.8), C = [[540, 850], [800, 1240], [280, 1240]], at = v => { v = ((v % 3) + 3) % 3; const i = Math.floor(v), f = v - i, a = C[i], b = C[(i + 1) % 3]; return [mix(a[0], b[0], f), mix(a[1], b[1], f)]; };
+      line([...C, C[0]], 10, "#e59ac0", .45); C.forEach(p => { g.fillStyle = "#4a2f56"; g.beginPath(); g.ellipse(p[0], p[1] + 4, 128, 26, 0, 0, 7); g.fill(); });
+      [0, 1, 2].map(i => [i, ...at([0, 2, 1][i] + rot)]).sort((a, b) => a[2] - b[2]).forEach(([i, x, y]) => person(x, y, 300, { ...KWHO[i], dir: x > 540 ? -1 : 1, walk: t > 29 && t < 30.8 ? t : 0 }));
+      [["سرزنش", "Blame"], ["نجات", "Rescue"], ["قربانی", "Victim"]].forEach((m, i) => { g.fillStyle = "#e59ac0"; rr(C[i][0] - 112, C[i][1] + 34, 224, 76, 38); g.fill(); text(L(...m), C[i][0], C[i][1] + 73, 48, { c: "#2a1530", w: 800, sh: 0 }); });
+    } else if (n === 7) {                                // ۸ آشپزخانهٔ تاریک، ظرف‌ها همان‌جا
+      bg("#12131f", "#1b1c2c"); g.fillStyle = "#101019"; g.fillRect(0, 1240, W, H); g.save(); g.globalAlpha = .9; g.fillStyle = "#27365c"; rr(120, 560, 300, 330, 14); g.fill(); g.restore(); dot(330, 650, 34, "#f3ecd0"); line([[270, 560], [270, 890]], 10, "#12131f"); line([[120, 725], [420, 725]], 10, "#12131f"); ksink(610, 1010, .95, 10); g.fillStyle = "rgba(12,14,30,.42)"; g.fillRect(0, 930, W, H); glow(330, 680, 420, "#a9bfe8", .22);
+    } else {                                             // ۹ برنامهٔ نوبت روی دیوار، ظرف‌ها تمیز
+      kroom(.62, 0); glow(540, 800, 640, "#ffe0a0", .3); const bx = 400, by = 590, D = [["شنبه", "Sat"], ["یکشنبه", "Sun"], ["دوشنبه", "Mon"]];
+      g.fillStyle = "#fbf5e8"; rr(bx - 270, by, 540, 300, 20); g.fill(); dot(bx, by + 6, 13, "#b5442f");
+      D.forEach((d, i) => { const y = by + 65 + i * 86; text(L(...d), bx + (FA ? 130 : -130), y, 48, { c: "#4a3a32", w: 650, sh: 0 }); text(L(...KNAME[i]), bx + (FA ? -130 : 130), y, 50, { c: [TEAL, "#b5442f", PLUM][i], w: 850, sh: 0, a: P(t, 38.4 + i * .6, 38.9 + i * .6) }); if (i < 2) line([[bx - 235, y + 44], [bx + 235, y + 44]], 3, "#d9ccb4"); });
+      kwho(2, 180, 1250, 380, 1, { dir: 1 }); kwho(1, 420, 1250, 360, 1, { dir: 1 }); ksink(790, 1090, .62, 6, 0); kwho(0, 640, 1250, 390, 1, { dir: 1, arm: [105, -165 + sway * .6] });
+    }
+    const cut = 1 - Math.min(P(u, 0, .22), n < 8 ? 1 - P(t, S[n + 1] - .18, S[n + 1]) : 1); if (cut > 0 && t > 1) { g.fillStyle = `rgba(10,8,14,${cut * .8})`; g.fillRect(0, 0, W, H); }
+    if (n !== 6 && n !== 2 && n !== 7) { const G = g.createLinearGradient(0, 0, 0, 560); G.addColorStop(0, "rgba(16,12,20,.72)"); G.addColorStop(1, "rgba(16,12,20,0)"); g.fillStyle = G; g.fillRect(0, 0, W, 560); }
   }
 };
 
