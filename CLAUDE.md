@@ -15,6 +15,8 @@
 
 ## Daneshsara Cinema, YouTube Shorts & UI/UX (`daneshsara/`)
 
+- First read `video-standards/STANDARDS.fa.md` in the private repo `solonovate-studio`; the stricter rule wins.
+- No video is uploaded, scheduled or replaced on YouTube before Maryam approves that exact file in the command room (`YOUTUBE_OS.md`, rule 10).
 - **Always read `daneshsara/core/cinema/STYLE_BIBLE.md` before creating or planning any video, Short, episode JSON, visual scene, or interactive UI/UX page.**
 - Follow the anti-repetition rule: never use the same art style, UI/UX system, color palette, Persian font pair, or sound bed on two consecutive videos or pages. Rotate across the 16 visual styles and 6 UI/UX systems (or introduce a fresh one), follow RTL Persian UX rules, and pair minimal music with matching tactile Foley SFX in videos.
 - Treat `STYLE_BIBLE.md` as a living playbook: whenever you discover or invent a stronger visual style, UI/UX pattern, color combination, Persian typography pairing, or motion/pacing recipe, upgrade `STYLE_BIBLE.md` and log the addition in its `Upgrade Log`.

@@ -113,7 +113,8 @@ def main():
             old = json.load(open(out_path, encoding='utf-8'))
             for it in old.get('items', []):
                 prev_map[it['id']] = {
-                    k: it[k] for k in ('status', 'youtubeVideoId', 'youtubeUrl', 'publishedAt', 'scheduledFor', 'layout', 'replacedVideoIds', 'replacementId', 'replacementAt')
+                    k: it[k] for k in ('status', 'youtubeVideoId', 'youtubeUrl', 'publishedAt', 'scheduledFor', 'layout', 'replacedVideoIds', 'replacementId', 'replacementAt',
+                              'onYoutube', 'uploadedSha256', 'wasScheduledFor', 'oldPrivateIds', 'holdReason')
                     if k in it
                 }
         except Exception:
@@ -224,7 +225,8 @@ def main():
     base = {i['slug']: i for i in items}
     for r in RE['items']:
         b = base[r['of']]; slug = r['of'] + '-2'; item_id = 'again-' + slug
-        rec = {k: v for k, v in b.items() if k not in ('publishedAt', 'scheduledFor', 'youtubeVideoId', 'youtubeUrl', 'layout', 'replacedVideoIds', 'replacementId', 'replacementAt', 'awaitingReview')}
+        rec = {k: v for k, v in b.items() if k not in ('publishedAt', 'scheduledFor', 'youtubeVideoId', 'youtubeUrl', 'layout', 'replacedVideoIds', 'replacementId', 'replacementAt', 'awaitingReview',
+                                                 'onYoutube', 'uploadedSha256', 'wasScheduledFor', 'oldPrivateIds', 'holdReason')}
         title = r['title'] + (' #Shorts' if len(r['title']) <= 91 else '')
         rec.update({'id': item_id, 'slug': slug, 'file': r['of'], 'rereleaseOf': r['of'], 'title': title, 'status': 'queued',
                     'description': r['lead'] + '\n\n' + b['description'].split('\n\n', 1)[1]})
