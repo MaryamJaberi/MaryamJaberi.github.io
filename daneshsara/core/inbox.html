@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://wohfdenjiyolfchhnozb.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صندوق ورودی اتاق فرمان | دانش‌سرا و سیمرغ</title>
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper,#f6f8f5);color:var(--ink,#1c2420);font:400 15.5px/1.8 var(--font,"Vazirmatn",Tahoma,system-ui,sans-serif)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 14px 72px;display:grid;gap:16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line,#d5ddd6)}
+.top h1{margin:0;font-size:clamp(1.25rem,3.4vw,1.65rem);line-height:1.35}
+.sub{margin:0;color:var(--ink-2,#55615a);font-size:.86rem}
+.card{background:var(--surface,#fff);border:1px solid var(--line,#d5ddd6);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grow{flex:1 1 200px;min-width:0}
+input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radius:10px;border:1px solid var(--line-strong,#c7cfc9);background:var(--paper,#f6f8f5);color:var(--ink,#1c2420);max-width:100%}
+.btn{font:inherit;font-size:.83rem;font-weight:700;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line-strong,#c7cfc9);background:var(--surface,#fff);color:var(--ink,#1c2420);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:hover{border-color:var(--primary,#0a6b60);color:var(--primary,#0a6b60)}
+.btn.pri{background:var(--primary,#0a6b60);border-color:var(--primary,#0a6b60);color:#fff}
+.btn.pri:hover{opacity:.92;color:#fff}
+.btn.ok{border-color:#2f6b4f;color:#2f6b4f}
+.btn.warn{border-color:#b45309;color:#b45309}
+.btn.err{border-color:#9f1239;color:#9f1239}
+.btn.sm{min-height:32px;padding:3px 10px;font-size:.77rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+.kpi{background:var(--surface,#fff);border:1px solid var(--line,#d5ddd6);border-radius:13px;padding:10px 12px;cursor:pointer;text-align:right;transition:.12s}
+.kpi:hover,.kpi.on{border-color:var(--primary,#0a6b60);background:color-mix(in srgb,var(--primary,#0a6b60) 7%,var(--surface,#fff))}
+.kpi b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--primary,#0a6b60)}
+.kpi span{font-size:.77rem;color:var(--ink-2,#55615a)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.78rem;font-weight:700;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong,#c7cfc9);background:var(--surface,#fff);color:var(--ink-2,#55615a);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink,#1c2420);color:var(--paper,#f6f8f5);border-color:var(--ink,#1c2420)}
+.list{display:grid;gap:12px}
+.item{background:var(--surface,#fff);border:1px solid var(--line,#d5ddd6);border-inline-start:5px solid var(--kc,#0a6b60);border-radius:15px;padding:14px 16px;display:grid;gap:9px}
+.item.st-archived{opacity:.68}
+.item-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag{font-size:.73rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line,#d5ddd6);background:var(--paper,#f6f8f5);color:var(--ink-2,#55615a)}
+.tag.kind{background:color-mix(in srgb,var(--kc,#0a6b60) 13%,var(--paper,#f6f8f5));color:var(--kc,#0a6b60);border-color:color-mix(in srgb,var(--kc,#0a6b60) 38%,transparent)}
+.tag.st-new{background:color-mix(in srgb,#b45309 15%,var(--paper));color:#b45309;border-color:color-mix(in srgb,#b45309 42%,transparent)}
+.tag.st-reviewed{background:color-mix(in srgb,#0a6b60 12%,var(--paper));color:#0a6b60;border-color:color-mix(in srgb,#0a6b60 36%,transparent)}
+.tag.st-approved{background:color-mix(in srgb,#2f6b4f 15%,var(--paper));color:#2f6b4f;border-color:color-mix(in srgb,#2f6b4f 45%,transparent)}
+.item h3{margin:0;font-size:1rem;line-height:1.45}
+.item p{margin:0;font-size:.87rem;line-height:1.8;color:var(--ink-2,#55615a);white-space:pre-wrap;overflow-wrap:anywhere}
+.thumb{max-width:260px;max-height:190px;border-radius:11px;border:1px solid var(--line,#d5ddd6);cursor:zoom-in;display:block}
+.note-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:8px;border-top:1px dashed var(--line,#d5ddd6)}
+.note-row input{flex:1 1 200px;min-width:0;font-size:.82rem;padding:5px 10px}
+.msg{font-size:.84rem;font-weight:700;color:var(--primary,#0a6b60)}
+.msg.err{color:#9f1239}
+.modal{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}
+.modal img{max-width:94vw;max-height:88vh;border-radius:12px;background:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;font-size:.8rem}
+.vpill{padding:5px 8px;border-radius:9px;background:var(--paper,#f6f8f5);border:1px solid var(--line,#d5ddd6)}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>📥 صندوق ورودی اتاق فرمان</h1>
+      <p class="sub">فقط برای مدیر پروژه (پشت ورود امن Supabase فرانکفورت). بدون ورود، هیچ ردیفی خوانده نمی‌شود.</p>
+    </div>
+    <div class="row">
+      <button type="button" class="btn sm" id="btnTheme">🌓 شب/روز</button>
+      <button type="button" class="btn sm err" id="btnSignOut" hidden>خروج</button>
+    </div>
+  </header>
+
+  <section class="card" id="authCard">
+    <b>ورود به اتاق فرمان (سرور اتحادیهٔ اروپا · سیمرغ)</b>
+    <p class="sub">با ایمیل و رمز حساب مدیر Supabase وارد شو، یا لینک ورود یک‌بارمصرف (Magic Link) به ایمیلت بفرست.</p>
+    <div class="row">
+      <input id="inEmail" class="grow" type="email" placeholder="ایمیل حساب مدیر" autocomplete="username" dir="ltr">
+      <input id="inPass" class="grow" type="password" placeholder="رمز عبور (برای ورود مستقیم)" autocomplete="current-password" dir="ltr">
+    </div>
+    <div class="row">
+      <button type="button" class="btn pri" id="btnLogin">ورود با رمز</button>
+      <button type="button" class="btn" id="btnMagic">✉️ ارسال لینک ورود به ایمیل</button>
+      <span id="authMsg" class="msg"></span>
+    </div>
+  </section>
+
+  <section id="inboxApp" hidden style="display:grid;gap:14px">
+    <div class="kpis" id="kpiRow"></div>
+
+    <div class="card">
+      <div class="row">
+        <input id="inSearch" class="grow" type="search" placeholder="جست‌وجو در شهر، محله، عنوان، منبع، متخصص یا یادداشت…">
+        <button type="button" class="btn sm pri" id="btnRefresh">🔄 تازه‌سازی</button>
+        <button type="button" class="btn sm" id="btnExport">⬇️ خروجی JSON</button>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <div class="chips" id="kindTabs"></div>
+        <div class="chips" id="statusTabs"></div>
+      </div>
+      <div id="appMsg" class="msg"></div>
+    </div>
+
+    <div class="list" id="itemsList"></div>
+  </section>
+</main>
+
+<div class="modal" id="imgModal" hidden>
+  <img id="imgModalEl" alt="پیش‌نمایش عکس">
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const SB = "https://wohfdenjiyolfchhnozb.supabase.co";
+  const AK = "sb_publishable_0Orqe8Fw7SS_VCbAZz54ag_qxUZOZAt";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fa = n => Number(n || 0).toLocaleString("fa-IR");
+
+  const KIND_META = {
+    city_watch:        { lbl: "📍 نقشه (گزارش)",       grp: "map",   col: "#dc2626" },
+    city_watch_photo:  { lbl: "📷 نقشه (عکس تازه)",     grp: "map",   col: "#ea580c" },
+    city_watch_flag:   { lbl: "🚩 نقشه (گزارش تخلف)",   grp: "map",   col: "#9f1239" },
+    resource:          { lbl: "📚 منبع پیشنهادی",       grp: "res",   col: "#0a6b60" },
+    expert:            { lbl: "👥 متخصص معرفی‌شده",     grp: "exp",   col: "#5b4b8a" },
+    constitution_vote: { lbl: "⚖️ کارنامه قانون اساسی", grp: "const", col: "#1d4ed8" },
+    constitution_prop: { lbl: "✍️ پیشنهاد قانون اساسی", grp: "const", col: "#2563eb" },
+    sofreh_bag:        { lbl: "🥖 بسته سفرهٔ محله",     grp: "sof",   col: "#2f6b4f" },
+    sofreh_pilot:      { lbl: "🤝 پایلوت سفرهٔ محله",   grp: "sof",   col: "#b45309" }
+  };
+  const GROUPS = [
+    ["all",   "همه"],
+    ["map",   "📍 نقشه"],
+    ["res",   "📚 منابع"],
+    ["exp",   "👥 اشخاص"],
+    ["const", "⚖️ قانون اساسی"],
+    ["sof",   "🥖 سفرهٔ محله"]
+  ];
+  const STATUSES = [
+    ["all",      "همه وضعیت‌ها"],
+    ["new",      "🆕 جدید"],
+    ["reviewed", "✓ بررسی‌شده"],
+    ["approved", "★ تأییدشده"],
+    ["archived", "📦 بایگانی"]
+  ];
+  const ST_LBL = { new: "جدید", reviewed: "بررسی‌شده", approved: "تأییدشده", archived: "بایگانی" };
+
+  let TOK = sessionStorage.getItem("ds-sb-inbox") || "";
+  // Pick up Magic Link #access_token=... automatically
+  if (location.hash && location.hash.includes("access_token=")) {
+    const hp = new URLSearchParams(location.hash.slice(1));
+    const at = hp.get("access_token");
+    if (at) {
+      TOK = at;
+      sessionStorage.setItem("ds-sb-inbox", TOK);
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    }
+  }
+
+  let ALL_ROWS = [];
+  let curGrp = "all";
+  let curStatus = "all";
+  let curQ = "";
+
+  $("btnTheme").onclick = () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("ds-theme", next); } catch (_) {}
+  };
+  try {
+    const sv = localStorage.getItem("ds-theme");
+    if (sv === "dark" || sv === "light") document.documentElement.setAttribute("data-theme", sv);
+  } catch (_) {}
+
+  async function api(path, opt) {
+    opt = opt || {};
+    const h = { apikey: AK, "Content-Type": "application/json" };
+    Object.assign(h, opt.headers || {});
+    if (TOK) h.Authorization = "Bearer " + TOK;
+    const r = await fetch(SB + path, Object.assign({}, opt, { headers: h }));
+    const t = await r.text();
+    let j = null;
+    try { j = t ? JSON.parse(t) : null; } catch (_) { j = t; }
+    if (!r.ok) {
+      const m = (j && (j.message || j.msg || j.error_description || j.error)) || ("خطای " + r.status);
+      const err = new Error(m);
+      err.status = r.status;
+      throw err;
+    }
+    return j;
+  }
+
+  function setAuthMsg(t, isErr) {
+    const el = $("authMsg");
+    el.textContent = t;
+    el.className = "msg" + (isErr ? " err" : "");
+  }
+  function setAppMsg(t, isErr) {
+    const el = $("appMsg");
+    el.textContent = t;
+    el.className = "msg" + (isErr ? " err" : "");
+  }
+
+  async function loadInbox() {
+    setAppMsg("⏳ در حال خواندن صندوق ورودی…");
+    try {
+      const rows = await api("/rest/v1/rpc/inbox_list", {
+        method: "POST",
+        body: JSON.stringify({ p_kind: null, p_status: null, p_limit: 500 })
+      });
+      ALL_ROWS = Array.isArray(rows) ? rows : [];
+      $("authCard").hidden = true;
+      $("inboxApp").hidden = false;
+      $("btnSignOut").hidden = false;
+      setAppMsg(`✓ ${fa(ALL_ROWS.length)} ورودی از سرور فرانکفورت خوانده شد.`);
+      renderAll();
+    } catch (e) {
+      if (e.status === 401 || /JWT|expired/i.test(e.message)) {
+        TOK = "";
+        sessionStorage.removeItem("ds-sb-inbox");
+        $("authCard").hidden = false;
+        $("inboxApp").hidden = true;
+        $("btnSignOut").hidden = true;
+        setAuthMsg("نشست ورود منقضی شده؛ دوباره وارد شو.", true);
+      } else if (/admin_only|42501|permission denied/i.test(e.message)) {
+        $("authCard").hidden = false;
+        $("inboxApp").hidden = true;
+        $("btnSignOut").hidden = false;
+        setAuthMsg("وارد شدی، اما این حساب هنوز در inbox.admins یا access.people (owner) ثبت نشده است.", true);
+      } else {
+        setAppMsg("خطا در خواندن صندوق: " + e.message, true);
+      }
+    }
+  }
+
+  function filteredRows() {
+    const ql = curQ.trim().toLowerCase();
+    return ALL_ROWS.filter(r => {
+      const km = KIND_META[r.kind] || { grp: "other" };
+      if (curGrp !== "all" && km.grp !== curGrp) return false;
+      if (curStatus !== "all" && r.status !== curStatus) return false;
+      if (ql) {
+        const hay = JSON.stringify({ k: r.kind, p: r.page, n: r.admin_note, d: r.payload }).toLowerCase();
+        if (!hay.includes(ql)) return false;
+      }
+      return true;
+    });
+  }
+
+  function fmtDate(iso) {
+    try {
+      return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+    } catch (_) {
+      return String(iso || "").slice(0, 16);
+    }
+  }
+
+  function renderBody(r) {
+    const p = r.payload || {};
+    const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? String(u) : "";
+
+    if (r.kind === "city_watch") {
+      const gmap = (p.lat && p.lng) ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.lat + "," + p.lng)}` : "";
+      return `
+        <h3>${esc(p.title || "گزارش نقشه")}</h3>
+        <div class="badges">
+          ${p.city ? `<span class="tag">🏙️ ${esc(p.city)}</span>` : ""}
+          ${p.area ? `<span class="tag">📍 ${esc(p.area)}</span>` : ""}
+          ${p.cat ? `<span class="tag">دسته: ${esc(p.cat)}</span>` : ""}
+          ${p.freq ? `<span class="tag">تکرار: ${esc(p.freq)}</span>` : ""}
+          ${p.fuzz ? `<span class="tag">مختصات مبهم‌شده</span>` : ""}
+          ${gmap ? `<a class="btn sm" href="${esc(gmap)}" target="_blank" rel="noopener noreferrer">🗺️ گوگل‌مپ ↗</a>` : ""}
+        </div>
+        ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}
+        ${p.mediaData && String(p.mediaData).startsWith("data:image/") ? `<img class="thumb" src="${esc(p.mediaData)}" alt="عکس گزارش بی‌EXIF">` : ""}`;
+    }
+
+    if (r.kind === "city_watch_photo") {
+      return `
+        <h3>عکس تازه برای: ${esc(p.targetTitle || p.targetId || "مکان")}</h3>
+        <div class="badges">${p.city ? `<span class="tag">${esc(p.city)}</span>` : ""}${p.area ? `<span class="tag">${esc(p.area)}</span>` : ""}</div>
+        ${p.mediaData && String(p.mediaData).startsWith("data:image/") ? `<img class="thumb" src="${esc(p.mediaData)}" alt="عکس تازه بی‌EXIF">` : ""}`;
+    }
+
+    if (r.kind === "city_watch_flag") {
+      return `<h3>پرچم تخلف برای پین: <code dir="ltr">${esc(p.targetId || "")}</code></h3><p>دلیل انتخاب‌شده: <b>${esc(p.reason || "")}</b></p>`;
+    }
+
+    if (r.kind === "resource") {
+      const u = safeUrl(p.url);
+      return `
+        <h3>${esc(p.title || "منبع پیشنهادی")}</h3>
+        <div class="badges">
+          ${p.disc ? `<span class="tag">رشته: ${esc(p.disc)}</span>` : ""}
+          ${p.slotId ? `<span class="tag">پرکردن جای خالی: ${esc(p.slotId)}</span>` : ""}
+          ${p.author ? `<span class="tag">نویسنده/گوینده: ${esc(p.author)}</span>` : ""}
+          ${u ? `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">🔗 باز کردن لینک ↗</a>` : ""}
+        </div>
+        ${p.note ? `<p>${esc(p.note)}</p>` : ""}`;
+    }
+
+    if (r.kind === "expert") {
+      const u = safeUrl(p.works);
+      return `
+        <h3>${esc(p.name || "متخصص معرفی‌شده")}</h3>
+        <div class="badges">
+          ${p.disc ? `<span class="tag">رشته: ${esc(p.disc)}</span>` : ""}
+          ${u ? `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">🔗 پروفایل / آثار ↗</a>` : ""}
+        </div>
+        ${p.cv ? `<p>${esc(p.cv)}</p>` : ""}`;
+    }
+
+    if (r.kind === "constitution_vote") {
+      const vs = p.votes || {};
+      const entries = Object.entries(vs);
+      const vmap = { yes: "✓ موافق", no: "✕ مخالف", abs: "⏸ ممتنع", sci: "🔬 کمیتهٔ علمی" };
+      return `
+        <h3>کارنامهٔ رأی قانون اساسی (${fa(entries.length)} اصل)</h3>
+        <div class="vgrid">${entries.map(([k, v]) => `<div class="vpill"><b>${esc(k)}</b>: ${esc(vmap[v.c] || v.c || "")}${v.n ? `<div style="margin-top:3px;color:var(--ink-2)">${esc(v.n)}</div>` : ""}</div>`).join("")}</div>
+        ${Array.isArray(p.props) && p.props.length ? `<p><b>پیشنهادهای همراه:</b>\n${p.props.map(x => "• " + (x.body || x.title || "")).join("\n")}</p>` : ""}`;
+    }
+
+    if (r.kind === "constitution_prop") {
+      return `<h3>${esc(p.title || "پیشنهاد قانون اساسی")}</h3><p>${esc(p.body || "")}</p>`;
+    }
+
+    if (r.kind === "sofreh_bag") {
+      return `
+        <h3>${esc(p.name || "بستهٔ سفرهٔ محله")}</h3>
+        <div class="badges">
+          ${p.cat ? `<span class="tag">${esc(p.cat)}</span>` : ""}
+          ${p.qty ? `<span class="tag">${fa(p.qty)} بسته</span>` : ""}
+          ${p.price ? `<span class="tag">${fa(p.price)} هزار تومان</span>` : ""}
+          ${p.time ? `<span class="tag">🕒 ${esc(p.time)}</span>` : ""}
+        </div>
+        ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}`;
+    }
+
+    if (r.kind === "sofreh_pilot") {
+      return `<h3>${esc(p.name || "داوطلب سفرهٔ محله")} — <small>${esc(p.role || "")}</small></h3><p>${esc(p.note || "")}</p>`;
+    }
+
+    return `<pre dir="ltr" style="font-size:.76rem;overflow:auto">${esc(JSON.stringify(p, null, 2))}</pre>`;
+  }
+
+  function renderAll() {
+    const newCnt = ALL_ROWS.filter(r => r.status === "new").length;
+    const grpCnt = g => g === "all" ? ALL_ROWS.length : ALL_ROWS.filter(r => (KIND_META[r.kind] || {}).grp === g).length;
+
+    $("kpiRow").innerHTML = [
+      ["all", "کل ورودی‌ها", ALL_ROWS.length],
+      ["__new", "🆕 جدید (خوانده‌نشده)", newCnt],
+      ["map", "📍 نقشه", grpCnt("map")],
+      ["res", "📚 منابع", grpCnt("res")],
+      ["exp", "👥 اشخاص", grpCnt("exp")],
+      ["const", "⚖️ قانون اساسی", grpCnt("const")],
+      ["sof", "🥖 سفرهٔ محله", grpCnt("sof")]
+    ].map(([k, lbl, val]) => `<button type="button" class="kpi${(k === "__new" ? curStatus === "new" && curGrp === "all" : curGrp === k && curStatus !== "new") ? " on" : ""}" data-kpi="${k}"><b>${fa(val)}</b><span>${lbl}</span></button>`).join("");
+
+    $("kindTabs").innerHTML = GROUPS.map(([g, lbl]) => `<button type="button" class="chip" data-grp="${g}" aria-pressed="${curGrp === g}">${lbl} (${fa(grpCnt(g))})</button>`).join("");
+    $("statusTabs").innerHTML = STATUSES.map(([st, lbl]) => `<button type="button" class="chip" data-st="${st}" aria-pressed="${curStatus === st}">${lbl}</button>`).join("");
+
+    const rows = filteredRows();
+    $("itemsList").innerHTML = rows.length ? rows.map(r => {
+      const km = KIND_META[r.kind] || { lbl: r.kind, col: "#0a6b60" };
+      return `<article class="item st-${esc(r.status)}" style="--kc:${km.col}" data-id="${esc(r.id)}">
+        <div class="item-top">
+          <div class="badges">
+            <span class="tag kind">${km.lbl}</span>
+            <span class="tag st-${esc(r.status)}">${ST_LBL[r.status] || r.status}</span>
+            ${r.page ? `<span class="tag" dir="ltr">${esc(r.page)}</span>` : ""}
+          </div>
+          <small style="color:var(--ink-3,#777)">${esc(fmtDate(r.created_at))}</small>
+        </div>
+        ${renderBody(r)}
+        <div class="note-row">
+          <input type="text" class="anote" value="${esc(r.admin_note || "")}" placeholder="یادداشت شخصی مریم…">
+          <button type="button" class="btn sm ok" data-act="reviewed">✓ بررسی شد</button>
+          <button type="button" class="btn sm pri" data-act="approved">★ تأیید</button>
+          <button type="button" class="btn sm warn" data-act="archived">📦 بایگانی</button>
+          <button type="button" class="btn sm err" data-act="delete">🗑️ حذف</button>
+        </div>
+      </article>`;
+    }).join("") : `<div class="card"><p class="sub">هیچ ورودی‌ای با این فیلتر پیدا نشد.</p></div>`;
+  }
+
+  $("btnLogin").onclick = async () => {
+    const email = $("inEmail").value.trim(), password = $("inPass").value;
+    if (!email || !password) return setAuthMsg("ایمیل و رمز عبور را وارد کن.", true);
+    setAuthMsg("⏳ در حال ورود…");
+    try {
+      const r = await api("/auth/v1/token?grant_type=password", {
+        method: "POST",
+        body: JSON.stringify({ email, password })
+      });
+      TOK = r.access_token;
+      sessionStorage.setItem("ds-sb-inbox", TOK);
+      setAuthMsg("✓ وارد شدی.");
+      loadInbox();
+    } catch (e) {
+      setAuthMsg("خطا در ورود: " + e.message, true);
+    }
+  };
+
+  $("btnMagic").onclick = async () => {
+    const email = $("inEmail").value.trim();
+    if (!email) return setAuthMsg("اول ایمیلت را بنویس.", true);
+    setAuthMsg("⏳ در حال ارسال لینک ورود به ایمیل…");
+    try {
+      await api("/auth/v1/otp", {
+        method: "POST",
+        body: JSON.stringify({ email, create_user: false, options: { emailRedirectTo: location.href.split("#")[0] } })
+      });
+      setAuthMsg("✓ لینک ورود به ایمیلت فرستاده شد؛ روی همان لینک بزن تا مستقیم باز شود.");
+    } catch (e) {
+      setAuthMsg("خطا در ارسال لینک: " + e.message, true);
+    }
+  };
+
+  $("btnSignOut").onclick = () => {
+    TOK = "";
+    sessionStorage.removeItem("ds-sb-inbox");
+    ALL_ROWS = [];
+    $("authCard").hidden = false;
+    $("inboxApp").hidden = true;
+    $("btnSignOut").hidden = true;
+    setAuthMsg("از حساب خارج شدی.");
+  };
+
+  $("btnRefresh").onclick = loadInbox;
+  $("inSearch").oninput = () => { curQ = $("inSearch").value; renderAll(); };
+  $("btnExport").onclick = () => {
+    const rows = filteredRows();
+    const b = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), count: rows.length, items: rows }, null, 2)], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b);
+    a.download = `daneshsara-inbox-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  };
+
+  $("kpiRow").onclick = e => {
+    const b = e.target.closest("[data-kpi]"); if (!b) return;
+    const k = b.dataset.kpi;
+    if (k === "__new") { curGrp = "all"; curStatus = "new"; }
+    else { curGrp = k; curStatus = "all"; }
+    renderAll();
+  };
+  $("kindTabs").onclick = e => {
+    const b = e.target.closest("[data-grp]"); if (!b) return;
+    curGrp = b.dataset.grp; renderAll();
+  };
+  $("statusTabs").onclick = e => {
+    const b = e.target.closest("[data-st]"); if (!b) return;
+    curStatus = b.dataset.st; renderAll();
+  };
+
+  $("itemsList").onclick = async e => {
+    const img = e.target.closest(".thumb");
+    if (img) { $("imgModalEl").src = img.src; $("imgModal").hidden = false; return; }
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const card = btn.closest("[data-id]");
+    const id = card.dataset.id;
+    const act = btn.dataset.act;
+    const note = (card.querySelector(".anote")?.value || "").trim();
+
+    if (act === "delete") {
+      if (!confirm("این ورودی برای همیشه از سرور پاک شود؟")) return;
+      try {
+        await api("/rest/v1/rpc/inbox_delete", { method: "POST", body: JSON.stringify({ p_id: id }) });
+        ALL_ROWS = ALL_ROWS.filter(x => x.id !== id);
+        renderAll();
+        setAppMsg("🗑️ ردیف برای همیشه پاک شد.");
+      } catch (err) { setAppMsg("خطا در حذف: " + err.message, true); }
+      return;
+    }
+
+    try {
+      await api("/rest/v1/rpc/inbox_set_status", { method: "POST", body: JSON.stringify({ p_id: id, p_status: act, p_note: note }) });
+      const row = ALL_ROWS.find(x => x.id === id);
+      if (row) { row.status = act; row.admin_note = note; }
+      renderAll();
+      setAppMsg("✓ وضعیت و یادداشت ذخیره شد.");
+    } catch (err) { setAppMsg("خطا در ذخیره: " + err.message, true); }
+  };
+
+  $("imgModal").onclick = () => { $("imgModal").hidden = true; };
+
+  if (TOK) loadInbox();
+})();
+</script>
+</body>
+</html>

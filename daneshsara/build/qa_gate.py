@@ -43,8 +43,8 @@ for p in html_files:
     if len(nav_hits) > 1:
         errors.append(f'{rp}: duplicate nav.js include ({len(nav_hits)} times)')
 
-    # P0-C: Blocked external Supabase call under connect-src 'self'
-    if "connect-src 'self'" in s and 'supabase.co' in s:
+    # P0-C: Blocked external Supabase call under connect-src 'self' (without whitelisting supabase.co)
+    if re.search(r"connect-src\s+'self'\s*;", s) and 'supabase.co' in s:
         errors.append(f'{rp}: external supabase.co call conflicts with connect-src self CSP')
 
 # 3. Homepage public hygiene check (no leaked creator QA links)

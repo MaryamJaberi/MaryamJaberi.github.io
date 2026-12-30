@@ -27,6 +27,14 @@
   const NOM_KEY = "ds-nominees-v1";
   const jLoad = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || "null") || def; } catch (_) { return def; } };
   const jSave = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const ensureIntake = () => window.DSIntake ? Promise.resolve(window.DSIntake) : new Promise(res => {
+    const sc = document.createElement("script");
+    sc.src = ROOT + "core/intake.js";
+    sc.onload = () => res(window.DSIntake || null);
+    sc.onerror = () => res(null);
+    document.head.appendChild(sc);
+  });
+  ensureIntake();
   const dlJson = (name, obj) => {
     const b = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; a.click();
@@ -184,9 +192,9 @@
           </div>
         </div>
 
-        <!-- TAB 2: MISSING SOURCES (notes stay in this browser; nothing is uploaded) -->
+        <!-- TAB 2: MISSING SOURCES (submitted anonymously to EU Command Room inbox + saved locally) -->
         <div class="dsl-pane${tab === "needs" ? " on" : ""}" data-p="needs">
-          <div class="dsl-note"><b>چطور کار می‌کند؟</b> کتاب‌ها و سخنرانی‌هایی که پایین با کادر خط‌چین آمده‌اند هنوز در دانش‌سرا نیستند. <b>این سایت هنوز آپلود ندارد و چیزی از اینجا فرستاده نمی‌شود.</b> اگر لینک یا نشانی یکی را می‌دانی، یادداشتش کن؛ فقط در همین مرورگر می‌ماند و می‌توانی فهرستت را کپی کنی.</div>
+          <div class="dsl-note"><b>چطور کار می‌کند؟</b> کتاب‌ها و سخنرانی‌هایی که پایین با کادر خط‌چین آمده‌اند هنوز در دانش‌سرا نیستند. اگر لینک یا نشانی یکی را می‌دانی، اینجا ثبت کن تا <b>بی‌نام به صندوق بررسی اتاق فرمان</b> (سرور اتحادیهٔ اروپا، بدون ایمیل یا حساب کاربری) فرستاده شود و یک نسخه هم در همین مرورگر بماند.</div>
           <div class="dsl-grid">
             ${missing.map(m => {
               const up = uploads.find(u => u.slotId === m.id);
@@ -211,11 +219,11 @@
           </div>
 
           <div class="dsl-form">
-            <h4>+ یادداشت کتاب، سخنرانی یا لینک جدید</h4>
-            <div class="dsl-note">فقط در همین مرورگر ذخیره می‌شود و به جایی فرستاده نمی‌شود. دکمهٔ «بگو» در بعضی مرورگرها، مثل کروم، صدایت را برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد.</div>
+            <h4>+ معرفی کتاب، سخنرانی یا لینک جدید</h4>
+            <div class="dsl-note">پیشنهاد تو <b>بی‌نام به صندوق بررسی اتاق فرمان</b> (سرور اتحادیهٔ اروپا، بدون ذخیرهٔ ایمیل یا اطلاعات شخصی؛ هیچ کاربر دیگری آن را نمی‌بیند) ارسال می‌شود و یک نسخه هم در همین مرورگر می‌ماند. دکمهٔ «بگو» در بعضی مرورگرها، مثل کروم، صدایت را برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد.</div>
             <textarea class="dsl-quick dsl-nt" rows="2" placeholder="اسم کتاب، سخنرانی، لینک یوتیوب یا هرچی دوست داری ساده اینجا بنویس یا با میکروفون بگو…"></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="dsl-btn pri" data-add-custom="1">یادداشت کن</button>
+              <button type="button" class="dsl-btn pri" data-add-custom="1">ارسال بی‌نام و یادداشت</button>
               <button type="button" class="dsl-mic" data-mic=".dsl-nt" ${("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "" : "hidden"}>🎙️ بگو (صوتی)</button>
               ${uploads.length ? `<button type="button" class="dsl-btn" data-copy-ups="1">کپی فهرست (${fa(uploads.length)})</button><button type="button" class="dsl-btn" data-dl-ups="1">دانلود JSON</button>` : ""}
               <span class="dsl-msg dsl-up-msg"></span>
@@ -252,11 +260,11 @@
           </div>
 
           <div class="dsl-form">
-            <h4>+ یادداشت متخصص جدید</h4>
-            <div class="dsl-note"><b>نکتهٔ امنیتی:</b> نام واقعیِ افرادِ داخل ایران را ننویسید؛ فقط چهره‌های عمومی، متخصصانِ خارج از ایران یا عنوانِ تخصصی را بنویسید. نوشته‌ات فقط در همین مرورگر می‌ماند و به جایی فرستاده نمی‌شود. دکمهٔ «بگو» در بعضی مرورگرها، مثل کروم، صدایت را برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد.</div>
+            <h4>+ معرفی متخصص جدید</h4>
+            <div class="dsl-note"><b>نکتهٔ امنیتی:</b> نام واقعی یا اطلاعات تماس افرادِ داخل ایران را هرگز ننویسید؛ فقط چهره‌های عمومیِ شناخته‌شده، متخصصانِ خارج از ایران یا عنوانِ تخصصی را بنویسید. این پیشنهاد <b>بی‌نام به صندوق بررسی اتاق فرمان</b> (سرور اتحادیهٔ اروپا؛ فقط قابل خواندن برای مدیر پروژه) ارسال می‌شود و یک نسخه در همین مرورگر می‌ماند. دکمهٔ «بگو» در بعضی مرورگرها، مثل کروم، صدایت را برای تبدیل به نوشته به سرور شرکت سازندهٔ مرورگر می‌فرستد.</div>
             <textarea class="dsl-quick dsl-en" rows="2" placeholder="اسم، لینک پروفایل، کانال یوتیوب یا هرچی دربارهٔ این متخصص به ذهنت می‌رسد ساده همین‌جا بنویس یا با میکروفون بگو…"></textarea>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="dsl-btn pri" data-add-nom="1">یادداشت کن</button>
+              <button type="button" class="dsl-btn pri" data-add-nom="1">ارسال بی‌نام و یادداشت</button>
               <button type="button" class="dsl-mic" data-mic=".dsl-en" ${("SpeechRecognition" in window || "webkitSpeechRecognition" in window) ? "" : "hidden"}>🎙️ بگو (صوتی)</button>
               ${nominees.length ? `<button type="button" class="dsl-btn" data-copy-noms="1">کپی فهرست (${fa(nominees.length)})</button><button type="button" class="dsl-btn" data-dl-noms="1">دانلود JSON</button>` : ""}
               <span class="dsl-msg dsl-nom-msg"></span>
@@ -348,13 +356,26 @@
       drawShelf();
     }
 
-    function recordUpload(entry) {
+    async function recordUpload(entry) {
       const ups = jLoad(UP_KEY, []).filter(u => !entry.slotId || u.slotId !== entry.slotId);
-      ups.unshift({ id: "up-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, ...entry });
+      const item = { id: "up-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, ...entry };
+      ups.unshift(item);
       jSave(UP_KEY, ups);
       renderAll();
-      const msg = host.querySelector(".dsl-up-msg");
-      if (msg) msg.textContent = "✓ در همین مرورگر یادداشت شد. به جایی فرستاده نشد.";
+      const setMsg = txt => { const m = host.querySelector(".dsl-up-msg"); if (m) m.textContent = txt; };
+      setMsg("⏳ در حال ارسال بی‌نام به اتاق فرمان…");
+      const api = await ensureIntake();
+      const res = api ? await api.send("resource", {
+        slotId: item.slotId || "",
+        disc: item.disc || scope,
+        title: item.t || "",
+        author: item.a || "",
+        url: item.url || "",
+        note: item.note || ""
+      }) : { ok: false };
+      setMsg(res.ok
+        ? "✓ بی‌نام به صندوق اتاق فرمان ارسال شد و یک نسخه در همین مرورگر ماند."
+        : "✓ در همین مرورگر یادداشت شد (اتصال به سرور ممکن نبود؛ می‌توانی فهرست را کپی/دانلود کنی).");
     }
 
     host.addEventListener("input", ev => {
@@ -449,10 +470,22 @@
         const cleanFirst = raw.split(/\n/)[0].replace(/https?:\/\/\S+/gi, "").trim();
         const name = (cleanFirst || (urlM ? "پیشنهاد از روی لینک" : raw)).slice(0, 75);
         const noms = jLoad(NOM_KEY, []);
-        noms.unshift({ id: "nom-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, name, disc: getDiscIds(scope)[0] || "soc", cv: raw, works: urlM ? urlM[0] : "" });
+        const item = { id: "nom-" + Date.now(), date: new Date().toISOString().slice(0, 10), scope, name, disc: getDiscIds(scope)[0] || "soc", cv: raw, works: urlM ? urlM[0] : "" };
+        noms.unshift(item);
         jSave(NOM_KEY, noms);
         renderAll();
-        const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = "✓ در همین مرورگر یادداشت شد. به جایی فرستاده نشد.";
+        const setNm = txt => { const m = host.querySelector(".dsl-nom-msg"); if (m) m.textContent = txt; };
+        setNm("⏳ در حال ارسال بی‌نام به اتاق فرمان…");
+        const api = await ensureIntake();
+        const res = api ? await api.send("expert", {
+          disc: item.disc,
+          name: item.name,
+          cv: item.cv,
+          works: item.works
+        }) : { ok: false };
+        setNm(res.ok
+          ? "✓ بی‌نام به صندوق اتاق فرمان ارسال شد و یک نسخه در همین مرورگر ماند."
+          : "✓ در همین مرورگر یادداشت شد (اتصال به سرور ممکن نبود؛ می‌توانی فهرست را کپی/دانلود کنی).");
         return;
       }
       if (ev.target.closest("[data-copy-noms]")) {

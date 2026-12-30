@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com; font-src 'self'; connect-src 'self' https://nominatim.openstreetmap.org; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self' blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com; font-src 'self'; connect-src 'self' https://nominatim.openstreetmap.org https://wohfdenjiyolfchhnozb.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; media-src 'self' blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دیده‌بان مکانِ ایران — نقشهٔ خیابانی مشکلات محله | هستهٔ مشترک | دانش‌سرا</title>
 <meta name="description" content="نقشهٔ خیابانی و ماهواره‌ایِ مردمیِ ایران با تجربهٔ کاربری شبیه گوگل‌مپ: جست‌وجوی خیابان و محله، ثبت بی‌نام مشکلات مکان با عکس و نظر، پاک‌سازی خودکار EXIF، قلم‌موی تارکردن چهره و پلاک و سپر ضدِسوءاستفاده.">
@@ -372,7 +372,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
         </div>
         <div class="p-pad" style="display:grid;gap:12px">
           <div class="pill-msg ok">
-            <b>صفر اطلاعات شخصی:</b> بدون ثبت‌نام، بدون شماره، بدون ایمیل و بدون ردیابی. همهٔ عکس‌ها داخل مرورگر خودت از EXIF/GPS پاک می‌شوند.
+            <b>صفر اطلاعات شخصی:</b> بدون ثبت‌نام، بدون شماره، بدون ایمیل و بدون ردیابی. همهٔ عکس‌ها داخل مرورگر خودت از EXIF/GPS پاک می‌شوند و گزارش بی‌نام (با مختصات مبهم‌شده) به صندوق بررسی اتاق فرمان (سرور اتحادیهٔ اروپا، فقط قابل خواندن برای مدیر پروژه) ارسال می‌شود.
           </div>
           <div class="rev-item">
             <b>قوانین جلوگیری از سوءاستفاده (مشابه Google Maps + ایمنی ایران):</b>
@@ -454,6 +454,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
 </div>
 
 <script src="vendor/leaflet.js"></script>
+<script src="intake.js"></script>
 <script>
 (() => {
 "use strict";
@@ -1235,10 +1236,22 @@ $("repForm").addEventListener("submit", ev => {
     store.photos[addPhotoForId].unshift(media);
     saveStore();
     const target = addPhotoForId;
+    const tObj = allReports().find(r => r.id === target) || {};
     addPhotoForId = null;
     $("btnClearPhoto").click();
     activePlaceTab = "photos";
     selectPlace(target, false);
+    if (window.DSIntake) {
+      window.DSIntake.send("city_watch_photo", {
+        targetId: target,
+        targetTitle: tObj.title || "",
+        city: tObj.city || "",
+        area: tObj.area || "",
+        mediaData: media
+      }).then(res => {
+        if ($("expMsg")) $("expMsg").textContent = res.ok ? "✓ عکس بی‌EXIF به صندوق اتاق فرمان ارسال شد." : "✓ عکس روی همین دستگاه ذخیره شد.";
+      });
+    }
     return;
   }
 
@@ -1279,6 +1292,17 @@ $("repForm").addEventListener("submit", ev => {
   $("btnClearPhoto").click();
   syncCatEthics();
   selectPlace(item.id, true);
+  if (window.DSIntake) {
+    window.DSIntake.send("city_watch", {
+      city: item.city, area: item.area, lat: item.lat, lng: item.lng,
+      cat: item.cat, freq: item.freq, title: item.title, desc: item.desc,
+      fuzz: item.fuzz, hasMedia: item.hasMedia, mediaData: item.mediaData || ""
+    }).then(res => {
+      if ($("expMsg")) $("expMsg").textContent = res.ok
+        ? "✓ گزارش بی‌نام (و عکسِ بی‌EXIF) به صندوق اتاق فرمان ارسال شد."
+        : "✓ گزارش روی همین دستگاه ذخیره شد (اتصال به سرور ممکن نبود؛ می‌توانی JSON بگیری).";
+    });
+  }
 });
 
 /* Flag Modal */
@@ -1286,13 +1310,17 @@ $("btnFlagCancel").addEventListener("click", () => { $("flagModal").hidden = tru
 $("flagModal").addEventListener("click", e => { if (e.target === $("flagModal")) { $("flagModal").hidden = true; flagTargetId = null; } });
 $("btnFlagConfirm").addEventListener("click", () => {
   if (!flagTargetId) return;
+  const target = flagTargetId;
   const reason = ($("flagModal").querySelector('input[name="flr"]:checked') || {}).value || "privacy";
-  store.flagged[flagTargetId] = { reason, at: new Date().toISOString() };
+  store.flagged[target] = { reason, at: new Date().toISOString() };
   saveStore();
   $("flagModal").hidden = true;
-  if (selectedId === flagTargetId) { selectedId = null; openPanel("browse"); }
+  if (selectedId === target) { selectedId = null; openPanel("browse"); }
   flagTargetId = null;
   renderAll();
+  if (window.DSIntake) {
+    window.DSIntake.send("city_watch_flag", { targetId: target, reason });
+  }
 });
 
 /* Queue & Export */

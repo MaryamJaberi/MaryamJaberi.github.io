@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://wohfdenjiyolfchhnozb.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سفرهٔ محله (MVP زنده) — نجات غذای مازاد با الگوی Too Good To Go | هستهٔ مشترک | دانش‌سرا</title>
 <meta name="description" content="نسخهٔ آزمایشی زنده (MVP) سفرهٔ محله با الهام از Too Good To Go: رزرو بستهٔ غافلگیری با ۶۵٪ تخفیف، ثبت بسته توسط نانوایی و کترینگ، کد تحویل ۴ رقمی و بستهٔ مهربانی.">
@@ -274,9 +274,10 @@ main.wrap{padding-block:var(--s5) var(--s16)}
       </div>
       <div class="tlist" id="sf-list"></div>
     </div>
-    <p class="ds-finale-safe">🔒 نوشته‌هایت به جایی فرستاده نمی‌شود و فقط در همین مرورگر می‌ماند؛ هر کس این دستگاه را باز کند می‌تواند آن را بخواند. لطفاً شماره تلفن یا نشانی دقیق منزل افراد داخل ایران را اینجا ثبت نکنید.</p>
+    <p class="ds-finale-safe">🔒 این فرم بی‌نام و بدون حساب کاربری به صندوق بررسی اتاق فرمان (سرور اتحادیهٔ اروپا؛ فقط قابل خواندن برای مدیر پروژه) ارسال می‌شود و یک نسخه هم در همین مرورگر می‌ماند. لطفاً شماره تلفن یا نشانی دقیق منزل افراد داخل ایران را اینجا ثبت نکنید.</p>
   </section>
 </main>
+<script src="intake.js"></script>
 <script>
 (() => {
   const fa = n => Number(n).toLocaleString("fa-IR");
@@ -391,12 +392,16 @@ main.wrap{padding-block:var(--s5) var(--s16)}
     const desc = $("shDesc").value.trim() || "بستهٔ غافلگیری سالم و تازهٔ همان روز.";
     if (!name) { $("shMsg").textContent = "اول نام مغازه و محله را بنویس."; return; }
     const bags = getBags();
-    bags.unshift({ id: "c-" + Date.now(), cat, name, qty, time, norm, price, desc, rating: "جدید", custom: true });
+    const bagItem = { id: "c-" + Date.now(), cat, name, qty, time, norm, price, desc, rating: "جدید", custom: true };
+    bags.unshift(bagItem);
     jSave(BAGS_KEY, bags);
     $("shName").value = ""; $("shDesc").value = "";
     $("shMsg").textContent = "✓ منتشر شد! الان در تب «بسته‌های امشبِ محله» قابل رزرو است.";
     renderMVP();
     setTab("browse");
+    if (window.DSIntake) {
+      window.DSIntake.send("sofreh_bag", { cat, name, qty, time, norm, price, desc });
+    }
   };
 
   $("shCopyPost").onclick = async () => {
@@ -513,11 +518,20 @@ main.wrap{padding-block:var(--s5) var(--s16)}
     const a = jLoad(KEY, []);
     $("sf-list").innerHTML = a.length ? a.map(x => `<div class="sitem"><div><b>${esc(x.name)}</b> · <small style="color:var(--primary)">${esc(x.role)}</small><div>${esc(x.note)}</div></div><button type="button" class="delb" data-del="${esc(x.id)}">✕ حذف</button></div>`).join("") : '<p style="margin:0;font-size:.82rem;color:var(--ink-3)">هنوز موردی در این مرورگر ثبت نشده است.</p>';
   };
-  $("sf-add").onclick = () => {
+  $("sf-add").onclick = async () => {
     const name = $("sf-name").value.trim(), note = $("sf-note").value.trim(), role = $("sf-role").value;
     if (!name && !note) { $("sf-msg").textContent = "نام مستعار یا توضیح را بنویس."; return; }
-    const a = jLoad(KEY, []); a.unshift({ id: "sf-" + Date.now(), role, name: name || "داوطلب بی‌نام", note });
-    jSave(KEY, a); $("sf-name").value = ""; $("sf-note").value = ""; $("sf-msg").textContent = "✓ ثبت شد."; drawList();
+    const item = { id: "sf-" + Date.now(), role, name: name || "داوطلب بی‌نام", note };
+    const a = jLoad(KEY, []); a.unshift(item);
+    jSave(KEY, a); $("sf-name").value = ""; $("sf-note").value = "";
+    $("sf-msg").textContent = "⏳ در حال ارسال بی‌نام به اتاق فرمان…";
+    drawList();
+    if (window.DSIntake) {
+      const res = await window.DSIntake.send("sofreh_pilot", { role: item.role, name: item.name, note: item.note });
+      $("sf-msg").textContent = res.ok ? "✓ بی‌نام به صندوق اتاق فرمان ارسال شد و یک نسخه اینجا ماند." : "✓ روی همین مرورگر ثبت شد.";
+    } else {
+      $("sf-msg").textContent = "✓ ثبت شد.";
+    }
   };
   $("sf-list").onclick = e => { const d = e.target.closest("[data-del]"); if (!d) return; jSave(KEY, jLoad(KEY, []).filter(x => x.id !== d.dataset.del)); drawList(); };
   $("sf-copy").onclick = async () => {
