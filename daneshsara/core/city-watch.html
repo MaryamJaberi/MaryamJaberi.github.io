@@ -210,7 +210,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
         <button type="button" class="gm-icon-btn" id="btnTogglePanel" title="باز و بسته کردن پنل کناری" aria-label="پنل کناری">☰</button>
         <input type="search" class="gm-search-input" id="gmSearch" autocomplete="off" placeholder="جست‌وجوی خیابان، محله، شهر در ایران یا لینک گوگل‌مپ…">
         <button type="button" class="gm-icon-btn" id="btnClearSearch" title="پاک کردن" hidden>✕</button>
-        <button type="button" class="gm-icon-btn" id="btnDoSearch" title="جست‌وجو">🔍</button>
+        <button type="button" class="gm-icon-btn" id="btnDoSearch" title="جست‌وجوی خیابان (متن جست‌وجو به OpenStreetMap فرستاده می‌شود)">🔍</button>
       </div>
       <div class="gm-suggest" id="gmSuggest" role="listbox"></div>
     </div>
@@ -261,7 +261,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
         </div>
         <form id="repForm" class="fbox" novalidate>
           <div class="pill-msg ok" id="pinBanner">
-            📍 روی هر خیابان یا کوچه روی نقشه کلیک کن (یا پین قرمز را با موس/انگشت بکش) تا مختصات دقیق ثبت شود.
+            📍 روی هر خیابان یا کوچه روی نقشه کلیک کن (یا پین قرمز را با موس/انگشت بکش) تا نقطه انتخاب شود.
           </div>
 
           <div class="field">
@@ -270,7 +270,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
               <input type="text" id="inGmap" dir="ltr" placeholder="35.7219, 51.3347 یا maps.google.com/@...">
               <button type="button" class="btn-sec" id="btnParseGmap" style="flex:none">اعمال</button>
             </div>
-            <small id="gmapMsg">مختصات داخل مرورگر خوانده می‌شود و هیچ اطلاعاتی به گوگل ارسال نمی‌شود.</small>
+            <small id="gmapMsg">لینک داخل مرورگر خوانده می‌شود و چیزی به گوگل نمی‌رود.</small>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -289,10 +289,9 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
             <div class="field"><label for="inLng">طول جغرافیایی</label><input type="text" id="inLng" required dir="ltr"></div>
           </div>
 
-          <label class="chk">
-            <input type="checkbox" id="inFuzz" checked>
-            <span><b>تارکردن موقعیت (±۱۵۰ متر)</b> برای حفظ امنیتِ گزارش‌دهنده (پیشنهادی برای نقاط ناامن و حساس).</span>
-          </label>
+          <div class="pill-msg">
+            🔒 <b>جای دقیق نگه داشته نمی‌شود.</b> پیش از ذخیره و ارسال، مختصات به یک نقطهٔ تقریبی (تا حدود ۱۵۰ متر آن‌طرف‌تر) گرد می‌شود. در کادر «خیابان / محله» هم پلاک یا نشانی خانه ننویس.
+          </div>
 
           <div id="dupAlert" class="pill-msg warn" style="display:none"></div>
 
@@ -328,7 +327,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
             <div style="font-size:.82rem;font-weight:800;color:var(--ink)">📷 مدیا (عکس یا فریم ویدیو — پاک‌سازی خودکار EXIF)</div>
             <div class="field">
               <input type="file" id="inPhoto" accept="image/*">
-              <small>متادیتای دوربین و GPS گوشی قبل از ذخیره کاملاً نابود می‌شود.</small>
+              <small>عکس اختیاری است و با گزارش فرستاده می‌شود. اطلاعات دوربین و GPS پیش از آن پاک می‌شود، ولی خودِ تصویر می‌تواند جا یا آدم را لو بدهد.</small>
             </div>
             <div class="field">
               <label for="inVideo" style="font-size:.76rem;color:var(--ink-2)">یا انتخاب ویدیو برای گرفتن فریمِ پاک‌شده:</label>
@@ -360,30 +359,33 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
           </div>
 
           <div id="formErr" class="pill-msg err" style="display:none"></div>
-          <button type="submit" class="btn-pri">📍 ثبت امن روی نقشه</button>
+          <button type="submit" class="btn-pri">📍 فرستادن گزارش</button>
         </form>
       </div>
 
       <!-- VIEW 4: ANTI-ABUSE RULES & MY QUEUE -->
       <div class="pview" id="v-safety">
         <div class="p-head">
-          <h2>🛡️ امنیت، قوانین و صف ارسال من</h2>
+          <h2>🛡️ امنیت، قوانین و گزارش‌های من</h2>
           <button type="button" class="btn-sec" id="btnBackFromSafety" style="min-height:32px;font-size:.76rem">← نقشه</button>
         </div>
         <div class="p-pad" style="display:grid;gap:12px">
           <div class="pill-msg ok">
-            <b>صفر اطلاعات شخصی:</b> بدون ثبت‌نام، بدون شماره، بدون ایمیل و بدون ردیابی. همهٔ عکس‌ها داخل مرورگر خودت از EXIF/GPS پاک می‌شوند و گزارش بی‌نام (با مختصات مبهم‌شده) به صندوق بررسی اتاق فرمان (سرور اتحادیهٔ اروپا، فقط قابل خواندن برای مدیر پروژه) ارسال می‌شود.
+            <b>چه چیزی فرستاده می‌شود:</b> شهر، خیابان یا محله، جای تقریبی، دسته، تکرار، تیتر، توضیح و اگر خودت گذاشتی عکس. این‌ها به صندوق بررسی دانش‌سرا (سرور در اتحادیهٔ اروپا) می‌رود و فقط مدیر پروژه آن را می‌خواند. نام، شماره و ایمیل نمی‌پرسیم. اگر ارسال موفق باشد، نسخهٔ روی این دستگاه پاک می‌شود.
+          </div>
+          <div class="pill-msg warn">
+            <b>چه چیزی را نمی‌توانیم پنهان کنیم:</b> تصویر نقشه از OpenStreetMap، CARTO یا Esri می‌آید؛ آن‌ها نشانی اینترنتی (IP) تو و محدوده‌ای را که باز کرده‌ای می‌بینند. متن جست‌وجوی خیابان هم، وقتی دکمهٔ جست‌وجو را بزنی، به OpenStreetMap می‌رود. سرور ما هم مثل هر سایتی IP را هنگام اتصال می‌بیند. اگر دیده‌شدنِ این‌ها برایت خطر دارد، از این صفحه استفاده نکن.
           </div>
           <div class="rev-item">
             <b>قوانین جلوگیری از سوءاستفاده (مشابه Google Maps + ایمنی ایران):</b>
             <div>۱. <b>فقط مکان و زیرساخت:</b> افشای شماره تلفن، کد ملی، پلاک، `@آیدی` یا تخریب شخصی به‌صورت خودکار مسدود می‌شود.</div>
             <div>۲. <b>کم‌ضررسازی برای آسیب‌دیدگان:</b> در نقاط اعتیاد یا بی‌سرپناهی، عکاسی از چهره ممنوع است؛ هدف ثبتِ نبود روشنایی و مددکاری است.</div>
-            <div>۳. <b>وزن‌دهی جمعی:</b> گزارش تک‌نفره با تأیید مستقلِ همسایه‌ها (`✓ من هم دیدم`) معتبر می‌شود و با `✅ حل شد` بسته می‌شود.</div>
-            <div>۴. <b>صف بازبینی و گزارش تخلف:</b> دکمهٔ `🚩 تخلف` هر گزارش مشکوک یا خطرناک را فوری پنهان و ثبت می‌کند.</div>
+            <div>۳. <b>تأیید و «حل شد»:</b> این دو دکمه فعلاً فقط روی دستگاه خودت می‌ماند و به کسی فرستاده نمی‌شود.</div>
+            <div>۴. <b>صف بازبینی و گزارش تخلف:</b> دکمهٔ `🚩 تخلف` گزارش مشکوک یا خطرناک را روی دستگاه تو پنهان می‌کند و به مدیر خبر می‌دهد.</div>
           </div>
 
           <div style="display:grid;gap:8px;padding-top:6px;border-top:1px solid var(--line)">
-            <b style="font-size:.88rem">📤 گزارش‌ها و نظرات ثبت‌شدهٔ من روی این دستگاه (<span id="mineCntLbl">۰</span>)</b>
+            <b style="font-size:.88rem">📤 گزارش‌های فرستاده‌نشدهٔ من روی این دستگاه (<span id="mineCntLbl">۰</span>)</b>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
               <button type="button" class="btn-pri" id="btnDlJson" style="min-height:36px;font-size:.78rem">📥 دانلود JSON بی‌نام (بدون EXIF)</button>
               <button type="button" class="btn-sec" id="btnCopyTxt">📋 کپی متن با لینک گوگل‌مپ</button>
@@ -414,7 +416,7 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(20,18,16,.7
 
   <!-- Google Maps Floating Zoom + Locate + Iran Reset Controls -->
   <div class="gm-zoom-stack">
-    <button type="button" class="gm-ctrl-btn" id="btnLocate" title="رفتن به مکان فعلی من (با اجازهٔ مرورگر، بی‌ارسال به سرور)">◎</button>
+    <button type="button" class="gm-ctrl-btn" id="btnLocate" title="رفتن به مکان فعلی من (سرویس نقشه می‌بیند کدام محدوده را باز کرده‌ای)">◎</button>
     <button type="button" class="gm-ctrl-btn" id="btnIranView" title="نمای کل ایران" style="font-size:.85rem">🇮🇷</button>
     <div class="gm-ctrl-group">
       <button type="button" id="btnZIn" title="بزرگ‌نمایی">+</button>
@@ -466,7 +468,7 @@ const $ = id => document.getElementById(id);
 const STORE_KEY = "ds_city_watch_v1";
 const CATS = [
   { id:"waste",        icon:"🗑️", name:"زباله و پسماند",        color:"#B45309", ethics:"فقط از وضعیت محیط، مخزن یا شیرابه بنویسید؛ از عکاسی از کارگران بدون رضایت خودداری کنید." },
-  { id:"women_safety", icon:"🛡️", name:"ناامن برای زنان",       color:"#BE185D", ethics:"تارکردن موقعیت (±۱۵۰ متر) روشن بماند و فقط تاریکی، نبود دید یا الگوی تکرارشونده ثبت شود." },
+  { id:"women_safety", icon:"🛡️", name:"ناامن برای زنان",       color:"#BE185D", ethics:"فقط تاریکی، نبود دید یا الگوی تکرارشونده ثبت شود." },
   { id:"traffic",      icon:"🚗", name:"تصادف و حادثه‌خیز",     color:"#DC2626", ethics:"پلاک خودروها و چهرهٔ رانندگان یا مصدومان در عکس حتماً با قلم‌مو تار شود." },
   { id:"social_care",  icon:"🤝", name:"آسیب اجتماعی و مددکاری",color:"#7C3AED", ethics:"خط قرمز اخلاقی: عکاسی از چهرهٔ افراد دچار اعتیاد یا بی‌سرپناه ممنوع است. تمرکز فقط روی تاریکی و نبود مرکز درمان و مددکاری." },
   { id:"infra",        icon:"🕳️", name:"زیرساخت و فرونشست",     color:"#0369A1", ethics:"گودال، ترک فرونشست یا ترکیدگی لوله را بدون نمایش پلاک خانهٔ شخصی ثبت کنید." },
@@ -498,6 +500,9 @@ const CITIES = [
 ];
 
 const inIran = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && lat >= 24.4 && lat <= 40.2 && lng >= 43.5 && lng <= 63.8;
+/* فقط جای تقریبی نگه داشته و فرستاده می‌شود: گردکردن به شبکهٔ ۰٫۰۰۲ درجه (خطا تا حدود ۱۵۰ متر).
+   گردکردنِ ثابت، نه جابه‌جایی تصادفی، تا با میانگین‌گرفتن از چند گزارش جای دقیق به دست نیاید. */
+const approx = v => Number((Math.round(v / 0.002) * 0.002).toFixed(3));
 const distKm = (aLat, aLng, bLat, bLng) => {
   const R = 6371, dLa = (bLat - aLat) * Math.PI / 180, dLn = (bLng - aLng) * Math.PI / 180;
   const s = Math.sin(dLa/2)**2 + Math.cos(aLat*Math.PI/180)*Math.cos(bLat*Math.PI/180)*Math.sin(dLn/2)**2;
@@ -513,7 +518,7 @@ function loadStore() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
     return {
-      mine: Array.isArray(raw.mine) ? raw.mine : [],
+      mine: Array.isArray(raw.mine) ? raw.mine.map(r => ({ ...r, lat: approx(r.lat), lng: approx(r.lng), fuzz: true })) : [],
       votes: raw.votes && typeof raw.votes === "object" ? raw.votes : {},
       resolved: raw.resolved && typeof raw.resolved === "object" ? raw.resolved : {},
       flagged: raw.flagged && typeof raw.flagged === "object" ? raw.flagged : {},
@@ -525,6 +530,7 @@ function loadStore() {
 function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {} }
 
 let store = loadStore();
+if (store.mine.length) saveStore(); /* گزارش‌های قدیمیِ همین دستگاه هم تقریبی می‌شوند */
 let seedReports = [];
 let activeCat = "";
 let activeCity = "";
@@ -775,7 +781,7 @@ function renderPlaceDetail(id) {
       <div class="place-sub">
         <span class="gbadge" style="--cc:${cat.color}">${cat.icon} ${esc(cat.name)}</span>
         <span>· ${esc(r.city)}</span>
-        ${r.fuzz ? `<span>· 🔒 موقعیت تقریبی (±۱۵۰م)</span>` : ""}
+        ${r.fuzz ? `<span>· 🔒 موقعیت تقریبی (تا ۱۵۰ متر خطا)</span>` : ""}
       </div>
     </div>
 
@@ -806,12 +812,12 @@ function renderPlaceDetail(id) {
         <small>گزارش اولیه · ${esc(r.date || "اخیر")}</small>
         <div>${esc(r.desc)}</div>
       </div>
-      ${revs.map(rv => `<div class="rev-item"><small>نظر بی‌نام شهروند · ${esc(rv.date)}</small><div>${esc(rv.text)}</div></div>`).join("")}
+      ${revs.map(rv => `<div class="rev-item"><small>یادداشت تو · ${esc(rv.date)}</small><div>${esc(rv.text)}</div></div>`).join("")}
       <form id="inlineRevForm" style="display:grid;gap:7px;padding-top:6px;border-top:1px solid var(--line)">
-        <label for="inInlineRev" style="font-size:.8rem;font-weight:700">✍️ افزودن نظرِ بی‌نام دربارهٔ این نقطه</label>
+        <label for="inInlineRev" style="font-size:.8rem;font-weight:700">✍️ یادداشت دربارهٔ این نقطه (فقط روی همین دستگاه می‌ماند)</label>
         <textarea id="inInlineRev" rows="3" maxlength="400" placeholder="تجربه یا وضعیتِ تازهٔ این مکان را بنویس (بدون شماره تلفن یا نام اشخاص)…" style="font:inherit;font-size:.83rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink)"></textarea>
         <div id="revErr" class="pill-msg err" style="display:none"></div>
-        <button type="submit" class="btn-pri" style="min-height:36px;font-size:.8rem">ثبت نظر بی‌نام</button>
+        <button type="submit" class="btn-pri" style="min-height:36px;font-size:.8rem">نگه‌داشتن یادداشت</button>
       </form>
     </div>
 
@@ -878,20 +884,6 @@ function hideDropCard() {
   if (droppedMarker) { map.removeLayer(droppedMarker); droppedMarker = null; }
 }
 
-async function reverseGeocode(lat, lng) {
-  try {
-    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(6)}&lon=${lng.toFixed(6)}&accept-language=fa`, {
-      headers: { "Accept": "application/json" }
-    });
-    if (!res.ok) return null;
-    const d = await res.json();
-    const a = d.address || {};
-    const road = a.road || a.pedestrian || a.neighbourhood || a.suburb || a.quarter || "";
-    const city = a.city || a.town || a.county || a.state || "";
-    return { label: [road, city].filter(Boolean).join("، ") || d.display_name || "", city };
-  } catch (_) { return null; }
-}
-
 function dropPinAt(lat, lng, presetLabel) {
   if (!inIran(lat, lng)) return;
   droppedCoords = { lat, lng, label: presetLabel || "" };
@@ -905,21 +897,11 @@ function dropPinAt(lat, lng, presetLabel) {
   const nc = nearestCity(lat, lng);
   $("dropTitle").textContent = presetLabel ? `📍 ${presetLabel}` : `📍 نقطهٔ انتخاب‌شده نزدیک ${nc.name}`;
   $("dropCoords").textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-  $("btnDropGmap").href = `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lng.toFixed(5)}`;
+  $("btnDropGmap").href = `https://www.google.com/maps/search/?api=1&query=${approx(lat)},${approx(lng)}`;
   $("dropCard").classList.add("on");
 
   if ($("v-submit").classList.contains("on")) {
     setFormCoords(lat, lng, presetLabel);
-  }
-  if (!presetLabel) {
-    reverseGeocode(lat, lng).then(rg => {
-      if (!rg || !droppedCoords || Math.abs(droppedCoords.lat - lat) > 0.0001) return;
-      if (rg.label) {
-        droppedCoords.label = rg.label;
-        $("dropTitle").textContent = `📍 ${rg.label}`;
-        if ($("v-submit").classList.contains("on") && !$("inArea").value.trim()) $("inArea").value = rg.label.slice(0, 88);
-      }
-    });
   }
 }
 
@@ -949,7 +931,7 @@ function showSuggestions(items) {
   box._items = items;
 }
 
-async function runSearch(q, immediateFly) {
+async function runSearch(q, askOutside) {
   const s = (q || "").trim();
   $("btnClearSearch").hidden = !s;
   if (!s) { $("gmSuggest").classList.remove("on"); return; }
@@ -972,10 +954,10 @@ async function runSearch(q, immediateFly) {
   allReports().filter(r => `${r.city} ${r.area} ${r.title} ${r.desc}`.toLowerCase().includes(sl)).slice(0, 4).forEach(r => {
     out.push({ ic:(CAT_MAP[r.cat]||CATS[0]).icon, title:r.title, sub:`${r.city} — ${r.area}`, pid:r.id });
   });
-  showSuggestions(out);
+  showSuggestions(out.length || askOutside ? out : [{ ic:"🔍", title:`جست‌وجوی «${s}» در OpenStreetMap`, sub:"با زدن این، متن جست‌وجو به آن سایت فرستاده می‌شود", outside:true }]);
 
-  /* 3. Live Persian street/neighborhood lookup via Nominatim (Iran only) */
-  if (s.length >= 2) {
+  /* 3. Street lookup via Nominatim: only on Enter or the search button, never while typing */
+  if (askOutside && s.length >= 2) {
     try {
       const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=ir&accept-language=fa&limit=5&q=${encodeURIComponent(s)}`);
       if (res.ok) {
@@ -987,7 +969,7 @@ async function runSearch(q, immediateFly) {
           out.push({ ic:"📍", title: parts[0] || s, sub: parts.slice(1, 3).join("، "), lat, lng, z:16, drop:true });
         });
         showSuggestions(out.slice(0, 8));
-        if (immediateFly && out[0]) activateSuggestion(out[0]);
+        if (out[0]) activateSuggestion(out[0]);
       }
     } catch (_) {}
   }
@@ -995,6 +977,7 @@ async function runSearch(q, immediateFly) {
 
 function activateSuggestion(it) {
   $("gmSuggest").classList.remove("on");
+  if (it.outside) { runSearch($("gmSearch").value, true); return; }
   if (it.pid) { selectPlace(it.pid, true); return; }
   if (it.lat && it.lng) {
     map.flyTo([it.lat, it.lng], it.z || 15, { duration: 0.7 });
@@ -1027,7 +1010,7 @@ $("gmSuggest").addEventListener("click", e => {
 $("gmChips").innerHTML =
   `<button type="button" class="gm-chip" data-cat="" aria-pressed="true">همه</button>` +
   CATS.map(c => `<button type="button" class="gm-chip" data-cat="${c.id}" style="--cc:${c.color}" aria-pressed="false">${c.icon} ${esc(c.name)}</button>`).join("") +
-  `<button type="button" class="gm-chip sec" id="btnSafetyChip">🛡️ قوانین و صف ارسال</button>`;
+  `<button type="button" class="gm-chip sec" id="btnSafetyChip">🛡️ امنیت و گزارش‌های من</button>`;
 
 $("gmChips").addEventListener("click", e => {
   if (e.target.closest("#btnSafetyChip")) { openPanel("safety"); return; }
@@ -1110,7 +1093,6 @@ function syncCatEthics() {
   el.style.display = "block";
   el.className = "pill-msg " + (c.id === "social_care" || c.id === "women_safety" ? "warn" : "");
   el.innerHTML = `<b>نکتهٔ ایمنی (${esc(c.name)}):</b> ${esc(c.ethics)}`;
-  if (c.id === "women_safety" || c.id === "social_care") $("inFuzz").checked = true;
   checkProximity();
 }
 $("inCat").addEventListener("change", syncCatEthics);
@@ -1249,7 +1231,15 @@ $("repForm").addEventListener("submit", ev => {
         area: tObj.area || "",
         mediaData: media
       }).then(res => {
-        if ($("expMsg")) $("expMsg").textContent = res.ok ? "✓ عکس بی‌EXIF به صندوق اتاق فرمان ارسال شد." : "✓ عکس روی همین دستگاه ذخیره شد.";
+        if (res.ok) {
+          store.photos[target] = (store.photos[target] || []).filter(x => x !== media);
+          if (!store.photos[target].length) delete store.photos[target];
+          saveStore();
+          renderAll();
+        }
+        $("expMsg").textContent = res.ok ? "✓ عکس به صندوق بررسی فرستاده شد و از این دستگاه پاک شد." : "عکس فرستاده نشد و فقط روی همین دستگاه ماند.";
+        openPanel("safety");
+        $("expMsg").scrollIntoView({ block: "center" });
       });
     }
     return;
@@ -1270,25 +1260,22 @@ $("repForm").addEventListener("submit", ev => {
   const now = Date.now();
   if (store.mine[0] && now - (store.mine[0].ts || 0) < 15000) return showErr("برای جلوگیری از اسپم، ۱۵ ثانیه صبر کن.");
 
-  const fuzz = $("inFuzz").checked;
-  if (fuzz) { lat += (Math.random() - 0.5) * 0.0024; lng += (Math.random() - 0.5) * 0.0028; }
-
   const item = {
     id: "cw-usr-" + now.toString(36),
     city: $("inCity").value,
-    area, lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)),
+    area, lat: approx(lat), lng: approx(lng),
     cat: $("inCat").value,
     freq: $("inFreq").value,
     title, desc,
     status: "pending", confirms: 1, resolvedVotes: 0,
     hasMedia: hasMediaCanvas, mediaData: exportCompactCanvas(),
-    fuzz, date: "امروز", createdAt: new Date().toISOString(), ts: now, isMine: true
+    fuzz: true, date: "امروز", createdAt: new Date().toISOString(), ts: now, isMine: true
   };
   store.mine.unshift(item);
   saveStore();
   hideDropCard();
+  droppedCoords = null;
   $("repForm").reset();
-  $("inFuzz").checked = true;
   $("btnClearPhoto").click();
   syncCatEthics();
   selectPlace(item.id, true);
@@ -1298,9 +1285,17 @@ $("repForm").addEventListener("submit", ev => {
       cat: item.cat, freq: item.freq, title: item.title, desc: item.desc,
       fuzz: item.fuzz, hasMedia: item.hasMedia, mediaData: item.mediaData || ""
     }).then(res => {
-      if ($("expMsg")) $("expMsg").textContent = res.ok
-        ? "✓ گزارش بی‌نام (و عکسِ بی‌EXIF) به صندوق اتاق فرمان ارسال شد."
-        : "✓ گزارش روی همین دستگاه ذخیره شد (اتصال به سرور ممکن نبود؛ می‌توانی JSON بگیری).";
+      if (res.ok) {
+        store.mine = store.mine.filter(x => x.id !== item.id);
+        saveStore();
+        if (selectedId === item.id) selectedId = null;
+        renderAll();
+      }
+      $("expMsg").textContent = res.ok
+        ? "✓ گزارش به صندوق بررسی فرستاده شد و از این دستگاه پاک شد. پس از بررسی ممکن است روی نقشه بیاید."
+        : "گزارش فرستاده نشد و فقط روی همین دستگاه ماند. می‌توانی فایلش را بگیری یا پاکش کنی.";
+      openPanel("safety");
+      $("expMsg").scrollIntoView({ block: "center" });
     });
   }
 });
@@ -1327,7 +1322,7 @@ $("btnFlagConfirm").addEventListener("click", () => {
 function renderQueue() {
   const q = $("myQueueList");
   if (!store.mine.length) {
-    q.innerHTML = `<div class="pill-msg">هنوز گزارشی روی این دستگاه ثبت نکرده‌ای. روی هر خیابانی روی نقشه بزن تا اولین پین را ثبت کنی.</div>`;
+    q.innerHTML = `<div class="pill-msg">گزارشی روی این دستگاه نمانده است.</div>`;
     return;
   }
   q.innerHTML = store.mine.map(r => `<div class="rev-item">
@@ -1356,9 +1351,9 @@ $("btnCopyTxt").addEventListener("click", async () => {
   catch (_) { $("expMsg").textContent = "از دکمهٔ دانلود JSON استفاده کن."; }
 });
 $("btnClearMine").addEventListener("click", () => {
-  if (!store.mine.length) return;
-  store.mine = []; saveStore(); renderAll();
-  $("expMsg").textContent = "گزارش‌های این دستگاه پاک شدند.";
+  if (!store.mine.length && !Object.keys(store.photos).length && !Object.keys(store.reviews).length) return;
+  store.mine = []; store.photos = {}; store.reviews = {}; saveStore(); renderAll();
+  $("expMsg").textContent = "گزارش‌ها، عکس‌ها و نظرهای این دستگاه پاک شدند.";
 });
 
 /* Sync dark map tiles if user switches site theme */
