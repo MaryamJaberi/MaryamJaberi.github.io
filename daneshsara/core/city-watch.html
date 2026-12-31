@@ -1239,6 +1239,7 @@ $("repForm").addEventListener("submit", ev => {
         }
         $("expMsg").textContent = res.ok ? "✓ عکس به صندوق بررسی فرستاده شد و از این دستگاه پاک شد." : "عکس فرستاده نشد و فقط روی همین دستگاه ماند.";
         openPanel("safety");
+        $("expMsg").scrollIntoView({ block: "center" });
       });
     }
     return;
@@ -1294,6 +1295,7 @@ $("repForm").addEventListener("submit", ev => {
         ? "✓ گزارش به صندوق بررسی فرستاده شد و از این دستگاه پاک شد. پس از بررسی ممکن است روی نقشه بیاید."
         : "گزارش فرستاده نشد و فقط روی همین دستگاه ماند. می‌توانی فایلش را بگیری یا پاکش کنی.";
       openPanel("safety");
+      $("expMsg").scrollIntoView({ block: "center" });
     });
   }
 });
