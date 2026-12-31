@@ -199,6 +199,32 @@ def clap(T):
     M.put(pad((50, 57, 62, 66), 4.5, .25, 2), 20.6, .2, 0, .7); hands(29.5, 32.6, (0,), .32, .17)
     for t, b, u in ((42.6, 50, (57, 62, 66)), (44.9, 43, (55, 59, 62)), (47.6, 45, (57, 61, 64)), (49.7, 50, (57, 62, 66, 69)), (52.6, 50, (57, 62, 66))): arp(t, b, u, .5)
     hands(43.0, 47.2, (0,), .2); hands(45.0, 47.2, (1,), .18); M.put(pad((50, 57, 62), 13, .15, 4), 42, .1, 0, .7); return M, dict(room=2.2, end=2.4)
+def weak_ties(T):
+    """گیتار نایلونی: یک چرخهٔ پنج‌نتی که مدام دور خودش می‌گردد (دوست‌های نزدیک، ث ۰ تا ۱۵). ث ۱۵ یک ساز تازه (جعبهٔ موسیقی) با نغمه‌ای دیگر می‌رسد. ث ۳۰ دو نغمه روی یک پل به هم می‌رسند و با هم می‌روند."""
+    M = Mix(T, "weak-ties"); a = lambda t, m, v=.5, p=-.3: M.put(nylon(m, v, 2.6, int(t * 40)), t + M.h(.012), .5, p, .5); b = lambda t, m, v=.5, p=.35: M.put(box(m, v, 2.6), t + M.h(.012), .42, p, .7); lo = lambda t, m, v=.5: M.put(nylon(m, v, 3.4, int(t)), t + M.h(.01), .5, 0, .5)
+    ring = (64, 67, 69, 67, 62)
+    for i in range(5): t = .3 + i * 2.95; lo(t, (45, 45, 41, 45, 41)[i], .5); [a(t + .1 + j * .5, m, .48 - .03 * i) for j, m in enumerate(ring)]
+    lo(15.2, 48, .6); [b(15.4 + i * .42, m, .5) for i, m in enumerate((72, 76, 79, 84, 79, 76))]; lo(18.0, 43, .5); [b(18.2 + i * .42, m, .46) for i, m in enumerate((74, 79, 83, 79))]
+    lo(20.4, 48, .55); [b(20.6 + i * .5, m, .5) for i, m in enumerate((76, 79, 81, 79, 76))]; lo(23.0, 53, .5); [b(23.2 + i * .5, m, .44) for i, m in enumerate((77, 81, 84))]
+    lo(25.4, 45, .5); [a(25.5 + j * .5, m, .4) for j, m in enumerate(ring)]; lo(28.0, 48, .45); [b(28.1 + j * .5, m, .4) for j, m in enumerate((79, 76, 72, 76))]
+    for i, (n, x, y) in enumerate(((48, ring, (76, 79, 84, 79)), (53, (65, 69, 72, 69, 65), (77, 81, 84, 81)), (43, (62, 67, 71, 67, 62), (74, 79, 83, 79)), (48, (64, 67, 72, 67, 64), (76, 79, 84, 88)))):
+        t = 30.5 + i * 2.65; lo(t, n, .6); [a(t + .05 + j * .5, m, .5) for j, m in enumerate(x)]; [b(t + .3 + j * .5, m, .42) for j, m in enumerate(y)]
+    for t, n, x in ((41.2, 53, (65, 69, 72, 77)), (43.4, 43, (62, 67, 71, 74)), (45.5, 48, (60, 64, 67, 72))): lo(t, n, .5); [a(t + .1 + j * .45, m, .42) for j, m in enumerate(x)]
+    b(46.4, 84, .3); M.put(pad((60, 64, 67), 17, .2, 3), 30.4, .10, 0, .7); return M, dict(room=2.2, end=2.0)
+def if_then(T):
+    """پیانوی نمدی و چنگ، گام پنج‌نتی. جملهٔ «فردا» سه بار شروع می‌شود و هر بار یک نُت زودتر می‌ماند (ث ۰، ۵، ۱۰). ث ۲۰ جمله عوض می‌شود: سؤال و جواب کامل. ث ۲۵٫۶ ریختن چای: چنگ پایین‌رونده؛ ث ۳۰ دو نُت زنگ، و بعد خنده."""
+    M = Mix(T, "if-then"); f = lambda t, m, v=.5, p=-.1: M.put(felt(m, v), t + M.h(.01), .5, p, .5); h = lambda t, m, v=.5, p=.25: M.put(harp(m, v, 3.6, int(t * 40)), t + M.h(.01), .5, p, .7)
+    q = (62, 64, 67, 69, 71)
+    for t, k, n in ((.4, 5, 43), (5.0, 4, 40), (10.0, 3, 45)): f(t, n, .5); f(t + 1.9, n + 7, .32); [h(t + .3 + i * .55, m, .5 - .05 * (5 - k)) for i, m in enumerate(q[:k])]
+    [f(6.9 + i * .3, m, .26, .4) for i, m in enumerate((74, 71, 74, 71, 76, 71))]
+    for i in range(5): f(14.6 + i * 1.0, (71, 69)[i % 2], .34 - .03 * i, .1)
+    f(14.6, 36, .45); f(17.0, 38, .45)
+    f(19.8, 43, .6); [h(20.0 + i * .5, m, .55, -.3) for i, m in enumerate((62, 67, 71))]; f(22.4, 48, .55); [h(22.6 + i * .5, m, .55, .35) for i, m in enumerate((72, 71, 69, 67))]
+    f(25.7, 45, .5); [h(25.9 + i * .16, m, .34, -.4 + i * .04) for i, m in enumerate((88, 86, 83, 81, 79, 76, 74, 71, 69, 67, 64, 62))]; [h(28.3 + i * .3, m, .5, .3) for i, m in enumerate((79, 83, 79, 83))]
+    f(30.4, 43, .6); [h(30.5 + i * .28, m, .5, .3) for i, m in enumerate((79, 83, 79, 83))]; [h(32.1 + i * .4, m, .52, -.2) for i, m in enumerate((74, 76, 79, 83, 81, 79))]; f(32.8, 48, .55)
+    f(35.5, 50, .55); [h(35.7 + i * .5, m, .5, -.3) for i, m in enumerate((62, 66, 69))]; f(38.0, 43, .55); [h(38.2 + i * .5, m, .5, .3) for i, m in enumerate((71, 69, 67))]
+    for t, n, x in ((40.7, 48, (64, 67, 72)), (42.9, 50, (62, 69, 74)), (45.0, 43, (62, 67, 71, 79))): f(t, n, .5); [h(t + .15 + i * .5, m, .4, -.1 + .1 * i) for i, m in enumerate(x)]
+    M.put(pad((55, 62, 67), 18, .15, 5), 29.8, .10, 0, .8); return M, dict(room=2.6, end=2.0)
 def ladder(T):
     """کالیمبای گرم. فردا می‌رود (ث ۳٫۶): نغمه نیمه‌کاره می‌ماند. ده سال می‌ماند (ث ۱۳٫۴): همان نغمه رفت و برگشت دارد؛ یک صدا می‌پرسد، دیگری جواب می‌دهد."""
     M = Mix(T, "ladder"); k = lambda t, m, v=.5, p=0: (M.put(box(m, v, 2.2), t + M.h(.012), .42, p, .6), M.put(harp(m, v * .7, 2.2, int(m)), t, .3, p, .5)); lo = lambda t, m, v=.5: M.put(nylon(m, v, 3.2, int(t)), t + M.h(.01), .5, -.1, .5)
@@ -210,6 +236,6 @@ def ladder(T):
         t = 13.5 + i * 4.4; b = ch[i]; s = (0, 5, -5 + 12, 0, -3, 5, 7, 0)[i]; s = s - 12 if s > 5 else s; lo(t, b, .55); lo(t + 1.1, b + 7, .35); lo(t + 2.2, b + 12, .38); lo(t + 3.3, b + 7, .32)
         sc = {48: (67, 69, 72, 76), 53: (65, 69, 72, 77), 43: (67, 71, 74, 71), 45: (64, 69, 72, 76)}[b]; [k(t + .1 + j * .5, m, .48, -.4) for j, m in enumerate(sc[:3])]; [k(t + 2.3 + j * .5, m, .44, .4) for j, m in enumerate((sc[3], sc[2], sc[1]))]
     lo(48.8, 48, .5); [k(49 + i * .3, m, .4, -.2 + i * .15) for i, m in enumerate((60, 64, 67, 72))]; M.put(pad((60, 64, 67), 20, .2, 6), 30, .08, 0, .7); return M, dict(room=2.0, end=2.4)
-TRACKS = {"clap": (clap, 55.5), "ladder": (ladder, 52), "good-enough": (good_enough, 52.2), "fair-cake": (fair_cake, 47.2), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
+TRACKS = {"weak-ties": (weak_ties, 48.6), "if-then": (if_then, 48.0), "clap": (clap, 55.5), "ladder": (ladder, 52), "good-enough": (good_enough, 52.2), "fair-cake": (fair_cake, 47.2), "stair-lamp": (stair_lamp, 52.5), "quarrel": (quarrel, 45.4), "pedestal": (pedestal, 44.6), "social-trust-iran": (social_trust, 31), "inner-critic-compassion": (inner_critic, 31), "addiction-craving": (addiction, 31), "trauma-resilience": (trauma, 31)}
 def make(name, path, T=None): fn, d = TRACKS[name]; M, o = fn(T or d); M.out(path, **o)
 if __name__ == "__main__": make(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else None)

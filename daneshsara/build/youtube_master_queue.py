@@ -50,7 +50,7 @@ SLUG_PLAYLIST = {
     'less': 'brain', 'middle': 'brain', 'fresh': 'brain', 'room': 'brain',
     'crowd': 'society', 'neighbours': 'society', 'cave': 'society', 'shadows': 'society', 'lunch': 'society', 'trade-dopamine': 'society',
     'social-trust-iran': 'society', 'clap': 'society', 'stair-lamp': 'society', 'ladder': 'society',
-    'fair-cake': 'society',
+    'fair-cake': 'society', 'weak-ties': 'society', 'if-then': 'brain',
 }
 
 def clean_tags(tags, extra=()):
