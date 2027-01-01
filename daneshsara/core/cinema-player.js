@@ -8,22 +8,22 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 
 /* ۱۶ پالت و استایل بصریِ بومِ ویدیو (۸ پایه + ۸ نسل ۲ مطابق STYLE_BIBLE) */
 const STYLES = {
-  "paper-collage":       { bg:"#F7F2E8", card:"rgba(250,246,238,.94)", ink:"#1F1B16", sub:"#52493D", accent:"#0A6B60", tagBg:"#0A6B60", motion:"collage", frame:"torn" },
-  "clay-stopmotion":     { bg:"#F6EFE9", card:"rgba(255,250,246,.95)", ink:"#271F1A", sub:"#5E5047", accent:"#C25E3A", tagBg:"#C25E3A", motion:"clay",    frame:"soft" },
-  "watercolor-tale":     { bg:"#F4F7F6", card:"rgba(252,253,252,.92)", ink:"#19262B", sub:"#465A61", accent:"#1E7A74", tagBg:"#1E7A74", motion:"wash",    frame:"wash" },
-  "notebook-doodle":     { bg:"#FBF9F2", card:"rgba(255,253,245,.96)", ink:"#1E2430", sub:"#4D5566", accent:"#B45309", tagBg:"#1E3A8A", motion:"doodle",  frame:"grid" },
-  "linocut-woodblock":   { bg:"#F5EFE3", card:"rgba(24,22,19,.92)",    ink:"#FAF5EB", sub:"#D8CFC0", accent:"#C85A32", tagBg:"#C85A32", motion:"collage", frame:"bold" },
-  "modern-miniature":    { bg:"#F4F1EA", card:"rgba(251,248,240,.94)", ink:"#1E2A2B", sub:"#4F5D5E", accent:"#0F766E", tagBg:"#B4832C", motion:"wash",    frame:"gold" },
-  "kinetic-data-craft":  { bg:"#F5F2EB", card:"rgba(255,253,249,.95)", ink:"#1B1B1B", sub:"#475569", accent:"#A8481A", tagBg:"#264653", motion:"doodle",  frame:"soft" },
-  "shadow-lantern":      { bg:"#121622", card:"rgba(16,20,34,.90)",    ink:"#FDF6E7", sub:"#CBD5E1", accent:"#E5A93C", tagBg:"#B45309", motion:"wash",    frame:"lantern" },
-  "risograph-print":     { bg:"#F5EFE6", card:"rgba(250,245,238,.94)", ink:"#1A1A1A", sub:"#4A4E5A", accent:"#E84A5F", tagBg:"#1D3557", motion:"collage", frame:"bold" },
-  "felt-embroidery":     { bg:"#FAF3E0", card:"rgba(250,243,224,.94)", ink:"#2F3E46", sub:"#4D5D65", accent:"#4A7C59", tagBg:"#D97757", motion:"clay",    frame:"soft" },
-  "cyanotype-blueprint": { bg:"#0B2545", card:"rgba(11,37,69,.92)",    ink:"#EEF4ED", sub:"#B8CBE0", accent:"#8DA9C4", tagBg:"#134074", motion:"doodle",  frame:"grid" },
-  "charcoal-gold":       { bg:"#141414", card:"rgba(22,22,22,.92)",    ink:"#F2EDE4", sub:"#CFC7B8", accent:"#8A5E10", tagBg:"#8A5E10", motion:"wash",    frame:"lantern" },
-  "botanical-ink":       { bg:"#F4ECD8", card:"rgba(248,243,230,.94)", ink:"#1E1E1E", sub:"#4E5047", accent:"#2D4A3E", tagBg:"#8C4A32", motion:"wash",    frame:"wash" },
-  "bauhaus-poster":      { bg:"#F7F3E9", card:"rgba(252,249,242,.95)", ink:"#003049", sub:"#334E68", accent:"#D62828", tagBg:"#003049", motion:"doodle",  frame:"bold" },
-  "ceramic-tile":        { bg:"#F8F4EC", card:"rgba(252,250,245,.94)", ink:"#0E4F4E", sub:"#3D6261", accent:"#0E7C7B", tagBg:"#B47B1E", motion:"wash",    frame:"gold" },
-  "modern-ukiyoe":       { bg:"#F3E9DC", card:"rgba(249,243,234,.94)", ink:"#264653", sub:"#4A636E", accent:"#C8553D", tagBg:"#264653", motion:"wash",    frame:"wash" }
+  "paper-collage":       { bg:"#F7F2E8", card:"rgba(250,246,238,.94)", ink:"#1F1B16", sub:"#52493D", accent:"#0A6B60", tagBg:"#0A6B60", frame:"torn" },
+  "clay-stopmotion":     { bg:"#F6EFE9", card:"rgba(255,250,246,.95)", ink:"#271F1A", sub:"#5E5047", accent:"#C25E3A", tagBg:"#C25E3A", frame:"soft" },
+  "watercolor-tale":     { bg:"#F4F7F6", card:"rgba(252,253,252,.92)", ink:"#19262B", sub:"#465A61", accent:"#1E7A74", tagBg:"#1E7A74", frame:"wash" },
+  "notebook-doodle":     { bg:"#FBF9F2", card:"rgba(255,253,245,.96)", ink:"#1E2430", sub:"#4D5566", accent:"#B45309", tagBg:"#1E3A8A", frame:"grid" },
+  "linocut-woodblock":   { bg:"#F5EFE3", card:"rgba(24,22,19,.92)",    ink:"#FAF5EB", sub:"#D8CFC0", accent:"#C85A32", tagBg:"#C85A32", frame:"bold" },
+  "modern-miniature":    { bg:"#F4F1EA", card:"rgba(251,248,240,.94)", ink:"#1E2A2B", sub:"#4F5D5E", accent:"#0F766E", tagBg:"#B4832C", frame:"gold" },
+  "kinetic-data-craft":  { bg:"#F5F2EB", card:"rgba(255,253,249,.95)", ink:"#1B1B1B", sub:"#475569", accent:"#A8481A", tagBg:"#264653", frame:"soft" },
+  "shadow-lantern":      { bg:"#121622", card:"rgba(16,20,34,.90)",    ink:"#FDF6E7", sub:"#CBD5E1", accent:"#E5A93C", tagBg:"#B45309", frame:"lantern" },
+  "risograph-print":     { bg:"#F5EFE6", card:"rgba(250,245,238,.94)", ink:"#1A1A1A", sub:"#4A4E5A", accent:"#E84A5F", tagBg:"#1D3557", frame:"bold" },
+  "felt-embroidery":     { bg:"#FAF3E0", card:"rgba(250,243,224,.94)", ink:"#2F3E46", sub:"#4D5D65", accent:"#4A7C59", tagBg:"#D97757", frame:"soft" },
+  "cyanotype-blueprint": { bg:"#0B2545", card:"rgba(11,37,69,.92)",    ink:"#EEF4ED", sub:"#B8CBE0", accent:"#8DA9C4", tagBg:"#134074", frame:"grid" },
+  "charcoal-gold":       { bg:"#141414", card:"rgba(22,22,22,.92)",    ink:"#F2EDE4", sub:"#CFC7B8", accent:"#8A5E10", tagBg:"#8A5E10", frame:"lantern" },
+  "botanical-ink":       { bg:"#F4ECD8", card:"rgba(248,243,230,.94)", ink:"#1E1E1E", sub:"#4E5047", accent:"#2D4A3E", tagBg:"#8C4A32", frame:"wash" },
+  "bauhaus-poster":      { bg:"#F7F3E9", card:"rgba(252,249,242,.95)", ink:"#003049", sub:"#334E68", accent:"#D62828", tagBg:"#003049", frame:"bold" },
+  "ceramic-tile":        { bg:"#F8F4EC", card:"rgba(252,250,245,.94)", ink:"#0E4F4E", sub:"#3D6261", accent:"#0E7C7B", tagBg:"#B47B1E", frame:"gold" },
+  "modern-ukiyoe":       { bg:"#F3E9DC", card:"rgba(249,243,234,.94)", ink:"#264653", sub:"#4A636E", accent:"#C8553D", tagBg:"#264653", frame:"wash" }
 };
 
 /* ۷ موتور موسیقیِ آرامِ ساخته‌شده داخل مرورگر (Web Audio API — بدون فایل MP3، قابل ضبط در .webm) */
@@ -417,28 +417,21 @@ function renderFrame(t) {
   ctx.fillStyle = st.bg;
   ctx.fillRect(0, 0, W, H);
 
-  /* 1. Draw artwork with style-tuned Ken Burns / stop-motion feel */
+  /* 1. Draw the artwork and hold it still: no zoom, drift or shake on a still picture (V18, Maryam, 1 Jan 2027) */
   if (im && im.complete && im.naturalWidth) {
-    let scale = 1.02 + p * 0.08;
-    let dx = (idx % 2 === 0 ? -1 : 1) * (p - 0.5) * 26;
-    let dy = (p - 0.5) * -18;
-    if (st.motion === "clay" || st.motion === "collage") {
-      /* Subtle tactile stop-motion step (8fps micro-breathe) */
-      const step = Math.floor(t * 6) % 2;
-      dy += step * 1.4;
-    }
+    const scale = 1.04;
     const iw = im.naturalWidth, ih = im.naturalHeight;
     const base = Math.max(W / iw, H / ih) * scale;
     const dw = iw * base, dh = ih * base;
     /* The caption sits on top, so the art is moved down by ART_DOWN; the space above it is the art's own blurred reflection */
     ctx.save(); ctx.filter = "blur(26px)";
     ctx.translate(0, 2 * (ART_DOWN + 60)); ctx.scale(1, -1);
-    ctx.drawImage(im, (W - dw) / 2 + dx, ART_DOWN + 60, dw, dh);
+    ctx.drawImage(im, (W - dw) / 2, ART_DOWN + 60, dw, dh);
     ctx.restore();
     ctx.globalAlpha = 0.45; ctx.fillStyle = st.bg; ctx.fillRect(0, 0, W, ART_DOWN + 120); ctx.globalAlpha = 1;
     const lx = artLayer.getContext("2d");
     lx.globalCompositeOperation = "source-over"; lx.clearRect(0, 0, W, H);
-    lx.drawImage(im, (W - dw) / 2 + dx, (H - dh) / 2 + dy + ART_DOWN, dw, dh);
+    lx.drawImage(im, (W - dw) / 2, (H - dh) / 2 + ART_DOWN, dw, dh);
     const fade = lx.createLinearGradient(0, ART_DOWN - 10, 0, ART_DOWN + 110);
     fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "#000");
     lx.globalCompositeOperation = "destination-in"; lx.fillStyle = fade; lx.fillRect(0, 0, W, H);
