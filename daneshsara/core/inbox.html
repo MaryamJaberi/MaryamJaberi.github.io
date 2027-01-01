@@ -119,6 +119,9 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const fa = n => Number(n || 0).toLocaleString("fa-IR");
+  /* گزارش‌های نقشه: زمان ثبت دیده نمی‌شود تا معلوم نباشد چه کسی کِی کجا بوده */
+  const isMap = r => /^city_watch/.test(r.kind || "");
+  const MAP_CHECK = `<p class="sub" style="margin:0">پیش از تأیید: به درد حل مشکل می‌خورد؟ کسی از آن شناخته نمی‌شود؟ به کسی آسیب یا بی‌احترامی نمی‌رساند؟</p>`;
 
   const KIND_META = {
     city_watch:        { lbl: "📍 نقشه (گزارش)",       grp: "map",   col: "#dc2626" },
@@ -272,7 +275,7 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
           ${p.area ? `<span class="tag">📍 ${esc(p.area)}</span>` : ""}
           ${p.cat ? `<span class="tag">دسته: ${esc(p.cat)}</span>` : ""}
           ${p.freq ? `<span class="tag">تکرار: ${esc(p.freq)}</span>` : ""}
-          ${p.fuzz ? `<span class="tag">مختصات مبهم‌شده</span>` : ""}
+          ${p.fuzz ? `<span class="tag">جای تقریبی</span>` : `<span class="tag">جای دقیق</span>`}
           ${gmap ? `<a class="btn sm" href="${esc(gmap)}" target="_blank" rel="noopener noreferrer">🗺️ گوگل‌مپ ↗</a>` : ""}
         </div>
         ${p.desc ? `<p>${esc(p.desc)}</p>` : ""}
@@ -374,9 +377,10 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
             <span class="tag st-${esc(r.status)}">${ST_LBL[r.status] || r.status}</span>
             ${r.page ? `<span class="tag" dir="ltr">${esc(r.page)}</span>` : ""}
           </div>
-          <small style="color:var(--ink-3,#777)">${esc(fmtDate(r.created_at))}</small>
+          <small style="color:var(--ink-3,#777)">${isMap(r) ? "🕓 زمان ثبت نشان داده نمی‌شود" : esc(fmtDate(r.created_at))}</small>
         </div>
         ${renderBody(r)}
+        ${r.kind === "city_watch" || r.kind === "city_watch_photo" ? MAP_CHECK : ""}
         <div class="note-row">
           <input type="text" class="anote" value="${esc(r.admin_note || "")}" placeholder="یادداشت شخصی مریم…">
           <button type="button" class="btn sm ok" data-act="reviewed">✓ بررسی شد</button>
@@ -450,7 +454,7 @@ input,select,textarea{font:inherit;font-size:.88rem;padding:8px 12px;border-radi
   $("inSearch").oninput = () => { curQ = $("inSearch").value; renderAll(); };
   $("btnExport").onclick = () => {
     const rows = filteredRows();
-    const b = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), count: rows.length, items: rows }, null, 2)], { type: "application/json;charset=utf-8" });
+    const b = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), count: rows.length, items: rows.map(r => { if (!isMap(r)) return r; const { created_at, ...rest } = r; return rest; }) }, null, 2)], { type: "application/json;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b);
     a.download = `daneshsara-inbox-${new Date().toISOString().slice(0, 10)}.json`;
